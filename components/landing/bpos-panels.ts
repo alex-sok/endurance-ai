@@ -160,14 +160,14 @@ export const COMP_DOTS: MapDot[] = [
 /* ── logistics · Load board map ────────────────────────────────────────── */
 
 export const LOAD_LANES: MapLane[] = [
-  { id: "RJS-408122", from: [34.73, -86.59, "Huntsville, AL"], to: [32.51, -92.12, "Monroe, LA"], meta: "Bellmont Trucking · Van · 412 mi · $1,184 · 18.9% · Delivered" },
-  { id: "RJS-408140", from: [27.51, -99.51, "Laredo, TX"], to: [35.15, -90.05, "Memphis, TN"], meta: "Cordova Freight · Reefer · 918 mi · $2,742 · 12.1% · In transit" },
-  { id: "RJS-408155", from: [41.53, -88.08, "Joliet, IL"], to: [39.96, -82.99, "Columbus, OH"], meta: "Northway Carriers · Van · 342 mi · $886 · 18.7% · In transit" },
-  { id: "RJS-408161", from: [34.09, -117.44, "Fontana, CA"], to: [33.45, -112.07, "Phoenix, AZ"], meta: "Sierra Line Haul · Van · 358 mi · $942 · 11.0% · Detention", flag: true },
-  { id: "RJS-408177", from: [32.08, -81.09, "Savannah, GA"], to: [35.23, -80.84, "Charlotte, NC"], meta: "Ashcroft Logistics · Flatbed · 266 mi · $1,020 · 15.7% · At shipper" },
-  { id: "RJS-408190", from: [39.1, -94.58, "Kansas City, MO"], to: [39.74, -104.99, "Denver, CO"], meta: "Bellmont Trucking · Van · 604 mi · $1,588 · 11.1% · Rate variance", flag: true },
-  { id: "RJS-408204", from: [36.74, -119.78, "Fresno, CA"], to: [40.76, -111.89, "Salt Lake City, UT"], meta: "Cordova Freight · Reefer · 742 mi · $2,264 · 15.6% · In transit" },
-  { id: "RJS-408218", from: [40.6, -75.48, "Allentown, PA"], to: [42.36, -71.06, "Boston, MA"], meta: "Northway Carriers · Van · 312 mi · $1,104 · 9.6% · Margin flag", flag: true },
+  { id: "LOAD-0001", from: [34.73, -86.59, "Huntsville, AL"], to: [32.51, -92.12, "Monroe, LA"], meta: "Carrier A · Van · 412 mi · $1,184 · 18.9% · Delivered" },
+  { id: "LOAD-0002", from: [27.51, -99.51, "Laredo, TX"], to: [35.15, -90.05, "Memphis, TN"], meta: "Carrier B · Reefer · 918 mi · $2,742 · 12.1% · In transit" },
+  { id: "LOAD-0003", from: [41.53, -88.08, "Joliet, IL"], to: [39.96, -82.99, "Columbus, OH"], meta: "Carrier C · Van · 342 mi · $886 · 18.7% · In transit" },
+  { id: "LOAD-0004", from: [34.09, -117.44, "Fontana, CA"], to: [33.45, -112.07, "Phoenix, AZ"], meta: "Carrier D · Van · 358 mi · $942 · 11.0% · Detention", flag: true },
+  { id: "LOAD-0005", from: [32.08, -81.09, "Savannah, GA"], to: [35.23, -80.84, "Charlotte, NC"], meta: "Carrier E · Flatbed · 266 mi · $1,020 · 15.7% · At shipper" },
+  { id: "LOAD-0006", from: [39.1, -94.58, "Kansas City, MO"], to: [39.74, -104.99, "Denver, CO"], meta: "Carrier A · Van · 604 mi · $1,588 · 11.1% · Rate variance", flag: true },
+  { id: "LOAD-0007", from: [36.74, -119.78, "Fresno, CA"], to: [40.76, -111.89, "Salt Lake City, UT"], meta: "Carrier B · Reefer · 742 mi · $2,264 · 15.6% · In transit" },
+  { id: "LOAD-0008", from: [40.6, -75.48, "Allentown, PA"], to: [42.36, -71.06, "Boston, MA"], meta: "Carrier C · Van · 312 mi · $1,104 · 9.6% · Margin flag", flag: true },
 ];
 
 export const LOAD_HUBS: MapDot[] = [
