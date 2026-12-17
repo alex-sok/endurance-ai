@@ -1,0 +1,128 @@
+.sc {
+  --sc-paper: #fbfaf8;
+  --sc-ink: #1e1d24;
+  --sc-muted: #55535c;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: 32px 24px 80px;
+  background: var(--sc-paper);
+  color: var(--sc-ink);
+  font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.sc *,
+.sc *::before,
+.sc *::after { box-sizing: border-box; }
+
+.sc-back {
+  color: var(--sc-ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.sc-back:hover { text-decoration: underline; }
+
+.sc-kicker {
+  margin: 48px 0 12px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.sc-lede {
+  max-width: 38rem;
+  margin: 20px 0 0;
+  color: var(--sc-muted);
+}
+
+.sc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 36rem;
+  margin-top: 36px;
+}
+
+.sc-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-form label span {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-form input,
+.sc-form select,
+.sc-form textarea {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(30, 29, 36, 0.2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sc-ink);
+  font: inherit;
+}
+
+.sc-form textarea { resize: vertical; min-height: 120px; }
+
+.sc-form input:focus,
+.sc-form select:focus,
+.sc-form textarea:focus {
+  outline: 2px solid var(--sc-ink);
+  outline-offset: 3px;
+}
+
+.sc-form button {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: 0;
+  background: var(--sc-ink);
+  color: var(--sc-paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sc-form button:focus {
+  outline: 2px solid var(--sc-ink);
+  outline-offset: 3px;
+}
+
+.sc-form button:disabled { cursor: default; opacity: 0.6; }
+
+.sc-error { margin: 0; color: #6e2a32; }
+
+.sc-done {
+  max-width: 36rem;
+  margin-top: 36px;
+  padding: 8px 0;
+}
+
+.sc-fax {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
