@@ -38,6 +38,21 @@ const securityHeaders = [
 // The dev overlay sits over the page and pollutes design captures.
 const devIndicators = false as const;
 
+// Preserve links shared from the HTML version of the staging site.
+const legacyPages = {
+  index: "/",
+  technical: "/brain-os/technical",
+  "industry-console": "/brain-os",
+  "freight-study": "/brain-os/use-cases",
+  "margins-study": "/margins/proof",
+  "margins-plans": "/margins/pricing",
+  "brain-plans": "/brain/pricing",
+  ...Object.fromEntries([
+    "about", "brain", "case-studies", "demos", "financial-ops", "margins",
+    "pricing", "system", "use-cases", "values",
+  ].map(page => [page, "/" + page])),
+};
+
 const nextConfig: NextConfig = {
   devIndicators,
   // Home dir has a stray package-lock.json; pin Turbopack to this app so
@@ -57,12 +72,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers: process.env.VERCEL_ENV === "preview"
+          ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
+          : securityHeaders,
       },
     ];
   },
   async rewrites() {
     return [
+      ...Object.entries(legacyPages).map(([page, destination]) => ({
+        source: `/${page}.html`, destination,
+      })),
       // Keep the previous image URL working for clients with cached share metadata.
       { source: "/opengraph-image", destination: "/opengraph-image.jpg" },
       // Serve the 1100 Group landing page (hosted on GitHub Pages) at endurancelabs.ai/1100

@@ -25,7 +25,11 @@ function sanitize(value: unknown, maxLen = 200): string {
 export async function POST(req: Request) {
   const origin = req.headers.get("origin") ?? "";
   const isDev = process.env.NODE_ENV !== "production";
-  const isPreview = origin.endsWith(".vercel.app");
+  const isPreview = origin.endsWith(".vercel.app") || (
+    process.env.VERCEL_ENV === "preview" &&
+    origin === "https://test.endurancelabs.ai" &&
+    req.headers.get("host") === "test.endurancelabs.ai"
+  );
   if (!isDev && !isPreview && !ALLOWED_ORIGINS.includes(origin)) {
     return new Response("forbidden", { status: 403 });
   }

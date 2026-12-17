@@ -11,7 +11,7 @@ const primary = [
   ["Demos", "/demos"]
 ];
 const product = [
-  ["Brain OS", "/#brain"], ["Industry console", "/brain-os"], ["Brain", "/brain"], ["Margins", "/margins"], ["App Store", "/#apps"], ["Security and trust", "/#trust"],
+  ["Brain OS", "/#brain"], ["Industry console", "/brain-os"], ["Brain", "/brain"], ["Margins", "/margins"], ["Financial Ops", "/financial-ops"], ["App Store", "/#apps"], ["Security and trust", "/#trust"],
   ["Impact calculator", "/brain-os/use-cases#calculator"], ["Our mission", "/#belief"]
 ];
 function Brand() {
@@ -26,9 +26,14 @@ function NavLinks({ links, current }: { links: string[][]; current: string }) {
        aria-current={href === current ? "page" : undefined}>{label}</a>);
 }
 
+const pageStyles: Record<string, string[]> = {
+  "/brain-os": ["industry-console"],
+  "/financial-ops": ["financial-ops"],
+};
+
 export function Frame({ current, children }: { current: string; children: ReactNode }) {
   return <div className="endurance-site" id="top">
-    {["brand", "store", "sales", "landing", "records", "experience", ...(current === "/brain-os" ? ["industry-console"] : [])].map(sheet =>
+    {["brand", "store", "sales", "landing", "records", "experience", ...(pageStyles[current] ?? [])].map(sheet =>
       <link rel="stylesheet" key={sheet} href={`/assets/${sheet}.css`} precedence="endurance" />)}
     <a className="skip" href="#main">Skip to content</a>
     <header className="masthead">
@@ -54,7 +59,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
         <div className="foot-top">
           <div><Brand/><p>Research and engineering<br/>in San Francisco, California.</p><a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a></div>
           <nav aria-label="Product"><h3>Brain OS</h3>
-            <a href="/#brain">How it works</a><a href="/brain">Brain</a><a href="/margins">Margins</a><a href="/#apps" data-catalog="">App Store</a>
+            <a href="/#brain">How it works</a><a href="/brain">Brain</a><a href="/margins">Margins</a><a href="/financial-ops">Financial Ops</a><a href="/#apps" data-catalog="">App Store</a>
             <a href="/demos">Demos</a><a href="/use-cases">Use cases</a><a href="/pricing">Pricing</a>
           </nav>
           <nav aria-label="Resources"><h3>Resources</h3>

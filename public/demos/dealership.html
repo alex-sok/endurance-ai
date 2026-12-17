@@ -2061,7 +2061,7 @@ function tourShow(i){
   el.innerHTML = `<div class="t-step">Tour · ${i+1} of ${TOUR.length}</div><h3>${esc(step.t)}</h3><p>${esc(body)}</p>
     <div class="t-bar"><div class="t-dots">${TOUR.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
     ${i>0?'<button class="btn sm quiet" data-act="tourback">Back</button>':''}
-    ${step.last?`<a class="btn sm" href="https://endurancelabs.ai" target="_blank" rel="noopener">Talk to us</a><button class="btn sm primary" data-act="tourend">Explore</button>`:`<button class="btn sm quiet" data-act="tourend">Skip</button><button class="btn sm primary" data-act="tournext">Next</button>`}</div>`;
+    ${step.last?`<a class="btn sm" href="/#contact" target="_blank" rel="noopener">Talk to us</a><button class="btn sm primary" data-act="tourend">Explore</button>`:`<button class="btn sm quiet" data-act="tourend">Skip</button><button class="btn sm primary" data-act="tournext">Next</button>`}</div>`;
   el.classList.toggle('left', !!step.finn && window.innerWidth>900); el.style.display='block'; store.set('toured',true);
 }
 function tourEnd(){ tourI=-1; document.getElementById('tour').style.display='none'; document.querySelectorAll('.tour-hl').forEach(x=>x.classList.remove('tour-hl')); }
