@@ -91,3 +91,35 @@ test("static document policies bind exact script content, ignoring external tags
   assert.notEqual(policy,staticScripts("<script>window.sample=2</script>"));
   assert.doesNotMatch(policy,/unsafe/);
 });
+
+test("the build seals local HTML and the adapter's actual deployable copies",async t=>{
+  const {mkdtemp, mkdir, writeFile, readFile, rm}=await import("node:fs/promises");
+  const {tmpdir}=await import("node:os");
+  const {join}=await import("node:path");
+  const {fileURLToPath}=await import("node:url");
+  const {execFileSync}=await import("node:child_process");
+  for (const adapter of [true,false]) {
+    const cwd=await mkdtemp(join(tmpdir(),"website-build-"));
+    t.after(()=>rm(cwd,{recursive:true,force:true}));
+    const targets=adapter ? ["output/functions/index.prerender-fallback.html","output/static/404.html"]
+      : ["server/app/index.html","server/app/_not-found.html"];
+    const html='<html><head><meta charSet="utf-8"/><script>window.fixture=1</script></head></html>';
+    for(const path of targets) {
+      const file=join(cwd,".next",path);
+      await mkdir(join(file,".."),{recursive:true});
+      await writeFile(file,html);
+    }
+    await writeFile(join(cwd,".next/prerender-manifest.json"),JSON.stringify({
+      routes:{"/":{dataRoute:"/index.rsc"},"/_not-found":{dataRoute:"/_not-found.rsc"},"/icon.svg":{dataRoute:null}},
+    }));
+    const seal=()=>execFileSync(process.execPath,[fileURLToPath(new URL("./seal-static.mjs",import.meta.url))],{cwd});
+    seal();
+    seal();
+    for(const path of targets){
+      const body=await readFile(join(cwd,".next",path),"utf8");
+      assert.equal(body.split("Content-Security-Policy").length,2);
+      assert.ok(body.indexOf("Content-Security-Policy")<body.indexOf("<script"));
+      assert.ok(body.includes(staticScripts(html)));
+    }
+  }
+});
