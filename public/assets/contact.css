@@ -33,7 +33,10 @@ html:has(#contact-dialog[open]) {overflow:hidden}
 .el-inquiry .el-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
 .el-inquiry .el-pair label {grid-template-rows:1fr auto}
 .el-inquiry label {display:grid;min-width:0;gap:.35rem;color:#dfe0e3;font-size:.835rem;font-weight:480}
-.el-inquiry label em {font-size:.77rem;font-style:normal;color:#9a9da6;font-weight:400}
+.el-inquiry :is(label,summary) em {font-size:.77rem;font-style:normal;color:#9a9da6;font-weight:400}
+.el-inquiry .el-more summary {display:list-item;list-style:revert;cursor:pointer;color:#c4c7cc;font-size:.83rem;padding-block:.3rem}
+.el-inquiry .el-more summary:hover {color:white}
+.el-inquiry .el-more > :not(summary) {margin-top:.8rem}
 .el-inquiry :is(input,textarea,select,.el-times button) {
   margin:0;padding:.6rem .76rem;border-radius:.55rem;border:1px solid #ffffff22;
   min-height:2.56rem;min-width:0;width:100%;background:#0e0f11;color:#f1f2f3;
@@ -41,7 +44,7 @@ html:has(#contact-dialog[open]) {overflow:hidden}
 }
 .el-inquiry :is(input,textarea)::placeholder {color:#868993;opacity:1}
 .el-inquiry :is(input,textarea,select,.el-times button):hover {border-color:#ffffff42}
-.el-inquiry :is(input,textarea,select,a,button):focus-visible,#contact-dialog .el-close:focus-visible {
+.el-inquiry :is(input,textarea,select,a,button,summary):focus-visible,#contact-dialog .el-close:focus-visible {
   outline:2px solid #e6e7eb;outline-offset:2px;
 }
 .el-inquiry textarea {resize:vertical;min-height:4.35rem;max-height:13rem}
@@ -76,6 +79,9 @@ html:has(#contact-dialog[open]) {overflow:hidden}
 .el-book h1 {font-size:clamp(2.65rem,4.25vw,4rem);line-height:1.07;font-weight:510;letter-spacing:-.053em;margin:.5rem 0 1.2rem}
 .el-book section p {max-width:24em;font-size:clamp(1.05rem,1.45vw,1.2rem);line-height:1.55;color:#aaadb5;letter-spacing:-.016em}
 .el-book .model {max-width:27rem;margin:.6rem auto 0}
+.el-book #booking {scroll-margin-top:calc(var(--nav) + 1rem);min-width:0}
+.el-book section .el-email {margin-top:1rem;font-size:.9rem}
+.el-book .el-email a,.el-inquiry noscript a,.el-inquiry .el-error a {color:#ececee;text-decoration:underline;text-underline-offset:.2em}
 .early-access .el-inquiry {margin-top:2rem}
 .endurance-site .directory-intro:has(+ .desk-browser) .lead {font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.5;font-weight:420;letter-spacing:-.012em}
 @media (prefers-reduced-motion:no-preference) {
@@ -87,6 +93,9 @@ html:has(#contact-dialog[open]) {overflow:hidden}
   .el-book .model {display:none}
 }
 @media (max-width:600px) {
+  .endurance-site .el-book {gap:1.35rem;padding-top:1.6rem}
+  .el-book h1 {font-size:clamp(1.9rem,8.5vw,2.5rem);text-wrap:balance;margin:0 0 .9rem}
+  .el-book section p {font-size:1rem;line-height:1.5}
   #contact-dialog {max-height:calc(100dvh - 1rem);width:calc(100vw - 1rem)}
   .el-inquiry :is(input,select,textarea) {font-size:1rem}
   .el-inquiry .el-pair,.el-inquiry form {gap:.72rem}

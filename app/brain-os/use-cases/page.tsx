@@ -13,14 +13,15 @@ import {
 } from './content';
 
 export const metadata = pageMetadata("/brain-os/use-cases");
+const headline = "Freight dispatch with Brain OS";
 
 export default function UseCasesPage() {
   const weekdayRows = ADOPTION.weekdays.labels.map((d, i) => [d, ADOPTION.weekdays.lastWeek[i], ADOPTION.weekdays.thisWeek[i]]);
   return (
     <Frame current="/brain-os/use-cases">
-      <ArticleData path="/brain-os/use-cases" headline="A week in freight" product="/" />
+      <ArticleData path="/brain-os/use-cases" headline={headline} product="/" />
       <main id="main">
-        <BrainPageHero hero={HERO} kind="use-cases"
+        <BrainPageHero hero={HERO} kind="use-cases" headline={headline}
           sections={[{ href: '#product', label: 'Product view' }, { href: '#before-after', label: 'Workflows' }, { href: '#adoption', label: 'Adoption' }, { href: '#roles', label: 'By role' }, { href: '#calculator', label: 'Impact calculator' }, { href: '#rollout', label: 'Rollout' }]}
         />
 

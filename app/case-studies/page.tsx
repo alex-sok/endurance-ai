@@ -16,7 +16,7 @@ return <Frame current="/case-studies">
     <a href="/brain-os/use-cases">
       <div className="model truck" aria-hidden="true"/>
       <div><p className="eyebrow">Brain OS · Dispatch</p>
-        <h2>A week in freight</h2>
+        <h2>Freight dispatch with Brain OS</h2>
         <p>Five people created 94 orders at one brokerage in September 2026. Follow an order from a Teams message to a confirmed change in McLeod.</p>
         <span>Read the study ↗</span></div>
     </a>
@@ -57,6 +57,13 @@ return <Frame current="/case-studies">
       <dl><div><dt>Eligible margin</dt><dd>$8,000</dd></div><div><dt>Broker share</dt><dd>15%</dd></div><div><dt>Adjustment</dt><dd>−$50</dd></div></dl>
       <button className="quiet" data-app="commissions">Check the calculation</button>
     </div></article></div>
+  </section>
+  <section className="wrap contact">
+    <h2>How would this work at your brokerage?</h2>
+    <div className="actions">
+      <a className="btn" href="/book" data-workflow="Freight brokerage">Book a walkthrough</a>
+      <a className="inline" href="/use-cases/freight-brokerage">Explore freight workflows</a>
+    </div>
   </section>
 </main>
 </Frame>;

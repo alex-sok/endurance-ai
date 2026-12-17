@@ -34,8 +34,8 @@ export default function Home() {
         <section className="wrap contact" id="contact" aria-labelledby="contact-title">
           <h2 id="contact-title">Try Brain OS with your team.</h2>
           <div className="actions">
-            <button className="btn" data-signup="">Get early access</button>
-            <a className="btn ghost" href="/book" target="_blank" rel="noreferrer">Book a meeting</a>
+            <a className="btn" href="/book">Book a walkthrough</a>
+            <button className="btn ghost" data-signup="">Get early access</button>
             <GraceChat/>
           </div>
         </section>

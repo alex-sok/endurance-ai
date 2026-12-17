@@ -1,10 +1,10 @@
 import { hydrateIcons } from './icons.js';
 
 export const demos = {
-  construction: {name:'Canyon Ridge Construction', url:'/demos/construction/index.html'},
-  realEstate: {name:'Blackwater Partners', url:'/demos/real-estate.html'},
-  dealer: {name:'Suncrest Motor Group', url:'/demos/dealership.html'},
-  freight: {name:'Logistics Brokerage BrainOS', url:'/demos/freight.html'}
+  construction: {name:'Canyon Ridge Construction', topic:'Construction', url:'/demos/construction/index.html'},
+  realEstate: {name:'Blackwater Partners', topic:'Real estate', url:'/demos/real-estate.html'},
+  dealer: {name:'Suncrest Motor Group', topic:'Dealerships', url:'/demos/dealership.html'},
+  freight: {name:'Logistics Brokerage Brain OS', topic:'Freight brokerage', url:'/demos/freight.html'}
 };
 const modal = document.querySelector('#modal');
 const content = document.querySelector('#modal-content');
@@ -22,7 +22,11 @@ function showModal(markup, trigger, wide = false) {
 function showDemo(key, trigger, page) {
   const demo = demos[key];
   const url = demo.url + (page ? '#' + page : '');
-  showModal('<div class="demo-head"><h2 id="modal-title">' + demo.name + '</h2><a href="' + url + '" target="_blank" rel="noopener">Open full screen</a></div><iframe class="demo-frame" src="' + url + '" title="' + demo.name + ' interactive demo" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>', trigger, true);
+  showModal(`<div class="demo-head">
+    <h2 id="modal-title">${demo.name}</h2>
+    <a href="/book" data-workflow="${demo.topic}">Book a live demo</a>
+    <a href="${url}" target="_blank" rel="noopener">Full screen</a>
+  </div><iframe class="demo-frame" src="${url}" title="${demo.name} interactive demo" sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>`, trigger, true);
 }
 
 hydrateIcons();

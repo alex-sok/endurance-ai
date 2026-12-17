@@ -12,9 +12,8 @@ return <Frame current="/pricing">
     <StructuredData graph={[productPage("/pricing", "/")]} />
 <main id="main" className="plans">
 <div className="plan-intro wrap">
-<p className="eyebrow">Pricing</p>
-<h1>Start with <span>one workflow.</span></h1>
-<p>Try a workspace with sample data or sign up to bring Brain OS to your team.</p>
+<h1>Brain OS pricing</h1>
+<p>Try a demo for free. For a quote, bring one workflow and the systems your team uses.</p>
 </div>
 <div className="plan-grid wrap">
 <section>

@@ -10,6 +10,7 @@ const sections = {
   "Freight guides": ["/guides", "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"],
   "Case studies": ["/case-studies", "/brain-os/use-cases", "/margins/proof"],
   "Pricing": ["/pricing", "/brain/pricing", "/margins/pricing"],
+  "Explore Brain OS and book a walkthrough": ["/brain-os", "/demos", "/book"],
 } satisfies Record<string, Array<keyof typeof publicPages>>;
 
 export function GET() {

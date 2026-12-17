@@ -91,7 +91,10 @@ export default function UseCases(){
                   <div key={field}><dt>{field}</dt><dd>{value}</dd></div>
                 )}</dl>
                 <p><CornerDownRight size={16} aria-hidden="true"/>{answer}</p>
-                <button data-app={app} className="quiet">Explore workflow</button>
+                <div className="actions">
+                  <button data-app={app} className="quiet">Explore workflow</button>
+                  <a className="inline" href="/book" data-workflow={label}>Book a walkthrough</a>
+                </div>
               </div>
             </div>
           </details>;

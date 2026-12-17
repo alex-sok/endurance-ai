@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { publicPages } from "./lib/seo";
 
 const securityHeaders = [
   // Prevent cross-origin clickjacking (same-origin framing allowed for the /brain demo shell)
@@ -199,6 +200,11 @@ const nextConfig: NextConfig = {
   // under a subpath proxy. Lowercase variants included for typed URLs.
   async redirects() {
     return [
+      // Only normalize the marketing routes. Proxied apps rely on directory
+      // URLs for their relative assets, especially /logistics/new/ and /remi/.
+      ...Object.keys(publicPages).filter(path => path !== "/").map(path => ({
+        source: path + "/", destination: path, permanent: true,
+      })),
       ...Object.entries(legacyPages).map(([page, destination]) => ({
         source: `/${page}.html`, destination, permanent: true,
       })),

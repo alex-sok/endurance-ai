@@ -31,6 +31,7 @@ class Document(HTMLParser):
         self.titles, self.h1, self.canonicals, self.schema = [], [], [], []
         self.links, self.ids, self.meta = set(), set(), {}
         self.section_links = {"main": set(), "footer": set()}
+        self.booking_links, self.form_methods, self.required = [], [], set()
         self.section = None
         self.head = False
         self.capture = None
@@ -49,8 +50,14 @@ class Document(HTMLParser):
             self.section = tag
         if tag == "a" and attrs.get("href"):
             self.links.add(attrs["href"])
+            if "nav-cta" in attrs.get("class", "").split():
+                self.booking_links.append(attrs["href"])
             if self.section:
                 self.section_links[self.section].add(attrs["href"])
+        if tag == "form":
+            self.form_methods.append(attrs.get("method", "get").lower())
+        if tag in {"input", "select", "textarea"} and "required" in attrs:
+            self.required.add(attrs.get("name"))
         if "id" in attrs:
             self.ids.add(attrs["id"])
         if (tag == "title" and self.head) or tag == "h1" or (
@@ -174,11 +181,24 @@ for url in urls:
     if path == "/logistics/new/":
         continue
     assert doc.canonicals == [canonical], (path, doc.canonicals)
+    # A footer link alone can mask a missing or misdirected primary CTA.
+    booking = "#booking" if path == "/book" else "/book"
+    assert doc.booking_links == [booking], (path, "booking CTA", doc.booking_links)
+    if path != "/":
+        location = fetch(path + "/?utm_source=check", 308)[0]["Location"]
+        assert urljoin(options.base, location) == urljoin(options.base, path + "?utm_source=check"), (path, location)
     assert doc.meta["og:title"] == doc.meta["twitter:title"] == doc.titles, path
     assert doc.meta["og:description"] == doc.meta["twitter:description"] == [description], path
     image, = doc.meta["og:image"]
     assert image.startswith(origin + "/") and doc.meta["twitter:image"] == [image], path
     images.add(urlsplit(image).path)
+
+booking_page = pages["/book"]
+assert booking_page.form_methods == ["post"], "Booking details must never appear in a GET URL"
+assert booking_page.required == {"name", "company", "email"}, booking_page.required
+assert "mailto:hello@endurancelabs.ai" in booking_page.section_links["main"]
+for path in ("/pricing", "/demos", "/case-studies", "/use-cases", "/use-cases/freight-brokerage"):
+    assert "/book" in pages[path].section_links["main"], (path, "missing in-page booking path")
 
 for image in images:
     assert fetch(image)[0].get_content_type().startswith("image/"), image
@@ -268,7 +288,7 @@ assert llms_headers.get_content_type() == "text/plain"
 assert ("noindex" in llms_headers.get("X-Robots-Tag", "")) == options.preview
 reading_list = re.findall(r"\]\(([^)]+)\)", llms_raw.decode())
 assert set(reading_list) <= set(urls) and len(set(reading_list)) == len(reading_list)
-for path in guides | {"/", "/brain-os/technical", "/brain-os/use-cases", "/margins/proof"}:
+for path in guides | brain_os | {"/", "/demos", "/book", "/margins/proof"}:
     assert origin + path in reading_list, path
 for path in ("/system", "/logistics/access", "/investments/access", "/copperline/access"):
     assert any("noindex" in s for s in Document(fetch(path)[1].decode()).meta["robots"]), path
@@ -284,4 +304,4 @@ for old, new in {
     assert urljoin(options.base, location) == urljoin(options.base, new), (old, location)
 print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, both downloads, "
       f"{len(images)} share images, {len(agents)} crawler policies, "
-      f"{len(reading_list)} reading list URLs, internal fragments, schema, guide sources, exclusions and redirects.")
+      f"{len(reading_list)} reading list URLs, booking paths, internal fragments, schema, guide sources, exclusions and redirects.")

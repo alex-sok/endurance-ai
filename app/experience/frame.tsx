@@ -37,6 +37,7 @@ const pageStyles: Record<string, string[]> = {
 };
 
 export function Frame({ current, children }: { current: string; children: ReactNode }) {
+  const bookingLink = current === "/book" ? "#booking" : CALENDLY_URL;
   return <PageMotion>
     <link rel="preload" href="/assets/endurance-fonts/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2"
       as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -53,8 +54,9 @@ export function Frame({ current, children }: { current: string; children: ReactN
           </details>
           <NavLinks links={primary} current={current}/>
         </nav>
-        {current === "/" ? <a className="btn nav-cta" href="/book">Book a walkthrough</a> :
-          <button className="btn nav-cta" data-signup="">Get started</button>}
+        <a className="btn nav-cta" href={bookingLink}>
+          {current === "/" ? "Book a walkthrough" : "Book a demo"}
+        </a>
         <details className="compact-nav nav-dropdown">
           <summary aria-label="Navigation menu"><span/><span/></summary>
           <nav className="nav-panel" aria-label="Mobile"><NavLinks links={[...primary,...product]} current={current}/></nav>
@@ -80,7 +82,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
           <nav aria-label="Company"><h3>Company</h3>
             <a href="/about">About us</a><a href="/values">Our values</a><a href="/#belief">Our mission</a>
             <a href="https://www.linkedin.com/company/endurance-ai-labs" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href={CALENDLY_URL} target="_blank" rel="noreferrer">Book a meeting</a>
+            <a href={bookingLink}>Book a meeting</a>
           </nav>
         </div>
         <div className="foot-legal"><span>© 2026 Endurance AI Labs</span><a href="#top">Back to top</a></div>
@@ -102,7 +104,9 @@ export function Frame({ current, children }: { current: string; children: ReactN
 export function EndSection({title = "Start with one workflow.", signup = false}:{title?:string; signup?:boolean}) {
   return <section className="wrap contact" id="contact">
     <h2>{title}</h2>
-    <div className="actions">{signup ? <button data-signup="" className="btn">Get started</button> : <a href="/demos" className="btn">Explore demos</a>}
-      <a className="btn ghost" href={CALENDLY_URL} target="_blank" rel="noreferrer">Book a meeting</a></div>
+    <div className="actions">
+      <a className="btn" href={CALENDLY_URL}>Book a walkthrough</a>
+      {signup ? <button data-signup="" className="btn ghost">Get early access</button> : <a href="/demos" className="btn ghost">Explore demos</a>}
+    </div>
   </section>;
 }

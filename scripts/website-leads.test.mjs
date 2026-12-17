@@ -279,6 +279,25 @@ test("AI entry and self-report stay distinct on the same contact that books the 
   assert.equal(invalid.discovery, undefined);
 });
 
+test("a workflow walkthrough keeps the selected task and the visitor's own request off the waitlist", async () => {
+  const before = waitlist.length;
+  const request = lead("workflow.test", {
+    page: "/use-cases",
+    workflow: "Shipper Billing",
+    message: "Which McLeod loads need a signed POD?",
+    searchEntry: { engine: "Google", landing: "/guides/unbilled-loads" },
+  });
+  const response = await send(submit, request);
+  assert.equal(response.status, 200);
+  assert.ok((await response.json()).ticket);
+  const { body } = notes.at(-1);
+  assert.ok(body.includes("Website inquiry · meeting"));
+  assert.ok(body.includes("Search referral: Google · /guides/unbilled-loads"));
+  assert.ok(body.includes("Workflow: Shipper Billing"));
+  assert.ok(body.includes("Request: " + request.message));
+  assert.equal(waitlist.length, before);
+});
+
 test("parallel confirmations and a lost response never send an extra invitation", async () => {
   const {ticket} = await (await send(submit,lead("response.test"))).json();
   const message = { ticket, action:"confirm", start:slot.start };

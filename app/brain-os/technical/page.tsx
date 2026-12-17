@@ -13,15 +13,16 @@ import { Architecture, DeployDiagram, PageAnatomy, TierMatrix, WritePath } from 
 import { BRAIN, CLOSE, DESKS, GUARD, HERO, JOBS, NOT, RUNS, SHAPE, TOOLS, TRAVELS } from './content';
 
 export const metadata = pageMetadata("/brain-os/technical");
+const headline = "Brain OS architecture";
 
 const jobIcons = { eye: Eye, clock: Clock, file: FileText, inbox: Inbox, receipt: Receipt, chart: ChartColumn } as const;
 
 export default function TechnicalPage() {
   return (
     <Frame current="/brain-os/technical">
-      <ArticleData path="/brain-os/technical" headline="Inside Brain OS" product="/" />
+      <ArticleData path="/brain-os/technical" headline={headline} product="/" />
       <main id="main">
-        <BrainPageHero hero={HERO} kind="technical"
+        <BrainPageHero hero={HERO} kind="technical" headline={headline}
           sections={[{ href: '#shape', label: 'Architecture' }, { href: '#brain', label: 'Knowledge' }, { href: '#tools', label: 'Integrations' }, { href: '#product-review', label: 'Product view' }, { href: '#guard', label: 'Controls' }, { href: '#runs', label: 'Deployment' }, { href: '#limits', label: 'Limits' }]}
         />
 

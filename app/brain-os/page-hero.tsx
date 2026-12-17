@@ -1,8 +1,8 @@
 type Link = { label: string; href: string };
 type Hero = { primary: Link; secondary: Link };
 
-export function BrainPageHero({ hero, sections, kind }: {
-  hero: Hero; sections: Link[]; kind:"technical" | "use-cases";
+export function BrainPageHero({ hero, headline, sections, kind }: {
+  hero: Hero; headline: string; sections: Link[]; kind:"technical" | "use-cases";
 }) {
   const technical = kind === "technical";
   return <>
@@ -11,7 +11,7 @@ export function BrainPageHero({ hero, sections, kind }: {
     <section className="wrap guide-intro">
       <div>
         <p className="eyebrow">{technical ? "Technical guide" : "Case study · Logistics"}</p>
-        <h1>{technical ? <>Inside Brain OS</> : <>A week in freight</>}</h1>
+        <h1>{headline}</h1>
         <p className="lead">{technical
           ? "See how Brain OS by Endurance AI Labs reads a request in Microsoft Teams, checks permissions and prepares a change in McLeod for review."
           : "At one brokerage, five people created 94 orders with Brain OS by Endurance AI Labs from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided nine."}</p>

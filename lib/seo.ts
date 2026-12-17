@@ -127,8 +127,8 @@ export const publicPages = {
     description: "How the Endurance team learns from operators, supports the people who use Brain OS and follows a workflow from the first conversation into daily use.",
   },
   "/book": {
-    title: "Book a Brain OS Meeting | Endurance AI Labs",
-    description: "Bring one workflow that takes too long. Meet with the Endurance team to explore how Brain OS could fit the systems you use today.",
+    title: "Book a 30-Minute Brain OS Demo | Endurance AI Labs",
+    description: "Book a live Brain OS demo with an Endurance co-founder. Walk through one task, the tools you use and which steps your team needs to approve.",
   },
 } satisfies Record<string, Page>;
 

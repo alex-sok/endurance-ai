@@ -113,6 +113,11 @@ export function ImpactCalculator() {
           The fee comparison uses only the time saved on answers and the published{" "}
           <a className="inline" href="/brain/pricing">Brain knowledge base pricing</a>.
         </p>
+        <p>
+          <a className="inline" href="/book" data-workflow="Freight dispatch time estimate">
+            Book a walkthrough to review your estimate
+          </a>
+        </p>
       </div>
     </div>
   );

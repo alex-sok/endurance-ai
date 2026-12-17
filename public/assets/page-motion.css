@@ -11,7 +11,8 @@
 .case-record dd {color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 .case-record p {display:flex;gap:.65rem;margin:1.15rem var(--gutter);font-size:.97rem}
 .case-record p svg {flex:none;margin-top:.22rem;color:var(--muted)}
-.case-record .quiet {margin:0 var(--gutter) var(--gutter)}
+.case-record .actions {margin:0 var(--gutter) var(--gutter);gap:.85rem 1.25rem}
+.case-record .actions .quiet {margin:0}
 .endurance-site .case-record:focus-within {border-color:#ffffff42}
 .endurance-site .guide-index a[aria-current] {color:var(--ink)}
 .endurance-site .bp-tile-value,.metrics dd,.ledger dd {font-variant-numeric:tabular-nums}

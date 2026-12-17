@@ -11,14 +11,16 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
     <Frame current="/book">
       <main id="main" className="wrap el-book">
         <section>
-          <h1>Meet the team.</h1>
+          <h1>{app ? "Try a Brain OS workflow" : "Book a Brain OS demo"}</h1>
           <p>
-            Bring one example of work that takes longer than it should. We’ll walk through it with you and
-            see where Brain OS can help.
+            In 30 minutes, we’ll walk through one task, the tools you use and what your team needs to approve.
           </p>
+          <p className="el-email">Prefer email? <a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a></p>
           <div className="model core" aria-hidden="true" />
         </section>
-        <ContactForm source={app ? "app-store" : "meeting"} workflow={app} />
+        <div id="booking" tabIndex={-1}>
+          <ContactForm source={app ? "app-store" : "meeting"} workflow={app} />
+        </div>
       </main>
     </Frame>
   );
