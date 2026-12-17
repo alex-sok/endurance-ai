@@ -11,10 +11,17 @@ import styles from "./console.module.css";
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const industryExamples = industries.filter(({ id }) => id === "auto-dealerships" || id === "architecture-firms" || id === "golf-courses");
 
+const url = "https://endurancelabs.ai/brain-os";
+const title = "Brain OS — Endurance AI Labs";
+const description =
+  "Explore Brain OS workflows and specialized products for golf courses, auto dealerships, architecture firms, and more.";
+
 export const metadata: Metadata = {
-  title: "Brain OS — Endurance AI Labs",
-  description:
-    "Explore Brain OS workflows and specialized products for golf courses, auto dealerships, architecture firms, and more.",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, type: "website", siteName: "Endurance AI Labs" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function BrainOSPage() {
@@ -26,7 +33,7 @@ export default function BrainOSPage() {
         </Link>
         <div className="bos-title">
           <span className="bpos-sq">B</span>
-          <b>Brain OS</b>
+          <h1>Brain OS</h1>
           <span className="bos-sub">Brain powered operating systems</span>
         </div>
         <Link className="bos-cta" href="/#contact">
@@ -49,7 +56,11 @@ export default function BrainOSPage() {
               </article>
             ))}
           </div>
-          <Link href="/#work">Explore the industry map</Link>
+          <nav aria-label="Brain OS resources" className={styles.resources}>
+            <Link href="/brain-os/use-cases">Read the freight dispatch case study</Link>
+            <Link href="/brain-os/technical">Explore the Brain OS technical guide</Link>
+            <Link href="/#work">Explore the industry map</Link>
+          </nav>
         </section>
       </main>
     </div>
