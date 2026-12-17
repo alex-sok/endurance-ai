@@ -28,36 +28,57 @@ const pages = [
 ];
 
 function observeIconGlimmers(main: HTMLElement) {
-  const icons = main.querySelectorAll(".pm-specs li svg");
+  const icons = main.querySelectorAll<SVGSVGElement>(".pm-specs li svg");
   if (!icons.length || !("IntersectionObserver" in window)) return;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const visible = new Set<Element>();
+  let hovered: Element | undefined;
   let previous: Element | undefined;
   let glimmer: Animation | undefined;
   let timer: number | undefined;
 
-  // A single timer keeps the highlights separate, even as icons scroll in and out.
-  function play() {
-    const choices = [...visible].filter(icon => visible.size === 1 || icon !== previous);
-    previous = choices[Math.floor(Math.random() * choices.length)];
+  function highlight(icon: Element) {
+    previous = icon;
     glimmer?.cancel();
-    glimmer = previous.querySelector(".pm-glint")?.animate(
-      [{ opacity: 1, transform: "scale(1.85)", offset: .4 }],
-      { duration: 1200, easing: "ease-in-out" }
+    glimmer = icon.querySelector(".pm-glint")?.animate(
+      [{ opacity: .9, transform: "scale(1.08)", offset: .35 }],
+      { duration: 1100, easing: "ease-in-out" }
     );
-    timer = window.setTimeout(play, 2500 + Math.random() * 1500);
+  }
+
+  function schedule(delay = 2500 + Math.random() * 1500) {
+    timer = window.setTimeout(() => {
+      const choices = [...visible].filter(icon => visible.size === 1 || icon !== previous);
+      highlight(choices[Math.floor(Math.random() * choices.length)]);
+      schedule();
+    }, delay);
   }
 
   function stop() {
     window.clearTimeout(timer);
     timer = undefined;
+    hovered = undefined;
     glimmer?.cancel();
   }
 
   function sync() {
     if (reduced.matches || document.hidden || !visible.size) stop();
-    else if (timer === undefined) timer = window.setTimeout(play, 700);
+    else if (!hovered && timer === undefined) schedule(700);
+  }
+
+  // Hover takes over the same highlight so two icons never sparkle together.
+  function onHover(event: PointerEvent) {
+    if (event.pointerType === "touch" || reduced.matches || document.hidden) return;
+    const icon = event.currentTarget as SVGSVGElement;
+    if (event.type === "pointerenter") {
+      stop();
+      hovered = icon;
+      highlight(icon);
+    } else if (hovered === icon) {
+      hovered = undefined;
+      if (visible.size) schedule();
+    }
   }
 
   const headerHeight = document.querySelector(".masthead")?.clientHeight ?? 0;
@@ -68,12 +89,19 @@ function observeIconGlimmers(main: HTMLElement) {
     }
     sync();
   }, { threshold: .75, rootMargin: `-${headerHeight}px 0px 0px` });
-  icons.forEach(icon => observer.observe(icon));
+  const events = ["pointerenter", "pointerleave", "pointercancel"] as const;
+  icons.forEach(icon => {
+    observer.observe(icon);
+    for (const name of events) icon.addEventListener(name, onHover);
+  });
   reduced.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   return () => {
     stop();
     observer.disconnect();
+    icons.forEach(icon => {
+      for (const name of events) icon.removeEventListener(name, onHover);
+    });
     reduced.removeEventListener("change", sync);
     document.removeEventListener("visibilitychange", sync);
   };

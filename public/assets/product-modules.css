@@ -389,11 +389,11 @@
 .pm-spec-nav .inline:hover {color:white}
 .pm-specs ul {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:3.4rem; padding:0; list-style:none}
 .pm-specs svg.lucide {
-  width:1.5rem; height:1.5rem; margin-bottom:.6rem; overflow:visible; color:#ffcf9e;
-  filter:drop-shadow(0 0 3px #ff9c575e) drop-shadow(0 0 10px #ff782f66);
+  width:1.375rem; height:1.375rem; margin-bottom:.72rem; overflow:visible; color:#d1d3d8;
+  filter:drop-shadow(0 0 4px #ffffff21);
 }
 .pm-glint {
-  opacity:.8; transform:scale(.8); filter:drop-shadow(0 0 2px #fff2ce) drop-shadow(0 0 4px #ff9e50);
+  pointer-events:none; opacity:.4; transform:scale(.55); filter:drop-shadow(0 0 2px #ffffffb3);
 }
 .pm-study .pm-width {display:grid; grid-template-columns:1fr 1.45fr .55fr; align-items:start; padding-block:3.8rem}
 .pm-study p,.pm-study h3,.pm-study a {margin:0; padding-inline:var(--pm-inset)}
@@ -637,5 +637,5 @@
   .pm-specs li[data-arrival="shown"] svg {
     transition:opacity .46s ease-out var(--start),translate .5s var(--settle) var(--start);
   }
-  .pm-glint {opacity:.25; transform:scale(.45)}
+  .pm-glint {opacity:0; transform:scale(.35)}
 }

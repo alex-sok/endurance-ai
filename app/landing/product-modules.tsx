@@ -153,9 +153,9 @@ export function Enterprise() {
                 <Icon aria-hidden="true" stroke={`url(#pm-light-${i}) currentColor`}>
                   <defs>
                     <radialGradient id={`pm-light-${i}`} gradientUnits="userSpaceOnUse" cx={x} cy={y} r="24">
-                      <stop stopColor="#fffdf4"/>
-                      <stop offset=".48" stopColor="#ffc48e"/>
-                      <stop offset="1" stopColor="#ec884b"/>
+                      <stop stopColor="#f8f9fa"/>
+                      <stop offset=".48" stopColor="#d1d3d8"/>
+                      <stop offset="1" stopColor="#a1a4ac"/>
                     </radialGradient>
                   </defs>
                   <g transform={`translate(${x} ${y})`}>
