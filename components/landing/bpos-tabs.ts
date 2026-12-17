@@ -3,7 +3,7 @@
  * Every column schema here is lifted from a page that actually exists:
  *   logistics    — Copperline (settlement queue defects, AR ageing, the
  *                  three-way match, payout statements with the margin gate)
- *   construction — Yates portal (bid tab with CSI codes, WIP with EAC,
+ *   construction — construction portal (bid tab with CSI codes, WIP with EAC,
  *                  G702 pay apps, trades standard-vs-actual)
  *   legal        — lawfirm portal (intake with conflict hits, prebill audit,
  *                  AFA economics, capacity by practice group)
@@ -36,14 +36,14 @@ export const BPOS_TABS: Record<string, TabPanel> = {
       meta: "186 carrier invoices this week · 74% released untouched",
       cols: ["Invoice", "Carrier", "Channel", "Billed", "Rate con", "Δ", "Docs", "Reason"],
       rows: [
-        ["INV-88214", "Cordova Freight", "Email", "$2,610.00", "$2,410.00", "+$200.00", "3 of 4", "Billed over rate con"],
-        ["INV-88201", "Bergstrom Trucking", "EDI 210", "$1,184.00", "$1,184.00", "$0.00", "4 of 4", "Auto-approved"],
-        ["INV-88197", "Willow Creek Carriers", "Carrier portal", "$942.00", "$942.00", "$0.00", "3 of 4", "Waiting on the POD"],
-        ["INV-88190", "Sawtooth Express", "Factoring co.", "$1,588.00", "$1,588.00", "$0.00", "4 of 4", "Possible duplicate"],
-        ["INV-88186", "Delgado Freight Lines", "Email", "$1,326.00", "$1,210.00", "+$116.00", "4 of 4", "Unapproved accessorial"],
-        ["INV-88180", "Redstone Motor Freight", "EDI 210", "$2,264.00", "$2,264.00", "$0.00", "4 of 4", "Auto-approved"],
-        ["INV-88171", "Copper Basin Hauling", "Email", "$886.00", "$886.00", "$0.00", "2 of 4", "Remit-to mismatch"],
-        ["INV-88164", "Novara Carriers", "Carrier portal", "$1,020.00", "$1,020.00", "$0.00", "4 of 4", "Auto-approved"],
+        ["INV-0001", "Carrier B", "Email", "$2,610.00", "$2,410.00", "+$200.00", "3 of 4", "Billed over rate con"],
+        ["INV-0002", "Bergstrom Trucking", "EDI 210", "$1,184.00", "$1,184.00", "$0.00", "4 of 4", "Auto-approved"],
+        ["INV-0003", "Willow Creek Carriers", "Carrier portal", "$942.00", "$942.00", "$0.00", "3 of 4", "Waiting on the POD"],
+        ["INV-0004", "Sawtooth Express", "Factoring co.", "$1,588.00", "$1,588.00", "$0.00", "4 of 4", "Possible duplicate"],
+        ["INV-0005", "Delgado Freight Lines", "Email", "$1,326.00", "$1,210.00", "+$116.00", "4 of 4", "Unapproved accessorial"],
+        ["INV-0006", "Redstone Motor Freight", "EDI 210", "$2,264.00", "$2,264.00", "$0.00", "4 of 4", "Auto-approved"],
+        ["INV-0007", "Copper Basin Hauling", "Email", "$886.00", "$886.00", "$0.00", "2 of 4", "Remit-to mismatch"],
+        ["INV-0008", "Novara Carriers", "Carrier portal", "$1,020.00", "$1,020.00", "$0.00", "4 of 4", "Auto-approved"],
       ],
     },
   },
@@ -54,14 +54,14 @@ export const BPOS_TABS: Record<string, TabPanel> = {
       meta: "226 loads billed themselves this week · ageing against terms",
       cols: ["Invoice", "Customer", "Load", "Amount", "Channel", "Terms", "Age", "Status"],
       rows: [
-        ["AR-40311", "Ridgeway Foods", "RJS-408122", "$1,184.00", "EDI", "Net 30", "2d", "Sent"],
-        ["AR-40308", "Halcyon Building Products", "RJS-408140", "$2,742.00", "Portal", "Net 45", "4d", "Sent"],
-        ["AR-40297", "Verity Paper Mills", "RJS-408155", "$886.00", "Email", "Net 30", "9d", "Sent"],
-        ["AR-40286", "Northgate Beverage", "RJS-408101", "$1,912.00", "EDI", "Net 30", "31d", "1 day past terms"],
-        ["AR-40271", "Sable Chemical", "RJS-408088", "$2,140.00", "Portal", "Net 60", "18d", "Sent"],
-        ["AR-40266", "Pinnacle Grain Co.", "RJS-408072", "$1,455.00", "Email", "Net 30", "44d", "Second notice"],
-        ["AR-40252", "Marlowe Home Goods", "RJS-408069", "$1,020.00", "EDI", "Net 30", "6d", "Sent"],
-        ["AR-40247", "Cascade Nutrition", "RJS-408051", "$2,388.00", "Portal", "Net 45", "12d", "Sent"],
+        ["AR-40311", "Ridgeway Foods", "LOAD-0001", "$1,184.00", "EDI", "Net 30", "2d", "Sent"],
+        ["AR-40308", "Halcyon Building Products", "LOAD-0002", "$2,742.00", "Portal", "Net 45", "4d", "Sent"],
+        ["AR-40297", "Verity Paper Mills", "LOAD-0003", "$886.00", "Email", "Net 30", "9d", "Sent"],
+        ["AR-40286", "Northgate Beverage", "LOAD-0009", "$1,912.00", "EDI", "Net 30", "31d", "1 day past terms"],
+        ["AR-40271", "Sable Chemical", "LOAD-0010", "$2,140.00", "Portal", "Net 60", "18d", "Sent"],
+        ["AR-40266", "Pinnacle Grain Co.", "LOAD-0011", "$1,455.00", "Email", "Net 30", "44d", "Second notice"],
+        ["AR-40252", "Marlowe Home Goods", "LOAD-0012", "$1,020.00", "EDI", "Net 30", "6d", "Sent"],
+        ["AR-40247", "Cascade Nutrition", "LOAD-0013", "$2,388.00", "Portal", "Net 45", "12d", "Sent"],
       ],
     },
   },
@@ -72,14 +72,14 @@ export const BPOS_TABS: Record<string, TabPanel> = {
       meta: "Rate con · carrier invoice · shipper invoice, per load",
       cols: ["Load", "Rate con", "Carrier inv", "Shipper inv", "GP", "Margin", "Status"],
       rows: [
-        ["RJS-408122", "$960.00", "$960.00", "$1,184.00", "$224.00", "18.9%", "Matched"],
-        ["RJS-408140", "$2,410.00", "$2,410.00", "$2,742.00", "$332.00", "12.1%", "Matched"],
-        ["RJS-408155", "$720.00", "$720.00", "$886.00", "$166.00", "18.7%", "Matched"],
-        ["RJS-408161", "$838.00", "$954.00", "$942.00", "($12.00)", "−1.3%", "Carrier over — disputed"],
-        ["RJS-408177", "$860.00", "$860.00", "$1,020.00", "$160.00", "15.7%", "Matched"],
-        ["RJS-408190", "$1,412.00", "$1,612.00", "$1,588.00", "($24.00)", "−1.5%", "Rate variance open"],
-        ["RJS-408204", "$1,910.00", "$1,910.00", "$2,264.00", "$354.00", "15.6%", "Matched"],
-        ["RJS-408218", "$998.00", "$998.00", "$1,104.00", "$106.00", "9.6%", "Margin flag"],
+        ["LOAD-0001", "$960.00", "$960.00", "$1,184.00", "$224.00", "18.9%", "Matched"],
+        ["LOAD-0002", "$2,410.00", "$2,410.00", "$2,742.00", "$332.00", "12.1%", "Matched"],
+        ["LOAD-0003", "$720.00", "$720.00", "$886.00", "$166.00", "18.7%", "Matched"],
+        ["LOAD-0004", "$838.00", "$954.00", "$942.00", "($12.00)", "−1.3%", "Carrier over — disputed"],
+        ["LOAD-0005", "$860.00", "$860.00", "$1,020.00", "$160.00", "15.7%", "Matched"],
+        ["LOAD-0006", "$1,412.00", "$1,612.00", "$1,588.00", "($24.00)", "−1.5%", "Rate variance open"],
+        ["LOAD-0007", "$1,910.00", "$1,910.00", "$2,264.00", "$354.00", "15.6%", "Matched"],
+        ["LOAD-0008", "$998.00", "$998.00", "$1,104.00", "$106.00", "9.6%", "Margin flag"],
       ],
     },
   },
@@ -102,7 +102,7 @@ export const BPOS_TABS: Record<string, TabPanel> = {
     },
   },
 
-  /* ── construction · Yates ───────────────────────────────────────────── */
+  /* ── construction ───────────────────────────────────────────────────── */
 
   "construction.Bids": {
     grid: {
