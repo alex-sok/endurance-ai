@@ -109,6 +109,23 @@ function openLinkedIndustry(){
 openLinkedIndustry();
 addEventListener('hashchange',openLinkedIndustry);
 
+// Named details close the previous example before opening the next one.
+// Keep the selected summary in view if that collapse pulls it under the nav.
+document.querySelector('.sectors-list')?.addEventListener('click', event => {
+  const summary = event.target.closest('summary');
+  if (!summary) return;
+  const example = summary.parentElement;
+  requestAnimationFrame(() => {
+    if (!example.open) return;
+    const {top, bottom} = summary.getBoundingClientRect();
+    if (top < mast.getBoundingClientRect().bottom) {
+      example.scrollIntoView({block:'start', behavior:'instant'});
+    } else if (bottom > innerHeight - 120) {
+      example.scrollIntoView({block:'start'});
+    }
+  });
+});
+
 const index = document.querySelector('.guide-index');
 if (index) {
   const chapters = [...index.querySelectorAll('a')].map(link=>[link,document.getElementById(link.hash.slice(1))]).filter(pair=>pair[1]);

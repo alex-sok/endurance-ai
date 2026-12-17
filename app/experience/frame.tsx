@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
 import type { ReactNode } from "react";
 import Script from "next/script";
+import { PageMotion } from "./page-motion";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 
 const primary = [
@@ -33,8 +34,8 @@ const pageStyles: Record<string, string[]> = {
 };
 
 export function Frame({ current, children }: { current: string; children: ReactNode }) {
-  return <div className="endurance-site" id="top">
-    {["brand", "store", "sales", "landing", "records", "experience", ...(pageStyles[current] ?? [])].map(sheet =>
+  return <PageMotion>
+    {["brand", "store", "sales", "landing", "records", "experience", ...(pageStyles[current] ?? []), ...(current === "/" ? [] : ["page-motion"])].map(sheet =>
       <link rel="stylesheet" key={sheet} href={`/assets/${sheet}.css`} precedence="endurance" />)}
     <a className="skip" href="#main">Skip to content</a>
     <header className="masthead">
@@ -86,7 +87,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
       <div id="modal-content"/>
     </dialog>
     <Script src="/assets/landing.js" type="module" strategy="afterInteractive" />
-  </div>;
+  </PageMotion>;
 }
 
 export function EndSection({title = "Start with one workflow.", signup = false}:{title?:string; signup?:boolean}) {

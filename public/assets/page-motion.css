@@ -1,0 +1,161 @@
+/* The sample record stays useful with scripting or motion turned off. */
+.case-record {--gutter:clamp(1rem,2.5vw,1.55rem)}
+.case-record .screen-bar {padding-inline:var(--gutter)}
+.case-record .screen-bar > svg {flex:none}
+.case-record dl {margin:.48rem var(--gutter) 0}
+.case-record dl > div {
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:.72rem 0;border-bottom:1px solid var(--line);
+  color:var(--muted);font-size:.91rem;letter-spacing:-.01em;
+}
+.case-record dd {color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.case-record p {display:flex;gap:.65rem;margin:1.15rem var(--gutter);font-size:.97rem}
+.case-record p svg {flex:none;margin-top:.22rem;color:var(--muted)}
+.case-record .quiet {margin:0 var(--gutter) var(--gutter)}
+.endurance-site .case-record:focus-within {border-color:#ffffff42}
+.endurance-site .guide-index a[aria-current] {color:var(--ink)}
+.endurance-site .bp-tile-value,.metrics dd,.ledger dd {font-variant-numeric:tabular-nums}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .endurance-site {
+    --settle:cubic-bezier(.2,.68,.25,1);
+    --draw:cubic-bezier(.32,.05,.19,1);
+  }
+
+  @keyframes arrive {from {opacity:.56;translate:0 6px}}
+  @keyframes assemble {from {opacity:.5;translate:0 4px}}
+  @keyframes clarify {from {opacity:.48}}
+  @keyframes extend {from {scale:0 1}}
+  @keyframes plot {from {scale:1 .04}}
+  @keyframes track {from {clip-path:inset(-5% 100% -5% -5%)} to {clip-path:inset(-5%)}}
+  @keyframes connect {from {stroke-dashoffset:var(--direction,1)} to {stroke-dashoffset:0}}
+
+  /* The header, actions and sticky index hold their positions. */
+  :is(.guide-intro,.about-hero) > .model, .study-pair .model, .desk-browser .sectors .model {
+    animation:arrive .76s var(--settle) var(--beat,0ms) backwards;
+  }
+  .study-pair a + a, .desk-browser .sectors button:nth-child(2) {--beat:65ms}
+  .desk-browser .sectors button:nth-child(3) {--beat:125ms}
+  .desk-browser .sectors button:nth-child(4) {--beat:185ms}
+  :is(.directory-intro,.guide-intro,.about-hero,.plan-intro) :is(.lead,.about-intro,h1+p),
+  .fo-hero > h1+p {animation:arrive .55s var(--settle) backwards}
+  .plan-grid section > :is(strong,small), .industry-console .bpos-wire,
+  .about-at-a-glance dd, .values-index a {animation:clarify .55s ease-out var(--beat,0ms) backwards}
+
+  /* Only below-fold material is armed. All content is visible by default. */
+  main [data-arrival="waiting"]:where(:not(.fo-board)) {opacity:.56}
+  main [data-arrival="shown"]:where(:not(.fo-board)) {animation:arrive .58s var(--settle) var(--beat,0ms) backwards}
+  main :is(tr,.bp-svg,.bp-bars > li,.sectors-list summary,.bp-role-tabs)[data-arrival="shown"] {
+    animation-name:clarify;
+  }
+  @media (min-width:761px) {
+    :is(.metrics,.bp-tiles,.bp-steps,.bp-path,.bp-arch,.bp-deploy,.demo-links,.plan-grid,
+        .about-at-a-glance,.fo-pair) > :nth-child(2) {--beat:75ms}
+    :is(.metrics,.bp-tiles,.bp-steps,.bp-path,.bp-arch,.bp-deploy,.demo-links,.plan-grid,
+        .about-at-a-glance) > :nth-child(3) {--beat:150ms}
+    .bp-arch > :last-child {--beat:255ms}
+    :is(.bp-tiles,.bp-path,.bp-steps) > :nth-child(n+4) {--beat:220ms}
+    .bp-path > :nth-child(5) {--beat:280ms}
+    .bp-path > :nth-child(6) {--beat:340ms}
+  }
+
+  /* Chapters and workspaces change in place. The underline grows from
+     the selected item, even when the index scrolls independently. */
+  .endurance-site .guide-index a, .pay-steps button, .desk-browser .sectors button {
+    position:relative;transition:color .22s,background-color .26s;
+  }
+  .endurance-site .guide-index a[aria-current], .pay-steps [aria-pressed=true] {border-bottom-color:transparent}
+  .endurance-site .desk-browser .sectors button[aria-pressed=true] {box-shadow:none}
+  .guide-index a::after,.pay-steps button::after,.desk-browser .sectors button::after {
+    content:"";position:absolute;inset:auto 0 0;height:1px;pointer-events:none;
+    background:#dadbe0;opacity:0;scale:.5 1;
+    transition:scale .36s var(--settle),opacity .2s ease-out;
+  }
+  .guide-index a[aria-current]::after,.pay-steps [aria-pressed=true]::after,
+  .desk-browser .sectors [aria-pressed=true]::after {opacity:1;scale:1}
+  .sectors-list summary, .flow-controls button, .desk-browser .sectors strong,
+  .sectors-list summary svg,.demo-links a {transition:background-color .24s,color .24s}
+  .sectors-list summary::after {transition:rotate .38s var(--settle)}
+  .sectors-list details[open] summary::after {rotate:180deg}
+  .demo-links strong::after {transition:translate .36s var(--settle)}
+  .demo-links a:is(:hover,:focus-visible) strong::after {translate:2px -2px}
+
+  /* Selecting another example starts a quick, local transition. No button
+     is animated and nothing waits for a previous transition to finish. */
+  .sectors-list details[open] .sector-detail > div:first-child,
+  .start-desk:not([hidden]) > div:first-child, .faq details[open] > p, .fo-specs details[open] > p,
+  .pay-review [data-panel]:not([hidden]) > h3, .flow-screen .sample-content > :is(h3,p),
+  .bp-role-tabs [role="tabpanel"]:not([hidden]) {animation:arrive .34s var(--settle) backwards}
+  .case-record dl > div, :is(.pay-review,.flow-screen:not([data-arrival="waiting"])) dl > div {
+    animation:assemble .36s var(--settle) var(--row,55ms) backwards;
+  }
+  .case-record p {animation:arrive .42s var(--settle) .17s backwards}
+  .case-record .screen-bar svg {animation:clarify .4s ease-out}
+  :is(.case-record,.pay-review,.flow-screen,.ledger-case) dl > div:nth-child(2) {--row:115ms}
+  :is(.pay-review,.flow-screen,.ledger-case) dl > div:nth-child(3) {--row:175ms}
+
+  /* Walk from sources to Brain OS to destinations. In narrow layouts the
+     three columns enter independently, each with its own short sequence. */
+  :is(.bp-core,.bp-arch-col,.flow-controls)[data-arrival="shown"] :is(.bp-loop li,.bp-node,button svg),
+  .freight-screen[data-arrival="shown"] .mini-table > div:not(:first-child),
+  .ledger-case .sample[data-arrival="shown"] dl > div, .fo-invoices[data-arrival="shown"] tbody tr {
+    animation:assemble .44s var(--settle) calc(var(--beat,0ms) + var(--row,70ms)) backwards;
+  }
+  .bp-node ~ .bp-node {--row:175ms}
+  :is(.bp-loop,.flow-controls,.mini-table,.fo-invoices tbody) > :nth-child(2) {--row:120ms}
+  :is(.bp-loop,.flow-controls,.mini-table,.fo-invoices tbody) > :nth-child(3) {--row:185ms}
+  :is(.bp-loop,.flow-controls,.mini-table,.fo-invoices tbody) > :nth-child(4) {--row:250ms}
+  :is(.bp-loop,.fo-invoices tbody) > :nth-child(n+5) {--row:315ms}
+  .bp-path li[data-arrival="shown"]::before {animation:extend .36s var(--settle) var(--beat,0ms) backwards;transform-origin:left}
+  .bp-svg[data-arrival="shown"] .bp-spoke line {
+    stroke-dasharray:1;animation:connect .55s var(--draw) var(--plot-delay) backwards;
+  }
+  .bp-spoke line[marker-start]:not([marker-end]) {--direction:-1}
+  .bp-svg[data-arrival="shown"] .bp-spoke :is(rect,text),
+  .bp-svg[data-arrival="shown"] .bp-milestone {
+    animation:clarify .38s ease-out calc(125ms + var(--plot-delay)) backwards;
+  }
+
+  /* Leave scales, grid lines and every printed value in their final positions.
+     Reveal the marks from their baseline without interpolating the data. */
+  .bp-svg[data-arrival="shown"] .bp-column path, .fo-overview[data-arrival="shown"] .fo-bars i {
+    transform-box:fill-box;transform-origin:bottom;
+    animation:plot .68s var(--settle) var(--plot-delay,105ms) backwards;
+  }
+  .bp-svg[data-arrival="shown"] .bp-column .bp-value,
+  .bp-bars li[data-arrival="shown"] .bp-bar-value {
+    animation:clarify .4s ease-out calc(240ms + var(--plot-delay,0ms)) backwards;
+  }
+  .bp-bars li[data-arrival="shown"] .bp-fill, .bp-stack[data-arrival="shown"],
+  .bp-svg[data-arrival="shown"] .bp-schedule, .fo-payments[data-arrival="shown"] .fo-points,
+  .fo-board[data-arrival="shown"] .fo-graph path[fill], .industry-console .bpos-fill {
+    transform-box:fill-box;
+    animation:track .72s var(--draw) var(--plot-delay,65ms) backwards;
+  }
+  .bp-bars li:nth-child(2), .fo-bars i:nth-child(2) {--plot-delay:120ms}
+  .bp-bars li:nth-child(3), .fo-bars i:nth-child(3) {--plot-delay:170ms}
+  .bp-bars li:nth-child(n+4), .fo-bars i:nth-child(n+4) {--plot-delay:220ms}
+  .fo-payments[data-arrival="shown"] .fo-hint {animation:assemble .44s var(--settle) .54s backwards}
+  /* The bill columns already use a flipped SVG coordinate system. Keep
+     their transforms and the dashboard mask fixed as the stacks appear. */
+  .fo-board[data-arrival="shown"] .fo-tiles g[transform] rect {
+    animation:clarify .48s ease-out var(--row,60ms) backwards;
+  }
+  .fo-tiles g[transform]:nth-last-child(4) {--row:115ms}
+  .fo-tiles g[transform]:nth-last-child(3) {--row:170ms}
+  .fo-tiles g[transform]:nth-last-child(2) {--row:225ms}
+  .fo-tiles g[transform]:last-child {--row:280ms}
+  .fo-permissions[data-arrival="shown"] .lucide-check path {
+    stroke-dasharray:26;animation:tick .4s ease-out .24s backwards;
+  }
+  @keyframes tick {from {stroke-dashoffset:26}}
+  .industry-console .bpos-bcard {animation:arrive .38s var(--settle) var(--beat,0ms) backwards}
+  .industry-console .bpos-bcard:nth-child(2) {--beat:45ms}
+  .industry-console .bpos-bcard:nth-child(3) {--beat:90ms}
+  .industry-console .bpos-bcard:nth-child(n+4) {--beat:135ms}
+  .bp-tile[data-arrival="shown"] .bp-tile-value, .metrics [data-arrival="shown"] dd:first-of-type,
+  .ledger [data-arrival="shown"] > dd, .about-section-body [data-arrival="shown"] .about-proof-number,
+  .fo-board[data-arrival="shown"] .fo-amount, .ledger-case .sample[data-arrival="shown"] h3 {
+    animation:assemble .48s var(--settle) calc(var(--beat,0ms) + 110ms) backwards;
+  }
+}

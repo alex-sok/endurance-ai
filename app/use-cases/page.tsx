@@ -1,19 +1,64 @@
 import { Frame, EndSection } from "../experience/frame";
 import { industries } from "../landing/industries";
-import { Boxes, Building2, CarFront, DraftingCompass, Factory, Flag, HardHat, Truck, Wrench, Zap } from "lucide-react";
+import { CornerDownRight, Building2, CarFront, DraftingCompass, Factory, Flag, HardHat, Truck, Wrench, Zap } from "lucide-react";
 
 export const metadata = {title:"Brain OS use cases — Endurance AI Labs", description:"Explore everyday decisions across nine industries, with working examples from the Brain OS App Store.",alternates:{canonical:"https://endurancelabs.ai/use-cases"}};
 
 const cases = {
-  logistics: [Truck, "Can we bill this delivery?", "The delivery is signed. The $200 unloading fee still needs a receipt.", "Shipper Billing", "billing"],
-  construction: [HardHat, "Are we billing enough?", "The project is 68% complete. The crew has earned $102,000, but the team has billed $90,000.", "WIP Schedules", "cn-wip-close"],
-  manufacturing: [Factory, "Did the entire order arrive?", "The invoice lists 500 castings. Receiving recorded 480. Verify the difference before paying.", "Supplier Invoice Match", "supplier-match"],
-  "real-estate": [Building2, "Which opportunities fit the fund?", "Fourteen emails describe twelve deals. Seven fit the mandate. One needs more information.", "Broker Intake to IC Memo", "re-deal-screen-underwrite-ic"],
-  "auto-dealerships": [CarFront, "Which claims need follow-up?", "Claim 274 needs the technician’s notes. A second claim shows an $80 shortfall.", "Warranty Recovery", "ad-warranty"],
-  "architecture-firms": [DraftingCompass, "What belongs in this proposal?", "The library brief calls for three civic projects and two staff résumés in twelve pages.", "RFP & RFQ Response Builder", "rfp"],
-  "golf-courses": [Flag, "Can we fill the empty tee time?", "A Saturday foursome canceled. Two groups on the waiting list requested that time.", "Tee Sheet Recovery", "tee-sheet"],
-  energy: [Zap, "Can the crew close this inspection?", "Site 17 still needs two completion photos and the supervisor’s signature.", "Inspection Closeout", "inspection"],
-  facilities: [Wrench, "Are these separate work orders?", "Three occupants reported the same leak in the lobby. Route one job to maintenance.", "Work Order Triage", "triage"],
+  logistics: {
+    Icon: Truck, question: "Can we bill this delivery?",
+    label: "Shipper Billing", app: "billing",
+    rows: [["Proof of delivery", "Signed"], ["Unloading fee", "$200"]],
+    answer: "Get the unloading receipt before billing.",
+  },
+  construction: {
+    Icon: HardHat, question: "Are we billing enough?",
+    label: "WIP Schedules", app: "cn-wip-close",
+    rows: [["Earned at 68% complete", "$102,000"], ["Billed to date", "$90,000"]],
+    answer: "The crew has earned $12,000 more than the team has billed.",
+  },
+  manufacturing: {
+    Icon: Factory, question: "Did the entire order arrive?",
+    label: "Supplier Invoice Match", app: "supplier-match",
+    rows: [["Supplier invoice", "500 castings"], ["Receiving log", "480 castings"]],
+    answer: "Verify the 20 missing castings before paying.",
+  },
+  "real-estate": {
+    Icon: Building2, question: "Which opportunities fit the fund?",
+    label: "Broker Intake to IC Memo", app: "re-deal-screen-underwrite-ic",
+    rows: [["Broker inbox", "14 emails"], ["Unique deals", "12"]],
+    answer: "Seven fit the mandate. One needs more information.",
+  },
+  "auto-dealerships": {
+    Icon: CarFront, question: "Which claims need follow-up?",
+    label: "Warranty Recovery", app: "ad-warranty",
+    rows: [["Claim 274", "Missing notes"], ["Second claim", "$80 short"]],
+    answer: "Request the technician’s notes and check the payment gap.",
+  },
+  "architecture-firms": {
+    Icon: DraftingCompass, question: "What belongs in this proposal?",
+    label: "RFP & RFQ Response Builder", app: "rfp",
+    rows: [["Civic projects", "3"], ["Staff résumés", "2"]],
+    answer: "Keep the library proposal within twelve pages.",
+  },
+  "golf-courses": {
+    Icon: Flag, question: "Can we fill the empty tee time?",
+    label: "Tee Sheet Recovery", app: "tee-sheet",
+    rows: [["Saturday cancellation", "4 spots"], ["Waitlist matches", "2 groups"]],
+    answer: "Offer the time to the first group on the waiting list.",
+  },
+  energy: {
+    Icon: Zap, question: "Can the crew close this inspection?",
+    label: "Inspection Closeout", app: "inspection",
+    rows: [["Completion photos", "2 missing"], ["Supervisor signature", "Pending"]],
+    answer: "Keep the inspection at Site 17 open until both arrive.",
+  },
+  facilities: {
+    Icon: Wrench, question: "Are these separate work orders?",
+    label: "Work Order Triage", app: "triage",
+    rows: [["Lobby leak", "3 reports"], ["Maintenance jobs", "1"]],
+    answer: "Route one work order to maintenance and link all three reports.",
+  },
 } as const;
 
 export default function UseCases(){
@@ -27,15 +72,20 @@ export default function UseCases(){
         {Object.keys(cases).map(key=>{
           const id=key as keyof typeof cases;
           const item=industries.find(i=>i.id===id)!;
-          const [Icon,question,answer,label,app]=cases[id];
+          const {Icon,question,answer,label,app,rows}=cases[id];
           return <details key={id} id={id} name="sector" open={id==="logistics"}>
             <summary><span><Icon size={19} strokeWidth={1.55}/>{item.label}</span><span>{question}</span></summary>
             <div className="sector-detail">
               <div><h2>{item.title}</h2><p className="lead">{item.copy}</p>
                 <p className="source-line">{item.examples.join(" · ")}</p>
               </div>
-              <div className="mini-result"><div className="screen-bar"><Boxes size={16}/>{label}<span>Sample</span></div>
-                <p>{answer}</p><button data-app={app} className="quiet">Explore workflow</button>
+              <div className="mini-result case-record">
+                <div className="screen-bar"><Icon size={16} aria-hidden="true"/>{label}<span>Sample</span></div>
+                <dl>{rows.map(([field, value]) =>
+                  <div key={field}><dt>{field}</dt><dd>{value}</dd></div>
+                )}</dl>
+                <p><CornerDownRight size={16} aria-hidden="true"/>{answer}</p>
+                <button data-app={app} className="quiet">Explore workflow</button>
               </div>
             </div>
           </details>;

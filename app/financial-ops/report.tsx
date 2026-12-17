@@ -54,23 +54,25 @@ export function PaymentHistory() {
         {Array.from({ length: 10 }, (_, i) => (
           <path key={i} d={`M${43 + i * 36} 25 V171`} stroke="#ffffff11" strokeDasharray="3 4" />
         ))}
-        {Array.from({ length: 142 }, (_, i) => {
-          const x = 43 + (i % 10) * 36 + Math.sin(i * 43) * 12;
-          const y =
-            164 - Math.pow((Math.cos(i * 1.87) + 1) / 2, 2) * 47 - (i % 23 === 0 ? 65 : 0) - 7 * Math.cos(i * 4.1);
-          return (
-            <circle
-              key={i}
-              cx={x.toFixed(1)}
-              cy={y.toFixed(1)}
-              r={2.6}
-              fill={palette[i % 7]}
-              opacity={0.52 + (i % 4) * 0.12}
-            />
-          );
-        })}
-        <circle cx="366" cy="96" r="4" fill="#f19368" stroke="#101114" />
-        <path d="M366 97l5 18 3-7 7-2Z" fill="#101114" stroke="white" strokeWidth="1.3" />
+        <g className="fo-points">
+          {Array.from({ length: 142 }, (_, i) => {
+            const x = 43 + (i % 10) * 36 + Math.sin(i * 43) * 12;
+            const y =
+              164 - Math.pow((Math.cos(i * 1.87) + 1) / 2, 2) * 47 - (i % 23 === 0 ? 65 : 0) - 7 * Math.cos(i * 4.1);
+            return (
+              <circle
+                key={i}
+                cx={x.toFixed(1)}
+                cy={y.toFixed(1)}
+                r={2.6}
+                fill={palette[i % 7]}
+                opacity={0.52 + (i % 4) * 0.12}
+              />
+            );
+          })}
+          <circle cx="366" cy="96" r="4" fill="#f19368" stroke="#101114" />
+          <path d="M366 97l5 18 3-7 7-2Z" fill="#101114" stroke="white" strokeWidth="1.3" />
+        </g>
       </svg>
       <div className="fo-hint">
         Invoice 901 <span>$4,600</span>
