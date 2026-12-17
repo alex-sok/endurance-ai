@@ -11,12 +11,12 @@ export function Architecture() {
         <div className="bp-arch-col">
           <p className="bp-arch-label">KNOWLEDGE, COMPILED</p>
           <div className="bp-node">
-            <h4><BookOpen size={17} aria-hidden="true" />What the business already produces</h4>
+            <h3><BookOpen size={17} aria-hidden="true" />What the business already produces</h3>
             <ul><li>Process write ups and procedures</li><li>Email and chat threads</li><li>Customer rulebooks</li><li>Rules taught in chat</li></ul>
           </div>
           <p className="bp-arch-label">LIVE SYSTEMS, THROUGH TOOLS</p>
           <div className="bp-node">
-            <h4><Database size={17} aria-hidden="true" />Read live. Written as drafts.</h4>
+            <h3><Database size={17} aria-hidden="true" />Read live. Written as drafts.</h3>
             <ul><li>The system of record, read and write</li><li>Company mailbox</li><li>Driver text number</li><li>Load board, carrier vetting</li></ul>
           </div>
         </div>
@@ -34,21 +34,21 @@ export function Architecture() {
         <div className="bp-arch-col">
           <p className="bp-arch-label">WHERE PEOPLE ARE</p>
           <div className="bp-node is-out">
-            <h4><MessageSquare size={17} aria-hidden="true" />No new app, no new login</h4>
+            <h3><MessageSquare size={17} aria-hidden="true" />No new app, no new login</h3>
             <ul><li>Teams direct messages and group chats</li><li>Email, from its own mailbox</li><li>Text messages, from its own number</li><li>A load board screen, per load screens, a public tracking link</li></ul>
           </div>
           <p className="bp-arch-label">WHO</p>
           <div className="bp-node is-out">
-            <h4><Users size={17} aria-hidden="true" />Every desk, at its tier</h4>
+            <h3><Users size={17} aria-hidden="true" />Every desk, at its tier</h3>
             <ul><li>Dispatch and load management</li><li>Carrier sales</li><li>Billing and finance</li><li>Leadership</li></ul>
           </div>
         </div>
       </div>
       <div className="bp-guard">
         <p className="bp-arch-label">THE GUARD, IN THE TOOL LAYER</p>
-        <div className="bp-node"><h4><ShieldCheck size={17} aria-hidden="true" />Access tier</h4><ul><li>Money tools and pages absent from a dispatch session, not hidden</li></ul></div>
-        <div className="bp-node"><h4><Workflow size={17} aria-hidden="true" />Draft, then confirm</h4><ul><li>The first call previews. Only a second call writes.</li></ul></div>
-        <div className="bp-node"><h4><Pause size={17} aria-hidden="true" />Pause switch</h4><ul><li>One phrase stops every write. Fails closed if unreadable.</li></ul></div>
+        <div className="bp-node"><h3><ShieldCheck size={17} aria-hidden="true" />Access tier</h3><ul><li>Money tools and pages absent from a dispatch session, not hidden</li></ul></div>
+        <div className="bp-node"><h3><Workflow size={17} aria-hidden="true" />Draft, then confirm</h3><ul><li>The first call previews. Only a second call writes.</li></ul></div>
+        <div className="bp-node"><h3><Pause size={17} aria-hidden="true" />Pause switch</h3><ul><li>One phrase stops every write. Fails closed if unreadable.</li></ul></div>
       </div>
     </figure>
   );
@@ -61,7 +61,7 @@ export function WritePath({ steps, brake }: { steps: { n: string; title: string;
         {steps.map(s => (
           <li key={s.n} className={s.write ? 'is-write' : undefined}>
             <p className="bp-step-n">{s.n}</p>
-            <h4>{s.title}</h4>
+            <h3>{s.title}</h3>
             <p>{s.body}</p>
           </li>
         ))}
@@ -137,7 +137,7 @@ export function DeployDiagram({ columns }: { columns: { label: string; core?: bo
           <p className="bp-arch-label">{col.label}</p>
           {col.nodes.map(n => (
             <div className={`bp-node${col.core ? '' : ' is-out'}`} key={n.title}>
-              <h4>{n.title}</h4>
+              <h3>{n.title}</h3>
               <ul><li>{n.body}</li></ul>
             </div>
           ))}

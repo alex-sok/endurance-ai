@@ -90,6 +90,7 @@ export async function PATCH(
     if (new_password.trim() !== new_password || new_password.length<12 || Buffer.byteLength(new_password)>72) return Response.json({error:"Invalid access code length"},{status:400});
     updates.password_hash = await bcrypt.hash(new_password, 12);
     updates.password_hint = null;
+    updates.enroll_until = new Date(Date.now()+86_400_000).toISOString();
   }
 
   if (updates.is_published && !portal.password_hash && !updates.password_hash) {

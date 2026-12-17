@@ -117,6 +117,7 @@ export async function POST(request: Request) {
       accent_color: accent_color?.trim() || "#7c3aed",
       is_published: true,
       password_hash: passwordHash,
+      enroll_until: new Date(Date.now()+86_400_000).toISOString(),
       config: { notion_pages: notionPageId ? [notionPageId] : [] },
     })
     .select("id")
@@ -188,7 +189,7 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
-    portal_url: `${process.env.NEXT_PUBLIC_SITE_URL}/mission/${slug}`,
+    portal_url: `${new URL(request.url).origin}/mission/${slug}`,
     slug,
     sync: syncResult,
   });

@@ -2,6 +2,7 @@ import { createHash, createCipheriv, createDecipheriv, randomBytes } from "node:
 import { z } from "zod";
 import { createHmac } from "node:crypto";
 import { sql } from "drizzle-orm";
+import { nonProduction } from "@/lib/security-store";
 import { runRouting } from "@/lib/routing-db";
 import { rateLimit } from "@/lib/rate-limit";
 import { publicPages } from "@/lib/seo";
@@ -62,6 +63,7 @@ export function sameSite(request: Request) {
 }
 
 function secret() {
+  if (nonProduction && process.env.VERCEL_TARGET_ENV !== "staging") throw new Error("CRM disabled in previews");
   const key = process.env.ENDURANCE_CRM_KEY;
   if (!key) throw new Error("Missing website CRM key");
   return key;

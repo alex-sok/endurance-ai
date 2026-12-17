@@ -1,11 +1,10 @@
-import { signedEvent } from "@/lib/webhook";
-import { nonProduction } from "@/lib/security-store";
+import { signedEvent, slackDestination } from "@/lib/webhook";
 
 export async function POST(request: Request) {
   const event = await signedEvent(request);
   if (!event) return new Response(null,{status:401});
   const record = event.record ?? event;
-  const url = nonProduction ? process.env.STAGING_SLACK_WEBHOOK : process.env.SLACK_WEBHOOK_URL;
+  const url = slackDestination();
   if (url && record.is_published === true) {
     try {
       const r = await fetch(url,{

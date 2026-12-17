@@ -132,31 +132,11 @@ create trigger portal_sections_updated_at
   for each row execute function set_updated_at();
 
 -- ── Row Level Security ────────────────────────────────────────────────────────
--- Portals: anyone can read published portals; only service role can write
+-- Service-side publication and access checks apply even during bootstrap.
 alter table portals enable row level security;
-create policy "Public can view published portals"
-  on portals for select
-  using (is_published = true);
-
 alter table portal_sections enable row level security;
-create policy "Public can view sections of published portals"
-  on portal_sections for select
-  using (
-    exists (
-      select 1 from portals p
-      where p.id = portal_id and p.is_published = true
-    )
-  );
-
 alter table portal_chunks enable row level security;
-create policy "Public can search chunks of published portals"
-  on portal_chunks for select
-  using (
-    exists (
-      select 1 from portals p
-      where p.id = portal_id and p.is_published = true
-    )
-  );
+revoke all on portals, portal_sections, portal_chunks from public, anon, authenticated;
 
 alter table portal_sessions enable row level security;
 create policy "Service role only for sessions"
@@ -203,3 +183,5 @@ language sql stable as $$
   order by c.embedding <=> query_embedding
   limit match_count;
 $$;
+revoke execute on function match_chunks(vector,uuid,integer,float) from public, anon, authenticated;
+grant execute on function match_chunks(vector,uuid,integer,float) to service_role;

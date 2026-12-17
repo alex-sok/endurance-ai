@@ -1,3 +1,4 @@
+import { slackDestination } from "@/lib/webhook";
 import { readJson } from "@/lib/http-security";
 import { after } from "next/server";
 import { z } from "zod";
@@ -103,8 +104,8 @@ Scoring criteria:
 }
 
 // Keep sales details in the CRM. Never relay raw contact data or chat history to Slack.
-function buildSlackMessage(payload: NotifyPayload, score: ScoreResult) {
-  return {text: "New website " + payload.type + ". Review in CRM. Score " + score.score, unfurl_links:false};
+function buildSlackMessage(payload: NotifyPayload, score?: ScoreResult) {
+  return {text: "New website " + payload.type + ". Review in CRM." + (score ? " Score " + score.score : ""), unfurl_links:false};
 }
 
 const notification = z.object({
@@ -154,13 +155,14 @@ export async function POST(request: Request) {
 // Keep the advisor's team notifications independent of scheduling.
 async function notifyTeam(payload: NotifyPayload) {
   if (nonProduction || !await rateLimit("scoring:daily",200,86_400_000)) return;
-  const webhookUrl = process.env.SLACK_WEBHOOK_URL;
+  const webhookUrl = slackDestination();
   const context = "Inquiry type " + payload.type;
-  const score = await scoreConversation(payload.messages, context);
+  const score = webhookUrl && process.env.WEBSITE_ADVISOR_SCORING === "enabled"
+    ? await scoreConversation(payload.messages, context) : undefined;
   if (webhookUrl) {
     try {
       const res = await fetch(webhookUrl, {
-        method:"POST", headers:{"Content-Type":"application/json"},
+        method:"POST", redirect:"error", headers:{"Content-Type":"application/json"},
         body:JSON.stringify(buildSlackMessage(payload, score)), signal:AbortSignal.timeout(5000),
       });
       if (!res.ok) console.error("[notify] Slack returned", res.status);

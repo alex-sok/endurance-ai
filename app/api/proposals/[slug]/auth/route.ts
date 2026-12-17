@@ -21,12 +21,12 @@ export async function POST(
   } catch {
     return new Response("Invalid request", { status: 400 });
   }
-  if (code.length < 8 || code.length > 100)
+  if (code.length < 8 || Buffer.byteLength(code) > 72)
     return new Response("Check your access code.", { status: 401 });
   const p = await findPublishedProposal(slug);
   if (!p || !(await bcrypt.compare(code, p.password_hash)))
     return new Response("Check your access code.", { status: 401 });
-  const cookie = `proposal_auth_${slug}=${await issueSession("proposal:" + slug, p.password_hash, 604800)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800${process.env.NODE_ENV === "production" ? "; Secure" : ""}`;
+  const cookie = `proposal_auth_${slug}=${await issueSession("proposal:" + slug, p.password_hash, 604800)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=604800${process.env.NODE_ENV === "production" ? "; Secure" : ""}`;
   return new Response("ok", {
     headers: { "Set-Cookie": cookie, "Cache-Control": "no-store" },
   });

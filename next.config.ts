@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 import { publicPages } from "./lib/seo";
+import { readFileSync } from "node:fs";
+import { staticScripts } from "./scripts/static-scripts.mjs";
 
 const securityHeaders = [
   // Prevent cross-origin clickjacking (same-origin framing allowed for the /brain demo shell)
@@ -75,12 +77,33 @@ const nextConfig: NextConfig = {
   // modules with file-system side effects that break when bundled
   serverExternalPackages: ["pdf-parse", "mammoth"],
   async headers() {
+    const demos = ["brain-console", "brain-demo", "brain-reel", "freight", "dealership",
+      "real-estate", "construction/index"];
+    const policies = demos.flatMap(name => {
+      const source = "/demos/" + name + ".html";
+      const html = readFileSync("public" + source,"utf8");
+      const policy = securityHeaders.find(h => h.key === "Content-Security-Policy")!.value;
+      const routes = [source];
+      if (name.startsWith("brain-")) routes.push("/brain/"+name.slice(6));
+      return routes.map(route=>({source:route,headers:[{key:"Content-Security-Policy",
+        value:policy.replace(/script-src [^;]+/,staticScripts(html))}]}));
+    });
     return [
       {
         source: "/(.*)",
         headers: process.env.VERCEL_ENV === "preview"
           ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
           : securityHeaders,
+      },
+      ...policies,
+      {
+        source: "/api/:path*",
+        headers: [
+          {key:"Content-Security-Policy", value:"default-src 'none'; base-uri 'none'; frame-ancestors 'none'"},
+          {key:"Cache-Control", value:"private, no-store"},
+          {key:"Referrer-Policy", value:"no-referrer"},
+          {key:"X-Robots-Tag", value:"noindex, nofollow"},
+        ],
       },
       ...(version ? [{
         source: "/assets/:asset*",

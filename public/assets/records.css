@@ -213,8 +213,8 @@
 .endurance-site .bp-arch-col{display:grid;gap:12px;align-content:start}
 .endurance-site .bp-arch-label{font-size:.8125rem;letter-spacing:.1em;font-weight:600;color:var(--muted);min-height:18px}
 .endurance-site .bp-node{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 18px}
-.endurance-site .bp-node h4{font-size:.9375rem;font-weight:600;line-height:1.45;letter-spacing:-.015em;color:var(--ink);display:flex;align-items:center;gap:10px}
-.endurance-site .bp-node h4 svg{color:var(--muted);flex-shrink:0}
+.endurance-site .bp-node h3{font-size:.9375rem;font-weight:600;line-height:1.45;letter-spacing:-.015em;color:var(--ink);display:flex;align-items:center;gap:10px}
+.endurance-site .bp-node h3 svg{color:var(--muted);flex-shrink:0}
 .endurance-site .bp-node ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
 .endurance-site .bp-node li{font-size:.8125rem;line-height:1.55;color:var(--muted);padding-left:12px;position:relative}
 .endurance-site .bp-node li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:#2a2c30}
@@ -237,7 +237,7 @@
 .endurance-site .bp-path li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 16px 20px;position:relative}
 .endurance-site .bp-path li+li::before{content:"";position:absolute;left:-12px;top:36px;width:12px;height:1px;background:#2a2c30}
 .endurance-site .bp-step-n{font-size:.8125rem;letter-spacing:.1em;color:var(--muted);font-weight:600}
-.endurance-site .bp-path h4{font-size:1rem;font-weight:600;color:var(--ink);margin-top:8px;letter-spacing:-.015em}
+.endurance-site .bp-path h3{font-size:1rem;font-weight:600;color:var(--ink);margin-top:8px;letter-spacing:-.015em}
 .endurance-site .bp-path p{font-size:.8125rem;line-height:1.6;color:var(--muted);margin-top:8px}
 .endurance-site .bp-path li.is-write{border-color:var(--line);background:#18191b}
 .endurance-site .bp-brake{display:flex;align-items:center;gap:12px;margin-top:32px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:.875rem;color:var(--ink);line-height:1.5}
@@ -253,7 +253,7 @@
 .endurance-site .bp-layer{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;padding:22px 24px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
 .endurance-site .bp-layer code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1rem;color:var(--ink);background:#141517;padding:4px 9px;border-radius:12px;display:inline-block}
 .endurance-site .bp-layer .bp-arch-label{display:block;margin-top:10px}
-.endurance-site .bp-layer h4{font-size:1rem;font-weight:600;color:var(--ink);letter-spacing:-.015em}
+.endurance-site .bp-layer h3{font-size:1rem;font-weight:600;color:var(--ink);letter-spacing:-.015em}
 .endurance-site .bp-layer p{font-size:.875rem;line-height:1.65;color:var(--muted);margin-top:6px}
 .endurance-site .bp-layer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .endurance-site .bp-layer li{font-size:.8125rem;line-height:1.55;color:var(--muted);padding-left:12px;position:relative}
@@ -269,7 +269,7 @@
 .endurance-site .bp-ladder{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .endurance-site .bp-ladder li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
 .endurance-site .bp-ladder li.is-now{border-color:var(--line);background:#18191b}
-.endurance-site .bp-ladder h4{font-size:1.125rem;font-weight:600;color:var(--ink);margin-top:8px;letter-spacing:-.015em}
+.endurance-site .bp-ladder h3{font-size:1.125rem;font-weight:600;color:var(--ink);margin-top:8px;letter-spacing:-.015em}
 .endurance-site .bp-ladder p{font-size:.875rem;line-height:1.65;color:var(--muted);margin-top:8px}
 .endurance-site .bp-status{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:.875rem;letter-spacing:.06em;font-weight:600;color:var(--ink)}
 .endurance-site .bp-status i{width:6px;height:6px;border-radius:50%;background:#1b1c20;flex-shrink:0}

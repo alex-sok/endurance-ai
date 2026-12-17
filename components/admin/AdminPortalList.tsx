@@ -217,7 +217,12 @@ function PortalCard({ portal, onSaved }: { portal: PortalRow; onSaved: () => voi
 
           {/* New password */}
           <UnderlineField
-            label="New Password"
+            type="password"
+            autoComplete="new-password"
+            minLength={12}
+            maxLength={72}
+            label="New one-time setup code"
+            hint="A new code signs everyone out and expires in 24 hours."
             placeholder="Leave blank to keep current"
             value={form.new_password}
             onChange={(e) => set("new_password", e.target.value)}

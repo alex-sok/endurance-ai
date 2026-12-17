@@ -22,16 +22,18 @@ export async function POST(
   }
 
   let password: string;
+  let replacement: string;
   let email: string;
   let name: string;
   try {
     const body = await readJson(request,16384);
+    replacement = typeof body.replacement === "string" ? body.replacement : "";
     password = typeof body.password === "string" ? body.password.trim() : "";
     email    = typeof body.email    === "string" ? body.email.trim().toLowerCase() : "";
     name     = typeof body.name     === "string" ? body.name.trim() : "";
     if (Buffer.byteLength(password)>72 || email.length>254 || name.length>120) return new Response(null,{status:400});
     if (!password) return new Response("Password required", { status: 400 });
-    if (!email)    return new Response("Email required",    { status: 400 });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return new Response("Email required",    { status: 400 });
   } catch {
     return new Response("Invalid JSON", { status: 400 });
   }
@@ -39,19 +41,40 @@ export async function POST(
   const supabase = await createClient(true);
   const { data: portal, error } = await supabase
     .from("portals")
-    .select("id, password_hash")
+    .select("id, password_hash, credential_epoch, enroll_until")
     .eq("slug", slug)
     .eq("is_published", true)
     .single();
 
-  if (error || !portal) {
+  if (error || !portal?.password_hash || !portal.credential_epoch) {
     await new Promise((r) => setTimeout(r, 200));
     return new Response("Unauthorized", { status: 401 });
   }
 
-  if (portal.password_hash) {
-    const valid = await bcrypt.compare(password, portal.password_hash);
-    if (!valid) return new Response("Unauthorized", { status: 401 });
+  if (!await rateLimit("portal-auth:" + portal.id, 30, 900_000)) {
+    return new Response(null, {status:429});
+  }
+  if (!await bcrypt.compare(password, portal.password_hash)) {
+    return new Response("Unauthorized", {status:401});
+  }
+
+  let epoch = portal.credential_epoch;
+  if (portal.enroll_until) {
+    if (!(Date.parse(portal.enroll_until)>Date.now())) return new Response(null,{status:410});
+    if (!replacement) return new Response(null,{status:428});
+    if (replacement === password || replacement.trim() !== replacement || replacement.length < 12 ||
+        Buffer.byteLength(replacement)>72) return new Response(null,{status:422});
+    // The database rotates the epoch on password changes. Only one concurrent
+    // exchange can match the original epoch and the unexpired setup window.
+    const hash = await bcrypt.hash(replacement,12);
+    const {data:exchanged} = await supabase.from("portals")
+      .update({password_hash:hash,enroll_until:null}).eq("id",portal.id)
+      .eq("is_published",true).eq("credential_epoch",epoch)
+      .gt("enroll_until",new Date().toISOString()).select("credential_epoch").single();
+    if (!exchanged?.credential_epoch || exchanged.credential_epoch===epoch) {
+      return new Response(null,{status:409});
+    }
+    epoch = exchanged.credential_epoch;
   }
 
   // ── Create analytics session ──────────────────────────────────────────────
@@ -71,7 +94,7 @@ export async function POST(
 
   // ── Set cookies ───────────────────────────────────────────────────────────
   if (!session) return new Response(null,{status:503});
-  const authToken = await issueSession("portal:" + slug,portal.password_hash ?? "", 86400,session.id);
+  const authToken = await issueSession("portal:" + slug,epoch, 86400,session.id);
   const sessionId  = session?.id ?? "";
   const isProd     = process.env.NODE_ENV === "production";
   const maxAge     = 86400;

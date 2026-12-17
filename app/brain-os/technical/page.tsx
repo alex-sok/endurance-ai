@@ -42,7 +42,7 @@ export default function TechnicalPage() {
               {BRAIN.layers.map(l => (
                 <div className="bp-layer" key={l.code}>
                   <div><code>{l.code}</code><span className="bp-arch-label">{l.owner}</span></div>
-                  <div><h4>{l.title}</h4><p>{l.body}</p></div>
+                  <div><h3>{l.title}</h3><p>{l.body}</p></div>
                   <ul>{l.points.map(p => <li key={p}>{p}</li>)}</ul>
                 </div>
               ))}
@@ -140,7 +140,7 @@ export default function TechnicalPage() {
               {DESKS.ladder.map(l => (
                 <li key={l.n} className={l.now ? 'is-now' : undefined}>
                   <p className="bp-step-n">{l.n}</p>
-                  <h4>{l.title}</h4>
+                  <h3>{l.title}</h3>
                   <p>{l.body}</p>
                   <p className="bp-status"><i aria-hidden="true" />{l.status}</p>
                 </li>

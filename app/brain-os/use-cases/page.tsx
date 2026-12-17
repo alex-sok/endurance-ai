@@ -217,7 +217,7 @@ export default function UseCasesPage() {
               {REVENUE.flow.map(step => (
                 <li key={step.n}>
                   <p className="bp-step-n">{step.n}</p>
-                  <h4>{step.title}</h4>
+                  <h3>{step.title}</h3>
                   <p>{step.body}</p>
                   <p className="bp-ask">{step.ask}</p>
                 </li>

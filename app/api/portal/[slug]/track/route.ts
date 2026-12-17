@@ -30,10 +30,10 @@ export async function POST(
 
   const supabase = await createClient(true);
 
-  const {data:portal} = await supabase.from("portals").select("id,password_hash").eq("slug",slug).eq("is_published",true).single();
-  if (!portal) return new Response(null,{status:404});
+  const {data:portal} = await supabase.from("portals").select("id,credential_epoch").eq("slug",slug).eq("is_published",true).single();
+  if (!portal?.credential_epoch) return new Response(null,{status:404});
   const id = (await cookies()).get("portal_auth_" + slug)?.value;
-  const authenticated = await verifySession(id,"portal:" + slug,portal.password_hash ?? "");
+  const authenticated = await verifySession(id,"portal:" + slug,portal.credential_epoch);
   if (authenticated?.subject !== session_id) return new Response(null,{status:403});
   const { data: session } = await supabase
     .from("portal_sessions")

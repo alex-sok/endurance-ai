@@ -9,7 +9,7 @@ import { PGlite } from "@electric-sql/pglite";
 Object.assign(process.env, {
   VERCEL:"", VERCEL_ENV:"", WEBSITE_DATABASE_URL:"", COPPERLINE_PASSWORD:randomUUID(),
   WEBSITE_SESSION_SECRET:randomUUID(), WEBSITE_WEBHOOK_SIGNING_KEY:randomUUID(),
-  XAI_API_KEY:"fixture", SLACK_WEBHOOK_URL:"https://example.invalid/notify",
+  XAI_API_KEY:"fixture", SLACK_WEBHOOK_URL:"https://hooks.slack.com/services/example/synthetic/fixture",
   SUPABASE_SERVICE_ROLE_KEY:"fixture", NEXT_PUBLIC_SUPABASE_URL:"https://example.invalid",
 });
 const jar = new Map();
@@ -123,7 +123,7 @@ test("a portal event requires its own visitor and a session belonging to the rou
   const writes = [];
   globalThis.fetch=async (input,init)=>{
     const url = new URL(input.url || input);
-    if (url.pathname.endsWith("/portals")) return Response.json({id:portalId,password_hash:"fixture"});
+    if (url.pathname.endsWith("/portals")) return Response.json({id:portalId,credential_epoch:"fixture"});
     if (init.method === "GET") {
       if (url.searchParams.get("portal_id") !== "eq."+portalId || url.searchParams.get("id")!=="eq."+visitor)
         return Response.json(null);
@@ -247,4 +247,58 @@ test("a hosted preview with missing staging bindings cannot use production crede
     SUPABASE_SERVICE_ROLE_KEY:"fixture",NEXT_PUBLIC_SUPABASE_URL:"https://example.invalid",
   }});
   assert.equal(run.status,0,run.stderr);
+});
+
+test("only the intended Slack endpoint is allowed, without queries, credentials or redirects",async()=>{
+  const {slackDestination} = await import("@/lib/webhook");
+  const initial=process.env.SLACK_WEBHOOK_URL;
+  try {
+    assert.equal(slackDestination(),initial);
+    for (const v of ["https://example.invalid/services/x/y/z","https://hooks.slack.com.example.invalid/services/x/y/z",
+      "http://hooks.slack.com/services/x/y/z",initial+"?forward=1","invalid"]) {
+      process.env.SLACK_WEBHOOK_URL=v;
+      assert.equal(slackDestination(),null);
+    }
+  } finally {process.env.SLACK_WEBHOOK_URL=initial;}
+});
+
+test("a setup code expires, needs a new password, and grants only one concurrent exchange",async()=>{
+  const {POST:login}=await import("../app/api/portal/[slug]/auth/route.ts");
+  const {default:bcrypt}=await import("bcryptjs");
+  const password=randomUUID(),replacement=randomUUID();
+  const portal={id:randomUUID(),password_hash:await bcrypt.hash(password,10),
+    credential_epoch:randomUUID(),enroll_until:new Date(Date.now()-5000).toISOString()};
+  let sessions=0;
+  const signIn=(code,change)=>login(post({email:"visitor@example.invalid",password:code,replacement:change}),
+    {params:Promise.resolve({slug:"setup"})});
+  globalThis.fetch=async(input,init)=>{
+    const url=new URL(input.url||input);
+    if(url.pathname.endsWith("/portal_sessions")){
+      sessions++;
+      return Response.json({id:randomUUID()});
+    }
+    assert.ok(url.pathname.endsWith("/portals"));
+    if(init.method==="PATCH"){
+      const body=JSON.parse(init.body);
+      if (url.searchParams.get("credential_epoch")!=="eq."+portal.credential_epoch ||
+          !url.searchParams.get("enroll_until")?.startsWith("gt.") || !portal.enroll_until)
+        return Response.json(null);
+      portal.credential_epoch=randomUUID();
+      Object.assign(portal,body);
+      return Response.json({credential_epoch:portal.credential_epoch});
+    }
+    return Response.json(portal);
+  };
+  try{
+    assert.equal((await signIn(password,replacement)).status,410);
+    portal.enroll_until=new Date(Date.now()+60000).toISOString();
+    assert.equal((await signIn(password)).status,428);
+    assert.equal((await signIn(password,password)).status,422);
+    const answers=await Promise.all([signIn(password,replacement),signIn(password,replacement)]);
+    assert.deepEqual(answers.map(r=>r.status).sort(),[200,409]);
+    assert.equal(sessions,1);
+    assert.equal(portal.enroll_until,null);
+    assert.equal((await signIn(password)).status,401);
+    assert.equal((await signIn(replacement)).status,200);
+  }finally{globalThis.fetch=offline;}
 });

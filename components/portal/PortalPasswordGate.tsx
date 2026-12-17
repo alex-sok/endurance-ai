@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Btn } from "@/components/ui/Btn";
@@ -13,6 +14,8 @@ export function PortalPasswordGate({ slug }: Props) {
   const [name,     setName]     = useState("");
   const [email,    setEmail]    = useState("");
   const [password, setPassword] = useState("");
+  const [setup,setSetup] = useState(false);
+  const [replacement,setReplacement] = useState("");
   const [error,    setError]    = useState<string | null>(null);
   const [loading,  setLoading]  = useState(false);
 
@@ -25,11 +28,22 @@ export function PortalPasswordGate({ slug }: Props) {
       const res = await fetch(`/api/portal/${slug}/auth`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), password }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), password, replacement:setup ? replacement : undefined }),
       });
       if (res.ok) {
         window.location.reload();
+      } else if (res.status === 428) {
+        setSetup(true);
+      } else if (res.status === 422) {
+        setError("Use a different password of at least 12 characters and at most 72 bytes.");
+      } else if (res.status === 409 || res.status === 410) {
+        setSetup(false);
+        setPassword("");
+        setReplacement("");
+        setError("The setup code has expired or was already used. Sign in or request a fresh code.");
       } else if (res.status === 401) {
+        setSetup(false);
+        setReplacement("");
         setError("Incorrect access code. Try again.");
         setPassword("");
       } else {
@@ -55,7 +69,7 @@ export function PortalPasswordGate({ slug }: Props) {
       >
         {/* Wordmark */}
         <div className="flex justify-center mb-10">
-          <img src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-4 w-auto opacity-50" />
+          <Image unoptimized width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-4 w-auto opacity-50" />
         </div>
 
         {/* Card */}
@@ -72,7 +86,7 @@ export function PortalPasswordGate({ slug }: Props) {
             Private Briefing
           </h1>
           <p className="text-sm mb-8 text-muted-ash">
-            Identify yourself and enter your access code.
+            {setup ? "Choose a password for future visits. Save it in your password manager." : "Enter your email and password or one-time setup code."}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -90,14 +104,21 @@ export function PortalPasswordGate({ slug }: Props) {
               required
               autoFocus
             />
-            <UnderlineField
+            {!setup && <UnderlineField
+              autoComplete="current-password"
               type="password"
               value={password}
               onChange={(e) => { setPassword(e.target.value); setError(null); }}
               placeholder="Access code"
               required
-              error={error ?? undefined}
-            />
+            />}
+            {setup && <UnderlineField
+              type="password" autoComplete="new-password" value={replacement}
+              required minLength={12} maxLength={72} autoFocus
+              onChange={e=>{setReplacement(e.target.value);setError(null);}}
+              placeholder="New password, at least 12 characters"
+            />}
+            {error && <p role="alert" className="text-sm">{error}</p>}
 
             <div className="pt-2">
               <Btn
@@ -105,7 +126,7 @@ export function PortalPasswordGate({ slug }: Props) {
                 disabled={!email.trim() || !password.trim() || loading}
                 className="w-full py-2.5"
               >
-                {loading ? "Verifying…" : "Enter →"}
+                {loading ? "Verifying…" : setup ? "Set password and enter" : "Enter →"}
               </Btn>
             </div>
           </form>

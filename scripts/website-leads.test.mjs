@@ -32,8 +32,8 @@ registerHooks({
 Object.assign(process.env, {
   NODE_ENV: "production",
   ENDURANCE_CRM_KEY: "fixture",
-  WEBSITE_ROUTING_SECRET: "routing-fixture-".repeat(3),
-  WEBSITE_SESSION_SECRET: "sessions-fixture-".repeat(3),
+  WEBSITE_ROUTING_SECRET: randomUUID(),
+  WEBSITE_SESSION_SECRET: randomUUID(),
   WEBSITE_DATABASE_URL: "",
   VERCEL: "",
   VERCEL_ENV: "",

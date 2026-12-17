@@ -9,7 +9,6 @@ interface PortalResult {
   ok: boolean;
   portal_url: string;
   slug: string;
-  password: string;
   sync: {
     chunks_found?: number;
     chunks_embedded?: number;
@@ -118,7 +117,7 @@ export default function AdminCreatePortal() {
 
           <div className="space-y-3">
             <ResultRow label="Portal URL" value={result.portal_url} />
-            <ResultRow label="Password" value={result.password} />
+            <p>Share the one-time setup code separately. It expires in 24 hours.</p>
           </div>
 
           {result.sync && (
@@ -169,9 +168,12 @@ export default function AdminCreatePortal() {
         </div>
 
         <UnderlineField
-          label="Password"
-          hint="Client login password"
-          placeholder="GT2024"
+          type="password"
+          autoComplete="new-password"
+          minLength={12}
+          maxLength={72}
+          label="One-time setup code"
+          hint="Use a unique code of at least 12 characters. Valid for 24 hours."
           value={form.password}
           onChange={(e) => set("password", e.target.value)}
           required

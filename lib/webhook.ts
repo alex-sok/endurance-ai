@@ -22,3 +22,15 @@ export async function signedEvent(request: Request) {
     return data;
   } catch { return null; }
 }
+
+// Webhook credentials are never accepted from the incoming request.
+export function slackDestination() {
+  const value = nonProduction ? process.env.STAGING_SLACK_WEBHOOK : process.env.SLACK_WEBHOOK_URL;
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.origin !== "https://hooks.slack.com" || url.username || url.password || url.search || url.hash ||
+        !/^\/services\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/.test(url.pathname)) return null;
+    return url.href;
+  } catch {return null;}
+}

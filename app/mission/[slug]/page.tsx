@@ -24,27 +24,21 @@ export default async function MissionPage({ params }: Props) {
     return <ProposalDocument content={proposal.content} revision={proposal.revision} pdfUrl={`/api/proposals/${slug}/pdf`}/>;
   }
 
-  // Use service role to read password_hash (never exposed to client)
   if (!hasPortalStore()) notFound();
   const supabase = await createClient(true);
 
   const { data: portal, error } = await supabase
     .from("portals")
-    .select("id,slug,client_name,tagline,logo_url,hero_title,hero_body,accent_color,is_published,created_at,updated_at,password_hash")
+    .select("id,slug,client_name,tagline,logo_url,hero_title,hero_body,accent_color,is_published,created_at,updated_at,credential_epoch")
     .eq("slug", slug)
     .eq("is_published", true)
     .single();
 
-  if (error || !portal) notFound();
-
-  // ── Password gate check ───────────────────────────────────────────────────
-  const { password_hash: hash, ...display } = portal;
-  if (hash) {
-    const cookieStore = await cookies();
-    const authCookie = cookieStore.get(`portal_auth_${slug}`)?.value;
-    if (!await verifySession(authCookie,"portal:" + slug,hash)) {
-      return <PortalPasswordGate slug={slug} />;
-    }
+  if (error || !portal?.credential_epoch) notFound();
+  const { credential_epoch: epoch, ...display } = portal;
+  const authCookie = (await cookies()).get(`portal_auth_${slug}`)?.value;
+  if (!await verifySession(authCookie, "portal:" + slug, epoch)) {
+    return <PortalPasswordGate slug={slug} />;
   }
 
   // Keep credentials, integration settings and any future fields server-side.

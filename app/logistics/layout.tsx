@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { LenisProvider } from "./lib/lenis-provider";
 import { ProgressIndicator } from "./components/ProgressIndicator";
@@ -86,11 +87,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function LogisticsLayout({
+export default async function LogisticsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get('x-page-nonce') ?? undefined;
   return (
     <div
       className={`logistics-theme ${interDisplay.variable} ${jetbrainsMono.variable}`}
@@ -99,7 +101,7 @@ export default function LogisticsLayout({
       {/* eslint-disable-next-line @next/next/no-css-tags */}
       <link rel="stylesheet" href="/product-tokens.css" />
       <Preloader />
-      <script dangerouslySetInnerHTML={{ __html: INTRO_SNIPPET }} />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: INTRO_SNIPPET }} />
       <LenisProvider />
       <ProgressIndicator />
       <V2Nav />
