@@ -188,18 +188,27 @@ async function reserve(db: Store, lead: Lead, id: string, retry = false): Promis
 
 type Tool = "crm_create_account" | "crm_create_contact" | "crm_add_note";
 async function write(tool: Tool, args: Record<string, unknown>, dedup: string) {
-  const response = await fetch(CRM + "/api/v1/tools/" + tool, {
-    method: "POST",
-    cache: "no-store",
-    redirect: "error",
-    signal: AbortSignal.timeout(9000),
-    headers: {
-      Authorization: "Bearer " + secret(),
-      "Content-Type": "application/json",
-      "Idempotency-Key": "website:" + hash(tool + ":" + dedup),
-    },
-    body: JSON.stringify(args),
-  });
+  const send = () =>
+    fetch(CRM + "/api/v1/tools/" + tool, {
+      method: "POST",
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(9000),
+      headers: {
+        Authorization: "Bearer " + secret(),
+        "Content-Type": "application/json",
+        "Idempotency-Key": "website:" + hash(tool + ":" + dedup),
+      },
+      body: JSON.stringify(args),
+    });
+  let response = await send();
+  // A new CRM contact can commit before its audit note fails. Replay the
+  // identical write once. The CRM looks up the unique email first, so we
+  // recover the original contact ID without duplicating it or its inquiry.
+  if (tool === "crm_create_contact" && response.status === 500) {
+    const failure = await response.json().catch(() => null);
+    if (failure?.error?.code === "tool_failed") response = await send();
+  }
   if (!response.ok) throw new Error(tool + " HTTP " + response.status);
   const result = (await response.json())?.data;
   if (!result || result.error || result.needsApproval) throw new Error(tool + " declined");

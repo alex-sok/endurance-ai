@@ -36,6 +36,8 @@ const slot = {
   end: new Date(Date.now() + 88_200_000).toISOString(),
 };
 let offline = false;
+let contactFailures = 0;
+const contactAttempts = [];
 let conflict = false;
 
 function storage(method, { pathname, searchParams: q }, body) {
@@ -81,6 +83,11 @@ function crm(tool, headers, body) {
     data = { accountId: accounts.get(id).accountId, created };
   } else if (tool === "crm_create_contact") {
     if (!contacts.has(body.email)) contacts.set(body.email, { ...body, contactId: randomUUID() });
+    contactAttempts.push({ key, body });
+    if (contactFailures > 0) {
+      contactFailures--;
+      return Response.json({ error: { code: "tool_failed" } }, { status: 500 });
+    }
     data = { contactId: contacts.get(body.email).contactId };
   } else {
     assert.equal(tool, "crm_add_note");
@@ -205,4 +212,32 @@ test("CRM errors never return a false confirmation, retry keeps the reservation"
   assert.equal((await send(submit, input)).status, 503);
   offline = false;
   assert.equal((await (await send(submit, input)).json()).host, "ramzy");
+});
+test("an audit failure after saving a contact recovers the same ID, writes one note and offers booking", async () => {
+  const input = lead("i.test", { source: "brain-os-enterprise", message: "Check rates" });
+  const priorNotes = notes.length;
+  const priorContacts = contacts.size;
+  const priorCalls = contactAttempts.length;
+  contactFailures = 1;
+  const res = await send(submit, input);
+  assert.equal(res.status, 200);
+  const result = await res.json();
+  const receipt = openTicket(result.ticket);
+  assert.equal(receipt.contactId, contacts.get(input.email).contactId);
+  assert.equal(receipt.host, result.host);
+  assert.equal(contactAttempts.length, priorCalls + 2);
+  assert.deepEqual(contactAttempts.at(-1), contactAttempts.at(-2));
+  assert.equal(contacts.size, priorContacts + 1);
+  assert.equal(notes.length, priorNotes + 1);
+  assert.equal(notes.at(-1).targetId, receipt.contactId);
+  assert.match(notes.at(-1).body, /Check rates/);
+});
+test("a persistent contact failure stops after the single replay and never books", async () => {
+  const previous = [contactAttempts.length, notes.length, meetings.length];
+  contactFailures = 2;
+  const res = await send(submit, lead("j.test"));
+  assert.equal(res.status, 503);
+  assert.equal(contactAttempts.length, previous[0] + 2);
+  assert.equal(notes.length, previous[1]);
+  assert.equal(meetings.length, previous[2]);
 });
