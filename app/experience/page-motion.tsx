@@ -35,7 +35,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
     if (!main) return;
     if (main.classList.contains("pm-home")) {
       // Move the entire invoice stack, preserving the sheets behind it.
-      return observeArrivals(main, ".pm-section h2, .pm-art, .pm-stage, .pm-specs li", 0.25);
+      return observeArrivals(main, ".pm-section h2, .pm-art, .pm-stage, .pm-growth-chart, .pm-specs li", 0.25);
     }
     const selectors = main.querySelector(".bp-section") ? guide : pages;
     return observeArrivals(main, selectors.join(", "));

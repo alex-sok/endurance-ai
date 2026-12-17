@@ -187,6 +187,17 @@
 .pm-demos .pm-width button svg {width:.92rem}
 .pm-section:has(.pm-demos) {padding-bottom:0}
 
+/* Growth */
+.pm-growth .pm-width {
+  display:grid; grid-template-columns:1fr 1.15fr; align-items:center;
+  gap:var(--pm-chapter); padding-inline:var(--pm-inset);
+}
+.pm-growth .story h2 {margin:0; padding:0}
+.pm-growth .lead {max-width:23em; margin-top:.9rem; text-wrap:balance}
+.pm-growth-chart {color:var(--orange); text-align:right; font-size:.9rem; font-weight:480}
+.pm-growth-chart .pm-graph {margin:.85rem 0}
+.pm-growth-chart span:last-child {color:var(--soft)}
+
 /* Enterprise details and customer story */
 .pm-specs {display:grid; grid-template-columns:1fr 2fr; gap:0}
 .pm-spec-nav,.pm-specs li {padding-inline:var(--pm-inset)}
@@ -271,6 +282,7 @@
   .pm-demos .pm-width {display:grid; grid-template-columns:1fr 1fr; gap:.5rem 1rem; padding-inline:.45rem}
   .pm-demos h3 {grid-column:1/-1; margin-bottom:.5rem}
   .pm-demos button {font-size:.94rem}
+  .pm-growth .pm-width {grid-template-columns:1fr; padding-inline:.45rem}
   .pm-specs,.pm-study .pm-width {padding-inline:.45rem}
   .pm-specs li,.pm-spec-nav,.pm-study .pm-width>* {padding-inline:0}
   .pm-specs ul {gap:2.3rem 1.5rem}
@@ -343,9 +355,9 @@
     transition-delay:calc(var(--start) + var(--beat, 90ms));
   }
 
-  /* The grid stays put as the series draws from Monday to Friday. */
-  .pm-art[data-arrival="waiting"] .pm-plot {clip-path:inset(-5% 100% -5% -5%)}
-  .pm-art[data-arrival="shown"] .pm-plot {
+  /* Reveal the series while keeping the chart grid in place. */
+  .pm-home [data-arrival="waiting"] .pm-plot {clip-path:inset(-5% 100% -5% -5%)}
+  .pm-home [data-arrival="shown"] .pm-plot {
     clip-path:inset(-5%);
     transition:clip-path 1.06s cubic-bezier(.32,.05,.19,1) .14s;
   }

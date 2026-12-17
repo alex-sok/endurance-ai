@@ -116,6 +116,42 @@ export function LastMile() {
   );
 }
 
+export function Growth() {
+  const revenue = "M0 156 C80 155 100 139 158 137 S244 111 300 106 S374 72 422 67 S500 37 560 0";
+  return (
+    <section className="pm-section pm-growth" id="growth" aria-labelledby="growth-title">
+      <div className="pm-width">
+        <div className="story">
+          <h2 id="growth-title">Get more done, faster.</h2>
+          <p className="lead">Scale revenue and growth without increasing admin and ops budgets.</p>
+          <a className="inline" href="/brain-os/use-cases#calculator">Estimate time savings</a>
+        </div>
+        <div className="pm-growth-chart" aria-hidden="true">
+          <span>Revenue</span>
+          <svg className="pm-graph" viewBox="0 0 560 180" fill="none">
+            <defs>
+              <linearGradient id="growth-fill" x2="0" y2="1">
+                <stop stopColor="currentColor" stopOpacity=".2"/>
+                <stop offset="1" stopColor="currentColor" stopOpacity=".01"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 0H560M0 45H560M0 90H560M0 135H560" stroke="var(--line)" strokeDasharray="3 5"/>
+            <path d="M0 180H560" stroke="var(--muted)" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>
+            <circle cx="560" cy="180" r="3.5" fill="var(--soft)"/>
+            <g className="pm-plot">
+              <path d={revenue + "V180H0Z"} fill="url(#growth-fill)"/>
+              <path d={revenue} stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
+              <circle cx="560" r="10" fill="currentColor" opacity=".15"/>
+              <circle cx="560" r="4" fill="currentColor"/>
+            </g>
+          </svg>
+          <span>Admin and ops budgets</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const capabilities = [
   [MessagesSquare, "Multiplayer AI", "Work with Brain OS in a shared conversation. Teammates can add context and ask follow-up questions."],
   [UserRoundCheck, "Handoffs", "Pass a task to the next person with its history, supporting records and open decisions."],

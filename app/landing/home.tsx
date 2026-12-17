@@ -3,7 +3,7 @@ import { Frame } from "@/app/experience/frame";
 import { GraceChat } from "../artfield/grace-chat";
 import { Harbor } from "./harbor";
 import { LoadReview } from "./load-review";
-import { Enterprise, LastMile } from "./product-modules";
+import { Enterprise, Growth, LastMile } from "./product-modules";
 
 export default function Home() {
   return (
@@ -12,6 +12,7 @@ export default function Home() {
         <Harbor/>
         <LoadReview/>
         <LastMile/>
+        <Growth/>
         <Enterprise/>
         <aside className="pm-study" aria-label="Customer story">
           <div className="pm-width">
