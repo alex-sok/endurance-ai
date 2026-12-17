@@ -25,9 +25,11 @@ function Report({ matched }: { matched: boolean }) {
             </linearGradient>
           </defs>
           <path d="M0 16H300M0 48H300M0 80H300M0 112H300" stroke="#ffffff15" strokeDasharray="3 4"/>
-          <path d={line + " 294 " + last + "V122H0Z"} fill="url(#bill-fill)"/>
-          <path className="pm-line" d={line + " 294 " + last} fill="none" stroke="#bcc9dc" strokeWidth="1.7" strokeLinejoin="round"/>
-          <circle cx="294" cy={last} r="6" fill="#ffffff25"/><circle cx="294" cy={last} r="3.1" fill="#eef4ff"/>
+          <g className="pm-plot">
+            <path d={line + " 294 " + last + "V122H0Z"} fill="url(#bill-fill)"/>
+            <path className="pm-line" d={line + " 294 " + last} fill="none" stroke="#bcc9dc" strokeWidth="1.7" strokeLinejoin="round"/>
+            <circle cx="294" cy={last} r="6" fill="#ffffff25"/><circle cx="294" cy={last} r="3.1" fill="#eef4ff"/>
+          </g>
         </svg>
         <div className="pm-dates"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
       </div>

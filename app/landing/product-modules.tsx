@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   ArrowUpRight, Building2, Calculator, Check, Database, FileSearch, KeyRound,
   MessagesSquare, ShieldCheck, UserRoundCheck,
@@ -31,12 +32,15 @@ function IncomingParts() {
       </defs>
       {Array.from({length: 24}, (_, n) => {
         const i = Math.floor(n / 5), j = n % 5;
-        return <use href="#casting" key={n} x={180 + 33 * (i - j)} y={43 + 17 * (i + j)}/>;
+        return <use href="#casting" key={n} x={180 + 33 * (i - j)} y={43 + 17 * (i + j)}
+          style={{ "--row": i + j } as CSSProperties}/>;
       })}
-      <path fill="#eca86709" stroke="#c39970" strokeDasharray="3 3" d="M150 187L180 172L210 187L180 202Z"/>
-      <path d="M180 188V221H207" fill="none" stroke="#b5a18d" strokeWidth=".8"/>
-      <circle cx="180" cy="188" r="2" fill="#f2b17f"/>
-      <text x="214" y="225" fill="#e9bb95" fontSize="12">20 missing</text>
+      <g className="pm-shortage">
+        <path fill="#eca86709" stroke="#c39970" strokeDasharray="3 3" d="M150 187L180 172L210 187L180 202Z"/>
+        <path d="M180 188V221H207" fill="none" stroke="#b5a18d" strokeWidth=".8"/>
+        <circle cx="180" cy="188" r="2" fill="#f2b17f"/>
+        <text x="214" y="225" fill="#e9bb95" fontSize="12">20 missing</text>
+      </g>
     </svg>
   );
 }

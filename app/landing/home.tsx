@@ -4,11 +4,12 @@ import { GraceChat } from "../artfield/grace-chat";
 import { Harbor } from "./harbor";
 import { LoadReview } from "./load-review";
 import { Enterprise, LastMile } from "./product-modules";
+import { ProductPage } from "./product-motion";
 
 export default function Home() {
   return (
     <Frame current="/">
-      <main id="main" className="pm-home">
+      <ProductPage>
         <Harbor/>
         <LoadReview/>
         <LastMile/>
@@ -38,7 +39,7 @@ export default function Home() {
             <GraceChat/>
           </div>
         </section>
-      </main>
+      </ProductPage>
       <dialog id="film" aria-label="The Endurance film">
         <button aria-label="Close film" data-dismiss="" className="close"><span data-icon="close"></span></button>
         <video controls playsInline preload="none" aria-label="A desert becomes a working city with homes, factories and solar fields." src="/desert-to-city.mp4"></video>

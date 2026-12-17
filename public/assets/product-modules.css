@@ -309,3 +309,83 @@
   .pm-record h3 {font-size:1.06rem}
   .pm-art :not(.pm-report) > .pm-bar small {display:none}
 }
+
+/* Scroll entrances. The default, including server HTML, is the complete
+   illustration. Only items below the viewport acquire a waiting state. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  .pm-home [data-arrival] {
+    --settle:cubic-bezier(.2,.68,.25,1);
+    --start:0ms;
+  }
+  @media (min-width:761px) {
+    .pm-grid article:nth-child(2) .pm-art {--start:75ms}
+    .pm-grid article:nth-child(3) .pm-art {--start:150ms}
+    .pm-specs li[data-arrival]:nth-child(even) {--start:85ms}
+  }
+  .pm-home [data-arrival="waiting"] {opacity:.52; translate:0 7px}
+  .pm-home [data-arrival="shown"] {
+    transition:opacity .48s ease-out var(--start), translate .62s var(--settle) var(--start);
+  }
+  .pm-home :is(h2,.pm-specs li)[data-arrival="waiting"] {opacity:.62; translate:0 5px}
+  .pm-home [data-arrival="waiting"] :is(
+    h2 span,.pm-checklist li,.pm-conversation>div,.pm-attachment,
+    .pm-ask,.pm-answer h3,.pm-answer h3+p,.pm-sources,.pm-link,
+    .pm-payout dl>div,.pm-meter p:last-child,.pm-shortage
+  ) {opacity:.18; translate:0 5px}
+  .pm-home [data-arrival="shown"] :is(
+    h2 span,.pm-checklist li,.pm-conversation>div,.pm-attachment,
+    .pm-ask,.pm-answer h3,.pm-answer h3+p,.pm-sources,.pm-link,
+    .pm-payout dl>div,.pm-meter p:last-child,.pm-shortage
+  ) {
+    transition-property:opacity,translate;
+    transition-duration:.44s,.52s;
+    transition-timing-function:ease-out,var(--settle);
+    transition-delay:calc(var(--start) + var(--beat, 90ms));
+  }
+
+  /* The grid stays put as the series draws from Monday to Friday. */
+  .pm-art[data-arrival="waiting"] .pm-plot {clip-path:inset(-5% 100% -5% -5%)}
+  .pm-art[data-arrival="shown"] .pm-plot {
+    clip-path:inset(-5%);
+    transition:clip-path 1.06s cubic-bezier(.32,.05,.19,1) .14s;
+  }
+  .pm-art .pm-checklist li:nth-child(2) {--beat:225ms}
+  .pm-art .pm-checklist li:nth-child(3) {--beat:370ms}
+  .pm-art[data-arrival] .pm-checklist .lucide-check path {stroke-dasharray:26}
+  .pm-art[data-arrival="waiting"] .pm-checklist .lucide-check path {stroke-dashoffset:26}
+  .pm-art[data-arrival="shown"] .pm-checklist .lucide-check path {
+    transition:stroke-dashoffset .36s ease-out calc(var(--start) + var(--beat,90ms) + 100ms);
+  }
+  .pm-conversation > div + div {--beat:315ms}
+  .pm-conversation .pm-attachment {--beat:535ms}
+
+  /* Show the question, then the answer and the citations. The existing
+     tab transition handles subsequent changes to the user's selection. */
+  .pm-answer h3 {--beat:210ms}
+  .pm-answer h3+p {--beat:270ms}
+  .pm-answer .pm-sources {--beat:390ms}
+  .pm-answer .pm-link {--beat:465ms}
+
+  /* Preserve the spacing of the ticks as the two job totals fill in. */
+  .pm-art[data-arrival="waiting"] .pm-meter i {clip-path:inset(0 100% 0 0)}
+  .pm-art[data-arrival="shown"] .pm-meter i {
+    clip-path:inset(0);
+    transition:clip-path .74s var(--settle) .11s;
+  }
+  .pm-art[data-arrival="shown"] .pm-meter div:nth-of-type(2) i {transition-delay:.25s}
+  .pm-meter p:last-child {--beat:450ms}
+  .pm-art[data-arrival="waiting"] .pm-parts use {opacity:.16; translate:0 -7px}
+  .pm-art[data-arrival="shown"] .pm-parts use {
+    transition:translate .49s var(--settle),opacity .42s ease-out;
+    transition-delay:calc(var(--start) + var(--row) * 51ms);
+  }
+  .pm-shortage {--beat:625ms}
+  .pm-payout dl > div:nth-child(2) {--beat:185ms}
+  .pm-payout dl > div:nth-child(3) {--beat:280ms}
+  .pm-payout dl > div:last-child {--beat:470ms}
+
+  .pm-specs li[data-arrival="waiting"] svg {opacity:.2; translate:0 3px}
+  .pm-specs li[data-arrival="shown"] svg {
+    transition:opacity .46s ease-out var(--start),translate .5s var(--settle) var(--start);
+  }
+}
