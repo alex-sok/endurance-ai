@@ -79,7 +79,10 @@ export default function UseCases(){
             <div className="sector-detail">
               <div><h2>{item.title}</h2><p className="lead">{item.copy}</p>
                 <p className="source-line">{item.examples.join(" · ")}</p>
-                {id === "logistics" && <a className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</a>}
+                {id === "logistics" && <>
+                  <a className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</a>
+                  <p><a className="inline" href="/logistics/new/">Freight marketplace for shippers and carriers</a></p>
+                </>}
                 {id === "manufacturing" && <a className="inline" href="/financial-ops">Invoice matching in Financial Ops</a>}
               </div>
               <div className="mini-result case-record">

@@ -4,8 +4,12 @@ python3 scripts/check-seo.py http://127.0.0.1:3000
 python3 scripts/check-seo.py https://test.endurancelabs.ai --preview
 """
 import argparse
+import csv
+from io import BytesIO, StringIO
 import json
+from pathlib import Path
 import re
+from zipfile import ZipFile
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -86,9 +90,19 @@ agents = ("Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-Sear
 for agent in agents:
     for private in ("/admin/", "/mission/example"):
         assert not rules.can_fetch(agent, origin + private), (agent, private)
-xml = ElementTree.fromstring(fetch("/sitemap.xml")[1])
-urls = [node.text for node in xml.findall(".//{*}loc")]
+sitemap_headers, sitemap_body = fetch("/sitemap.xml")
+assert sitemap_headers.get_content_type() in {"application/xml", "text/xml"}, "Sitemap MIME type"
+xml = ElementTree.fromstring(sitemap_body.decode("utf-8"))
+ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+assert xml.tag == ns + "urlset" and len(xml) > 0, "Expected a sitemap URL set"
+urls = []
+for entry in xml:
+    assert entry.tag == ns + "url" and len(entry.findall(ns + "loc")) == 1, "Invalid sitemap entry"
+    urls.append(entry.findtext(ns + "loc"))
 assert len(set(urls)) == len(urls), "Duplicate sitemap entries"
+priorities = (Path(__file__).resolve().parents[1] / "docs/indexing-priorities.txt").read_text().splitlines()
+assert priorities and len(priorities) == len(set(priorities)), "Missing or duplicate inspection priorities"
+assert set(priorities) <= set(urls), ("Priority URLs missing from sitemap", set(priorities) - set(urls))
 paths = {urlsplit(url).path for url in urls}
 guides = {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/guides/freight-commission-audit"}
 assert guides | {"/guides"} <= paths
@@ -136,6 +150,39 @@ for path, doc in pages.items():
         target = urlsplit(urljoin(origin + path, href))
         if target.netloc == urlsplit(origin).netloc and target.path in pages and target.fragment:
             assert target.fragment in pages[target.path].ids, (path, href)
+
+# Start at the homepage and follow real links in the HTML. The sitemap alone
+# cannot tell us if a user or a crawler has a route to each destination.
+visited = {"/"}
+for depth in range(1, 3):
+    destinations = {urlsplit(urljoin(origin + page, href)) for page in visited for href in pages[page].links}
+    visited.update(link.path for link in destinations if link.netloc == urlsplit(origin).netloc and link.path in pages)
+unreached = {urlsplit(url).path for url in priorities} - visited
+assert not unreached, ("Priority URLs more than two links from the homepage", unreached)
+assert paths == visited, ("Check internal links for sitemap pages", paths - visited)
+
+# Downloads must work without a login and contain working templates, not a
+# redirect or an HTML fallback at a file URL.
+book = "/resources/freight-review.xlsx"
+practice = "/resources/unbilled-loads-practice.csv"
+for path in ("/guides", "/guides/unbilled-loads", "/guides/freight-commission-audit"):
+    assert book in pages[path].links, path
+assert practice in pages["/guides/unbilled-loads"].links
+assert "compare" in pages["/pricing"].ids and "permissions" in pages["/guides/mcleod-order-entry"].ids
+for resource in (book, practice):
+    headers, payload = fetch(resource)
+    assert headers.get_content_type() != "text/html", resource
+    if resource == book:
+        with ZipFile(BytesIO(payload)) as workbook:
+            names = [tab.get("name") for tab in ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")]
+            assert names == ["Billing", "Commissions"], names
+            for i in (1, 2):
+                sheet = ElementTree.fromstring(workbook.read(f"xl/worksheets/sheet{i}.xml"))
+                assert sheet.findall(".//{*}f") and sheet.findall(".//{*}dataValidation"), i
+    else:
+        rows = list(csv.reader(StringIO(payload.decode("utf-8-sig"))))
+        assert [r[0] for r in rows[1:]] == ["608", "609", "610", "611"]
+        assert all(len(r) == len(rows[0]) for r in rows)
 for path, required in {
     "/": {"Organization", "WebSite", "WebPage"},
     "/about": {"Organization", "AboutPage"},
@@ -183,5 +230,6 @@ for old, new in {
 }.items():
     location = fetch(old, 308)[0]["Location"]
     assert urljoin(options.base, location) == urljoin(options.base, new), (old, location)
-print(f"Passed for {len(pages)} sitemap URLs, {len(images)} share images, {len(agents)} crawler policies, "
+print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, both downloads, "
+      f"{len(images)} share images, {len(agents)} crawler policies, "
       f"{len(reading_list)} reading list URLs, internal fragments, schema, guide sources, exclusions and redirects.")
