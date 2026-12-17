@@ -27,6 +27,58 @@ const pages = [
   ".fo-specs h2, .fo-specs details, .fo-systems, .fo-contact h2",
 ];
 
+function observeIconGlimmers(main: HTMLElement) {
+  const icons = main.querySelectorAll(".pm-specs li svg");
+  if (!icons.length || !("IntersectionObserver" in window)) return;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const visible = new Set<Element>();
+  let previous: Element | undefined;
+  let glimmer: Animation | undefined;
+  let timer: number | undefined;
+
+  // A single timer keeps the highlights separate, even as icons scroll in and out.
+  function play() {
+    const choices = [...visible].filter(icon => visible.size === 1 || icon !== previous);
+    previous = choices[Math.floor(Math.random() * choices.length)];
+    glimmer?.cancel();
+    glimmer = previous.querySelector(".pm-glint")?.animate(
+      [{ opacity: 1, transform: "scale(1.85)", offset: .4 }],
+      { duration: 1200, easing: "ease-in-out" }
+    );
+    timer = window.setTimeout(play, 2500 + Math.random() * 1500);
+  }
+
+  function stop() {
+    window.clearTimeout(timer);
+    timer = undefined;
+    glimmer?.cancel();
+  }
+
+  function sync() {
+    if (reduced.matches || document.hidden || !visible.size) stop();
+    else if (timer === undefined) timer = window.setTimeout(play, 700);
+  }
+
+  const headerHeight = document.querySelector(".masthead")?.clientHeight ?? 0;
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio >= .75) visible.add(target);
+      else visible.delete(target);
+    }
+    sync();
+  }, { threshold: .75, rootMargin: `-${headerHeight}px 0px 0px` });
+  icons.forEach(icon => observer.observe(icon));
+  reduced.addEventListener("change", sync);
+  document.addEventListener("visibilitychange", sync);
+  return () => {
+    stop();
+    observer.disconnect();
+    reduced.removeEventListener("change", sync);
+    document.removeEventListener("visibilitychange", sync);
+  };
+}
+
 export function PageMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -35,7 +87,12 @@ export function PageMotion({ children }: { children: ReactNode }) {
     if (!main) return;
     if (main.classList.contains("pm-home")) {
       // Move the entire invoice stack, preserving the sheets behind it.
-      return observeArrivals(main, ".pm-section h2, .pm-art, .pm-stage, .pm-weekly, .pm-specs li", 0.25);
+      const stopArrivals = observeArrivals(main, ".pm-section h2, .pm-art, .pm-stage, .pm-weekly, .pm-specs li", 0.25);
+      const stopGlimmers = observeIconGlimmers(main);
+      return () => {
+        stopArrivals?.();
+        stopGlimmers?.();
+      };
     }
     const selectors = main.querySelector(".bp-section") ? guide : pages;
     return observeArrivals(main, selectors.join(", "));

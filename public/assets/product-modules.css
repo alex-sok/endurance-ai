@@ -395,9 +395,6 @@
 .pm-glint {
   opacity:.8; transform:scale(.8); filter:drop-shadow(0 0 2px #fff2ce) drop-shadow(0 0 4px #ff9e50);
 }
-@media (hover:hover) {
-  .pm-specs li:hover .pm-glint {opacity:1; transform:scale(1.35)}
-}
 .pm-study .pm-width {display:grid; grid-template-columns:1fr 1.45fr .55fr; align-items:start; padding-block:3.8rem}
 .pm-study p,.pm-study h3,.pm-study a {margin:0; padding-inline:var(--pm-inset)}
 .pm-study p {max-width:52ch}
@@ -640,12 +637,5 @@
   .pm-specs li[data-arrival="shown"] svg {
     transition:opacity .46s ease-out var(--start),translate .5s var(--settle) var(--start);
   }
-  .pm-glint {transition:opacity .3s, transform .42s ease-out}
-  .pm-specs li[data-arrival="shown"] .pm-glint {
-    animation:pm-glimmer 1.1s ease-in-out calc(var(--start) + .22s) backwards;
-  }
-  @keyframes pm-glimmer {
-    from {opacity:0; transform:scale(.2)}
-    38% {opacity:1; transform:scale(1.65)}
-  }
+  .pm-glint {opacity:.25; transform:scale(.45)}
 }
