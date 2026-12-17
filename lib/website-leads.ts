@@ -1,6 +1,9 @@
 import { createHash, createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { createHmac } from "node:crypto";
+import { sql } from "drizzle-orm";
+import { runRouting } from "@/lib/routing-db";
+import { rateLimit } from "@/lib/rate-limit";
 import { publicPages } from "@/lib/seo";
 import { discoveryOptions, referralLabel, searchEngines } from "@/lib/search-referral";
 
@@ -120,78 +123,23 @@ export function identity(lead: Lead) {
   return { domain, id };
 }
 
-type Store = Awaited<ReturnType<typeof createClient>>;
-type Route = { host: Host; pending?: string; company: string; id: string };
-
-// One first inquiry per company in the site's private lead table. The unique
-// primary key serializes retries across serverless instances. Count only new
-// accounts and earlier reservations, never repeat inquiries or existing CRM
-// accounts. Database timestamps (then id) order simultaneous submissions.
-async function reserve(db: Store, lead: Lead, id: string, retry = false): Promise<Route> {
-  const table = () => db.from("site_leads");
-  const { error } = await table().insert({
-    id,
-    type: "web:pending",
-    company: lead.company,
-    name: lead.name,
-    email: lead.email,
-    mission: lead.message || null,
-  });
-  if (error && error.code !== "23505") throw new Error("Routing reservation unavailable");
-  const { data: row } = await table().select("type,created_at,company").eq("id", id).single();
-  if (!row) throw new Error("Routing reservation missing");
-  const prior = /^(web|matched|pending):(alex|ramzy)$/.exec(row.type);
-  if (prior) {
-    return {
-      host: prior[2] as Host,
-      pending: prior[1] === "pending" ? row.type : undefined,
-      company: row.company,
-      id,
-    };
-  }
-  if (row.type !== "web:pending") throw new Error("Unknown reservation");
-
-  // Prefer the smaller book. Count reservations briefly while a CRM write
-  // is in flight. A failed write cannot permanently consume a turn.
-  const before =
-    "created_at.lt." + row.created_at + ",and(created_at.eq." + row.created_at + ",id.lt." + id + ")";
-  async function count(types: string[], inFlight = false) {
-    let query = table().select("id", { count: "exact", head: true }).in("type", types).or(before);
-    if (inFlight) query = query.gte("created_at", new Date(Date.now() - 120_000).toISOString());
-    const result = await query;
-    if (result.error || result.count === null) throw new Error("Routing count unavailable");
-    return result.count;
-  }
-  const [alex, ramzy, pendingAlex, pendingRamzy, waiting] = await Promise.all([
-    count(["web:alex"]),
-    count(["web:ramzy"]),
-    count(["pending:alex"], true),
-    count(["pending:ramzy"], true),
-    count(["web:pending"], true),
+export async function allowInquiry(lead: Lead) {
+  const {id} = identity(lead);
+  const allowed = await Promise.all([
+    rateLimit("guest:" + lead.email, 8, 3_600_000),
+    rateLimit("company:" + id, 40, 3_600_000),
+    rateLimit("inquiries:day", 1000, 86_400_000),
   ]);
-  // Other simultaneous requests can still be deciding. Give each earlier
-  // company its turn in database order, breaking ties in Alex's favor.
-  const gap = alex + pendingAlex - (ramzy + pendingRamzy);
-  const host =
-    waiting < Math.abs(gap)
-      ? gap > 0
-        ? "ramzy"
-        : "alex"
-      : (waiting - Math.abs(gap)) % 2
-        ? "ramzy"
-        : "alex";
-  const pending = "pending:" + host;
-  const claimed = await table()
-    .update({ type: pending })
-    .eq("id", id)
-    .eq("type", "web:pending")
-    .select("id");
-  if (claimed.error) throw new Error("Routing update unavailable");
-  if (!claimed.data.length) {
-    if (retry) throw new Error("Routing reservation changed");
-    return reserve(db, lead, id, true);
-  }
-  return { host, pending, company: row.company, id };
+  return allowed.every(Boolean);
+}
+
+// The database sees a keyed company token, not the contact's identifying fields.
+async function reserve(id: string) {
+  const key = process.env.WEBSITE_ROUTING_SECRET;
+  if (!key || key.length<32) throw new Error("Website routing unavailable");
+  const token = createHmac("sha256",key).update(id).digest("hex");
+  const [r] = await runRouting(sql`select * from web.reserve(${token})`);
+  return {token, ...z.object({ host:z.enum(["alex","ramzy"]),pending:z.boolean(),crm_id:z.string().uuid().nullable() }).parse(r)};
 }
 
 type Tool = "crm_create_account" | "crm_create_contact" | "crm_add_note";
@@ -225,27 +173,21 @@ async function write(tool: Tool, args: Record<string, unknown>, dedup: string) {
 
 export async function recordLead(lead: Lead) {
   secret();
-  const db = await createClient(true);
   const { domain, id } = identity(lead);
-  const route = await reserve(db, lead, id);
+  const route = await reserve(id);
   const actor = route.host + "@endurancelabs.ai";
-  const account = await write(
+  const account = route.crm_id ? {accountId:route.crm_id, created:false} : await write(
     "crm_create_account",
     {
-      name: route.company,
+      name: lead.company,
       domain,
       on_behalf_of: actor,
     },
-    id,
+    id + ":" + lead.company,
   );
   const accountId = z.string().uuid().parse(account.accountId);
   if (route.pending) {
-    const { error } = await db
-      .from("site_leads")
-      .update({ type: (account.created ? "web:" : "matched:") + route.host })
-      .eq("id", id)
-      .eq("type", route.pending);
-    if (error) throw new Error("Routing confirmation unavailable");
+    await runRouting(sql`select web.finalize(${route.token},${account.created === true},${accountId})`);
   }
 
   const [firstName, ...family] = lead.name.split(/\s+/);

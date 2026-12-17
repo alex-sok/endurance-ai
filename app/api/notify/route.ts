@@ -1,9 +1,11 @@
+import { readJson } from "@/lib/http-security";
 import { after } from "next/server";
 import { z } from "zod";
-import { leadSchema, recordLead, sameSite } from "@/lib/website-leads";
+import { allowInquiry, leadSchema, recordLead, sameSite } from "@/lib/website-leads";
 import OpenAI from "openai";
 import { rateLimit, getIP } from "@/lib/rate-limit";
-import { createClient } from "@/lib/supabase/server";
+import { nonProduction } from "@/lib/security-store";
+import { transcript as safeMessages } from "@/lib/advisor";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +61,7 @@ async function scoreConversation(
   if (!apiKey) return { score: 0, reasoning: "Scoring unavailable." };
 
   // Instantiate inside the function so the SDK never runs at build time
-  const client = new OpenAI({ apiKey, baseURL: "https://api.x.ai/v1" });
+  const client = new OpenAI({ apiKey, baseURL: "https://api.x.ai/v1", timeout:5500, maxRetries:0 });
 
   const transcript = messages
     .map((m) => `${m.role === "user" ? "Prospect" : "Assistant"}: ${m.content}`)
@@ -100,95 +102,21 @@ Scoring criteria:
   }
 }
 
-// ── Slack message ─────────────────────────────────────────────────────────────
+// Keep sales details in the CRM. Never relay raw contact data or chat history to Slack.
 function buildSlackMessage(payload: NotifyPayload, score: ScoreResult) {
-  const emoji = score.score >= 75 ? "🔥" : score.score >= 50 ? "⚡" : "💬";
-  const label = score.score >= 75 ? "Hot" : score.score >= 50 ? "Warm" : "Cool";
-
-  const headerText =
-    payload.type === "mission-intake" ? `${emoji} New Mission Intake`
-    : payload.type === "lead-capture"  ? `${emoji} New Lead Captured`
-    : `${emoji} Talk-to-Team Request`;
-
-  const blocks: object[] = [
-    {
-      type: "header",
-      text: { type: "plain_text", text: headerText, emoji: true },
-    },
-    {
-      type: "section",
-      text: {
-        type: "mrkdwn",
-        text: score.reasoning
-          ? `*${label} lead — ${score.score}/100*\n${score.reasoning}`
-          : `*${label} lead — ${score.score}/100*`,
-      },
-    },
-    { type: "divider" },
-  ];
-
-  if (payload.type === "mission-intake") {
-    blocks.push({
-      type: "section",
-      fields: [
-        { type: "mrkdwn", text: `*Name*\n${payload.name || "—"}` },
-        { type: "mrkdwn", text: `*Email*\n${payload.email ? `<mailto:${payload.email}|${payload.email}>` : "—"}` },
-        { type: "mrkdwn", text: `*Company*\n${payload.company || "—"}` },
-      ],
-    });
-    blocks.push({ type: "divider" });
-    blocks.push({
-      type: "section",
-      fields: [
-        { type: "mrkdwn", text: `*Mission*\n${payload.mission}` },
-        { type: "mrkdwn", text: `*Obstacle*\n${payload.obstacle}` },
-        { type: "mrkdwn", text: `*Stakes*\n${payload.stakes}` },
-        { type: "mrkdwn", text: `*Internal Challenges*\n${payload.internalChallenges}` },
-      ],
-    });
-  } else if (payload.type === "lead-capture") {
-    blocks.push({
-      type: "section",
-      fields: [
-        { type: "mrkdwn", text: `*Name*\n${payload.name || "—"}` },
-        { type: "mrkdwn", text: `*Email*\n${payload.email ? `<mailto:${payload.email}|${payload.email}>` : "—"}` },
-        { type: "mrkdwn", text: `*Company*\n${payload.company || "—"}` },
-      ],
-    });
-  } else {
-    blocks.push({
-      type: "section",
-      text: { type: "mrkdwn", text: "Someone clicked the briefing CTA." },
-    });
-  }
-
-  blocks.push({
-    type: "actions",
-    elements: [
-      {
-        type: "button",
-        text: { type: "plain_text", text: "Reply →", emoji: true },
-        url: "mailto:hello@endurancelabs.ai",
-        style: "primary",
-      },
-    ],
-  });
-
-  return { blocks };
+  return {text: "New website " + payload.type + ". Review in CRM. Score " + score.score, unfurl_links:false};
 }
 
 const notification = z.object({
   type: z.enum(["lead-capture", "mission-intake", "talk-to-team"]),
-  messages: z.array(z.object({
-    role: z.enum(["assistant","user"]), content: z.string().max(24_000),
-  })).max(150).optional().default([]),
+  messages: safeMessages.optional().default([]),
 });
 
 export async function POST(request: Request) {
   if (!sameSite(request)) return new Response(null, {status:403});
-  if (!rateLimit("notify:" + getIP(request), 8, 60_000)) return new Response(null,{status:429});
+  if (!await rateLimit("notify:" + getIP(request), 8, 60_000)) return new Response(null,{status:429});
   if (!request.headers.get("content-type")?.includes("application/json")) return new Response(null,{status:415});
-  const raw = await request.json().catch(() => null);
+  const raw = await readJson(request,65536).catch(() => null);
   if (raw?.website) return Response.json({ok:true});
   const checked = notification.safeParse(raw);
   if (!checked.success) return new Response(null,{status:400});
@@ -205,6 +133,7 @@ export async function POST(request: Request) {
       .filter(v => typeof v === "string").join("\n").slice(0,1000) : raw.message,
   });
   if (!lead.success) return new Response(null, {status:400});
+  if (!await allowInquiry(lead.data)) return new Response(null,{status:429});
   const {name,email,company} = lead.data;
   const info = {name:sanitize(name),email:sanitize(email,254),company:sanitize(company),messages};
   const payload: NotifyPayload = mission ? {
@@ -224,23 +153,10 @@ export async function POST(request: Request) {
 
 // Keep the advisor's team notifications independent of scheduling.
 async function notifyTeam(payload: NotifyPayload) {
+  if (nonProduction || !await rateLimit("scoring:daily",200,86_400_000)) return;
   const webhookUrl = process.env.SLACK_WEBHOOK_URL;
-  const context =
-    payload.type === "mission-intake"
-      ? `Prospect completed the full mission intake. Name: ${payload.name || "unknown"}. Company: ${payload.company || "unknown"}. Mission: ${payload.mission}`
-      : payload.type === "lead-capture"
-      ? `Prospect provided contact info through chat. Name: ${payload.name || "unknown"}. Company: ${payload.company || "unknown"}.`
-      : "Prospect clicked the Talk to Team CTA.";
-
-  // Race scoring against a 6s timeout — Slack sends regardless
-  const timeout = new Promise<ScoreResult>((resolve) =>
-    setTimeout(() => resolve({ score: 0, reasoning: "" }), 6000)
-  );
-  const score = await Promise.race([
-    scoreConversation(payload.messages, context),
-    timeout,
-  ]);
-
+  const context = "Inquiry type " + payload.type;
+  const score = await scoreConversation(payload.messages, context);
   if (webhookUrl) {
     try {
       const res = await fetch(webhookUrl, {
@@ -253,20 +169,4 @@ async function notifyTeam(payload: NotifyPayload) {
     }
   }
 
-  try {
-    const db = await createClient(true);
-    const {error} = await db.from("site_leads").insert({
-      type:payload.type, score:score.score || null, score_reasoning:score.reasoning || null,
-      ...(payload.type === "talk-to-team" ? {} : {
-        name:payload.name, email:payload.email, company:payload.company,
-      }),
-      ...(payload.type === "mission-intake" && {
-        mission:payload.mission, obstacle:payload.obstacle,
-        stakes:payload.stakes, internal_challenges:payload.internalChallenges,
-      }),
-    });
-    if (error) console.error("[notify] DB insert failed", error.code);
-  } catch {
-    console.error("[notify] DB insert unavailable");
-  }
 }

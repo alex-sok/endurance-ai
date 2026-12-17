@@ -1,7 +1,7 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 import { Pause, Play, Plus } from "lucide-react";
 
 // Attachment points in the original 1774 × 887 port artwork. The trolley
@@ -44,7 +44,7 @@ function Rigging() {
         <line key={u} x1={u} y1={v} x2={x} y2={y} stroke="url(#steel)" strokeWidth={i === 0 ? 1.55 : 1.2} opacity={[1,.8,.68,.87][i]}/>
       )}
       <g data-spreader="">
-        <image href="/assets/port.webp" width="1774" height="887" clipPath="url(#load-outline)"/>
+        <image width="1774" height="887" clipPath="url(#load-outline)"/>
       </g>
     </svg>
   );
@@ -59,6 +59,13 @@ export function Harbor() {
     const quay = scene.current!;
     const rig = quay.querySelector<SVGSVGElement>(".hoist")!;
     const spreader = rig.querySelector<SVGGElement>("[data-spreader]")!;
+    const photo = quay.querySelector<HTMLImageElement>("picture img")!;
+    const overlay = spreader.querySelector("image")!;
+    const matchImage = () => {
+      if (photo.currentSrc) overlay.setAttribute("href",photo.currentSrc);
+    };
+    photo.addEventListener("load",matchImage);
+    matchImage();
     const shadow = rig.querySelector<SVGPathElement>("[data-shadow]")!;
     const lines = rig.querySelectorAll("line");
     const label = quay.querySelector<HTMLAnchorElement>(".load")!;
@@ -106,6 +113,7 @@ export function Harbor() {
     reduced.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
+      photo.removeEventListener("load",matchImage);
       observer.disconnect();
       cancelAnimationFrame(frame);
       for (const name of events) label.removeEventListener(name, sync);
@@ -125,7 +133,10 @@ export function Harbor() {
         </button>
       </div>
       <div className="quay" ref={scene}>
-        <img src="/assets/port.webp" width="1774" height="887" fetchPriority="high" alt="A crane lifts a single orange container from a ship at the quay."/>
+        <picture>
+          <source media="(max-width: 680px)" srcSet={asset("/assets/port-compact.webp")} />
+          <img src={asset("/assets/port.webp")} width="1774" height="887" fetchPriority="high" alt="A crane lifts a single orange container from a ship at the quay."/>
+        </picture>
         <Rigging/>
         <a className="load" href="#how-it-works" aria-label="Inspect load 608 in a sample billing review">
           <span className="identify">Load 608<Plus size={14} strokeWidth={1.3} aria-hidden="true"/></span>

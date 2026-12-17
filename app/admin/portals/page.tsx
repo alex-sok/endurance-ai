@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { computeAdminToken } from "@/lib/admin-auth";
+import { adminAuthorized } from "@/lib/admin-auth";
 import { redirect } from "next/navigation";
 import AdminPortalList from "@/components/admin/AdminPortalList";
 
@@ -8,9 +8,9 @@ export const dynamic = "force-dynamic";
 export default async function AdminPortalsPage() {
   const cookieStore = await cookies();
   const authCookie = cookieStore.get("admin_auth")?.value;
-  const expectedToken = computeAdminToken();
+  const allowed = await adminAuthorized(authCookie);
 
-  if (!expectedToken || authCookie !== expectedToken) {
+  if (!allowed) {
     redirect("/admin");
   }
 

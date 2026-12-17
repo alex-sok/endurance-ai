@@ -2,11 +2,11 @@ import { findPublishedProposal, canReadProposal } from "@/lib/mission-proposals/
 import { ProposalDocument } from "@/components/mission-proposals/document";
 import { ProposalAccess } from "@/components/mission-proposals/access";
 import { cookies } from "next/headers";
-import { createClient } from "@/lib/supabase/server";
+import { hasPortalStore, createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { PortalShell } from "@/components/portal/PortalShell";
 import { PortalPasswordGate } from "@/components/portal/PortalPasswordGate";
-import { computeAuthToken } from "@/lib/portal-auth";
+import { verifySession } from "@/lib/sessions";
 import type { Portal, PortalSection } from "@/types/portal";
 
 export const dynamic = "force-dynamic";
@@ -25,11 +25,12 @@ export default async function MissionPage({ params }: Props) {
   }
 
   // Use service role to read password_hash (never exposed to client)
+  if (!hasPortalStore()) notFound();
   const supabase = await createClient(true);
 
   const { data: portal, error } = await supabase
     .from("portals")
-    .select("*")
+    .select("id,slug,client_name,tagline,logo_url,hero_title,hero_body,accent_color,is_published,created_at,updated_at,password_hash")
     .eq("slug", slug)
     .eq("is_published", true)
     .single();
@@ -37,18 +38,17 @@ export default async function MissionPage({ params }: Props) {
   if (error || !portal) notFound();
 
   // ── Password gate check ───────────────────────────────────────────────────
-  if (portal.password_hash) {
+  const { password_hash: hash, ...display } = portal;
+  if (hash) {
     const cookieStore = await cookies();
     const authCookie = cookieStore.get(`portal_auth_${slug}`)?.value;
-    const expectedToken = computeAuthToken(slug, portal.password_hash);
-
-    if (authCookie !== expectedToken) {
+    if (!await verifySession(authCookie,"portal:" + slug,hash)) {
       return <PortalPasswordGate slug={slug} />;
     }
   }
 
-  // ── Strip password_hash before passing to client components ───────────────
-  const { password_hash: _, ...safePortal } = portal;
+  // Keep credentials, integration settings and any future fields server-side.
+  const safePortal: Portal = { ...display, config: {} };
 
   const { data: sections } = await supabase
     .from("portal_sections")
@@ -74,5 +74,5 @@ export default async function MissionPage({ params }: Props) {
     };
   });
 
-  return <PortalShell portal={safePortal as Portal} sections={visibleSections} />;
+  return <PortalShell portal={safePortal} sections={visibleSections} />;
 }

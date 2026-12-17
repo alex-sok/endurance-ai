@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import { ApolloTracker } from "@/components/ApolloTracker";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -54,7 +53,6 @@ export default function RootLayout({
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#e85925" />
       </head>
       <body className="h-full antialiased">
-        <ApolloTracker />
         {children}
       </body>
     </html>

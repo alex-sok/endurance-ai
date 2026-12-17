@@ -1,7 +1,5 @@
 import { icon } from './icons.js';
-import { mountAnalytics } from './demo-analytics.js';
 import { mountChat } from './brain-chat.js';
-import { createStore } from './store.js';
 import { additionalLoads, additionalInvoices, additionalAccounts } from './freight-fixtures.js';
 import { enrichInitialLoad, sampleSnapshot, snapshotLabel } from './freight-board-data.js';
 import { createFreightWorkspaceSamples } from './workflow-samples-freight-workspace.js';
@@ -435,7 +433,7 @@ const chat = mountChat('logistics', {provider:()=>({
 const workspaceSamples=createFreightWorkspaceSamples(()=>({
   loads:state.loads,invoices:state.invoices,rates:state.rates,commissions:commissionRows()
 }));
-const store=createStore({workspaceSamples,logisticsWorkspace:true});
+let store;
 const views = {lanes,followups,carriers,settings,overview,loads,control,'invoice-audit':invoiceAudit,commissions,analytics,crm,'agent-portal':agentPortal,'rate-confirmation':rates,'payment-inbox':inbox,assistant};
 let detachWorkflow;
 let renderVersion = 0;
@@ -465,6 +463,17 @@ function render() {
   }
   if (page === 'app-store' || page === 'connections') {
     main.className = 'portal-main workspace-marketplace';
+    if (!store) {
+      main.textContent = 'Loading workspace…';
+      import('./store.js').then(({createStore}) => {
+        if (version!==renderVersion) return;
+        store=createStore({workspaceSamples,logisticsWorkspace:true});
+        render();
+      }).catch(() => {
+        if (version===renderVersion) main.textContent='Workspace unavailable. Please reload.';
+      });
+      return;
+    }
     main.replaceChildren(store.root);
     const sector = new URLSearchParams(location.hash.split('?')[1]).get('industry');
     store.open(page, sector);
@@ -475,10 +484,16 @@ function render() {
     '<div class="portal-note" role="status">' + message + '</div>' + views[page]();
   if (page==='lanes')priceLane(main.querySelector('#lane-offer'));
   if (page==='analytics') {
-    mountAnalytics('freight',{host:main.querySelector('#freight-analytics-host'),provider:()=>state.loads.map(load=>({
+    import('./demo-analytics.js').then(({mountAnalytics})=>{
+      if (version!==renderVersion) return;
+      mountAnalytics('freight',{host:main.querySelector('#freight-analytics-host'),provider:()=>state.loads.map(load=>({
       id:load.id,lane:load.route,revenue:load.customer,cost:load.carrier,status:load.status,broker:load.broker,
       deliveryAt:load.deliveryAt,pickupAt:load.pickupAt,actualDeliveryAt:load.actualDeliveryAt
     }))});
+    }).catch(()=>{
+      const host = main.querySelector('#freight-analytics-host');
+      if (version===renderVersion && host) host.textContent='Analytics unavailable. Please reload.';
+    });
   }
   main.querySelectorAll('.portal-tools button').forEach(b=>b.classList.add('btn', b.classList.contains('secondary-action')?'ghost':'primary'));
   main.querySelectorAll('.portal-box').forEach(b=>b.classList.add('panel'));
@@ -600,7 +615,7 @@ document.addEventListener('click', event => {
   if (trigger.matches('.modal-close')) return detail.close();
   if (trigger.matches('#reset')) {
     state = initial();
-    store.reset();
+    store?.reset();
     chat.reset();
     document.documentElement.dataset.theme = 'dark';
     if (nav.dataset.compact === 'true') nav.querySelector('.ws-collapse').click();

@@ -1,0 +1,75 @@
+import { z } from "zod";
+import { readJson, privateHeaders } from "@/lib/http-security";
+import { rateLimit } from "@/lib/rate-limit";
+import { nonProduction } from "@/lib/security-store";
+
+export const transcript = z.array(z.object({
+  role:z.enum(["user","assistant"]), content:z.string().min(1).max(4000),
+})).max(32).refine(rows => rows.reduce((n,row) => n + row.content.length,0) <= 18_000);
+type Conversation = z.infer<typeof transcript>;
+const input = z.object({
+  messages:transcript.refine(rows => rows.at(-1)?.role === "user"),
+  session_id:z.string().uuid().nullish(),
+});
+
+export async function readConversation(request: Request) {
+  return input.safeParse(await readJson(request,65_536).catch(() => null));
+}
+export async function advisorResponse(request: Request, messages:Conversation, instructions:string, model:string) {
+  // Vercel's short-lived deployment identity keeps the production xAI key off staging.
+  const gateway = nonProduction && !process.env.STAGING_XAI_API_KEY;
+  const key = gateway ? process.env.VERCEL_OIDC_TOKEN :
+    nonProduction ? process.env.STAGING_XAI_API_KEY : process.env.XAI_API_KEY;
+  const endpoint = gateway ? "https://ai-gateway.vercel.sh/v1/responses" : "https://api.x.ai/v1/responses";
+  if (gateway) model = "spacexai/grok-4.20-reasoning";
+  if (!key) return new Response("The advisor is unavailable. Please use the booking form.",{status:503,headers:privateHeaders});
+  if (!await rateLimit("ai:daily",nonProduction ? 80 : 500,86_400_000)) return new Response(null,{status:429});
+  const stop = new AbortController();
+  const signal = AbortSignal.any([request.signal,stop.signal,AbortSignal.timeout(30_000)]);
+  const output = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      let didWrite=false;
+      try {
+        const res = await fetch(endpoint,{
+          method:"POST",signal,redirect:"error",cache:"no-store",
+          headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
+          body:JSON.stringify({model,instructions,input:messages,stream:true,max_output_tokens:1200}),
+        });
+        if (!res.ok || !res.body) throw new Error();
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "", bytes=0;
+        for (;;) {
+          const {done,value} = await reader.read();
+          if (done) break;
+          bytes+=value.byteLength;
+          if(bytes>1_000_000) throw new Error();
+          buffer+=decoder.decode(value,{stream:true});
+          const lines=buffer.split("\n");
+          buffer=lines.pop() ?? "";
+          for(const line of lines) {
+            if (!line.startsWith("data:")) continue;
+            const data=line.slice(5).trim();
+            if (!data || data==="[DONE]") continue;
+            const event=JSON.parse(data);
+            if (event.type==="response.output_text.delta" && typeof event.delta==="string") {
+              controller.enqueue(output.encode(event.delta));
+              didWrite=true;
+            }
+          }
+        }
+        if (!didWrite) throw new Error();
+      } catch {
+        if (!stop.signal.aborted && !request.signal.aborted) {
+          controller.enqueue(output.encode("\n\nThe advisor is temporarily unavailable. Please try again or [book a time](/book)."));
+        }
+      } finally {
+        if (!stop.signal.aborted) controller.close();
+        stop.abort();
+      }
+    },
+    cancel() { stop.abort(); },
+  });
+  return new Response(stream,{headers:{...privateHeaders,"Content-Type":"text/plain; charset=utf-8","X-Content-Type-Options":"nosniff"}});
+}

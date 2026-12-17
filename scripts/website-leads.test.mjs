@@ -1,13 +1,25 @@
 // node --test --test-force-exit scripts/website-leads.test.mjs (Node 24)
 // Real request handlers and Supabase client, isolated HTTP fixtures. Nothing
 // can reach a real CRM, waitlist or calendar from these tests.
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
+const db = new PGlite();
+await db.exec("create role website_runtime");
+await db.exec(await readFile(new URL("../db/001_website.sql",import.meta.url),"utf8"));
+await db.exec("set role website_runtime");
+const orm = drizzle(db);
+globalThis.runFixture = async query => (await orm.execute(query)).rows;
 registerHooks({
   resolve(specifier, context, next) {
+    if (specifier === "@/lib/routing-db") {
+      return {url:"data:text/javascript,export const runRouting=globalThis.runFixture", shortCircuit:true};
+    }
     if (specifier.startsWith("@/lib/")) {
       return { url: new URL("../" + specifier.slice(2) + ".ts", import.meta.url).href, shortCircuit: true };
     }
@@ -20,12 +32,16 @@ registerHooks({
 Object.assign(process.env, {
   NODE_ENV: "production",
   ENDURANCE_CRM_KEY: "fixture",
+  WEBSITE_ROUTING_SECRET: "routing-fixture-".repeat(3),
+  WEBSITE_SESSION_SECRET: "sessions-fixture-".repeat(3),
+  WEBSITE_DATABASE_URL: "",
+  VERCEL: "",
+  VERCEL_ENV: "",
   SUPABASE_SERVICE_ROLE_KEY: "fixture",
   NEXT_PUBLIC_SUPABASE_URL: "https://website.invalid",
 });
 
-const reservations = new Map(),
-  accounts = new Map(),
+const accounts = new Map(),
   contacts = new Map(),
   notes = [],
   waitlist = [];
@@ -39,31 +55,14 @@ let offline = false;
 let contactFailures = 0;
 const contactAttempts = [];
 let conflict = false;
+let lostResponse = false;
 
-function storage(method, { pathname, searchParams: q }, body) {
+function storage(method, { pathname }, body) {
   if (pathname.endsWith("/waitlist")) {
     waitlist.push(body);
     return new Response(null, { status: 201 });
   }
-  assert.ok(pathname.endsWith("/site_leads"));
-  if (method === "POST") {
-    if (reservations.has(body.id)) return Response.json({ code: "23505" }, { status: 409 });
-    reservations.set(body.id, { ...body, created_at: new Date(reservations.size * 1000).toISOString() });
-    return new Response(null, { status: 201 });
-  }
-  if (method === "HEAD") {
-    const before = q.get("or").split("created_at.lt.")[1].split(",")[0];
-    const count = [...reservations.values()].filter(
-      (r) => r.created_at < before && q.get("type").includes(r.type),
-    ).length;
-    return new Response(null, { headers: { "Content-Range": "*/" + count } });
-  }
-  const row = reservations.get(q.get("id").slice(3));
-  if (method === "GET") return Response.json(row);
-  assert.equal(method, "PATCH");
-  if (q.get("type") !== "eq." + row.type) return Response.json([]);
-  Object.assign(row, body);
-  return Response.json([{ id: row.id }]);
+  throw Error("Unexpected fixture endpoint");
 }
 
 function crm(tool, headers, body) {
@@ -110,6 +109,7 @@ globalThis.fetch = async (input, init = {}) => {
   if (url.pathname.endsWith("/slots")) return Response.json({ slots: [slot], slotMinutes: 30 });
   if (conflict) return new Response(null, { status: 409 });
   meetings.push({ host: url.pathname.split("/").at(-1), ...body });
+  if (lostResponse) throw new Error("Synthetic connection loss after calendar write");
   return Response.json({ ok: true, bookingId: randomUUID(), startsAt: slot.start, endsAt: slot.end });
 };
 
@@ -136,7 +136,7 @@ test("origin, field and type validation precede all writes", async () => {
   assert.equal((await send(submit, lead("a.test", { email: "bad" }))).status, 400);
   assert.equal((await send(advisor, { type: "web:alex" })).status, 400);
   assert.equal((await send(submit, lead("a.test", { website: "trap" }))).status, 200);
-  assert.equal(reservations.size, 0);
+  assert.equal(accounts.size,0);
 });
 test("alternate new companies, retain existing owners and dedupe repeated requests", async () => {
   accounts.set("existing.test", { accountId: randomUUID(), on_behalf_of: "existing" });
@@ -199,6 +199,8 @@ test("the scheduler uses a short-lived receipt, refreshes conflicts and ignores 
   assert.equal((await send(schedule, confirm)).status, 409);
   conflict = false;
   assert.equal((await send(schedule, confirm)).status, 200);
+  assert.equal((await send(schedule,confirm)).status,200);
+  assert.equal((await send(schedule,{...confirm,start:new Date(Date.now()+172_800_000).toISOString()})).status,425);
   assert.deepEqual(meetings, [
     {
       host,
@@ -275,4 +277,26 @@ test("AI entry and self-report stay distinct on the same contact that books the 
   }));
   assert.equal(invalid.searchEntry, undefined);
   assert.equal(invalid.discovery, undefined);
+});
+
+test("parallel confirmations and a lost response never send an extra invitation", async () => {
+  const {ticket} = await (await send(submit,lead("response.test"))).json();
+  const message = { ticket, action:"confirm", start:slot.start };
+  const before = meetings.length;
+  lostResponse = true;
+  try {
+    const responses = await Promise.all([send(schedule,message),send(schedule,message)]);
+    assert.deepEqual(responses.map(r=>r.status).sort(),[425,502]);
+    assert.equal((await send(schedule,message)).status,425);
+    assert.equal(meetings.length,before+1);
+  } finally { lostResponse = false; }
+});
+
+test("a missing CRM key stops the lead before the first write", async () => {
+  const before = accounts.size;
+  delete process.env.ENDURANCE_CRM_KEY;
+  try {
+    assert.equal((await send(submit,lead("unconfigured.test"))).status,503);
+    assert.equal(accounts.size,before);
+  } finally { process.env.ENDURANCE_CRM_KEY = "fixture"; }
 });

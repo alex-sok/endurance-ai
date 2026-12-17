@@ -5,6 +5,8 @@ export const metadata = pageMetadata("/case-studies");
 
 export default function Page(){
 return <Frame current="/case-studies">
+<link rel="preload" as="image" href="/assets/models-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
+    <link rel="preload" as="image" href="/assets/models.webp" media="(width > 720px)" fetchPriority="high" />
 <main id="main">
   <div className="directory-intro wrap">
     <h1>Freight brokerage case studies</h1>

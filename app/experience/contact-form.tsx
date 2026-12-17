@@ -40,7 +40,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
           workflow,
           page: location.pathname,
           searchEntry: searchEntry(),
-          ...(source === "advisor" ? { type: "lead-capture", messages } : {}),
+          ...(source === "advisor" ? { type: "lead-capture", messages: messages?.slice(-8).map(m => ({role:m.role,content:m.content.slice(0,2000)})) } : {}),
         }),
       });
       if (response.status === 400) return setError("Check your name, company and work email.");

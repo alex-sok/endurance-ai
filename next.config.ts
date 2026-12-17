@@ -16,18 +16,20 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      // Next.js requires unsafe-inline for its runtime scripts; Apollo tracker CDN
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://assets.apollo.io",
+      process.env.NODE_ENV === "development"
+        ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+        : "script-src 'self' 'unsafe-inline'",
+      "object-src 'none'",
+      "script-src-attr 'none'",
       // Inline styles used by Tailwind + Google Fonts
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       // OpenStreetMap raster tiles for the Margins demo's live shipment map (/margins)
       "img-src 'self' data: blob: https://*.tile.openstreetmap.org",
-      // Allow calls to our own API, xAI (streaming), OpenAI (embeddings), and Apollo tracking
-      "connect-src 'self' https://api.x.ai https://hooks.slack.com https://api.openai.com https://*.apollo.io https://aplo-evnt.com",
+      "connect-src 'self'",
       // Draco/GLTF decoders (proxied /logistics/new WebGL hero) run in blob-URL workers
       "worker-src 'self' blob:",
-      // No iframes anywhere
+      // First-party demo frames only
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -53,7 +55,10 @@ const legacyPages = {
   ].map(page => [page, "/" + page])),
 };
 
+const version = process.env.VERCEL_GIT_COMMIT_SHA?.match(/^[a-f0-9]{12}/)?.[0];
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_ASSET_RELEASE:version ?? "" },
+  poweredByHeader: false,
   devIndicators,
   // Home dir has a stray package-lock.json; pin Turbopack to this app so
   // tailwindcss resolves from endurance-ai/node_modules, not ~/ .
@@ -76,6 +81,11 @@ const nextConfig: NextConfig = {
           ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
           : securityHeaders,
       },
+      ...(version ? [{
+        source: "/assets/:asset*",
+        has: [{ type: "query" as const, key:"v", value:version }],
+        headers: [{key:"Cache-Control",value:"public, max-age=31536000, immutable"}],
+      }] : []),
       // Keep the demo directory discoverable, but keep fictional workspaces
       // and their duplicate HTML entry points out of search results.
       ...["/demos/:path+", "/brain/demo", "/brain/console", "/brain/reel", "/margins/app/:path*"].map((source) => ({
@@ -102,14 +112,6 @@ const nextConfig: NextConfig = {
       // stays on our domain, no redirect.
       { source: "/BPOS", destination: "https://brain-powered-os.vercel.app/BPOS" },
       { source: "/BPOS/:path*", destination: "https://brain-powered-os.vercel.app/BPOS/:path*" },
-      // Copperline Logistics — the freight-brokerage platform demo (Next.js app on
-      // Vercel) at endurancelabs.ai/copperline. Same clean-proxy pattern as /BPOS:
-      // the app is served under basePath "/copperline", so every route and asset is
-      // self-contained under that subpath and nothing resolves root-absolute.
-      // Password-gated in proxy.ts; /copperline/access is a real page in this app and
-      // wins over these rewrites because an array return is matched afterFiles.
-      { source: "/copperline", destination: "https://copperline-portal-gray.vercel.app/copperline" },
-      { source: "/copperline/:path*", destination: "https://copperline-portal-gray.vercel.app/copperline/:path*" },
       // Remi (AI conversation-intelligence demo on GitHub Pages) at endurancelabs.ai/remi
       // via a reverse-proxy rewrite. skipTrailingSlashRedirect (above) keeps /remi/ from
       // being stripped; the page itself hops /remi -> /remi/ client-side so its external

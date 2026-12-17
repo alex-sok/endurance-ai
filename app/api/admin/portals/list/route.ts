@@ -6,7 +6,7 @@
  */
 
 import { cookies } from "next/headers";
-import { computeAdminToken } from "@/lib/admin-auth";
+import { adminAuthorized } from "@/lib/admin-auth";
 import { createClient } from "@/lib/supabase/server";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 
@@ -15,15 +15,15 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   // ── Rate limiting ─────────────────────────────────────────────────────────────
   const ip = getIP(request);
-  if (!rateLimit(ip, 30, 60_000)) {
+  if (!await rateLimit("admin/portals/list:" + ip, 30, 60_000)) {
     return Response.json({ error: "Too many requests" }, { status: 429 });
   }
 
   const cookieStore = await cookies();
   const authCookie = cookieStore.get("admin_auth")?.value;
-  const expectedToken = computeAdminToken();
+  const allowed = await adminAuthorized(authCookie);
 
-  if (!expectedToken || authCookie !== expectedToken) {
+  if (!allowed) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -31,11 +31,11 @@ export async function GET(request: Request) {
 
   const { data: portals, error } = await supabase
     .from("portals")
-    .select("id, slug, client_name, hero_title, hero_body, accent_color, is_published, password_hint, config, created_at")
+    .select("id, slug, client_name, hero_title, hero_body, accent_color, is_published, config, created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    return Response.json({ error: "Portal list unavailable" }, { status: 500 });
   }
 
   // Get chunk counts per portal

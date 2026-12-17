@@ -1,3 +1,5 @@
+import { notionKey } from "@/lib/notion-sync";
+import { readJson, sameOrigin } from "@/lib/http-security";
 /**
  * PATCH /api/admin/portals/[id]
  *
@@ -6,7 +8,7 @@
  */
 
 import { cookies } from "next/headers";
-import { computeAdminToken } from "@/lib/admin-auth";
+import { adminAuthorized } from "@/lib/admin-auth";
 import { createClient } from "@/lib/supabase/server";
 import { fetchAndChunkPage } from "@/lib/notion-sync";
 import { embedBatch } from "@/lib/embed";
@@ -28,17 +30,18 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   // ── Rate limiting ─────────────────────────────────────────────────────────────
+  if (!sameOrigin(request)) return new Response(null,{status:403});
   const ip = getIP(request);
-  if (!rateLimit(ip, 30, 60_000)) {
+  if (!await rateLimit("admin/portals/[id]:" + ip, 30, 60_000)) {
     return Response.json({ error: "Too many requests" }, { status: 429 });
   }
 
   // ── Auth ─────────────────────────────────────────────────────────────────────
   const cookieStore = await cookies();
   const authCookie = cookieStore.get("admin_auth")?.value;
-  const expectedToken = computeAdminToken();
+  const allowed = await adminAuthorized(authCookie);
 
-  if (!expectedToken || authCookie !== expectedToken) {
+  if (!allowed) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -46,7 +49,10 @@ export async function PATCH(
 
   let body: Record<string, string | boolean>;
   try {
-    body = await request.json();
+    body = await readJson(request,16384);
+    if (Object.entries(body).some(([key,value]) =>
+      typeof value !== "string" && !(key === "is_published" && typeof value === "boolean")
+    )) return new Response(null,{status:400});
   } catch {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }
@@ -64,7 +70,7 @@ export async function PATCH(
   // ── Fetch current portal ──────────────────────────────────────────────────────
   const { data: portal, error: fetchError } = await supabase
     .from("portals")
-    .select("id, slug, config")
+    .select("id, slug, config, password_hash")
     .eq("id", id)
     .single();
 
@@ -81,8 +87,13 @@ export async function PATCH(
   if (is_published !== undefined) updates.is_published = is_published === true || is_published === "true";
 
   if (new_password?.trim()) {
+    if (new_password.trim() !== new_password || new_password.length<12 || Buffer.byteLength(new_password)>72) return Response.json({error:"Invalid access code length"},{status:400});
     updates.password_hash = await bcrypt.hash(new_password, 12);
-    updates.password_hint = `${new_password.slice(0, 2)}****`;
+    updates.password_hint = null;
+  }
+
+  if (updates.is_published && !portal.password_hash && !updates.password_hash) {
+    return Response.json({error:"Set a new access code before publishing."},{status:400});
   }
 
   // ── Parse new Notion URL ──────────────────────────────────────────────────────
@@ -105,15 +116,16 @@ export async function PATCH(
     .eq("id", id);
 
   if (updateError) {
-    return Response.json({ error: updateError.message }, { status: 500 });
+    return Response.json({ error: "Portal update failed" }, { status: 500 });
   }
 
   // ── Sync new Notion page ──────────────────────────────────────────────────────
   let syncResult: Record<string, unknown> | null = null;
 
-  if (newNotionPageId && process.env.NOTION_API_TOKEN) {
+  const notionToken = notionKey();
+  if (newNotionPageId && notionToken) {
     try {
-      const chunks = await fetchAndChunkPage(newNotionPageId, process.env.NOTION_API_TOKEN);
+      const chunks = await fetchAndChunkPage(newNotionPageId, notionToken);
 
       if (chunks.length > 0) {
         const BATCH_SIZE = 20;
@@ -146,8 +158,8 @@ export async function PATCH(
       } else {
         syncResult = { chunks_found: 0, chunks_embedded: 0, note: "No content found in Notion page" };
       }
-    } catch (err) {
-      console.error("[admin] Sync failed:", err);
+    } catch {
+      console.error("[admin] Sync failed");
       syncResult = { error: "Sync failed — check Notion connection" };
     }
   }

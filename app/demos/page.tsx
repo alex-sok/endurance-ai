@@ -12,6 +12,8 @@ const desks = [
 ];
 export default function DemoLibrary(){
   return <Frame current="/demos">
+    <link rel="preload" as="image" href="/assets/models-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
+    <link rel="preload" as="image" href="/assets/models.webp" media="(width > 720px)" fetchPriority="high" />
     <main id="main">
       <div className="wrap directory-intro">
         <h1>Try Brain OS</h1>

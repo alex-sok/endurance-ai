@@ -186,7 +186,7 @@ export function LoadReview() {
             <div className="pm-tabs" role="tablist" aria-label="Review load 608">
               {views.map(({title, copy, short}, i) =>
                 <button key={title} id={"review-" + i} role="tab" aria-selected={i === step}
-                  aria-controls="load-review" aria-label={title} ref={el => { controls.current[i] = el; }}
+                  aria-controls="load-review" ref={el => { controls.current[i] = el; }}
                   tabIndex={step === i ? 0 : -1} onClick={() => setStep(i)}
                   onKeyDown={e => {
                     const next = ({ ArrowDown:i+1, ArrowRight:i+1, ArrowUp:i-1, ArrowLeft:i-1,

@@ -1,7 +1,8 @@
 const film = document.querySelector('.fo-motion video');
 const toggle = document.querySelector('.fo-motion button');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reducedMotion.matches;
+const conserve = () => navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType ?? "");
+let paused = reducedMotion.matches || conserve();
 let visible = false;
 
 function updatePlayback() {
@@ -21,7 +22,7 @@ toggle.addEventListener('click', () => {
   updatePlayback();
 });
 reducedMotion.addEventListener('change', event => {
-  paused = event.matches;
+  paused = event.matches || conserve();
   updatePlayback();
 });
 document.addEventListener('visibilitychange', updatePlayback);

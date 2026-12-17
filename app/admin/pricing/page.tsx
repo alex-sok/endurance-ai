@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { computeAdminToken } from "@/lib/admin-auth";
+import { adminAuthorized } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -348,8 +348,8 @@ export default async function PricingPage() {
   // Auth gate
   const cookieStore = await cookies();
   const authCookie  = cookieStore.get("admin_auth")?.value;
-  const expected    = computeAdminToken();
-  if (!expected || authCookie !== expected) redirect("/admin");
+  const allowed = await adminAuthorized(authCookie);
+  if (!allowed) redirect("/admin");
 
   return (
     <div

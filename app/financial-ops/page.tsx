@@ -202,8 +202,10 @@ export default function FinancialOps() {
               playsInline
               preload="none"
               poster="/assets/financial-ops.webp"
-              src="/assets/financial-ops.mp4"
-            />
+            >
+              <source src="/assets/financial-ops-compact.mp4" media="(max-width: 720px)" type="video/mp4" />
+              <source src="/assets/financial-ops.mp4" type="video/mp4" />
+            </video>
             <button aria-label="Play chart animation" hidden>
               <Play size={15} />
               <Pause size={15} />

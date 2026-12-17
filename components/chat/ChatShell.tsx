@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useReducer, useRef, useEffect, useCallback, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -50,7 +51,6 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
   const [streamingText, setStreamingText] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [showLeadForm, setShowLeadForm] = useState(false);
   const [leadDismissed, setLeadDismissed] = useState(false);
   // Has the conversation started (beyond the initial welcome)?
   const hasStarted = state.messages.length > 1;
@@ -58,12 +58,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
   // Show lead form after the 2nd assistant message (welcome + first real reply)
   // — user is engaged at this point, not cold
   const assistantMessageCount = state.messages.filter((m) => m.role === "assistant").length;
-  useEffect(() => {
-    if (!leadDismissed && assistantMessageCount >= 2) {
-      setShowLeadForm(true);
-    }
-  }, [assistantMessageCount, leadDismissed]);
-
+  const showLeadForm = !leadDismissed && assistantMessageCount >= 2;
 
   // ── Scroll to bottom ────────────────────────────────────────────────────
   // Smooth scroll when a message is added or typing indicator changes
@@ -90,7 +85,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...payload,
-        messages: messages.map((m) => ({ role: m.role, content: m.content })),
+        messages: messages.slice(-8).map((m) => ({ role: m.role, content: m.content.slice(0,2000) })),
       }),
     }).catch(() => {});
   }, []);
@@ -110,7 +105,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            messages: messages.map((m) => ({ role: m.role, content: m.content })),
+            messages: messages.slice(-8).map((m) => ({ role: m.role, content: m.content.slice(0,2000) })),
             session_id: getSessionId?.() ?? null,
           }),
           signal: abortRef.current.signal,
@@ -195,7 +190,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
           className="flex items-center justify-between px-1 pt-6 pb-4 shrink-0 border-b border-[#e6e5e0]"
         >
           <div className="flex items-center">
-            <img src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-5 w-auto" />
+            <Image unoptimized width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-5 w-auto" />
           </div>
           <a
             href="mailto:hello@endurancelabs.ai"
@@ -242,7 +237,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
             <motion.div key="lead-form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <LeadCaptureCard
                 messages={state.messages.map(({role, content}) => ({role,content}))}
-                onSkip={() => { setShowLeadForm(false); setLeadDismissed(true); }}
+                onSkip={() => { setLeadDismissed(true); }}
               />
             </motion.div>
           )}

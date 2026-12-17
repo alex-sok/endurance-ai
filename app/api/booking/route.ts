@@ -1,3 +1,5 @@
+import { readJson } from "@/lib/http-security";
+import { claim, finish, receipt } from "@/lib/security-store";
 import { z } from "zod";
 import { getIP, rateLimit } from "@/lib/rate-limit";
 import { CRM, openTicket, sameSite } from "@/lib/website-leads";
@@ -16,8 +18,8 @@ export async function POST(request: Request) {
   if (!sameSite(request)) return new Response(null, { status: 403 });
   if (!request.headers.get("content-type")?.includes("application/json"))
     return new Response(null, { status: 415 });
-  if (!rateLimit("booking:" + getIP(request), 24, 60_000)) return new Response(null, { status: 429 });
-  const body = await request.json().catch(() => null);
+  if (!await rateLimit("booking:" + getIP(request), 24, 60_000)) return new Response(null, { status: 429 });
+  const body = await readJson(request,16384).catch(() => null);
   const guest = openTicket(body?.ticket);
   if (!guest) return new Response(null, { status: 401 });
   const url = CRM + "/api/book/" + guest.host;
@@ -35,7 +37,19 @@ export async function POST(request: Request) {
     if (body.action !== "confirm" || !time.success || Date.parse(time.data) <= Date.now()) {
       return new Response(null, { status: 400 });
     }
-    if (!rateLimit("confirm:" + getIP(request), 4, 60_000)) return new Response(null, { status: 429 });
+    if (!await rateLimit("confirm:" + getIP(request), 4, 60_000)) return new Response(null, { status: 429 });
+    if (!await rateLimit("confirm-guest:"+guest.email, 6, 3_600_000)) return new Response(null,{status:429});
+    // Lock across instances, tabs and re-issued tickets. Release only when the
+    // scheduler definitively rejected a slot. Leave uncertain writes pending.
+    const id = "booking:" + guest.contactId;
+    if (!await claim(id, 3_600_000)) {
+      const previous = await receipt(id);
+      if (previous && previous !== "pending") {
+        const saved = JSON.parse(previous);
+        if (saved.requested === time.data) return Response.json(saved.event, options);
+      }
+      return new Response(null,{status:425,headers:options.headers});
+    }
     // The CRM rechecks availability under its per-host booking lock.
     // Never retry this POST automatically, since it sends an invitation.
     const res = await fetch(url, {
@@ -51,11 +65,16 @@ export async function POST(request: Request) {
         contactId: guest.contactId,
       }),
     });
-    if (res.status === 409) return new Response(null, { status: 409 });
+    if (res.status === 409) {
+      await finish(id);
+      return new Response(null, { status: 409 });
+    }
     if (!res.ok) return new Response(null, { status: 502 });
     const event = await res.json();
     if (!event.ok || !event.bookingId) return new Response(null, { status: 502 });
-    return Response.json({ ok: true, start: event.startsAt, end: event.endsAt }, options);
+    const confirmed = { ok: true, start: event.startsAt, end: event.endsAt };
+    await finish(id,JSON.stringify({requested:time.data,event:confirmed}));
+    return Response.json(confirmed,options);
   } catch {
     return new Response(null, { status: 502 });
   }

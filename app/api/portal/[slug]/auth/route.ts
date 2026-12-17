@@ -1,8 +1,10 @@
-import { createHmac } from "crypto";
+import { readJson } from "@/lib/http-security";
+import { fingerprint } from "@/lib/security-store";
+import { sameOrigin, safeReferrer } from "@/lib/http-security";
 import bcrypt from "bcryptjs";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, hasPortalStore } from "@/lib/supabase/server";
 import { rateLimit, getIP } from "@/lib/rate-limit";
-import { computeAuthToken } from "@/lib/portal-auth";
+import { issueSession } from "@/lib/sessions";
 
 export const dynamic = "force-dynamic";
 
@@ -11,10 +13,11 @@ export async function POST(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
+  if (!sameOrigin(request) || !hasPortalStore() || !/^[a-z0-9-]{1,100}$/.test(slug)) return new Response(null,{status:403});
 
   // ── Rate limit: 10 attempts per minute per IP ─────────────────────────────
   const ip = getIP(request);
-  if (!rateLimit(`auth:${ip}`, 10, 60_000)) {
+  if (!await rateLimit(`auth:${ip}`, 10, 60_000)) {
     return new Response("Too many requests", { status: 429 });
   }
 
@@ -22,10 +25,11 @@ export async function POST(
   let email: string;
   let name: string;
   try {
-    const body = await request.json();
+    const body = await readJson(request,16384);
     password = typeof body.password === "string" ? body.password.trim() : "";
     email    = typeof body.email    === "string" ? body.email.trim().toLowerCase() : "";
     name     = typeof body.name     === "string" ? body.name.trim() : "";
+    if (Buffer.byteLength(password)>72 || email.length>254 || name.length>120) return new Response(null,{status:400});
     if (!password) return new Response("Password required", { status: 400 });
     if (!email)    return new Response("Email required",    { status: 400 });
   } catch {
@@ -51,25 +55,26 @@ export async function POST(
   }
 
   // ── Create analytics session ──────────────────────────────────────────────
-  const userAgent = request.headers.get("user-agent") ?? undefined;
+  const userAgent = request.headers.get("user-agent")?.slice(0,256);
   const { data: session } = await supabase
     .from("portal_sessions")
     .insert({
       portal_id:  portal.id,
       email,
       name:       name || null,
-      referrer:   request.headers.get("referer") ?? null,
+      referrer:   safeReferrer(request),
       user_agent: userAgent,
-      ip_hash:    ip ? createHmac("sha256", "ip-salt").update(ip).digest("hex").slice(0, 16) : null,
+      ip_hash:    ip ? fingerprint("ip:" + ip).slice(0, 16) : null,
     })
     .select("id")
     .single();
 
   // ── Set cookies ───────────────────────────────────────────────────────────
-  const authToken  = computeAuthToken(slug, portal.password_hash ?? "");
+  if (!session) return new Response(null,{status:503});
+  const authToken = await issueSession("portal:" + slug,portal.password_hash ?? "", 86400,session.id);
   const sessionId  = session?.id ?? "";
   const isProd     = process.env.NODE_ENV === "production";
-  const maxAge     = 60 * 60 * 24 * 30; // 30 days
+  const maxAge     = 86400;
 
   const authCookie = [
     `portal_auth_${slug}=${authToken}`,
@@ -86,7 +91,7 @@ export async function POST(
     ...(isProd ? ["Secure"] : []),
   ].join("; ");
 
-  const headers = new Headers();
+  const headers = new Headers({"Cache-Control":"private, no-store"});
   headers.append("Set-Cookie", authCookie);
   headers.append("Set-Cookie", sidCookie);
 

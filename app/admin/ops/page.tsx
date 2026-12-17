@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { computeAdminToken } from "@/lib/admin-auth";
+import { adminAuthorized } from "@/lib/admin-auth";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -125,8 +125,8 @@ export default async function OpsPage() {
   // Auth gate
   const cookieStore = await cookies();
   const authCookie  = cookieStore.get("admin_auth")?.value;
-  const expected    = computeAdminToken();
-  if (!expected || authCookie !== expected) redirect("/admin");
+  const allowed = await adminAuthorized(authCookie);
+  if (!allowed) redirect("/admin");
 
   const supabase = await createClient(true);
 
@@ -168,7 +168,6 @@ export default async function OpsPage() {
   const todaySiteSessions  = siteSessions.filter((s) => s.started_at >= todayIso);
   const todayChatOpens     = todaySiteSessions.filter((s) => s.chat_opened).length;
   const todayLeads         = leads.filter((l) => l.created_at >= todayIso).length;
-  const todayPortalSessions = portalSessions.filter((s) => s.started_at >= todayIso).length;
 
   // This week
   const weekStart = new Date();

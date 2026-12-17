@@ -319,3 +319,9 @@ body:has(.endurance-site){margin:0;background:#090a0b;color:#f4f5f6;font-family:
 .endurance-site .lp-plan .p-rule {stroke:var(--line)}
 .endurance-site .lp-plan .p-solid {fill:#dddee2}
 @media(max-width:760px){.study-pair {grid-template-columns:1fr}.study-pair .model {max-width:12rem}}
+
+@media (max-width: 720px) {
+  .endurance-site .model:not(.depot,.core) {background-image:url('/assets/models-compact.webp')}
+  .endurance-site .model.city {background-image:url('/assets/studio-compact.webp')}
+  .endurance-site .model:is(.depot,.core) {background-image:url('/assets/guides-compact.webp')}
+}

@@ -91,7 +91,7 @@ export function Growth() {
         <figure className="pm-weekly">
           <button type="button" className="pm-clock" aria-haspopup="dialog" aria-controls="savings-dialog"
             onClick={openCalculator} title="Open time savings calculator"
-            aria-label={`Time back each week, ${shownHours} ${shownHours === 1 ? "hour" : "hours"} and ${shownMinutes} minutes. Open time savings calculator`}>
+            aria-label={`Time back each week ${String(shownHours).padStart(2, "0")} Hours ${String(shownMinutes).padStart(2, "0")} Minutes. Open time savings calculator`}>
             <span className="pm-clock-title">Time back each week</span>
             <span className="pm-clock-face">
               <ClockUnit value={shownHours} previous={clock.previous?.h} unit="Hours"/>

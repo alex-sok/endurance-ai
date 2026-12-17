@@ -1,18 +1,12 @@
+import { sameOrigin } from "@/lib/http-security";
+import { readConversation, advisorResponse } from "@/lib/advisor";
 import { cookies } from "next/headers";
 import { rateLimit, getIP } from "@/lib/rate-limit";
-import { createClient } from "@/lib/supabase/server";
-import { computeAuthToken } from "@/lib/portal-auth";
+import { hasPortalStore, createClient } from "@/lib/supabase/server";
+import { verifySession } from "@/lib/sessions";
 import { embedText } from "@/lib/embed";
 
 export const dynamic = "force-dynamic";
-
-const MAX_MESSAGES = 40;
-const MAX_MESSAGE_LENGTH = 3_000;
-
-interface Message {
-  role: "user" | "assistant";
-  content: string;
-}
 
 // ── Build the portal system prompt ────────────────────────────────────────────
 function buildSystemPrompt(
@@ -54,9 +48,10 @@ export async function POST(
 ) {
   const { slug } = await params;
 
+  if (!sameOrigin(request) || !hasPortalStore() || !/^[a-z0-9-]{1,100}$/.test(slug)) return new Response(null,{status:403});
   // Rate limiting
   const ip = getIP(request);
-  if (!rateLimit(ip, 15, 60_000)) {
+  if (!await rateLimit("portal/[slug]/chat:" + ip, 15, 60_000)) {
     return new Response("Too many requests", { status: 429 });
   }
 
@@ -77,38 +72,22 @@ export async function POST(
   if (portal.password_hash) {
     const cookieStore = await cookies();
     const authCookie = cookieStore.get(`portal_auth_${slug}`)?.value;
-    const expectedToken = computeAuthToken(slug, portal.password_hash);
-    if (authCookie !== expectedToken) {
+    if (!await verifySession(authCookie,"portal:" + slug,portal.password_hash)) {
       return new Response("Unauthorized", { status: 401 });
     }
   }
 
-  // Parse messages
-  let messages: Message[];
-  try {
-    const body = await request.json();
-    messages = body.messages;
-    if (!Array.isArray(messages) || messages.length === 0) {
-      return new Response("messages array is required", { status: 400 });
-    }
-    if (messages.length > MAX_MESSAGES) {
-      return new Response("Too many messages", { status: 400 });
-    }
-    for (const msg of messages) {
-      if (typeof msg.content !== "string" || msg.content.length > MAX_MESSAGE_LENGTH) {
-        return new Response("Message too long", { status: 400 });
-      }
-    }
-  } catch {
-    return new Response("Invalid JSON body", { status: 400 });
-  }
+  const input = await readConversation(request);
+  if (!input.success) return new Response(null,{status:400});
+  const { messages } = input.data;
+  if (!await rateLimit("portal-daily:" + portal.id,150,86_400_000)) return new Response(null,{status:429});
 
   // RAG: embed the last user message and retrieve relevant chunks
   const lastUserMessage = [...messages].reverse().find((m) => m.role === "user");
   let retrievedContext = "";
 
   if (lastUserMessage) {
-    const embedding = await embedText(lastUserMessage.content);
+    const embedding = await embedText(lastUserMessage.content,request.signal);
     if (embedding) {
       const { data: chunks } = await supabase.rpc("match_chunks", {
         query_embedding: embedding,
@@ -118,15 +97,10 @@ export async function POST(
       });
       if (chunks && chunks.length > 0) {
         retrievedContext = chunks
-          .map((c: { content: string }, i: number) => `[${i + 1}] ${c.content}`)
+          .map((c: { content: string }, i: number) => `[${i + 1}] ${c.content.slice(0,2400)}`)
           .join("\n\n");
       }
     }
-  }
-
-  const apiKey = process.env.XAI_API_KEY;
-  if (!apiKey) {
-    return new Response("API key not configured", { status: 500 });
   }
 
   const systemPrompt = buildSystemPrompt(
@@ -136,122 +110,5 @@ export async function POST(
     retrievedContext
   );
 
-  const encoder = new TextEncoder();
-
-  // Capture for post-stream side effects
-  const isFirstMessage = messages.filter((m) => m.role === "user").length === 1;
-  const firstUserMessage = messages.find((m) => m.role === "user")?.content ?? "";
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://endurancelabs.ai";
-
-  const readable = new ReadableStream({
-    async start(controller) {
-      let fullAssistantText = "";
-      try {
-        const res = await fetch("https://api.x.ai/v1/responses", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${apiKey}`,
-          },
-          body: JSON.stringify({
-            model: "grok-3",
-            instructions: systemPrompt,
-            input: messages.map((m) => ({ role: m.role, content: m.content })),
-            stream: true,
-          }),
-        });
-
-        if (!res.ok) {
-          const error = await res.text();
-          throw new Error(`API error ${res.status}: ${error}`);
-        }
-
-        const reader = res.body!.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split("\n");
-          buffer = lines.pop() ?? "";
-
-          for (const line of lines) {
-            if (!line.startsWith("data: ")) continue;
-            const data = line.slice(6).trim();
-            if (data === "[DONE]") continue;
-            try {
-              const event = JSON.parse(data);
-              if (event.type === "response.output_text.delta" && event.delta) {
-                fullAssistantText += event.delta;
-                controller.enqueue(encoder.encode(event.delta));
-              }
-            } catch {
-              // ignore malformed SSE lines
-            }
-          }
-        }
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : "Stream error";
-        controller.enqueue(encoder.encode(`\n\nError: ${msg}`));
-      } finally {
-        controller.close();
-
-        // ── Slack notification on first message of each portal chat session ──
-        if (isFirstMessage && fullAssistantText) {
-          const webhookUrl = process.env.SLACK_WEBHOOK_URL;
-          if (webhookUrl) {
-            fetch(webhookUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                blocks: [
-                  {
-                    type: "header",
-                    text: { type: "plain_text", text: "🏛️ Portal Chat Started", emoji: true },
-                  },
-                  {
-                    type: "section",
-                    fields: [
-                      { type: "mrkdwn", text: `*Portal*\n${portal.client_name}` },
-                      { type: "mrkdwn", text: `*Path*\n/mission/${slug}` },
-                    ],
-                  },
-                  { type: "divider" },
-                  {
-                    type: "section",
-                    text: {
-                      type: "mrkdwn",
-                      text: `*First question*\n${firstUserMessage.slice(0, 300)}`,
-                    },
-                  },
-                  {
-                    type: "actions",
-                    elements: [
-                      {
-                        type: "button",
-                        text: { type: "plain_text", text: "View Portal →", emoji: true },
-                        url: `${siteUrl}/mission/${slug}`,
-                        style: "primary",
-                      },
-                    ],
-                  },
-                ],
-              }),
-            }).catch(() => {});
-          }
-        }
-      }
-    },
-  });
-
-  return new Response(readable, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "X-Content-Type-Options": "nosniff",
-      "Cache-Control": "no-cache",
-    },
-  });
+  return advisorResponse(request,messages,systemPrompt,"grok-3");
 }

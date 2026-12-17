@@ -2,6 +2,7 @@
  * document so native dialogs and ES modules bind to that page's controls. */
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
 import { GuideLink } from "@/app/guides/guide-link";
+import { asset } from "@/lib/asset";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { PageMotion } from "./page-motion";
@@ -19,7 +20,7 @@ const product = [
 ];
 function Brand() {
   return <a className="wordmark" href="/" aria-label="Endurance AI Labs home">
-    <img src="/assets/endurance-logo-white.png" width="1370" height="238" alt="Endurance" />
+    <img src={asset("/assets/endurance-logo-white.png")} width="1370" height="238" alt="Endurance" />
   </a>;
 }
 function NavLinks({ links, current }: { links: string[][]; current: string }) {
@@ -38,7 +39,7 @@ const pageStyles: Record<string, string[]> = {
 export function Frame({ current, children }: { current: string; children: ReactNode }) {
   return <PageMotion>
     {["brand", "store", "sales", "landing", "records", "experience", "contact", ...(pageStyles[current] ?? []), ...(current === "/" ? [] : ["page-motion"])].map(sheet =>
-      <link rel="stylesheet" key={sheet} href={`/assets/${sheet}.css`} precedence="endurance" />)}
+      <link rel="stylesheet" key={sheet} href={asset("/assets/"+sheet+".css")} precedence="endurance" />)}
     <a className="skip" href="#main">Skip to content</a>
     <header className="masthead">
       <div className="mast-inner">
@@ -90,7 +91,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
       <div id="modal-content"/>
     </dialog>
     <ContactDialog/>
-    <Script src="/assets/landing.js" type="module" strategy="afterInteractive" />
+    <Script src={asset("/assets/landing.js")} type="module" strategy="afterInteractive" />
   </PageMotion>;
 }
 

@@ -1,33 +1,32 @@
-// Staging release check. Read site metadata and public availability only.
-// An empty account body checks the credential and is rejected before creation.
-import { createClient } from "@supabase/supabase-js";
+// Staging release check. Use the restricted staging login. No leads or
+// invitations are created. Never fall back to a production service role.
+import postgres from "postgres";
 
 const {
-  NEXT_PUBLIC_SUPABASE_URL: url,
-  SUPABASE_SERVICE_ROLE_KEY: serviceKey,
+  WEBSITE_DATABASE_URL: url,
+  WEBSITE_ROUTING_SECRET: routing,
+  WEBSITE_SESSION_SECRET: sessions,
   ENDURANCE_CRM_KEY: crmKey,
 } = process.env;
-if (!url || !serviceKey || !crmKey) throw new Error("Missing website routing or CRM configuration");
+if (process.env.VERCEL_TARGET_ENV !== "staging" || !url || !crmKey ||
+    !routing || routing.length < 32 || !sessions || sessions.length < 32)
+  throw new Error("Missing staging website configuration");
 
-const db = createClient(url, serviceKey, { auth: { persistSession: false } });
-const now = new Date().toISOString();
-const prior =
-  "created_at.lt." + now + ",and(created_at.eq." + now + ",id.lt.00000000-0000-0000-0000-000000000000)";
+const db = postgres(url,{ssl:"verify-full",prepare:false,max:1,connect_timeout:8});
+try {
+  const [row] = await db`select current_user = 'website_runtime'
+    and has_function_privilege(current_user,'web.reserve(text)','execute')
+    and has_function_privilege(current_user,'web.finalize(text,boolean,uuid)','execute')
+    and not has_table_privilege(current_user,'web.companies','select')
+    and not has_schema_privilege(current_user,'web','create') as ok`;
+  if (!row.ok) throw new Error("Unexpected role");
+} catch {
+  throw new Error("Website storage unavailable or misconfigured");
+} finally { await db.end({timeout:1}); }
+console.log("Verified restricted staging routing role");
+
 const crm = "https://crm.endurancelabs.ai";
-
-const leads = await db
-  .from("site_leads")
-  .select("id,type,created_at,company,email,name,mission", { head: true, count: "exact" })
-  .in("type", ["web:alex", "web:ramzy", "web:pending", "pending:alex", "pending:ramzy"])
-  .or(prior);
-const list = await db.from("waitlist").select("email,name,company,source", { head: true }).limit(1);
-if (leads.error || leads.count === null || list.error) {
-  throw new Error(
-    "Website tables unavailable. Routing status " + leads.status + ", waitlist status " + list.status,
-  );
-}
-console.log("Verified private routing and waitlist tables");
-
+// An empty account body must be rejected before creation.
 const response = await fetch(crm + "/api/v1/tools/crm_create_account", {
   method: "POST",
   redirect: "error",

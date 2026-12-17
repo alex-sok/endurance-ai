@@ -1,110 +1,41 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { gates, allowed, gateCookie } from "@/lib/gates";
 
-/**
- * Password gates for /logistics and /investments.
- *
- * Each route has its own password env var, cookie name, and salt so a
- * leaked credential to one page never compromises the other.
- *
- * Edge runtime. The cookie carries the SHA-256-derived hash, never the
- * plaintext password. Missing env vars fail closed.
- */
-
-interface GateConfig {
-  cookieName: string;
-  passwordEnv: string;
-  salt: string;
-  routePrefix: string;
-  accessPath: string;
-}
-
-const GATES: GateConfig[] = [
-  {
-    cookieName: "endurance-logistics-access",
-    passwordEnv: "LOGISTICS_PASSWORD",
-    salt: "logistics-access-v1",
-    routePrefix: "/logistics",
-    accessPath: "/logistics/access",
-  },
-  {
-    cookieName: "endurance-investments-access",
-    passwordEnv: "INVESTMENTS_PASSWORD",
-    salt: "investments-access-v1",
-    routePrefix: "/investments",
-    accessPath: "/investments/access",
-  },
-  {
-    cookieName: "endurance-copperline-access",
-    passwordEnv: "COPPERLINE_PASSWORD",
-    salt: "copperline-access-v1",
-    routePrefix: "/copperline",
-    accessPath: "/copperline/access",
-  },
-];
-
-async function deriveToken(password: string, salt: string): Promise<string> {
-  const buf = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(`${password}:${salt}`),
-  );
-  const bytes = new Uint8Array(buf);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+// External static demos have no need for first-party credentials.
+function demoRequest(req: NextRequest) {
+  const headers = new Headers();
+  for (const key of [
+    "host", "accept", "accept-encoding", "accept-language", "range", "if-range",
+    "if-none-match", "if-modified-since", "rsc", "next-router-prefetch",
+  ]) {
+    const value = req.headers.get(key);
+    if (value) headers.set(key,value);
+  }
+  return NextResponse.next({request:{headers}});
 }
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
-
-  // /logistics/new — public Endurance Logistics marketing site, proxied to
-  // GitHub Pages via next.config.ts rewrites. Deliberately ungated; the
-  // gated investor pitch stays at /logistics.
-  // Match the exact path here. A config redirect also matches the slashed
-  // destination and loops. The marketplace needs the slash for relative assets.
   if (pathname === "/logistics/new") {
     const url = new URL(req.url);
     url.pathname = "/logistics/new/";
     return NextResponse.redirect(url, 308);
   }
-  if (pathname.startsWith("/logistics/new/")) return NextResponse.next();
-
-  const gate = GATES.find((g) => pathname.startsWith(g.routePrefix));
-  if (!gate) return NextResponse.next();
-
-  if (pathname === gate.accessPath) {
-    return NextResponse.next();
-  }
-
-  const password = process.env[gate.passwordEnv];
-  if (!password) {
-    const url = req.nextUrl.clone();
-    url.pathname = gate.accessPath;
-    url.searchParams.set("err", "config");
-    return NextResponse.redirect(url);
-  }
-
-  const expected = await deriveToken(password, gate.salt);
-  const got = req.cookies.get(gate.cookieName)?.value;
-  if (got === expected) {
-    return NextResponse.next();
-  }
-
-  const url = req.nextUrl.clone();
-  url.pathname = gate.accessPath;
-  if (pathname !== gate.routePrefix) {
-    url.searchParams.set("from", pathname);
-  }
-  return NextResponse.redirect(url);
+  if (pathname.startsWith("/logistics/new/")) return demoRequest(req);
+  const gate = gates.find(name => pathname === "/" + name || pathname.startsWith("/" + name + "/"));
+  if (!gate) return demoRequest(req);
+  if (pathname === "/" + gate + "/access") return NextResponse.next();
+  const authorized = await allowed(gate,req.cookies.get(gateCookie(gate))?.value);
+  const response = authorized ? NextResponse.next() : NextResponse.redirect(new URL("/" + gate + "/access",req.url));
+  response.headers.set("Cache-Control","private, no-store");
+  response.headers.set("X-Robots-Tag","noindex, nofollow");
+  return response;
 }
-
 export const config = {
   matcher: [
-    "/logistics",
-    "/logistics/:path*",
-    "/investments",
-    "/investments/:path*",
-    "/copperline",
-    "/copperline/:path*",
+    "/logistics/:path*", "/investments/:path*", "/copperline/:path*",
+    "/1100/:path*", "/BPOS/:path*", "/remi/:path*", "/margins/:path+",
+    "/law/:path*", "/hospitality/:path*", "/wealthmanagement/:path*",
+    "/blackmont/:path*", "/evolve/:path*", "/rosemont/:path*",
   ],
 };
