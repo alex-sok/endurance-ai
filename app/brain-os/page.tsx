@@ -16,12 +16,19 @@ const title = "Brain OS — Endurance AI Labs";
 const description =
   "Explore Brain OS workflows and specialized products for golf courses, auto dealerships, architecture firms, and more.";
 
+const images = [{
+  url: "https://endurancelabs.ai/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "The Endurance wordmark beside a crane lifting a bright orange container from a ship in a monochrome port.",
+}];
+
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: url },
-  openGraph: { title, description, url, type: "website", siteName: "Endurance AI Labs" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, url, images, type: "website", siteName: "Endurance AI Labs", locale: "en_US" },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function BrainOSPage() {
