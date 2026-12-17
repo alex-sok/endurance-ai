@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { readJson, privateHeaders } from "@/lib/http-security";
 import { rateLimit } from "@/lib/rate-limit";
 import { nonProduction } from "@/lib/security-store";
@@ -18,9 +19,9 @@ export async function readConversation(request: Request) {
 export async function advisorResponse(request: Request, messages:Conversation, instructions:string, model:string) {
   // Vercel's short-lived deployment identity keeps the production xAI key off staging.
   const gateway = nonProduction && !process.env.STAGING_XAI_API_KEY;
-  const key = gateway ? process.env.VERCEL_OIDC_TOKEN :
+  const key = gateway ? await getVercelOidcToken().catch(() => undefined) :
     nonProduction ? process.env.STAGING_XAI_API_KEY : process.env.XAI_API_KEY;
-  const endpoint = gateway ? "https://ai-gateway.vercel.sh/v1/responses" : "https://api.x.ai/v1/responses";
+  const endpoint = gateway ? "https://ai-gateway.vercel.sh/v1/chat/completions" : "https://api.x.ai/v1/responses";
   if (gateway) model = "spacexai/grok-4.20-reasoning";
   if (!key) return new Response("The advisor is unavailable. Please use the booking form.",{status:503,headers:privateHeaders});
   if (!await rateLimit("ai:daily",nonProduction ? 80 : 500,86_400_000)) return new Response(null,{status:429});
@@ -34,9 +35,14 @@ export async function advisorResponse(request: Request, messages:Conversation, i
         const res = await fetch(endpoint,{
           method:"POST",signal,redirect:"error",cache:"no-store",
           headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
-          body:JSON.stringify({model,instructions,input:messages,stream:true,max_output_tokens:1200}),
+          body:JSON.stringify(gateway ? {
+            model, messages:[{role:"system",content:instructions},...messages], stream:true, max_tokens:1200,
+          } : {model,instructions,input:messages,stream:true,max_output_tokens:1200}),
         });
-        if (!res.ok || !res.body) throw new Error();
+        if (!res.ok || !res.body) {
+          console.error("[advisor] Service unavailable",res.status);
+          throw new Error();
+        }
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "", bytes=0;
@@ -53,8 +59,10 @@ export async function advisorResponse(request: Request, messages:Conversation, i
             const data=line.slice(5).trim();
             if (!data || data==="[DONE]") continue;
             const event=JSON.parse(data);
-            if (event.type==="response.output_text.delta" && typeof event.delta==="string") {
-              controller.enqueue(output.encode(event.delta));
+            const delta = gateway ? event.choices?.[0]?.delta?.content :
+              event.type === "response.output_text.delta" ? event.delta : undefined;
+            if (typeof delta==="string" && delta) {
+              controller.enqueue(output.encode(delta));
               didWrite=true;
             }
           }

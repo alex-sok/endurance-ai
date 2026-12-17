@@ -273,6 +273,7 @@
   color:#e9e8e5; background:linear-gradient(#292a2c,#1b1c1e 49%);
   clip-path:inset(0 0 51%); box-shadow:inset 0 .05em .07em -.02em #000a;
 }
+.pm-flap [data-digits]::before {content:attr(data-digits)}
 .pm-flap span:last-child,.pm-flap .pm-old-bottom {
   color:#f3f2ee; background:linear-gradient(#393a3c 51%,#27282a 52%,#303133);
   clip-path:inset(51% 0 0); box-shadow:inset 0 -.014em .004em #161719,inset 0 -.023em .005em #ffffff20;
@@ -540,16 +541,18 @@
     .pm-grid article:nth-child(3) .pm-art {--start:150ms}
     .pm-specs li[data-arrival]:nth-child(even) {--start:85ms}
   }
-  .pm-home [data-arrival="waiting"] {opacity:.52; translate:0 7px}
+  .pm-home [data-arrival="waiting"] {opacity:.95; translate:0 7px}
+  .pm-home .pm-art[data-arrival="waiting"] {opacity:.52}
   .pm-home [data-arrival="shown"] {
     transition:opacity .48s ease-out var(--start), translate .62s var(--settle) var(--start);
   }
-  .pm-home :is(h2,.pm-specs li)[data-arrival="waiting"] {opacity:.62; translate:0 5px}
+  .pm-home :is(h2,.pm-specs li)[data-arrival="waiting"] {translate:0 5px}
   .pm-home [data-arrival="waiting"] :is(
     h2 span,.pm-checklist li,.pm-conversation>div,.pm-attachment,
     .pm-ask,.pm-answer h3,.pm-answer h3+p,.pm-sources,.pm-link,
     .pm-payout dl>div,.pm-meter p:last-child,.pm-shortage
   ) {opacity:.18; translate:0 5px}
+  .pm-home h2[data-arrival="waiting"] span {opacity:.95}
   .pm-home [data-arrival="shown"] :is(
     h2 span,.pm-checklist li,.pm-conversation>div,.pm-attachment,
     .pm-ask,.pm-answer h3,.pm-answer h3+p,.pm-sources,.pm-link,

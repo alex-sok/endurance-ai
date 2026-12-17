@@ -9,6 +9,7 @@ import "./globals.css";
 // IBM Plex Sans — the grotesque, body and nav
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
+  preload: false,
   variable: "--font-plex-sans",
   weight: ["400", "700"],
 });
@@ -16,6 +17,7 @@ const plexSans = IBM_Plex_Sans({
 // IBM Plex Mono — the grotesque's mono, kickers and labels
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
+  preload: false,
   variable: "--font-plex-mono",
   weight: ["400", "700"],
 });
@@ -25,6 +27,7 @@ const plexMono = IBM_Plex_Mono({
 // eyebrow is what every lab site converged on, and this is a freight ledger.
 const archivo = Archivo({
   subsets: ["latin"],
+  preload: false,
   variable: "--font-display",
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",

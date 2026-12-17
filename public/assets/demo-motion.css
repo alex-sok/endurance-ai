@@ -5,7 +5,6 @@
   @keyframes desk-detail {from {opacity:.58;translate:0 3px}}
 
   :is([data-brain],[data-desk]) main {animation:desk-open .36s ease-out}
-  main [data-arrival="waiting"] {opacity:.76}
   main [data-arrival="shown"] {animation:desk-open .46s ease-out}
   main :is(.stat,.bbox,.bw-launch,.home-app,.kpi,.metric)[data-arrival="shown"] {
     animation:desk-detail .46s cubic-bezier(.2,.68,.25,1) backwards;

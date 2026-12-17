@@ -6,6 +6,8 @@ export function BrainPageHero({ hero, sections, kind }: {
 }) {
   const technical = kind === "technical";
   return <>
+    <link rel="preload" as="image" href="/assets/guides-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
+    <link rel="preload" as="image" href="/assets/guides.webp" media="(width > 720px)" fetchPriority="high" />
     <section className="wrap guide-intro">
       <div>
         <p className="eyebrow">{technical ? "Technical guide" : "Case study · Logistics"}</p>

@@ -61,6 +61,8 @@ const faqPage = {
 
 export default function AboutPage() {
   return <Frame current="/about">
+    <link rel="preload" as="image" href="/assets/studio-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
+    <link rel="preload" as="image" href="/assets/studio.webp" media="(width > 720px)" fetchPriority="high" />
     <StructuredData graph={[organization, aboutPage, faqPage]} />
     <main id="main" className="about-page">
       <section className="about-hero wrap" aria-labelledby="about-title">

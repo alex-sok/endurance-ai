@@ -43,7 +43,6 @@
   .about-at-a-glance dd, .values-index a {animation:clarify .55s ease-out var(--beat,0ms) backwards}
 
   /* Only below-fold material is armed. All content is visible by default. */
-  main [data-arrival="waiting"]:where(:not(.fo-board)) {opacity:.56}
   main [data-arrival="shown"]:where(:not(.fo-board)) {animation:arrive .58s var(--settle) var(--beat,0ms) backwards}
   main :is(tr,.bp-svg,.bp-bars > li,.sectors-list summary,.bp-role-tabs)[data-arrival="shown"] {
     animation-name:clarify;

@@ -69,10 +69,10 @@ function ClockUnit({ value, previous, unit }: { value: number; previous?: number
       <span className="pm-flap" key={digits} data-flip={flip} aria-hidden="true">
         <span>{digits}</span>
         {flip && <>
-          <span className="pm-old-top" data-size={from.length}>{from}</span>
-          <span className="pm-old-bottom" data-size={from.length}>{from}</span>
+          <span className="pm-old-top" data-size={from.length} data-digits={from}/>
+          <span className="pm-old-bottom" data-size={from.length} data-digits={from}/>
         </>}
-        <span>{digits}</span>
+        <span data-digits={digits}/>
       </span>
       <span className="pm-unit-label">{unit}</span>
     </span>
