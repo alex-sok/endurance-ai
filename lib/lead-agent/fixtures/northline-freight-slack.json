@@ -1,0 +1,104 @@
+{
+  "text": "DRAFT, NOT SENT\nNothing was emailed. Nothing was sent to the lead. Ramzy Azar handles this himself.\n\nScore 100 / 100. Tier A.\nDana Keller <dana.keller@northlinefreight.example>\nNorthline Freight\n\nRules that fired\n• revenue-in-band (30): Revenue band: about $40 million, from this phrase: \"Annual revenue is about $40 million\". The form selected $10 million to $50 million. That figure is $10 million to $50 million.\n• icp-industry (40): Industry: freight carrier (selected on the form). This is inside the ICP.\n• operator-role (15): Role \"VP of Operations\" reads as an operator.\n• work-described (10): They described the work in their own words.\n• company-named (5): Company: Northline Freight.\n• website-present (5): Public page fetched: https://northlinefreight.example.\n\nReasons not to send\nNone.\n\nWho they are\nDana Keller at Northline Freight. Role: VP of Operations. Email: dana.keller@northlinefreight.example. Public page title: Northline Freight. Public page description: Regional truckload carrier based in Ohio. Dry van and reefer freight across the Midwest.\nRevenue band: about $40 million, from this phrase: \"Annual revenue is about $40 million\". The form selected $10 million to $50 million. That figure is $10 million to $50 million.\nIndustry: freight carrier (selected on the form).\n\nSystems\nNamed in their note or on the public page: a TMS. A name here only means the word appeared. It is not proof they run it. Typical for a regional carrier, and not confirmed here: a transportation system, an ELD or telematics feed, and driver messaging.\n\nLikely pains\nThey wrote: \"Dispatch still lives in phone calls and a TMS nobody trusts. We run about 180 trucks in the Midwest.\" Inference, not a measured finding: carrier teams often lose time chasing a load status, a driver update, and paperwork that is not on the load yet.\n\nBrainOS workflows that might fit\n• BrainOS load status: the order, the stops, and the latest driver update in one answer, with the source named.\n• BrainOS paperwork: delivered loads missing proof of delivery, and a request a person reviews before it is sent.\n• BrainOS billing view: delivered work that has no bill date yet.\n\nApp Store\nUnknown. endurance has not published a BrainOS App Store catalog on endurancelabs.ai, so this draft names no app.\n\nQuestions to ask\n1. Which system does dispatch actually use, and who is allowed to change an order?\n2. Where does the day get stuck: finding the load, reaching the driver, or getting the paperwork billed?\n3. Who has to agree before a change in that system sticks?\n\nUnknowns\n• Existing customer: not checked. LEAD_AGENT_KNOWN_CUSTOMER_DOMAINS is empty.\n• App Store: unknown. This site does not publish a BrainOS App Store catalog, so no app is named.\n\nEmail draft\nSubject: Strategy Call for Northline Freight\nDana,\n\nThanks for requesting a Strategy Call for Northline Freight.\n\nYour site describes the company as: Regional truckload carrier based in Ohio. Dry van and reefer freight across the Midwest.\nThe public note we could read puts revenue at about $40 million.\n\nA Strategy Call is 30 minutes and it is free. You can pick a time here:\nhttps://calendar.notion.so/meet/alexsok/endurance-intro\n\nIf you reply with the name of the system the daily work lives in, we can spend the half hour on that.\n\nRamzy Azar\nendurance\n\nThe booking link is the public intro page already on the site. Swap it before sending if this call should sit on another calendar.",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "DRAFT, NOT SENT",
+        "emoji": false
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "Nothing was emailed. Nothing was sent to the lead. Ramzy Azar handles this himself."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Score 100 / 100.  Tier A.*\nDana Keller · dana.keller@northlinefreight.example\nNorthline Freight"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Rules that fired*\n• revenue-in-band (30): Revenue band: about $40 million, from this phrase: \"Annual revenue is about $40 million\". The form selected $10 million to $50 million. That figure is $10 million to $50 million.\n• icp-industry (40): Industry: freight carrier (selected on the form). This is inside the ICP.\n• operator-role (15): Role \"VP of Operations\" reads as an operator.\n• work-described (10): They described the work in their own words.\n• company-named (5): Company: Northline Freight.\n• website-present (5): Public page fetched: https://northlinefreight.example."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Reasons not to send*\nNone."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Who they are*\nDana Keller at Northline Freight. Role: VP of Operations. Email: dana.keller@northlinefreight.example. Public page title: Northline Freight. Public page description: Regional truckload carrier based in Ohio. Dry van and reefer freight across the Midwest.\nRevenue band: about $40 million, from this phrase: \"Annual revenue is about $40 million\". The form selected $10 million to $50 million. That figure is $10 million to $50 million.\nIndustry: freight carrier (selected on the form)."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Systems*\nNamed in their note or on the public page: a TMS. A name here only means the word appeared. It is not proof they run it. Typical for a regional carrier, and not confirmed here: a transportation system, an ELD or telematics feed, and driver messaging."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Likely pains*\nThey wrote: \"Dispatch still lives in phone calls and a TMS nobody trusts. We run about 180 trucks in the Midwest.\" Inference, not a measured finding: carrier teams often lose time chasing a load status, a driver update, and paperwork that is not on the load yet."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*BrainOS workflows that might fit*\n• BrainOS load status: the order, the stops, and the latest driver update in one answer, with the source named.\n• BrainOS paperwork: delivered loads missing proof of delivery, and a request a person reviews before it is sent.\n• BrainOS billing view: delivered work that has no bill date yet."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*App Store*\nUnknown. endurance has not published a BrainOS App Store catalog on endurancelabs.ai, so this draft names no app."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Questions to ask*\n1. Which system does dispatch actually use, and who is allowed to change an order?\n2. Where does the day get stuck: finding the load, reaching the driver, or getting the paperwork billed?\n3. Who has to agree before a change in that system sticks?"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Unknowns*\n• Existing customer: not checked. LEAD_AGENT_KNOWN_CUSTOMER_DOMAINS is empty.\n• App Store: unknown. This site does not publish a BrainOS App Store catalog, so no app is named."
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Email draft*\nSubject: Strategy Call for Northline Freight\nDana,\n\nThanks for requesting a Strategy Call for Northline Freight.\n\nYour site describes the company as: Regional truckload carrier based in Ohio. Dry van and reefer freight across the Midwest.\nThe public note we could read puts revenue at about $40 million.\n\nA Strategy Call is 30 minutes and it is free. You can pick a time here:\nhttps://calendar.notion.so/meet/alexsok/endurance-intro\n\nIf you reply with the name of the system the daily work lives in, we can spend the half hour on that.\n\nRamzy Azar\nendurance"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "The booking link is the public intro page already on the site. Swap it before sending if this call should sit on another calendar."
+      }
+    }
+  ]
+}
