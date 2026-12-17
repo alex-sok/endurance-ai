@@ -2,17 +2,13 @@
 
 import { useId, useState } from 'react';
 import { BRAIN_BANDS } from '@/components/landing/brain-pricing-content';
+import { WORKING_DAYS, WORKING_WEEKS, weeklyPlanningHours, weeklyTaskHours } from './time-savings';
 
 /* Time returned, priced. A model the visitor drives: every input is theirs.
    The defaults come from one operation's own usage in September 2026 (33
    people, 791 questions in a week, so 4.8 questions per person per working
    day); the minutes per question and the hourly cost are assumptions and say
    so. The price comes from the published bands, so there is one source. */
-
-const HOURS_BY_HAND = 2; // truckload planning, customer reported
-const SECONDS_WITH_BRAIN = 30;
-const WORKING_DAYS = 5;
-const WORKING_WEEKS = 48;
 
 type Band = { range: string; annual: number | null; min: number; max: number };
 
@@ -50,8 +46,8 @@ export function ImpactCalculator() {
   const [plans, setPlans] = useState(20);
   const [rate, setRate] = useState(40);
 
-  const weeklyFromQuestions = (people * perDay * WORKING_DAYS * minutes) / 60;
-  const weeklyFromPlans = plans * (HOURS_BY_HAND - SECONDS_WITH_BRAIN / 3600);
+  const weeklyFromQuestions = weeklyTaskHours(people, perDay, minutes);
+  const weeklyFromPlans = weeklyPlanningHours(plans);
   const weekly = weeklyFromQuestions + weeklyFromPlans;
   const yearly = weekly * WORKING_WEEKS;
   const value = yearly * rate;

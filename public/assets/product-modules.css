@@ -191,15 +191,92 @@
 .pm-section:has(.pm-demos) {padding-bottom:0}
 
 /* Growth */
+.pm-growth {padding-block:clamp(3.5rem,6vw,6rem)}
 .pm-growth .pm-width {
   display:grid; grid-template-columns:1fr 1.15fr; align-items:center;
   gap:var(--pm-chapter); padding-inline:var(--pm-inset);
 }
 .pm-growth .story h2 {margin:0; padding:0}
 .pm-growth .lead {max-width:23em; margin-top:.9rem; text-wrap:balance}
-.pm-growth-chart {color:var(--orange); text-align:right; font-size:.9rem; font-weight:480}
-.pm-growth-chart .pm-graph {margin:.85rem 0}
-.pm-growth-chart span:last-child {color:var(--soft)}
+.pm-growth .pm-estimate {margin-top:1.65rem; min-height:2.75rem; padding-inline:1.1rem; font-size:.95rem}
+.pm-load-plan {margin:0; mix-blend-mode:screen}
+.pm-load-plan img {width:100%; height:auto}
+.pm-load-plan figcaption {
+  width:min(100%,29rem); margin:1rem auto 0; color:var(--pm-secondary);
+  text-align:center; text-wrap:balance; font-size:.96rem; line-height:1.55;
+}
+.pm-load-plan strong {white-space:nowrap; color:var(--ink); font-weight:510}
+.pm-load-plan strong:last-child {color:var(--orange)}
+
+/* Time savings calculator */
+.pm-estimator {
+  width:33rem; overflow-y:auto; border:1px solid var(--line);
+  background:linear-gradient(145deg,#191a1d,#101113 80%); text-align:left;
+  font-variant-numeric:tabular-nums;
+}
+.pm-estimator-body {padding:clamp(1.15rem,4vw,2rem)}
+.pm-estimator header,.pm-estimator footer {display:flex; align-items:center; justify-content:space-between; gap:1rem}
+.pm-growth .pm-estimator h2 {font-size:1.45rem; font-weight:510; line-height:1.2; padding:0; margin:0}
+.pm-estimator .close {width:2.5rem; height:2.5rem; margin-right:-.35rem}
+.pm-estimator-modes {
+  display:flex; gap:3px; padding:4px; border-radius:.68rem; margin-top:1.35rem;
+  background:#090a0b; box-shadow:inset 0 0 0 1px #ffffff0d;
+}
+.pm-estimator-modes button {
+  flex:1; padding:.4rem; min-height:2.4rem; border-radius:.48rem;
+  font-size:.89rem; line-height:1.25; font-weight:470; color:var(--pm-secondary);
+}
+.pm-estimator-modes button[aria-pressed="true"] {
+  color:var(--ink); background:#292a2e; box-shadow:inset 0 1px 0 #ffffff0e,0 2px 5px #0005;
+}
+.pm-estimator-modes button:hover,.pm-estimator footer button:hover {color:white}
+.pm-estimate-results {
+  display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:.6rem;
+  margin:1.75rem 0 1.2rem; padding-bottom:1.65rem; border-bottom:1px solid var(--line);
+}
+.pm-estimate-results dt {max-width:12ch; text-wrap:balance; font-size:.875rem; color:var(--pm-secondary); line-height:1.35}
+.pm-estimate-results dd {font-size:clamp(1.25rem,5vw,1.7rem); font-weight:510; letter-spacing:-.046em; line-height:1.15; margin:.52rem 0 0}
+.pm-estimate-results div:first-child dd {color:var(--orange)}
+.pm-slider {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline;
+  column-gap:.75rem; font-size:.94rem; color:var(--pm-soft);
+}
+.pm-slider + .pm-slider {margin-top:.65rem}
+.pm-slider span {font-weight:510; color:var(--ink)}
+.pm-slider input {
+  appearance:none; margin:0; width:100%; grid-column:1/-1; height:2.15rem;
+  background:linear-gradient(#c3c6ce,#c3c6ce),linear-gradient(#36383e,#36383e);
+  background-position:left center; background-repeat:no-repeat; cursor:pointer;
+}
+.pm-slider input::-webkit-slider-thumb {
+  appearance:none; width:.96rem; height:.96rem; background:#f3f4f6; border-radius:50%; box-shadow:0 1px 6px #0006;
+}
+.pm-slider input::-moz-range-thumb {width:.96rem; height:.96rem; background:#f3f4f6; border:0; border-radius:50%}
+@media (forced-colors:active) {.pm-slider input {appearance:auto}}
+.pm-estimator footer {
+  margin-top:.9rem; padding-top:1.1rem; border-top:1px solid var(--line);
+  font-size:.875rem; color:var(--pm-secondary);
+}
+.pm-estimator footer p {text-wrap:pretty; max-width:33ch}
+.pm-estimator footer button {display:flex; align-items:center; gap:.4rem; min-height:2.5rem; color:var(--pm-soft)}
+.pm-estimator footer svg {width:.9rem; height:.9rem}
+@media (max-width:480px) {
+  .pm-estimator {max-width:calc(100% - 1.2rem); max-height:calc(100dvh - 1.2rem)}
+  .pm-growth .pm-estimator h2 {font-size:1.24rem}
+  .pm-estimate-results {grid-template-columns:1fr; margin:1.15rem 0; padding-bottom:1rem}
+  .pm-estimate-results div {display:flex; align-items:baseline; justify-content:space-between; gap:.5rem}
+  .pm-estimate-results dt {max-width:none}
+  .pm-estimate-results dd {font-size:1.08rem; margin:0}
+  .pm-estimator-modes button {font-size:.86rem}
+}
+@media (max-height:690px) {
+  .pm-estimator-body {padding-block:.72rem}
+  .pm-estimator-modes button {padding-block:.22rem}
+  .pm-estimator-modes {margin-top:.65rem}
+  .pm-estimate-results {margin:.7rem 0; gap:.32rem; padding-bottom:.7rem}
+  .pm-slider + .pm-slider {margin-top:.14rem}
+  .pm-estimator footer {margin-top:.25rem; padding-top:.55rem}
+}
 
 /* Enterprise details and customer story */
 .pm-specs {display:grid; grid-template-columns:1fr 2fr; gap:0}
@@ -216,6 +293,7 @@
 .pm-study a {justify-self:end}
 .pm-study {border-bottom:1px solid var(--pm-hairline)}
 @media (prefers-reduced-motion:no-preference) {
+  .pm-estimator[open] {animation:pm-fade .2s ease-out}
   .pm-delta, .pm-conversation[data-matched=true] > div:last-child, .pm-view {animation:pm-fade .34s cubic-bezier(.15,.6,.24,1) both}
   .pm-apps .pm-window, .pm-parts {transition:transform .42s cubic-bezier(.25,.6,.2,1)}
   .pm-apps article:is(:hover,:focus-within) .pm-window {transform:translateY(.24rem)}
@@ -286,6 +364,7 @@
   .pm-demos h3 {grid-column:1/-1; margin-bottom:.5rem}
   .pm-demos button {font-size:.94rem}
   .pm-growth .pm-width {grid-template-columns:1fr; padding-inline:.45rem}
+  .pm-load-plan {width:min(100%,32rem); margin-inline:auto}
   .pm-specs,.pm-study .pm-width {padding-inline:.45rem}
   .pm-specs li,.pm-spec-nav,.pm-study .pm-width>* {padding-inline:0}
   .pm-specs ul {gap:2.3rem 1.5rem}
@@ -358,9 +437,9 @@
     transition-delay:calc(var(--start) + var(--beat, 90ms));
   }
 
-  /* Reveal the series while keeping the chart grid in place. */
-  .pm-home [data-arrival="waiting"] .pm-plot {clip-path:inset(-5% 100% -5% -5%)}
-  .pm-home [data-arrival="shown"] .pm-plot {
+  /* The grid stays put as the series draws from Monday to Friday. */
+  .pm-art[data-arrival="waiting"] .pm-plot {clip-path:inset(-5% 100% -5% -5%)}
+  .pm-art[data-arrival="shown"] .pm-plot {
     clip-path:inset(-5%);
     transition:clip-path 1.06s cubic-bezier(.32,.05,.19,1) .14s;
   }
