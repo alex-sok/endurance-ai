@@ -1,7 +1,8 @@
 """Check the public site with Python 3. No credentials or third-party packages.
 
 python3 scripts/check-seo.py http://127.0.0.1:3000
-python3 scripts/check-seo.py https://test.endurancelabs.ai --preview
+python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-live
+python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only
 """
 import argparse
 import csv
@@ -79,35 +80,64 @@ class Document(HTMLParser):
 args = argparse.ArgumentParser(description=__doc__)
 args.add_argument("base")
 args.add_argument("--preview", action="store_true", help="Require a noindex response header")
+args.add_argument("--sitemap-only", action="store_true", help="Check robots.txt and sitemap delivery without crawling pages")
+args.add_argument("--compare-live", action="store_true", help="Check that every current production URL survives the release")
 options = args.parse_args()
 origin = "https://endurancelabs.ai"
 opener = build_opener(NoRedirects)
 
 
-def fetch(path, expected=200):
-    request = Request(options.base.rstrip("/") + path, headers={"User-Agent": "EnduranceSEOCheck/1.0"})
+def fetch(path, expected=200, *, base=options.base):
+    request = Request(base.rstrip("/") + path, headers={"User-Agent": "EnduranceSEOCheck/1.0"})
     with opener.open(request, timeout=20) as response:
-        assert response.status == expected, (path, response.status, response.headers.get("Location"))
+        assert response.status == expected, (request.full_url, response.status, response.headers.get("Location"))
         return response.headers, response.read()
 
 
-rules = RobotFileParser()
-rules.parse(fetch("/robots.txt")[1].decode().splitlines())
-assert rules.site_maps() == [origin + "/sitemap.xml"]
 agents = ("Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot")
+
+
+def read_sitemap(base, preview=False):
+    # Check the exact submitted path. A redirect, a login screen or a robots
+    # exclusion can make a well-formed sitemap unreachable to a crawler.
+    rules = RobotFileParser()
+    rules.parse(fetch("/robots.txt", base=base)[1].decode().splitlines())
+    assert rules.site_maps() == [origin + "/sitemap.xml"], (base, "Unexpected sitemap reference", rules.site_maps())
+    for agent in agents:
+        assert rules.can_fetch(agent, origin + "/sitemap.xml"), (base, agent, "sitemap blocked by robots.txt")
+    headers, body = fetch("/sitemap.xml", base=base)
+    assert headers.get_content_type() in {"application/xml", "text/xml"}, (base, "Sitemap MIME type", headers.get_content_type())
+    if preview:
+        assert "noindex" in headers.get("X-Robots-Tag", "").lower(), (base, "Preview sitemap missing noindex")
+    xml = ElementTree.fromstring(body.decode("utf-8"))
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    assert xml.tag == ns + "urlset" and len(xml) > 0, (base, "Expected a sitemap URL set")
+    urls = []
+    for entry in xml:
+        assert entry.tag == ns + "url" and len(entry.findall(ns + "loc")) == 1, (base, "Invalid sitemap entry")
+        url = entry.findtext(ns + "loc")
+        path = urlsplit(url).path
+        assert path.startswith("/") and url == origin + path, (base, "Expected a production URL", url)
+        for agent in agents:
+            assert rules.can_fetch(agent, url), (base, agent, "disallowed", url)
+        urls.append(url)
+    assert len(set(urls)) == len(urls), (base, "Duplicate sitemap entries")
+    return rules, urls
+
+
+rules, urls = read_sitemap(options.base, options.preview)
+if options.compare_live:
+    _, live_urls = read_sitemap(origin)
+    missing = set(live_urls) - set(urls)
+    assert not missing, ("Live URLs missing from the release sitemap", sorted(missing))
+    print(f"Retained all {len(live_urls)} live URLs and found {len(urls) - len(live_urls)} additions.")
+if options.sitemap_only:
+    print(f"Passed sitemap delivery and crawl rules for {len(urls)} URLs at {options.base}.")
+    raise SystemExit(0)
+
 for agent in agents:
     for private in ("/admin/", "/mission/example"):
         assert not rules.can_fetch(agent, origin + private), (agent, private)
-sitemap_headers, sitemap_body = fetch("/sitemap.xml")
-assert sitemap_headers.get_content_type() in {"application/xml", "text/xml"}, "Sitemap MIME type"
-xml = ElementTree.fromstring(sitemap_body.decode("utf-8"))
-ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-assert xml.tag == ns + "urlset" and len(xml) > 0, "Expected a sitemap URL set"
-urls = []
-for entry in xml:
-    assert entry.tag == ns + "url" and len(entry.findall(ns + "loc")) == 1, "Invalid sitemap entry"
-    urls.append(entry.findtext(ns + "loc"))
-assert len(set(urls)) == len(urls), "Duplicate sitemap entries"
 priorities = (Path(__file__).resolve().parents[1] / "docs/indexing-priorities.txt").read_text().splitlines()
 assert priorities and len(priorities) == len(set(priorities)), "Missing or duplicate inspection priorities"
 assert set(priorities) <= set(urls), ("Priority URLs missing from sitemap", set(priorities) - set(urls))
@@ -122,9 +152,6 @@ assert not paths.intersection({"/logistics", "/investments", "/system", "/admin"
 pages, images, titles, descriptions = {}, set(), set(), set()
 for url in urls:
     path = urlsplit(url).path
-    assert url == origin + path, url
-    for agent in agents:
-        assert rules.can_fetch(agent, url), (agent, "disallowed", url)
     headers, raw = fetch(path)
     blocked = "noindex" in headers.get("X-Robots-Tag", "").lower()
     assert blocked == options.preview, (path, "unexpected X-Robots-Tag")

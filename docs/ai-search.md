@@ -8,10 +8,12 @@ Run with Node 24 and Python 3. The lead and scheduling tests use isolated HTTP f
 
 ```sh
 node --test --test-force-exit scripts/search-referral.test.mjs scripts/website-leads.test.mjs
-python3 scripts/check-seo.py https://test.endurancelabs.ai --preview
+python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-live
 ```
 
-The staging crawl requires a noindex header and production canonical URLs. It checks the XML response, internal routes to all sitemap entries, both freight downloads, share images, page fragments, crawler rules, article sources and the optional reading list at `/llms.txt`. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers eligibility and content quality.
+The staging crawl requires a noindex header and production canonical URLs. It checks the XML response, internal routes to all sitemap entries, both freight downloads, share images, page fragments, crawler rules, article sources and the optional reading list at `/llms.txt`. The `--compare-live` option also reads the public robots file and sitemap and reports URLs that would disappear on release. Review any intentional removals and their redirects before launch. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers eligibility and content quality.
+
+For a Google fetch warning, run `python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only` against the current public version. This checks direct access to both files, the sitemap address in robots.txt, crawler permissions, XML format and production URLs. It works while staging has additional pages. No check submits URLs to a search engine. Confirm processing separately in the [Sitemaps report](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F).
 
 The [inspection list](indexing-priorities.txt) orders production URLs for manual review. The test verifies each one appears in the sitemap and is accessible within two links of the homepage. New pages will resolve on the production host after release. Never submit a preview host or this checklist as a sitemap.
 
