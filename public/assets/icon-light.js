@@ -66,11 +66,25 @@ export function observeIconGlimmers(root) {
   const watched = new Set();
   let hovered, previous, glimmer, timer;
 
-  function highlight(target) {
-    previous = target;
+  function highlight(icon) {
+    previous = icon;
     glimmer?.cancel();
-    // Hover anywhere on the wordmark, leaving the image and link untouched.
-    const icon = target.matches('.wordmark') ? target.querySelector('svg') : target;
+    if (icon.matches('.wordmark')) {
+      const sheen = icon.querySelector('.wordmark-sheen');
+      if (!sheen) return;
+      // A larger mask moves right as its position percentage decreases.
+      sheen.style.backgroundImage = `url("${icon.querySelector('img').src}")`;
+      glimmer = sheen.animate(
+        [
+          { maskPosition: '86% 50%', opacity: 0 },
+          { opacity: .45, offset: .2 },
+          { opacity: .45, offset: .8 },
+          { maskPosition: '14% 50%', opacity: 0 }
+        ],
+        { duration: 1250, easing: 'cubic-bezier(.31, .24, .66, .78)' }
+      );
+      return;
+    }
     if (!points.has(icon)) points.set(icon, lightPoint(icon));
     shine.setAttribute('transform', 'translate(' + points.get(icon) + ') scale(' + icon.viewBox.baseVal.width / 24 + ')');
     icon.append(shine);

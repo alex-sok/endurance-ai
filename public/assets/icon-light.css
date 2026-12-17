@@ -13,16 +13,18 @@ svg[data-icon-light] {
   --glint: #858992;
   --glint-halo: #8a8e964d;
 }
-/* Center the glint on the tip of the d in the 1370 × 238 wordmark. */
+/* Reveal just a sliver of the lettering's glow, with room for its soft edges. */
 .wordmark { position: relative; }
-.wordmark > svg {
+.wordmark-sheen {
   position: absolute;
-  left: 35%;
-  top: 4%;
-  height: 100%;
-  width: auto;
-  transform: translate(-50%, -50%);
+  inset: -6px;
+  padding: 6px;
   pointer-events: none;
+  background: center / contain no-repeat content-box;
+  filter: drop-shadow(0 0 1px #ffffff80) drop-shadow(0 0 3px #ffffff5c);
+  mask: linear-gradient(106deg, transparent 43%, #0004 47%, #000 50%, #0004 53%, transparent 57%)
+    100% 50% / 260% 100% no-repeat;
+  opacity: 0;
 }
 .el-glint {
   pointer-events: none;
