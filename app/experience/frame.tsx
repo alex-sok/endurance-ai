@@ -21,6 +21,7 @@ const product = [
 function Brand() {
   return <a className="wordmark" href="/" aria-label="Endurance AI Labs home">
     <img src={asset("/assets/endurance-logo-white.png")} width="1370" height="238" alt="Endurance" />
+    <svg aria-hidden="true" viewBox="0 0 24 24" data-highlight="12 12" />
   </a>;
 }
 function NavLinks({ links, current }: { links: string[][]; current: string }) {

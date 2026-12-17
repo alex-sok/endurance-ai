@@ -38,8 +38,9 @@ function enter() {
   }
 }
 
+if ((main && selector) || brain === 'demo') observeIconGlimmers(document.body);
+
 if (main && selector) {
-  observeIconGlimmers(document.body);
   // These documents use deferred and module scripts to populate their views.
   window.addEventListener('DOMContentLoaded', enter, { once: true });
   window.addEventListener('hashchange', () => requestAnimationFrame(enter));

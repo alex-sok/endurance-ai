@@ -1,10 +1,10 @@
-// Line icons only. Keep status marks, playback controls, charts and logos intact.
-const hoverOnly = '.masthead summary svg, .fo-specs summary svg, .identify svg';
+// Keep status marks, playback controls and charts intact.
+const hoverOnly = '.wordmark, .masthead summary svg, .fo-specs summary svg, .identify svg';
 const siteIcons = `
   svg.lucide:not(.lucide-check, .lucide-circle-alert, .lucide-circle-dashed,
     .lucide-minus, .lucide-x, .lucide-plus, .lucide-chevron-down, .lucide-chevron-right,
     .lucide-play, button .lucide-pause, .lucide-rotate-ccw),
-  .sample-head [data-icon] svg, ${hoverOnly}`;
+  .sample-head [data-icon] svg`;
 const workspaceIcons = `
   :is(a.ws-nav-link, a.bw-nav-link, a.nav-link, a.nav-item, .side-ic,
       .bw-launch, .home-row-icon, .home-app, .home-panel-heading,
@@ -41,7 +41,7 @@ function lightPoint(icon) {
 export function observeIconGlimmers(root) {
   if (!('IntersectionObserver' in window)) return;
   const site = root.classList.contains('endurance-site');
-  const selector = (site ? siteIcons : workspaceIcons) + ', ' + storeIcons;
+  const selector = [site ? siteIcons : workspaceIcons, storeIcons, hoverOnly].join(', ');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const symbols = document.createElementNS(ns, 'svg');
   symbols.setAttribute('width', '0');
@@ -66,9 +66,11 @@ export function observeIconGlimmers(root) {
   const watched = new Set();
   let hovered, previous, glimmer, timer;
 
-  function highlight(icon) {
-    previous = icon;
+  function highlight(target) {
+    previous = target;
     glimmer?.cancel();
+    // Hover anywhere on the wordmark, leaving the image and link untouched.
+    const icon = target.matches('.wordmark') ? target.querySelector('svg') : target;
     if (!points.has(icon)) points.set(icon, lightPoint(icon));
     shine.setAttribute('transform', 'translate(' + points.get(icon) + ') scale(' + icon.viewBox.baseVal.width / 24 + ')');
     icon.append(shine);
@@ -94,7 +96,7 @@ export function observeIconGlimmers(root) {
   }
 
   function sync() {
-    if (reduced.matches || document.hidden || !visible.size) stop();
+    if (reduced.matches || document.hidden || (!hovered && !visible.size)) stop();
     else if (!hovered && timer === undefined) schedule(700);
   }
 
@@ -146,7 +148,7 @@ export function observeIconGlimmers(root) {
       if (watched.has(icon)) continue;
       icon.setAttribute('data-icon-light', '');
       watched.add(icon);
-      // Small navigation and expand controls respond only to direct hover.
+      // Branding and small controls respond only to direct hover.
       if (!icon.matches(hoverOnly)) observer.observe(icon);
       for (const name of events) icon.addEventListener(name, onHover);
     }

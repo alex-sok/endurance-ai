@@ -13,6 +13,17 @@ svg[data-icon-light] {
   --glint: #858992;
   --glint-halo: #8a8e964d;
 }
+/* Center the glint on the tip of the d in the 1370 × 238 wordmark. */
+.wordmark { position: relative; }
+.wordmark > svg {
+  position: absolute;
+  left: 35%;
+  top: 4%;
+  height: 100%;
+  width: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 .el-glint {
   pointer-events: none;
   opacity: 0;
