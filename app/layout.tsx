@@ -59,13 +59,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "48x48" },
-    ],
-    apple: "/apple-touch-icon.png",
-  },
   manifest: "/site.webmanifest",
 };
 
@@ -115,6 +108,9 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable} ${archivo.variable} h-full`}>
+      <head>
+        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#e85925" />
+      </head>
       <body className="h-full antialiased">
         <ApolloTracker />
         <script
