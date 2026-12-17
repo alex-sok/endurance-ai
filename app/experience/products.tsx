@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { EndSection, Frame } from "./frame";
 import { BRAIN, BRAIN_ANSWERS } from "@/components/landing/product-content";
 import { BAND, BEATS, CHAMPION, HERO, PILOT, REFUSALS } from "@/components/margins/content";
@@ -93,7 +94,8 @@ export function Commissions(){
     </section>
     <section className="wrap chapter ledger" id="band">
       <div><h2>At one brokerage</h2><p className="source-line">{BAND.note}</p>
-        <a className="inline" href={BAND.cta.href}>{BAND.cta.label}</a></div>
+        <a className="inline" href={BAND.cta.href}>{BAND.cta.label}</a>
+        <p><GuideLink className="inline" href="/guides/freight-commission-audit">How to audit a freight commission</GuideLink></p></div>
       <dl>{BAND.figures.map(row=><div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
     </section>
     <EndSection/>

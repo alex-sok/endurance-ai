@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { Frame, EndSection } from "./frame";
 import { CHAPTERS, LEDGER, PROOF_CLOSE } from "@/components/margins/proof-content";
 import { BRAIN_BANDS, BRAIN_FAQ, BRAIN_LEDGER, BRAIN_LINE_BLOCK, BRAIN_PRICING_HERO, BRAIN_PRICE_BLOCK } from "@/components/landing/brain-pricing-content";
@@ -32,6 +33,7 @@ export function MarginsReport(){
           {ch.note && <p className="source-line"><strong>{ch.note.title}</strong> {ch.note.body}</p>}
         </div>
       </section>)}
+      <p className="wrap report-closer"><GuideLink className="inline" href="/guides/freight-commission-audit">Audit a broker’s split and check for duplicate loads</GuideLink></p>
       <EndSection title={PROOF_CLOSE.title}/>
     </main></Frame>;
 }

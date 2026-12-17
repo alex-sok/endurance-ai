@@ -1,3 +1,4 @@
+import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import { BrainOSConsole } from "@/components/landing/BrainOSConsole";
 import { Frame, EndSection } from "../experience/frame";
@@ -8,6 +9,7 @@ export const metadata = pageMetadata("/brain-os");
 
 export default function BrainOSPage() {
   return <Frame current="/brain-os">
+    <StructuredData graph={[productPage("/brain-os", "/")]} />
     <main id="main">
       <section className="wrap directory-intro">
         <p className="eyebrow">Brain OS</p>

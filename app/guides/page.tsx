@@ -1,0 +1,68 @@
+import { ArrowUpRight } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { StructuredData } from "@/app/structured-data";
+import { pageMetadata, SITE_URL, SITE_NAME, publicPages } from "@/lib/seo";
+import { guides } from "./guides";
+import styles from "./guides.module.css";
+
+export const metadata = pageMetadata("/guides");
+const collection = {
+  "@type": "CollectionPage",
+  name: "Freight brokerage guides",
+  url: SITE_URL + "/guides",
+  description: publicPages["/guides"].description,
+  publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: guides.map(({ path, headline }, index) => ({
+      "@type": "ListItem", position: index + 1, name: headline, url: SITE_URL + path,
+    })),
+  },
+};
+
+export default function Guides() {
+  return (
+    <Frame current="/guides">
+      <StructuredData graph={[collection]} />
+      <main id="main">
+        <div className="wrap directory-intro">
+          <h1>Freight brokerage guides</h1>
+          <p className="lead">Follow an order through dispatch, billing and payday.</p>
+        </div>
+        <nav className={`wrap ${styles.directory}`} aria-label="Freight brokerage guides">
+          {guides.map(guide => (
+            <a key={guide.path} href={guide.path}>
+              <div className={`model ${guide.illustration}`} aria-hidden="true" />
+              <div>
+                <p className="eyebrow">{guide.desk}</p>
+                <h2>{guide.headline}</h2>
+                <p>{publicPages[guide.path].description}</p>
+              </div>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
+        <section className="wrap chapter ledger">
+          <div>
+            <h2>Which product fits the job?</h2>
+            <a href="/case-studies" className="inline">Read both case studies</a>
+          </div>
+          <div className="ledger-text">
+            <article>
+              <h3>Find a rule</h3>
+              <p><a className="inline" href="/brain">Brain</a> looks up the customer’s written instructions and links to the source so the team can check the wording.</p>
+            </article>
+            <article>
+              <h3>Work with a live order</h3>
+              <p><a className="inline" href="/use-cases/freight-brokerage">Brain OS by Endurance AI Labs</a> connects those instructions with the brokerage’s TMS. Dispatch can review an order and billing can find missing documents.</p>
+            </article>
+            <article>
+              <h3>Calculate a payout</h3>
+              <p><a className="inline" href="/margins">Margins</a> applies commission rules to load records, checks for duplicates and shows how a broker’s statement adds up.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </Frame>
+  );
+}

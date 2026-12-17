@@ -1,3 +1,4 @@
+import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
 
@@ -5,6 +6,7 @@ export const metadata = pageMetadata("/pricing");
 
 export default function Page(){
 return <Frame current="/pricing">
+    <StructuredData graph={[productPage("/pricing", "/")]} />
 <main id="main" className="plans">
 <div className="plan-intro wrap">
 <p className="eyebrow">Pricing</p>

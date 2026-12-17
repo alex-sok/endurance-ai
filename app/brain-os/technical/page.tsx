@@ -1,4 +1,6 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { pageMetadata } from "@/lib/seo";
+import { ArticleData } from "@/app/structured-data";
 import { RequestTrace } from "./trace";
 import { Frame } from "@/app/experience/frame";
 import { ChartColumn, Clock, Eye, FileText, Inbox, Receipt } from 'lucide-react';
@@ -17,6 +19,7 @@ const jobIcons = { eye: Eye, clock: Clock, file: FileText, inbox: Inbox, receipt
 export default function TechnicalPage() {
   return (
     <Frame current="/brain-os/technical">
+      <ArticleData path="/brain-os/technical" headline="Inside Brain OS" product="/" />
       <main id="main">
         <BrainPageHero hero={HERO} kind="technical"
           sections={[{ href: '#shape', label: 'Architecture' }, { href: '#brain', label: 'Knowledge' }, { href: '#tools', label: 'Integrations' }, { href: '#product-review', label: 'Product view' }, { href: '#guard', label: 'Controls' }, { href: '#runs', label: 'Deployment' }, { href: '#limits', label: 'Limits' }]}
@@ -93,7 +96,7 @@ export default function TechnicalPage() {
                 ))}
               </tbody>
             </table>
-            <p className="bp-source">{TOOLS.notConnected}</p>
+            <p className="bp-source">{TOOLS.notConnected} <GuideLink href="/guides/mcleod-order-entry">Follow an order through McLeod</GuideLink></p>
             <div id="product-review" className="bp-product-detail">
               <div>
                 <p className="eyebrow">FROM RECORDS TO REVIEW</p>

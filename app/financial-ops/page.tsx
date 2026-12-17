@@ -1,3 +1,4 @@
+import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import Script from "next/script";
 import { Landmark, Mail, Pause, Play, Plus, ReceiptText, X } from "lucide-react";
@@ -190,6 +191,7 @@ function Examples() {
 export default function FinancialOps() {
   return (
     <Frame current="/financial-ops">
+      <StructuredData graph={[productPage("/financial-ops", "/financial-ops")]} />
       <main id="main" className="financial-ops">
         <section className="fo-hero" aria-labelledby="fo-title">
           <div className="fo-motion">

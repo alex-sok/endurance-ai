@@ -31,6 +31,7 @@ html:has(#contact-dialog[open]) {overflow:hidden}
 .el-inquiry .el-help {margin:.5rem 0 1.35rem;color:#abaeb6;font-size:.92rem;line-height:1.47}
 .el-inquiry form,.el-inquiry .el-pair {display:grid;gap:.92rem}
 .el-inquiry .el-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+.el-inquiry .el-pair label {grid-template-rows:1fr auto}
 .el-inquiry label {display:grid;min-width:0;gap:.35rem;color:#dfe0e3;font-size:.835rem;font-weight:480}
 .el-inquiry label em {font-size:.77rem;font-style:normal;color:#9a9da6;font-weight:400}
 .el-inquiry :is(input,textarea,select,.el-times button) {

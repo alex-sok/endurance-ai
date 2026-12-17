@@ -2,6 +2,7 @@ import { createHash, createCipheriv, createDecipheriv, randomBytes } from "node:
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { publicPages } from "@/lib/seo";
+import { discoveryOptions, referralLabel, searchEngines } from "@/lib/search-referral";
 
 export const CRM = "https://crm.endurancelabs.ai";
 export const hosts = { alex: "Alex Sok", ramzy: "Ramzy Azar" } as const;
@@ -31,9 +32,10 @@ export const leadSchema = z.object({
   ]),
   // Attribution is optional and never determines routing or booking access.
   searchEntry: z.object({
-    engine: z.enum(["Google", "Bing", "DuckDuckGo", "Yahoo", "Brave"]),
+    engine: z.enum(searchEngines),
     landing: z.string().refine((path) => Object.hasOwn(publicPages, path)),
   }).optional().catch(undefined),
+  discovery: z.enum(discoveryOptions).optional().catch(undefined),
   page: z
     .string()
     .regex(/^\/[a-zA-Z0-9/_\-.]{0,128}$/)
@@ -260,7 +262,8 @@ export async function recordLead(lead: Lead) {
   const body = [
     "Website inquiry · " + lead.source,
     lead.page && "Page: " + lead.page,
-    lead.searchEntry && `Search referral: ${lead.searchEntry.engine} · ${lead.searchEntry.landing}`,
+    lead.searchEntry && `${referralLabel(lead.searchEntry.engine)}: ${lead.searchEntry.engine} · ${lead.searchEntry.landing}`,
+    lead.discovery && "Self-reported discovery: " + lead.discovery,
     "Company: " + lead.company,
     "Name: " + lead.name,
     lead.title && "Role: " + lead.title,

@@ -254,3 +254,25 @@ test("an unrecognized search source or nonpublic URL never blocks or pollutes a 
     assert.equal(leadSchema.parse(lead("sample.test", { searchEntry })).searchEntry, undefined);
   }
 });
+
+test("AI entry and self-report stay distinct on the same contact that books the call", async () => {
+  const data = lead("guide.test", {
+    source: "meeting",
+    page: "/book",
+    discovery: "A referral",
+    searchEntry: { engine: "ChatGPT", landing: "/guides/unbilled-loads", query: "private" },
+  });
+  const { ticket } = await (await send(submit, data)).json();
+  const note = notes.at(-1);
+  assert.match(note.body, /AI referral: ChatGPT · \/guides\/unbilled-loads\nSelf-reported discovery: A referral/);
+  assert.doesNotMatch(note.body, /private/);
+  const result = await send(schedule, { action: "confirm", start: slot.start, ticket });
+  assert.equal(result.status, 200);
+  assert.equal(meetings.at(-1).contactId, note.targetId);
+  const invalid = leadSchema.parse(lead("spoof.test", {
+    searchEntry: { engine: "Claude", landing: "/about?private" },
+    discovery: "unrecognized",
+  }));
+  assert.equal(invalid.searchEntry, undefined);
+  assert.equal(invalid.discovery, undefined);
+});

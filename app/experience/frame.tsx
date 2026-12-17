@@ -1,6 +1,7 @@
 /* This shell also renders as portable HTML. Each navigation loads a fresh
  * document so native dialogs and ES modules bind to that page's controls. */
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
+import { GuideLink } from "@/app/guides/guide-link";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { PageMotion } from "./page-motion";
@@ -66,6 +67,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
             <a href="/demos">Demos</a><a href="/use-cases">Use cases</a><a href="/pricing">Pricing</a>
           </nav>
           <nav aria-label="Resources"><h3>Resources</h3>
+            <GuideLink href="/guides">Freight guides</GuideLink>
             <a href="/case-studies">Case studies</a><a href="/brain-os/use-cases">Freight study</a>
             <a href="/brain-os/technical">Technical guide</a><a href="/brain-os/use-cases#calculator">Impact calculator</a>
             <a href="/#trust">Security and trust</a><a href="/use-cases#golf-courses">Golf courses</a>

@@ -374,7 +374,8 @@
   .pm-art .pm-attachment {font-size:.76rem; padding:.22rem .34rem; gap:.21rem}
   .pm-art .pm-attachment svg {width:.84rem}
   .pm-specs {grid-template-columns:1fr; gap:2.5rem}
-  .pm-spec-nav {flex-direction:row; align-items:baseline; gap:1.75rem}
+  .pm-spec-nav {flex-flow:row wrap; align-items:baseline; gap:.7rem 1.75rem}
+  .pm-spec-nav :is(h3,p) {flex-basis:100%; margin:0}
   .pm-demos h3 {margin-right:0}
   .pm-demos .pm-width {gap:1rem}
   .pm-connect {grid-template-columns:.85fr 1.65fr}
@@ -435,7 +436,6 @@
   .pm-link {margin-top:1rem; font-size:.87rem; min-height:2rem}
   .pm-specs {gap:2.2rem}
   .pm-spec-nav {gap:.7rem 1.55rem; flex-wrap:wrap}
-  .pm-spec-nav h3 {display:none}
   .pm-specs ul {grid-template-columns:1fr; gap:2rem}
   .pm-specs li {display:grid; grid-template-columns:auto 1fr; column-gap:.94rem}
   .pm-specs li svg {margin-top:.15rem; margin-bottom:0}

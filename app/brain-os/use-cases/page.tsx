@@ -1,4 +1,6 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { pageMetadata } from "@/lib/seo";
+import { ArticleData } from "@/app/structured-data";
 import { Frame } from "@/app/experience/frame";
 import { BrainPageHero } from '../page-hero';
 import { ContextImage, ProductImage } from '../product-image';
@@ -16,6 +18,7 @@ export default function UseCasesPage() {
   const weekdayRows = ADOPTION.weekdays.labels.map((d, i) => [d, ADOPTION.weekdays.lastWeek[i], ADOPTION.weekdays.thisWeek[i]]);
   return (
     <Frame current="/brain-os/use-cases">
+      <ArticleData path="/brain-os/use-cases" headline="A week in freight" product="/" />
       <main id="main">
         <BrainPageHero hero={HERO} kind="use-cases"
           sections={[{ href: '#product', label: 'Product view' }, { href: '#before-after', label: 'Workflows' }, { href: '#adoption', label: 'Adoption' }, { href: '#roles', label: 'By role' }, { href: '#calculator', label: 'Impact calculator' }, { href: '#rollout', label: 'Rollout' }]}
@@ -83,6 +86,10 @@ export default function UseCasesPage() {
           </div>
         </section>
 
+        <p className="wrap bp-source">
+          <GuideLink href="/guides/unbilled-loads">Build the morning list of unbilled loads</GuideLink>
+          {" · "}<GuideLink href="/guides/mcleod-order-entry">Review a draft order in McLeod</GuideLink>
+        </p>
         <section id="adoption" className="bp-section" aria-labelledby="adoption-title">
           <div className="wrap">
             <Heading kicker={ADOPTION.kicker} title={ADOPTION.title} lede={ADOPTION.lede} id="adoption-title" />

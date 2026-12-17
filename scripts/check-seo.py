@@ -5,9 +5,11 @@ python3 scripts/check-seo.py https://test.endurancelabs.ai --preview
 """
 import argparse
 import json
+import re
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
 
@@ -77,11 +79,19 @@ def fetch(path, expected=200):
         return response.headers, response.read()
 
 
-assert "Sitemap: " + origin + "/sitemap.xml" in fetch("/robots.txt")[1].decode()
+rules = RobotFileParser()
+rules.parse(fetch("/robots.txt")[1].decode().splitlines())
+assert rules.site_maps() == [origin + "/sitemap.xml"]
+agents = ("Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot")
+for agent in agents:
+    for private in ("/admin/", "/mission/example"):
+        assert not rules.can_fetch(agent, origin + private), (agent, private)
 xml = ElementTree.fromstring(fetch("/sitemap.xml")[1])
 urls = [node.text for node in xml.findall(".//{*}loc")]
 assert len(set(urls)) == len(urls), "Duplicate sitemap entries"
 paths = {urlsplit(url).path for url in urls}
+guides = {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/guides/freight-commission-audit"}
+assert guides | {"/guides"} <= paths
 assert {"/", "/brain-os", "/use-cases/freight-brokerage", "/demos", "/pricing",
         "/brain/pricing", "/margins/pricing", "/book", "/logistics/new/"} <= paths
 assert not paths.intersection({"/logistics", "/investments", "/system", "/admin", "/mission"})
@@ -89,6 +99,8 @@ pages, images, titles, descriptions = {}, set(), set(), set()
 for url in urls:
     path = urlsplit(url).path
     assert url == origin + path, url
+    for agent in agents:
+        assert rules.can_fetch(agent, url), (agent, "disallowed", url)
     headers, raw = fetch(path)
     blocked = "noindex" in headers.get("X-Robots-Tag", "").lower()
     assert blocked == options.preview, (path, "unexpected X-Robots-Tag")
@@ -102,7 +114,11 @@ for url in urls:
     # Next serializes the site root without its optional trailing slash.
     canonical = origin if path == "/" else url
     assert doc.meta["og:url"] == [canonical], (path, "incorrect share URL")
-    assert not any("noindex" in s for s in doc.meta.get("robots", [])), path
+    directives = [s for key in ("robots", "googlebot", "bingbot") for s in doc.meta.get(key, [])]
+    if not options.preview:
+        directives.extend(headers.get_all("X-Robots-Tag", []))
+    for value in directives:
+        assert not re.search(r"\b(noindex|nosnippet|none)\b|max-snippet:\s*0\b", value, re.I), (path, value)
     # The proxied marketplace owns its own HTML and share artwork.
     if path == "/logistics/new/":
         continue
@@ -121,11 +137,40 @@ for path, doc in pages.items():
         if target.netloc == urlsplit(origin).netloc and target.path in pages and target.fragment:
             assert target.fragment in pages[target.path].ids, (path, href)
 for path, required in {
-    "/": {"Organization", "WebSite"},
+    "/": {"Organization", "WebSite", "WebPage"},
     "/about": {"Organization", "AboutPage"},
-    "/use-cases/freight-brokerage": {"BreadcrumbList"},
+    "/use-cases/freight-brokerage": {"BreadcrumbList", "WebPage"},
+    "/guides": {"CollectionPage"},
 }.items():
     assert required <= {obj["@type"] for obj in pages[path].schema}, path
+assert "/guides" in pages["/"].links and guides <= pages["/guides"].links
+for path in guides | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof"}:
+    doc = pages[path]
+    article, = (obj for obj in doc.schema if obj["@type"] == "Article")
+    assert article["url"] == article["mainEntityOfPage"] == origin + path
+    assert article["headline"] == doc.h1[0], path
+    assert article["publisher"]["name"] == "Endurance AI Labs"
+    assert article["about"]["name"] == ("Margins" if "commission" in path or path == "/margins/proof" else "Brain OS")
+    if path in guides:
+        assert any(obj["@type"] == "BreadcrumbList" for obj in doc.schema), path
+        assert len(article["citation"]) >= 2 and "/book" in doc.links, path
+        for source in article["citation"]:
+            assert source.startswith(origin + "/") and source[len(origin):] in doc.links, (path, source)
+            assert urlsplit(source).path in pages, source
+for path, brand in {"/": "Brain OS", "/brain": "Brain", "/margins": "Margins",
+                    "/financial-ops": "Financial Ops"}.items():
+    for target in (path, (path.rstrip("/") + "/pricing")):
+        if target not in pages:
+            continue
+        page, = (obj for obj in pages[target].schema if obj["@type"] == "WebPage")
+        assert page["url"] == origin + target and page["about"]["name"] == brand, target
+llms_headers, llms_raw = fetch("/llms.txt")
+assert llms_headers.get_content_type() == "text/plain"
+assert ("noindex" in llms_headers.get("X-Robots-Tag", "")) == options.preview
+reading_list = re.findall(r"\]\(([^)]+)\)", llms_raw.decode())
+assert set(reading_list) <= set(urls) and len(set(reading_list)) == len(reading_list)
+for path in guides | {"/", "/brain-os/technical", "/brain-os/use-cases", "/margins/proof"}:
+    assert origin + path in reading_list, path
 for path in ("/system", "/logistics/access", "/investments/access", "/copperline/access"):
     assert any("noindex" in s for s in Document(fetch(path)[1].decode()).meta["robots"]), path
 for path in ("/demos/freight.html", "/demos/dealership.html", "/demos/construction/index.html",
@@ -138,4 +183,5 @@ for old, new in {
 }.items():
     location = fetch(old, 308)[0]["Location"]
     assert urljoin(options.base, location) == urljoin(options.base, new), (old, location)
-print(f"Passed for {len(pages)} sitemap URLs, {len(images)} share images, internal fragments, schema, exclusions and redirects.")
+print(f"Passed for {len(pages)} sitemap URLs, {len(images)} share images, {len(agents)} crawler policies, "
+      f"{len(reading_list)} reading list URLs, internal fragments, schema, guide sources, exclusions and redirects.")

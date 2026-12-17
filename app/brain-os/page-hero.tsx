@@ -11,8 +11,8 @@ export function BrainPageHero({ hero, sections, kind }: {
         <p className="eyebrow">{technical ? "Technical guide" : "Case study · Logistics"}</p>
         <h1>{technical ? <>Inside Brain OS</> : <>A week in freight</>}</h1>
         <p className="lead">{technical
-          ? "Follow a request from a message in Teams to a change in the system of record."
-          : "How one brokerage planned truckloads, checked invoices, and created 94 orders in five days."}</p>
+          ? "See how Brain OS by Endurance AI Labs reads a request in Microsoft Teams, checks permissions and prepares a change in McLeod for review."
+          : "At one brokerage, five people created 94 orders with Brain OS by Endurance AI Labs from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided nine."}</p>
         <div className="actions">
           <a className="btn" href={technical ? "#trace" : "#before-after"}>{technical ? "Trace a request" : "See the workflows"}</a>
           <a className="inline" href={technical ? hero.secondary.href : "#calculator"}>{technical ? "Read the study" : "Estimate time saved"}</a>

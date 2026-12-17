@@ -1,5 +1,6 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
-import { StructuredData } from "@/app/structured-data";
+import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { BillingExample } from "./billing-example";
 
@@ -17,7 +18,7 @@ const breadcrumbs = {
 export default function FreightBrokeragePage() {
   return (
     <Frame current="/use-cases">
-      <StructuredData graph={[breadcrumbs]} />
+      <StructuredData graph={[productPage(path, "/"), breadcrumbs]} />
       <main id="main">
         <section className="wrap guide-intro">
           <div>
@@ -77,6 +78,7 @@ export default function FreightBrokeragePage() {
                 Brain OS looks up the last order on that lane and applies the customer’s rules.
                 The dispatcher reviews differences in the draft before confirming the new order.
               </p>
+              <GuideLink className="inline" href="/guides/mcleod-order-entry">See order approval in McLeod</GuideLink>
             </article>
             <article>
               <h3>Find a carrier for a lane</h3>
@@ -112,7 +114,10 @@ export default function FreightBrokeragePage() {
         </section>
 
         <section className="wrap chapter ledger">
-          <div><h2>Planning a pilot</h2></div>
+          <div>
+            <h2>Planning a pilot</h2>
+            <GuideLink className="inline" href="/guides">Explore the freight guides</GuideLink>
+          </div>
           <div className="ledger-text">
             <article>
               <h3>Do we need to change our TMS?</h3>
@@ -122,6 +127,7 @@ export default function FreightBrokeragePage() {
                 One way to test the fit is to compare a read-only billing list with the one your
                 team prepares by hand.
               </p>
+              <GuideLink className="inline" href="/guides/unbilled-loads">Build an unbilled loads report</GuideLink>
             </article>
             <article>
               <h3>Can we also calculate broker commissions?</h3>

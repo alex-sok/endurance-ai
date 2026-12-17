@@ -133,7 +133,8 @@ export function Enterprise() {
         <h2 id="trust-title">Built for enterprise.<span>Available to every size business.</span></h2>
         <div className="pm-specs">
           <div className="pm-spec-nav">
-            <h3>Inside Brain OS</h3>
+            <h3>What is Brain OS?</h3>
+            <p>Brain OS by Endurance AI Labs connects company knowledge to the systems your team uses. It finds the source, prepares the next action and lets your team review changes.</p>
             <a className="inline" href="/brain-os/technical">Technical overview</a>
             <a className="inline" href="/pricing">Compare plans</a>
           </div>

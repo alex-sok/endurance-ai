@@ -56,6 +56,25 @@ export const publicPages = {
     title: "Freight Brokerage Case Studies | Endurance AI Labs",
     description: "See how dispatchers created orders with Brain OS and how a brokerage used Margins to trace commissions across 20 weekly pay runs.",
   },
+  "/guides": {
+    title: "Freight Brokerage Guides | Endurance AI Labs",
+    description: "Follow a load from order entry to billing and broker commissions. Compare sample records, check the decisions and read the evidence from working brokerages.",
+  },
+  "/guides/unbilled-loads": {
+    title: "How to Find Delivered but Unbilled Loads | Endurance",
+    description: "Build a daily billing list from your TMS. Check proof of delivery, match lumper receipts and decide which freight charges are ready to invoice.",
+    type: "article",
+  },
+  "/guides/mcleod-order-entry": {
+    title: "AI Order Entry in McLeod TMS | Brain OS by Endurance",
+    description: "See how dispatchers review a draft freight order against a load sheet and lane history before Brain OS writes the approved order to McLeod.",
+    type: "article",
+  },
+  "/guides/freight-commission-audit": {
+    title: "How to Audit Freight Broker Commissions | Margins by Endurance",
+    description: "Trace a broker’s split to a load, apply the correct deal terms and distinguish a duplicate from a corrected bill before approving a weekly pay run.",
+    type: "article",
+  },
   "/brain-os/use-cases": {
     title: "Freight Dispatch Automation Case Study | Brain OS",
     description: "Follow one brokerage through a week of load planning, order entry and billing. See what dispatchers approved and estimate time savings for your team.",

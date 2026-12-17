@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      // Public pages are allowed by default. A leading allow-all can mask
+      // these exclusions for clients that stop at the first matching rule.
       disallow: ["/admin", "/mission/"],
     },
     sitemap: SITE_URL + "/sitemap.xml",

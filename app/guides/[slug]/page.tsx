@@ -1,0 +1,89 @@
+import { GuideLink } from "@/app/guides/guide-link";
+import { notFound } from "next/navigation";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { ArticleData } from "@/app/structured-data";
+import { pageMetadata, SITE_NAME } from "@/lib/seo";
+import { guides } from "../guides";
+import styles from "../guides.module.css";
+
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return guides.map(({ path }) => ({ slug: path.slice("/guides/".length) }));
+}
+
+async function getGuide({ params }: Props) {
+  const { slug } = await params;
+  return guides.find(({ path }) => path === "/guides/" + slug) ?? notFound();
+}
+
+export async function generateMetadata(props: Props) {
+  return pageMetadata((await getGuide(props)).path);
+}
+
+export default async function GuidePage(props: Props) {
+  const guide = await getGuide(props);
+  const { path, product, desk, headline, answer, sample, sources } = guide;
+  const pricing = product === "/margins" ? "/margins/pricing" : "/pricing";
+  return (
+    <Frame current={path}>
+      <ArticleData path={path} product={product} headline={headline}
+        sources={sources.map(([, href]) => href)} />
+      <main id="main">
+        <article className={styles.guide}>
+          <header className="wrap guide-intro">
+            <div>
+              <nav className="eyebrow" aria-label="Breadcrumb">
+                <GuideLink href="/guides">Freight guides</GuideLink> / <span aria-current="page">{desk}</span>
+              </nav>
+              <h1>{headline}</h1>
+              <p className="lead">{answer}</p>
+              <p className="source-line">By <a href="/about">{SITE_NAME}</a></p>
+            </div>
+            <figure className={styles.record}>
+              <figcaption>
+                <div className={`model ${guide.illustration}`} aria-hidden="true" />
+                <div><span>Sample · {desk}</span><strong>{sample.title}</strong></div>
+              </figcaption>
+              <dl>
+                {sample.rows.map(([field, value]) => (
+                  <div key={field}><dt>{field}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+              <a href="#review"><ArrowDownRight size={18} aria-hidden="true" />{sample.result}</a>
+            </figure>
+          </header>
+          <section className="wrap chapter ledger" id="review">
+            <div><h2>{guide.task}</h2></div>
+            <ol className={styles.steps}>
+              {guide.steps.map(([step, detail]) => (
+                <li key={step}><h3>{step}</h3><p>{detail}</p></li>
+              ))}
+            </ol>
+          </section>
+          <section className="wrap chapter ledger" id="evidence">
+            <div><h2>{guide.question}</h2></div>
+            <div className="ledger-text">
+              <p>{guide.explanation}</p>
+              <p>{guide.evidence}</p>
+              <ul className={styles.sources}>
+                {sources.map(([label, href]) => (
+                  <li key={href}><a href={href}>{label}<ArrowUpRight size={16} aria-hidden="true"/></a></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+          <section className="wrap contact" id="contact">
+            <div><h2>{guide.pilot}</h2><p className="lead">{guide.invitation}</p></div>
+            <div className="actions">
+              <a className="btn" href="/book">Book a walkthrough</a>
+              <a className="btn ghost" href={pricing}>See pricing</a>
+            </div>
+          </section>
+        </article>
+      </main>
+    </Frame>
+  );
+}

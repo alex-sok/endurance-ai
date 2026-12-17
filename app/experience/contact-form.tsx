@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, X } from "lucide-react";
 import { Booking, type Meeting } from "./booking";
-import { rememberSearchEntry, searchEntry } from "@/lib/search-referral";
+import { discoveryOptions, rememberSearchEntry, searchEntry } from "@/lib/search-referral";
 
 const modes = {
   "brain-os-business": ["Brain OS", "Get early access", "Request access"],
@@ -107,20 +107,30 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
             />
           </label>
         </div>
-        <label>
-          <span>
-            Company size <em>Optional</em>
-          </span>
-          <span className="el-select">
-            <select name="team" defaultValue="">
-              <option value="">Select a range</option>
-              {["1–10", "11–50", "51–200", "201–1,000", "1,001+"].map((size) => (
-                <option key={size}>{size} people</option>
-              ))}
-            </select>
-            <ChevronDown size={16} />
-          </span>
-        </label>
+        <div className="el-pair">
+          <label>
+            <span>Company size <em>Optional</em></span>
+            <span className="el-select">
+              <select name="team" defaultValue="">
+                <option value="">Select a range</option>
+                {["1–10", "11–50", "51–200", "201–1,000", "1,001+"].map((size) => (
+                  <option key={size}>{size} people</option>
+                ))}
+              </select>
+              <ChevronDown size={16} />
+            </span>
+          </label>
+          <label>
+            <span>How did you find us? <em>Optional</em></span>
+            <span className="el-select">
+              <select name="discovery" defaultValue="">
+                <option value="">Select a source</option>
+                {discoveryOptions.map((option) => <option key={option}>{option}</option>)}
+              </select>
+              <ChevronDown size={16} />
+            </span>
+          </label>
+        </div>
         <label>
           <span>
             What would you like to improve? <em>Optional</em>
