@@ -1,4 +1,5 @@
 import { observeArrivals } from './arrivals.js';
+import { observeIconGlimmers } from './icon-light.js';
 
 // Standalone demos redraw the contents of <main> during searches and edits.
 // Only sample the first render of a route. Never reanimate filtered results.
@@ -38,6 +39,7 @@ function enter() {
 }
 
 if (main && selector) {
+  observeIconGlimmers(document.body);
   // These documents use deferred and module scripts to populate their views.
   window.addEventListener('DOMContentLoaded', enter, { once: true });
   window.addEventListener('hashchange', () => requestAnimationFrame(enter));

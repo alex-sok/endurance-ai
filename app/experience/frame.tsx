@@ -41,7 +41,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
   return <PageMotion>
     <link rel="preload" href="/assets/endurance-fonts/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2"
       as="font" type="font/woff2" crossOrigin="anonymous" />
-    {["brand", "store", "sales", "landing", "records", "experience", "contact", ...(pageStyles[current] ?? []), ...(current === "/" ? [] : ["page-motion"])].map(sheet =>
+    {["brand", "store", "sales", "landing", "records", "experience", "contact", "icon-light", ...(pageStyles[current] ?? []), ...(current === "/" ? [] : ["page-motion"])].map(sheet =>
       <link rel="stylesheet" key={sheet} href={asset("/assets/"+sheet+".css")} precedence="endurance" />)}
     <a className="skip" href="#main">Skip to content</a>
     <header className="masthead">

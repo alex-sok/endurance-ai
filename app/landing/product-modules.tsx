@@ -148,20 +148,9 @@ export function Enterprise() {
             <a className="inline" href="/pricing">Compare plans</a>
           </div>
           <ul>
-            {capabilities.map(([Icon, [x, y], title, description], i) =>
+            {capabilities.map(([Icon, [x, y], title, description]) =>
               <li key={title}>
-                <Icon aria-hidden="true" stroke={`url(#pm-light-${i}) currentColor`}>
-                  <defs>
-                    <radialGradient id={`pm-light-${i}`} gradientUnits="userSpaceOnUse" cx={x} cy={y} r="24">
-                      <stop stopColor="#f8f9fa"/>
-                      <stop offset=".48" stopColor="#d1d3d8"/>
-                      <stop offset="1" stopColor="#a1a4ac"/>
-                    </radialGradient>
-                  </defs>
-                  <g transform={`translate(${x} ${y})`}>
-                    <path className="pm-glint" fill="white" stroke="none" d="M-7 0Q0 -.6 0 -6Q.6 0 7 0Q0 .6 0 6Q-.6 0 -7 0"/>
-                  </g>
-                </Icon>
+                <Icon aria-hidden="true" data-highlight={[x, y].join(" ")}/>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </li>)}

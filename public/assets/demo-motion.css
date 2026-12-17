@@ -1,3 +1,5 @@
+@import url("./icon-light.css");
+
 /* Keep tables, drag surfaces and navigation stationary. The demo player
    animates its own timeline, so only the framing controls change here. */
 @media screen and (prefers-reduced-motion:no-preference) {

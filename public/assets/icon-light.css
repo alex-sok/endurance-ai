@@ -1,0 +1,23 @@
+/* Leave the icon's size, hit area and any existing transforms in its own layout. */
+svg[data-icon-light] {
+  overflow: visible;
+  color: #d1d3d8;
+  stroke: url(#el-silver) #d1d3d8;
+  filter: drop-shadow(0 0 4px #ffffff21);
+}
+:is(.btn:not(.ghost), .el-submit, [data-theme="light"], .demo-primary,
+    .workspace-store-cta, .ws-assistant, .cr-store, .dealer-store) svg[data-icon-light] {
+  color: #34363c;
+  stroke: url(#el-graphite) #34363c;
+  filter: none;
+  --glint: #858992;
+  --glint-halo: #8a8e964d;
+}
+.el-glint {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.35);
+  fill: var(--glint, white);
+  stroke: none;
+  filter: drop-shadow(0 0 2px var(--glint-halo, #ffffffb3));
+}
