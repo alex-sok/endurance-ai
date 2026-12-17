@@ -27,6 +27,7 @@ function NavLinks({ links, current }: { links: string[][]; current: string }) {
 }
 
 const pageStyles: Record<string, string[]> = {
+  "/": ["product-modules"],
   "/brain-os": ["industry-console"],
   "/financial-ops": ["financial-ops"],
 };

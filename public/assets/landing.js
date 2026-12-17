@@ -1,5 +1,4 @@
 import './site.js';
-import { apps } from './catalog.js';
 
 const mast = document.querySelector('.masthead');
 const menu = () => mast.querySelector('.nav-dropdown[open]');
@@ -76,58 +75,6 @@ for (const dialog of [film,catalog]) {
     if (event.target === dialog || event.target.closest('[data-dismiss]')) dialog.close();
   });
 }
-
-const examples = {
-  billing: {
-    title:'Hold the $200 fee.',
-    answer:'The proof of delivery is signed. Get the unloading receipt before adding the fee to the invoice.',
-    records:[['Delivery record','Load 608'],['Proof of delivery','Signed'],['Unloading receipt','Missing']]
-  },
-  'cn-wip-close': {
-    title:'The gap is $12,000.',
-    answer:'At 68% completion, the team has earned $102,000 on a $150,000 contract. Compare that with the $90,000 billed so far.',
-    records:[['Progress report','68% complete'],['Earned revenue','$102,000'],['Billed to date','$90,000']]
-  },
-  commissions: {
-    title:'The broker earned $1,150.',
-    answer:'A 15% share of $8,000 in eligible margin comes to $1,200. A $50 deduction brings the payout to $1,150.',
-    records:[['Eligible margin','$8,000'],['Broker agreement','15% share'],['Adjustment','−$50']]
-  },
-  'supplier-match': {
-    title:'20 castings are unaccounted for.',
-    answer:'The supplier billed for 500 castings, but the receiving team recorded 480. Verify the count before approving the invoice.',
-    records:[['Supplier invoice','500 units'],['Receiving log','480 units'],['Difference','20 units']]
-  }
-};
-const questions = document.querySelectorAll('[data-question]');
-for (const button of questions) {
-  button.addEventListener('click', () => {
-    const id = button.dataset.question;
-    if (button.getAttribute("aria-pressed") === "true") return;
-    const example = examples[id];
-    const app = apps.find(a => a.id === id);
-    for (const item of questions) item.setAttribute('aria-pressed', item === button);
-    const sample = document.querySelector('#sample');
-    sample.querySelector('.sample-head strong').textContent = app.name;
-    sample.dataset.workflow = id;
-    sample.querySelector('h3').textContent = example.title;
-    sample.querySelector('p').textContent = example.answer;
-    sample.querySelectorAll('dl div').forEach((row, i) => {
-      row.querySelector('dt').textContent = example.records[i][0];
-      row.querySelector('dd').textContent = example.records[i][1];
-    });
-    const link = sample.querySelector('[data-app]');
-    link.textContent = 'Open ' + app.name;
-    link.dataset.app = id;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      sample.animate([{opacity:.5, transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220});
-    }
-  });
-}
-
-document.querySelector('.load')?.addEventListener('click', () => {
-  document.querySelector('[data-question=billing]').click();
-});
 
 // Each selector operates on its own set of panels. Links can open a
 // particular industry directly, including closed details in the directory.

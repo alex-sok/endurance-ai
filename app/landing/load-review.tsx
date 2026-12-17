@@ -1,0 +1,212 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight, ArrowUpRight, ChartNoAxesCombined, Check, CircleDashed, FileCheck2,
+  FileText, MoveRight, Paperclip, ReceiptText, RotateCcw, Truck, UsersRound,
+} from "lucide-react";
+
+function Report({ matched }: { matched: boolean }) {
+  const line = "M0 101L14 98 28 101 42 79 56 82 70 65 84 70 98 60 112 65 126 54 140 62 154 59 168 43 182 42 196 49 210 33 224 37 238 31 252 14 266 23 280 18";
+  const last = matched ? 6 : 21;
+  return (
+    <div className="pm-window pm-report">
+      <div className="pm-bar"><ChartNoAxesCombined/>Daily financials<small>Sample</small></div>
+      <div className="pm-report-body">
+        <span>Ready to bill</span>
+        <div className="pm-amount">
+          {matched ? "$42,880" : "$42,680"}
+          {matched && <span className="pm-delta">+$200</span>}
+        </div>
+        <svg viewBox="0 0 300 122" className="pm-graph" aria-hidden="true">
+          <defs>
+            <linearGradient id="bill-fill" x2="0" y2="1">
+              <stop stopColor="#c6d6ef" stopOpacity=".21"/><stop offset="1" stopColor="#c6d6ef" stopOpacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 16H300M0 48H300M0 80H300M0 112H300" stroke="#ffffff15" strokeDasharray="3 4"/>
+          <path d={line + " 294 " + last + "V122H0Z"} fill="url(#bill-fill)"/>
+          <path className="pm-line" d={line + " 294 " + last} fill="none" stroke="#bcc9dc" strokeWidth="1.7" strokeLinejoin="round"/>
+          <circle cx="294" cy={last} r="6" fill="#ffffff25"/><circle cx="294" cy={last} r="3.1" fill="#eef4ff"/>
+        </svg>
+        <div className="pm-dates"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+      </div>
+    </div>
+  );
+}
+
+function ReceiptButton({ matched, toggle }: { matched: boolean; toggle: () => void }) {
+  return <button type="button" className="pm-match" onClick={toggle}>
+    {matched ? <><RotateCcw/>Reset example</> : <><Paperclip/>Match $200 receipt</>}
+  </button>;
+}
+
+function Checklist({ matched, toggle }: { matched: boolean; toggle: () => void }) {
+  return (
+    <div className="pm-window pm-checklist">
+      <div className="pm-bar"><Truck/>Load 608<small>Billing</small></div>
+      <ul>
+        <li><Check/>Rate confirmed</li>
+        <li><Check/>Delivery signed</li>
+        <li>{matched ? <Check/> : <CircleDashed className="pm-hold"/>}Unloading receipt</li>
+      </ul>
+      <ReceiptButton matched={matched} toggle={toggle}/>
+    </div>
+  );
+}
+
+function Thread({ matched }: { matched: boolean }) {
+  return (
+    <div className="pm-window pm-thread">
+      <div className="pm-bar"><UsersRound/>Dispatch &amp; billing<small>3 members</small></div>
+      <div className="pm-conversation" data-matched={matched}>
+        <div><span className="pm-face">JR</span>
+          <div><strong>Jon</strong><small>Billing</small><p>Can we bill the unloading fee on 608?</p></div>
+        </div>
+        <div><span className="pm-face">MA</span>
+          <div><strong>Maya</strong><small>Dispatch</small><p>{matched ? "Matched it to the load. Ready for your review." : "The driver just sent the receipt."}</p>
+            <span className="pm-attachment"><FileText/>Receipt_608.pdf{matched && <Check/>}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const views = [
+  { title: "Ask across systems", short: "Ask", copy: "Check a shipment against dispatch and accounting records." },
+  { title: "Trace the answer", short: "Proof", copy: "See who signed for the delivery and when." },
+  { title: "Verify the unloading fee", short: "Match", copy: "Match a receipt from the driver to the right load." },
+  { title: "Prepare the invoice", short: "Invoice", copy: "Bring verified charges into a draft for billing to review." },
+];
+
+function Manifest({ matched, step, select, toggle }: {
+  matched: boolean; step: number; select: (i: number) => void; toggle: () => void;
+}) {
+  const lines = [
+    ["Freight", "$2,400"],
+    ["Unloading", matched ? "$200" : "On hold"],
+    ["Ready to bill", matched ? "$2,600" : "$2,400"],
+  ];
+  switch (step) {
+    case 0: return (
+      <div className="pm-answer">
+        <p className="pm-ask">Can we bill load 608?</p>
+        <div className="pm-answer-name"><span className="pm-orbit"/>Brain OS</div>
+        <h3>{matched ? "All $2,600 is ready to bill." : "Bill the freight. Hold the $200 fee."}</h3>
+        <p>The customer signed for delivery. {matched ? "The driver’s receipt matches the unloading fee on this load." : "Match the driver’s receipt to load 608 before adding the unloading fee."}</p>
+        <div className="pm-sources">
+          <button onClick={() => select(1)}><FileCheck2/>Proof of delivery</button>
+          <button onClick={() => select(2)}><ReceiptText/>Unloading receipt</button>
+        </div>
+        <button className="pm-link" onClick={() => select(3)}>View draft invoice <ArrowRight/></button>
+      </div>
+    );
+    case 1: return (
+      <div className="pm-record">
+        <div className="pm-record-title"><FileCheck2/><h3>Proof of delivery</h3></div>
+        <div className="pm-route"><span>Oakland, CA</span><MoveRight/><span>Reno, NV</span></div>
+        <dl>
+          <div><dt>Dispatch record</dt><dd>Load 608</dd></div>
+          <div><dt>Delivered</dt><dd>Friday, 9:42 AM</dd></div>
+          <div><dt>Received by</dt><dd>A. Rivera</dd></div>
+        </dl>
+        <button className="pm-link" onClick={() => select(2)}>Review the fee <ArrowRight/></button>
+      </div>
+    );
+    case 2: return (
+      <div className="pm-record">
+        <div className="pm-record-title"><ReceiptText/><h3>Unloading receipt</h3></div>
+        <dl>
+          <div><dt>From dispatch</dt><dd>Receipt_608.pdf</dd></div>
+          <div><dt>Load reference</dt><dd>608</dd></div>
+          <div><dt>Unloading fee</dt><dd>$200</dd></div>
+          <div><dt>Billing status</dt><dd>{matched ? "Matched" : "Awaiting match"}</dd></div>
+        </dl>
+        <div className="pm-record-actions"><ReceiptButton matched={matched} toggle={toggle}/>
+          {matched && <button className="pm-link" onClick={() => select(3)}>View invoice <ArrowRight/></button>}</div>
+      </div>
+    );
+    default: return (
+      <div className="pm-record">
+        <div className="pm-record-title"><FileText/><h3>Draft invoice</h3></div>
+        <dl>{lines.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+        {!matched && <button className="pm-link" onClick={() => select(2)}>Match the receipt <ArrowRight/></button>}
+        <button className="pm-link" data-app="billing">Explore Shipper Billing <ArrowUpRight/></button>
+      </div>
+    );
+  }
+}
+
+export function LoadReview() {
+  const [matched, setMatched] = useState(false);
+  const [step, setStep] = useState(0);
+  const controls = useRef<(HTMLButtonElement | null)[]>([]);
+  const toggle = () => setMatched(value => !value);
+  const select = (choice: number) => {
+    setStep(choice);
+    controls.current[choice]?.focus({ preventScroll: true });
+  };
+
+  useEffect(() => {
+    const heroLink = document.querySelector(".quay .load");
+    const showAnswer = () => setStep(0);
+    heroLink?.addEventListener("click", showAnswer);
+    return () => heroLink?.removeEventListener("click", showAnswer);
+  }, []);
+
+  return (
+    <>
+      <section className="pm-section" id="brain" aria-labelledby="brain-title">
+        <div className="pm-width">
+          <h2 id="brain-title">One system for everyone.<span>From the loading dock to the boardroom.</span></h2>
+          <div className="pm-grid" role="group" aria-label="Interactive example with sample data">
+            <article>
+              <div className="pm-art"><Report matched={matched}/></div>
+              <div className="pm-caption"><h3>Executives and leaders</h3><p>See financials and operating reports update in real time as your team works.</p></div>
+            </article>
+            <article>
+              <div className="pm-art"><Checklist matched={matched} toggle={toggle}/></div>
+              <div className="pm-caption"><h3>Operators</h3><p>Check proof of delivery and match a driver’s receipt before billing the customer.</p></div>
+            </article>
+            <article>
+              <div className="pm-art"><Thread matched={matched}/></div>
+              <div className="pm-caption"><h3>Teams</h3><p>Share records and hand off the next step with the conversation attached.</p></div>
+            </article>
+          </div>
+          <p className="sr-only" role="status">{matched ? "Receipt matched. The team can review load 608. Total ready to bill is now $42,880." : "Sample load 608 has a $200 charge on hold."}</p>
+        </div>
+      </section>
+      <section className="pm-section" id="product" aria-labelledby="connections-title">
+        <div className="pm-width">
+          <h2 id="connections-title">Connect your data and put it to work.<span>Get an answer without opening 50 tabs.</span></h2>
+          <div className="pm-connect" id="how-it-works" tabIndex={-1}>
+            <div className="pm-tabs" role="tablist" aria-label="Review load 608">
+              {views.map(({title, copy, short}, i) =>
+                <button key={title} id={"review-" + i} role="tab" aria-selected={i === step}
+                  aria-controls="load-review" aria-label={title} ref={el => { controls.current[i] = el; }}
+                  tabIndex={step === i ? 0 : -1} onClick={() => setStep(i)}
+                  onKeyDown={e => {
+                    const next = ({ ArrowDown:i+1, ArrowRight:i+1, ArrowUp:i-1, ArrowLeft:i-1,
+                      Home:0, End:views.length-1 } as Record<string, number>)[e.key];
+                    if (next === undefined) return;
+                    e.preventDefault();
+                    select((next + views.length) % views.length);
+                  }}>
+                  <strong>{title}</strong><span>{copy}</span><b>{short}</b>
+                </button>)}
+            </div>
+            <div className="pm-stage" role="tabpanel" id="load-review" aria-labelledby={"review-" + step} tabIndex={0}>
+              <div className="pm-window pm-workspace">
+                <div className="pm-bar"><Truck/>Load 608<small>Sample data</small></div>
+                <div key={step} className="pm-view">
+                  <Manifest step={step} select={select} matched={matched} toggle={toggle}/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
