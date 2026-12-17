@@ -67,7 +67,8 @@ export function Frame({ current, children }: { current: string; children: ReactN
         <div className="foot-top">
           <div><Brand/><p>Research and engineering<br/>in San Francisco, California.</p><a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a></div>
           <nav aria-label="Product"><h3>Brain OS</h3>
-            <a href="/#brain">How it works</a><a href="/brain">Brain</a><a href="/margins">Margins</a><a href="/financial-ops">Financial Ops</a><a href="/#apps" data-catalog="">App Store</a>
+            <a href="/#brain">How it works</a><a href="/brain-os">Brain OS console</a>
+            <a href="/brain">Brain</a><a href="/margins">Margins</a><a href="/financial-ops">Financial Ops</a><a href="/#apps" data-catalog="">App Store</a>
             <a href="/demos">Demos</a><a href="/use-cases">Use cases</a><a href="/pricing">Pricing</a>
           </nav>
           <nav aria-label="Resources"><h3>Resources</h3>

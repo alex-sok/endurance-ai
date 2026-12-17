@@ -12,8 +12,7 @@ export default function BrainOSPage() {
     <StructuredData graph={[productPage("/brain-os", "/")]} />
     <main id="main">
       <section className="wrap directory-intro">
-        <p className="eyebrow">Brain OS</p>
-        <h1>Industry console</h1>
+        <h1><span className="eyebrow block">Brain OS</span> Industry console</h1>
         <p className="lead">Switch industries to see the numbers, tools, and decisions behind a working day. All records are fictional.</p>
       </section>
       <div className="wrap industry-console" id="console-tool">
@@ -24,7 +23,11 @@ export default function BrainOSPage() {
         <div className="demo-links">{industryExamples.map(i=>
           <a key={i.id} id={i.id} href={"/use-cases#"+i.id}><strong>{i.label}</strong><span>{i.copy}</span></a>
         )}</div>
-        <a className="inline" href="/use-cases">All industries</a>
+        <nav className="actions" aria-label="Brain OS resources">
+          <a className="inline" href="/use-cases">All industries</a>
+          <a className="inline" href="/brain-os/use-cases">Freight dispatch case study</a>
+          <a className="inline" href="/brain-os/technical">Brain OS technical guide</a>
+        </nav>
       </section>
       <EndSection/>
     </main>

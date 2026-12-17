@@ -29,6 +29,8 @@ class Document(HTMLParser):
         super().__init__()
         self.titles, self.h1, self.canonicals, self.schema = [], [], [], []
         self.links, self.ids, self.meta = set(), set(), {}
+        self.section_links = {"main": set(), "footer": set()}
+        self.section = None
         self.head = False
         self.capture = None
         self.feed(body)
@@ -42,8 +44,12 @@ class Document(HTMLParser):
             self.meta.setdefault(name, []).append(attrs.get("content", ""))
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonicals.append(attrs["href"])
+        if tag in self.section_links:
+            self.section = tag
         if tag == "a" and attrs.get("href"):
             self.links.add(attrs["href"])
+            if self.section:
+                self.section_links[self.section].add(attrs["href"])
         if "id" in attrs:
             self.ids.add(attrs["id"])
         if (tag == "title" and self.head) or tag == "h1" or (
@@ -56,6 +62,8 @@ class Document(HTMLParser):
             self.buffer.append(data)
 
     def handle_endtag(self, tag):
+        if tag == self.section:
+            self.section = None
         if tag == "head":
             self.head = False
         if tag == self.capture:
@@ -106,8 +114,10 @@ assert set(priorities) <= set(urls), ("Priority URLs missing from sitemap", set(
 paths = {urlsplit(url).path for url in urls}
 guides = {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/guides/freight-commission-audit"}
 assert guides | {"/guides"} <= paths
-assert {"/", "/brain-os", "/use-cases/freight-brokerage", "/demos", "/pricing",
-        "/brain/pricing", "/margins/pricing", "/book", "/logistics/new/"} <= paths
+brain_os = {"/brain-os", "/brain-os/technical", "/brain-os/use-cases"}
+assert brain_os | {"/", "/about", "/values", "/brain", "/brain/pricing", "/margins",
+                   "/margins/pricing", "/margins/proof", "/logistics/new/",
+                   "/use-cases/freight-brokerage", "/demos", "/pricing", "/book"} <= paths
 assert not paths.intersection({"/logistics", "/investments", "/system", "/admin", "/mission"})
 pages, images, titles, descriptions = {}, set(), set(), set()
 for url in urls:
@@ -150,6 +160,17 @@ for path, doc in pages.items():
         target = urlsplit(urljoin(origin + path, href))
         if target.netloc == urlsplit(origin).netloc and target.path in pages and target.fragment:
             assert target.fragment in pages[target.path].ids, (path, href)
+
+# A fragment link to an industry or a hidden menu alone must not replace
+# the direct links from the indexed pages and between the Brain OS pages.
+for path in brain_os | {"/", "/values"}:
+    missing = brain_os - {path} - pages[path].links
+    assert not missing, (path, "missing direct Brain OS links", missing)
+for path in ("/", "/values"):
+    assert "/brain-os" in pages[path].section_links["footer"], path
+console = pages["/brain-os"]
+assert "Brain OS" in console.h1[0], console.h1
+assert brain_os - {"/brain-os"} <= console.section_links["main"], "Missing console resources"
 
 # Start at the homepage and follow real links in the HTML. The sitemap alone
 # cannot tell us if a user or a crawler has a route to each destination.
