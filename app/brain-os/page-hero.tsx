@@ -1,3 +1,5 @@
+import { ArticleByline } from "@/app/structured-data";
+
 type Link = { label: string; href: string };
 type Hero = { primary: Link; secondary: Link };
 
@@ -15,6 +17,7 @@ export function BrainPageHero({ hero, headline, sections, kind }: {
         <p className="lead">{technical
           ? "See how Brain OS by Endurance AI Labs reads a request in Microsoft Teams, checks permissions and prepares a change in McLeod for review."
           : "At one brokerage, five people created 94 orders with Brain OS by Endurance AI Labs from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided nine."}</p>
+        <ArticleByline path={technical ? "/brain-os/technical" : "/brain-os/use-cases"}/>
         <div className="actions">
           <a className="btn" href={technical ? "#trace" : "#before-after"}>{technical ? "Trace a request" : "See the workflows"}</a>
           <a className="inline" href={technical ? hero.secondary.href : "#calculator"}>{technical ? "Read the study" : "Estimate time saved"}</a>

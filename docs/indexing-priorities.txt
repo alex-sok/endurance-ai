@@ -15,3 +15,14 @@ https://endurancelabs.ai/brain/pricing
 https://endurancelabs.ai/margins
 https://endurancelabs.ai/margins/pricing
 https://endurancelabs.ai/financial-ops
+https://endurancelabs.ai/workflows
+https://endurancelabs.ai/integrations
+https://endurancelabs.ai/compare
+https://endurancelabs.ai/workflows/carrier-invoice-audit
+https://endurancelabs.ai/workflows/proof-of-delivery
+https://endurancelabs.ai/workflows/detention-recovery
+https://endurancelabs.ai/workflows/rate-confirmation
+https://endurancelabs.ai/workflows/commission-reconciliation
+https://endurancelabs.ai/integrations/mcleod
+https://endurancelabs.ai/integrations/microsoft-teams
+https://endurancelabs.ai/compare/margins-vs-spreadsheets

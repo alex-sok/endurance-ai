@@ -98,6 +98,7 @@ export default function TechnicalPage() {
               </tbody>
             </table>
             <p className="bp-source">{TOOLS.notConnected}</p>
+            <p><GuideLink className="inline" href="/integrations">Explore freight integrations and their access limits</GuideLink></p>
             <div className="bp-callout" id="teams-mcleod">
               <h3 className="small-label">How does Microsoft Teams connect to McLeod?</h3>
               <p>In the September 2026 deployment, Teams carries the request and the reply. Brain OS checks the sender’s role, then its McLeod connector retrieves the live order. A change starts with a preview. The connector writes only after a separate confirmation request.</p>

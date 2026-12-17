@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import Script from "next/script";
@@ -177,7 +178,7 @@ function Examples() {
         </dialog>
       ))}
       <div className="fo-systems">
-        <p>Sample connections in Brain OS</p>
+        <p>Illustrative connections · <GuideLink className="inline" href="/integrations">Check documented freight integrations</GuideLink></p>
         <ul>
           {["QuickBooks", "Stripe", "Mercury", "Gusto", "Outlook", "Slack"].map((system) => (
             <li key={system}>{system}</li>

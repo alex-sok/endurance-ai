@@ -38,7 +38,7 @@ export function PricePlan() {
         <text className="p-key" x={X0} y="176">Implementation</text>
         <text className="p-key" x={SPLIT + 16} y="176">Subscription</text>
       </svg>
-      <p className="lp-note">Credits are rounded to $9,500 in this illustration. They begin in the month your third live run closes, so the amount paid in a calendar year depends on that date.</p>
+      <p className="lp-note">This example includes only the $9,500 implementation credit. The month your third live run closes determines how much falls in the first calendar year. <a className="inline" href="#trust">Check the separate mispayment credit</a>.</p>
     </figure>
   );
 }

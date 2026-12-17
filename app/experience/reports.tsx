@@ -1,4 +1,5 @@
 import { GuideLink } from "@/app/guides/guide-link";
+import { ArticleByline } from "@/app/structured-data";
 import { Frame, EndSection } from "./frame";
 import { CHAPTERS, LEDGER, PROOF_CLOSE } from "@/components/margins/proof-content";
 import { BRAIN_BANDS, BRAIN_FAQ, BRAIN_LEDGER, BRAIN_LINE_BLOCK, BRAIN_PRICING_HERO, BRAIN_PRICE_BLOCK } from "@/components/landing/brain-pricing-content";
@@ -15,6 +16,7 @@ export function MarginsReport(){
       <section className="wrap guide-intro">
         <div><p className="eyebrow">Case study · Commissions</p><h1>Margins in production</h1><p className="lead">One brokerage used Margins to price 24,299 loads across 20 closed weekly pay runs. It stopped 20 duplicate loads before payment, preventing about $5,491 in duplicate payouts.</p>
           <p className="source-line">March 29 through August 16, 2026. <a className="inline" href="#counting">How we counted</a></p>
+          <ArticleByline path="/margins/proof"/>
           <div className="actions"><a href="#ledger" className="btn">See the ledger</a><button className="inline" data-app="commissions">Try a sample</button></div></div>
         <div className="model depot" aria-hidden="true"/>
       </section>

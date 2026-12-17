@@ -2,7 +2,7 @@
 const records = [
   ['Invoice', 'Cordova Freight · INV-88214 · $2,610.00'],
   ['Rate confirmation', '$2,410.00 · signed Jun 17'],
-  ['Accessorials claimed', 'Detention 2.0 hr · lumper $84'],
+  ['Accessorials claimed', 'Detention $116 · lumper $84'],
   ['Supported by', 'Telematics dwell 1.4 hr · receipt on file'],
   ['Contract terms', 'Detention after 2 hr · $60/hr'],
 ] as const;
@@ -41,7 +41,7 @@ export function RateVarianceMockup() {
             </div>
           </dl>
         </div>
-        <p className="variance-note">The dwell time comes from the truck, so the dispute is not an opinion.</p>
+        <p className="variance-note">The truck recorded 1.4 hours on site. The two free hours in this agreement cover the entire stop.</p>
       </div>
       <figcaption>Product demo with sample data. Figures and connections shown are illustrative.</figcaption>
     </figure>

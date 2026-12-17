@@ -1,0 +1,41 @@
+id,path,evidence
+01,/use-cases/freight-brokerage,Brain OS|proof of delivery|receipt
+02,/guides/mcleod-order-entry,Microsoft Teams|McLeod|draft
+03,/guides/freight-commission-audit,Margins|split|adjustment
+04,/guides/unbilled-loads,delivered loads|no bill date|invoice register
+05,/guides/unbilled-loads,lumper|receipt|customer
+06,/brain-os/technical,Teams|McLeod|confirmation call
+07,/brain-os/use-cases,five people|94 orders|later voided nine
+08,/margins/proof,"Margins|20 duplicate loads|$5,491"
+09,/,Brain OS by Endurance AI Labs|invoices
+10,/about,Endurance AI Labs|Brain OS|Margins
+11,/workflows/carrier-invoice-audit,"$3,310|$3,180|$130|fictional example"
+12,/workflows/detention-recovery,75 minutes|$93.75|$300
+13,/workflows/detention-recovery,signed timestamps|request the missing record
+14,/workflows/proof-of-delivery,Assign one contact|signature|page two
+15,/workflows/proof-of-delivery,existing invoice|separate receipts
+16,/workflows/rate-confirmation,"signed revision|$150|$2,410"
+17,/workflows/commission-reconciliation,$184|$158|$26 decrease
+18,/integrations/mcleod,live McLeod|separate confirmation call
+19,/integrations/microsoft-teams,McLeod|maps the sender to a role
+20,/integrations/truckstop,individual broker’s login|no shared fallback
+21,/integrations/highway,read-only|email address|call lists
+22,/integrations/microsoft-365,consent|Only its owner|every two minutes
+23,/compare/brain-os-vs-workflow-automation,rules-based workflow|incorrect releases|maintain
+24,/compare/brain-os-vs-in-house,incident response|twelve months|connector
+25,/compare/brain-os-vs-ai-assistants,restricted user|newer source|connector fees
+26,/compare/margins-vs-spreadsheets,"second reviewer|earlier files|$1,950"
+27,/compare/margins-vs-tms,future effective date|closed week|payment process
+28,/integrations,"DAT, Samsara and QuickBooks|None was connected|September 22, 2026"
+29,/integrations/mcleod,McLeod still sends|refuses to email
+30,/integrations/mcleod,cannot independently prove|instructed to wait
+31,/integrations/microsoft-365,pause switch does not cover email|draft-first instruction
+32,/brain/pricing,"up to 25|$1,250|no setup fee"
+33,/pricing,Brain answers questions with sources|separately|custom quote
+34,/margins/pricing,"25 to 40|$1,950|$9,500"
+35,/margins/pricing,"written quote|whether the credits can be combined|$12,000|third live run"
+36,/margins/pricing,two to three days|pilot is free|Payment goes out
+37,/margins/proof,"38,015 audit lines|24,299 loads|per earner"
+38,/brain-os/use-cases,94 orders|later voided nine|13 void
+39,/,one customer reported|30 seconds|two hours
+40,/guides/freight-commission-audit,"$1,150|worked example|$5,491"

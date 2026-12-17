@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import { BrainOSConsole } from "@/components/landing/BrainOSConsole";
@@ -14,6 +15,7 @@ export default function BrainOSPage() {
       <section className="wrap directory-intro">
         <h1><span className="eyebrow block">Brain OS</span> Industry console</h1>
         <p className="lead">Explore seven industries with sample records. Start in logistics to review loads, check carrier charges and reconcile invoices.</p>
+        <p className="source-line">DAT, Samsara and QuickBooks appear in the demo. The September 2026 brokerage deployment did not connect them. <GuideLink className="inline" href="/integrations">See documented connections</GuideLink></p>
       </section>
       <div className="wrap industry-console" id="console-tool">
         <BrainOSConsole variant="full"/>

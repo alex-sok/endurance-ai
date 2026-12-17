@@ -44,6 +44,29 @@ The website remembers a recognized entry for up to 30 minutes in the same tab. C
 
 ## Repeatable buyer questions
 
+The [40 source checks](answer-evidence.csv) cover the original discovery questions, identity checks, freight decisions, system access, buyer comparisons, price checks and case study interpretation. Keep the full prompt bank, answer key and observations outside the repository. Use the stable ID and path to pair each question with its evidence. After a build, run `python3 scripts/check-seo.py --built-only` to check the static articles offline.
+
+Generate the private review files in a working directory outside the public website.
+
+```sh
+python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-live \
+  --questions ../Endurance-buyer-questions.csv \
+  --answer-report ../Endurance-source-checks.csv --review ../Endurance-answer-review.html
+```
+
+The crawl checks the main page text for evidence phrases, compares repeated amounts and access levels, verifies the sample invoice arithmetic and checks the article links. A pass establishes that the page contains the chosen evidence. A person still needs to judge whether an engine used it correctly.
+
+Open the generated HTML locally. Use **Copy question** and record each answer separately. Check the actual recommendation, product, dates, monetary thresholds and whether a citation supports the claim. Keep sample amounts separate from customer measurements. Record other vendors and disputed details in the supplied fields. The tracker excludes unavailable responses from the answer counts. Export observations as CSV before changing browsers or moving the HTML file. Compare like-for-like engines, question groups and dates. Weekly visibility measures should use unbranded questions only.
+
+## Evidence and updates
+
+- The [technical guide and freight study deployment](https://github.com/alex-sok/endurance-ai/commit/8bdb2aa) succeeded on September 26, 2026, Pacific time. The [Margins study deployment](https://github.com/alex-sok/endurance-ai/commit/b24b862) succeeded on September 3, 2026. GitHub production deployment IDs were `6680485569` and `6257161085`. Article dates describe the page. Dates in the study describe the underlying records.
+- On the first successful public release of the guides and buyer resources, record their confirmed publication dates in `app/structured-data.tsx`. Only change an article’s update date after a substantive edit. Credit Endurance AI Labs as the author unless an individual byline has been verified. An illustration of a connector is insufficient evidence of production availability.
+- The signed agreement determines how the implementation and mispayment credits interact. Keep the two triggers separate and check the actual written quote before combining amounts.
+- To add a workflow, integration or comparison, edit the page inventory in `lib/buyer-pages.ts`, the corresponding resource in `app/buyer-resources` and the matching source check. Include direct links to the documented workflow and a scoped example. Preview on mobile with the shared navigation and confirm the booking path.
+
+### Original discovery questions
+
 Use fresh conversations with web search enabled. Keep language, market and question wording fixed. Log the date, product, answer availability, correct Endurance mention, exact cited URL, competing sources and any factual error. Report correct mentions and linked answers separately for each engine. Exclude failed runs from the denominator.
 
 | Question | Primary page |

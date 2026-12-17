@@ -2,8 +2,8 @@ import { GuideLink } from "@/app/guides/guide-link";
 import { notFound } from "next/navigation";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
-import { ArticleData } from "@/app/structured-data";
-import { pageMetadata, SITE_NAME } from "@/lib/seo";
+import { ArticleByline, ArticleData } from "@/app/structured-data";
+import { pageMetadata } from "@/lib/seo";
 import { guides } from "../guides";
 import { Practice } from "../practice";
 import styles from "../guides.module.css";
@@ -41,7 +41,7 @@ export default async function GuidePage(props: Props) {
               </nav>
               <h1>{headline}</h1>
               <p className="lead">{answer}</p>
-              <p className="source-line">By <a href="/about">{SITE_NAME}</a></p>
+              <ArticleByline path={path} />
               {path === "/guides/mcleod-order-entry"
                 ? <a className="inline" href="#permissions">Check permissions by role</a>
                 : <a className="inline" href="#worksheet">Get the worksheet and examples</a>}

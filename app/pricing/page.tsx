@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
@@ -63,6 +64,7 @@ return <Frame current="/pricing">
   </table>
   <h3>Does a Brain subscription include writing orders to my TMS?</h3>
   <p>Brain answers questions with sources. Endurance quotes Brain OS workflows and the connection to your transportation management system separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
+  <p><GuideLink href="/compare">Compare Brain OS and Margins with your current process</GuideLink></p>
 </section>
 </main>
 </Frame>;

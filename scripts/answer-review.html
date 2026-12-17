@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Endurance · Freight answer review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#1c2228;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header{width:min(1140px,92%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:23px 0;border-bottom:1px solid #d8d9d9}
+header b{font-size:19px;font-weight:570;letter-spacing:-.7px}header b:before{content:"";display:inline-block;width:.7em;height:.7em;background:#ff743a;border-radius:50%;margin-right:.5em}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;letter-spacing:-.045em;font-weight:550;text-wrap:balance}
+h1{font-size:clamp(34px,4vw,49px);margin:26px 0 10px}p{max-width:81ch}h2{font-size:clamp(24px,2.3vw,31px);margin:18px 0}
+h3{font-size:17px;font-weight:600}label,.label,small{display:block;font-size:13px;font-weight:500;color:#535b63}
+label,button,select{cursor:pointer}button,input,select,textarea{font:inherit;color:#171b20;background:#fff;border:1px solid #d6d7d8;padding:10px 12px;border-radius:9px}
+button{font-size:14px;font-weight:530}button:hover{background:#eaecec}button.dark{background:#1b2027;color:white;border-color:#1b2027}button.dark:hover{background:#34404d}
+select,input,textarea{display:block;margin-top:5px;width:100%;font-size:14px;min-width:0}
+:focus-visible{outline:3px solid #c35517;outline-offset:2px}a{color:inherit;text-underline-offset:3px}
+section{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:17px}article{background:white;border-radius:18px;padding:clamp(20px,2.5vw,32px);min-width:0}
+.bar,.pair{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pair>*{flex:1;min-width:0}form{display:grid;gap:14px}textarea{resize:vertical;min-height:62px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:24px 0 17px}
+.stats div{background:#192028;border-radius:13px;color:#c1c7cf;font-size:13px;padding:15px 18px}
+.stats strong{display:block;font-size:27px;letter-spacing:-.035em;color:#fff;font-weight:500}
+#category{font-size:13px;font-weight:600;color:#8e3a10;background:#fff1e8;padding:5px 10px;border-radius:20px}
+.reference{margin:24px 0 16px;padding:19px;background:#f4f5f5;border-radius:12px}
+.reference p{margin:7px 0 12px}#source{word-break:break-word;font-size:14px}
+#question{margin-bottom:20px}#feedback{min-height:1.5em;font-size:14px}#latest{margin-top:16px}
+details{margin:18px 0;background:#fff;border-radius:14px;padding:20px}summary{cursor:pointer;font-weight:550}
+.log{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0;border-top:1px solid #eee;align-items:center}
+.log strong{min-width:190px}.log span{flex:1;min-width:205px;overflow-wrap:anywhere}footer{margin:20px 0 40px;color:#616973;font-size:13px}
+@media(max-width:780px){section{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.pair{display:grid;grid-template-columns:1fr 1fr}.stats div:first-child{grid-column:1/-1}header b{font-size:16px}}
+</style>
+<header><b>Endurance AI Labs</b><button id="download">Export observations ↓</button></header>
+<main>
+<h1>Freight answer review</h1>
+<p id="summary"></p>
+<div class="stats" id="stats"></div>
+<section>
+<article>
+  <label>Buyer question<select id="question"></select></label>
+  <div class="bar"><span id="category"></span><small id="number"></small></div>
+  <h2 id="prompt"></h2>
+  <div class="bar"><button id="copy" class="dark">Copy question</button><div><button id="prev" aria-label="Previous question">←</button> <button id="next">Next →</button></div></div>
+  <div class="reference">
+    <div class="label">Answer to check against the source</div>
+    <p id="expect"></p><a id="source" target="_blank" rel="noreferrer"></a>
+  </div>
+  <small>Use only the question in a fresh conversation with web search on. Keep the region and settings fixed. Log missing answers separately. A link to another Endurance page can still support the answer.</small>
+</article>
+<article>
+  <form id="entry">
+    <div class="bar"><h3 id="title">Record an answer</h3><small>US · English · Web search</small></div>
+    <div class="pair">
+      <label>Search experience<select name="engine"><option>ChatGPT</option><option>Google AI Mode</option><option>Google AI Overviews</option><option>Perplexity</option><option>Microsoft Copilot</option><option>Gemini</option><option>Claude</option></select></label>
+      <label>Test date<input name="date" type="date" required></label>
+    </div>
+    <label>Endurance in the answer<select name="mention" required><option value="">Choose outcome</option><option>Recommended</option><option>Mentioned</option><option>Absent</option><option>Answer unavailable</option></select></label>
+    <div class="pair">
+      <label>Correct product<select name="product" required><option value="">Choose</option><option>Yes</option><option>No</option><option>Unclear</option><option>Not applicable</option></select></label>
+      <label>Factual accuracy<select name="accuracy" required><option value="">Choose</option><option>Accurate</option><option>Inaccurate</option><option>Mixed</option><option>Unverified</option><option>Not applicable</option></select></label>
+    </div>
+    <label>Exact Endurance citation URL, if present<input name="citation" type="url" placeholder="https://endurancelabs.ai/…"></label>
+    <label>Competitors mentioned<input name="competitors" placeholder="Separate names with commas"></label>
+    <label>Evidence or corrections<textarea name="notes" placeholder="Record disputed figures, limitations or other source links."></textarea></label>
+    <div class="bar"><button class="dark" type="submit" id="save">Save observation</button><button type="button" id="cancel" hidden>Cancel edit</button><span id="feedback" role="status"></span></div>
+  </form>
+</article>
+</section>
+<details><summary id="count">Observation history</summary><div id="latest"></div></details>
+<footer>Source checks look for specific evidence in the page text. Only observations you enter affect the counts. Counts use all recorded engines and dates, excluding unavailable answers. Records stay in this browser when storage is available. Export the CSV to keep a portable copy. The file sends no data.</footer>
+</main>
+<script type="application/json" id="data">__QUESTIONS__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("data").textContent);
+const rows = data.questions;
+const form = el("entry");
+const fields = form.elements;
+const key = "endurance.freight.answers.v1";
+let records = [], index = 0, editing = -1, dirty = false;
+const feedback = text => { el("feedback").textContent = text; };
+try { records = JSON.parse(localStorage.getItem(key) || "[]"); }
+catch { feedback("Export before closing. Storage unavailable."); }
+for (const q of rows) el("question").add(new Option(q.id + " · " + q.question,q.id));
+el("summary").textContent = data.date + " · " + rows.filter(q => q.source_check === "Passed").length + " of " +
+  rows.length + " questions have matching evidence on " + new URL(rows[0].tested_url).hostname + ". Public AI results are recorded separately.";
+function add(parent, tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  parent.append(node);
+  return node;
+}
+function historyList() {
+  const valid = records.filter(r => r.mention !== "Answer unavailable");
+  const totals = [
+    ["Answers observed",valid.length],
+    ["Recommended",valid.filter(r=>r.mention === "Recommended").length],
+    ["Correct product",valid.filter(r=>r.product === "Yes").length],
+    ["Cited Endurance",valid.filter(r=>r.citation).length],
+    ["Accurate",valid.filter(r=>r.accuracy === "Accurate").length]
+  ];
+  el("stats").replaceChildren();
+  for (const [label,n] of totals) add(add(el("stats"),"div",label),"strong",valid.length ? String(n) : "—");
+  el("count").textContent = "Observation history · " + records.length + " saved · " + (records.length-valid.length) + " unavailable";
+  el("latest").replaceChildren();
+  records.forEach((r,i)=>{
+    const row = add(el("latest"),"div","");
+    row.className = "log";
+    add(row,"strong",r.id + " · " + r.engine + " · " + r.date);
+    add(row,"span",[r.mention,r.accuracy,r.citation,r.competitors,r.notes].filter(Boolean).join(" · "));
+    add(row,"button","Edit").onclick = () => {
+      if (!select(rows.findIndex(q=>q.id===r.id))) return;
+      editing = i;
+      for (const name of Object.keys(r)) if (fields.namedItem(name)) fields.namedItem(name).value = r[name];
+      toggle();
+      el("save").textContent = "Update observation";
+      el("cancel").hidden = false;
+      form.scrollIntoView({block:"center"});
+    };
+  });
+}
+function toggle() {
+  const unavailable=fields.mention.value === "Answer unavailable";
+  for(const name of ["product","accuracy","citation","competitors"]) fields.namedItem(name).disabled=unavailable;
+  fields.citation.setCustomValidity("");
+}
+function reset() {
+  const engine=fields.engine.value, date=fields.namedItem("date").value;
+  form.reset();
+  fields.engine.value=engine;
+  fields.namedItem("date").value=date || new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Los_Angeles"}).format(new Date());
+  editing=-1;dirty=false;
+  el("cancel").hidden=true;
+  el("save").textContent="Save observation";
+  toggle();
+}
+function select(i) {
+  if (dirty && !confirm("Discard unsaved changes to this observation?")) {
+    el("question").selectedIndex=index;return false;
+  }
+  reset();
+  index=(i+rows.length)%rows.length;
+  const q=rows[index];
+  el("question").selectedIndex=index;
+  el("number").textContent=q.id+" / "+rows.length;
+  el("category").textContent=q.group;
+  el("prompt").textContent=q.question;
+  el("expect").textContent=q.expected;
+  el("source").href=q.tested_url;
+  el("source").textContent=q.path+" ↗";
+  feedback("");
+  return true;
+}
+el("question").onchange=e=>select(e.target.selectedIndex);
+el("prev").onclick=()=>select(index-1);
+el("next").onclick=()=>select(index+1);
+el("cancel").onclick=()=>select(index);
+el("copy").onclick=async()=>{
+  try { await navigator.clipboard.writeText(rows[index].question); feedback("Question copied."); }
+  catch { const range = document.createRange();range.selectNodeContents(el("prompt"));getSelection().removeAllRanges();getSelection().addRange(range);feedback("Question selected. Use Copy."); }
+};
+form.oninput=()=>{dirty=true; toggle();};
+form.onsubmit=e=>{
+  e.preventDefault();
+  const q=rows[index], values=Object.fromEntries(new FormData(form));
+  if (values.citation) {
+    const url=new URL(values.citation);
+    if(url.protocol!=="https:" || !["endurancelabs.ai","www.endurancelabs.ai"].includes(url.hostname) || url.username || url.password) {
+      fields.citation.setCustomValidity("Enter a public Endurance URL. Keep other citations in notes.");
+      fields.citation.reportValidity();
+      return;
+    }
+  }
+  const row = {id:q.id,group:q.group,question:q.question,expected:q.expected,target:"https://endurancelabs.ai"+q.path,
+    market:"US English",mode:"Web search",...values};
+  if (editing<0) records.push(row); else records[editing]=row;
+  reset(); historyList();
+  try {localStorage.setItem(key,JSON.stringify(records));feedback("Saved locally.");}
+  catch {feedback("Export before closing. Storage unavailable.");}
+};
+el("download").onclick=()=>{
+  const headers=["id","group","question","expected","target","engine","date","market","mode","mention","product","accuracy","citation","competitors","notes"];
+  function escapeCell(value) {
+    let s=String(value ?? "");
+    if (/^\s*[=+\-@]/.test(s)) s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  const csv=[headers,...records.map(r=>headers.map(h=>r[h]))].map(r=>r.map(escapeCell).join(",")).join("\r\n");
+  const href=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=href;a.download="Endurance-AI-observations.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(href),1000);
+};
+select(0);historyList();
+</script></html>

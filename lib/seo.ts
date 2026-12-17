@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buyerPages } from "./buyer-pages.ts";
 
 export const SITE_URL = "https://endurancelabs.ai";
 export const SITE_NAME = "Endurance AI Labs";
@@ -130,6 +131,7 @@ export const publicPages = {
     title: "Book a 30-Minute Brain OS Demo | Endurance AI Labs",
     description: "Book a live Brain OS demo with an Endurance co-founder. Walk through one task, the tools you use and which steps your team needs to approve.",
   },
+  ...buyerPages,
 } satisfies Record<string, Page>;
 
 export function pageMetadata(path: keyof typeof publicPages): Metadata {

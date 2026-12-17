@@ -6,6 +6,7 @@ python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only
 """
 import argparse
 import csv
+from datetime import date
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
@@ -32,7 +33,9 @@ class Document(HTMLParser):
         self.links, self.ids, self.meta = set(), set(), {}
         self.section_links = {"main": set(), "footer": set()}
         self.booking_links, self.form_methods, self.required = [], [], set()
-        self.section = None
+        self.sections = []
+        self.copy, self.dates = [], []
+        self.exclude_copy = 0
         self.head = False
         self.capture = None
         self.feed(body)
@@ -47,13 +50,17 @@ class Document(HTMLParser):
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonicals.append(attrs["href"])
         if tag in self.section_links:
-            self.section = tag
+            self.sections.append(tag)
+        if tag in {"script", "style", "svg", "noscript"}:
+            self.exclude_copy += 1
+        if tag == "time" and "main" in self.sections and "datetime" in attrs:
+            self.dates.append(attrs["datetime"])
         if tag == "a" and attrs.get("href"):
             self.links.add(attrs["href"])
             if "nav-cta" in attrs.get("class", "").split():
                 self.booking_links.append(attrs["href"])
-            if self.section:
-                self.section_links[self.section].add(attrs["href"])
+            if self.sections:
+                self.section_links[self.sections[0]].add(attrs["href"])
         if tag == "form":
             self.form_methods.append(attrs.get("method", "get").lower())
         if tag in {"input", "select", "textarea"} and "required" in attrs:
@@ -66,12 +73,16 @@ class Document(HTMLParser):
             self.capture, self.buffer = tag, []
 
     def handle_data(self, data):
+        if "main" in self.sections and not self.exclude_copy:
+            self.copy.append(data)
         if self.capture:
             self.buffer.append(data)
 
     def handle_endtag(self, tag):
-        if tag == self.section:
-            self.section = None
+        if tag in {"script", "style", "svg", "noscript"}:
+            self.exclude_copy -= 1
+        if self.sections and tag == self.sections[-1]:
+            self.sections.pop()
         if tag == "head":
             self.head = False
         if tag == self.capture:
@@ -85,11 +96,21 @@ class Document(HTMLParser):
 
 
 args = argparse.ArgumentParser(description=__doc__)
-args.add_argument("base")
+args.add_argument("base", nargs="?", help="Website origin, omitted for --built-only")
+args.add_argument("--built-only", action="store_true", help="Check the local build for buyer evidence and conflicting claims")
+args.add_argument("--questions", type=Path, help="Local question bank with id, group, question, path and expected columns")
 args.add_argument("--preview", action="store_true", help="Require a noindex response header")
 args.add_argument("--sitemap-only", action="store_true", help="Check robots.txt and sitemap delivery without crawling pages")
 args.add_argument("--compare-live", action="store_true", help="Check that every current production URL survives the release")
+args.add_argument("--answer-report", type=Path, help="Save the question evidence checks as a CSV outside the public site")
+args.add_argument("--review", type=Path, help="Create a private offline HTML tracker for the tested sources")
 options = args.parse_args()
+if not __debug__:
+    args.error("Checks require assertions. Run Python without optimization.")
+if options.built_only == bool(options.base):
+    args.error("Provide a site origin or --built-only")
+if options.review and (not options.questions or options.built_only or options.sitemap_only):
+    args.error("--review requires a full site crawl and a local --questions file")
 origin = "https://endurancelabs.ai"
 opener = build_opener(NoRedirects)
 
@@ -131,6 +152,96 @@ def read_sitemap(base, preview=False):
     assert len(set(urls)) == len(urls), (base, "Duplicate sitemap entries")
     return rules, urls
 
+
+def check_evidence(pages):
+    copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
+    failures = []
+    for row in questions:
+        path = row["path"]
+        expected = row["evidence"].split("|")
+        assert len(expected) >= 2 and all(expected) and path in pages, row["id"]
+        missing = [s for s in expected if s.casefold() not in copy[path].casefold()]
+        if missing:
+            failures.append((row["id"], path, missing))
+        row["tested_url"] = options.base.rstrip("/") + path if options.base else path
+        row["source_check"] = "Missing " + ", ".join(missing) if missing else "Passed"
+    if options.answer_report:
+        with options.answer_report.open("w", newline="", encoding="utf-8") as stream:
+            report = csv.DictWriter(stream, fieldnames=list(questions[0]))
+            report.writeheader()
+            report.writerows(questions)
+    assert not failures, ("Missing evidence for buyer questions", failures)
+
+    # Check claims across pages as well as the evidence for each individual answer.
+    # A number appearing elsewhere on the page cannot satisfy a different price band.
+    def claim_amounts(path, pattern):
+        match = re.search(pattern, copy[path], re.I)
+        assert match, (path, "Check claim", pattern)
+        return tuple(int(amount.replace(",", "")) for amount in match.groups())
+
+
+    for path, band, expected in [
+        ("/brain/pricing", "Up to 25", 1250),
+        ("/margins/pricing", "25 to 40", 1950),
+    ]:
+        monthly, annual = claim_amounts(path, band + r" \$([\d,]+) \$([\d,]+)")
+        assert monthly == expected and monthly * 12 == annual, (path, monthly, annual)
+        assert f"${monthly:,} a month {band}" in copy["/pricing"]
+    for path in ("/compare/margins-vs-spreadsheets", "/compare/margins-vs-tms"):
+        terms = claim_amounts(path, r"\$([\d,]+) a month for 25 to 40 weekly payees, plus \$([\d,]+) implementation")
+        assert terms == (1950, 9500), (path, terms)
+    assert "about $792 per month" in copy["/margins/pricing"]
+    assert "Implementation costs $9,500 at signature" in copy["/margins/pricing"]
+    for path in ("/margins/proof", "/guides/freight-commission-audit"):
+        results = claim_amounts(path, r"([\d,]+) loads across (\d+) closed weekly pay runs.{0,90}?stopped (\d+) duplicate loads.{0,60}?\$([\d,]+)")
+        assert results == (24299, 20, 20, 5491), (path, results)
+    for path in ("/brain-os/use-cases", "/use-cases/freight-brokerage", "/guides/mcleod-order-entry"):
+        assert re.search(r"five people created 94 orders.{0,190}voided nine", copy[path], re.I), (path, "dispatch scope")
+    architecture = copy["/brain-os/technical"]
+    for slug, name, access, following in [
+        ("mcleod", "McLeod, the transportation management system", "Read and write", "Microsoft Teams"),
+        ("microsoft-teams", "Microsoft Teams", "Read and write", "Microsoft 365 mail"),
+        ("microsoft-365", "Microsoft 365 mail", "Read and write", "Twilio"),
+        ("truckstop", "Truckstop", "Write, per user", "Highway"),
+        ("highway", "Highway", "Read", "Federal Motor Carrier Safety Administration"),
+    ]:
+        assert re.search(re.escape(name) + r" .{1,240}? " + re.escape(access + " " + following), architecture), (slug, "guide access")
+        assert f"Access {access} Scope One brokerage" in copy["/integrations/" + slug], (slug, "directory access")
+    assert "DAT (in development, not shipped), Samsara, QuickBooks" in architecture
+    assert "did not connect them" in copy["/brain-os"]
+    invoice, rate, disputed, lumper, approved, held = claim_amounts("/brain-os/technical",
+        r"INV-88214 · \$([\d,]+).{1,40}Rate confirmation \$([\d,]+).{1,75}Detention \$(\d+) · lumper \$(\d+).{1,180}Approved amount \$([\d,]+).{1,80}Disputed \$(\d+)")
+    assert rate + lumper == approved and invoice - approved == disputed == held, "Invoice breakdown does not reconcile"
+
+
+# Score the words buyers can read. JSON-LD, scripts and global navigation do
+# not count as evidence. Search engine mentions and citations are a separate test.
+questions_path = Path(__file__).resolve().parents[1] / "docs/answer-evidence.csv"
+with questions_path.open(encoding="utf-8", newline="") as stream:
+    questions = list(csv.DictReader(stream))
+if options.questions:
+    with options.questions.open(encoding="utf-8-sig", newline="") as stream:
+        prompts = list(csv.DictReader(stream))
+    assert [(r["id"], r["path"]) for r in prompts] == [(r["id"], r["path"]) for r in questions]
+    assert len({row["question"] for row in prompts}) == len(prompts)
+    for row, prompt in zip(questions, prompts):
+        for key in ("group", "question", "expected"):
+            assert prompt[key].strip(), (row["id"], key)
+            row[key] = prompt[key]
+assert [row["id"] for row in questions] == [f"{i:02}" for i in range(1, 41)]
+
+if options.built_only:
+    # The same HTML that ships to staging, without a server or a network call.
+    build = Path(__file__).resolve().parents[1] / ".next/server/app"
+    required = {row["path"] for row in questions} | {"/brain-os"}
+    documents = {}
+    for path in required:
+        filename = "index.html" if path == "/" else path.lstrip("/") + ".html"
+        assert ".." not in filename and not filename.startswith("/")
+        documents[path] = Document((build / filename).read_text(encoding="utf-8"))
+    check_evidence(documents)
+    print(f"Verified {len(questions)} answer sources and cross-page claims in the static build.")
+    raise SystemExit(0)
 
 rules, urls = read_sitemap(options.base, options.preview)
 if options.compare_live:
@@ -233,6 +344,23 @@ assert not paths - distance.keys(), ("Check internal links for sitemap pages", p
 unreached = {url for url in priorities if distance[urlsplit(url).path] > 2}
 assert not unreached, ("Priority URLs more than two links from the homepage", unreached)
 
+check_evidence(pages)
+
+directories = {"/workflows", "/integrations", "/compare"}
+resources = set()
+for directory in directories:
+    children = {p for p in paths if p.startswith(directory + "/")}
+    assert len(children) >= 5 and directory in pages["/"].links
+    assert children <= pages[directory].section_links["main"]
+    collection, = (o for o in pages[directory].schema if o["@type"] == "CollectionPage")
+    assert {x["url"] for x in collection["mainEntity"]["itemListElement"]} == {origin + p for p in children}
+    for child in children:
+        assert distance[child] <= 2 and directory in pages[child].section_links["main"]
+        assert "/book" in pages[child].section_links["main"]
+        assert ("/margins/pricing" if "margins-" in child or "commission-" in child else "/pricing") in pages[child].section_links["main"]
+    resources.update(children)
+assert resources <= {row["path"] for row in questions}
+
 # Downloads must work without a login and contain working templates, not a
 # redirect or an HTML fallback at a file URL.
 book = "/resources/freight-review.xlsx"
@@ -263,14 +391,17 @@ for path, required in {
 }.items():
     assert required <= {obj["@type"] for obj in pages[path].schema}, path
 assert "/guides" in pages["/"].links and guides <= pages["/guides"].links
-for path in guides | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof"}:
+for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof"}:
     doc = pages[path]
     article, = (obj for obj in doc.schema if obj["@type"] == "Article")
     assert article["url"] == article["mainEntityOfPage"] == origin + path
     assert article["headline"] == doc.h1[0], path
     assert article["publisher"]["name"] == "Endurance AI Labs"
-    assert article["about"]["name"] == ("Margins" if "commission" in path or path == "/margins/proof" else "Brain OS")
-    if path in guides:
+    assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "Brain OS")
+    assert article["author"]["name"] == "Endurance AI Labs" and "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split())
+    stamps = [article[key] for key in ("datePublished", "dateCreated", "dateModified") if key in article]
+    assert stamps and stamps == sorted(stamps) and all(day in doc.dates for day in stamps), (path, stamps)
+    if path in guides | resources:
         assert any(obj["@type"] == "BreadcrumbList" for obj in doc.schema), path
         assert len(article["citation"]) >= 2 and "/book" in doc.links, path
         for source in article["citation"]:
@@ -288,7 +419,7 @@ assert llms_headers.get_content_type() == "text/plain"
 assert ("noindex" in llms_headers.get("X-Robots-Tag", "")) == options.preview
 reading_list = re.findall(r"\]\(([^)]+)\)", llms_raw.decode())
 assert set(reading_list) <= set(urls) and len(set(reading_list)) == len(reading_list)
-for path in guides | brain_os | {"/", "/demos", "/book", "/margins/proof"}:
+for path in guides | brain_os | resources | directories | {"/", "/demos", "/book", "/margins/proof"}:
     assert origin + path in reading_list, path
 for path in ("/system", "/logistics/access", "/investments/access", "/copperline/access"):
     assert any("noindex" in s for s in Document(fetch(path)[1].decode()).meta["robots"]), path
@@ -302,6 +433,11 @@ for old, new in {
 }.items():
     location = fetch(old, 308)[0]["Location"]
     assert urljoin(options.base, location) == urljoin(options.base, new), (old, location)
+if options.review:
+    template = Path(__file__).with_name("answer-review.html").read_text(encoding="utf-8")
+    data = json.dumps({"date": date.today().isoformat(), "questions": questions}).replace("<", "\\u003c")
+    options.review.write_text(template.replace("__QUESTIONS__", data), encoding="utf-8")
+print(f"Passed source checks for {len(questions)} buyer questions. AI citations require independent observation.")
 print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, both downloads, "
       f"{len(images)} share images, {len(agents)} crawler policies, "
       f"{len(reading_list)} reading list URLs, booking paths, internal fragments, schema, guide sources, exclusions and redirects.")

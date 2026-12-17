@@ -76,6 +76,8 @@ export function Frame({ current, children }: { current: string; children: ReactN
           </nav>
           <nav aria-label="Resources"><h3>Resources</h3>
             <GuideLink href="/guides">Freight guides</GuideLink>
+            <a href="/workflows">Freight workflows</a><a href="/integrations">Integrations</a>
+            <a href="/compare">Compare options</a>
             <a href="/case-studies">Case studies</a><a href="/brain-os/use-cases">Freight study</a>
             <a href="/brain-os/technical">Technical guide</a><a href="/brain-os/use-cases#calculator">Impact calculator</a>
             <a href="/#trust">Security and trust</a><a href="/use-cases#golf-courses">Golf courses</a>

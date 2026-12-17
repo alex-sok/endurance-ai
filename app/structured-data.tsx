@@ -9,6 +9,26 @@ type ArticlePath = {
   [P in PublicPath]: (typeof publicPages)[P] extends { type: "article" } ? P : never
 }[PublicPath];
 
+// First successful production deployments, in Pacific time. New articles have
+// a draft date only until their first public release is confirmed.
+const published: Partial<Record<ArticlePath, string>> = {
+  "/brain-os/technical": "2026-09-26",
+  "/brain-os/use-cases": "2026-09-26",
+  "/margins/proof": "2026-09-03",
+};
+const editorialUpdate = "2026-12-17";
+
+export function ArticleByline({ path }: { path: ArticlePath }) {
+  const first = published[path];
+  const stamp = (date: string) => <time dateTime={date}>{new Date(date).toLocaleDateString("en-US",
+    { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}</time>;
+  return <p className="source-line" data-byline="">
+    By <a href="/about">{SITE_NAME}</a>
+    {first && <> · Published {stamp(first)}</>}
+    {" · "}{first ? "Updated" : "Prepared"} {stamp(editorialUpdate)}
+  </p>;
+}
+
 // Use the same identifier for the product on its pages, guides and studies.
 // There is no public rating or universal offer for these products.
 function brand(name: string, path: PublicPath) {
@@ -71,19 +91,25 @@ export function ArticleData({ path, headline, product, sources }: {
   sources?: string[];
 }) {
   const url = SITE_URL + path;
+  const section = path.split("/")[1];
+  const labels: Record<string, string> = {
+    guides: "Freight guides", workflows: "Freight workflows", integrations: "Integrations", compare: "Comparisons",
+  };
   const article = {
     "@type": "Article", "@id": url + "#article", url, headline,
-    description: publicPages[path].description, author: publisher, publisher,
+    description: publicPages[path].description, author: { ...publisher, url: SITE_URL + "/about" }, publisher,
+    datePublished: published[path],
+    ...(published[path] ? { dateModified: editorialUpdate } : { dateCreated: editorialUpdate }),
     mainEntityOfPage: url, about: brands[product],
-    image: SITE_URL + "/opengraph-image.jpg",
+    image: SITE_URL + (path === "/margins/proof" ? "/margins/opengraph-image" : "/opengraph-image.jpg"),
     citation: sources?.map(source => SITE_URL + source),
   };
   const graph: object[] = [article];
-  if (path.startsWith("/guides/")) {
+  if (labels[section]) {
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Freight guides", item: SITE_URL + "/guides" },
+        { "@type": "ListItem", position: 1, name: labels[section], item: SITE_URL + "/" + section },
         { "@type": "ListItem", position: 2, name: headline, item: url },
       ],
     });
