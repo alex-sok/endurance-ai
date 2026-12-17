@@ -227,7 +227,7 @@
 .pm-clock-face {display:flex; align-items:start; gap:2.2em}
 .pm-clock-unit {flex:1; min-width:0}
 .pm-flap {
-  position:relative; height:28em; border-radius:2.5em; background:#060607;
+  position:relative; container-type:inline-size; overflow:clip; height:28em; border-radius:2.5em; background:#060607;
   box-shadow:0 0 0 .7em #080809,0 .37em 0 .75em #ffffff1a;
 }
 .pm-flap::before,.pm-flap::after {
@@ -245,14 +245,18 @@
   color:#e9e8e5; background:linear-gradient(#292a2c,#1b1c1e 49%);
   clip-path:inset(0 0 51%); box-shadow:inset 0 .05em .07em -.02em #000a;
 }
-.pm-flap span:last-child {
+.pm-flap span:last-child,.pm-flap .pm-old-bottom {
   color:#f3f2ee; background:linear-gradient(#393a3c 51%,#27282a 52%,#303133);
   clip-path:inset(51% 0 0); box-shadow:inset 0 -.014em .004em #161719,inset 0 -.023em .005em #ffffff20;
 }
+.pm-flap .pm-old-top,.pm-flap .pm-old-bottom {visibility:hidden}
 .pm-clock-unit[data-length="3"] {flex:1.4}
 .pm-clock-unit[data-length="4"] {flex:1.85}
 .pm-clock-face:has([data-length="3"]) .pm-flap span {font-size:24em}
 .pm-clock-face:has([data-length="4"]) .pm-flap span {font-size:20.5em}
+/* The outgoing number must still fit when the hours panel gets narrower. */
+.pm-clock-unit .pm-flap [data-size="3"] {font-size:48cqw}
+.pm-clock-unit .pm-flap [data-size="4"] {font-size:36cqw}
 .pm-unit-label {margin-top:1.3em; font-size:max(.66rem,2.65em); color:#b8b9bc}
 .pm-clock-dots {display:grid; align-content:center; gap:4.7em; height:28em}
 .pm-clock-dots::before,.pm-clock-dots::after {
@@ -521,23 +525,26 @@
   .pm-payout dl > div:nth-child(3) {--beat:280ms}
   .pm-payout dl > div:last-child {--beat:470ms}
 
-  /* A blank flap falls forward to reveal the weekly estimate once on scroll. */
+  /* Start with blank flaps on scroll. Subsequent turns start with the previous estimate. */
   .pm-weekly[data-arrival="waiting"] .pm-flap span {color:transparent; text-shadow:none}
-  .pm-weekly[data-arrival="shown"] .pm-flap span:first-child::after {
-    content:""; position:absolute; inset:0; background:inherit; border-radius:inherit; box-shadow:inherit;
-    visibility:hidden; animation:pm-flip-away .22s ease-in var(--beat,120ms) backwards;
+  .pm-weekly[data-arrival="shown"] [data-flip="intro"],
+  .pm-weekly:not([data-arrival="waiting"]) [data-flip="change"] {
+    --delay:var(--beat,120ms);
+    --turn:.24s;
+    --land:.34s;
+    .pm-old-top {animation:pm-flip-away var(--turn) ease-in var(--delay) backwards}
+    .pm-old-bottom {animation:pm-hold calc(var(--delay) + var(--turn) + var(--land)) backwards}
+    span:last-child {animation:pm-flip-down var(--land) ease-out calc(var(--delay) + var(--turn)) backwards}
   }
-  .pm-weekly[data-arrival="shown"] .pm-flap span:last-child {
-    animation:pm-flip-down .32s ease-out calc(var(--beat,120ms) + 220ms) backwards;
-  }
-  .pm-clock-unit:last-child {--beat:265ms}
+  .pm-clock-unit:first-child:has([data-flip]) ~ .pm-clock-unit {--beat:265ms}
+  @keyframes pm-hold {from {visibility:visible}}
   @keyframes pm-flip-away {
     from {visibility:visible}
-    to {transform:perspective(3em) rotateX(-90deg)}
+    to {transform:perspective(5em) rotateX(-90deg); filter:brightness(.68)}
   }
   @keyframes pm-flip-down {
-    from {transform:perspective(3em) rotateX(90deg)}
-    72% {transform:perspective(3em) rotateX(-4deg)}
+    from {transform:perspective(5em) rotateX(90deg); filter:brightness(.72)}
+    72% {transform:perspective(5em) rotateX(-4deg); filter:brightness(1)}
   }
 
   .pm-specs li[data-arrival="waiting"] svg {opacity:.2; translate:0 3px}

@@ -8,6 +8,15 @@ const defaults = { people: 10, tasks: 3, minutes: 5, rate: 40 };
 const hours = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
+function estimate({ people, tasks, minutes }: typeof defaults) {
+  const weekly = weeklyTaskHours(people, tasks, minutes);
+  const totalMinutes = Math.round(weekly * 60);
+  return {
+    people, daily: tasks * minutes, annual: weekly * WORKING_WEEKS,
+    h: Math.floor(totalMinutes / 60), m: totalMinutes % 60,
+  };
+}
+
 function Slider({ label, value, min, max, step = 1, display, onChange }: {
   label: string; value: number; min: number; max: number; step?: number;
   display?: string; onChange: (value: number) => void;
@@ -25,12 +34,21 @@ function Slider({ label, value, min, max, step = 1, display, onChange }: {
   );
 }
 
-function ClockUnit({ value, unit }: { value: number; unit: string }) {
+function ClockUnit({ value, previous, unit }: { value: number; previous?: number; unit: string }) {
   const digits = String(value).padStart(2, "0");
+  const from = previous === undefined ? "" : String(previous).padStart(2, "0");
+  const flip = previous === undefined ? "intro" : previous !== value ? "change" : undefined;
   return (
     <span className="pm-clock-unit" data-length={digits.length}>
-      {/* The two halves turn separately. The clock has a single accessible description. */}
-      <span className="pm-flap"><span>{digits}</span><span>{digits}</span></span>
+      {/* The old top folds away, then the new bottom falls over the old bottom. */}
+      <span className="pm-flap" key={digits} data-flip={flip} aria-hidden="true">
+        <span>{digits}</span>
+        {flip && <>
+          <span className="pm-old-top" data-size={from.length}>{from}</span>
+          <span className="pm-old-bottom" data-size={from.length}>{from}</span>
+        </>}
+        <span>{digits}</span>
+      </span>
       <span className="pm-unit-label">{unit}</span>
     </span>
   );
@@ -40,13 +58,11 @@ export function Growth() {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [inputs, setInputs] = useState(defaults);
-  const { people, tasks, minutes, rate } = inputs;
-  const daily = tasks * minutes;
-  const weekly = weeklyTaskHours(people, tasks, minutes);
-  const annual = weekly * WORKING_WEEKS;
-  const totalMinutes = Math.round(weekly * 60);
-  const h = Math.floor(totalMinutes / 60);
-  const m = totalMinutes % 60;
+  // The calculator previews edits immediately. The clock commits them on dialog close.
+  const preview = estimate(inputs);
+  const [clock, setClock] = useState<{ current: typeof preview; previous?: typeof preview }>({ current: preview });
+  const { people, daily, h: shownHours, m: shownMinutes } = clock.current;
+  const { h, m, annual } = preview;
   const duration = [h && `${hours.format(h)}h`, m && `${m}m`].filter(Boolean).join(" ") || "0m";
   const update = (key: keyof typeof defaults) => (value: number) =>
     setInputs(previous => ({ ...previous, [key]: value }));
@@ -54,6 +70,11 @@ export function Growth() {
   function openCalculator(event: MouseEvent<HTMLButtonElement>) {
     trigger.current = event.currentTarget;
     dialog.current?.showModal();
+  }
+
+  function closeCalculator() {
+    setClock({ previous: clock.current, current: preview });
+    trigger.current?.focus({ preventScroll: true });
   }
 
   return (
@@ -70,12 +91,12 @@ export function Growth() {
         <figure className="pm-weekly">
           <button type="button" className="pm-clock" aria-haspopup="dialog" aria-controls="savings-dialog"
             onClick={openCalculator} title="Open time savings calculator"
-            aria-label={`Time back each week, ${h} ${h === 1 ? "hour" : "hours"} and ${m} minutes. Open time savings calculator`}>
+            aria-label={`Time back each week, ${shownHours} ${shownHours === 1 ? "hour" : "hours"} and ${shownMinutes} minutes. Open time savings calculator`}>
             <span className="pm-clock-title">Time back each week</span>
             <span className="pm-clock-face">
-              <ClockUnit value={h} unit="Hours"/>
+              <ClockUnit value={shownHours} previous={clock.previous?.h} unit="Hours"/>
               <span className="pm-clock-dots"/>
-              <ClockUnit value={m} unit="Minutes"/>
+              <ClockUnit value={shownMinutes} previous={clock.previous?.m} unit="Minutes"/>
             </span>
           </button>
           <figcaption>
@@ -86,7 +107,7 @@ export function Growth() {
           </figcaption>
         </figure>
         <dialog ref={dialog} className="pm-estimator" id="savings-dialog" aria-labelledby="savings-title"
-          onClose={() => trigger.current?.focus({ preventScroll: true })}
+          onClose={closeCalculator}
           onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
           <div className="pm-estimator-body">
             <header>
@@ -98,12 +119,12 @@ export function Growth() {
             <dl className="pm-estimate-results" aria-live="polite" aria-atomic="true">
               <div><dt>Time saved per week</dt><dd>{duration}</dd></div>
               <div><dt>Hours saved per year</dt><dd>{hours.format(annual)}</dd></div>
-              <div><dt>Annual value of time</dt><dd>{money.format(annual * rate)}</dd></div>
+              <div><dt>Annual value of time</dt><dd>{money.format(annual * inputs.rate)}</dd></div>
             </dl>
-            <Slider label="Team size" value={people} min={1} max={200} onChange={update("people")}/>
-            <Slider label="Tasks per person per day" value={tasks} min={1} max={12} onChange={update("tasks")}/>
-            <Slider label="Time saved per task" value={minutes} min={0} max={30} display={`${minutes} min`} onChange={update("minutes")}/>
-            <Slider label="Hourly labor cost" value={rate} min={10} max={200} step={5} display={money.format(rate)} onChange={update("rate")}/>
+            <Slider label="Team size" value={inputs.people} min={1} max={200} onChange={update("people")}/>
+            <Slider label="Tasks per person per day" value={inputs.tasks} min={1} max={12} onChange={update("tasks")}/>
+            <Slider label="Time saved per task" value={inputs.minutes} min={0} max={30} display={`${inputs.minutes} min`} onChange={update("minutes")}/>
+            <Slider label="Hourly labor cost" value={inputs.rate} min={10} max={200} step={5} display={money.format(inputs.rate)} onChange={update("rate")}/>
             <footer>
               <p>Estimates assume {WORKING_DAYS} workdays a week and {WORKING_WEEKS} working weeks a year.</p>
               <button type="button" onClick={() => setInputs(defaults)}><RotateCcw aria-hidden="true"/>Reset</button>
