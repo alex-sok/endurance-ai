@@ -2,7 +2,8 @@ import { Frame } from "@/app/experience/frame";
 import { GraceChat } from "../artfield/grace-chat";
 import { Harbor } from "./harbor";
 import { LoadReview } from "./load-review";
-import { Enterprise, Growth, LastMile } from "./product-modules";
+import { Growth } from "./growth";
+import { Enterprise, LastMile } from "./product-modules";
 
 export default function Home() {
   return (

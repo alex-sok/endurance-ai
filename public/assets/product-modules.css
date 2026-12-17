@@ -199,14 +199,67 @@
 .pm-growth .story h2 {margin:0; padding:0}
 .pm-growth .lead {max-width:23em; margin-top:.9rem; text-wrap:balance}
 .pm-growth .pm-estimate {margin-top:1.65rem; min-height:2.75rem; padding-inline:1.1rem; font-size:.95rem}
-.pm-load-plan {margin:0; mix-blend-mode:screen}
-.pm-load-plan img {width:100%; height:auto}
-.pm-load-plan figcaption {
-  width:min(100%,29rem); margin:1rem auto 0; color:var(--pm-secondary);
-  text-align:center; text-wrap:balance; font-size:.96rem; line-height:1.55;
+/* Scale the clock housing and the type on its split flaps together. */
+.pm-weekly {container-type:inline-size; width:min(100%,28rem); margin-inline:auto; text-align:center}
+.pm-clock {
+  position:relative; font-size:1cqw; padding:3.8em 4.6em 3.6em; border-radius:6em;
+  background:linear-gradient(158deg,#414244,#26272a 35%,#18191b 80%,#212225);
+  box-shadow:inset 0 .22em .15em #ffffff61, inset 0 -.38em .46em #000b,
+    inset .26em 0 .28em #ffffff1e,inset -.22em 0 .34em #ffffff0e,
+    0 .5em .12em #141516,0 .85em .17em #000,0 3em 4em #0009;
 }
-.pm-load-plan strong {white-space:nowrap; color:var(--ink); font-weight:510}
-.pm-load-plan strong:last-child {color:var(--orange)}
+.pm-clock::before,.pm-clock::after {
+  content:""; position:absolute; left:10%; bottom:-1.85em; width:10%; height:1.4em;
+  border-radius:0 0 .65em .65em; background:linear-gradient(90deg,#101011,#393a3c 20%,#171819 66%,#080808);
+  box-shadow:inset 0 .48em .6em #000d,0 .65em .6em #000;
+}
+.pm-clock::after {left:auto; right:10%}
+.pm-clock-title,.pm-unit-label {
+  color:#c6c7c9; font-size:2.82em; font-weight:560; letter-spacing:.14em; text-transform:uppercase;
+  line-height:1.25; text-shadow:0 1px 1px black;
+}
+.pm-clock-title {margin-bottom:1.08em; font-size:max(.7rem,2.9em)}
+.pm-clock-face {display:flex; align-items:start; gap:2.2em}
+.pm-clock-unit {flex:1; min-width:0}
+.pm-flap {
+  position:relative; height:28em; border-radius:2.5em; background:#060607;
+  box-shadow:0 0 0 .7em #080809,0 .37em 0 .75em #ffffff1a;
+}
+.pm-flap::before,.pm-flap::after {
+  content:""; position:absolute; top:42%; z-index:1;
+  width:1.36em; height:16%; border-radius:.4em;
+  background:linear-gradient(90deg,#191a1b,#717275 44%,#333435 80%,#232427);
+  box-shadow:inset 0 .44em .3em #0009,inset 0 -.5em .3em #000c,0 0 0 .25em #080809;
+}
+.pm-flap::before {left:.34em}
+.pm-flap::after {right:.34em}
+.pm-flap span {
+  position:absolute; inset:0; display:grid; place-items:center; border-radius:inherit;
+  font-size:26.5em; letter-spacing:-.035em; font-weight:600; line-height:1;
+  padding-right:.035em; font-variant-numeric:tabular-nums; text-shadow:0 .01em .03em #0007;
+  color:#e9e8e5; background:linear-gradient(#292a2c,#1b1c1e 49%);
+  clip-path:inset(0 0 51%); box-shadow:inset 0 .05em .07em -.02em #000a;
+}
+.pm-flap span:last-child {
+  color:#f3f2ee; background:linear-gradient(#393a3c 51%,#27282a 52%,#303133);
+  clip-path:inset(51% 0 0); box-shadow:inset 0 -.014em .004em #161719,inset 0 -.023em .005em #ffffff20;
+}
+.pm-clock-unit[data-length="3"] {flex:1.4}
+.pm-clock-unit[data-length="4"] {flex:1.85}
+.pm-clock-unit[data-length="3"] span,.pm-clock-unit[data-length="3"] ~ .pm-clock-unit span {font-size:24em}
+.pm-clock-unit[data-length="4"] span,.pm-clock-unit[data-length="4"] ~ .pm-clock-unit span {font-size:20.5em}
+.pm-unit-label {margin-top:1.3em; font-size:max(.66rem,2.65em); color:#b8b9bc}
+.pm-clock-dots {display:grid; align-content:center; gap:4.7em; height:28em}
+.pm-clock-dots::before,.pm-clock-dots::after {
+  content:""; width:2.2em; height:2.2em; border-radius:50%;
+  background:radial-gradient(circle at 42% 35%,#ffb278,#f98132 65%,#98421c);
+  box-shadow:0 0 0 .35em #0d0d0e,0 0 2.25em #ff762e66,0 .42em .2em #fff5;
+}
+.pm-weekly figcaption {
+  width:min(100%,25rem); margin:2.2rem auto 0; color:var(--pm-secondary);
+  text-wrap:balance; font-size:.96rem; line-height:1.55;
+}
+.pm-weekly strong {white-space:nowrap; color:var(--ink); font-weight:490}
 
 /* Time savings calculator */
 .pm-estimator {
@@ -218,24 +271,13 @@
 .pm-estimator header,.pm-estimator footer {display:flex; align-items:center; justify-content:space-between; gap:1rem}
 .pm-growth .pm-estimator h2 {font-size:1.45rem; font-weight:510; line-height:1.2; padding:0; margin:0}
 .pm-estimator .close {width:2.5rem; height:2.5rem; margin-right:-.35rem}
-.pm-estimator-modes {
-  display:flex; gap:3px; padding:4px; border-radius:.68rem; margin-top:1.35rem;
-  background:#090a0b; box-shadow:inset 0 0 0 1px #ffffff0d;
-}
-.pm-estimator-modes button {
-  flex:1; padding:.4rem; min-height:2.4rem; border-radius:.48rem;
-  font-size:.89rem; line-height:1.25; font-weight:470; color:var(--pm-secondary);
-}
-.pm-estimator-modes button[aria-pressed="true"] {
-  color:var(--ink); background:#292a2e; box-shadow:inset 0 1px 0 #ffffff0e,0 2px 5px #0005;
-}
-.pm-estimator-modes button:hover,.pm-estimator footer button:hover {color:white}
+.pm-estimator footer button:hover {color:white}
 .pm-estimate-results {
-  display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:.6rem;
+  display:grid; grid-template-columns:1.22fr .89fr 1.3fr; gap:.6rem;
   margin:1.75rem 0 1.2rem; padding-bottom:1.65rem; border-bottom:1px solid var(--line);
 }
 .pm-estimate-results dt {max-width:12ch; text-wrap:balance; font-size:.875rem; color:var(--pm-secondary); line-height:1.35}
-.pm-estimate-results dd {font-size:clamp(1.25rem,5vw,1.7rem); font-weight:510; letter-spacing:-.046em; line-height:1.15; margin:.52rem 0 0}
+.pm-estimate-results dd {font-size:clamp(1.25rem,4.3vw,1.5rem); font-weight:510; letter-spacing:-.046em; line-height:1.15; margin:.52rem 0 0}
 .pm-estimate-results div:first-child dd {color:var(--orange)}
 .pm-slider {
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline;
@@ -260,19 +302,16 @@
 .pm-estimator footer p {text-wrap:pretty; max-width:33ch}
 .pm-estimator footer button {display:flex; align-items:center; gap:.4rem; min-height:2.5rem; color:var(--pm-soft)}
 .pm-estimator footer svg {width:.9rem; height:.9rem}
-@media (max-width:480px) {
+@media (max-width:540px) {
   .pm-estimator {max-width:calc(100% - 1.2rem); max-height:calc(100dvh - 1.2rem)}
   .pm-growth .pm-estimator h2 {font-size:1.24rem}
   .pm-estimate-results {grid-template-columns:1fr; margin:1.15rem 0; padding-bottom:1rem}
   .pm-estimate-results div {display:flex; align-items:baseline; justify-content:space-between; gap:.5rem}
   .pm-estimate-results dt {max-width:none}
   .pm-estimate-results dd {font-size:1.08rem; margin:0}
-  .pm-estimator-modes button {font-size:.86rem}
 }
 @media (max-height:690px) {
   .pm-estimator-body {padding-block:.72rem}
-  .pm-estimator-modes button {padding-block:.22rem}
-  .pm-estimator-modes {margin-top:.65rem}
   .pm-estimate-results {margin:.7rem 0; gap:.32rem; padding-bottom:.7rem}
   .pm-slider + .pm-slider {margin-top:.14rem}
   .pm-estimator footer {margin-top:.25rem; padding-top:.55rem}
@@ -364,7 +403,6 @@
   .pm-demos h3 {grid-column:1/-1; margin-bottom:.5rem}
   .pm-demos button {font-size:.94rem}
   .pm-growth .pm-width {grid-template-columns:1fr; padding-inline:.45rem}
-  .pm-load-plan {width:min(100%,32rem); margin-inline:auto}
   .pm-specs,.pm-study .pm-width {padding-inline:.45rem}
   .pm-specs li,.pm-spec-nav,.pm-study .pm-width>* {padding-inline:0}
   .pm-specs ul {gap:2.3rem 1.5rem}
@@ -477,6 +515,22 @@
   .pm-payout dl > div:nth-child(2) {--beat:185ms}
   .pm-payout dl > div:nth-child(3) {--beat:280ms}
   .pm-payout dl > div:last-child {--beat:470ms}
+
+  /* A blank flap falls forward to reveal the weekly estimate once on scroll. */
+  .pm-weekly[data-arrival="waiting"] .pm-flap span {color:transparent; text-shadow:none}
+  .pm-weekly[data-arrival="shown"] .pm-flap span:first-child::after {
+    content:""; position:absolute; inset:0; background:inherit; border-radius:inherit; box-shadow:inherit;
+    animation:pm-flip-away .22s ease-in var(--beat,120ms) both;
+  }
+  .pm-weekly[data-arrival="shown"] .pm-flap span:last-child {
+    animation:pm-flip-down .32s ease-out calc(var(--beat,120ms) + 220ms) backwards;
+  }
+  .pm-clock-unit:last-child {--beat:265ms}
+  @keyframes pm-flip-away {to {transform:perspective(3em) rotateX(-90deg)}}
+  @keyframes pm-flip-down {
+    from {transform:perspective(3em) rotateX(90deg)}
+    72% {transform:perspective(3em) rotateX(-4deg)}
+  }
 
   .pm-specs li[data-arrival="waiting"] svg {opacity:.2; translate:0 3px}
   .pm-specs li[data-arrival="shown"] svg {

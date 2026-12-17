@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { SavingsDialog } from "./savings-dialog";
 import {
   ArrowUpRight, Building2, Calculator, Check, Database, FileSearch, KeyRound,
   MessagesSquare, ShieldCheck, UserRoundCheck,
@@ -112,27 +111,6 @@ export function LastMile() {
           {examples.map(([id, page, label]) =>
             <button data-demo={id} data-page={page} key={id}>{label}<ArrowUpRight aria-hidden="true"/></button>)}
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Growth() {
-  return (
-    <section className="pm-section pm-growth" id="growth" aria-labelledby="growth-title">
-      <div className="pm-width">
-        <div className="story">
-          <h2 id="growth-title">Get more done, faster.</h2>
-          <p className="lead">Scale revenue and growth without increasing admin and ops budgets.</p>
-          <SavingsDialog/>
-        </div>
-        <figure className="pm-load-plan">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/truckload-plan.webp" alt="A cutaway of a truck loaded with palletized freight." width="1774" height="887" loading="lazy" decoding="async"/>
-          <figcaption>
-            One customer reported that Brain OS cut truckload planning from <strong>2 hours</strong> to <strong>30 seconds</strong>.
-          </figcaption>
-        </figure>
       </div>
     </section>
   );
