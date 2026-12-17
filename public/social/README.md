@@ -4,10 +4,9 @@ The current preview is `app/opengraph-image.jpg` with its accessible description
 in `app/opengraph-image.alt.txt`. Next.js supplies both Open Graph and Twitter
 image tags from these files.
 
-The 1200 × 630 JPEG uses a twilight variation of `public/modern-city-industry-concept.jpg`.
-The original `public/endurance-logo-white.png` is centered at 534px wide, 112px
-from the top, so it stays inside a square center crop. The homepage artwork
-is unchanged.
+The 1200 × 630 JPEG pairs the port artwork from the Brain OS test homepage
+with `public/endurance-logo-white.png`. Both the wordmark and the orange
+container fit within the center 630px so square previews retain them.
 
 ## Previous preview assets
 
