@@ -1,0 +1,60 @@
+.bc-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(1000px, calc(100% - 24px));
+  max-width: none;
+  max-height: min(800px, calc(100dvh - 28px));
+  border: 1px solid var(--brand-rule);
+  border-radius: 15px;
+  box-shadow: 0 22px 82px #20201e50;
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+  font: 14px/1.5 Inter, system-ui, sans-serif;
+  z-index: 2000;
+}
+.bc-dialog[open] {display: flex; flex-direction: column}
+.bc-dialog::backdrop {background: #20201e66}
+.bc-dialog :is(button,input) {font: inherit}
+.bc-dialog :is(h2,h3,p) {margin: 0; color: inherit}
+.bc-header,.bc-composer {padding: 16px 20px; background: var(--brand-canvas)}
+.bc-header {border-bottom: 1px solid var(--brand-line); display: flex; align-items: center; justify-content: space-between}
+.bc-header h2 {font-size: 21px; font-weight: 650; line-height: 1.25; letter-spacing: -.025em}
+.bc-header p {font-size: 12px; margin-top: 2px; color: var(--brand-muted)}
+.bc-close {width: 36px; height: 36px; border: 1px solid var(--brand-line); border-radius: 7px; cursor: pointer; background: var(--brand-paper); color: var(--brand-ink)}
+.bc-body {overflow: auto; padding: 16px 20px 24px; min-height: 120px}
+.bc-examples summary {cursor: pointer; font-weight: 650}
+.bc-prompts {display: grid; gap: 8px; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 12px 0}
+.bc-prompts button {cursor: pointer; border: 1px solid var(--brand-selected); border-radius: 7px; padding: 9px 12px; text-align: left; background: var(--brand-canvas); color: var(--brand-ink)}
+.bc-prompts button:hover {background: var(--brand-secondary)}
+.bc-question {background: var(--brand-inset); border-radius: 10px; margin: 15px 0 9px auto; padding: 10px 13px; width: fit-content; max-width: 92%; overflow-wrap: anywhere}
+.bc-answer {border: 1px solid var(--brand-line); border-radius: 11px; padding: 15px; margin: 0 0 14px}
+.bc-answer h3 {font-size: 19px; margin: 0 0 7px}
+.bc-answer p {margin: 6px 0 12px}
+.bc-table {overflow: auto; border: 1px solid var(--brand-selected); border-radius: 8px; margin: 12px 0}
+.bc-table table {width: 100%; min-width: 360px; border-collapse: collapse; font: inherit; text-align: left}
+.bc-table th {background: var(--brand-secondary); color: var(--brand-ink); white-space: nowrap}
+.bc-table th,.bc-table td {padding: 9px; border-bottom: 1px solid var(--brand-selected); vertical-align: top; color: var(--brand-ink); font-size: 12px}
+.bc-table td {white-space: normal}
+.bc-table tr:last-child td {border: 0}
+.bc-next strong {display: block}
+.bc-composer {border-top: 1px solid var(--brand-line)}
+.bc-composer label {display: block; margin-bottom: 5px; font-weight: 550}
+.bc-composer div {display: flex; gap: 7px}
+.bc-composer input {min-width: 0; width: 100%; border: 1px solid var(--brand-rule); background: var(--brand-paper); color: var(--brand-ink); border-radius: 7px; padding: 8px}
+.bc-send,.bc-launch {border: 1px solid var(--brand-ink); background: var(--brand-ink); color: var(--on-action,#fff); border-radius: 7px; padding: 8px 14px; cursor: pointer; font-weight: 600}
+.bc-send:disabled {opacity: .6; cursor: default}
+.bc-progress {color: var(--brand-muted); padding: 10px 0}
+@media(max-width: 540px) {
+  .bc-prompts {grid-template-columns: 1fr}
+  .bc-header,.bc-composer,.bc-body {padding: 12px}
+}
+.bc-examples {flex: none; padding: 0 20px; background: var(--brand-paper); border-bottom: 1px solid var(--brand-selected)}
+.bc-examples summary {padding-block: 10px}
+.bc-examples summary small {margin-inline-start: 8px; font-weight: 400; color: var(--brand-muted)}
+.bc-examples .bc-prompts {max-height: min(200px, 32dvh); overflow: auto; padding: 3px; margin: 0 0 10px}
+.bc-body {flex: 1 1 auto; min-height: 84px; overscroll-behavior: contain}
+.bc-prompts button:disabled {opacity: .6; cursor: wait}
+@media(max-width:540px){.bc-examples{padding-inline:12px}}

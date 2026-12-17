@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { MarginsProof } from "@/components/margins/MarginsProof";
+import { MarginsReport } from "@/app/experience/reports";
 import { PROOF_META } from "@/components/margins/proof-content";
-import "../../landing.css";
 
 export const metadata: Metadata = {
   title: PROOF_META.title,
@@ -18,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function MarginsProofPage() {
-  return <MarginsProof />;
+  return <MarginsReport />;
 }

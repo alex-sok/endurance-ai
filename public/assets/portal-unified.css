@@ -1,0 +1,232 @@
+/* Shared shell for the four standalone and embedded demos. Retain the portals'
+   own palette variables for dark mode, and their document-specific print CSS. */
+@media screen {
+  :root {
+    --portal-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --portal-display: Georgia, "Times New Roman", serif;
+    --portal-rail: 228px;
+    --portal-gap: clamp(16px, 3vw, 44px);
+    --portal-rule: var(--ds-row-border, var(--fn-border, var(--demo-line, var(--brand-selected))));
+    --portal-accent: var(--brand-ink);
+    --demo-rail: var(--portal-rail);
+    --demo-gutter: var(--portal-gap);
+    --demo-font: var(--portal-ui);
+    --demo-display: var(--portal-display);
+  }
+  :is(.ws-sidebar,.sidebar,.bw-sidebar,.topbar,.bw-header) {
+    font-family: var(--portal-ui);
+  }
+  :is(.ws-sidebar,.sidebar,.bw-sidebar) :is(.ws-monogram,.workspace-mark,.mono),
+  .bw-sidebar .bw-brand > span:first-child {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font: 650 13px/1 var(--portal-ui);
+    background: var(--portal-accent);
+    color: #fff;
+  }
+  .ws-sidebar .ws-brand-copy strong,
+  .sidebar .brand :is(.brand-name,.cr-identity),
+  .bw-sidebar .bw-brand {
+    font: 650 13px/1.3 var(--portal-ui);
+    letter-spacing: -.015em;
+  }
+  .sidebar .brand :is(.brand-sub,small),
+  .ws-sidebar .ws-brand-copy small,
+  .bw-sidebar .bw-brand small {
+    font: 400 11px/1.5 var(--portal-ui);
+    letter-spacing: normal;
+  }
+  :is(.ws-sidebar,.sidebar,.bw-sidebar) :is(.nav-link,.nav-item,.ws-nav-link,.ws-search,.bw-nav-link,.bw-nav-search,.ws-collapse) {
+    gap: 10px;
+    border-radius: 8px;
+    padding-block: 9px;
+    min-height: 40px;
+    font-family: var(--portal-ui);
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+  :is(.sidebar,.bw-sidebar,.ws-sidebar) :is(.nav-link,.nav-item,.ws-nav-link,.ws-search,.bw-nav-link,.bw-nav-search,.ws-collapse) > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.6;
+  }
+  :is(.sidebar,.bw-sidebar,.ws-sidebar) :is(.nav-caption,.bw-nav-title,.ws-nav-heading) {
+    font: 500 11px/1.5 var(--portal-ui);
+    letter-spacing: .025em;
+    text-transform: none;
+  }
+  :is(.ws-primary,#bw-navigation,.navscroll) { scrollbar-width: thin; }
+  .bw-header { min-height: 60px; }
+  :is(.bw-header,.topbar) :is(.bw-header-actions,.ws-header-actions,.top-actions) { gap: 10px; }
+  .bw-header .bw-header-actions .bw-button,
+  .topbar :is(.dealer-store,.cr-store,.workspace-store-cta,.btn.askbtn,.top-actions .bc-launch),
+  .ws-topbar .ws-header-actions > .ws-assistant {
+    box-sizing: border-box;
+    border-radius: 8px;
+    min-height: 36px;
+    height: auto;
+    padding: 7px 12px;
+    font: 600 13px/1.35 var(--portal-ui);
+    gap: 7px;
+    white-space: nowrap;
+  }
+  :is(.bw-header,.topbar) :is(.dealer-store,.cr-store,.workspace-store-cta,.bw-button.demo-primary) {
+    background: var(--portal-accent);
+    border: 1px solid transparent;
+    color: #fff;
+  }
+  :is(.bw-header,.topbar) :is(.dealer-store,.cr-store,.workspace-store-cta,.bw-button.demo-primary):hover {
+    background: var(--brand-deep);
+  }
+  :is(.topbar,.bw-header) :is(.ws-assistant,.cr-store,.workspace-store-cta,.dealer-store,.bw-button) svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ws-topbar :is(.ws-breadcrumb,.ws-assistant .ws-header-action-label),
+  .bw-header .bw-location,.topbar :is(.breadcrumb,.crumb,.askbtn .lbl) {
+    font: 500 13px/1.4 var(--portal-ui);
+  }
+  .workspace-home .ds-workspace-heading h1,
+  .workspace-body .page-heading h1,
+  #bw-main .bw-title h1,
+  .greet-block h1.greet {
+    font: 400 clamp(30px, 3.65vw, 48px)/1.09 var(--portal-display);
+    letter-spacing: -.046em;
+    text-wrap: balance;
+    margin: 12px 0;
+  }
+  .workspace-home .ds-eyebrow,
+  .workspace-body .page-heading .eyebrow,
+  #bw-main .bw-title .bw-badge,
+  .greet-block .eyebrow {
+    display: inline-block;
+    font: 500 11px/1.5 var(--portal-ui);
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    margin: 0;
+  }
+  .workspace-home .ds-heading-description,
+  .workspace-body .page-heading .subtitle,
+  #bw-main .bw-title p,
+  .greet-block p {
+    font: 400 14px/1.55 var(--portal-ui);
+    margin: 0;
+  }
+  .workspace-home .home-section-heading h2,
+  #bw-main .bw-small-heading,
+  .brief .panel-head h2,
+  .workspace-body .section-heading h2 {
+    font: 600 16px/1.4 var(--portal-ui);
+    letter-spacing: -.025em;
+  }
+  .workspace-home .home-app-grid,.bw-launchers,.brief .bboxes { gap: 14px; }
+  .workspace-home :is(.home-app,.home-section),
+  .workspace-body :is(.card,.metric,.editorial-card,.recap-card),
+  .brief .bbox,.bw-launch,.bw-card,.bw-kpi { border-radius: 14px; }
+  .brief .bbox { border: 1px solid var(--portal-rule); }
+  .workspace-home .home-app,.bw-launchers .bw-launch {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 200px;
+    padding: 20px 17px 14px;
+    gap: 0;
+    font-family: var(--portal-ui);
+  }
+  .workspace-home .home-app-top,.bw-launchers .bw-launch > svg {
+    margin-bottom: 24px;
+  }
+  .workspace-home .home-app-name,.bw-launchers .bw-launch strong {
+    font: 550 clamp(17px,1.5vw,22px)/1.18 var(--portal-ui);
+    letter-spacing: -.04em;
+    margin: 0 0 8px;
+  }
+  .workspace-home .home-app-description,.bw-launchers .bw-launch span:first-of-type {
+    font: 400 12px/1.5 var(--portal-ui);
+    margin: 0 0 16px;
+  }
+  .workspace-home .home-app-bottom,.bw-launchers .bw-launch span:last-child {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--portal-rule);
+    font: 500 12px/1.4 var(--portal-ui);
+  }
+  :is(.home-app,.bw-launch):hover { border-color: var(--brand-brown); }
+  :is(.bw-kpi,.brief .bbox,.workspace-body .metric) :is(strong,.bbox-v,.metric-value) {
+    font: 550 clamp(20px,2vw,28px)/1.25 var(--portal-ui);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.04em;
+  }
+  :is(.workspace-body,.bw-content,.main,.workspace-home) table {
+    font-variant-numeric: tabular-nums;
+  }
+  :is(.sidebar,.ws-sidebar,.bw-sidebar,.topbar,.bw-header,.bw-launchers,.home-app-grid) :is(button,a):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+}
+@media screen and (min-width: 901px) {
+  :root {
+    --ds-shell-sidebar: var(--portal-rail);
+    --ds-page-gutter: var(--portal-gap);
+    --fn-page-gutter: var(--portal-gap);
+    --gutter: var(--portal-gap);
+  }
+  #bw-main,.workspace-body main,.main main.content,main.workspace-home { padding-top: 34px; }
+}
+@media screen and (max-width: 700px) {
+  .bw-header,.topbar { padding-inline: 10px; }
+  :is(.bw-header,.topbar) :is(.bw-header-actions,.ws-header-actions,.top-actions) { gap: 6px; }
+  .bw-header .bw-header-actions .bw-button,
+  .topbar :is(.dealer-store,.cr-store,.workspace-store-cta,.btn.askbtn,.top-actions .bc-launch),
+  .ws-topbar .ws-header-actions > .ws-assistant {
+    min-height: 38px;
+    font-size: 12px;
+    padding: 7px 9px;
+    gap: 5px;
+  }
+  .workspace-home .home-app-grid,.bw-launchers,.brief .bboxes { gap: 10px; }
+  .workspace-home .home-app,.bw-launchers .bw-launch { padding: 16px 13px; }
+  .workspace-home .home-app-top,.bw-launchers .bw-launch > svg { margin-bottom: 18px; }
+  .workspace-home .home-app-name,.bw-launchers .bw-launch strong { overflow-wrap: anywhere; }
+  .workspace-home .ds-workspace-heading h1,.workspace-body .page-heading h1,
+  #bw-main .bw-title h1,.greet-block h1.greet { font-size: clamp(28px,8vw,36px); }
+}
+@media screen and (min-width: 380px) and (max-width: 600px) {
+  .ws-topbar .ws-header-actions .ws-assistant { width: auto; }
+  .ws-topbar .ws-assistant svg { display: none; }
+  .ws-topbar .ws-assistant .ws-header-action-label {
+    display: inline;
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 12px;
+  }
+}
+@media screen {
+  .workspace-body,.sidebar:has(.cr-identity) {
+    --ai: var(--portal-accent);
+    --ai-light: var(--brand-secondary);
+  }
+  .workspace-body .recap-card,.workspace-body .ai-button {
+    background: var(--paper);
+    border-color: var(--line);
+  }
+  .workspace-body :is(.recap-card,.ai-button):hover { border-color: var(--brand-brown); }
+}
+@media screen and (max-width: 360px) {
+  .bw-launchers { grid-template-columns: minmax(0,1fr); }
+  .topbar .cr-store .lbl { display: inline; }
+  .topbar .cr-store svg { display: none; }
+  .topbar:has(.dealer-store) { gap: 3px; padding-inline: 4px; }
+  .topbar .dealer-store,.topbar .btn.askbtn { padding-inline: 6px; }
+  .topbar .btn.askbtn [data-icon] { display: none; }
+  .topbar .btn.askbtn .lbl { display: inline; font-size: 11px; }
+}
+@media screen and (max-width: 300px) {
+  .topbar:has(.cr-store),.topbar .top-actions:has(.cr-store) { gap: 2px; padding-inline: 1px; }
+}

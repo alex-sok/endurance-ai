@@ -1,0 +1,55 @@
+import { Frame } from "@/app/experience/frame";
+export const metadata = {title: "Case studies — Endurance AI Labs", alternates:{canonical:"https://endurancelabs.ai/case-studies"}};
+export default function Page(){
+return <Frame current="/case-studies">
+<main id="main">
+  <div className="directory-intro wrap">
+    <h1>Case studies</h1>
+    <p className="lead">What changed in dispatch and payroll, straight from the operating records.</p>
+  </div>
+  <nav className="wrap study-pair" aria-label="Case studies">
+    <a href="/brain-os/use-cases">
+      <div className="model truck" aria-hidden="true"/>
+      <div><p className="eyebrow">Brain OS · Dispatch</p>
+        <h2>A week in freight</h2>
+        <p>Five days, 94 orders created. Follow dispatchers from a question in Teams to a change in the load record.</p>
+        <span>Read the study ↗</span></div>
+    </a>
+    <a href="/margins/proof">
+      <div className="model depot" aria-hidden="true"/>
+      <div><p className="eyebrow">Margins · Commissions</p>
+        <h2>Twenty pay runs</h2>
+        <p>See how a brokerage applied different deal terms across 24,299 loads and traced each payout back to its source.</p>
+        <span>Read the study ↗</span></div>
+    </a>
+  </nav>
+  <section className="section wrap case-numbers">
+    <p className="eyebrow">Logistics, September 2026</p>
+    <h2>From questions <span>to orders.</span></h2>
+    <p className="lead">The team keeps operating rules in Brain OS. A dispatcher preparing an order can check those rules against the load record and see what paperwork still needs attention.</p>
+    <dl className="metrics">
+      <div><dt>People who asked questions</dt><dd>35</dd><dd>7 days ending September 24</dd></div>
+      <div><dt>Orders created</dt><dd>94</dd><dd>September 21–25*</dd></div>
+      <div><dt>Operating rules recorded</dt><dd>153</dd><dd>July 24–September 21</dd></div>
+    </dl>
+    <p className="note">Figures from one deployment in 2026. *Through 11:09 a.m. Eastern on September 25. The team later voided 9 orders.</p>
+    <div className="actions">
+      <a className="btn" href="/brain-os/use-cases">Read the full case study</a>
+      <button className="btn ghost" data-catalog="Logistics">Browse logistics apps</button><button className="inline" data-demo="freight" data-page="loads">Try the logistics demo</button>
+    </div>
+  </section>
+  <section className="chapter wrap split ledger-case">
+    <div className="story">
+      <p className="eyebrow">Margins</p><h2>From a closed load<span>to a commission.</span></h2>
+      <p className="lead">Follow the payroll ledger from source records to a broker’s statement. The study documents one deployment and the adjustments behind each payout.</p>
+      <a className="inline" href="/margins/proof">Read the Margins study</a>
+    </div>
+    <div className="sample-desk"><article className="sample"><div className="sample-head"><span data-icon="calc"></span><strong>Commission review</strong><small>Sample data</small></div><div className="sample-content">
+      <h3>$1,150 payable</h3>
+      <dl><div><dt>Eligible margin</dt><dd>$8,000</dd></div><div><dt>Broker share</dt><dd>15%</dd></div><div><dt>Adjustment</dt><dd>−$50</dd></div></dl>
+      <button className="quiet" data-app="commissions">Check the calculation</button>
+    </div></article></div>
+  </section>
+</main>
+</Frame>;
+}

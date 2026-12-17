@@ -1,0 +1,26 @@
+.demo-market,#modal {
+  box-sizing: border-box;
+  border: 1px solid var(--demo-line);
+  border-radius: var(--demo-radius);
+  color: var(--demo-ink);
+  background: var(--demo-canvas);
+  width: min(960px,calc(100% - 22px));
+  max-width: none;
+  max-height: calc(100dvh - 25px);
+  padding: 0;
+}
+.demo-market[open] {display: flex; flex-direction: column}
+.demo-market::backdrop,#modal::backdrop {background: #20201e5d}
+.demo-market header {display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 12px 17px; border-bottom: 1px solid var(--demo-line)}
+.demo-market header h2 {font: 600 16px/1.4 var(--demo-font); margin: 0}
+.demo-market-close {padding: 3px 8px; border: 1px solid var(--demo-line); border-radius: 6px; background: var(--brand-paper); color: var(--demo-ink); font: 20px/1.3 var(--demo-font); cursor: pointer}
+.demo-market #store-root {overflow: auto; padding: 13px}
+.demo-market #store-root .os-shell {display: block; border: 0; box-shadow: none; background: transparent}
+.demo-market #store-root .os-main {min-height: 0; padding: 0}
+#modal {width: min(450px,calc(100% - 22px)); padding: 19px; font-family: var(--demo-font)}
+#modal .demo-market-close {float: right}
+#modal .signup-form,#modal .signup-form label {display: grid; gap: 5px}
+#modal .signup-form {gap: 10px}
+#modal .signup-form :is(input,select) {min-width: 0; width: 100%; border: 1px solid var(--demo-line); color: var(--demo-ink); background: var(--brand-paper); padding: 6px 9px; border-radius: 6px}
+#modal .button {border: 0; background: var(--demo-accent); color: var(--on-action,white); border-radius: 6px; padding: 7px 12px; cursor: pointer}
+#modal .button svg {height: 14px; width: 14px}

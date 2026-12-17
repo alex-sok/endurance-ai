@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Precompiled React and JSX output bundled with the standalone freight demo.
+    "public/assets/freight-runtime.js",
+    "public/assets/freight-workflows.js",
   ]),
 ]);
 

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...["use-cases", "demos", "case-studies", "pricing", "values", "brain/pricing"].map(route => ({url: "https://endurancelabs.ai/" + route, priority: 0.8})),
     {
       url: "https://endurancelabs.ai",
       lastModified: new Date(),

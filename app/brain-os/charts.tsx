@@ -330,7 +330,7 @@ export function IntegrationMap({ spokes, label }: { spokes: Spoke[]; label: stri
             <g key={s.name}>
               <title>{`${s.name}: ${s.note}`}</title>
               <line x1={hx} y1={hy} x2={ex} y2={ey} stroke={s.access === 'signin' ? 'var(--bp-muted)' : 'var(--bp-accent)'} strokeWidth="1.5" markerStart={toHub ? 'url(#bp-arrow)' : undefined} markerEnd={toSystem ? 'url(#bp-arrow)' : undefined} />
-              <rect x={nx - NW / 2} y={ny - NH / 2} width={NW} height={NH} rx={8} fill="#ffffff" stroke="var(--bp-border)" />
+              <rect x={nx - NW / 2} y={ny - NH / 2} width={NW} height={NH} rx={8} fill="var(--panel)" stroke="var(--bp-border)" />
               <text x={nx} y={ny + 4} textAnchor="middle" className="bp-value" fontSize="13">{s.name}</text>
               <text x={nx} y={ny + NH / 2 + 16} textAnchor="middle" fontSize="11">{s.note}</text>
             </g>

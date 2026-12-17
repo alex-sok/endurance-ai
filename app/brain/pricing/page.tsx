@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { BrainPricing } from "@/components/landing/BrainPricing";
+import { KnowledgePricing } from "@/app/experience/reports";
 import { BRAIN_PRICING_META } from "@/components/landing/brain-pricing-content";
-import "../../landing.css";
 
 export const metadata: Metadata = {
   title: BRAIN_PRICING_META.title,
@@ -16,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function BrainPricingPage() {
-  return <BrainPricing />;
+  return <KnowledgePricing />;
 }

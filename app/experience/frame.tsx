@@ -1,0 +1,92 @@
+/* This shell also renders as portable HTML. Each navigation loads a fresh
+ * document so native dialogs and ES modules bind to that page's controls. */
+/* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
+import type { ReactNode } from "react";
+import Script from "next/script";
+import { CALENDLY_URL } from "@/lib/conversation-flows";
+
+const primary = [
+  ["Use cases", "/use-cases"], ["Case studies", "/case-studies"],
+  ["Technical", "/brain-os/technical"], ["Pricing", "/pricing"], ["About", "/about"],
+  ["Demos", "/demos"]
+];
+const product = [
+  ["Brain OS", "/#brain"], ["Industry console", "/brain-os"], ["Brain", "/brain"], ["Margins", "/margins"], ["App Store", "/#apps"], ["Security and trust", "/#trust"],
+  ["Impact calculator", "/brain-os/use-cases#calculator"], ["Our mission", "/#belief"]
+];
+function Brand() {
+  return <a className="wordmark" href="/" aria-label="Endurance AI Labs home">
+    <img src="/assets/endurance-logo-white.png" width="1370" height="238" alt="Endurance" />
+  </a>;
+}
+function NavLinks({ links, current }: { links: string[][]; current: string }) {
+  return links.map(([label, href]) =>
+    <a href={href} key={href} data-catalog={href === "/#apps" ? "" : undefined}
+       className={label === "Demos" ? "view-demos" : undefined}
+       aria-current={href === current ? "page" : undefined}>{label}</a>);
+}
+
+export function Frame({ current, children }: { current: string; children: ReactNode }) {
+  return <div className="endurance-site" id="top">
+    {["brand", "store", "sales", "landing", "records", "experience", ...(current === "/brain-os" ? ["industry-console"] : [])].map(sheet =>
+      <link rel="stylesheet" key={sheet} href={`/assets/${sheet}.css`} precedence="endurance" />)}
+    <a className="skip" href="#main">Skip to content</a>
+    <header className="masthead">
+      <div className="mast-inner">
+        <Brand />
+        <nav className="wide-nav" aria-label="Main">
+          <details className="nav-dropdown">
+            <summary>Product <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></summary>
+            <div className="nav-panel"><NavLinks links={product} current={current}/></div>
+          </details>
+          <NavLinks links={primary} current={current}/>
+        </nav>
+        <button className="btn nav-cta" data-signup="">Get started</button>
+        <details className="compact-nav nav-dropdown">
+          <summary aria-label="Navigation menu"><span/><span/></summary>
+          <nav className="nav-panel" aria-label="Mobile"><NavLinks links={[...primary,...product]} current={current}/></nav>
+        </details>
+      </div>
+    </header>
+    {children}
+    <footer className="foot">
+      <div className="wrap">
+        <div className="foot-top">
+          <div><Brand/><p>Research and engineering<br/>in San Francisco, California.</p><a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a></div>
+          <nav aria-label="Product"><h3>Brain OS</h3>
+            <a href="/#brain">How it works</a><a href="/brain">Brain</a><a href="/margins">Margins</a><a href="/#apps" data-catalog="">App Store</a>
+            <a href="/demos">Demos</a><a href="/use-cases">Use cases</a><a href="/pricing">Pricing</a>
+          </nav>
+          <nav aria-label="Resources"><h3>Resources</h3>
+            <a href="/case-studies">Case studies</a><a href="/brain-os/use-cases">Freight study</a>
+            <a href="/brain-os/technical">Technical guide</a><a href="/brain-os/use-cases#calculator">Impact calculator</a>
+            <a href="/#trust">Security and trust</a><a href="/use-cases#golf-courses">Golf courses</a>
+          </nav>
+          <nav aria-label="Company"><h3>Company</h3>
+            <a href="/about">About us</a><a href="/values">Our values</a><a href="/#belief">Our mission</a>
+            <a href="https://www.linkedin.com/company/endurance-ai-labs" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={CALENDLY_URL} target="_blank" rel="noreferrer">Book a meeting</a>
+          </nav>
+        </div>
+        <div className="foot-legal"><span>© 2026 Endurance AI Labs</span><a href="#top">Back to top</a></div>
+      </div>
+    </footer>
+    <dialog id="catalog" aria-labelledby="catalog-title">
+      <div className="catalog-bar"><h2 id="catalog-title">Brain OS App Store</h2><button aria-label="Close App Store" className="close" data-dismiss=""><span data-icon="close"/></button></div>
+      <div className="catalog-view"/>
+    </dialog>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <button className="close modal-close" aria-label="Close dialog" data-close=""><span data-icon="close"/></button>
+      <div id="modal-content"/>
+    </dialog>
+    <Script src="/assets/landing.js" type="module" strategy="afterInteractive" />
+  </div>;
+}
+
+export function EndSection({title = "Start with one workflow.", signup = false}:{title?:string; signup?:boolean}) {
+  return <section className="wrap contact" id="contact">
+    <h2>{title}</h2>
+    <div className="actions">{signup ? <button data-signup="" className="btn">Get started</button> : <a href="/demos" className="btn">Explore demos</a>}
+      <a className="btn ghost" href={CALENDLY_URL} target="_blank" rel="noreferrer">Book a meeting</a></div>
+  </section>;
+}

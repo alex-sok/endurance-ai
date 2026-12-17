@@ -1,34 +1,32 @@
-/* eslint-disable @next/next/no-img-element */
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-
 type Link = { label: string; href: string };
-type Hero = { eyebrow: string; h1: string[]; lede: string; primary: Link; secondary: Link };
+type Hero = { primary: Link; secondary: Link };
 
-export function BrainPageHero({ hero, image, sections }: {
-  hero: Hero;
-  image: { src: string; alt: string; caption: string };
-  sections: Link[];
+export function BrainPageHero({ hero, sections, kind }: {
+  hero: Hero; sections: Link[]; kind:"technical" | "use-cases";
 }) {
+  const technical = kind === "technical";
   return <>
-    <section className="bp-hero" aria-labelledby="hero-title">
-      <div className="wrap bp-hero-grid">
-        <div className="bp-hero-copy">
-          <p className="eyebrow">{hero.eyebrow}</p>
-          <h1 id="hero-title"><span>{hero.h1[0]}</span><br /><span>{hero.h1[1]}</span></h1>
-          <p className="bp-hero-lede">{hero.lede}</p>
-          <div className="bp-hero-actions">
-            <a className="primary-button" href={hero.primary.href} target="_blank" rel="noreferrer">{hero.primary.label}<ArrowUpRight size={16} /></a>
-            <a className="bp-quiet-link" href={hero.secondary.href}>{hero.secondary.label}<ArrowUpRight size={14} /></a>
-          </div>
+    <section className="wrap guide-intro">
+      <div>
+        <p className="eyebrow">{technical ? "Technical guide" : "Case study · Logistics"}</p>
+        <h1>{technical ? <>Inside Brain OS</> : <>A week in freight</>}</h1>
+        <p className="lead">{technical
+          ? "Follow a request from a message in Teams to a change in the system of record."
+          : "How one brokerage planned truckloads, checked invoices, and created 94 orders in five days."}</p>
+        <div className="actions">
+          <a className="btn" href={technical ? "#trace" : "#before-after"}>{technical ? "Trace a request" : "See the workflows"}</a>
+          <a className="inline" href={technical ? hero.secondary.href : "#calculator"}>{technical ? "Read the study" : "Estimate time saved"}</a>
         </div>
-        <figure className="bp-hero-figure">
-          <img src={image.src} alt={image.alt} width="1536" height="1024" fetchPriority="high" />
-          <figcaption>{image.caption}</figcaption>
-        </figure>
       </div>
+      <div className={`model ${technical ? 'core' : 'depot'}`} role="img"
+        aria-label={technical ? "Exploded model of a four-layer processor" : "Freight terminal with a truck at the loading dock"}/>
     </section>
-    <nav className="bp-page-index" aria-label="On this page">
-      <div className="wrap"><span>EXPLORE THIS PAGE <ArrowDown size={12} aria-hidden="true" /></span><div>{sections.map(section => <a key={section.href} href={section.href}>{section.label}</a>)}</div></div>
+    <nav className="guide-index" aria-label="On this page">
+      <div className="wrap">
+        {[...(technical ? [{href:"#trace",label:"Request trace"}] : []), ...sections].map(item =>
+          <a href={item.href} key={item.href}>{item.label}</a>
+        )}
+      </div>
     </nav>
   </>;
 }

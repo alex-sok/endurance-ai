@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { MarginsLanding } from "@/components/margins/MarginsLanding";
 import { MARGINS_META } from "@/components/margins/content";
-import "../landing.css";
+import { Commissions } from "@/app/experience/products";
 
 export const metadata: Metadata = {
   title: MARGINS_META.title,
@@ -18,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function MarginsPage() {
-  return <MarginsLanding />;
+  return <Commissions />;
 }

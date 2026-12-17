@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { ProductLanding } from "@/components/landing/ProductLanding";
-import { BRAIN } from "@/components/landing/product-content";
-import "../landing.css";
+import { Knowledge } from "@/app/experience/products";
 
 const TITLE = "Brain — Endurance AI Labs";
 const DESCRIPTION =
@@ -22,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function BrainPage() {
-  return <ProductLanding {...BRAIN} />;
+  return <Knowledge />;
 }

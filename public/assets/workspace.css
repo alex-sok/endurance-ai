@@ -1,0 +1,69 @@
+.workspace-store-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--brand-ink);
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.workspace-store-cta:hover {background: var(--brand-deep); color: #fff; text-decoration: none}
+.workspace-store-cta svg, .ws-nav-link [data-icon] svg {display: block; width: 16px; height: 16px}
+.workspace-marketplace #store-root {color: var(--ink)}
+.workspace-marketplace .os-shell {
+  display: block;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+.workspace-marketplace .os-main {padding: 0}
+.workspace-marketplace .os-card {background: var(--surface); color: var(--text)}
+.workspace-marketplace .os-card strong,
+.workspace-marketplace #store-root .os-main p {color: var(--ink)}
+.workspace-marketplace .os-store-nav {margin: 0 0 20px}
+.workspace-marketplace .os-filters button,
+.workspace-marketplace .os-back {border: 0}
+.workspace-marketplace .os-heading input {color: var(--brand-ink)}
+.workspace-marketplace .os-action-link {padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px}
+.workspace-marketplace .os-connector-results {margin-top: 20px}
+.workspace-marketplace .connector-grid i {color: #fff; font-size: 14px; font-style: normal; font-weight: 700}
+.workspace-marketplace .os-detail ul {padding-inline-start: 20px}
+.workspace-marketplace .os-output p {color: var(--brand-ink) !important}
+#modal {width: min(490px, calc(100% - 24px)); padding: 24px}
+#modal .modal-info h2 {margin: 7px 30px 10px 0}
+#modal .signup-form, #modal .signup-form label {display: grid; gap: 6px}
+#modal .signup-form {gap: 12px}
+#modal .signup-form :is(input,select) {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  background: var(--surface);
+  color: var(--ink);
+}
+#modal .button {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--brand-ink);
+  cursor: pointer;
+}
+#modal .button svg {width: 14px; height: 14px; vertical-align: middle}
+#modal .modal-note {font-size: 12px; color: var(--muted)}
+@media (max-width: 600px) {
+  .workspace-store-cta {font-size: 12px; padding: 6px 8px}
+  .workspace-store-cta [data-icon] {display: none}
+}
+
+.workspace-store-cta {text-decoration: none}
+.workspace-home {container-type: inline-size}
+@container (min-width: 700px) {
+  .home-app-grid[data-count="4"] {grid-template-columns: repeat(4, minmax(0, 1fr))}
+  .home-app-grid[data-count="4"] .home-app {min-height: 190px}
+}

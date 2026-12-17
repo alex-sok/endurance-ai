@@ -55,7 +55,9 @@ export async function POST(req: Request) {
     email,
     name: sanitize(body.name) || null,
     company: sanitize(body.company) || null,
-    source: "waitlist-page",
+    source: body.source === "brain-os-enterprise" || body.source === "brain-os-business"
+      ? body.source
+      : "waitlist-page",
   };
 
   try {

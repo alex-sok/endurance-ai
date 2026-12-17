@@ -1,8 +1,5 @@
+import { Frame } from "@/app/experience/frame";
 import type { Metadata } from 'next';
-import { ArrowUpRight } from 'lucide-react';
-import LandingFrame from '@/app/landing/landing-frame';
-import pages from '../brain-pages.module.css';
-import { SiteFooter, SiteHeader } from '@/app/landing/site-chrome';
 import { BrainPageHero } from '../page-hero';
 import { ContextImage, ProductImage } from '../product-image';
 import { BarList, ChartCard, ColumnChart, PairedColumnChart, RatioBar, StepsStrip, TimelineChart } from '../charts';
@@ -31,15 +28,13 @@ export const metadata: Metadata = {
 export default function UseCasesPage() {
   const weekdayRows = ADOPTION.weekdays.labels.map((d, i) => [d, ADOPTION.weekdays.lastWeek[i], ADOPTION.weekdays.thisWeek[i]]);
   return (
-    <LandingFrame className={pages.pages}>
-      <SiteHeader current="use-cases" />
+    <Frame current="/brain-os/use-cases">
       <main id="main">
-        <BrainPageHero hero={HERO}
-          image={{ src: '/city-districts/logistics.webp', alt: 'A modern logistics district with warehouses, trucks, and rail in a thriving desert city.', caption: 'A WORLD IN MOTION / CITY CONCEPT' }}
+        <BrainPageHero hero={HERO} kind="use-cases"
           sections={[{ href: '#product', label: 'Product view' }, { href: '#before-after', label: 'Workflows' }, { href: '#adoption', label: 'Adoption' }, { href: '#roles', label: 'By role' }, { href: '#calculator', label: 'Impact calculator' }, { href: '#rollout', label: 'Rollout' }]}
         />
 
-        <section className="bp-section is-white" aria-label="The headline figures">
+        <section className="bp-section" aria-label="The headline figures">
           <div className="wrap">
             <div className="bp-tiles">
               {HEADLINE.map(t => (
@@ -56,22 +51,22 @@ export default function UseCasesPage() {
           </div>
         </section>
 
-        <section id="product" className="bp-section is-mist" aria-labelledby="product-title">
+        <section id="product" className="bp-section" aria-labelledby="product-title">
           <div className="wrap bp-product-story">
             <div className="bp-product-copy">
-              <Heading kicker="A LOOK INSIDE BRAIN OS" title={['The whole operation.', 'A clearer view.']} lede="Loads, invoices, and exceptions in one working view. Explore how Brain OS could bring the pieces of a logistics business together." id="product-title" />
+              <Heading kicker="A LOOK INSIDE BRAIN OS" title={['From dispatch to billing.', 'One load at a time.']} lede="Loads, invoices, and exceptions in one working view. Explore how Brain OS could bring the pieces of a logistics business together." id="product-title" />
               <ol className="bp-image-notes">
                 <li><span>01</span><div><h3>See the day at a glance.</h3><p>An operating picture of the work in flight, from loads to billing.</p></div></li>
                 <li><span>02</span><div><h3>Keep the details in reach.</h3><p>Each load carries its lane, carrier, costs, and current status.</p></div></li>
                 <li><span>03</span><div><h3>Know what needs a look.</h3><p>Exceptions stay visible alongside the records that explain them.</p></div></li>
               </ol>
-              <a className="bp-quiet-link" href="/brain-os">Explore Brain OS <ArrowUpRight size={14} /></a>
+              <a className="bp-quiet-link" href="/demos">Explore demos</a>
             </div>
-            <ProductImage src="/product/brain-os-logistics.jpg" width={1006} height={632} label="OPERATIONS" alt="Illustrative Brain OS logistics dashboard: operating totals above a load book with lanes, carriers, revenue, costs, margins, and delivery status." />
+            <ProductImage/>
           </div>
         </section>
 
-        <section id="before-after" className="bp-section is-white" aria-labelledby="ba-title">
+        <section id="before-after" className="bp-section" aria-labelledby="ba-title">
           <div className="wrap">
             <Heading kicker={BEFORE_AFTER.kicker} title={BEFORE_AFTER.title} lede={BEFORE_AFTER.lede} id="ba-title" />
             <ul className="bp-ba">
@@ -101,7 +96,7 @@ export default function UseCasesPage() {
           </div>
         </section>
 
-        <section id="adoption" className="bp-section is-white" aria-labelledby="adoption-title">
+        <section id="adoption" className="bp-section" aria-labelledby="adoption-title">
           <div className="wrap">
             <Heading kicker={ADOPTION.kicker} title={ADOPTION.title} lede={ADOPTION.lede} id="adoption-title" />
             <div className="bp-charts">
@@ -152,7 +147,7 @@ export default function UseCasesPage() {
           </div>
         </section>
 
-        <section id="topics" className="bp-section is-sky" aria-labelledby="topics-title">
+        <section id="topics" className="bp-section" aria-labelledby="topics-title">
           <div className="wrap">
             <Heading kicker={TOPICS.kicker} title={TOPICS.title} lede={TOPICS.lede} id="topics-title" />
             <div className="bp-charts">
@@ -174,7 +169,7 @@ export default function UseCasesPage() {
           </div>
         </section>
 
-        <section id="actions" className="bp-section is-white" aria-labelledby="actions-title">
+        <section id="actions" className="bp-section" aria-labelledby="actions-title">
           <div className="wrap">
             <Heading kicker={ACTIONS.kicker} title={ACTIONS.title} lede={ACTIONS.lede} id="actions-title" />
             <div className="bp-charts">
@@ -200,22 +195,22 @@ export default function UseCasesPage() {
           </div>
         </section>
 
-        <section id="roles" className="bp-section is-mist" aria-labelledby="roles-title">
+        <section id="roles" className="bp-section" aria-labelledby="roles-title">
           <div className="wrap">
             <Heading kicker={ROLES.kicker} title={ROLES.title} lede={ROLES.lede} id="roles-title" />
-            <RoleTabs />
+            <div id="role-tool"><RoleTabs /></div>
           </div>
         </section>
 
-        <section id="calculator" className="bp-section is-sky" aria-labelledby="calc-title">
+        <section id="calculator" className="bp-section" aria-labelledby="calc-title">
           <div className="wrap">
             <Heading kicker={CALC.kicker} title={CALC.title} lede={CALC.lede} id="calc-title" />
-            <ImpactCalculator />
+            <div id="impact-tool"><ImpactCalculator /></div>
             <p className="bp-calc-foot">{CALC.foot}</p>
           </div>
         </section>
 
-        <section id="revenue" className="bp-section is-white" aria-labelledby="revenue-title">
+        <section id="revenue" className="bp-section" aria-labelledby="revenue-title">
           <div className="wrap">
             <Heading kicker={REVENUE.kicker} title={REVENUE.title} lede={REVENUE.lede} id="revenue-title" />
             <ol className="bp-path is-six" aria-label="Where revenue enters, from quote to cash">
@@ -233,7 +228,7 @@ export default function UseCasesPage() {
                 <p className="eyebrow">{REVENUE.aside.kicker}</p>
                 <h3>{REVENUE.aside.title}</h3>
                 <p className="bp-prose">{REVENUE.aside.body}</p>
-                <a className="bp-quiet-link" href={REVENUE.aside.link.href}>{REVENUE.aside.link.label} <ArrowUpRight size={14} /></a>
+                <a className="bp-quiet-link" href={REVENUE.aside.link.href}>{REVENUE.aside.link.label} </a>
               </div>
               <div>
                 <ul className="bp-ledger">
@@ -247,11 +242,11 @@ export default function UseCasesPage() {
           </div>
         </section>
 
-        <section id="fit" className="bp-section is-deep" aria-labelledby="fit-title">
+        <section id="fit" className="bp-section" aria-labelledby="fit-title">
           <div className="wrap">
             <div className="bp-context-heading">
               <Heading kicker={FIT.kicker} title={FIT.title} lede={FIT.lede} id="fit-title" />
-              <ContextImage src="/city-districts/manufacturing-production.webp" alt="A modern manufacturing floor with production machinery, technicians, and material moving through the plant." caption="THE WORK BEHIND THE RECORDS" />
+              <ContextImage src="depot" />
             </div>
             <table className="bp-spec">
               <thead><tr><th scope="col">Industry</th><th scope="col">Where the answers live</th><th scope="col">Brain OS</th></tr></thead>
@@ -279,7 +274,7 @@ export default function UseCasesPage() {
           </div>
         </section>
 
-        <section id="rollout" className="bp-section is-white" aria-labelledby="rollout-title">
+        <section id="rollout" className="bp-section" aria-labelledby="rollout-title">
           <div className="wrap">
             <Heading kicker={ROLLOUT.kicker} title={ROLLOUT.title} lede={ROLLOUT.lede} id="rollout-title" />
             <figure className="bp-chart is-wide bp-only-wide">
@@ -300,15 +295,14 @@ export default function UseCasesPage() {
             <p className="eyebrow">{CLOSE.kicker}</p>
             <h2 id="close-title">{CLOSE.title[0]}<br />{CLOSE.title[1]}<br /><span className="text-accent">{CLOSE.title[2]}</span></h2>
             <p>{CLOSE.body}</p>
-            <a className="primary-button" href={CLOSE.primary.href} target="_blank" rel="noreferrer"><span>{CLOSE.primary.label}</span><ArrowUpRight size={20} /></a>
+            <a className="primary-button" href={CLOSE.primary.href} target="_blank" rel="noreferrer"><span>{CLOSE.primary.label}</span></a>
             <div className="bp-close-links">
-              {CLOSE.links.map(l => <a key={l.href} href={l.href}>{l.label} <ArrowUpRight size={14} /></a>)}
+              {CLOSE.links.map(l => <a key={l.href} href={l.href}>{l.label} </a>)}
             </div>
             <p className="bp-colophon">{CLOSE.colophon}</p>
           </div>
         </section>
       </main>
-      <SiteFooter current="use-cases" />
-    </LandingFrame>
+      </Frame>
   );
 }

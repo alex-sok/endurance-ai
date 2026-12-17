@@ -1,0 +1,17 @@
+/* Endurance's light palette, shared by the site and standalone workspaces. */
+:root {
+  --brand-paper: #fff;
+  --brand-canvas: #faf9f6;
+  --brand-inset: #f3f2ee;
+  --brand-secondary: #efede6;
+  --brand-selected: #e9e7e0;
+  --brand-rule: #dad8cf;
+  --brand-line: #e6e5e0;
+  --brand-ink: #20201e;
+  --brand-text: #4a4a42;
+  --brand-muted: #5d5d56;
+  --brand-brown: #8b6348;
+  --brand-deep: #674832;
+}
+:root { accent-color: var(--brand-brown); }
+::selection { background: var(--brand-selected); color: var(--brand-ink); }
