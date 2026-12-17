@@ -5,14 +5,14 @@ import styles from "./guides.module.css";
 const examples = {
   "/guides/mcleod-order-entry": {
     title: "Who can change an order from Teams?",
-    intro: "At the brokerage Endurance studied in September 2026, Brain OS checked the sender’s role before using a connected tool. Access varied by role and task.",
+    intro: "Dispatch, billing and leadership could all request draft order changes at the brokerage Endurance studied in September 2026. Brain OS used each sender’s role to decide which records and tools they could access.",
     columns: ["Role", "What the person can do", "What to check"],
     rows: [
       ["Dispatch", "Look up a load in McLeod and request a draft change in Teams.", "Check stops, local times and rates against the load sheet. Dispatch has no billing tools."],
       ["Billing", "Check receivables and customer credit alongside the load.", "Confirm who has access to settlements and commissions. Each operation sets those permissions."],
       ["Leadership", "Review company totals and release a pause on writes.", "Anyone can request a pause. Only leadership or a maintainer can release it."],
     ],
-    note: "To test the setup, send a changed appointment in a Teams direct message. Review the draft, withhold approval and check that the original time remains in McLeod. After confirmation, compare the saved order and audit entry with the approved change.",
+    note: "To test the setup with a sample order, send a changed appointment in a Teams direct message. Review the draft, withhold approval and check that the original time remains in McLeod. After confirmation, compare the saved order and audit entry with the approved change.",
   },
   "/guides/unbilled-loads": {
     title: "Which loads can billing review today?",

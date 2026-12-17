@@ -57,7 +57,7 @@ return <Frame current="/pricing">
       </tr>
       <tr>
         <th scope="row"><a href="/margins">Margins</a></th>
-        <td>Calculate broker commissions, catch repeated loads and trace each payout back to a statement.</td>
+        <td>Calculate broker commissions, catch duplicate loads and trace each payout back to the original load.</td>
         <td><a href="/margins/pricing">{BANDS[0].monthly} a month</a><span>{BANDS[0].range} weekly payees. See the {PRICE.implementation} implementation fee and credit terms.</span></td>
       </tr>
     </tbody>

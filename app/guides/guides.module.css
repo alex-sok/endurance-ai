@@ -115,7 +115,7 @@ nav.directory {
 .sources { margin-top: 2rem; color: var(--ink) }
 .sources a { font-weight: 480 }
 .practice { scroll-margin-top: 4.5rem }
-.practice h2 { max-width: 28ch; margin: .7rem 0 1.25rem; text-wrap: balance }
+section.practice > h2 { max-width: 28ch; margin: .7rem 0 1.25rem; text-wrap: balance }
 .practice p:not(:first-child) { max-width: 72ch; line-height: 1.65; color: #bbbfc5 }
 .practice table { margin: 2.3rem 0 1.6rem }
 .practice :is(th,td) {
@@ -133,24 +133,16 @@ nav.directory {
 .practice thead th { font-size: .9rem; color: var(--muted); padding-block: .8rem }
 .practice td:first-of-type { color: #bbbfc5 }
 .practice :global(.btn) svg { flex: none }
-.guide header :global(.inline), .practice > :global(.inline), .intro :global(.inline) { margin-top: 1.35rem }
+.guide header :global(.inline), .practice > :global(.inline), .intro :global(.inline) {
+  display: inline-block;
+  margin-top: 1.35rem;
+}
+.practice > :global(.actions) { margin-top: 1.75rem }
 @media (max-width: 720px) {
   .practice :is(th,td) { font-size: .94rem; padding: 1rem .85rem 1rem 0 }
   .practice tr > :last-child { width: 45% }
   .practice table { margin-top: 1.8rem }
   .practice th:first-child { width: auto }
-  .practice :global(.btn) { font-size: .9rem; padding-inline: 1rem; min-width: 0; white-space: normal }
-}
-@media (max-width: 570px) {
-  .practice thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  .practice table, .practice tbody, .practice tr { display: block }
-  .practice tr { border-top: 1px solid var(--line); padding: 1.4rem 0 }
-  .practice tr:last-child { border-bottom: 1px solid var(--line) }
-  .practice tr > :is(th,td), .practice tr > :last-child { display: block; width: 100%; padding: 0; border: none }
-  .practice tbody th:first-child { font-size: 1.15rem }
-  .practice td { margin-top: .65rem }
-}
-@media (max-width: 720px) {
   .directory > a {
     grid-template-columns: 1fr auto;
     gap: .5rem 1.2rem;
@@ -162,6 +154,16 @@ nav.directory {
   .steps li { padding-left: 2rem }
   .record { margin-block: .75rem 1.4rem }
   .record dl > div, .record a { font-size: .88rem }
+  .practice :global(.btn) { font-size: .9rem; padding-inline: 1rem; min-width: 0; white-space: normal }
+}
+@media (max-width: 570px) {
+  .practice thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .practice table, .practice tbody, .practice tr { display: block }
+  .practice tr { border-top: 1px solid var(--line); padding: 1.4rem 0 }
+  .practice tr:last-child { border-bottom: 1px solid var(--line) }
+  .practice tr > :is(th,td), .practice tr > :last-child { display: block; width: 100%; padding: 0; border: none }
+  .practice tbody th:first-child { font-size: 1.15rem }
+  .practice td { margin-top: .65rem }
 }
 @media (prefers-reduced-motion: reduce) {
   .directory > a > svg, .sources svg { transition: none }

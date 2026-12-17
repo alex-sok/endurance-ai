@@ -153,13 +153,17 @@ for path, doc in pages.items():
 
 # Start at the homepage and follow real links in the HTML. The sitemap alone
 # cannot tell us if a user or a crawler has a route to each destination.
-visited = {"/"}
-for depth in range(1, 3):
-    destinations = {urlsplit(urljoin(origin + page, href)) for page in visited for href in pages[page].links}
-    visited.update(link.path for link in destinations if link.netloc == urlsplit(origin).netloc and link.path in pages)
-unreached = {urlsplit(url).path for url in priorities} - visited
+distance = {"/": 0}
+queue = ["/"]
+for page in queue:
+    for href in pages[page].links:
+        link = urlsplit(urljoin(origin + page, href))
+        if link.netloc == urlsplit(origin).netloc and link.path in pages and link.path not in distance:
+            distance[link.path] = distance[page] + 1
+            queue.append(link.path)
+assert not paths - distance.keys(), ("Check internal links for sitemap pages", paths - distance.keys())
+unreached = {url for url in priorities if distance[urlsplit(url).path] > 2}
 assert not unreached, ("Priority URLs more than two links from the homepage", unreached)
-assert paths == visited, ("Check internal links for sitemap pages", paths - visited)
 
 # Downloads must work without a login and contain working templates, not a
 # redirect or an HTML fallback at a file URL.

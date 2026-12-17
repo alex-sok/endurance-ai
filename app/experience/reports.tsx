@@ -21,7 +21,7 @@ export function MarginsReport(){
       <nav className="guide-index" aria-label="On this page"><div className="wrap"><a href="#ledger">The ledger</a>{CHAPTERS.map((ch,i)=><a key={ch.slug} href={'#'+ch.slug}>{['Deal terms','Exceptions','Statements'][i]}</a>)}</div></nav>
       <Ledger data={LEDGER}/>
       <section className="wrap chapter ledger" id="counting">
-        <div><h2>What counts as a duplicate payment?</h2>
+        <div><h2>How did we count duplicate loads?</h2>
           <a className="inline" href="#catches">Review the exceptions</a></div>
         <div className="ledger-text">
           <p>We reviewed one brokerage’s closed pay runs on August 24, 2026. A load can pay more than one broker. Counting each load once per earner produced 38,015 audit lines for 24,299 loads.</p>

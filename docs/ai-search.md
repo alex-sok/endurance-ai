@@ -11,13 +11,22 @@ node --test --test-force-exit scripts/search-referral.test.mjs scripts/website-l
 python3 scripts/check-seo.py https://test.endurancelabs.ai --preview
 ```
 
-The staging crawl requires a noindex header and production canonical URLs. It checks the sitemap, share images, page links with fragments, AI and search crawler rules, article sources, and the optional reading list at `/llms.txt`. The list uses canonical links so a staged guide becomes reachable there only once production serves its URL. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers eligibility and content quality.
+The staging crawl requires a noindex header and production canonical URLs. It checks the XML response, internal routes to all sitemap entries, both freight downloads, share images, page fragments, crawler rules, article sources and the optional reading list at `/llms.txt`. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers eligibility and content quality.
+
+The [inspection list](indexing-priorities.txt) orders production URLs for manual review. The test verifies each one appears in the sitemap and is accessible within two links of the homepage. New pages will resolve on the production host after release. Never submit a preview host or this checklist as a sitemap.
 
 ## On release
 
-1. Check the released build with `python3 scripts/check-seo.py https://endurancelabs.ai`. Keep the test domain excluded. Confirm the new public pages work before submitting the production sitemap.
-2. Use an existing verified property where available. For URL-prefix HTML verification the homepage accepts the public meta tag content in `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` at build time. Set these only in the intended environment. A Google domain property uses DNS verification.
-3. Check [Google’s Search generative AI setting](https://support.google.com/webmasters/answer/16908024) and inspect the freight landing page, guides and studies. Check [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) for citations and [Google’s AI report](https://support.google.com/webmasters/answer/16984139) for impressions and clicks when data is available.
+1. Check the released build with `python3 scripts/check-seo.py https://endurancelabs.ai`. Rerun the staging check above to confirm the test domain still sends noindex.
+2. Keep the existing DNS verification records. Use the verified [Google HTTPS property](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F) and [Bing property](https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fendurancelabs.ai%2F). Submit only `https://endurancelabs.ai/sitemap.xml` after the public check passes.
+3. Record the last read, status and discovered page count in each report. If Google reports a fetch failure, inspect the exact sitemap URL with a live test. Compare the time, response code, MIME type and bot label with production request logs. Check DNS, host availability, robots access and firewall events if the live test fails. Google retries failed fetches for a few days. A successful live test alone cannot confirm processing. Follow [Google’s sitemap diagnostics](https://support.google.com/webmasters/answer/7451001?hl=en) if the report remains unresolved.
+4. Inspect URLs in the order above. Check the canonical selected by Google when available. Request indexing for changed or unknown priority pages within the [available quota](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Keep the remaining URLs in the sitemap. Check [Google’s Search generative AI setting](https://support.google.com/webmasters/answer/16908024), [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) and [Google’s AI report](https://support.google.com/webmasters/answer/16984139) when data is available.
+
+## Updating the freight resources
+
+The two guides use the same [Excel workbook](../public/resources/freight-review.xlsx). Both sheets have separate fictional examples and 24 rows for user records. The [CSV](../public/resources/unbilled-loads-practice.csv) contains the four billing examples. Keep the examples in `app/guides/practice.tsx` consistent with the files. Check the previous pay runs manually before entering the history in the Commissions sheet. Its repeat check compares rows in the current entry block.
+
+Before replacing the workbook, verify that changing the receipt for 608 to Matched moves the amount under review from $2,400 to $2,600, clearing an adjustment leaves the calculation blank, entering zero restores it, and changing a broker on a shared load updates the duplicate check. Keep real customer records out of downloadable files.
 
 ## Measuring results
 
