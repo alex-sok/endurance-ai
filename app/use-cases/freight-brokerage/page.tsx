@@ -27,7 +27,7 @@ export default function FreightBrokeragePage() {
             </nav>
             <h1>AI for freight brokers</h1>
             <p className="lead">
-              Brain OS connects your transportation management system (TMS) with dispatch messages
+              Brain OS by Endurance AI Labs connects your transportation management system (TMS) with dispatch messages
               and delivery paperwork. Draft orders, find unbilled loads and see which charges
               still need a receipt.
             </p>
@@ -75,8 +75,9 @@ export default function FreightBrokeragePage() {
             <article>
               <h3>Draft an order from a load sheet</h3>
               <p>
-                Brain OS looks up the last order on that lane and applies the customer’s rules.
-                The dispatcher reviews differences in the draft before confirming the new order.
+                In one brokerage’s Microsoft Teams workflow, a dispatcher shares a load sheet.
+                Brain OS checks the previous trip in McLeod and applies the customer’s rules.
+                The dispatcher reviews the draft in Teams before confirming the order.
               </p>
               <GuideLink className="inline" href="/guides/mcleod-order-entry">See order approval in McLeod</GuideLink>
             </article>
@@ -120,6 +121,11 @@ export default function FreightBrokeragePage() {
           </div>
           <div className="ledger-text">
             <article>
+              <h3>What stops a draft from changing McLeod?</h3>
+              <p>The first request produces a preview. Brain OS is instructed to wait for the dispatcher’s approval. McLeod changes require a separate confirmation request. The tool checks for that request and cannot independently verify the human reply.</p>
+              <a className="inline" href="/brain-os/technical#guard">Check permissions by role</a>
+            </article>
+            <article>
               <h3>Do we need to change our TMS?</h3>
               <p>
                 Brain OS connects to the system you already use. Start by checking which records
@@ -147,7 +153,7 @@ export default function FreightBrokeragePage() {
           </div>
           <div className="actions">
             <a className="btn" href="/book">Book a Brain OS demo</a>
-            <a className="btn ghost" href="/pricing">Compare plans</a>
+            <a className="btn ghost" href="/pricing#compare">Compare products</a>
           </div>
         </section>
       </main>

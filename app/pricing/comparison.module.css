@@ -1,0 +1,45 @@
+section.compare {
+  max-width: 70rem;
+  margin-top: var(--section-space);
+  scroll-margin-top: 6rem;
+}
+.compare h2 {
+  margin: .65rem 0 2.4rem;
+  font-size: clamp(2rem,3.45vw,3.25rem);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.compare :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: 1.6rem 2.6rem 1.6rem 0;
+  vertical-align: top;
+  line-height: 1.55;
+  text-align: left;
+  font-weight: 400;
+  color: #c0c2c7;
+  text-wrap: pretty;
+}
+.compare thead th { color: var(--muted); padding-block: .85rem; font-size: .9rem }
+.compare tbody th { width: 20%; font-size: 1.3rem; letter-spacing: -.03em; line-height: 1.25 }
+.compare tr > :last-child { width: 38%; padding-right: 0 }
+.compare a {
+  color: var(--ink);
+  font-weight: 510;
+  text-decoration: underline;
+  text-decoration-color: #ffffff50;
+  text-underline-offset: .25em;
+}
+.compare a:is(:hover,:focus-visible) { text-decoration-color: currentColor }
+.compare td span { display: block; margin-top: .5rem; font-size: .93rem; color: var(--muted) }
+.compare h3 { margin-top: 2.7rem; font-size: 1.25rem; line-height: 1.4; letter-spacing: -.02em }
+.compare h3 + p { max-width: 68ch; line-height: 1.65; color: #c0c2c7; margin-top: .75rem }
+@media (max-width: 720px) {
+  .compare thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden }
+  .compare table, .compare tbody, .compare tr { display: block }
+  .compare tr { padding-block: 1.6rem; border-bottom: 1px solid var(--line) }
+  .compare tr:first-child { border-top: 1px solid var(--line) }
+  .compare tr > :is(th, td), .compare tr > :last-child { width: 100%; display: block; padding: 0; border: 0 }
+  .compare tr > td { margin-top: .85rem }
+  .compare h2 { margin-bottom: 1.65rem }
+}

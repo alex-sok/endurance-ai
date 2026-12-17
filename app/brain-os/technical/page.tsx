@@ -96,7 +96,12 @@ export default function TechnicalPage() {
                 ))}
               </tbody>
             </table>
-            <p className="bp-source">{TOOLS.notConnected} <GuideLink href="/guides/mcleod-order-entry">Follow an order through McLeod</GuideLink></p>
+            <p className="bp-source">{TOOLS.notConnected}</p>
+            <div className="bp-callout" id="teams-mcleod">
+              <h3 className="small-label">How does Microsoft Teams connect to McLeod?</h3>
+              <p>In the September 2026 deployment, Teams carries the request and the reply. Brain OS checks the sender’s role, then its McLeod connector retrieves the live order. A change starts with a preview. The connector writes only after a separate confirmation request.</p>
+              <GuideLink className="bp-quiet-link" href="/guides/mcleod-order-entry">Check a dispatcher’s access and approval steps</GuideLink>
+            </div>
             <div id="product-review" className="bp-product-detail">
               <div>
                 <p className="eyebrow">FROM RECORDS TO REVIEW</p>

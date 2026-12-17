@@ -183,10 +183,10 @@ export const TOPICS = {
 export const ACTIONS = {
   kicker: "04 · WHAT IT DID",
   title: ["One week of work,", "counted."],
-  lede: "Actions completed at people’s request in one week. Every one was a draft first and a yes second. Scheduled jobs are excluded, so this is only what people asked for.",
+  lede: "At one brokerage, five people created 94 orders with Brain OS from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided nine of those orders through Brain OS.",
   chart: {
     title: "Actions completed at people’s request, Monday 21 to Friday 25 September 2026",
-    note: "Counted from session logs, one per successful action, credited to the person whose question triggered it. The window closes at 11:09 Eastern on the Friday.",
+    note: "We counted one successful action per session log entry and credited it to the person who requested it. We excluded scheduled jobs. Friday ends at 11:09 a.m. Eastern.",
     rows: [
       { group: "System of record, 375 changes for 9 people", label: "Stop comments added", value: 116 },
       { group: "System of record, 375 changes for 9 people", label: "Orders created", value: 94, sub: "9 later voided through Brain OS" },

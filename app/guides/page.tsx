@@ -27,7 +27,8 @@ export default function Guides() {
       <main id="main">
         <div className="wrap directory-intro">
           <h1>Freight brokerage guides</h1>
-          <p className="lead">Follow an order through dispatch, billing and payday.</p>
+          <p className="lead">Follow an order through dispatch, billing and payday. Try the billing checklist and commission worksheet with sample loads.</p>
+          <a className="inline" href="/resources/freight-review.xlsx" download>Download both worksheets (Excel)</a>
         </div>
         <nav className={`wrap ${styles.directory}`} aria-label="Freight brokerage guides">
           {guides.map(guide => (
@@ -46,6 +47,7 @@ export default function Guides() {
           <div>
             <h2>Which product fits the job?</h2>
             <a href="/case-studies" className="inline">Read both case studies</a>
+            <p><a className="inline" href="/pricing#compare">Compare products and pricing</a></p>
           </div>
           <div className="ledger-text">
             <article>

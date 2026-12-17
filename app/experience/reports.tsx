@@ -13,13 +13,23 @@ export function MarginsReport(){
   return <Frame current="/case-studies">
     <main id="main">
       <section className="wrap guide-intro">
-        <div><p className="eyebrow">Case study · Commissions</p><h1>Margins in production</h1><p className="lead">Follow 20 closed weekly pay runs at one brokerage, from individual deal terms to the final statement.</p>
+        <div><p className="eyebrow">Case study · Commissions</p><h1>Margins in production</h1><p className="lead">One brokerage used Margins to price 24,299 loads across 20 closed weekly pay runs. It stopped 20 duplicate loads before payment, preventing about $5,491 in duplicate payouts.</p>
+          <p className="source-line">March 29 through August 16, 2026. <a className="inline" href="#counting">How we counted</a></p>
           <div className="actions"><a href="#ledger" className="btn">See the ledger</a><button className="inline" data-app="commissions">Try a sample</button></div></div>
         <div className="model depot" aria-hidden="true"/>
       </section>
       <nav className="guide-index" aria-label="On this page"><div className="wrap"><a href="#ledger">The ledger</a>{CHAPTERS.map((ch,i)=><a key={ch.slug} href={'#'+ch.slug}>{['Deal terms','Exceptions','Statements'][i]}</a>)}</div></nav>
       <Ledger data={LEDGER}/>
-      <p className="wrap report-closer">{LEDGER.closer} <a className="inline" href={LEDGER.demo.href}>{LEDGER.demo.label}</a></p>
+      <section className="wrap chapter ledger" id="counting">
+        <div><h2>What counts as a duplicate payment?</h2>
+          <a className="inline" href="#catches">Review the exceptions</a></div>
+        <div className="ledger-text">
+          <p>We reviewed one brokerage’s closed pay runs on August 24, 2026. A load can pay more than one broker. Counting each load once per earner produced 38,015 audit lines for 24,299 loads.</p>
+          <p>Margins checked each load against earlier files. The $5,491 covers only amounts that would have gone out twice. A revised bill with a different amount goes to a person for review. The 605 exceptions include other issues, such as an agent code with no matching broker.</p>
+          <p>To repeat the check, match the load, earner and rule in each statement to the last closed run that included that load. Keep the original payment and the correction on separate lines.</p>
+          <a className="inline" href={LEDGER.demo.href}>{LEDGER.demo.label}</a>
+        </div>
+      </section>
       {CHAPTERS.map(ch=><section key={ch.slug} id={ch.slug} className="wrap chapter ledger">
         <div><h2>{ch.title}</h2><p className="lead">{ch.statement}</p>
           {ch.demo && <a className="inline" href={ch.demo.href}>{ch.demo.label}</a>}

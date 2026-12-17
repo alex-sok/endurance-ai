@@ -1,6 +1,9 @@
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
+import { BRAIN_BANDS } from "@/components/landing/brain-pricing-content";
+import { BANDS, PRICE } from "@/components/margins/pricing-content";
+import styles from "./comparison.module.css";
 
 export const metadata = pageMetadata("/pricing");
 
@@ -34,7 +37,34 @@ return <Frame current="/pricing">
 </section>
 </div>
 <div className="plan-note wrap">No payment required to sign up. Onboarding is quoted separately. <a target="_blank" rel="noopener noreferrer" href="/book">Book a meeting with sales</a></div>
-<div className="plan-note wrap">Looking for knowledge base pricing? <a href="/brain/pricing">View Brain plans</a> · <a href="/margins/pricing">Margins pricing</a></div>
+<section className={`wrap ${styles.compare}`} id="compare" aria-labelledby="compare-title">
+  <p className="eyebrow">Compare products</p>
+  <h2 id="compare-title">Which Endurance product do I need?</h2>
+  <table aria-labelledby="compare-title">
+    <thead>
+      <tr><th scope="col">Product</th><th scope="col">What your team can do</th><th scope="col">Monthly pricing</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><a href="/brain">Brain</a></th>
+        <td>Find a customer’s written instructions and open the source document.</td>
+        <td><a href="/brain/pricing">{BRAIN_BANDS[0].monthly} a month</a><span>{BRAIN_BANDS[0].range} people. No setup fee.</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="/use-cases/freight-brokerage">Brain OS</a></th>
+        <td>Use those instructions to draft an order in McLeod or find delivery paperwork before billing.</td>
+        <td><a href="/book">Custom quote</a><span>Based on usage and integrations. Workflow apps and onboarding are separate.</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="/margins">Margins</a></th>
+        <td>Calculate broker commissions, catch repeated loads and trace each payout back to a statement.</td>
+        <td><a href="/margins/pricing">{BANDS[0].monthly} a month</a><span>{BANDS[0].range} weekly payees. See the {PRICE.implementation} implementation fee and credit terms.</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Does a Brain subscription include writing orders to my TMS?</h3>
+  <p>Brain answers questions with sources. Endurance quotes Brain OS workflows and the connection to your transportation management system separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
+</section>
 </main>
 </Frame>;
 }

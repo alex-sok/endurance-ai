@@ -17,14 +17,14 @@ return <Frame current="/case-studies">
       <div className="model truck" aria-hidden="true"/>
       <div><p className="eyebrow">Brain OS · Dispatch</p>
         <h2>A week in freight</h2>
-        <p>Five days, 94 orders created. Follow dispatchers from a question in Teams to a change in the load record.</p>
+        <p>Five people created 94 orders at one brokerage in September 2026. See which actions the team counted and why nine later voids matter.</p>
         <span>Read the study ↗</span></div>
     </a>
     <a href="/margins/proof">
       <div className="model depot" aria-hidden="true"/>
       <div><p className="eyebrow">Margins · Commissions</p>
         <h2>Twenty pay runs</h2>
-        <p>See how a brokerage applied different deal terms across 24,299 loads and traced each payout back to its source.</p>
+        <p>One brokerage priced 24,299 loads over 20 closed weekly runs. Margins caught 20 duplicate loads worth about $5,491 in potential double payments.</p>
         <span>Read the study ↗</span></div>
     </a>
   </nav>
@@ -40,6 +40,7 @@ return <Frame current="/case-studies">
     <p className="note">Figures from one deployment in 2026. *Through 11:09 a.m. Eastern on September 25. The team later voided 9 orders.</p>
     <div className="actions">
       <a className="btn" href="/brain-os/use-cases">Read the full case study</a>
+      <a className="inline" href="/brain-os/use-cases#order-counts">How to read the void counts</a>
       <button className="btn ghost" data-catalog="Logistics">Browse logistics apps</button>
       <button className="inline" data-demo="freight" data-page="loads">Try the logistics demo</button>
     </div>
@@ -49,6 +50,7 @@ return <Frame current="/case-studies">
       <p className="eyebrow">Margins</p><h2>From a closed load<span>to a commission.</span></h2>
       <p className="lead">Follow the payroll ledger from source records to a broker’s statement. The study documents one deployment and the adjustments behind each payout.</p>
       <a className="inline" href="/margins/proof">Read the Margins study</a>
+      <p><a className="inline" href="/margins/proof#counting">How the brokerage counted duplicates</a></p>
     </div>
     <div className="sample-desk"><article className="sample"><div className="sample-head"><span data-icon="calc"></span><strong>Commission review</strong><small>Sample data</small></div><div className="sample-content">
       <h3>$1,150 payable</h3>

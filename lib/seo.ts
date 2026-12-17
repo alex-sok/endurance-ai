@@ -58,21 +58,21 @@ export const publicPages = {
   },
   "/guides": {
     title: "Freight Brokerage Guides | Endurance AI Labs",
-    description: "Follow a load from order entry to billing and broker commissions. Compare sample records, check the decisions and read the evidence from working brokerages.",
+    description: "Follow a load from order entry to billing and broker commissions. Download a freight billing checklist and commission audit worksheet with sample records.",
   },
   "/guides/unbilled-loads": {
     title: "How to Find Delivered but Unbilled Loads | Endurance",
-    description: "Build a daily billing list from your TMS. Check proof of delivery, match lumper receipts and decide which freight charges are ready to invoice.",
+    description: "Find delivered loads with no bill date, check proof of delivery and match lumper receipts. Download a billing checklist with four sample loads.",
     type: "article",
   },
   "/guides/mcleod-order-entry": {
     title: "AI Order Entry in McLeod TMS | Brain OS by Endurance",
-    description: "See how dispatchers review a draft freight order against a load sheet and lane history before Brain OS writes the approved order to McLeod.",
+    description: "See how a dispatcher uses Microsoft Teams to review a Brain OS draft before it reaches McLeod. Check permissions, approvals and how to verify the saved order.",
     type: "article",
   },
   "/guides/freight-commission-audit": {
     title: "How to Audit Freight Broker Commissions | Margins by Endurance",
-    description: "Trace a broker’s split to a load, apply the correct deal terms and distinguish a duplicate from a corrected bill before approving a weekly pay run.",
+    description: "Download a commission audit template to check a broker’s split against a statement. See how to review adjustments, duplicate loads and corrected bills.",
     type: "article",
   },
   "/brain-os/use-cases": {
@@ -82,7 +82,7 @@ export const publicPages = {
   },
   "/pricing": {
     title: "Brain OS Pricing and Plans | Endurance AI Labs",
-    description: "Try a free demo or compare Business and Enterprise plans. See how usage, integrations and onboarding shape a Brain OS quote for your team.",
+    description: "Compare Brain OS quotes with Brain knowledge base and Margins commission pricing. See how team size, weekly payees and integrations affect cost.",
   },
   "/brain": {
     title: "Brain | AI Knowledge Base with Source Citations",

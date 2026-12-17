@@ -178,6 +178,11 @@ export default function UseCasesPage() {
                 <BarList rows={ACTIONS.chart.rows} />
               </ChartCard>
             </div>
+            <div className="bp-callout" id="order-counts">
+              <h3 className="small-label">Why does the chart show 13 voids?</h3>
+              <p>The chart counts all 13 void actions during the reporting window. Nine is the number of orders created that week that the team later voided through Brain OS. The logs shown here don’t establish why anyone voided an order or how often dispatch made a mistake.</p>
+              <a href="/brain-os/technical#limits" className="bp-quiet-link">Read the documented limits of order entry</a>
+            </div>
             <div className="bp-tiles is-proof is-two">
               {ACTIONS.proof.map(p => (
                 <div className="bp-tile" key={p.label}>

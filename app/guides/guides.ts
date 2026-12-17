@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     desk: "Dispatch",
     illustration: "truck",
     headline: "How does AI order entry work in McLeod?",
-    answer: "A dispatcher gives Brain OS a load sheet. Brain OS checks the last order on that lane in McLeod, applies the customer’s rules and shows a draft. The dispatcher reviews the differences before confirming the order.",
+    answer: "At one brokerage, a dispatcher sends a load sheet to Brain OS in Microsoft Teams. Brain OS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams before confirming the new order.",
     sample: {
       title: "Pickup appointment",
       rows: [
@@ -43,12 +43,13 @@ export const guides: Guide[] = [
       ["Verify the saved order", "After approval, open the new order in McLeod. Check its number, stops and times against the draft. If a connection drops during confirmation, look for the saved record before trying again."],
     ],
     question: "Can a draft change the TMS by itself?",
-    explanation: "No. In the McLeod deployment Endurance documents, the first request only prepares a preview. Brain OS is instructed to wait for the dispatcher’s approval. The software requires a separate confirmation request to save the change. The three specialist assistants have read-only access.",
+    explanation: "No. In this deployment, the first request produces a preview. Brain OS is instructed to wait for approval. The write tool requires a separate confirmation request to save the change. It can check for that request, but it cannot verify that a person typed the approval.",
     evidence: "At one brokerage, five people created 94 orders with Brain OS between September 21 and 11:09 a.m. Eastern on September 25, 2026. The team later voided nine. The published counts alone cannot tell us why those orders were voided.",
     sources: [
       ["McLeod integration and permissions", "/brain-os/technical#tools"],
       ["How confirmation works", "/brain-os/technical#guard"],
-      ["Dispatch activity and voids", "/brain-os/use-cases#actions"],
+      ["What the controls cover", "/brain-os/technical#limits"],
+      ["Dispatch activity and voids", "/brain-os/use-cases#order-counts"],
     ],
     pilot: "Test a familiar lane",
     invitation: "Choose a repeat lane, one changed appointment and one order already on file. Compare the drafts with dispatch’s decisions before enabling writes to your TMS.",
@@ -111,9 +112,10 @@ export const guides: Guide[] = [
     ],
     question: "Is a second bill a duplicate or a correction?",
     explanation: "Compare the original and revised charges, carrier cost and prior payout. Margins blocks duplicate loads before payment and sends a rebilled load with changed amounts for review. A correction should show the difference owed and the reason for it, while preserving the original statement.",
-    evidence: "One brokerage priced 24,299 loads across 20 closed weekly pay runs from March 29 through August 16, 2026. Its records show 20 duplicate loads stopped before payment. The $1,150 statement above is a worked example.",
+    evidence: "One brokerage used Margins to price 24,299 loads across 20 closed weekly pay runs from March 29 through August 16, 2026. It stopped 20 duplicate loads before payment, preventing about $5,491 in duplicate payouts. The $1,150 statement above is a worked example.",
     sources: [
-      ["Pay runs and counting method", "/margins/proof#ledger"],
+      ["Pay runs and source figures", "/margins/proof#ledger"],
+      ["How to count a shared load", "/margins/proof#counting"],
       ["Duplicate loads and exceptions", "/margins/proof#catches"],
       ["How the Margins pilot works", "/margins#pilot"],
     ],
