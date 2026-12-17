@@ -1,0 +1,208 @@
+// node --test --test-force-exit scripts/website-leads.test.mjs (Node 24)
+// Real request handlers and Supabase client, isolated HTTP fixtures. Nothing
+// can reach a real CRM, waitlist or calendar from these tests.
+import { registerHooks } from "node:module";
+import { randomUUID } from "node:crypto";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier.startsWith("@/lib/")) {
+      return { url: new URL("../" + specifier.slice(2) + ".ts", import.meta.url).href, shortCircuit: true };
+    }
+    if (specifier === "next/server") {
+      return { url: "data:text/javascript,export function after(){}", shortCircuit: true };
+    }
+    return next(specifier, context);
+  },
+});
+Object.assign(process.env, {
+  NODE_ENV: "production",
+  ENDURANCE_CRM_KEY: "fixture",
+  SUPABASE_SERVICE_ROLE_KEY: "fixture",
+  NEXT_PUBLIC_SUPABASE_URL: "https://website.invalid",
+});
+
+const reservations = new Map(),
+  accounts = new Map(),
+  contacts = new Map(),
+  notes = [],
+  waitlist = [];
+const replay = new Map(),
+  meetings = [];
+const slot = {
+  start: new Date(Date.now() + 86_400_000).toISOString(),
+  end: new Date(Date.now() + 88_200_000).toISOString(),
+};
+let offline = false;
+let conflict = false;
+
+function storage(method, { pathname, searchParams: q }, body) {
+  if (pathname.endsWith("/waitlist")) {
+    waitlist.push(body);
+    return new Response(null, { status: 201 });
+  }
+  assert.ok(pathname.endsWith("/site_leads"));
+  if (method === "POST") {
+    if (reservations.has(body.id)) return Response.json({ code: "23505" }, { status: 409 });
+    reservations.set(body.id, { ...body, created_at: new Date(reservations.size * 1000).toISOString() });
+    return new Response(null, { status: 201 });
+  }
+  if (method === "HEAD") {
+    const before = q.get("or").split("created_at.lt.")[1].split(",")[0];
+    const count = [...reservations.values()].filter(
+      (r) => r.created_at < before && q.get("type").includes(r.type),
+    ).length;
+    return new Response(null, { headers: { "Content-Range": "*/" + count } });
+  }
+  const row = reservations.get(q.get("id").slice(3));
+  if (method === "GET") return Response.json(row);
+  assert.equal(method, "PATCH");
+  if (q.get("type") !== "eq." + row.type) return Response.json([]);
+  Object.assign(row, body);
+  return Response.json([{ id: row.id }]);
+}
+
+function crm(tool, headers, body) {
+  assert.equal(headers.get("authorization"), "Bearer fixture");
+  if (offline) return new Response(null, { status: 503 });
+  const key = headers.get("idempotency-key");
+  assert.ok(key);
+  if (replay.has(key)) {
+    assert.deepEqual(replay.get(key).body, body);
+    return Response.json({ data: replay.get(key).data });
+  }
+  let data;
+  if (tool === "crm_create_account") {
+    const id = body.domain || body.name.toLowerCase();
+    const created = !accounts.has(id);
+    if (created) accounts.set(id, { ...body, accountId: randomUUID() });
+    data = { accountId: accounts.get(id).accountId, created };
+  } else if (tool === "crm_create_contact") {
+    if (!contacts.has(body.email)) contacts.set(body.email, { ...body, contactId: randomUUID() });
+    data = { contactId: contacts.get(body.email).contactId };
+  } else {
+    assert.equal(tool, "crm_add_note");
+    notes.push(body);
+    data = { noteId: randomUUID() };
+  }
+  replay.set(key, { body, data });
+  return Response.json({ data });
+}
+
+globalThis.fetch = async (input, init = {}) => {
+  const url = new URL(input.url || input);
+  const body = init.body ? JSON.parse(init.body) : null;
+  if (url.hostname === "website.invalid") return storage(init.method, url, body);
+  assert.equal(url.origin, "https://crm.endurancelabs.ai");
+  const headers = new Headers(init.headers);
+  if (url.pathname.startsWith("/api/v1/tools/")) return crm(url.pathname.split("/").at(-1), headers, body);
+  assert.equal(headers.has("authorization"), false);
+  assert.match(url.pathname, /^\/api\/book\/(alex|ramzy)/);
+  if (url.pathname.endsWith("/slots")) return Response.json({ slots: [slot], slotMinutes: 30 });
+  if (conflict) return new Response(null, { status: 409 });
+  meetings.push({ host: url.pathname.split("/").at(-1), ...body });
+  return Response.json({ ok: true, bookingId: randomUUID(), startsAt: slot.start, endsAt: slot.end });
+};
+
+const { POST: submit } = await import("../app/api/waitlist/route.ts");
+const { POST: schedule } = await import("../app/api/booking/route.ts");
+const { POST: advisor } = await import("../app/api/notify/route.ts");
+const { openTicket } = await import("../lib/website-leads.ts");
+const site = "test.endurancelabs.ai";
+function send(handler, body, origin = "https://" + site) {
+  return handler(
+    new Request("https://" + site + "/api", {
+      method: "POST",
+      headers: { origin, host: site, "Content-Type": "application/json", "x-real-ip": randomUUID() },
+      body: JSON.stringify(body),
+    }),
+  );
+}
+function lead(domain, extra = {}) {
+  return { name: "Jamie Jones", company: domain, email: "jamie@" + domain, source: "meeting", ...extra };
+}
+
+test("origin, field and type validation precede all writes", async () => {
+  assert.equal((await send(submit, lead("a.test"), "https://" + site + ".invalid")).status, 403);
+  assert.equal((await send(submit, lead("a.test", { email: "bad" }))).status, 400);
+  assert.equal((await send(advisor, { type: "web:alex" })).status, 400);
+  assert.equal((await send(submit, lead("a.test", { website: "trap" }))).status, 200);
+  assert.equal(reservations.size, 0);
+});
+test("alternate new companies, retain existing owners and dedupe repeated requests", async () => {
+  accounts.set("existing.test", { accountId: randomUUID(), on_behalf_of: "existing" });
+  const base = lead("a.test", {
+    title: "COO",
+    team: "11–50 people",
+    message: "Check invoices",
+    source: "brain-os-enterprise",
+  });
+  const first = await (await send(submit, base)).json();
+  assert.equal(first.host, "alex");
+  assert.equal(contacts.get(base.email).title, "COO");
+  assert.match(notes[0].body, /11–50 people[\s\S]+Check invoices/);
+  await send(submit, base);
+  assert.equal(notes.length, 1);
+  await send(submit, lead("existing.test"));
+  assert.equal(accounts.get("existing.test").on_behalf_of, "existing");
+  const second = await (await send(advisor, { type: "lead-capture", ...lead("b.test") })).json();
+  assert.equal(second.host, "ramzy");
+  assert.equal(accounts.get("b.test").on_behalf_of, "ramzy@endurancelabs.ai");
+  const colleague = await (
+    await send(submit, { ...base, company: "Another name", email: "pat@A.TEST" })
+  ).json();
+  assert.equal(colleague.host, "alex");
+  assert.equal(contacts.get("pat@a.test").accountId, contacts.get(base.email).accountId);
+  assert.equal(waitlist.length, 3);
+  assert.equal(meetings.length, 0);
+});
+test("parallel submissions are sticky and personal email domains never merge unrelated firms", async () => {
+  const inputs = ["C", "C", "D", "E", "F"].map((company, i) =>
+    lead("gmail.com", { company, email: "person" + i + "@gmail.com" }),
+  );
+  const routed = await Promise.all(inputs.map(async (input) => (await send(submit, input)).json()));
+  assert.deepEqual(
+    routed.map((row) => row.host),
+    ["alex", "alex", "ramzy", "alex", "ramzy"],
+  );
+  assert.equal(accounts.has("gmail.com"), false);
+});
+test("the scheduler uses a short-lived receipt, refreshes conflicts and ignores forged contact and host fields", async () => {
+  const leadData = lead("g.test");
+  const { ticket, host } = await (await send(submit, leadData)).json();
+  assert.equal(ticket.includes(leadData.email), false);
+  assert.equal((await send(schedule, { ticket: "!bad", action: "slots" })).status, 401);
+  const now = Date.now;
+  try {
+    Date.now = () => now() + 3_601_000;
+    assert.equal(openTicket(ticket), null);
+  } finally {
+    Date.now = now;
+  }
+  const result = await (await send(schedule, { ticket, action: "slots" })).json();
+  assert.deepEqual(result.slots, [slot]);
+  assert.equal(meetings.length, 0);
+  const confirm = { ticket, action: "confirm", start: slot.start, host: "fake", contactId: randomUUID() };
+  conflict = true;
+  assert.equal((await send(schedule, confirm)).status, 409);
+  conflict = false;
+  assert.equal((await send(schedule, confirm)).status, 200);
+  assert.deepEqual(meetings, [
+    {
+      host,
+      guestEmail: leadData.email,
+      guestName: leadData.name,
+      startsAt: slot.start,
+      contactId: contacts.get(leadData.email).contactId,
+    },
+  ]);
+});
+test("CRM errors never return a false confirmation, retry keeps the reservation", async () => {
+  offline = true;
+  const input = lead("h.test");
+  assert.equal((await send(submit, input)).status, 503);
+  offline = false;
+  assert.equal((await (await send(submit, input)).json()).host, "ramzy");
+});

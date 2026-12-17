@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import { Frame } from "@/app/experience/frame";
 import { GraceChat } from "../artfield/grace-chat";
 import { Harbor } from "./harbor";
@@ -26,7 +25,6 @@ export default function Home() {
             <h2 id="mission-title">Give people time back.</h2>
             <p className="lead">An hour spent chasing a receipt is an hour of someone’s life. We sit with the people doing the work to find those lost hours.</p>
             <div className="actions">
-              <button className="quiet film-trigger" data-film=""><svg aria-hidden="true" width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3.6c0-1 .9-1.5 1.8-1l10.1 6.3c.8.5.8 1.7 0 2.2L6.8 17.4c-.9.5-1.8 0-1.8-1Z"/></svg>Watch film</button>
               <a className="inline" href="/about">Meet Endurance</a>
             </div>
           </div>
@@ -35,17 +33,11 @@ export default function Home() {
           <h2 id="contact-title">Try Brain OS with your team.</h2>
           <div className="actions">
             <button className="btn" data-signup="">Get early access</button>
-            <a className="btn ghost" href="https://calendar.notion.so/meet/alexsok/endurance-intro" target="_blank" rel="noreferrer">Book a meeting</a>
+            <a className="btn ghost" href="/book" target="_blank" rel="noreferrer">Book a meeting</a>
             <GraceChat/>
           </div>
         </section>
       </main>
-      <dialog id="film" aria-label="The Endurance film">
-        <button aria-label="Close film" data-dismiss="" className="close"><span data-icon="close"></span></button>
-        <video controls playsInline preload="none" aria-label="A desert becomes a working city with homes, factories and solar fields." src="/desert-to-city.mp4"></video>
-        <img className="film-night" src="/assets/twilight.webp" loading="lazy" width="1659" height="948" alt="The city lights come on at dusk."/>
-        <button type="button" className="btn replay-film">Replay film</button>
-      </dialog>
     </Frame>
   );
 }

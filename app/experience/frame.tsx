@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { PageMotion } from "./page-motion";
+import { ContactDialog } from "./contact-form";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 
 const primary = [
@@ -35,7 +36,7 @@ const pageStyles: Record<string, string[]> = {
 
 export function Frame({ current, children }: { current: string; children: ReactNode }) {
   return <PageMotion>
-    {["brand", "store", "sales", "landing", "records", "experience", ...(pageStyles[current] ?? []), ...(current === "/" ? [] : ["page-motion"])].map(sheet =>
+    {["brand", "store", "sales", "landing", "records", "experience", "contact", ...(pageStyles[current] ?? []), ...(current === "/" ? [] : ["page-motion"])].map(sheet =>
       <link rel="stylesheet" key={sheet} href={`/assets/${sheet}.css`} precedence="endurance" />)}
     <a className="skip" href="#main">Skip to content</a>
     <header className="masthead">
@@ -86,6 +87,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
       <button className="close modal-close" aria-label="Close dialog" data-close=""><span data-icon="close"/></button>
       <div id="modal-content"/>
     </dialog>
+    <ContactDialog/>
     <Script src="/assets/landing.js" type="module" strategy="afterInteractive" />
   </PageMotion>;
 }

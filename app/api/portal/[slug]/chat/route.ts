@@ -43,7 +43,7 @@ ${retrievedContext || "No documents have been synced yet."}
 ## Endurance AI Labs
 Company leadership includes Alex Sok (CEO) and Sid Bhambhani (CTO).
 Contact: hello@endurancelabs.ai
-Book a call: [Schedule a briefing](https://calendar.notion.so/meet/alexsok/endurance-intro)`;
+Book a call: [Schedule a briefing](/book)`;
 }
 
 

@@ -319,9 +319,3 @@ body:has(.endurance-site){margin:0;background:#090a0b;color:#f4f5f6;font-family:
 .endurance-site .lp-plan .p-rule {stroke:var(--line)}
 .endurance-site .lp-plan .p-solid {fill:#dddee2}
 @media(max-width:760px){.study-pair {grid-template-columns:1fr}.study-pair .model {max-width:12rem}}
-
-#film .film-night {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity 1.65s ease}
-#film.at-dusk .film-night {opacity:1}
-#film .replay-film {display:none;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);z-index:1}
-#film.at-dusk .replay-film {display:inline-flex}
-@media(prefers-reduced-motion:reduce){#film .film-night {transition:none}}

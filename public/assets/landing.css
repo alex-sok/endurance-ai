@@ -351,9 +351,7 @@ dialog {
 dialog::backdrop {background:#020204bf;backdrop-filter:blur(5px)}
 .close {display:grid;place-items:center;flex:none;width:2.38rem;height:2.38rem;border-radius:50%;background:#252629;color:var(--ink)}
 .close:hover {background:#323338}
-#film {width:min(72rem,95vw);overflow:hidden;background:#000}
-#film video {width:100%;max-height:85dvh;aspect-ratio:16/9}
-#film .close,.modal-close {position:absolute;top:.95rem;right:1rem;z-index:1}
+.modal-close {position:absolute;top:.95rem;right:1rem;z-index:1}
 #modal:has(.sales-info) {width:min(31rem,calc(100% - 1.5rem));border:none;border-radius:1.15rem;background:var(--page)}
 #modal .sales-info {padding:2rem}
 #modal .sales-info .eyebrow {font-size:.75rem;letter-spacing:.12em;gap:.45rem;padding-right:2rem}

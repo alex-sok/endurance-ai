@@ -2,7 +2,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { MobileNavigation } from './mobile-navigation';
 
-export const callUrl = 'https://calendar.notion.so/meet/alexsok/endurance-intro';
+export const callUrl = '/book';
 
 type SitePage = 'home' | 'about' | 'use-cases' | 'technical' | 'values';
 type ChromeProps = { about?: boolean; current?: SitePage };

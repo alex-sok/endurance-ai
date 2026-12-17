@@ -28,7 +28,7 @@ return <Frame current="/pricing">
 <ul><li>Multi-team rollout planning</li><li>Integration and security review</li><li>Custom onboarding scope</li></ul>
 </section>
 </div>
-<div className="plan-note wrap">No payment required to sign up. Onboarding is quoted separately. <a target="_blank" rel="noopener noreferrer" href="https://calendar.notion.so/meet/alexsok/endurance-intro">Book a meeting with sales</a></div>
+<div className="plan-note wrap">No payment required to sign up. Onboarding is quoted separately. <a target="_blank" rel="noopener noreferrer" href="/book">Book a meeting with sales</a></div>
 <div className="plan-note wrap">Looking for knowledge base pricing? <a href="/brain/pricing">View Brain plans</a> · <a href="/margins/pricing">Margins pricing</a></div>
 </main>
 </Frame>;

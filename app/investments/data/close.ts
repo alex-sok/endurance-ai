@@ -11,7 +11,7 @@ export const closeContent = {
 };
 
 export const closeCTAs = {
-  callUrl: "https://calendar.notion.so/meet/alexsok/endurance-intro",
+  callUrl: "/book",
   callLabel: "Book a call with Alex",
   deckUrl: null as string | null,
   deckLabel: "Download the deck",

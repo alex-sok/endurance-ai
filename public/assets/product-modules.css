@@ -30,7 +30,10 @@
   padding-inline:var(--pm-inset); margin:0 0 var(--pm-chapter); font-size:clamp(1.8rem, 2.55vw, 2.32rem);
   line-height:1.21; font-weight:510; letter-spacing:-.041em; text-wrap:pretty;
 }
-.pm-width h2 span {display:block; color:#8f919a}
+.pm-width h2 span {
+  display:block; margin-top:.45rem; color:#a1a3ab;
+  font-size:clamp(1.06rem,1.52vw,1.35rem); font-weight:420; letter-spacing:-.023em; line-height:1.4;
+}
 .pm-width h3 {font-size:1rem; line-height:1.5; font-weight:480; letter-spacing:-.018em; color:#e5e6ea}
 .pm-width svg:not(.pm-parts,.pm-graph) {width:1.08rem; height:1.08rem; flex-shrink:0; stroke-width:1.6}
 .pm-width button:focus-visible, .pm-width a:focus-visible {outline-offset:3px}

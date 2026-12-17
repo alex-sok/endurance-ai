@@ -181,7 +181,7 @@ export function ProposalDocument({
         <div className="mission-next">
           <p>{p.nextStep}</p>
           <a
-            href="https://calendar.notion.so/meet/alexsok/endurance-intro"
+            href="/book"
             target="_blank"
             rel="noreferrer"
           >

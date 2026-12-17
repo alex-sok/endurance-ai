@@ -22,29 +22,6 @@ document.addEventListener('focusin', event => {
   if (opened && !opened.contains(event.target)) opened.open = false;
 });
 
-const film = document.querySelector('#film');
-if (film) {
-  const video = film.querySelector('video');
-  document.querySelector('[data-film]').addEventListener('click', () => {
-    film.showModal();
-    film.classList.remove('at-dusk');
-    video.currentTime = 0;
-    video.play().catch(() => { /* Playback controls remain available. */ });
-  });
-  const replay = film.querySelector('.replay-film');
-  video.addEventListener('ended', () => {
-    const night = film.querySelector('.film-night');
-    if (night.naturalWidth) film.classList.add('at-dusk');
-  });
-  replay.addEventListener('click', () => {
-    film.classList.remove('at-dusk');
-    video.focus();
-    video.currentTime = 0;
-    video.play().catch(() => {});
-  });
-  film.addEventListener('close', () => video.pause());
-}
-
 const catalog = document.querySelector('#catalog');
 const viewport = catalog.querySelector('.catalog-view');
 let store;
@@ -70,11 +47,9 @@ document.addEventListener('click', event => {
     location.assign('/demos/freight.html#app-store?industry=' + encodeURIComponent(trigger.dataset.catalog || 'All apps'));
   });
 });
-for (const dialog of [film,catalog]) {
-  dialog?.addEventListener('click', event => {
-    if (event.target === dialog || event.target.closest('[data-dismiss]')) dialog.close();
-  });
-}
+catalog.addEventListener('click', event => {
+  if (event.target === catalog || event.target.closest('[data-dismiss]')) catalog.close();
+});
 
 // Each selector operates on its own set of panels. Links can open a
 // particular industry directly, including closed details in the directory.

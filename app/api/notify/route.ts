@@ -1,13 +1,13 @@
+import { after } from "next/server";
+import { z } from "zod";
+import { leadSchema, recordLead, sameSite } from "@/lib/website-leads";
 import OpenAI from "openai";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED_ORIGINS = [
-  "https://endurancelabs.ai",
-  "https://www.endurancelabs.ai",
-];
+export const maxDuration = 50;
 
 function sanitize(value: unknown, maxLen = 500): string {
   return String(value ?? "")
@@ -177,90 +177,54 @@ function buildSlackMessage(payload: NotifyPayload, score: ScoreResult) {
   return { blocks };
 }
 
-// ── Lightfield CRM ────────────────────────────────────────────────────────────
-async function pushToLightfield(payload: NotifyPayload): Promise<void> {
-  const apiKey = process.env.LIGHTFIELD_API_KEY;
-  if (!apiKey) return; // silently skip if not configured
+const notification = z.object({
+  type: z.enum(["lead-capture", "mission-intake", "talk-to-team"]),
+  messages: z.array(z.object({
+    role: z.enum(["assistant","user"]), content: z.string().max(24_000),
+  })).max(150).optional().default([]),
+});
 
-  // Only push when we have an email address
-  const email   = "email"   in payload ? payload.email?.trim()   : "";
-  const name    = "name"    in payload ? payload.name?.trim()    : "";
-  const company = "company" in payload ? payload.company?.trim() : "";
-  if (!email) return;
+export async function POST(request: Request) {
+  if (!sameSite(request)) return new Response(null, {status:403});
+  if (!rateLimit("notify:" + getIP(request), 8, 60_000)) return new Response(null,{status:429});
+  if (!request.headers.get("content-type")?.includes("application/json")) return new Response(null,{status:415});
+  const raw = await request.json().catch(() => null);
+  if (raw?.website) return Response.json({ok:true});
+  const checked = notification.safeParse(raw);
+  if (!checked.success) return new Response(null,{status:400});
+  const {type, messages} = checked.data;
+  if (type === "talk-to-team") {
+    after(() => notifyTeam({type,messages}));
+    return Response.json({ok:true});
+  }
 
-  // Split name into first / last best-effort
-  const parts     = name.split(" ").filter(Boolean);
-  const firstName = parts[0] ?? "";
-  const lastName  = parts.slice(1).join(" ") || undefined;
-
-  // Build contact fields
-  const fields: Record<string, unknown> = {
-    $email: [email],
-    $name:  { firstName, ...(lastName ? { lastName } : {}) },
-  };
-
-  // Build $notes — company + lead context (Lightfield has no standalone company field)
-  const noteLines: string[] = [`Source: endurancelabs.ai chat (${payload.type})`];
-  if (company)                                   noteLines.push(`Company: ${company}`);
-  if ("mission"  in payload && payload.mission)  noteLines.push(`Mission: ${payload.mission}`);
-  if ("obstacle" in payload && payload.obstacle) noteLines.push(`Obstacle: ${payload.obstacle}`);
-  if ("stakes"   in payload && payload.stakes)   noteLines.push(`Stakes: ${payload.stakes}`);
-  fields.$notes = noteLines.join("\n");
-
-  const res = await fetch("https://api.lightfield.app/v1/contacts", {
-    method: "POST",
-    headers: {
-      "Content-Type":     "application/json",
-      "Authorization":    `Bearer ${apiKey}`,
-      "Lightfield-Version": "2026-03-01",
-    },
-    body: JSON.stringify({ fields }),
+  const mission = type === "mission-intake";
+  const lead = leadSchema.safeParse({
+    ...raw, source:"advisor",
+    message:mission ? [raw.mission, raw.obstacle, raw.stakes, raw.internalChallenges]
+      .filter(v => typeof v === "string").join("\n").slice(0,1000) : raw.message,
   });
+  if (!lead.success) return new Response(null, {status:400});
+  const {name,email,company} = lead.data;
+  const info = {name:sanitize(name),email:sanitize(email,254),company:sanitize(company),messages};
+  const payload: NotifyPayload = mission ? {
+    ...info,type,mission:sanitize(raw.mission),obstacle:sanitize(raw.obstacle),
+    stakes:sanitize(raw.stakes),internalChallenges:sanitize(raw.internalChallenges),
+  } : {...info,type};
 
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    console.error(`[lightfield] ${res.status}: ${body}`);
+  try {
+    const meeting = await recordLead(lead.data);
+    after(() => notifyTeam(payload));
+    return Response.json({ok:true,...meeting},{headers:{"Cache-Control":"private, no-store"}});
+  } catch {
+    console.error("[notify] CRM submission incomplete");
+    return new Response(null,{status:503});
   }
 }
 
-// ── Handler ───────────────────────────────────────────────────────────────────
-export async function POST(request: Request) {
-  // ── Rate limiting ──────────────────────────────────────────────────────────
-  const ip = getIP(request);
-  if (!rateLimit(ip, 10, 60_000)) {
-    return new Response("Too many requests", { status: 429 });
-  }
-
-  // ── Origin check (production only) ────────────────────────────────────────
-  if (process.env.NODE_ENV === "production") {
-    const origin = request.headers.get("origin") ?? request.headers.get("referer") ?? "";
-    if (!ALLOWED_ORIGINS.some((o) => origin.startsWith(o))) {
-      return new Response("Forbidden", { status: 403 });
-    }
-  }
-
-  let payload: NotifyPayload;
-  try {
-    const raw = await request.json();
-    // Sanitize all user-supplied string fields
-    if (raw.name)               raw.name               = sanitize(raw.name);
-    if (raw.email)              raw.email              = sanitize(raw.email, 254);
-    if (raw.company)            raw.company            = sanitize(raw.company);
-    if (raw.mission)            raw.mission            = sanitize(raw.mission);
-    if (raw.obstacle)           raw.obstacle           = sanitize(raw.obstacle);
-    if (raw.stakes)             raw.stakes             = sanitize(raw.stakes);
-    if (raw.internalChallenges) raw.internalChallenges = sanitize(raw.internalChallenges);
-    payload = raw as NotifyPayload;
-  } catch {
-    return new Response("Invalid JSON", { status: 400 });
-  }
-
+// Keep the advisor's team notifications independent of scheduling.
+async function notifyTeam(payload: NotifyPayload) {
   const webhookUrl = process.env.SLACK_WEBHOOK_URL;
-  if (!webhookUrl) {
-    console.error("[notify] SLACK_WEBHOOK_URL is not set");
-    return new Response("ok", { status: 200 });
-  }
-
   const context =
     payload.type === "mission-intake"
       ? `Prospect completed the full mission intake. Name: ${payload.name || "unknown"}. Company: ${payload.company || "unknown"}. Mission: ${payload.mission}`
@@ -277,50 +241,32 @@ export async function POST(request: Request) {
     timeout,
   ]);
 
-  const slackRes = await fetch(webhookUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(buildSlackMessage(payload, score)),
-  }).catch((err) => {
-    console.error("[notify] Slack fetch failed:", err);
-    return null;
-  });
-
-  if (slackRes && !slackRes.ok) {
-    const body = await slackRes.text().catch(() => "");
-    console.error(`[notify] Slack returned ${slackRes.status}: ${body}`);
+  if (webhookUrl) {
+    try {
+      const res = await fetch(webhookUrl, {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(buildSlackMessage(payload, score)), signal:AbortSignal.timeout(5000),
+      });
+      if (!res.ok) console.error("[notify] Slack returned", res.status);
+    } catch {
+      console.error("[notify] Slack unavailable");
+    }
   }
 
-  // ── Persist + CRM (run in parallel, neither blocks the response) ─────────
-  await Promise.allSettled([
-    // Supabase — source of truth, never lose a lead
-    (async () => {
-      try {
-        const supabase = await createClient(true);
-        const row: Record<string, unknown> = {
-          type:  payload.type,
-          score: score.score || null,
-          score_reasoning: score.reasoning || null,
-        };
-        if ("name"               in payload) row.name                = payload.name;
-        if ("email"              in payload) row.email               = payload.email;
-        if ("company"            in payload) row.company             = payload.company;
-        if ("mission"            in payload) row.mission             = payload.mission;
-        if ("obstacle"           in payload) row.obstacle            = payload.obstacle;
-        if ("stakes"             in payload) row.stakes              = payload.stakes;
-        if ("internalChallenges" in payload) row.internal_challenges = payload.internalChallenges;
-        const { error: dbError } = await supabase.from("site_leads").insert(row);
-        if (dbError) console.error("[notify] DB insert failed:", dbError.message);
-      } catch (err) {
-        console.error("[notify] DB write threw:", err);
-      }
-    })(),
-
-    // Lightfield CRM — silently skipped if LIGHTFIELD_API_KEY not set
-    pushToLightfield(payload).catch((err) =>
-      console.error("[lightfield] push threw:", err)
-    ),
-  ]);
-
-  return new Response("ok", { status: 200 });
+  try {
+    const db = await createClient(true);
+    const {error} = await db.from("site_leads").insert({
+      type:payload.type, score:score.score || null, score_reasoning:score.reasoning || null,
+      ...(payload.type === "talk-to-team" ? {} : {
+        name:payload.name, email:payload.email, company:payload.company,
+      }),
+      ...(payload.type === "mission-intake" && {
+        mission:payload.mission, obstacle:payload.obstacle,
+        stakes:payload.stakes, internal_challenges:payload.internalChallenges,
+      }),
+    });
+    if (error) console.error("[notify] DB insert failed", error.code);
+  } catch {
+    console.error("[notify] DB insert unavailable");
+  }
 }
