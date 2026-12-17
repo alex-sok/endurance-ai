@@ -1,10 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <title>Endurance AI Labs</title>
-  <style>
-    /* No field behind the mark, so the ring reads at full size in the tab.
-       Night on light chrome, Snow on dark. */
-    circle { stroke: #161412; }
-    @media (prefers-color-scheme: dark) { circle { stroke: #f6f4ef; } }
-  </style>
-  <circle cx="32" cy="32" r="26" fill="none" stroke-width="12" stroke-dasharray="10.4 3.2136" stroke-dashoffset="5.2" transform="rotate(-90 32 32)"></circle>
+  <title>Endurance</title>
+  <defs>
+    <linearGradient id="charcoal" x2=".32" y2="1">
+      <stop stop-color="#302e2b"/>
+      <stop offset="1" stop-color="#11100f"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#charcoal)"/>
+  <path fill="#fffaf2" fill-rule="evenodd" d="
+    M17.2 39.8
+    C31.4 41 49.4 35 49.4 22.6
+    C49.4 14.4 42.8 9 33.7 9
+    C19.4 9 8.8 22.6 8.8 36.5
+    C8.8 48.7 16.9 55 29.3 55
+    C42.6 55 51.7 49.7 55.1 39.8
+    A4 4 0 0 0 47.5 37.2
+    C45.3 43.7 39.4 47 29.3 47
+    C22.4 47 18.3 44.6 17.2 39.8Z
+    M17.3 31.8
+    C19.1 23.9 25.7 17 33.7 17
+    C38.6 17 41.4 19.2 41.4 22.6
+    C41.4 28.2 28.6 32.8 17.3 31.8Z"/>
 </svg>
