@@ -11,5 +11,5 @@ export async function POST(request: Request) {
   const input = await readConversation(request);
   if (!input.success) return new Response(null,{status:400});
   // Conversations are transient. Only an explicit inquiry writes to the CRM.
-  return advisorResponse(request,input.data.messages,SYSTEM_PROMPT,"grok-4.20-reasoning");
+  return advisorResponse(request,input.data.messages,SYSTEM_PROMPT,"grok-4.20-reasoning","public");
 }

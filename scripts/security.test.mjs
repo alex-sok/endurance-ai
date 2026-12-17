@@ -103,14 +103,14 @@ test("advisor validates messages, hides upstream failures and propagates cancell
   assert.ok((await readConversation(post({messages}))).success);
   try {
     globalThis.fetch=async()=>new Response("private provider response",{status:500});
-    const answer=await advisorResponse(post({}),messages,"system","fixture");
+    const answer=await advisorResponse(post({}),messages,"system","fixture","public");
     assert.doesNotMatch(await answer.text(),/private provider/);
     let upstream;
     globalThis.fetch=async(_,init)=>{
       upstream=init.signal;
       return new Promise((_,reject)=>upstream.addEventListener("abort",()=>reject(new Error())));
     };
-    const pending=await advisorResponse(post({}),messages,"system","fixture");
+    const pending=await advisorResponse(post({}),messages,"system","fixture","public");
     await pending.body.cancel();
     assert.ok(upstream.aborted);
   } finally {globalThis.fetch=offline;}
@@ -219,4 +219,32 @@ test("attachment ingestion skips external links and enforces size limits",async(
     assert.equal(await parseFileFromUrl("https://file.notion.so/report.txt","report.txt"),null);
     assert.equal(count,1);
   } finally {globalThis.fetch=offline;}
+});
+
+test("a hosted preview with missing staging bindings cannot use production credentials or local quotas",async()=>{
+  const {spawnSync} = await import("node:child_process");
+  const run = spawnSync(process.execPath,["--input-type=module","-e",`
+    import {registerHooks} from "node:module";
+    import assert from "node:assert/strict";
+    registerHooks({ resolve(id,ctx,next){
+      if(id.startsWith("@/lib/")) return {url:new URL("./"+id.slice(2)+".ts",import.meta.url).href,shortCircuit:true};
+      if(id==="next/server")return {url:"data:text/javascript,export const NextResponse=Response",shortCircuit:true};
+      return next(id,ctx);
+    }});
+    globalThis.fetch=()=>{throw new Error("Network disabled");};
+    const {hasPortalStore}=await import("@/lib/supabase/server");
+    const {consume}=await import("@/lib/security-store");
+    const {gateKey}=await import("@/lib/gates");
+    const {advisorResponse}=await import("@/lib/advisor");
+    assert.equal(hasPortalStore(),false);
+    assert.equal(gateKey("logistics"),undefined);
+    await assert.rejects(consume("test",1,100));
+    const answer=await advisorResponse(new Request("https://example.invalid"),[],"fixture","fixture","portal");
+    assert.equal(answer.status,503);
+  `],{cwd:new URL("../",import.meta.url),encoding:"utf8",timeout:15000,env:{
+    VERCEL_ENV:"preview",VERCEL_TARGET_ENV:"staging",
+    XAI_API_KEY:"fixture",LOGISTICS_PASSWORD:"fixture",
+    SUPABASE_SERVICE_ROLE_KEY:"fixture",NEXT_PUBLIC_SUPABASE_URL:"https://example.invalid",
+  }});
+  assert.equal(run.status,0,run.stderr);
 });

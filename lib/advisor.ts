@@ -16,13 +16,14 @@ const input = z.object({
 export async function readConversation(request: Request) {
   return input.safeParse(await readJson(request,65_536).catch(() => null));
 }
-export async function advisorResponse(request: Request, messages:Conversation, instructions:string, model:string) {
+export async function advisorResponse(request: Request, messages:Conversation, instructions:string, model:string, audience:"public"|"portal") {
   // Vercel's short-lived deployment identity keeps the production xAI key off staging.
-  const gateway = nonProduction && !process.env.STAGING_XAI_API_KEY;
+  const gateway = audience === "public" && nonProduction &&
+    process.env.VERCEL_TARGET_ENV === "staging" && !process.env.STAGING_XAI_API_KEY;
   const key = gateway ? await getVercelOidcToken().catch(() => undefined) :
     nonProduction ? process.env.STAGING_XAI_API_KEY : process.env.XAI_API_KEY;
   const endpoint = gateway ? "https://ai-gateway.vercel.sh/v1/chat/completions" : "https://api.x.ai/v1/responses";
-  if (gateway) model = "spacexai/grok-4.20-reasoning";
+  if (gateway) model = "openai/gpt-4.1-mini";
   if (!key) return new Response("The advisor is unavailable. Please use the booking form.",{status:503,headers:privateHeaders});
   if (!await rateLimit("ai:daily",nonProduction ? 80 : 500,86_400_000)) return new Response(null,{status:429});
   const stop = new AbortController();

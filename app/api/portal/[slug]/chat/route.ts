@@ -110,5 +110,5 @@ export async function POST(
     retrievedContext
   );
 
-  return advisorResponse(request,messages,systemPrompt,"grok-3");
+  return advisorResponse(request,messages,systemPrompt,"grok-3","portal");
 }

@@ -548,11 +548,11 @@
   }
   .pm-home :is(h2,.pm-specs li)[data-arrival="waiting"] {translate:0 5px}
   .pm-home [data-arrival="waiting"] :is(
-    h2 span,.pm-checklist li,.pm-conversation>div,.pm-attachment,
+    .pm-checklist li,.pm-conversation>div,.pm-attachment,
     .pm-ask,.pm-answer h3,.pm-answer h3+p,.pm-sources,.pm-link,
     .pm-payout dl>div,.pm-meter p:last-child,.pm-shortage
   ) {opacity:.18; translate:0 5px}
-  .pm-home h2[data-arrival="waiting"] span {opacity:.95}
+  .pm-home h2[data-arrival="waiting"] span {opacity:.95; translate:0 5px}
   .pm-home [data-arrival="shown"] :is(
     h2 span,.pm-checklist li,.pm-conversation>div,.pm-attachment,
     .pm-ask,.pm-answer h3,.pm-answer h3+p,.pm-sources,.pm-link,

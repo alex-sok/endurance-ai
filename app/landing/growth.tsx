@@ -66,13 +66,13 @@ function ClockUnit({ value, previous, unit }: { value: number; previous?: number
   return (
     <span className="pm-clock-unit" data-length={digits.length}>
       {/* The old top folds away, then the new bottom falls over the old bottom. */}
-      <span className="pm-flap" key={digits} data-flip={flip} aria-hidden="true">
+      <span className="pm-flap" key={digits} data-flip={flip}>
         <span>{digits}</span>
         {flip && <>
-          <span className="pm-old-top" data-size={from.length} data-digits={from}/>
-          <span className="pm-old-bottom" data-size={from.length} data-digits={from}/>
+          <span className="pm-old-top" data-size={from.length} aria-hidden="true" data-digits={from}/>
+          <span className="pm-old-bottom" data-size={from.length} aria-hidden="true" data-digits={from}/>
         </>}
-        <span data-digits={digits}/>
+        <span aria-hidden="true" data-digits={digits}/>
       </span>
       <span className="pm-unit-label">{unit}</span>
     </span>
@@ -115,8 +115,7 @@ export function Growth() {
         </div>
         <figure className="pm-weekly">
           <button type="button" className="pm-clock" aria-haspopup="dialog" aria-controls="savings-dialog"
-            onClick={openCalculator} title="Open time savings calculator"
-            aria-label={`Time back each week ${String(shownHours).padStart(2, "0")} Hours ${String(shownMinutes).padStart(2, "0")} Minutes. Open time savings calculator`}>
+            onClick={openCalculator} title="Open time savings calculator">
             <span className="pm-clock-title">Time back each week</span>
             <span className="pm-clock-face">
               <ClockUnit value={shownHours} previous={clock.previous?.h} unit="Hours"/>
