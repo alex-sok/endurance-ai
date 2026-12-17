@@ -3,13 +3,14 @@ import { GraceChat } from "../artfield/grace-chat";
 import { Harbor } from "./harbor";
 import { LoadReview } from "./load-review";
 import { Growth } from "./growth";
-import { Enterprise, LastMile } from "./product-modules";
+import { Enterprise, IndustryDemos, LastMile } from "./product-modules";
 
 export default function Home() {
   return (
     <Frame current="/">
       <main id="main" className="pm-home">
         <Harbor/>
+        <IndustryDemos/>
         <LoadReview/>
         <LastMile/>
         <Growth/>

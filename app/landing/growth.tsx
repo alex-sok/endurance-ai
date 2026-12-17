@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type MouseEvent } from "react";
-import { Calculator, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Calculator, RotateCcw, X } from "lucide-react";
 import { WORKING_DAYS, WORKING_WEEKS, weeklyTaskHours } from "../brain-os/use-cases/time-savings";
 
 const defaults = { people: 10, tasks: 3, minutes: 5, rate: 40 };
@@ -15,6 +15,31 @@ function estimate({ people, tasks, minutes }: typeof defaults) {
     people, daily: tasks * minutes, annual: weekly * WORKING_WEEKS,
     h: Math.floor(totalMinutes / 60), m: totalMinutes % 60,
   };
+}
+
+function timeBack({ h, m }: ReturnType<typeof estimate>) {
+  if (!h) return `${m} extra minutes`;
+  if (m % 15 === 0) {
+    const value = h + m / 60;
+    return value === 1 ? "one extra hour" : `${value.toLocaleString("en-US")} extra hours`;
+  }
+  return `${hours.format(h)} extra ${h === 1 ? "hour" : "hours"} and ${m} minutes`;
+}
+
+function Walkthrough({ savings, inDialog = false }: { savings: ReturnType<typeof estimate>; inDialog?: boolean }) {
+  return (
+    <div className="pm-walkthrough">
+      <p>{savings.h || savings.m
+        ? <>What would your team do with <strong>{timeBack(savings)}</strong> a week?</>
+        : "Which tasks take up the most time each week?"}</p>
+      <p>Let’s find the workflows that could give you that time back.</p>
+      <a className={inDialog ? "btn" : "inline"} href="/book" onClick={event => {
+        if (inDialog && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+          event.currentTarget.closest("dialog")?.close();
+        }
+      }}>Book a walkthrough <ArrowRight aria-hidden="true"/></a>
+    </div>
+  );
 }
 
 function Slider({ label, value, min, max, step = 1, display, onChange }: {
@@ -100,7 +125,7 @@ export function Growth() {
             </span>
           </button>
           <figcaption>
-            {daily === 0 ? "Try changing the time saved per task to see how much time your team could get back." : <>
+            {clock.previous ? <Walkthrough savings={clock.current}/> : <>
               What if <strong>{people === 1 ? "one person" : `${people} people`}</strong> {people > 1 && "each "}saved{" "}
               <strong>{daily} {daily === 1 ? "minute" : "minutes"} a day</strong> on data entry, reports and follow-ups?
             </>}
@@ -129,6 +154,7 @@ export function Growth() {
               <p>Estimates assume {WORKING_DAYS} workdays a week and {WORKING_WEEKS} working weeks a year.</p>
               <button type="button" onClick={() => setInputs(defaults)}><RotateCcw aria-hidden="true"/>Reset</button>
             </footer>
+            <Walkthrough savings={preview} inDialog/>
           </div>
         </dialog>
       </div>

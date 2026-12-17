@@ -51,7 +51,8 @@ export function Frame({ current, children }: { current: string; children: ReactN
           </details>
           <NavLinks links={primary} current={current}/>
         </nav>
-        <button className="btn nav-cta" data-signup="">Get started</button>
+        {current === "/" ? <a className="btn nav-cta" href="/book">Book a walkthrough</a> :
+          <button className="btn nav-cta" data-signup="">Get started</button>}
         <details className="compact-nav nav-dropdown">
           <summary aria-label="Navigation menu"><span/><span/></summary>
           <nav className="nav-panel" aria-label="Mobile"><NavLinks links={[...primary,...product]} current={current}/></nav>

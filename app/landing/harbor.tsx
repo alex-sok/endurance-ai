@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
-import { Pause, Play, Plus } from "lucide-react";
+import { ArrowRight, Pause, Play, Plus } from "lucide-react";
 
 // Attachment points in the original 1774 × 887 port artwork. The trolley
 // stays on the beam while the four lines wind in at their own angles.
@@ -126,7 +126,12 @@ export function Harbor() {
     <section className="hero" aria-labelledby="headline">
       <div className="hero-caption wrap">
         <h1 id="headline">Brain OS</h1>
-        <p>The AI operating system for the physical world.</p>
+        <p className="tagline">The AI operating system for the physical world.</p>
+        <p>Connect your existing tools to check invoices, flag missing paperwork and draft orders for review.</p>
+        <div className="hero-demo">
+          <a className="btn" href="/demos">Try a demo <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
+          <small>No account needed</small>
+        </div>
         <button type="button" className="port-motion" onClick={() => setPaused(!paused)}
           aria-label={paused ? "Play crane animation" : "Pause crane animation"}>
           {paused ? <Play size={14} fill="currentColor"/> : <Pause size={14} fill="currentColor"/>}
@@ -138,8 +143,8 @@ export function Harbor() {
           <img src={asset("/assets/port.webp")} width="1774" height="887" fetchPriority="high" alt="A crane lifts a single orange container from a ship at the quay."/>
         </picture>
         <Rigging/>
-        <a className="load" href="#how-it-works" aria-label="Inspect load 608 in a sample billing review">
-          <span className="identify">Load 608<Plus size={14} strokeWidth={1.3} aria-hidden="true"/></span>
+        <a className="load" href="#how-it-works" aria-label="Ready to bill? Inspect load 608 in a sample billing review">
+          <span className="identify">Ready to bill?<Plus size={14} strokeWidth={1.3} aria-hidden="true"/></span>
           <span className="thread" aria-hidden="true"/>
         </a>
       </div>

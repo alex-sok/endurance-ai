@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import {
-  ArrowUpRight, Building2, Calculator, Check, Database, FileSearch, KeyRound,
+  ArrowRight, ArrowUpRight, Building2, Calculator, Check, Database, FileSearch, KeyRound,
   MessagesSquare, ShieldCheck, UserRoundCheck,
 } from "lucide-react";
 
@@ -86,6 +86,21 @@ const examples = [
   ["dealer", "operations", "Dealerships"],
 ];
 
+export function IndustryDemos() {
+  return (
+    <section className="pm-demos" id="demos" aria-labelledby="demos-title">
+      <div className="pm-width">
+        <h2 id="demos-title">See Brain OS in your industry.</h2>
+        {examples.map(([id, page, label]) =>
+          <button type="button" data-demo={id} data-page={page} key={id}>
+            {label}<ArrowUpRight aria-hidden="true"/>
+          </button>)}
+        <a href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></a>
+      </div>
+    </section>
+  );
+}
+
 export function LastMile() {
   return (
     <section className="pm-section" id="work" aria-labelledby="work-title">
@@ -104,13 +119,6 @@ export function LastMile() {
           <button data-catalog="" className="inline">Browse all 168 workflows</button>
           <a className="inline" href="/use-cases">Explore nine industries</a>
           <a className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</a>
-        </div>
-      </div>
-      <div className="pm-demos" id="demos">
-        <div className="pm-width">
-          <h3>Try a workspace</h3>
-          {examples.map(([id, page, label]) =>
-            <button data-demo={id} data-page={page} key={id}>{label}<ArrowUpRight aria-hidden="true"/></button>)}
         </div>
       </div>
     </section>
