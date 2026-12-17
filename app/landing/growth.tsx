@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type MouseEvent } from "react";
 import { Calculator, RotateCcw, X } from "lucide-react";
 import { WORKING_DAYS, WORKING_WEEKS, weeklyTaskHours } from "../brain-os/use-cases/time-savings";
 
@@ -28,11 +28,11 @@ function Slider({ label, value, min, max, step = 1, display, onChange }: {
 function ClockUnit({ value, unit }: { value: number; unit: string }) {
   const digits = String(value).padStart(2, "0");
   return (
-    <div className="pm-clock-unit" data-length={digits.length}>
+    <span className="pm-clock-unit" data-length={digits.length}>
       {/* The two halves turn separately. The clock has a single accessible description. */}
-      <div className="pm-flap"><span>{digits}</span><span>{digits}</span></div>
-      <div className="pm-unit-label">{unit}</div>
-    </div>
+      <span className="pm-flap"><span>{digits}</span><span>{digits}</span></span>
+      <span className="pm-unit-label">{unit}</span>
+    </span>
   );
 }
 
@@ -51,27 +51,33 @@ export function Growth() {
   const update = (key: keyof typeof defaults) => (value: number) =>
     setInputs(previous => ({ ...previous, [key]: value }));
 
+  function openCalculator(event: MouseEvent<HTMLButtonElement>) {
+    trigger.current = event.currentTarget;
+    dialog.current?.showModal();
+  }
+
   return (
     <section className="pm-section pm-growth" id="growth" aria-labelledby="growth-title">
       <div className="pm-width">
         <div className="story">
           <h2 id="growth-title">Get more done, faster.</h2>
           <p className="lead">Scale revenue and growth without increasing admin and ops budgets.</p>
-          <button type="button" className="quiet pm-estimate" ref={trigger} aria-haspopup="dialog" aria-controls="savings-dialog"
-            onClick={() => dialog.current?.showModal()}>
+          <button type="button" className="quiet pm-estimate" aria-haspopup="dialog" aria-controls="savings-dialog"
+            onClick={openCalculator}>
             <Calculator aria-hidden="true"/>Estimate time savings
           </button>
         </div>
         <figure className="pm-weekly">
-          <div className="pm-clock" role="img"
-            aria-label={`Estimated time saved per week, ${h} ${h === 1 ? "hour" : "hours"} and ${m} minutes`}>
-            <div className="pm-clock-title">Time back each week</div>
-            <div className="pm-clock-face">
+          <button type="button" className="pm-clock" aria-haspopup="dialog" aria-controls="savings-dialog"
+            onClick={openCalculator} title="Open time savings calculator"
+            aria-label={`Time back each week, ${h} ${h === 1 ? "hour" : "hours"} and ${m} minutes. Open time savings calculator`}>
+            <span className="pm-clock-title">Time back each week</span>
+            <span className="pm-clock-face">
               <ClockUnit value={h} unit="Hours"/>
-              <div className="pm-clock-dots"/>
+              <span className="pm-clock-dots"/>
               <ClockUnit value={m} unit="Minutes"/>
-            </div>
-          </div>
+            </span>
+          </button>
           <figcaption>
             {daily === 0 ? "Try changing the time saved per task to see how much time your team could get back." : <>
               What if <strong>{people === 1 ? "one person" : `${people} people`}</strong> {people > 1 && "each "}saved{" "}

@@ -202,12 +202,17 @@
 /* Scale the clock housing and the type on its split flaps together. */
 .pm-weekly {container-type:inline-size; width:min(100%,28rem); margin-inline:auto; text-align:center}
 .pm-clock {
+  display:block; width:100%; text-align:center; transition:filter .16s ease;
   position:relative; font-size:1cqw; padding:3.8em 4.6em 3.6em; border-radius:6em;
   background:linear-gradient(158deg,#414244,#26272a 35%,#18191b 80%,#212225);
   box-shadow:inset 0 .22em .15em #ffffff61, inset 0 -.38em .46em #000b,
     inset .26em 0 .28em #ffffff1e,inset -.22em 0 .34em #ffffff0e,
     0 .5em .12em #141516,0 .85em .17em #000,0 3em 4em #0009;
 }
+@media (hover:hover) {.pm-clock:hover {filter:brightness(1.13)}}
+.pm-weekly .pm-clock:focus-visible {outline-offset:2.5cqw}
+.pm-clock:active {filter:brightness(.94)}
+.pm-clock-title,.pm-unit-label,.pm-flap {display:block}
 .pm-clock::before,.pm-clock::after {
   content:""; position:absolute; left:10%; bottom:-1.85em; width:10%; height:1.4em;
   border-radius:0 0 .65em .65em; background:linear-gradient(90deg,#101011,#393a3c 20%,#171819 66%,#080808);
@@ -246,8 +251,8 @@
 }
 .pm-clock-unit[data-length="3"] {flex:1.4}
 .pm-clock-unit[data-length="4"] {flex:1.85}
-.pm-clock-unit[data-length="3"] span,.pm-clock-unit[data-length="3"] ~ .pm-clock-unit span {font-size:24em}
-.pm-clock-unit[data-length="4"] span,.pm-clock-unit[data-length="4"] ~ .pm-clock-unit span {font-size:20.5em}
+.pm-clock-face:has([data-length="3"]) .pm-flap span {font-size:24em}
+.pm-clock-face:has([data-length="4"]) .pm-flap span {font-size:20.5em}
 .pm-unit-label {margin-top:1.3em; font-size:max(.66rem,2.65em); color:#b8b9bc}
 .pm-clock-dots {display:grid; align-content:center; gap:4.7em; height:28em}
 .pm-clock-dots::before,.pm-clock-dots::after {
