@@ -520,13 +520,16 @@
   .pm-weekly[data-arrival="waiting"] .pm-flap span {color:transparent; text-shadow:none}
   .pm-weekly[data-arrival="shown"] .pm-flap span:first-child::after {
     content:""; position:absolute; inset:0; background:inherit; border-radius:inherit; box-shadow:inherit;
-    animation:pm-flip-away .22s ease-in var(--beat,120ms) both;
+    visibility:hidden; animation:pm-flip-away .22s ease-in var(--beat,120ms) backwards;
   }
   .pm-weekly[data-arrival="shown"] .pm-flap span:last-child {
     animation:pm-flip-down .32s ease-out calc(var(--beat,120ms) + 220ms) backwards;
   }
   .pm-clock-unit:last-child {--beat:265ms}
-  @keyframes pm-flip-away {to {transform:perspective(3em) rotateX(-90deg)}}
+  @keyframes pm-flip-away {
+    from {visibility:visible}
+    to {transform:perspective(3em) rotateX(-90deg)}
+  }
   @keyframes pm-flip-down {
     from {transform:perspective(3em) rotateX(90deg)}
     72% {transform:perspective(3em) rotateX(-4deg)}
