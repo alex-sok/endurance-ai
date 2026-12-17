@@ -103,6 +103,7 @@ export function LastMile() {
         <div className="pm-explore">
           <button data-catalog="" className="inline">Browse all 168 workflows</button>
           <a className="inline" href="/use-cases">Explore nine industries</a>
+          <a className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</a>
         </div>
       </div>
       <div className="pm-demos" id="demos">

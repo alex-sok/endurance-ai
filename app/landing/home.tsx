@@ -17,7 +17,7 @@ export default function Home() {
         <aside className="pm-study" aria-label="Customer story">
           <div className="pm-width">
             <h3>Inside a freight brokerage</h3>
-            <p>In a single week, 35 people at one logistics company asked Brain OS questions about their work.</p>
+            <p>One customer reported that planning a truckload from a packing list took 30 seconds with Brain OS, down from two hours by hand.</p>
             <a className="inline" href="/brain-os/use-cases">Read the case study</a>
           </div>
         </aside>

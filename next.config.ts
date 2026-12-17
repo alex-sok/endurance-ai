@@ -76,13 +76,20 @@ const nextConfig: NextConfig = {
           ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
           : securityHeaders,
       },
+      // Keep the demo directory discoverable, but keep fictional workspaces
+      // and their duplicate HTML entry points out of search results.
+      ...["/demos/:path+", "/brain/demo", "/brain/console", "/brain/reel", "/margins/app/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
+      {
+        source: "/logistics/new",
+        headers: [{ key: "Link", value: '<https://endurancelabs.ai/logistics/new/>; rel="canonical"' }],
+      },
     ];
   },
   async rewrites() {
     return [
-      ...Object.entries(legacyPages).map(([page, destination]) => ({
-        source: `/${page}.html`, destination,
-      })),
       // Keep the previous image URL working for clients with cached share metadata.
       { source: "/opengraph-image", destination: "/opengraph-image.jpg" },
       // Serve the 1100 Group landing page (hosted on GitHub Pages) at endurancelabs.ai/1100
@@ -125,8 +132,7 @@ const nextConfig: NextConfig = {
       { source: "/margins/:path+", destination: "https://payline-commissions-demo-sigma.vercel.app/margins/:path+" },
       // Endurance Logistics marketing site (GitHub Pages) at endurancelabs.ai/logistics/new
       // via a reverse-proxy rewrite, same pattern as /1100 and /remi. Public — proxy.ts
-      // exempts /logistics/new from the /logistics investor-page gate. The page hops
-      // /logistics/new -> /logistics/new/ client-side so its relative assets resolve.
+      // exempts /logistics/new from the /logistics investor-page gate.
       { source: "/logistics/new", destination: "https://endurance-ai-labs.github.io/endurance-logistics/index.html" },
       { source: "/logistics/new/:path*", destination: "https://endurance-ai-labs.github.io/endurance-logistics/:path*" },
       // Whitmore Vance LLP — law firm operating-system demo (GitHub Pages) at
@@ -191,6 +197,9 @@ const nextConfig: NextConfig = {
   // under a subpath proxy. Lowercase variants included for typed URLs.
   async redirects() {
     return [
+      ...Object.entries(legacyPages).map(([page, destination]) => ({
+        source: `/${page}.html`, destination, permanent: true,
+      })),
       // Artfield is now the homepage. Exact paths leave its image assets intact.
       { source: "/artfield", destination: "/", permanent: true },
       { source: "/artfield/", destination: "/", permanent: true },

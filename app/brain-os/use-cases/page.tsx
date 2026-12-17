@@ -1,5 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
-import type { Metadata } from 'next';
 import { BrainPageHero } from '../page-hero';
 import { ContextImage, ProductImage } from '../product-image';
 import { BarList, ChartCard, ColumnChart, PairedColumnChart, RatioBar, StepsStrip, TimelineChart } from '../charts';
@@ -7,23 +7,10 @@ import { Heading } from '../heading';
 import { ImpactCalculator } from './calculator';
 import { RoleTabs } from './roles';
 import {
-  ACTIONS, ADOPTION, BEFORE_AFTER, CALC, CLOSE, FIT, HEADLINE, HERO, REVENUE, ROLES, ROLLOUT, TOPICS, USE_CASES_META,
+  ACTIONS, ADOPTION, BEFORE_AFTER, CALC, CLOSE, FIT, HEADLINE, HERO, REVENUE, ROLES, ROLLOUT, TOPICS,
 } from './content';
 
-export const metadata: Metadata = {
-  title: USE_CASES_META.title,
-  description: USE_CASES_META.description,
-  alternates: { canonical: USE_CASES_META.canonical },
-  openGraph: {
-    title: USE_CASES_META.title,
-    description: USE_CASES_META.description,
-    url: USE_CASES_META.canonical,
-    siteName: 'Endurance AI Labs',
-    type: 'website',
-    locale: 'en_US',
-  },
-  twitter: { card: 'summary_large_image', title: USE_CASES_META.title, description: USE_CASES_META.description },
-};
+export const metadata = pageMetadata("/brain-os/use-cases");
 
 export default function UseCasesPage() {
   const weekdayRows = ADOPTION.weekdays.labels.map((d, i) => [d, ADOPTION.weekdays.lastWeek[i], ADOPTION.weekdays.thisWeek[i]]);
@@ -206,7 +193,7 @@ export default function UseCasesPage() {
           <div className="wrap">
             <Heading kicker={CALC.kicker} title={CALC.title} lede={CALC.lede} id="calc-title" />
             <div id="impact-tool"><ImpactCalculator /></div>
-            <p className="bp-calc-foot">{CALC.foot}</p>
+            <p className="bp-calc-foot">{CALC.foot} <a className="bp-quiet-link" href="/pricing">Compare Brain OS plans</a></p>
           </div>
         </section>
 

@@ -60,9 +60,14 @@ export async function proxy(req: NextRequest) {
   // /logistics/new — public Endurance Logistics marketing site, proxied to
   // GitHub Pages via next.config.ts rewrites. Deliberately ungated; the
   // gated investor pitch stays at /logistics.
-  if (pathname === "/logistics/new" || pathname.startsWith("/logistics/new/")) {
-    return NextResponse.next();
+  // Match the exact path here. A config redirect also matches the slashed
+  // destination and loops. The marketplace needs the slash for relative assets.
+  if (pathname === "/logistics/new") {
+    const url = new URL(req.url);
+    url.pathname = "/logistics/new/";
+    return NextResponse.redirect(url, 308);
   }
+  if (pathname.startsWith("/logistics/new/")) return NextResponse.next();
 
   const gate = GATES.find((g) => pathname.startsWith(g.routePrefix));
   if (!gate) return NextResponse.next();

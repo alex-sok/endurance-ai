@@ -1,2 +1,2 @@
-import { redirect } from "next/navigation";
-export default function Page() { redirect("/brain-os/technical"); }
+import { permanentRedirect } from "next/navigation";
+export default function Page() { permanentRedirect("/brain-os/technical"); }

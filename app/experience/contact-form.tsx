@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, X } from "lucide-react";
 import { Booking, type Meeting } from "./booking";
+import { rememberSearchEntry, searchEntry } from "@/lib/search-referral";
 
 const modes = {
   "brain-os-business": ["Brain OS", "Get early access", "Request access"],
@@ -38,6 +39,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
           source,
           workflow,
           page: location.pathname,
+          searchEntry: searchEntry(),
           ...(source === "advisor" ? { type: "lead-capture", messages } : {}),
         }),
       });
@@ -160,6 +162,7 @@ export function ContactDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [context, setContext] = useState<Context>();
   useEffect(() => {
+    rememberSearchEntry();
     function open(event: MouseEvent) {
       if (
         event.defaultPrevented ||

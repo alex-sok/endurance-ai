@@ -17,13 +17,6 @@ export const BANDS = [
   { range: "276 and up", monthly: "Quoted", annual: "Quoted" },
 ];
 
-export const PRICING_META = {
-  title: "Pricing — Margins",
-  description:
-    "One monthly number, set from your own pay runs and fixed for the year. Implementation credited back in full. The pilot is free.",
-  canonical: "https://endurancelabs.ai/margins/pricing",
-};
-
 export const PRICING_HERO = {
   kicker: "Margins · Pricing",
   h1: "One number a month,",

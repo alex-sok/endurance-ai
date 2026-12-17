@@ -7,6 +7,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   title: TITLE,
+  robots: { index: false, follow: false },
   description: DESCRIPTION,
   alternates: {
     canonical: "https://endurancelabs.ai/system",

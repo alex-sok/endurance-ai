@@ -55,6 +55,7 @@ const DESCRIPTION =
   "Endurance Logistics is the first end-to-end AI-native freight network. Investor brief: the problem, the product, the traction, the ask.";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },

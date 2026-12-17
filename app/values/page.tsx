@@ -1,18 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
-import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import { callUrl } from "../landing/site-chrome";
 
-const siteUrl = 'https://endurancelabs.ai';
-const description = 'Three values, said plainly: always learning, be of service, finish the job.';
-
-export const metadata: Metadata = {
-  title: 'Core values | Endurance AI Labs',
-  description,
-  alternates: { canonical: `${siteUrl}/values` },
-  openGraph: { title: 'Core values | Endurance AI Labs', description, url: `${siteUrl}/values`, type: 'website' },
-  twitter: { card: 'summary_large_image', title: 'Core values | Endurance AI Labs', description },
-};
+export const metadata = pageMetadata("/values");
 
 /* The three values, in the About page's editorial frame: one section per
    value, heading on the left, the reasoning and the practice on the right. */

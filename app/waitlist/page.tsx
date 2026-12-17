@@ -4,7 +4,8 @@ import { WaitlistForm } from "./WaitlistForm";
 
 
 export const metadata: Metadata = {
-  title: "Early Access — Endurance AI Labs",
+  title: "Multiplayer Developer Tool Early Access | Endurance AI Labs",
+  alternates: { canonical: "/waitlist" },
   description:
     "Join the early-access waitlist for the Multiplayer Developer Tool, a shared environment where operators and engineers build software together.",
 };

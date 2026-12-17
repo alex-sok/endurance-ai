@@ -1,20 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { MarginsReport } from "@/app/experience/reports";
-import { PROOF_META } from "@/components/margins/proof-content";
 
-export const metadata: Metadata = {
-  title: PROOF_META.title,
-  description: PROOF_META.description,
-  alternates: {
-    canonical: PROOF_META.canonical,
-  },
-  openGraph: {
-    title: PROOF_META.title,
-    description: PROOF_META.description,
-    url: PROOF_META.canonical,
-    type: "article",
-  },
-};
+export const metadata = pageMetadata("/margins/proof");
 
 export default function MarginsProofPage() {
   return <MarginsReport />;

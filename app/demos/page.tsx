@@ -1,7 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import { Frame, EndSection } from "../experience/frame";
 import { Maximize2 } from "lucide-react";
 
-export const metadata = {title:"Interactive demos — Endurance AI Labs", description:"Try Brain OS with fictional freight, construction, real estate and dealership records.",alternates:{canonical:"https://endurancelabs.ai/demos"}};
+export const metadata = pageMetadata("/demos");
+
 const desks = [
   {name:"Logistics", key:"freight", model:"truck", company:"Logistics Brokerage", file:"freight.html", task:"loads", title:"Follow a load.", copy:"Trace a shipment from dispatch to delivery. Open the load record to check its stops and paperwork.", app:"billing", label:"Shipper billing"},
   {name:"Construction", key:"construction", model:"excavator", company:"Canyon Ridge", file:"construction/index.html", task:"wip", title:"Reconcile a job.", copy:"Review the work in progress schedule. Compare earned revenue, remaining costs, and billing for each project.", app:"cn-wip-close", label:"WIP schedules"},

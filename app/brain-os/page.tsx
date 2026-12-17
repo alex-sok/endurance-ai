@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BrainOSConsole } from "@/components/landing/BrainOSConsole";
 import { Frame, EndSection } from "../experience/frame";
 import { industries } from "@/app/landing/industries";
 const industryExamples = industries.filter(({ id }) => id === "auto-dealerships" || id === "architecture-firms" || id === "golf-courses");
 
-export const metadata: Metadata = {
-  title: "Brain OS — Endurance AI Labs",
-  description:
-    "Explore Brain OS workflows and specialized products for golf courses, auto dealerships, architecture firms, and more.",
-};
+export const metadata = pageMetadata("/brain-os");
 
 export default function BrainOSPage() {
   return <Frame current="/brain-os">

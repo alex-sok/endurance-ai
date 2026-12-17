@@ -1,7 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import { Frame } from "../experience/frame";
 import { ContactForm } from "../experience/contact-form";
 
-export const metadata = { title: "Book a meeting — Endurance AI Labs" };
+export const metadata = pageMetadata("/book");
 
 export default async function Book({ searchParams }: { searchParams: Promise<{ workflow?: string }> }) {
   const { workflow } = await searchParams;

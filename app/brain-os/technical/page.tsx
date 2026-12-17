@@ -1,6 +1,6 @@
+import { pageMetadata } from "@/lib/seo";
 import { RequestTrace } from "./trace";
 import { Frame } from "@/app/experience/frame";
-import type { Metadata } from 'next';
 import { ChartColumn, Clock, Eye, FileText, Inbox, Receipt } from 'lucide-react';
 import { BrainPageHero } from '../page-hero';
 import { ContextImage } from '../product-image';
@@ -8,22 +8,9 @@ import { RateVarianceMockup } from '@/app/landing/rate-variance-mockup';
 import { BarList, CadenceChart, ChartCard, IntegrationMap } from '../charts';
 import { Heading } from '../heading';
 import { Architecture, DeployDiagram, PageAnatomy, TierMatrix, WritePath } from './diagrams';
-import { BRAIN, CLOSE, DESKS, GUARD, HERO, JOBS, NOT, RUNS, SHAPE, TECH_META, TOOLS, TRAVELS } from './content';
+import { BRAIN, CLOSE, DESKS, GUARD, HERO, JOBS, NOT, RUNS, SHAPE, TOOLS, TRAVELS } from './content';
 
-export const metadata: Metadata = {
-  title: TECH_META.title,
-  description: TECH_META.description,
-  alternates: { canonical: TECH_META.canonical },
-  openGraph: {
-    title: TECH_META.title,
-    description: TECH_META.description,
-    url: TECH_META.canonical,
-    siteName: 'Endurance AI Labs',
-    type: 'website',
-    locale: 'en_US',
-  },
-  twitter: { card: 'summary_large_image', title: TECH_META.title, description: TECH_META.description },
-};
+export const metadata = pageMetadata("/brain-os/technical");
 
 const jobIcons = { eye: Eye, clock: Clock, file: FileText, inbox: Inbox, receipt: Receipt, chart: ChartColumn } as const;
 

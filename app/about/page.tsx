@@ -1,23 +1,12 @@
 import { Frame } from "@/app/experience/frame";
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { CALENDLY_URL as callUrl, CONTACT_EMAIL } from '@/lib/conversation-flows';
+import { alexLinkedIn, companyLinkedIn as linkedIn, organization, StructuredData } from "@/app/structured-data";
+import { pageMetadata, publicPages, SITE_URL as companyUrl } from "@/lib/seo";
 
-const siteUrl = 'https://endurancelabs.ai';
-const companyUrl = 'https://endurancelabs.ai';
-const linkedIn = 'https://www.linkedin.com/company/endurance-ai-labs';
-const alexLinkedIn = 'https://www.linkedin.com/in/alexsok';
 const proofUrl = '/margins/proof';
-const description = 'Meet Endurance AI Labs: the San Francisco AI research and engineering company behind Brain OS. Our work, people, approach, and company facts.';
-const companyDescription = 'Endurance AI Labs connects knowledge and automates work for teams in construction, manufacturing, logistics, energy, auto dealerships, architecture firms, and golf courses.';
 
-export const metadata: Metadata = {
-  title: 'About us | Endurance AI Labs',
-  description,
-  alternates: { canonical: `${siteUrl}/about` },
-  openGraph: { title: 'About us | Endurance AI Labs', description, url: `${siteUrl}/about`, type: 'website' },
-  twitter: { card: 'summary_large_image', title: 'About us | Endurance AI Labs', description },
-};
+export const metadata = pageMetadata("/about");
 
 const people = [
   { name: 'Alex Sok', role: 'Co-founder & CEO', bio: 'Alex is a three-time founder and angel investor with AI experience at Tetration and Cisco. He also held product leadership roles at Prospera.', social: alexLinkedIn },
@@ -51,18 +40,28 @@ const facts: { label: string; value: ReactNode }[] = [
   { label: 'Social', value: <><a href={linkedIn}>Endurance on LinkedIn</a> · <a href={alexLinkedIn}>Alex Sok on LinkedIn</a></> },
 ];
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'Organization', '@id': `${companyUrl}/#organization`, name: 'Endurance AI Labs', url: companyUrl, foundingDate: '2025', description: companyDescription, email: CONTACT_EMAIL, founder: [{ '@type': 'Person', name: 'Alex Sok', sameAs: alexLinkedIn }, { '@type': 'Person', name: 'Ramzy Azar' }], address: { '@type': 'PostalAddress', addressLocality: 'San Francisco', addressRegion: 'CA', addressCountry: 'US' }, sameAs: [linkedIn] },
-    { '@type': 'AboutPage', '@id': `${siteUrl}/about#page`, url: `${siteUrl}/about`, name: 'About us | Endurance AI Labs', description, about: { '@id': `${companyUrl}/#organization` } },
-    { '@type': 'FAQPage', '@id': `${siteUrl}/about#faq`, mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
-  ],
+const aboutUrl = companyUrl + "/about";
+const aboutPage = {
+  "@type": "AboutPage",
+  "@id": aboutUrl + "#page",
+  url: aboutUrl,
+  name: publicPages["/about"].title,
+  description: publicPages["/about"].description,
+  about: { "@id": organization["@id"] },
+};
+const faqPage = {
+  "@type": "FAQPage",
+  "@id": aboutUrl + "#faq",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
 };
 
 export default function AboutPage() {
   return <Frame current="/about">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
+    <StructuredData graph={[organization, aboutPage, faqPage]} />
     <main id="main" className="about-page">
       <section className="about-hero wrap" aria-labelledby="about-title">
         <div className="about-hero-copy">

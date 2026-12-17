@@ -1,15 +1,13 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        // Block admin tooling and private client portals from crawlers
-        disallow: ["/admin", "/admin/", "/mission/"],
-      },
-    ],
-    sitemap: "https://endurancelabs.ai/sitemap.xml",
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/admin", "/mission/"],
+    },
+    sitemap: SITE_URL + "/sitemap.xml",
   };
 }

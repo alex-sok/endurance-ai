@@ -53,18 +53,21 @@ export function ImpactCalculator() {
   const value = yearly * rate;
   const band = BANDS.find(b => people >= b.min && people <= b.max) ?? BANDS[BANDS.length - 1];
   const price = band.annual;
-  const multiple = price ? value / price : null;
-  const scale = Math.max(value, price ?? 0) || 1;
+  // Only the question-answering product has a published price. Custom
+  // truckload planning should never inflate the comparison with that fee.
+  const answerValue = weeklyFromQuestions * WORKING_WEEKS * rate;
+  const multiple = price ? answerValue / price : null;
+  const scale = Math.max(answerValue, price ?? 0) || 1;
 
   return (
     <div className="bp-calc">
       <div className="bp-calc-in">
         <p className="bp-calc-kick">YOUR OPERATION</p>
-        <Field label="People who can ask" note="The band Brain OS is priced on. Default: the reference deployment, week to 18 September." value={people} display={`${people}`} min={5} max={160} step={1} onChange={setPeople} />
-        <Field label="Questions per person, per working day" note="Default: 791 questions by 33 people in one week, so 4.8 each per day." value={perDay} display={perDay.toFixed(1)} min={0.5} max={15} step={0.1} onChange={setPerDay} />
-        <Field label="Minutes each answer saves" note="An assumption. A chase across the system of record, an inbox and a phone call is rarely under five." value={minutes} display={`${minutes} min`} min={1} max={20} step={1} onChange={setMinutes} />
-        <Field label="Truckload plans per week" note="An assumption. Each one is two hours by hand and thirty seconds with Brain OS, customer reported." value={plans} display={`${plans}`} min={0} max={100} step={1} onChange={setPlans} />
-        <Field label="Loaded cost per hour" note="An assumption. Salary, benefits and the desk, per working hour." value={rate} display={`$${rate}`} min={20} max={150} step={5} onChange={setRate} />
+        <Field label="People who can ask" note="Brain knowledge base users. The default comes from the week ending September 18, 2026." value={people} display={`${people}`} min={5} max={160} step={1} onChange={setPeople} />
+        <Field label="Questions per person, per working day" note="The default uses 791 questions from 33 people in five working days." value={perDay} display={perDay.toFixed(1)} min={0.5} max={15} step={0.1} onChange={setPerDay} />
+        <Field label="Minutes each answer saves" note="Estimate how long you spend checking a record, an email or a message." value={minutes} display={`${minutes} min`} min={1} max={20} step={1} onChange={setMinutes} />
+        <Field label="Truckload plans per week" note="One customer reported two hours by hand and 30 seconds with Brain OS per plan." value={plans} display={`${plans}`} min={0} max={100} step={1} onChange={setPlans} />
+        <Field label="Loaded cost per hour" note="Include pay, benefits and overhead for each hour worked." value={rate} display={`$${rate}`} min={20} max={150} step={5} onChange={setRate} />
       </div>
       <div className="bp-calc-out">
         <p className="bp-calc-kick">WHAT THE MODEL SAYS</p>
@@ -75,19 +78,19 @@ export function ImpactCalculator() {
         <div className="bp-out-grid">
           <div><p>Hours returned each year, over {WORKING_WEEKS} working weeks</p><p>{whole(yearly)}</p></div>
           <div><p>Value of those hours at ${rate} an hour</p><p>{money(value)}</p></div>
-          <div><p>Brain OS for the year, published band “{band.range}”</p><p>{price ? money(price) : 'Quoted'}</p></div>
-          <div><p>Return on the year’s fee</p><p>{multiple ? `${multiple.toFixed(1)}×` : 'Ask us'}</p></div>
+          <div><p>Annual Brain knowledge base fee ({band.range} people)</p><p>{price ? money(price) : 'Quoted'}</p></div>
+          <div><p>Value of time saved on answers ÷ Brain fee</p><p>{multiple ? `${multiple.toFixed(1)}×` : 'Ask us'}</p></div>
         </div>
         <div className="bp-out-bars">
-          <p className="bp-calc-kick">SIDE BY SIDE</p>
+          <p className="bp-calc-kick">KNOWLEDGE BASE ONLY</p>
           <ul className="bp-bars">
-            <li title={`Value of hours returned, per year: ${money(value)}`}>
-              <span className="bp-bar-label">Value of hours returned</span>
-              <span className="bp-track"><span className="bp-fill" style={{ width: `${Math.max(0.5, (value / scale) * 100)}%` }} /></span>
-              <span className="bp-bar-value">{money(value)}</span>
+            <li title={`Annual value of time saved on answers: ${money(answerValue)}`}>
+              <span className="bp-bar-label">Time saved on answers</span>
+              <span className="bp-track"><span className="bp-fill" style={{ width: `${Math.max(0.5, (answerValue / scale) * 100)}%` }} /></span>
+              <span className="bp-bar-value">{money(answerValue)}</span>
             </li>
-            <li title={`Brain OS for the year: ${price ? money(price) : 'quoted'}`}>
-              <span className="bp-bar-label">Brain OS, per year</span>
+            <li title={`Brain knowledge base for the year: ${price ? money(price) : 'quoted'}`}>
+              <span className="bp-bar-label">Brain, per year</span>
               <span className="bp-track"><span className="bp-fill is-light" style={{ width: `${price ? Math.max(0.5, (price / scale) * 100) : 0.5}%` }} /></span>
               <span className="bp-bar-value">{price ? money(price) : 'Quoted'}</span>
             </li>
@@ -105,7 +108,10 @@ export function ImpactCalculator() {
           </div>
         </div>
         <p className="bp-calc-note">
-          The arithmetic: people × questions a day × {WORKING_DAYS} days × minutes ÷ 60, plus plans × (2 hours − 30 seconds), gives hours a week. Times {WORKING_WEEKS} weeks, times the hourly cost, gives the value. The band and its price are the ones published at endurancelabs.ai/brain/pricing.
+          Weekly hours equal people × questions a day × {WORKING_DAYS} days × minutes saved ÷ 60,
+          plus plans × (2 hours − 30 seconds). Annual value uses {WORKING_WEEKS} working weeks.
+          The fee comparison uses only the time saved on answers and the published{" "}
+          <a className="inline" href="/brain/pricing">Brain knowledge base pricing</a>.
         </p>
       </div>
     </div>

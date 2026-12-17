@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Script from "next/script";
 import { Landmark, Mail, Pause, Play, Plus, ReceiptText, X } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -6,18 +6,8 @@ import { CALENDLY_URL } from "@/lib/conversation-flows";
 import { DepositGuide } from "./guide";
 import { Dashboard, InvoiceTable, Overview, PaymentHistory, Permissions } from "./report";
 
-const title = "AI-native ERP for Financial Ops — Endurance AI Labs";
-const description =
-  "See how Brain OS matches invoices, checks deposits against the ledger, and prepares payment reminders for your finance team.";
-const url = "https://endurancelabs.ai/financial-ops";
+export const metadata = pageMetadata("/financial-ops");
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: url },
-  openGraph: { title, description, url, images: ["/assets/financial-ops.webp"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/assets/financial-ops.webp"] },
-};
 export const viewport = { themeColor: "#08090a" };
 
 const examples = [

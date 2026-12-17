@@ -9,7 +9,7 @@ export function Knowledge() {
   return <Frame current="/brain">
     <main id="main">
       <section className="wrap guide-intro">
-        <div><p className="eyebrow">Brain · Knowledge base</p>
+        <div><p className="eyebrow">Brain · AI knowledge base</p>
           <h1>Answers you can trace.</h1><p className="lead">{BRAIN.lede}</p>
           <div className="actions"><a href="/brain/demo" className="btn" target="_top">Try Brain</a>
             <a className="inline" href="/brain/pricing">See pricing</a></div>
@@ -64,7 +64,7 @@ export function Commissions(){
     <section className="wrap guide-intro">
       <div><p className="eyebrow">Margins · Freight commissions</p>
         <h1>From load to payday.</h1>
-        <p className="lead">Calculate each split from your transport system. Check exceptions before payday and trace each statement back to the load.</p>
+        <p className="lead">Margins calculates freight broker commissions from your TMS. Check exceptions before payday and trace each statement back to the load.</p>
         <div className="actions"><a className="btn" href={HERO.fillHref}>Open the live demo</a>
           <a className="inline" href="/margins/pricing">See pricing</a></div>
       </div>

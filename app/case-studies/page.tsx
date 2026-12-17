@@ -1,10 +1,13 @@
+import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
-export const metadata = {title: "Case studies — Endurance AI Labs", alternates:{canonical:"https://endurancelabs.ai/case-studies"}};
+
+export const metadata = pageMetadata("/case-studies");
+
 export default function Page(){
 return <Frame current="/case-studies">
 <main id="main">
   <div className="directory-intro wrap">
-    <h1>Case studies</h1>
+    <h1>Freight brokerage case studies</h1>
     <p className="lead">What changed in dispatch and payroll, straight from the operating records.</p>
   </div>
   <nav className="wrap study-pair" aria-label="Case studies">
@@ -35,7 +38,8 @@ return <Frame current="/case-studies">
     <p className="note">Figures from one deployment in 2026. *Through 11:09 a.m. Eastern on September 25. The team later voided 9 orders.</p>
     <div className="actions">
       <a className="btn" href="/brain-os/use-cases">Read the full case study</a>
-      <button className="btn ghost" data-catalog="Logistics">Browse logistics apps</button><button className="inline" data-demo="freight" data-page="loads">Try the logistics demo</button>
+      <button className="btn ghost" data-catalog="Logistics">Browse logistics apps</button>
+      <button className="inline" data-demo="freight" data-page="loads">Try the logistics demo</button>
     </div>
   </section>
   <section className="chapter wrap split ledger-case">

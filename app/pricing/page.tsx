@@ -1,5 +1,8 @@
+import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
-export const metadata = {title: "Brain OS pricing — Endurance AI Labs", alternates:{canonical:"https://endurancelabs.ai/pricing"}};
+
+export const metadata = pageMetadata("/pricing");
+
 export default function Page(){
 return <Frame current="/pricing">
 <main id="main" className="plans">

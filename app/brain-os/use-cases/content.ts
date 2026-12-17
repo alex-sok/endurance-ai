@@ -11,13 +11,6 @@ import { CALENDLY_URL } from "@/lib/conversation-flows";
 // (counted 22 September 2026). The truckload planning timing is customer
 // reported and already on the homepage.
 
-export const USE_CASES_META = {
-  title: "Brain OS use cases and impact — Endurance AI Labs",
-  description:
-    "See how one logistics operation uses Brain OS on its own system of record: the questions people ask, the actions they approve, and the usage recorded since June 2026. The same pattern fits construction, manufacturing and energy.",
-  canonical: "https://endurancelabs.ai/brain-os/use-cases",
-};
-
 export const HERO = {
   eyebrow: "BRAIN OS / USE CASES AND IMPACT",
   h1: ["The work it takes.", "The time it gives back."],
@@ -290,8 +283,8 @@ export const ROLE_TABS: Role[] = [
 export const CALC = {
   kicker: "06 · TIME RETURNED, PRICED",
   title: ["Your numbers.", "Our arithmetic."],
-  lede: "A model, not a promise. The defaults come from one operation’s own usage in September 2026. The minutes per question and the hourly cost are assumptions, and every input is yours to change.",
-  foot: "Published pricing covers the brain: questions and answers, with sources attached. Writes into a system of record, a registered text number, load board posting and specialist desks are scoped and quoted for each operation.",
+  lede: "Estimate the value of time saved on answers and load planning. Adjust the assumptions below to reflect your team’s workload and costs.",
+  foot: "Brain covers questions and answers with sources. Endurance quotes Brain OS workflows and integrations separately, including changes to your TMS and load board posting.",
 };
 
 export const REVENUE = {
@@ -397,7 +390,8 @@ export const CLOSE = {
   primary: { label: "Tell us about your work", href: CALENDLY_URL },
   links: [
     { label: "How it is built", href: "/brain-os/technical" },
-    { label: "Pricing", href: "/brain/pricing" },
+    { label: "Brain OS pricing", href: "/pricing" },
+    { label: "AI for freight brokers", href: "/use-cases/freight-brokerage" },
     { label: "Open the console", href: "/brain-os" },
   ],
   colophon:

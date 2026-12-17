@@ -8,13 +8,6 @@ import { CALENDLY_URL } from "@/lib/conversation-flows";
 // ours. Capability status is read from the live server, never recited from a
 // page, so this page is dated and says so.
 
-export const TECH_META = {
-  title: "How Brain OS is built — Endurance AI Labs",
-  description:
-    "How Brain OS connects company knowledge, the ERP or system of record you already run, chat, and access controls. Explore a production deployment, its architecture, and its limits.",
-  canonical: "https://endurancelabs.ai/brain-os/technical",
-};
-
 export const HERO = {
   eyebrow: "BRAIN OS / TECHNICAL",
   h1: ["Four parts.", "One working system."],
@@ -311,7 +304,7 @@ export const CLOSE = {
   links: [
     { label: "See the use cases and impact", href: "/brain-os/use-cases" },
     { label: "Security and trust", href: "/#trust" },
-    { label: "Pricing", href: "/brain/pricing" },
+    { label: "Brain OS pricing", href: "/pricing" },
   ],
   colophon:
     "Counts on this page come from the reference deployment’s knowledge base and code on 22 September 2026 and its session logs to 25 September 2026. The operation is not named at their request. Capability status is read from the live server at the time of a question, never from a page. Confirm current capabilities and controls when planning your deployment.",

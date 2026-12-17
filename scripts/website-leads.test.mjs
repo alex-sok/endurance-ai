@@ -116,7 +116,7 @@ globalThis.fetch = async (input, init = {}) => {
 const { POST: submit } = await import("../app/api/waitlist/route.ts");
 const { POST: schedule } = await import("../app/api/booking/route.ts");
 const { POST: advisor } = await import("../app/api/notify/route.ts");
-const { openTicket } = await import("../lib/website-leads.ts");
+const { openTicket, leadSchema } = await import("../lib/website-leads.ts");
 const site = "test.endurancelabs.ai";
 function send(handler, body, origin = "https://" + site) {
   return handler(
@@ -144,11 +144,14 @@ test("alternate new companies, retain existing owners and dedupe repeated reques
     title: "COO",
     team: "11–50 people",
     message: "Check invoices",
+    page: "/pricing",
+    searchEntry: { engine: "Google", landing: "/use-cases/freight-brokerage" },
     source: "brain-os-enterprise",
   });
   const first = await (await send(submit, base)).json();
   assert.equal(first.host, "alex");
   assert.equal(contacts.get(base.email).title, "COO");
+  assert.match(notes[0].body, /Page: \/pricing\nSearch referral: Google · \/use-cases\/freight-brokerage/);
   assert.match(notes[0].body, /11–50 people[\s\S]+Check invoices/);
   await send(submit, base);
   assert.equal(notes.length, 1);
@@ -240,4 +243,14 @@ test("a persistent contact failure stops after the single replay and never books
   assert.equal(contactAttempts.length, previous[0] + 2);
   assert.equal(notes.length, previous[1]);
   assert.equal(meetings.length, previous[2]);
+});
+
+test("an unrecognized search source or nonpublic URL never blocks or pollutes a lead", () => {
+  for (const searchEntry of [
+    { engine: "Google", landing: "/mission/customer" },
+    { engine: "Google", landing: "/pricing?name=someone" },
+    { engine: "another site", landing: "/pricing" },
+  ]) {
+    assert.equal(leadSchema.parse(lead("sample.test", { searchEntry })).searchEntry, undefined);
+  }
 });

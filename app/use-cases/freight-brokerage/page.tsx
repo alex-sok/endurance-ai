@@ -1,0 +1,150 @@
+import { Frame } from "@/app/experience/frame";
+import { StructuredData } from "@/app/structured-data";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { BillingExample } from "./billing-example";
+
+const path = "/use-cases/freight-brokerage";
+export const metadata = pageMetadata(path);
+
+const breadcrumbs = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Use cases", item: SITE_URL + "/use-cases" },
+    { "@type": "ListItem", position: 2, name: "Freight brokerage", item: SITE_URL + path },
+  ],
+};
+
+export default function FreightBrokeragePage() {
+  return (
+    <Frame current="/use-cases">
+      <StructuredData graph={[breadcrumbs]} />
+      <main id="main">
+        <section className="wrap guide-intro">
+          <div>
+            <nav className="eyebrow" aria-label="Breadcrumb">
+              <a href="/use-cases">Use cases</a> / <span aria-current="page">Freight brokerage</span>
+            </nav>
+            <h1>AI for freight brokers</h1>
+            <p className="lead">
+              Brain OS connects your transportation management system (TMS) with dispatch messages
+              and delivery paperwork. Draft orders, find unbilled loads and see which charges
+              still need a receipt.
+            </p>
+            <div className="actions">
+              <button className="btn" data-demo="freight" data-page="loads">Try the freight demo</button>
+              <a className="inline" href="/book">Book a walkthrough</a>
+            </div>
+          </div>
+          <BillingExample />
+        </section>
+
+        <section className="wrap chapter ledger">
+          <div>
+            <h2>What can we bill today?</h2>
+            {/* The shared Frame binds dialogs and controls on a full document load. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a className="inline" href="/#how-it-works">Inspect the documents for load 608</a>
+          </div>
+          <div className="ledger-text">
+            <p>
+              Start with the loads marked delivered that have no bill date. For each one, check
+              the customer’s billing rules, the agreed rate and the signed proof of delivery.
+              A missing signature and a missing receipt can call for different follow-ups.
+            </p>
+            <p>
+              In this example, the customer allows the $2,400 freight charge once the receiver
+              signs. The $200 unloading charge needs a separate receipt. If the receipt names
+              a different load, dispatch needs to find the right one. Once the reference and
+              amount match, billing can review a $2,600 invoice.
+            </p>
+            <p>
+              At one brokerage, Brain OS prepares a morning list of delivered loads that still
+              need billing, flags missing proof of delivery and identifies which carrier to contact.
+            </p>
+            <a className="inline" href="/brain-os/use-cases#before-after">See the brokerage’s daily workflow</a>
+          </div>
+        </section>
+
+        <section className="wrap chapter ledger">
+          <div>
+            <h2>Where dispatch uses AI</h2>
+            <a className="inline" href="/brain-os/technical#tools">See the TMS integrations and controls</a>
+          </div>
+          <div className="ledger-text">
+            <article>
+              <h3>Draft an order from a load sheet</h3>
+              <p>
+                Brain OS looks up the last order on that lane and applies the customer’s rules.
+                The dispatcher reviews differences in the draft before confirming the new order.
+              </p>
+            </article>
+            <article>
+              <h3>Find a carrier for a lane</h3>
+              <p>
+                Ask who ran the lane before. Compare the equipment, last trip and contact details
+                for each carrier, then decide who to call.
+              </p>
+            </article>
+            <article>
+              <h3>Answer a shipper’s status request</h3>
+              <p>
+                Compare the stop record, driver’s latest text and carrier’s email in one place.
+                If the arrival times disagree, open the source messages before updating the shipper.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="wrap chapter ledger">
+          <div>
+            <h2>What one brokerage measured</h2>
+            <a className="inline" href="/brain-os/use-cases">Read the dispatch case study</a>
+          </div>
+          <div className="ledger-text">
+            <p>
+              From September 21 through 11:09 a.m. Eastern on September 25, 2026, five people
+              created 94 orders with Brain OS. The team later voided nine. Those counts describe
+              activity at one operation. To estimate the impact on your desk, start with how
+              many questions your team handles and how often you plan truckloads.
+            </p>
+            <a className="inline" href="/brain-os/use-cases#calculator">Estimate time savings for your team</a>
+          </div>
+        </section>
+
+        <section className="wrap chapter ledger">
+          <div><h2>Planning a pilot</h2></div>
+          <div className="ledger-text">
+            <article>
+              <h3>Do we need to change our TMS?</h3>
+              <p>
+                Brain OS connects to the system you already use. Start by checking which records
+                your TMS makes available, who can read them and which changes need approval.
+                One way to test the fit is to compare a read-only billing list with the one your
+                team prepares by hand.
+              </p>
+            </article>
+            <article>
+              <h3>Can we also calculate broker commissions?</h3>
+              <p>
+                Margins is a separate product for calculating splits, reviewing exceptions and
+                tracing a payout back to the original load.
+              </p>
+              <a className="inline" href="/margins">Explore freight broker commission software</a>
+            </article>
+          </div>
+        </section>
+
+        <section className="wrap contact" id="contact">
+          <div>
+            <h2>Walk us through one load.</h2>
+            <p className="lead">Bring your TMS name and the step that holds up billing.</p>
+          </div>
+          <div className="actions">
+            <a className="btn" href="/book">Book a Brain OS demo</a>
+            <a className="btn ghost" href="/pricing">Compare plans</a>
+          </div>
+        </section>
+      </main>
+    </Frame>
+  );
+}

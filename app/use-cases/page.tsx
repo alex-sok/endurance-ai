@@ -1,8 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import { Frame, EndSection } from "../experience/frame";
 import { industries } from "../landing/industries";
 import { CornerDownRight, Building2, CarFront, DraftingCompass, Factory, Flag, HardHat, Truck, Wrench, Zap } from "lucide-react";
 
-export const metadata = {title:"Brain OS use cases — Endurance AI Labs", description:"Explore everyday decisions across nine industries, with working examples from the Brain OS App Store.",alternates:{canonical:"https://endurancelabs.ai/use-cases"}};
+export const metadata = pageMetadata("/use-cases");
 
 const cases = {
   logistics: {
@@ -65,8 +66,8 @@ export default function UseCases(){
   return <Frame current="/use-cases">
     <main id="main">
       <div className="wrap directory-intro">
-        <h1>Use cases</h1>
-        <p className="lead">Start with a question your team asks every day.</p>
+        <h1>Brain OS use cases</h1>
+        <p className="lead">Try sample workflows across nine industries, from freight billing to construction job costing.</p>
       </div>
       <section className="wrap sectors-list" aria-label="Industry examples">
         {Object.keys(cases).map(key=>{
@@ -78,6 +79,8 @@ export default function UseCases(){
             <div className="sector-detail">
               <div><h2>{item.title}</h2><p className="lead">{item.copy}</p>
                 <p className="source-line">{item.examples.join(" · ")}</p>
+                {id === "logistics" && <a className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</a>}
+                {id === "manufacturing" && <a className="inline" href="/financial-ops">Invoice matching in Financial Ops</a>}
               </div>
               <div className="mini-result case-record">
                 <div className="screen-bar"><Icon size={16} aria-hidden="true"/>{label}<span>Sample</span></div>

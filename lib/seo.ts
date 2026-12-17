@@ -1,0 +1,127 @@
+import type { Metadata } from "next";
+
+export const SITE_URL = "https://endurancelabs.ai";
+export const SITE_NAME = "Endurance AI Labs";
+
+const port = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Endurance and a crane lifting an orange container at the port.",
+};
+
+const margins = {
+  url: "/margins/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "One person knows the spreadsheet. Everyone is paid from it.",
+};
+
+type Page = {
+  title: string;
+  description: string;
+  image?: typeof port;
+  type?: "article" | "website";
+};
+
+// These are the public landing pages. The sitemap and each page's metadata
+// use the same paths, independent of the deployment URL or tracking parameters.
+export const publicPages = {
+  "/": {
+    title: "Brain OS by Endurance | AI Workflow Automation",
+    description: "Brain OS connects the tools your operations team already uses. Find answers in company records, check invoices and prepare orders for review.",
+  },
+  "/use-cases": {
+    title: "AI Workflow Examples by Industry | Brain OS",
+    description: "Explore nine industries with sample workflows for freight billing, construction job costing, manufacturing invoice matching and more.",
+  },
+  "/use-cases/freight-brokerage": {
+    title: "AI for Freight Brokers | Dispatch and Billing with Brain OS",
+    description: "Use Brain OS with your TMS to draft orders, find unbilled loads and match delivery paperwork. Try a freight billing example and see one brokerage’s results.",
+  },
+  "/demos": {
+    title: "Interactive Brain OS Demos | Endurance AI Labs",
+    description: "Try Brain OS with sample freight, construction, real estate and dealership records. Trace a shipment or check job costs without creating an account.",
+  },
+  "/brain-os": {
+    title: "Brain OS Industry Console | Endurance AI Labs",
+    description: "Switch between industries in the Brain OS console. Explore sample orders, invoices and operating reports to see what each team can review.",
+  },
+  "/brain-os/technical": {
+    title: "Brain OS Architecture, Integrations and Access Controls",
+    description: "Follow a request from Microsoft Teams to a freight system of record. See how Brain OS uses company knowledge, checks access and previews changes.",
+    type: "article",
+  },
+  "/case-studies": {
+    title: "Freight Brokerage Case Studies | Endurance AI Labs",
+    description: "See how dispatchers created orders with Brain OS and how a brokerage used Margins to trace commissions across 20 weekly pay runs.",
+  },
+  "/brain-os/use-cases": {
+    title: "Freight Dispatch Automation Case Study | Brain OS",
+    description: "Follow one brokerage through a week of load planning, order entry and billing. See what dispatchers approved and estimate time savings for your team.",
+    type: "article",
+  },
+  "/pricing": {
+    title: "Brain OS Pricing and Plans | Endurance AI Labs",
+    description: "Try a free demo or compare Business and Enterprise plans. See how usage, integrations and onboarding shape a Brain OS quote for your team.",
+  },
+  "/brain": {
+    title: "Brain | AI Knowledge Base with Source Citations",
+    description: "Ask questions across company documents, messages, meetings and code. Brain links answers to the original records so your team can check the details.",
+  },
+  "/brain/pricing": {
+    title: "Brain Knowledge Base Pricing | Endurance AI Labs",
+    description: "Compare monthly and annual Brain pricing by team size. See what’s included in your company knowledge base and how access affects your quote.",
+  },
+  "/financial-ops": {
+    title: "AI Invoice Matching and Reconciliation | Financial Ops",
+    description: "See how Brain OS matches invoices, checks deposits against the ledger and prepares payment reminders for your finance team.",
+    image: {
+      url: "/assets/financial-ops.webp",
+      width: 1920,
+      height: 960,
+      alt: "Financial Ops by Endurance AI Labs",
+    },
+  },
+  "/margins": {
+    title: "Freight Broker Commission Software | Margins by Endurance",
+    description: "Calculate broker splits from your TMS, flag duplicate loads before payday and trace each commission statement back to the loads behind it.",
+    image: margins,
+  },
+  "/margins/pricing": {
+    title: "Freight Commission Software Pricing | Margins",
+    description: "Compare Margins pricing by weekly payee count. Review monthly and annual costs, implementation credits and the free pilot for freight brokerages.",
+    image: margins,
+  },
+  "/margins/proof": {
+    title: "Freight Commission Case Study | 20 Pay Runs with Margins",
+    description: "See how one brokerage applied pay rules across 24,299 loads. Follow exceptions, approvals and commission statements through 20 weekly pay runs.",
+    type: "article",
+    image: margins,
+  },
+  "/about": {
+    title: "About Endurance AI Labs | The Team Behind Brain OS",
+    description: "Meet the San Francisco research and engineering team behind Brain OS. Learn how Endurance works with operators to connect their systems and automate tasks.",
+  },
+  "/values": {
+    title: "Our Values | Endurance AI Labs",
+    description: "How the Endurance team learns from operators, supports the people who use Brain OS and follows a workflow from the first conversation into daily use.",
+  },
+  "/book": {
+    title: "Book a Brain OS Meeting | Endurance AI Labs",
+    description: "Bring one workflow that takes too long. Meet with the Endurance team to explore how Brain OS could fit the systems you use today.",
+  },
+} satisfies Record<string, Page>;
+
+export function pageMetadata(path: keyof typeof publicPages): Metadata {
+  const { title, description, image = port, type = "website" }: Page = publicPages[path];
+  const url = SITE_URL + path;
+  const images = [{ ...image, url: SITE_URL + image.url }];
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type, siteName: SITE_NAME, locale: "en_US", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
