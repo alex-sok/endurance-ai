@@ -125,13 +125,14 @@ export function LastMile() {
   );
 }
 
+// Each highlight sits on the lit edge of its icon in Lucide's 24 × 24 viewBox.
 const capabilities = [
-  [MessagesSquare, "Multiplayer AI", "Work with Brain OS in a shared conversation. Teammates can add context and ask follow-up questions."],
-  [UserRoundCheck, "Handoffs", "Pass a task to the next person with its history, supporting records and open decisions."],
-  [FileSearch, "Cited sources", "Trace an answer to the exact invoice, contract or delivery record it draws on."],
-  [Database, "Data governance", "Decide where your data lives, how long to keep it and which models can use it."],
-  [KeyRound, "Role-based access control", "Give dispatch access to shipments, let billing prepare invoices and reserve approval for a manager."],
-  [ShieldCheck, "Enterprise security", "Set limits on what Brain OS can change in connected systems and require human review for sensitive actions."],
+  [MessagesSquare, [14, 2], "Multiplayer AI", "Work with Brain OS in a shared conversation. Teammates can add context and ask follow-up questions."],
+  [UserRoundCheck, [14, 5], "Handoffs", "Pass a task to the next person with its history, supporting records and open decisions."],
+  [FileSearch, [17.5, 4.5], "Cited sources", "Trace an answer to the exact invoice, contract or delivery record it draws on."],
+  [Database, [19, 3], "Data governance", "Decide where your data lives, how long to keep it and which models can use it."],
+  [KeyRound, [19, 3], "Role-based access control", "Give dispatch access to shipments, let billing prepare invoices and reserve approval for a manager."],
+  [ShieldCheck, [18, 5], "Enterprise security", "Set limits on what Brain OS can change in connected systems and require human review for sensitive actions."],
 ] as const;
 
 export function Enterprise() {
@@ -147,8 +148,23 @@ export function Enterprise() {
             <a className="inline" href="/pricing">Compare plans</a>
           </div>
           <ul>
-            {capabilities.map(([Icon, title, description]) =>
-              <li key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{description}</p></li>)}
+            {capabilities.map(([Icon, [x, y], title, description], i) =>
+              <li key={title}>
+                <Icon aria-hidden="true" stroke={`url(#pm-light-${i}) currentColor`}>
+                  <defs>
+                    <radialGradient id={`pm-light-${i}`} gradientUnits="userSpaceOnUse" cx={x} cy={y} r="24">
+                      <stop stopColor="#fffdf4"/>
+                      <stop offset=".48" stopColor="#ffc48e"/>
+                      <stop offset="1" stopColor="#ec884b"/>
+                    </radialGradient>
+                  </defs>
+                  <g transform={`translate(${x} ${y})`}>
+                    <path className="pm-glint" fill="white" stroke="none" d="M-7 0Q0 -.6 0 -6Q.6 0 7 0Q0 .6 0 6Q-.6 0 -7 0"/>
+                  </g>
+                </Icon>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>)}
           </ul>
         </div>
       </div>
