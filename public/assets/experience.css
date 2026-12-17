@@ -101,6 +101,10 @@ body:has(.endurance-site){margin:0;background:#090a0b;color:#f4f5f6;font-family:
 .endurance-site .bp-quiet-link {display:inline-flex;align-items:center;font-weight:500;color:var(--ink);font-size:.94rem;text-decoration:underline;text-underline-offset:.35rem;text-decoration-color:#ffffff55}
 .endurance-site .bp-heading h2 span {display:block}
 .endurance-site .bp-section {border-color:var(--line)}
+.endurance-site .bp-callout[id] {scroll-margin-top:6rem;max-width:52rem;border-radius:1rem;padding:clamp(1.35rem,3vw,2.25rem);margin-top:2.25rem}
+.endurance-site .bp-callout[id] h3.small-label {font-size:1.2rem;letter-spacing:-.025em;color:var(--ink);line-height:1.3}
+.endurance-site .bp-callout[id] p {color:#bbbfc5}
+.endurance-site .bp-callout[id] a {margin-top:1.1rem;line-height:1.55}
 .endurance-site .bp-section:has(.bp-tiles) {padding-block:4.5rem}
 .endurance-site .bp-section ul,.endurance-site .bp-section ol {list-style:none}
 .endurance-site .bp-tile {border:0;padding:0}

@@ -5,6 +5,7 @@ import { Frame } from "@/app/experience/frame";
 import { ArticleData } from "@/app/structured-data";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import { guides } from "../guides";
+import { Practice } from "../practice";
 import styles from "../guides.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,6 +42,9 @@ export default async function GuidePage(props: Props) {
               <h1>{headline}</h1>
               <p className="lead">{answer}</p>
               <p className="source-line">By <a href="/about">{SITE_NAME}</a></p>
+              {path === "/guides/mcleod-order-entry"
+                ? <a className="inline" href="#permissions">Check permissions by role</a>
+                : <a className="inline" href="#worksheet">Get the worksheet and examples</a>}
             </div>
             <figure className={styles.record}>
               <figcaption>
@@ -63,6 +67,7 @@ export default async function GuidePage(props: Props) {
               ))}
             </ol>
           </section>
+          <Practice path={path} />
           <section className="wrap chapter ledger" id="evidence">
             <div><h2>{guide.question}</h2></div>
             <div className="ledger-text">

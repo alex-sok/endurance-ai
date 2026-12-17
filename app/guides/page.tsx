@@ -25,7 +25,7 @@ export default function Guides() {
     <Frame current="/guides">
       <StructuredData graph={[collection]} />
       <main id="main">
-        <div className="wrap directory-intro">
+        <div className={`wrap directory-intro ${styles.intro}`}>
           <h1>Freight brokerage guides</h1>
           <p className="lead">Follow an order through dispatch, billing and payday. Try the billing checklist and commission worksheet with sample loads.</p>
           <a className="inline" href="/resources/freight-review.xlsx" download>Download both worksheets (Excel)</a>
