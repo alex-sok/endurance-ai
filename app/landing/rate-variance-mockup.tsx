@@ -1,6 +1,6 @@
 
 const records = [
-  ['Invoice', 'Cordova Freight · INV-88214 · $2,610.00'],
+  ['Invoice', 'Carrier B · INV-0001 · $2,610.00'],
   ['Rate confirmation', '$2,410.00 · signed Jun 17'],
   ['Accessorials claimed', 'Detention $116 · lumper $84'],
   ['Supported by', 'Telematics dwell 1.4 hr · receipt on file'],
