@@ -47,8 +47,8 @@ export function Architecture() {
       <div className="bp-guard">
         <p className="bp-arch-label">THE GUARD, IN THE TOOL LAYER</p>
         <div className="bp-node"><h3><ShieldCheck size={17} aria-hidden="true" />Access tier</h3><ul><li>Money tools and pages absent from a dispatch session, not hidden</li></ul></div>
-        <div className="bp-node"><h3><Workflow size={17} aria-hidden="true" />Draft, then confirm</h3><ul><li>The first call previews. Only a second call writes.</li></ul></div>
-        <div className="bp-node"><h3><Pause size={17} aria-hidden="true" />Pause switch</h3><ul><li>One phrase stops every write. Fails closed if unreadable.</li></ul></div>
+        <div className="bp-node"><h3><Workflow size={17} aria-hidden="true" />Draft, then confirm</h3><ul><li>McLeod checks a second call. A person reviews the draft.</li></ul></div>
+        <div className="bp-node"><h3><Pause size={17} aria-hidden="true" />Pause switch</h3><ul><li>Stops record changes, driver texts and load board posts. Email stays available.</li></ul></div>
       </div>
     </figure>
   );

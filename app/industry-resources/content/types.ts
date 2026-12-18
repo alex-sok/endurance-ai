@@ -12,8 +12,10 @@ export type Guide = {
   change: string;
   revised: string;
   keys: string;
+  matchRule: string;
   test: string;
   reviewer: string;
   sufficient: string;
+  pilotWhen: string;
   trial: string;
 };

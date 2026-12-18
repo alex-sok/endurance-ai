@@ -39,7 +39,7 @@ return <Frame current="/case-studies">
       <div><dt>Orders created</dt><dd>94</dd><dd>September 21–25*</dd></div>
       <div><dt>Operating rules recorded</dt><dd>153</dd><dd>July 24–September 21</dd></div>
     </dl>
-    <p className="note">Figures from one deployment in 2026. *Through 11:09 a.m. Eastern on September 25. The team later voided 9 orders.</p>
+    <p className="note">Figures from one deployment in 2026. *Through 11:09 a.m. Eastern on September 25. The team later voided nine of those 94 orders. The log lists 13 void actions during the reporting window, including actions that can involve earlier orders.</p>
     <div className="actions">
       <a className="btn" href="/brain-os/use-cases">Read the full case study</a>
       <a className="inline" href="/brain-os/use-cases#order-counts">How to read the void counts</a>

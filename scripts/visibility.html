@@ -63,8 +63,9 @@ footer{border-top:1px solid var(--rule);margin-top:36px;padding:22px 0 30px}
 <section id="answers" hidden>
 <h2>Buyer questions on staging</h2>
 <p class="gap">A local DistilBERT reader selects a passage from rendered page text. The first test supplies the intended page. The second uses BM25 to choose a page from the site. Each score counts extracts that contain the expected phrase. A match can still lack context. A miss may be a valid paraphrase.</p>
-<label class="gap" id="collection">Question set<select id="bank"><option value="main">Original 24 buyer questions</option><option value="extra">18 alternate phrasings of the six difficult questions</option></select></label>
+<label class="gap" id="collection">Question set<select id="bank"><option value="main">Original 24 buyer questions</option><option value="extra">18 alternate phrasings of the six difficult questions</option><option value="discovery">36 unbranded questions across 12 industries</option></select></label>
 <div id="scores"></div>
+<div id="industryScores" hidden></div>
 <div class="head"><label>Which results<select id="method"><option value="first_match">Find a page and read it</option><option value="match">Read the intended page</option></select></label>
 <label>Topic<select id="topic"><option value="">All topics</option></select></label>
 <label>Filter<select id="filter"><option value="miss">Needs review</option><option value="hit">Phrase found</option><option value="all">All questions</option></select></label></div>
@@ -197,8 +198,13 @@ function search(){
   root.append(section)
  }
 }
+function selectedResults(){
+ if(el("bank").value==="extra")return [data.variations,data.priorVariations]
+ if(el("bank").value==="discovery")return [data.discovery,data.priorDiscovery]
+ return [data.current,data.previous]
+}
 function selectBank(){
- const topics=el("bank").value==="extra"?data.variations:data.current
+ const [topics]=selectedResults()
  el("topic").replaceChildren(new Option("All topics",""))
  for(const topic of new Set(topics.map(r=>r.group)))option("topic",topic,topic)
  el("filter").value="all"
@@ -206,11 +212,28 @@ function selectBank(){
 }
 function answers(){
  const extra=el("bank").value==="extra"
- const rows=extra?data.variations:data.current,old=extra?data.priorVariations:data.previous
+ const discovery=el("bank").value==="discovery"
+ const [rows,old]=selectedResults()
  const score=(key)=>rows.filter(x=>x[key]).length
- const priorLabel=extra?"First check · ":"Before edits · "
+ const priorLabel=extra||discovery?"First check · ":"Before edits · "
  const prior=key=>old.length?priorLabel+old.filter(x=>x[key]).length+" of "+old.length:"No earlier run"
- el("scores").replaceChildren(kpis([["Read chosen page",score("match")+" / "+rows.length,prior("match")],["Find and read",score("first_match")+" / "+rows.length,prior("first_match")],["Needs review",rows.length-score("first_match"),"Find and read misses"],["Topics",new Set(rows.map(r=>r.group)).size,extra?"Three phrasings per topic":"Pricing, scope, access, evidence"]]))
+ const last=discovery?["Source in top three",rows.filter(x=>x.position<=3).length+" / "+rows.length,"Intended source"] :
+   ["Topics",new Set(rows.map(r=>r.group)).size,extra?"Three phrasings per topic":"Pricing, scope, access, evidence"]
+ el("scores").replaceChildren(kpis([["Read chosen page",score("match")+" / "+rows.length,prior("match")],["Find and read",score("first_match")+" / "+rows.length,prior("first_match")],["Needs review",rows.length-score("first_match"),"Find and read misses"],last]))
+ const report=el("industryScores")
+ report.hidden=!discovery
+ report.replaceChildren()
+ if(discovery){
+  const breakdown=panel("Industry discovery")
+  const counts=run=>[
+   ...["Fact","Record","Product"].map(group=>run.filter(r=>r.group===group&&r.first_match).length+" / 12"),
+   run.filter(r=>r.position===1).length+" / 36",run.filter(r=>r.position<=3).length+" / 36"]
+  const labels=["Fact in the example","Record or field to match","Product or existing tool","Intended page first","Intended page in top three"]
+  const before=counts(old),current=counts(rows)
+  breakdown.append(table(["Check","First check","Retest"],labels.map((label,i)=>[label,old.length?before[i]:"—",current[i]])))
+  breakdown.append(note("The first three rows check for a phrase in the highest-ranked page’s answer. The last two measure the rank of a preselected source, even if another page also answers the question. We tested these questions before editing, then revised the pages."))
+  report.append(breakdown)
+ }
  const method=el("method").value,topic=el("topic").value,filter=el("filter").value
  const list=el("answersList");list.replaceChildren()
  const stage=(path)=>link(path,"https://test.endurancelabs.ai"+path)
@@ -220,6 +243,11 @@ function answers(){
   s.append(make("span",r[method]?"Phrase found":"Needs review",r[method]?"tag":"tag warn"),String(i+1).padStart(2,"0")+" · "+r.question)
   d.append(s);const dl=make("dl")
   const line=(key,value,path)=>{const dd=make("dd",value);if(path)dd.append(" · ",stage(path));dl.append(make("dt",key),dd)}
+  if(discovery){
+   line("Industry",r.industry)
+   line("Intended page rank",old.length?old[i].position+" → "+r.position:r.position,r.path)
+   if(old.length)line("First check · top page",old[i].top===r.top?"Same page":"Different page",old[i].top)
+  }
   line("Expected phrase · "+r.group,r.key,r.path)
   line("How to interpret it",r.scope)
   line("Reader given the intended page",r.excerpt)
@@ -301,7 +329,7 @@ el("imports").onsubmit=async e=>{
 el("save").onclick=()=>{
  const dom=document.documentElement.cloneNode(true)
  dom.querySelector("#payload").textContent=JSON.stringify(data).replaceAll("<","\\u003c")
- for(const id of ["trafficData","searchData","answersList","feedback","scores","snap"])dom.querySelector("#"+id).replaceChildren()
+ for(const id of ["trafficData","searchData","answersList","feedback","scores","industryScores","snap"])dom.querySelector("#"+id).replaceChildren()
  dom.querySelector("#topic").replaceChildren(new Option("All topics",""))
  const blob=new Blob(["<!doctype html>\n"+dom.outerHTML],{type:"text/html;charset=utf-8"})
  const a=make("a");a.href=URL.createObjectURL(blob);a.download="Endurance-visibility-private.html";a.click()
@@ -313,7 +341,10 @@ function show(){
  window.scrollTo(0,0)
 }
 el("stamp").textContent="Webmaster reports checked "+data.reports.checked+". Traffic windows are shown separately."
-el("collection").style.display=data.variations?.length?"flex":"none"
+for(const [value,rows] of [["extra",data.variations],["discovery",data.discovery]]){
+ if(!rows?.length)el("bank").querySelector('option[value="'+value+'"]')?.remove()
+}
+el("collection").style.display=el("bank").options.length>1?"flex":"none"
 el("bank").onchange=selectBank
 for(const id of ["topic","filter","method"])el(id).onchange=answers
 el("snap").onchange=traffic

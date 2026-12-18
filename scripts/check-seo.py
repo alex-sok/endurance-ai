@@ -242,7 +242,11 @@ references = set(re.findall(r'url: "(https://[^"]+)"', reference_file.read_text(
 companion_answers = {
     "/guides/unbilled-loads": ("Brain OS", "missing proof of delivery", "receipt"),
     "/guides/mcleod-order-entry": ("dispatcher reviews the draft", "separate confirmation call", "TMS"),
-    "/case-studies": ("Five people created 94 orders", "later voided nine"),
+    "/case-studies": ("Five people created 94 orders", "later voided nine", "13 void actions", "earlier orders"),
+    "/brain-os/technical": ("The pause switch does not cover email", "cannot verify human approval",
+                            "driver texts and load board posts", "a separate confirmation call"),
+    "/trust": ("The pause switch does not cover email", "cannot verify the person’s decision"),
+    "/integrations": ("no QuickBooks connection", "September 22, 2026"),
     "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
     "/use-cases/freight-brokerage": ("Brain OS by Endurance AI Labs", "Margins is Endurance AI Labs’ separate product"),
     "/compare": ("Brain answers questions with sources", "TMS writes require a separately scoped Brain OS workflow"),
@@ -337,6 +341,10 @@ def check_evidence(pages):
     for path, facts in companion_answers.items():
         for fact in facts:
             assert fact in copy[path], (path, "companion answer", fact)
+    assert "stops every write" not in copy["/brain-os/technical"].casefold()
+    for path in ("/pricing", "/products"):
+        assert "at signature sets the" in copy[path] and "twelve months" in copy[path]
+        assert "each credit in the written quote" in copy[path]
     for path, targets in next_steps.items():
         missing = targets - pages[path].section_links["main"]
         assert not missing, (path, "missing related reading", missing)
@@ -413,12 +421,16 @@ def check_evidence(pages):
                 assert "Initial result" in copy[path] and "Revised result" in copy[path], path
             if group == "integrations":
                 assert "permissions" in doc.ids and "Who should review" in copy[path] and "user lacks permission" in copy[path]
+                assert "incorrect matches and outdated records" in copy[path] and "Use read-only access" in copy[path]
                 assert "Proposed pilot" in copy[path] and "Keep writes disabled" in copy[path], path
                 assert all(label in copy[path] for label in ("Source fields", "Related fields", "Expected result")), path
             if group == "compare":
                 assert f"{hub}/workflows/{topic}#scenario" in doc.section_links["main"], path
                 assert "Setup plus 12 months of fees and staff time" in copy[path], path
                 assert "Fictional cost example" in copy[path] and "Staff time and cost" in copy[path] and "costs" in doc.ids, path
+                assert "payback" in doc.ids and "Consider a Brain OS pilot when" in copy[path], path
+                for term in ("Break-even fee", "Setup payback", "First-year ROI", "Staff cost range", "conservative", "optimistic"):
+                    assert term in copy[path], (path, term)
     assert "Workflow apps and onboarding are separate" in copy["/pricing"]
     assert "In build, autumn 2026" in copy["/brain-os/technical"] and "a synced copy" in copy["/brain-os/technical"]
     failures = []

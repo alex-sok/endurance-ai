@@ -352,7 +352,7 @@ export const FIT = {
 export const ROLLOUT = {
   kicker: "09 · THE ROLLOUT",
   title: ["One deployment.", "Nine weeks to company access."],
-  lede: "The reference deployment began with read access in June 2026 and opened to the company in August. Actions were enabled one at a time, each with its own control. This is the record of that rollout.",
+  lede: "The Brain OS implementation at this freight brokerage took nine weeks. Read access began in June 2026 and company access opened in August. Actions were enabled one at a time, each with its own control. This is the record of that rollout.",
   timeline: [
     { iso: "2026-06-09", date: "9 June", short: "First version, read only", what: "First version: the Teams bot, live reads from the system of record, and the knowledge base." },
     { iso: "2026-07-15", dateTime: "2026-07", date: "July", short: "One dispatcher, daily, on live freight", what: "Daily use by one senior dispatcher on live freight, who became the product owner." },

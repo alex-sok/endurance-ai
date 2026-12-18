@@ -73,6 +73,10 @@ The industry directories, article titles and canonical paths come from `lib/indu
 
 Keep each workflow’s initial result and correction together at `#scenario`. An integration example needs two sample records, the expected match and a permissions check. A comparison needs a way to test the existing method, a pilot exercise and a reason the cost estimate might change. The fictional workload lists monthly volume, unit, current minutes and pilot minutes per unit. The example values staff time at $40 per hour. The calculator leaves setup and fees for the buyer to supply.
 
+For the 55 integration and comparison pairs, keep the matching rule and pilot decision specific to the system. Each integration names the controlling record or date and includes a test for conflicting inputs. Each comparison explains when the existing method is enough and what warrants a pilot. Confirm access separately.
+
+The comparison at `#payback` uses the same six inputs as `#costs`. Setup is paid once. Monthly staff and subscription costs repeat for twelve months. Conservative and optimistic scenarios raise and lower only the Brain OS staff estimate by 20% initially, adjustable from 10% to 50%. First-year ROI divides net savings by additional setup and fees, and is omitted when the denominator is zero or negative. Payback uses monthly net savings after fees. The break-even monthly fee rounds down to a cent. Cost assumptions stay in the tab. Run `node --test scripts/cost-model.test.mjs` after changes.
+
 Run `node scripts/optimize-industry.mjs` after replacing an industry image and `node scripts/optimize-media.mjs` after replacing a product film or its poster. Keep the wide guide illustrations separate from the cropped directory thumbnails. Verify the small-screen still before playing a film and confirm the play control works with reduced motion enabled.
 
 Generate the private review files in a working directory outside the public website.
@@ -134,6 +138,14 @@ python3 scripts/build-visibility.py --requests "$D/public.json" "$D/staging.json
 ```
 
 To include the 18 alternate phrasings from `docs/answer-variations.json`, run the reader again with `--variations` and a separate output file. Pass the retest to `build-visibility.py --variations` and the first independent check to `--variations-before` for comparison. Use a fresh question set for future independent checks after these results have been seen.
+
+For a cross-industry check, prepare a private JSON array with 36 entries. Use the fields `industry`, `group`, `question`, `path`, `key` and `scope`. Include a worked fact (Fact), a source field (Record) and a choice of method (Product) per industry. Include cases where the existing method suffices. Freeze the prompts and criteria before editing. Run the reader on the old corpus first and repeat with the same model on the staging corpus.
+
+```sh
+python3 scripts/answer-challenges.py "$D/pages.json" "$MODEL" "$D/discovery-after.json" --discovery "$D/discovery.json"
+```
+
+Pass both JSON results to the report builder with `--discovery-before` and `--discovery`. The table counts exact phrases in answers from the top page. The source columns count where the intended page ranks. Inspect excerpts for context and valid alternatives. Keep both scores distinct from live search citations.
 
 Open the private report locally. **Update data** accepts fresh JSON snapshots, the Search Console query CSV and Bing's grounding query and cited page tables. Select the export window and save a new private copy. Query and page samples can omit activity. Compare reported citations separately from crawler requests and referrals. Review the excerpts and source links for each missed question. A phrase match alone cannot establish whether an assistant gave sound advice.
 

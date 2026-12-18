@@ -25,7 +25,7 @@ def retrieve(docs):
     lengths = {p: sum(words.values()) for p, words in index.items()}
     avg = sum(lengths.values()) / len(index)
 
-    def first(question):
+    def ranked(question):
         query = sorted(set(terms(question)))
 
         def score(p):
@@ -33,8 +33,8 @@ def retrieve(docs):
             k = 1.2 * (0.25 + 0.75 * lengths[p] / avg)
             return sum(math.log(1 + (len(index) - counts[t] + .5) / (counts[t] + .5)) *
                        page[t] * 2.2 / (page[t] + k) for t in query if t in page)
-        return max(index, key=score)
-    return first
+        return sorted(index, key=score, reverse=True)
+    return ranked
 
 
 def reader(folder):
@@ -74,17 +74,30 @@ def main():
     parser.add_argument("corpus", type=Path)
     parser.add_argument("model_folder", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--variations", action="store_true", help="Use the 18 alternate phrasings for the six original misses")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--variations", action="store_true", help="Use the 18 alternate phrasings for the six original misses")
+    source.add_argument("--discovery", type=Path, help="Private JSON with one fact, record and product question per industry")
     args = parser.parse_args()
     docs = json.loads(args.corpus.read_text(encoding="utf-8"))
     prompts = Path(__file__).resolve().parents[1] / "docs" / ("answer-variations.json" if args.variations else "answer-challenges.json")
-    rows = json.loads(prompts.read_text(encoding="utf-8"))
+    rows = json.loads((args.discovery or prompts).read_text(encoding="utf-8"))
+    if args.discovery:
+        industries = {row["industry"] for row in rows}
+        pairs = {(row["industry"], row["group"]) for row in rows}
+        if len(industries) != 12 or len(rows) != 36 or len({row["question"] for row in rows}) != 36 or (
+                pairs != {(s, g) for s in industries for g in ("Fact", "Record", "Product")}):
+            parser.error("Expected 36 unique questions covering three checks in each of 12 industries")
+        if any(re.search(r"\b(Endurance|Brain|Margins)\b", r["question"], re.I) for r in rows):
+            parser.error("Discovery prompts should omit Endurance and product names")
     rank, ask = retrieve(docs), reader(args.model_folder)
     for row in rows:
         page, q, key = row["path"], row["question"], row["key"]
         if not contains(key, docs[page][1]) and key != "Brain":
             raise ValueError(f"Missing evidence on {page} for {key}")
-        top = rank(q)
+        results = rank(q)
+        top = results[0]
+        if args.discovery:
+            row.update(position=results.index(page) + 1, top3=results[:3])
         excerpt = ask(q, docs[page][1])
         first = excerpt if top == page else ask(q, docs[top][1])
         row.update(top=top, excerpt=excerpt, match=contains(key, excerpt),

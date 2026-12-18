@@ -136,9 +136,9 @@ test("integration and comparison examples have distinct records and review metho
   const examples = new Set();
   for (const { slug } of sectors) {
     const { guides } = await import("../app/industry-resources/content/" + slug + ".ts");
-    for (const { mapping, manual, workload, costCheck } of Object.values(guides)) {
+    for (const { mapping, matchRule, manual, workload, costCheck, pilotWhen } of Object.values(guides)) {
       assert.equal(mapping.length, 3);
-      for (const line of [...mapping, manual, costCheck]) {
+      for (const line of [...mapping, matchRule, manual, costCheck, pilotWhen]) {
         assert.ok(line.trim() && !examples.has(line), line);
         examples.add(line);
       }
