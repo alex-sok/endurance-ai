@@ -153,8 +153,38 @@ def read_sitemap(base, preview=False):
     return rules, urls
 
 
+research = "/research/freight-operations"
+table_path = research + "/observations.csv"
+worksheet = "/resources/operations-review.xlsx"
+checklist = "/resources/buyer-review.txt"
+calculators = {"/tools/" + slug for slug in (
+    "accessorial-revenue", "construction-wip", "supplier-invoice", "capital-draw", "warranty-recovery")}
+additions = calculators | {research, "/trust", "/tools"}
+reference_file = Path(__file__).resolve().parents[1] / "app/evidence/references.ts"
+references = set(re.findall(r'url: "(https://[^"]+)"', reference_file.read_text(encoding="utf-8")))
+
+
 def check_evidence(pages):
     copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
+    cited = set()
+    for path in industry_articles | calculators | {p for p in pages if p.startswith(("/guides/", "/workflows/", "/compare/", "/integrations/"))}:
+        doc = pages[path]
+        article, = (item for item in doc.schema if item["@type"] == "Article")
+        external = references.intersection(article["citation"])
+        assert external and external <= doc.section_links["main"], (path, "missing visible industry reference")
+        cited.update(external)
+    assert cited == references, ("unused references", references - cited)
+    for phrase in ["25.1%", "9.6%", "8.23", "$274.55", "1.56", "partial day", "605 exceptions", "38,015 audit lines"]:
+        assert phrase in copy[research], (research, phrase)
+    assert "38,015 audit lines" in copy["/margins/proof"] and "605 exceptions" in copy["/margins/proof"]
+    assert "nine of those orders" in copy["/brain-os/use-cases"] and "375 changes" in copy["/brain-os/use-cases"]
+    for phrase in ["separate confirmation call", "draft-first instruction", "does not block", "nine weeks", "two to three days"]:
+        assert phrase in copy["/trust"], ("trust center", phrase)
+    assert checklist in pages["/trust"].section_links["main"]
+    assert calculators | {worksheet} <= pages["/tools"].section_links["main"]
+    for path in calculators:
+        assert {worksheet, "/book", "/tools"} <= pages[path].section_links["main"], path
+        assert "Fictional example" in copy[path] and "Calculated in this tab" in copy[path]
     for hub, paths in sector_paths.items():
         assert hub in pages["/use-cases"].section_links["main"], (hub, "missing industry guide")
         collection, = (item for item in pages[hub].schema if item["@type"] == "CollectionPage")
@@ -273,7 +303,7 @@ if options.questions:
 if options.built_only:
     # The same HTML that ships to staging, without a server or a network call.
     build = Path(__file__).resolve().parents[1] / ".next/server/app"
-    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys()
+    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys() | additions
     documents = {}
     for path in required:
         filename = "index.html" if path == "/" else path.lstrip("/") + ".html"
@@ -308,6 +338,7 @@ assert brain_os | {"/", "/about", "/values", "/brain", "/brain/pricing", "/margi
                    "/use-cases/freight-brokerage", "/demos", "/pricing", "/book"} <= paths
 assert not paths.intersection({"/logistics", "/investments", "/system", "/admin", "/mission"})
 assert industry_pages <= paths, ("Missing industry pages", industry_pages - paths)
+assert additions <= paths, ("Missing tools, research or buyer resources", additions - paths)
 pages, images, titles, descriptions = {}, set(), set(), set()
 
 
@@ -397,7 +428,7 @@ assert not unreached, ("Priority URLs more than two links from the homepage", un
 
 check_evidence(pages)
 
-for path in industry_pages:
+for path in industry_pages | additions:
     assert distance[path] <= 2, (path, "industry discovery")
 for hub in sector_paths:
     for section in industry_sections:
@@ -418,6 +449,28 @@ for directory in directories:
     resources.update(children)
 assert resources <= {row["path"] for row in questions}
 resources.update(industry_articles)
+resources.update(calculators)
+assert table_path in pages[research].section_links["main"]
+dataset, = (item for item in pages[research].schema if item["@type"] == "Dataset")
+assert dataset["distribution"][0]["contentUrl"] == origin + table_path
+headers, data = fetch(table_path)
+assert headers.get_content_type() == "text/csv"
+records = list(csv.DictReader(StringIO(data.decode("utf-8-sig"))))
+assert len(records) == 5
+for row, expected in zip(records, [(94, 375, 100), (9, 94, 100), (20, 24299, 10000), (5491, 20, 1), (38015, 24299, 1)]):
+    n, d, factor = (int(row[k]) for k in ("Numerator", "Denominator", "Multiplier"))
+    assert (n, d, factor) == expected and row["Result"] == f"{n / d * factor:.{1 if factor == 100 else 2}f}", row
+    assert row["Source"].startswith(origin + "/") and row["Source"][len(origin):] in pages[research].links
+assert b"Pilot decision" in fetch(checklist)[1]
+with ZipFile(BytesIO(fetch(worksheet)[1])) as workbook:
+    tabs = ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")
+    assert [tab.get("name") for tab in tabs] == ["Accessorials", "WIP", "Receipts", "Draws", "Warranty"]
+    for i, reference in enumerate((150, 12000, 240, 10000, 80), 1):
+        sheet = ElementTree.fromstring(workbook.read(f"xl/worksheets/sheet{i}.xml"))
+        assert sheet.findall(".//{*}dataValidation") and not sheet.findall('.//{*}c[@t="e"]')
+        column = "I" if i == 4 else "G"
+        assert float(sheet.find(f'.//{{*}}c[@r="{column}12"]/{{*}}v').text) == reference
+        assert sheet.find(f'.//{{*}}c[@r="{column}44"]/{{*}}f') is not None
 
 # Downloads must work without a login and contain working templates, not a
 # redirect or an HTML fallback at a file URL.
@@ -449,21 +502,27 @@ for path, required in {
 }.items():
     assert required <= {obj["@type"] for obj in pages[path].schema}, path
 assert "/guides" in pages["/"].links and guides <= pages["/guides"].links
-for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof"}:
+for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof", research}:
     doc = pages[path]
     article, = (obj for obj in doc.schema if obj["@type"] == "Article")
     assert article["url"] == article["mainEntityOfPage"] == origin + path
     assert article["headline"] == doc.h1[0], path
     assert doc.meta["og:image"] == [article["image"]], (path, "article image")
     assert article["publisher"]["name"] == "Endurance AI Labs"
-    assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "Brain OS")
+    if path == research:
+        assert [brand["name"] for brand in article["about"]] == ["Brain OS", "Margins"]
+    else:
+        assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "Brain OS")
     assert article["author"]["name"] == "Endurance AI Labs" and "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split())
     stamps = [article[key] for key in ("datePublished", "dateCreated", "dateModified") if key in article]
     assert stamps and stamps == sorted(stamps) and all(day in doc.dates for day in stamps), (path, stamps)
-    if path in guides | resources:
+    if path in guides | resources | {research}:
         assert any(obj["@type"] == "BreadcrumbList" for obj in doc.schema), path
         assert len(article["citation"]) >= 2 and "/book" in doc.links, path
         for source in article["citation"]:
+            if source in references:
+                assert source in doc.section_links["main"], (path, source)
+                continue
             assert source.startswith(origin + "/") and source[len(origin):] in doc.links, (path, source)
             assert urlsplit(source).path in pages, source
 for path, brand in {"/": "Brain OS", "/brain": "Brain", "/margins": "Margins",
@@ -478,7 +537,7 @@ assert llms_headers.get_content_type() == "text/plain"
 assert ("noindex" in llms_headers.get("X-Robots-Tag", "")) == options.preview
 reading_list = re.findall(r"\]\(([^)]+)\)", llms_raw.decode())
 assert set(reading_list) <= set(urls) and len(set(reading_list)) == len(reading_list)
-for path in guides | brain_os | resources | directories | sector_paths.keys() | {"/", "/demos", "/book", "/margins/proof"}:
+for path in guides | brain_os | resources | directories | sector_paths.keys() | additions | {"/", "/demos", "/book", "/margins/proof"}:
     assert origin + path in reading_list, path
 for path in ("/system", "/logistics/access", "/investments/access", "/copperline/access"):
     assert any("noindex" in s for s in Document(fetch(path)[1].decode()).meta["robots"]), path
@@ -497,6 +556,6 @@ if options.review:
     data = json.dumps({"date": date.today().isoformat(), "questions": questions[:len(prompts)]}).replace("<", "\\u003c")
     options.review.write_text(template.replace("__QUESTIONS__", data), encoding="utf-8")
 print(f"Passed source checks for {len(questions)} buyer questions. AI citations require independent observation.")
-print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, both downloads, "
+print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, five downloads, {len(references)} references, "
       f"{len(images)} share images, {len(agents)} crawler policies, "
       f"{len(reading_list)} reading list URLs, booking paths, internal fragments, schema, guide sources, exclusions and redirects.")
