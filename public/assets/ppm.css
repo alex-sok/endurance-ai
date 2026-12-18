@@ -1,0 +1,133 @@
+/* Portrait document. The viewer, controls and typography share the BOV base. */
+:root {--navy:#123e35;--ink:#263930;--paper:#f3f1e8;--line:#d4d7c9;--copper:#947035;--muted:#54665f}
+#book {width:8.5in}
+.sheet:not(.cover) {background:#fffef8}
+.sheet .pp-base {background:#d4b471}
+.pp-title .eyebrow {border-color:#d4b471}
+.sheet {
+  width:8.5in; height:11in;
+  grid-template-rows:34px 94px minmax(0,1fr) 53px;
+}
+.sheet .content {display:flex; flex-direction:column; justify-content:space-between; padding-bottom:22px; gap:9px}
+.content>* {flex:none}
+.sheet h2 {font-size:37px}
+.sheet h3 {margin-bottom:8px}
+.sheet .columns {gap:26px}
+.sheet .facts {margin:0; font-size:13px}
+.sheet .facts>div {gap:12px; padding:5.5px 0}
+.sheet .facts dt {flex:none}
+.sheet .facts dd {font-weight:500}
+.sheet .facts+p,.sheet table+p {margin-top:8px}
+.sheet .metrics {padding:14px 19px; gap:18px}
+.metrics strong {font-size:25px}
+.metrics>div:last-child {padding:0}
+.sheet .metrics .eyebrow {font-size:10px}
+.sheet strong {color:var(--navy)}
+.sheet .running .eyebrow {letter-spacing:.16em}
+.sheet .note-panel {padding:12px 16px; line-height:1.48}
+.sheet footer {display:flex; flex-direction:column; align-items:stretch; gap:5px; white-space:normal; font-size:11px; line-height:1.3}
+.sheet footer>div {display:flex; justify-content:space-between; align-items:center}
+.sheet footer p {color:var(--navy); font-size:11.5px; font-weight:600}
+.sheet footer b {font-variant-numeric:tabular-nums}
+.sheet.cover::before {background:linear-gradient(180deg,#0b372ea3 0%,transparent 22%,transparent 39%,#0b372eb8 60%,var(--navy) 87%)}
+.cover .cover-top strong,.cover footer p,.sheet.cover footer span:last-child {color:white}
+.cover .cover-top .eyebrow {font-size:11px; font-weight:bold}
+.cover img {object-position:60% center}
+.pp-title {margin-top:auto; margin-bottom:58px}
+.pp-title .eyebrow {font-size:12px; color:white; border-top:3px solid var(--copper); display:inline-block; padding-top:14px}
+.pp-title h1 {font:normal 88px/.96 var(--serif); letter-spacing:-.038em; margin:17px 0 25px}
+.pp-title h1 span {font-size:50px;letter-spacing:-.035em}
+.pp-title p {font:normal 24px/1.2 var(--serif); letter-spacing:-.02em; margin-bottom:8px}
+.pp-title>div:last-child {font-size:16px}
+.sheet.cover footer {color:var(--line); border-color:#ffffff75}
+.pp-banner {color:white; background:var(--navy); padding:24px 28px}
+.pp-banner .eyebrow {color:white; margin-bottom:10px}
+.pp-banner p {font:normal 25px/1.25 var(--serif); letter-spacing:-.018em}
+.pp-copy {display:grid; gap:28px; font-size:14px}
+.pp-copy section {border-top:1px solid var(--line); padding-top:11px}
+.pp-copy section:first-child {border:none; padding-top:0}
+.pp3 .contents-art {height:113px}
+.pp3 .contents-art img {object-position:50% 53%}
+.pp3 .contents-art h3 {font-size:29px; margin:5px 0 0}
+.pp3 .contents-art>div {padding:25px 24px 16px}
+.pp-index {display:grid;flex:auto;grid-template:repeat(19,1fr) / repeat(2,1fr);grid-auto-flow:column;column-gap:26px}
+.pp-index button {display:grid; grid-template-columns:34px 1fr; align-items:center; text-align:left; border:0; border-radius:0; border-bottom:1px solid var(--line); padding:0 7px; font-size:14px}
+.pp-index button strong {color:var(--copper); font-weight:600}
+.pp-index-caption {font:italic 17px/1.2 var(--serif); color:var(--navy); text-align:right}
+.pp4 .pp-banner p {font-size:26px}
+.pp-list {display:flex; flex:auto; flex-direction:column; justify-content:space-between}
+.pp-list section {display:grid; grid-template-columns:42px 1fr; gap:6px; border-top:1px solid var(--line); padding-top:12px}
+.pp-list section>span {font:normal 24px/1.1 var(--serif); color:var(--copper)}
+.pp-list h3 {font-size:21px; margin-bottom:4px}
+.pp-list p {font-size:14px; line-height:1.45}
+.pp-panorama {height:192px}
+.pp-panorama img {object-position:50% 59%}
+.pp5 .pp-list section {padding-top:10px}
+.pp6 .metrics,.pp11 .metrics,.pp12 .metrics {padding-block:13px}
+.sheet.pp6 .facts>div {padding:4.5px 0}
+.sheet .pp-fees td:first-child {white-space:nowrap}
+.sheet :is(.pp-fees,.pp-rules) :is(td,th) {padding:5px 8px}
+.sheet .pp-track :is(td,th) {padding:4.5px 6px}
+.pp-track small {margin-top:2px}
+.pp-warning {padding:10px 12px;background:var(--paper); font-size:12.5px}
+.pp-history {display:grid; grid-template-columns:1fr 1fr; gap:11px 24px}
+.sheet .pp-history p {font-size:12.5px; margin:0; line-height:1.4}
+.pp-history strong {display:block}
+.pp-location {display:grid;gap:6px}
+.pp-location svg {max-height:272px;background:var(--paper)}
+.pp8 .content {gap:7px}
+.pp8 .facts>div {padding:4px 0}
+.pp8 .content p {line-height:1.34}
+.pp8 .metrics {padding:10px 16px}
+.pp8 .note-panel {padding:8px 16px}
+.pp8 .content h3 {margin-bottom:5px}
+.pp8 .content p+p {margin-top:6px}
+.sheet .pp-data :is(td,th) {padding:9px 7px}
+.sheet.pp24 .pp-data :is(td,th) {padding:7px 5px}
+.pp-chart {display:grid;gap:13px;background:var(--paper);padding:18px}
+.pp-chart>div {display:grid;grid-template-columns:140px 1fr 114px;align-items:center;gap:18px}
+.pp-chart i {background:#e3e3d8}
+.pp-chart b {height:13px;display:block;background:var(--navy)}
+.pp-chart strong {text-align:right}
+.pp-chart div:last-child b {background:var(--copper)}
+.pp-trends {padding:12px 0 8px; border-block:1px solid var(--line)}
+.pp-trends h3 {font-size:20px}
+.sheet .pp-market :is(td,th) {padding:4px 8px}
+.pp-ledger td:not(:first-child) {width:16%}
+.pp-ledger :is(td,th) {padding:6px 9px}
+.pp-bar {display:flex; gap:2px; margin-bottom:10px; height:16px}
+.pp-bar>div {background:var(--navy)}
+.pp-bar>div:nth-child(2) {background:var(--muted)}
+.pp-bar>div:last-child {background:var(--copper)}
+.pp-sources tbody tr:not(:last-child) td:first-child::before {content:""; display:inline-block; width:8px; height:8px; margin-right:7px; background:var(--navy)}
+.pp-sources tbody tr:nth-child(2) td:first-child::before {background:var(--muted)}
+.pp-sources tbody tr:nth-child(3) td:first-child::before {background:var(--copper)}
+.pp11 .content,.pp12 .content {gap:9px}
+.sheet .pp-annual :is(td,th) {padding:3px 6px; font-size:11.5px}
+.pp-annual tbody :is(tr:nth-child(5),tr:nth-child(7),tr:nth-child(12),tr:nth-child(14)) td {font-weight:bold; color:var(--navy); background:var(--paper)}
+.pp-cap {font-size:12px; margin-bottom:8px}
+.pp-sensitivity {table-layout:fixed}
+.sheet .pp-sensitivity :is(td,th) {padding:4px 9px}
+.pp-sensitivity tbody tr:nth-child(odd) {background:var(--paper)}
+.pp-sensitivity td:first-child {font-weight:600; color:var(--navy)}
+.sheet .pp-base {display:block; background:#d4b471; color:var(--navy); margin:-4px -9px; padding:4px 9px}
+.sheet .pp-payout :is(td,th) {padding:4px 8px}
+.pp34 .pp-risks section {grid-template-columns:34px 1fr; padding-top:6px}
+.pp-risks h3 {font-size:18.5px; margin:0 0 3px}
+.pp-risks p {font-size:13px; line-height:1.38}
+.pp-risks section>span {font-size:19px}
+.pp-conflicts section {padding-top:10px}
+.pp35 .facts {background:var(--paper); padding:6px 18px}
+.pp35 .facts>div:last-child {border:0}
+.pp36 .pp-banner p {font-size:21px}
+.pp-steps section {padding-top:10px}
+.pp-steps section>span {color:white; height:34px; width:34px; background:var(--navy); display:grid; place-items:center; font:normal 17px/1 var(--serif); border-bottom:2px solid var(--copper)}
+.sheet.pp38 .facts>div {padding:4.5px 0}
+.sheet .pp-debt :is(td,th) {padding:4px 8px}
+@page {size:letter portrait; margin:.5in}
+@page :first {margin:0}
+@media print {
+  .sheet:not(.cover) {width:7.5in; height:10in; padding:0}
+  .sheet {break-inside:avoid; page-break-inside:avoid}
+  .sheet:not(:last-child) {break-after:page; page-break-after:always}
+}

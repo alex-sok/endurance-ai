@@ -15,8 +15,8 @@
 .ic-section h3{font-size:16px;margin:24px 0 6px}
 .ic-section p{line-height:1.7;max-width:88ch;margin:10px 0}
 .ic-section th{background:var(--brand-inset);color:var(--brand-deep)}
-.ic-case{display:block;border-radius:5px;text-align:center;padding:3px;background:#f6f3ef}
-.ic-pass{background:var(--brand-selected);color:var(--brand-ink)}
+.ic-case{display:block;border-radius:5px;text-align:center;padding:3px;background:var(--brand-inset);color:var(--brand-ink)}
+.ic-pass{background:var(--ds-success-wash,#eff7f2);color:var(--re-green)}
 .ic-base{outline:2px solid var(--brand-ink)}
 .ic-growth div{display:grid;grid-template-columns:28px 1fr 95px;align-items:center;text-align:right;gap:8px;margin:6px 0}
 .ic-growth i{display:block;background:var(--brand-deep);height:12px;border-radius:4px}

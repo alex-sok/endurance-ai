@@ -26,8 +26,8 @@ export function mountChat(kind, {provider} = {}) {
   const dialog = document.createElement('dialog');
   dialog.className = 'bc-dialog';
   dialog.setAttribute('aria-labelledby','brain-chat-title');
-  dialog.innerHTML = `<header class="bc-header"><div><h2 id="brain-chat-title">brainOS Chat</h2><p>Interactive demo · Fictional records</p></div>
-      <button class="bc-close" type="button" aria-label="Close brainOS Chat">×</button></header>
+  dialog.innerHTML = `<header class="bc-header"><div><h2 id="brain-chat-title">BrainOS Chat</h2><p>Interactive demo · Fictional records</p></div>
+      <button class="bc-close" type="button" aria-label="Close BrainOS Chat">×</button></header>
     <details class="bc-examples" open><summary><span>Sample questions</span><small>Choose one to run</small></summary>
       <div class="bc-prompts">${prompts.map(([id, prompt])=>`<button type="button" data-bc-prompt="${id}">${escape(prompt)}</button>`).join('')}</div>
     </details><div class="bc-body"><div class="bc-transcript" aria-live="polite" aria-busy="false"></div></div>

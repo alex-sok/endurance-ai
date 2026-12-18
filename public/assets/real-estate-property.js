@@ -34,7 +34,7 @@ export function riskSummary(rows,state){
 function compliance(p,a,state){
   const rows=obligations(p);
   return riskSummary(rows,state)+card('Compliance & risk','<div class="bw-toolbar">'+link('calendar','Portfolio calendar')+action('Add open dates to calendar','ics',p.id)+'</div>'+
-    rows.map(r=>'<details class="asset-rule"><summary>'+badge(status(r,state))+' <b>'+r.type+'</b> · '+r.date+' · '+r.owner+'</summary><p>'+r.source+' — '+r.instruction+'</p>'+
+    rows.map(r=>'<details class="asset-rule"><summary>'+badge(status(r,state))+' <b>'+r.type+'</b> · '+r.date+' · '+r.owner+'</summary><p>'+r.source+' · '+r.instruction+'</p>'+
       (state.evidence[r.key]?'<p>Review record · '+esc(state.evidence[r.key])+' · '+demoDate+'</p>'+action('Reopen','reopen',r.key):
       '<form data-form="evidence" class="bw-toolbar"><input type="hidden" name="key" value="'+r.key+'"><label>Evidence or follow-up reference<input name="note" placeholder="Record a review note" required minlength="3" maxlength="160"></label><button class="bw-button demo-primary">Record review</button></form>')+'</details>').join(''))+
     card('Exposure tests',table(['Control','Last observation','Policy','Action'],[

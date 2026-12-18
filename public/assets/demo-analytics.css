@@ -1,7 +1,7 @@
 .da-root {
   --da-ink:var(--brand-ink);--da-muted:var(--brand-muted);--da-line:var(--brand-line);--da-accent:var(--brand-ink);
   background:var(--brand-paper);color:var(--da-ink);font:14px/1.5 Inter,system-ui,sans-serif;
-  color-scheme:light;min-width:0;max-width:100%;text-align:left;letter-spacing:normal
+  min-width:0;max-width:100%;text-align:left;letter-spacing:normal
 }
 .da-root,.da-root * {box-sizing:border-box}
 dialog.da-root {
@@ -21,10 +21,10 @@ dialog.da-root::backdrop {background:#20201e66}
 .da-root form {margin:0;display:block}
 .da-root form label {display:block;font:600 13px/1.4 system-ui;color:var(--da-ink)}
 .da-root button {font:500 13px/1.4 system-ui;cursor:pointer;color:var(--da-ink);background:var(--brand-paper);border:1px solid var(--da-line);padding:7px 12px;border-radius:8px}
-.da-root button:hover,.da-root button[aria-pressed=true] {background:var(--brand-secondary);border-color:#a68a71}
+.da-root button:hover,.da-root button[aria-pressed=true] {background:var(--brand-secondary);border-color:var(--brand-rule)}
 .da-root button.da-close {font-size:23px;line-height:1;padding:6px 10px}
 .da-input {display:flex;gap:8px;width:100%;margin-top:7px}
-.da-root .da-input input {flex:1;min-width:0;background:var(--brand-paper);color:var(--da-ink);border:1px solid #a68a71;border-radius:9px;padding:11px;font:400 15px/1.4 system-ui;height:auto}
+.da-root .da-input input {flex:1;min-width:0;background:var(--brand-paper);color:var(--da-ink);border:1px solid var(--brand-rule);border-radius:9px;padding:11px;font:400 15px/1.4 system-ui;height:auto}
 .da-root .da-input button {background:var(--da-accent);color:var(--on-action,white);border:none;padding:0 16px;white-space:nowrap}
 .da-root .da-input button:hover {background:var(--brand-deep)}
 .da-prompts {display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 22px}

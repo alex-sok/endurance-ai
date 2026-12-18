@@ -4,7 +4,7 @@
   :root {
     --portal-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
     --portal-display: Georgia, "Times New Roman", serif;
-    --portal-rail: 228px;
+    --portal-rail: 248px;
     --portal-gap: clamp(16px, 3vw, 44px);
     --portal-rule: var(--ds-row-border, var(--fn-border, var(--demo-line, var(--brand-selected))));
     --portal-accent: var(--brand-ink);

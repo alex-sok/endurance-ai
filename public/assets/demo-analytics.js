@@ -176,7 +176,7 @@ function render(p,a){
   const tableRows=visible.map(({name,value,records})=>{
     const cells=[name,fmt(value),...extra.map(([k,m])=>{
       const v=aggregate(records,k,m[3]);
-      return Number.isFinite(v)?m[2](v):'—';
+      return Number.isFinite(v)?m[2](v):'–';
     })];
     return '<tr>'+cells.map((cell,i)=>i?'<td>'+escape(cell)+'</td>':'<th scope="row">'+escape(cell)+'</th>').join('')+'</tr>';
   }).join('');

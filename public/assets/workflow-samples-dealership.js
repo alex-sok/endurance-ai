@@ -94,7 +94,7 @@ const leadResponse = sample('Permission, identity and vehicle checks take priori
     if(remaining<0) late++;
     if(holds.some(Boolean)) suppressed++;
     else if(!review.some(Boolean)) drafts++;
-    return [id,store,decision(holds,review,remaining<=0?'Prioritize draft':'Prepare draft'),urgency,age,remaining,channel,consent,owner||'Unassigned',owner?workload:'—',matched?'Available':'Unconfirmed'];
+    return [id,store,decision(holds,review,remaining<=0?'Prioritize draft':'Prepare draft'),urgency,age,remaining,channel,consent,owner||'Unassigned',owner?workload:'–',matched?'Available':'Unconfirmed'];
   });
   return {title:'Lead response and assignment queue',summary:`${late} of ${rows.length} leads are overdue. Outreach holds · ${suppressed}. Eligible drafts · ${drafts}. Internal reviews · ${rows.length-suppressed-drafts}.`,
     headers:['Lead','Store','Action','Timing','Minutes elapsed','Minutes left','Channel','Permission','Owner','Open leads','Stock match'],rows,
@@ -133,7 +133,7 @@ const payroll = sample('Missing records block release. Reconcile every variance 
       short+=Math.max(-variance,0);
       if(!reviews.some(Boolean)) clear+=requested;
     }
-    return [id,store,decision(holds,reviews,'Matched · payroll sign-off'),money(gross),pct(rate),pct(share),money(bonus),money(back),money(requested),plan?money(calculated):'Unverified',plan?money(variance):'—'];
+    return [id,store,decision(holds,reviews,'Matched · payroll sign-off'),money(gross),pct(rate),pct(share),money(bonus),money(back),money(requested),plan?money(calculated):'Unverified',plan?money(variance):'–'];
   });
   return {title:'Dealer commission audit',summary:`${money(submitted)} submitted. ${money(blocked)} held for evidence, ${money(submitted-blocked-clear)} in review and ${money(clear)} matched. ${submitted>v.batch?'CFO batch approval required.':'Payroll manager approval required.'}`,
     headers:['Deal','Store','Decision','Eligible gross','Plan rate','Rep share','Bonus','Chargeback','Submitted','Modeled pay','Submitted less model'],rows,

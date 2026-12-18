@@ -18,7 +18,7 @@ export default function DemoLibrary(){
     <link rel="preload" as="image" href="/assets/models.webp" media="(width > 720px)" fetchPriority="high" />
     <main id="main">
       <div className="wrap directory-intro">
-        <h1>Try brainOS</h1>
+        <h1>Try BrainOS</h1>
         <p className="lead">Four working demos. Sample records, no account required.</p>
       </div>
       <section className="wrap desk-browser" data-switcher="" aria-label="Interactive workspaces">
@@ -50,7 +50,7 @@ export default function DemoLibrary(){
       <section className="wrap chapter demo-extras">
         <h2>More to explore</h2>
         <div className="demo-links">
-          <a href="/brain/demo"><strong>Ask brainOS</strong><span>Follow a question to its sources.</span></a>
+          <a href="/brain/demo"><strong>Ask BrainOS</strong><span>Follow a question to its sources.</span></a>
           <a href="/brain-os"><strong>Industry console</strong><span>Explore operations across seven industries.</span></a>
           <a href="/margins"><strong>Margins</strong><span>Trace an agent’s commission from load to statement.</span></a>
         </div>

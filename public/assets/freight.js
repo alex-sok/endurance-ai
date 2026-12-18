@@ -53,7 +53,7 @@ const detailContent = document.querySelector('#detail-content');
 const names = Object.keys(sections);
 const extraPages = ['control','crm','followups','lanes','carriers','agent-portal','invoice-audit','payment-inbox'];
 nav.querySelector('a[href="#rate-confirmation"]').insertAdjacentHTML('afterend',extraPages.map(k=>
-  '<a class="ws-nav-link" href="#'+k+'" aria-label="'+sections[k][0]+'">'+icon(sections[k][1])+'<span class="ws-nav-label">'+sections[k][0]+'</span></a>'
+  '<a class="ws-nav-link" href="#'+k+'" title="'+sections[k][0]+'">'+icon(sections[k][1])+'<span class="ws-nav-label">'+(k==='invoice-audit'?'Invoice Audit':sections[k][0])+'</span></a>'
 ).join(''));
 const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:2});
 const money = number => usd.format(number);
@@ -162,7 +162,7 @@ function choice(label,key,values) {
 const matchesFilter=(key,value)=>!filters[key]||filters[key].startsWith('All ')||filters[key]===value;
 const sum=(rows,get)=>rows.reduce((n,row)=>n+get(row),0);
 const margin=l=>l.customer-l.carrier;
-const pct=(n,d)=>d?(n*100/d).toFixed(1)+'%':'—';
+const pct=(n,d)=>d?(n*100/d).toFixed(1)+'%':'–';
 const datetime=stamp=>stamp?new Date(stamp).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Pending';
 const shipment=id=>state.loads.find(l=>l.id===id);
 const boardLink=l=>'<a class="btn secondary sm" href="#loads?view=queue&history=yes&load='+l.id+'">Open in Load Board ↗</a>';
@@ -188,7 +188,7 @@ function control() {
     section('Order to settlement',rows.length+' records in this queue. Select a load for its schedule, economics and next action.')+
     table(['Load','Account','Work queue','Rate','Carrier invoice','Commission'],rows.map(l=>[
       record('load',l.id),l.account,badge(workflow(l)),record('rate',l.id,rateStatus(l)),
-      invoiceFor(l)?record('payment',invoiceFor(l).id,invoiceFor(l).id):'—',shipping(l)&&l.pod?'Eligible':'Pending POD'
+      invoiceFor(l)?record('payment',invoiceFor(l).id,invoiceFor(l).id):'–',shipping(l)&&l.pod?'Eligible':'Pending POD'
     ]))+
     (state.activity.length?section('Activity','Most recent sample changes first.')+table(['Record','Action'],state.activity):'');
 }
@@ -476,7 +476,7 @@ function render() {
     }
     main.replaceChildren(store.root);
     const sector = new URLSearchParams(location.hash.split('?')[1]).get('industry');
-    store.open(page, sector);
+    store.open(page, sector || 'Logistics');
     return;
   }
   main.className = page==='overview'?'home workspace-home':'portal-main';

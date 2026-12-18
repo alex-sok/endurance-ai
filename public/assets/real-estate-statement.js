@@ -3,38 +3,43 @@ import {downloadCsv,escapeHtml as esc} from './real-estate-ui.js';
 const sum=v=>v.reduce((a,b)=>a+b,0);
 // The display may align January to December, but trailing windows always end at the period close.
 const trailing=(v,n)=>sum(v.slice(-n))/n;
-const fmt=n=>n<0?'('+(-n).toLocaleString('en-US')+')':n===0?'—':n.toLocaleString('en-US');
+const fmt=n=>n<0?'('+(-n).toLocaleString('en-US')+')':n===0?'–':n.toLocaleString('en-US');
 const date=s=>new Date(s+'-01T12:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
 const style=`
-:host{display:block;min-width:0;margin:20px 0;color:#20201e;font:14px/1.4 system-ui;container-type:inline-size}
+:host{display:block;min-width:0;margin:20px 0;color:var(--brand-ink);font:14px/1.4 var(--demo-font);container-type:inline-size}
 *{box-sizing:border-box}
-article{border:1px solid #dad8cf;border-radius:12px;background:white;overflow:hidden}
+article{border:1px solid var(--brand-rule);border-radius:12px;background:var(--brand-paper);overflow:hidden}
 header,footer{padding:17px 19px}
-small,footer{font-size:12px;color:#5d5d56}
+small,footer{font-size:12px;color:var(--brand-muted)}
 small{font-weight:600;letter-spacing:.05em;text-transform:uppercase}
-h2{font:normal 30px/1.1 Georgia;margin:6px 0}
+h2{font:500 30px/1.1 var(--demo-display);margin:6px 0}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px}
-button,select{background:white;border:1px solid #dad8cf;border-radius:6px;font:inherit;font-size:13px;color:inherit;cursor:pointer;padding:7px 10px;max-width:100%}
+button,select{background:var(--brand-paper);border:1px solid var(--brand-rule);border-radius:6px;font:inherit;font-size:13px;color:inherit;cursor:pointer;padding:7px 10px;max-width:100%}
 select{font-weight:600}
-button:hover,select:hover{background:#efede6}
-button:last-child[data-export]{margin-left:auto;background:#20201e;color:white}
-section{max-height:65vh;overflow:auto;scrollbar-color:#a68a71 #faf9f6}
+button:hover,select:hover{background:var(--brand-secondary)}
+button[data-export]{margin-left:auto}
+button[data-export],button[aria-pressed=true]{background:var(--brand-ink);color:var(--on-action,white);border-color:transparent}
+button[aria-pressed=true]::before{content:'✓ '}
+:focus-visible{outline:2px solid var(--brand-brown);outline-offset:2px}
+section:focus-visible,th button:focus-visible{outline-offset:-2px}
+section{max-height:65vh;overflow:auto}
 table{width:100%;border-spacing:0;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
-th,td{padding:9px 12px;text-align:right;border-bottom:1px solid #e9e7e0;background:white}
-th:first-child{text-align:left;position:sticky;left:0;z-index:1;border-right:1px solid #e6e5e0;white-space:normal;min-width:227px;max-width:265px}
-thead th{position:sticky;top:0;background:#f3f2ee;z-index:2;font-size:12px}
-thead th:first-child{z-index:3;background:#f3f2ee}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--brand-line);background:var(--brand-paper)}
+th:first-child{text-align:left;position:sticky;left:0;z-index:1;border-right:1px solid var(--brand-line);white-space:normal;min-width:227px;max-width:265px}
+thead th{position:sticky;top:0;background:var(--brand-secondary);z-index:2;font-size:12px}
+thead th:first-child{z-index:3}
 td{min-width:100px}
-.group>*{background:#f3f2ee;font-weight:600}
+.group>*{background:var(--brand-inset);font-weight:600}
 .group th{padding:0}
+.group:not(.continuation) th>small{padding:0 10px 6px 30px}
 th button{display:flex;gap:7px;align-items:center;text-align:left;width:100%;font:inherit;border:0;background:transparent;min-height:39px}
 th button:before{content:'+';width:13px;flex:none;font-size:16px}
 th button[aria-expanded=true]:before{content:'−'}
 .detail th{font-weight:400;padding-left:23px}
-i{display:inline-block;font:11px monospace;color:#5d5d56;margin-right:7px}
-.subtotal>*{font-weight:bold;background:#e9e7e0}
-.key>*{background:#20201e;color:white;font-weight:600;padding-block:12px}
-.detail:hover>*{background:#faf9f6}
+i{display:inline-block;font:11px monospace;color:var(--brand-muted);margin-right:7px}
+.subtotal>*{font-weight:bold;background:var(--brand-selected)}
+.key>*{background:var(--brand-rule);font-weight:650;padding-block:12px}
+.detail:hover>*{background:var(--brand-inset)}
 td:nth-child(2){font-weight:650}
 @container(max-width:540px){
 header,footer{padding:12px}
@@ -50,20 +55,18 @@ th button{padding:7px 5px;gap:3px}
 i{display:block}
 }
 @media print{nav{display:none}section{max-height:none;overflow:visible}table{font-size:6pt}th,td,th:first-child{min-width:0;padding:2px}tr{break-inside:avoid}}
-button[aria-pressed=true]{background:#20201e;color:white;border-color:#20201e}
-button[aria-pressed=true]::before{content:'✓ ';color:#dad8cf}
-.summary{overflow:auto;margin:0 16px 14px;border-radius:7px;border:1px solid #e6e5e0}
+.summary{overflow:auto;margin:0 16px 14px;border-radius:7px;border:1px solid var(--brand-line)}
 .summary :is(td,th){padding:5px 9px;min-width:80px;font-weight:450}
-.summary th:first-child{min-width:50px;width:15%;background:#faf9f6}
-.summary thead th,.summary tfoot :is(td,th){font-weight:650;background:#e9e7e0}
-.summary tbody tr:hover>*{background:#f3f2ee}
-.summary td:nth-child(3){background:#faf9f6}
+.summary th:first-child{min-width:50px;width:15%}
+.summary tbody th,.summary tbody td:nth-child(odd){background:var(--brand-inset)}
+.summary thead th,.summary tfoot :is(td,th){font-weight:650;background:var(--brand-secondary)}
+.summary tbody tr:hover>*{background:var(--brand-selected)}
 .summary thead th{white-space:normal;line-height:1.25}
-.explanation{padding:0 16px 12px}.caption{font-size:12px;color:#5d5d56;margin-top:8px}
+.explanation{padding:0 16px 12px}.caption{font-size:12px;color:var(--brand-muted);margin-top:8px}
 #metric{font-size:15px;font-weight:600;border:0;padding-left:0}
 #actions{padding:0 16px 12px}
 section th small{display:block;text-transform:none;font-size:11px;letter-spacing:0;color:inherit;font-weight:400}
-section tr:not(.key) td:nth-child(2){background:#efede6}
+section :is(.detail,.group) td:nth-child(2){background:var(--brand-secondary)}
 section .continuation th{padding:5px 10px 5px 32px}
 section .continuation td{padding-block:6px}
 section .continuation>*{border-top:0}

@@ -1,6 +1,6 @@
 // Synthetic contract book. No company records or ledger connections.
 function mountSchedule(host,projects,billings,initial){
- const round=Math.round, fmt=v=>v<0?'('+(-v).toLocaleString('en-US')+')':v===0?'—':v.toLocaleString('en-US');
+ const round=Math.round, fmt=v=>v<0?'('+(-v).toLocaleString('en-US')+')':v===0?'–':v.toLocaleString('en-US');
  const pct=v=>(v*100).toFixed(2)+'%';
  const names=['Juniper','Slate Hill','Mesa','Falcon','Cedar Ridge','Sandstone','Granite','Pinecrest','Lakeshore','Briar','Highland','Ridgeline'];
  const scopes=['Medical Pavilion','School Expansion','Research Labs','Data Center','Distribution Hub','Community College','Civic Plaza','Water Plant','Hotel Renovation','Transit Center'];

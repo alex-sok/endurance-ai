@@ -80,7 +80,7 @@ function crRegister(page=state.page){
     crBlock('Operating review','Budget assumes a 28% gross margin. Select a month to inspect its drivers.',`<div class="cr-choices">${months.slice(0,9).map((m,i)=>`<button data-cr-month="${i}" aria-pressed="${i===month}">${m}</button>`).join('')}</div>`+
     crTable('Line|Budget|Actual|Variance|Change vs. prior month', ['Revenue','Job costs','Gross profit'].map((s,i)=>{
       const b=(.86+month*.032)*[1,.72,.28][i],actual=j=>[revenue[j],costs[j],revenue[j]-costs[j]][i],a=actual(month),v=(a/b-1)*100;
-      return [s,money(b*1e6),money(a*1e6),v.toFixed(1)+'%'+(Math.abs(v)>=5?' · Review':''),month?money((a-actual(month-1))*1e6):'—'];
+      return [s,money(b*1e6),money(a*1e6),v.toFixed(1)+'%'+(Math.abs(v)>=5?' · Review':''),month?money((a-actual(month-1))*1e6):'–'];
     }))+crAction('month'+month,'Mark review complete','Reviewed'));
   if(page==='manpower')return heading('Manpower & EAC','Plan field staffing and review outstanding timecards.')+
     crBlock('Staffing outlook','Labor uses 30% of forecast revenue, with 154.8 productive hours per field employee.',crControls(crField('crew','Field employees',1,200)+crField('rate','Loaded rate ($/hr)',10,250))+

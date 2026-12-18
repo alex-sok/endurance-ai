@@ -17,7 +17,7 @@ bw-comps .cmp-filter,bw-comps .cmp-controls{margin:16px 0;align-items:end}
 .cmp-geo {background:var(--brand-secondary);display:grid;align-items:center;overflow:auto;flex:1}
 .cmp-world {width:100%;min-width:650px;position:relative}
 .cmp-world svg,.cmp-city svg {display:block;width:100%}
-.cmp-cluster,.cmp-pin {position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);height:32px;width:32px;background:var(--pin,var(--demo-accent));border-radius:50%;border:2px solid white;color:var(--on-action,white);font-size:12px;font-weight:600;box-shadow:0 1px 4px #20201e33;padding:0}
+.cmp-cluster,.cmp-pin {position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);height:32px;width:32px;background:var(--pin,var(--demo-accent));border-radius:50%;border:2px solid var(--brand-paper);color:var(--on-action,white);font-size:12px;font-weight:600;box-shadow:0 1px 4px #20201e33;padding:0}
 .cmp-pin {width:13px;height:13px}
 :is(.cmp-pin,.cmp-cluster):is(:hover,:focus-visible,[aria-pressed=true]) {outline:3px solid #d19e57;z-index:1;scale:1.08}
 .cmp-urban {display:grid;place-items:center;background:radial-gradient(circle,var(--brand-paper),var(--brand-secondary));position:relative;height:100%}
@@ -25,8 +25,9 @@ bw-comps .cmp-filter,bw-comps .cmp-controls{margin:16px 0;align-items:end}
 .cmp-urban>button {position:absolute;left:10px;top:10px;font-size:12px}
 .cmp-urban>b {position:absolute;bottom:6px;left:10px;color:var(--demo-accent);font-size:12px}
 .cmp-credit {font-size:12px;padding:9px 12px;background:var(--brand-paper);color:var(--demo-accent)}
-.cmp-credit span {color:#926022}
-.cmp-credit em {color:var(--brand-brown);font-style:normal}
+.cmp-panel:has(.cmp-city) .cmp-credit {color:var(--re-green)}
+.cmp-credit span {color:var(--brand-brown)}
+.cmp-credit em {color:var(--comparison);font-style:normal}
 .cmp-controls,.cmp-register {scroll-margin:75px}
 .cmp-link {color:var(--demo-accent);text-decoration:underline;text-underline-offset:3px;text-align:left;font-weight:550;border:0;padding:0;background:none}
 .cmp-register tr:has(.cmp-link[aria-pressed=true]) {background:var(--demo-accent-soft)}
