@@ -9,9 +9,16 @@ const examples = {
   "supplier-invoice": [20, 240],
   "capital-draw": [60000, 10000],
   "warranty-recovery": [690, 80],
+  "design-fee": [12000, 12000],
+  "field-ticket": [1250, 1250],
+  "vendor-visits": [1, 175],
+  "golf-outing": [2000, 4300],
+  "capital-call": [150000, 10000],
+  "delivery-payout": [1175, 35],
+  "fee-realization": [9200, 200],
 };
 
-test("the five browser examples agree with the workbook and link back to their workflows", () => {
+test("all twelve browser examples agree with the workbook and link back to their workflows", () => {
   assert.deepEqual(Object.keys(examples).sort(), [...toolNames].sort());
   for (const name of toolNames) {
     assert.equal(toolForPage[toolIndex[name].guide], name);

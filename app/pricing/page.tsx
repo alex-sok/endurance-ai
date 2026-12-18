@@ -1,10 +1,11 @@
+import { ComparisonTable } from "@/app/products/comparison";
 import { PriceGuide, PlanFlow } from "@/app/experience/price-guide";
 import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
 import { BRAIN_BANDS } from "@/components/landing/brain-pricing-content";
-import { BANDS, PRICE } from "@/components/margins/pricing-content";
+import { BANDS } from "@/components/margins/pricing-content";
 import styles from "./comparison.module.css";
 
 export const metadata = pageMetadata("/pricing");
@@ -101,30 +102,10 @@ return <Frame current="/pricing">
 <section className={`wrap ${styles.compare}`} id="compare" aria-labelledby="compare-title">
   <p className="eyebrow">Compare products</p>
   <h2 id="compare-title">Which Endurance product do I need?</h2>
-  <table aria-labelledby="compare-title">
-    <thead>
-      <tr><th scope="col">Product</th><th scope="col">What your team can do</th><th scope="col">Monthly pricing</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row"><a href="/brain">Brain</a></th>
-        <td>Find a customer’s written instructions and open the source document.</td>
-        <td><a href="/brain/pricing">{BRAIN_BANDS[0].monthly} a month</a><span>{BRAIN_BANDS[0].range} people. No setup fee.</span></td>
-      </tr>
-      <tr>
-        <th scope="row"><GuideLink href="/use-cases/freight-brokerage">Brain OS</GuideLink></th>
-        <td>Use those instructions to draft an order in McLeod or find delivery paperwork before billing.</td>
-        <td><a href="/book">Custom quote</a><span>Based on usage and integrations. Workflow apps and onboarding are separate.</span></td>
-      </tr>
-      <tr>
-        <th scope="row"><a href="/margins">Margins</a></th>
-        <td>Calculate broker commissions, catch duplicate loads and trace each payout back to the original load.</td>
-        <td><a href="/margins/pricing">{BANDS[0].monthly} a month</a><span>{BANDS[0].range} weekly payees. See the {PRICE.implementation} implementation fee and credit terms.</span></td>
-      </tr>
-    </tbody>
-  </table>
+  <ComparisonTable/>
   <h3>Does the Brain plan include TMS order writes?</h3>
   <p>No. Brain answers questions with sources. Endurance quotes Brain OS workflows and the connection to your transportation management system separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
+  <p><GuideLink href="/products">Compare all four products and implementation steps</GuideLink></p>
   <p><GuideLink href="/compare">Compare Brain OS and Margins with your current process</GuideLink></p>
   <p><GuideLink href="/trust">Check permissions, rollout steps and pilot terms</GuideLink></p>
 </section>

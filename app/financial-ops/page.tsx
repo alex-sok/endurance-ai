@@ -2,7 +2,9 @@ import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import Script from "next/script";
-import { Landmark, Mail, Pause, Play, Plus, ReceiptText, X } from "lucide-react";
+import { financeIndex, financeGuides, financePath } from "@/lib/finance-guides";
+import guideStyles from "./guides.module.css";
+import { ArrowUpRight, Landmark, Mail, Pause, Play, Plus, ReceiptText, X } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 import { DepositGuide } from "./guide";
@@ -308,6 +310,14 @@ export default function FinancialOps() {
               </details>
             ))}
           </div>
+        </section>
+        <section className={`fo-wrap ${guideStyles.index}`} aria-labelledby="fo-guides">
+          <h2 id="fo-guides">Financial Ops review guides</h2>
+          <nav aria-label="Finance workflows">
+            {financeGuides.map(slug => <GuideLink key={slug} href={financePath(slug)}>
+              <span>{financeIndex[slug].label}</span>{financeIndex[slug].title}<ArrowUpRight size={20}/>
+            </GuideLink>)}
+          </nav>
         </section>
         <section className="fo-contact fo-wrap">
           <div>

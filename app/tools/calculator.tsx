@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Calculator as Icon, RotateCcw } from "lucide-react";
 import type { Tool } from "@/lib/operations-tools";
-import { worksheets, calculate } from "./calculations";
+import { worksheets, calculate, inputLimit } from "./calculations";
 import ui from "../evidence/pages.module.css";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -22,7 +22,7 @@ export function Calculator({ tool }: { tool: Tool }) {
     {sheet.fields.map(([label, unit], i) => <label key={label}>
       <span>{label}<small>{unit}</small></span>
       <input type="number" inputMode={unit === "units" ? "numeric" : "decimal"} aria-label={label}
-        min={0} max={unit === "%" ? 100 : unit === "units" ? 1000000 : 999999999} step={unit === "units" ? 1 : .01}
+        min={0} max={inputLimit(unit)} step={unit === "units" ? 1 : .01}
         value={inputs[i]} onChange={event => setInputs(inputs.map((input, j) => i === j ? event.target.value : input))}/>
     </label>)}
     <div role="status" aria-atomic="true" className={ui.output}>

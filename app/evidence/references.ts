@@ -5,6 +5,26 @@ import type { publicPages } from "@/lib/seo";
 // External publications explain record types and methods. Deployment claims
 // come solely from the linked Endurance studies and technical guide.
 export const references = {
+  dupe: {
+    label: "Microsoft Learn · Vendor invoice controls",
+    url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoices-overview",
+    note: "Microsoft describes a configurable check for an invoice number already posted. Confirm which controls are enabled in your ledger and also check bills awaiting approval.",
+  },
+  aging: {
+    label: "Microsoft Learn · Receivables and collections",
+    url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-receivable/collections-credit-accounts-receivable",
+    note: "The collections view distinguishes aged balances, customer transactions and follow-up activities. A refreshed balance and a dated payment promise answer different questions.",
+  },
+  payout: {
+    label: "Stripe · Payout reconciliation",
+    url: "https://docs.stripe.com/payouts/reconciliation",
+    note: "Stripe explains how to trace an automatic payout to its underlying transactions. For manual payouts, confirm the allocation separately with the person who initiated the transfer.",
+  },
+  close: {
+    label: "Microsoft Learn · Financial period close",
+    url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace",
+    note: "The close workspace tracks owners, task dependencies and completion status. Identify which unfinished task actually blocks the next review.",
+  },
   wip: {
     label: "CMAA · Work in progress schedules",
     url: "https://www.cmaanet.org/sites/default/files/resource/WIP%20Schedules.pdf",

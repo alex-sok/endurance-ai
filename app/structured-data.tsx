@@ -96,7 +96,7 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
   const section = path.split("/")[1];
   const labels: Record<string, string> = {
     guides: "Freight guides", workflows: "Freight workflows", integrations: "Integrations", compare: "Comparisons",
-    tools: "Calculators", research: "Case studies",
+    tools: "Calculators", research: "Case studies", "financial-ops": "Financial Ops",
   };
   const article = {
     "@type": "Article", "@id": url + "#article", url, headline,

@@ -1,0 +1,15 @@
+.index { margin-top: clamp(5rem,9vw,9rem) }
+.index nav { display: grid; margin-top: 2rem }
+.index a { display:grid; grid-template-columns: minmax(11rem,25%) 1fr auto; gap:1.3rem; align-items:center; border-top:1px solid var(--line); padding:1.55rem 0; font-size:clamp(1.15rem,1.6vw,1.45rem); color:var(--ink); line-height:1.45; letter-spacing:-.02em }
+.index a span { color:var(--muted); font-size:.98rem; letter-spacing:normal }
+.index a:hover { text-decoration: underline; text-underline-offset:.25rem }
+.index svg { color:var(--orange) }
+h2.record { font-size:clamp(1.32rem,1.8vw,1.62rem); line-height:1.15; letter-spacing:-.035em; margin:1.6rem 0 1rem; font-weight:520 }
+dl.figures.figures { gap:0 }
+dl.figures.figures > div { display:flex; gap:1rem; align-items:baseline; justify-content:space-between; padding:.72rem 0; border-top:1px solid var(--line) }
+dl.figures.figures dt, dl.figures.figures dd { margin:0; font-size:1rem; line-height:1.4; letter-spacing:normal; text-transform:none }
+dl.figures.figures dd { text-align:right; font-weight:520 }
+@media(max-width:720px){
+ .index a { grid-template-columns: 1fr auto; gap:.4rem 1rem }
+ .index a span { grid-column:1 / -1 }
+}

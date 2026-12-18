@@ -164,8 +164,16 @@ table_path = research + "/observations.csv"
 worksheet = "/resources/operations-review.xlsx"
 checklist = "/resources/buyer-review.txt"
 calculators = {"/tools/" + slug for slug in (
-    "accessorial-revenue", "construction-wip", "supplier-invoice", "capital-draw", "warranty-recovery")}
-additions = calculators | {research, "/trust", "/tools"}
+    "accessorial-revenue", "construction-wip", "supplier-invoice", "capital-draw", "warranty-recovery",
+    "design-fee", "field-ticket", "vendor-visits", "golf-outing", "capital-call", "delivery-payout", "fee-realization")}
+finance_examples = {
+    "/financial-ops/accounts-payable": ("$2,350", "$150", "$2,300", "$50"),
+    "/financial-ops/duplicate-invoices": ("1098", "$420", "$0", "$30 increase"),
+    "/financial-ops/collections": ("$4,600", "$1,600", "$3,000"),
+    "/financial-ops/bank-reconciliation": ("$1,000", "$970", "$30", "$0 unexplained", "$960 by $10"),
+    "/financial-ops/month-end-close": ("12", "Three checks remain", "Two remain"),
+}
+additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", "/products", "/financial-ops"}
 reference_file = Path(__file__).resolve().parents[1] / "app/evidence/references.ts"
 references = set(re.findall(r'url: "(https://[^"]+)"', reference_file.read_text(encoding="utf-8")))
 
@@ -173,7 +181,7 @@ references = set(re.findall(r'url: "(https://[^"]+)"', reference_file.read_text(
 def check_evidence(pages):
     copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
     cited = set()
-    for path in industry_articles | calculators | {p for p in pages if p.startswith(("/guides/", "/workflows/", "/compare/", "/integrations/"))}:
+    for path in industry_articles | calculators | finance_examples.keys() | {p for p in pages if p.startswith(("/guides/", "/workflows/", "/compare/", "/integrations/"))}:
         doc = pages[path]
         article, = (item for item in doc.schema if item["@type"] == "Article")
         external = references.intersection(article["citation"])
@@ -191,6 +199,19 @@ def check_evidence(pages):
     for path in calculators:
         assert {worksheet, "/book", "/tools"} <= pages[path].section_links["main"], path
         assert "Fictional example" in copy[path] and "Calculated in this tab" in copy[path]
+    assert finance_examples.keys() <= pages["/financial-ops"].section_links["main"]
+    for target, facts in finance_examples.items():
+        assert {"/trust", "/products", "/pricing", "/book", "/financial-ops"} <= pages[target].section_links["main"]
+        for fact in (*facts, "Fictional example", "Separate scenario", "Review owner", "read-only"):
+            assert fact in copy[target], (target, fact)
+    product_list, = (o for o in pages["/products"].schema if o["@type"] == "CollectionPage")
+    expected_urls = {origin + url for url in ("/brain", "/", "/margins", "/financial-ops")}
+    assert {o["url"] for o in product_list["mainEntity"]["itemListElement"]} == expected_urls
+    for target in ("/products", "/pricing"):
+        for fact in ("Financial Ops", "Brain OS", "Margins", "$1,250", "$1,950", "TMS", "quote"):
+            assert fact in copy[target], (target, fact)
+    for fact in ("third live run", "$9,500", "$12,000", "written quote", "whether the credits can be combined"):
+        assert fact in copy["/products"], fact
     directory = pages["/use-cases"]
     hubs = {*sector_paths, "/use-cases/freight-brokerage"}
     assert hubs <= directory.section_links["main"], "Missing industry guide"
@@ -213,7 +234,10 @@ def check_evidence(pages):
             assert "By Endurance AI Labs" in copy[path] and "Brain OS" in copy[path], (path, "attribution")
             assert "fictional" in copy[path].lower(), (path, "label the example")
             assert any("dateCreated" in a or "datePublished" in a for a in doc.schema if a["@type"] == "Article"), path
+            if group == "workflows":
+                assert "Initial result" in copy[path] and "Revised result" in copy[path], path
             if group == "integrations":
+                assert "permissions" in doc.ids and "Who should review" in copy[path] and "user lacks permission" in copy[path]
                 assert "Proposed pilot" in copy[path] and "Keep writes disabled" in copy[path], path
             if group == "compare":
                 assert "Setup plus 12 months of fees and staff time" in copy[path], path
@@ -463,6 +487,7 @@ for directory in directories:
 assert resources <= {row["path"] for row in questions}
 resources.update(industry_articles)
 resources.update(calculators)
+resources.update(finance_examples)
 assert table_path in pages[research].section_links["main"]
 dataset, = (item for item in pages[research].schema if item["@type"] == "Dataset")
 assert dataset["distribution"][0]["contentUrl"] == origin + table_path
@@ -477,11 +502,12 @@ for row, expected in zip(records, [(94, 375, 100), (9, 94, 100), (20, 24299, 100
 assert b"Pilot decision" in fetch(checklist)[1]
 with ZipFile(BytesIO(fetch(worksheet)[1])) as workbook:
     tabs = ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")
-    assert [tab.get("name") for tab in tabs] == ["Accessorials", "WIP", "Receipts", "Draws", "Warranty"]
-    for i, reference in enumerate((150, 12000, 240, 10000, 80), 1):
+    assert [tab.get("name") for tab in tabs] == ["Accessorials", "WIP", "Receipts", "Draws", "Warranty",
+                                               "Design", "Tickets", "Visits", "Outings", "Calls", "Payouts", "Realization"]
+    for i, reference in enumerate((150, 12000, 240, 10000, 80, 12000, 1250, 175, 4300, 10000, 35, 200), 1):
         sheet = ElementTree.fromstring(workbook.read(f"xl/worksheets/sheet{i}.xml"))
         assert sheet.findall(".//{*}dataValidation") and not sheet.findall('.//{*}c[@t="e"]')
-        column = "I" if i == 4 else "G"
+        column = {4: "I", 7: "H"}.get(i, "G")
         assert float(sheet.find(f'.//{{*}}c[@r="{column}12"]/{{*}}v').text) == reference
         assert sheet.find(f'.//{{*}}c[@r="{column}44"]/{{*}}f') is not None
 
@@ -522,7 +548,9 @@ for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", 
     assert article["headline"] == doc.h1[0], path
     assert doc.meta["og:image"] == [article["image"]], (path, "article image")
     assert article["publisher"]["name"] == "Endurance AI Labs"
-    if path == research:
+    if path in finance_examples:
+        assert article["about"]["name"] == "Financial Ops"
+    elif path == research:
         assert [brand["name"] for brand in article["about"]] == ["Brain OS", "Margins"]
     else:
         assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "Brain OS")

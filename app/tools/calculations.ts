@@ -1,6 +1,7 @@
 import type { Tool } from "../../lib/operations-tools.ts";
 
-type Unit = "USD" | "%" | "units";
+type Unit = "USD" | "%" | "units" | "hours" | "×";
+export const inputLimit = (unit: Unit) => unit === "%" || unit === "×" ? 100 : unit === "units" || unit === "hours" ? 1000000 : 999999999;
 type Input = [label: string, unit: Unit, example: number];
 type Worksheet = {
   tab: string;
@@ -71,6 +72,83 @@ export const worksheets: Record<Tool, Worksheet> = {
     labels: ["Payment shortfall", "Claim reconciles", "Excess payment"],
     advice: ["Check the remittance reason and claim file before considering a resubmission.", "The adjusted claim and recorded payments agree.", "Verify allocation and possible duplicate remittances."],
   },
+  "design-fee": {
+    tab: "Design",
+    fields: [["Additional design hours", "hours", 80], ["Hourly rate", "USD", 150], ["Fee already covered", "USD", 0]],
+    question: "How much design work is outside the approved fee?",
+    answer: "Combine extra hours for people billing at the same rate. Compare their estimated fee with any amount already covered by the agreement.",
+    method: "Multiply additional hours by the hourly rate, round to cents and subtract the fee already allowed for that work. Two designers working 40 hours each contribute 80 hours.",
+    verify: "Check the signed scope, phase and rate for each role. Price different rates separately. Ask the principal to approve a proposal before discussing a fee change.",
+    detail: "Estimated extra work",
+    labels: ["Proposed addition", "Covered by fee", "Unused allowance"],
+    advice: ["Document the added deliverables before proposing this fee.", "The entered allowance covers this estimate exactly.", "Check the remaining allowance against the same scope."],
+  },
+  "field-ticket": {
+    tab: "Tickets",
+    fields: [["Approved crew hours", "hours", 8], ["Rate per hour", "USD", 145], ["Supported equipment", "USD", 90], ["Already billed", "USD", 0]],
+    question: "What amount on this field ticket still needs billing?",
+    answer: "Add documented equipment charges to approved crew labor and deduct anything already invoiced against the same field ticket.",
+    method: "Multiply approved hours by one hourly rate. Round labor to cents, add supported equipment charges, then subtract earlier billing. With no receipt for the $90 fee in the sample, enter zero for equipment.",
+    verify: "Match the ticket ID, service date, approved hours and rate sheet. Use either crew hours or individual hours consistently. Verify the approval and receipts before preparing a bill.",
+    detail: "Supported ticket total",
+    labels: ["Potentially unbilled", "Ticket reconciles", "Billed above support"],
+    advice: ["Check prior invoices and site sign-off before billing.", "The supported ticket and invoiced amount agree.", "Check whether an earlier invoice includes a duplicate line."],
+  },
+  "vendor-visits": {
+    tab: "Visits",
+    fields: [["Visits billed", "units", 3], ["Confirmed visits", "units", 2], ["Rate per visit", "USD", 175]],
+    question: "How much of the vendor bill needs visit evidence?",
+    answer: "Compare billed visits with distinct site records for the same service period. Apply one rate to the difference. The sample uses a fictional $175 per visit.",
+    method: "Subtract confirmed visits from billed visits. Multiply the visit difference by the agreed rate. A negative count indicates more visits were logged than billed.",
+    verify: "Match the building, service reference and date. Remove duplicate scans. Check whether repeat calls are covered by a monthly contract or a warranty.",
+    detail: "Billed less confirmed", detailUnit: "units",
+    labels: ["Unverified visit value", "Visit counts match", "More visits logged"],
+    advice: ["Request the missing visit log before approving that charge.", "Counts match. Verify rates and contract coverage separately.", "Check for an unbilled visit or a duplicate entry in the site log."],
+  },
+  "golf-outing": {
+    tab: "Outings",
+    fields: [["Final event total", "USD", 6300], ["Verified deposits", "USD", 2000], ["Other payments", "USD", 0]],
+    question: "How much is left on the group’s outing invoice?",
+    answer: "Apply deposits and other posted payments to the final event total. Count each receipt once, even when both the tee sheet and the point of sale show it.",
+    method: "Add verified deposits and other payments. Subtract the sum from the final total including agreed fees and taxes. In the sample, a second $500 deposit reduces the balance to $3,800.",
+    verify: "Check the event ID, final headcount, cart charges and deposit receipts. Confirm any refund or credit with the event lead before issuing a statement.",
+    detail: "Payments applied",
+    labels: ["Remaining balance", "Outing paid", "Excess payment"],
+    advice: ["Match deposits and final charges before sending the statement.", "These payments cover the event total.", "Check for duplicate receipts and prior refunds."],
+  },
+  "capital-call": {
+    tab: "Calls",
+    fields: [["Calls due in period", "USD", 100000], ["Internal coverage target", "×", 1.5], ["Cash available", "USD", 140000]],
+    question: "How much cash does the internal coverage test require?",
+    answer: "Compare available cash with confirmed calls multiplied by your own review threshold. The fictional desk uses 1.5×. This example makes no investment or transfer recommendation.",
+    method: "Multiply calls by the chosen multiple, round to cents and subtract available cash. The example has 1.4× coverage, with $140,000 available for $100,000 of calls. Recheck the due dates if notices change.",
+    verify: "Use one currency and date window. Exclude superseded notices and cash committed elsewhere. Confirm amounts and deadlines with the authorized reviewer. A target gap is separate from the amount due.",
+    detail: "Cash at target",
+    labels: ["Below target by", "Matches target", "Above target by"],
+    advice: ["Check the forecast and notice versions with the reviewer.", "The figures meet the entered review threshold.", "Confirm unrestricted cash and other commitments for the period."],
+  },
+  "delivery-payout": {
+    tab: "Payouts",
+    fields: [["Expected net payout", "USD", 1200], ["Newly verified refunds", "USD", 25], ["Amount deposited", "USD", 1140]],
+    question: "What payout difference remains after documented refunds?",
+    answer: "Start with the expected amount after platform fees. Deduct only refunds still missing from the worksheet, then compare the result with the related deposit.",
+    method: "Subtract newly verified refunds from expected net payout and deduct the deposit. The example starts with a $60 difference. Matching a $25 refund reduces the remaining difference to $35.",
+    verify: "Use one location and settlement ID. Match refunds to distinct order references and confirm the bank date. Never count a refund twice. Review chargebacks separately.",
+    detail: "Adjusted payout",
+    labels: ["Deposit shortfall", "Payout reconciles", "Deposit above estimate"],
+    advice: ["Check unsettled orders and fees before raising a dispute.", "The entered settlement and deposit agree.", "Check whether the deposit spans more than one batch."],
+  },
+  "fee-realization": {
+    tab: "Realization",
+    fields: [["Recorded time value", "USD", 10000], ["Review target", "%", 92], ["Fees billed", "USD", 9000]],
+    question: "How far is the bill from the firm’s realization target?",
+    answer: "Billing realization is fees billed divided by the recorded value of time. The sample bill realizes 90% against a fictional 92% review target.",
+    method: "Multiply time value by the target percentage, round to cents and subtract billed fees. Use one matter, phase and cutoff. Collections and pass-through expenses are separate.",
+    verify: "Check the engagement terms, approved rates, discounts and write-downs. Refer any unexplained variance to the billing partner. An internal target cannot authorize additional charges.",
+    detail: "Fees at target",
+    labels: ["Below target by", "Matches target", "Above target by"],
+    advice: ["Check approved discounts and billing adjustments.", "Billed fees match the selected target.", "Verify the rates and time entries used in the reference value."],
+  },
 };
 
 export const workbook = "/resources/operations-review.xlsx";
@@ -83,28 +161,45 @@ export function calculate(tool: Tool, raw: string[]) {
   }
   const values = raw.map(Number);
   for (const [i, [label, unit]] of sheet.fields.entries()) {
-    const max = unit === "%" ? 100 : unit === "units" ? 1000000 : 999999999;
+    const max = inputLimit(unit);
     if (!/^\d+(\.\d{1,2})?$/.test(raw[i]) || values[i] > max || (unit === "units" && !Number.isInteger(values[i]))) {
       return { error: label + " must be " + (unit === "units" ? "a whole number" : "a number with up to two decimals") + " between 0 and " + max.toLocaleString("en-US") + "." } as const;
     }
   }
   const [a,b,c,d,e] = values.map(cents);
   let detail: number, signed: number;
+  // Integer multiplication keeps partial hours and coverage multiples precise.
+  const product = (x: number, y: number) => Number((BigInt(x) * BigInt(y) + BigInt(50)) / BigInt(100));
   switch (tool) {
     case "accessorial-revenue":
+    case "delivery-payout":
     case "warranty-recovery":
       if (b > a) return { error: sheet.fields[1][0] + " cannot exceed the original amount." } as const;
       detail = a - b;
       signed = detail - c;
       break;
+    case "design-fee":
+    case "capital-call":
+      detail = product(a, b);
+      signed = detail - c;
+      break;
+    case "field-ticket":
+      detail = product(a, b) + c;
+      signed = detail - d;
+      break;
+    case "golf-outing":
+      detail = b + c;
+      signed = a - detail;
+      break;
+    case "fee-realization":
     case "construction-wip":
       detail = Math.round(a * b / 10000);
       signed = detail - c;
       break;
+    case "vendor-visits":
     case "supplier-invoice":
       detail = a - b;
       signed = (detail / 100) * c;
-      if (!Number.isSafeInteger(signed) || Math.abs(signed) > 99999999999999) return { error: "Use a smaller invoice line to preserve cent precision." } as const;
       break;
     case "capital-draw": {
       const net = BigInt(a) * BigInt(b) * BigInt(10000 - c);
@@ -113,7 +208,10 @@ export function calculate(tool: Tool, raw: string[]) {
       break;
     }
   }
-  const direction = tool === "supplier-invoice" ? detail : signed;
+  if (![detail, signed].every(amount => Number.isSafeInteger(amount) && Math.abs(amount) <= 99999999999999)) {
+    return { error: "Use smaller amounts to preserve cent precision." } as const;
+  }
+  const direction = sheet.detailUnit === "units" ? detail : signed;
   const i = direction > 0 ? 0 : direction === 0 ? 1 : 2;
   const overpaid = tool === "capital-draw" && detail < 0;
   return { detail: detail / 100, signed: signed / 100,

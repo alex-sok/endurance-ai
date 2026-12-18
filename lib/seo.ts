@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
+import { financePages } from "./finance-guides.ts";
 import { toolPages } from "./operations-tools.ts";
 import { industryPages } from "./industry-pages.ts";
 
@@ -146,7 +147,12 @@ export const publicPages = {
   },
   "/tools": {
     title: "Free operations calculators and Excel worksheets | Endurance",
-    description: "Reconcile freight charges, construction WIP, supplier receipts, capital draws and warranty payments in your browser or use the free Excel worksheets.",
+    description: "Try 12 industry calculators for billing, payments, fees and coverage. Review the math in your browser or download the Excel workbook with sample records.",
+  },
+  ...financePages,
+  "/products": {
+    title: "Brain, Brain OS, Financial Ops and Margins | Endurance",
+    description: "Compare Endurance products by task, source records, approval steps and pricing. See what to include when requesting a quote or planning a pilot.",
   },
   ...toolPages,
 } satisfies Record<string, Page>;

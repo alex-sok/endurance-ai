@@ -146,7 +146,7 @@ export function Enterprise() {
             <h3>How does Brain OS help operations teams?</h3>
             <p>Brain OS by Endurance AI Labs connects company knowledge to the software your operations team uses. It finds the source, prepares the next action and lets your team review changes.</p>
             <a className="inline" href="/brain-os/technical">Technical overview</a>
-            <a className="inline" href="/pricing">Compare plans</a>
+            <a className="inline" href="/products">Compare products</a>
           </div>
           <ul>
             {capabilities.map(([Icon, [x, y], title, description]) =>

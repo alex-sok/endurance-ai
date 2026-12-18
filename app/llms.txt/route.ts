@@ -1,4 +1,5 @@
 import { publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { financeGuides, financePath } from "@/lib/finance-guides";
 import { toolNames, toolPath } from "@/lib/operations-tools";
 import { buyerPaths } from "@/lib/buyer-pages";
 import { sectors, sections, hubPath, topicPath } from "@/lib/industry-pages";
@@ -8,7 +9,8 @@ import { sectors, sections, hubPath, topicPath } from "@/lib/industry-pages";
 export const dynamic = "force-static";
 
 const readingList = {
-  "Company and products": ["/", "/about", "/brain", "/financial-ops", "/margins"],
+  "Company and products": ["/", "/about", "/products", "/brain", "/financial-ops", "/margins"],
+  "Finance review guides": financeGuides.map(financePath),
   "Use cases and integrations": ["/use-cases", "/use-cases/freight-brokerage", "/brain-os/technical"],
   "Freight guides": ["/guides", "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"],
   "Freight workflows": buyerPaths.filter(path => path.startsWith("/workflows")),

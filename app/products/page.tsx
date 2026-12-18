@@ -1,0 +1,64 @@
+import { Frame } from "@/app/experience/frame";
+import { GuideLink } from "@/app/guides/guide-link";
+import { StructuredData } from "@/app/structured-data";
+import { PRICE } from "@/components/margins/pricing-content";
+import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
+import { choices, ComparisonTable } from "./comparison";
+import ui from "../evidence/pages.module.css";
+import styles from "../pricing/comparison.module.css";
+
+export const metadata = pageMetadata("/products");
+
+export default function Products() {
+  return <Frame current="/products">
+    <StructuredData graph={[{
+      "@type": "CollectionPage", name: publicPages["/products"].title, url: SITE_URL + "/products",
+      description: publicPages["/products"].description,
+      mainEntity: { "@type": "ItemList", itemListElement: choices.map((item,i) => ({
+        "@type": "ListItem", position: i+1, name: item.name, url: SITE_URL + item.path,
+      })) },
+    }]}/>
+    <main id="main" className={ui.page}>
+      <header className="wrap directory-intro">
+        <p className="eyebrow">Endurance AI Labs · Product guide</p>
+        <h1>Which Endurance product fits your team?</h1>
+        <p className="lead">Choose Brain for answers from company records and Brain OS for work across your systems. Financial Ops brings Brain OS into finance. Margins handles freight broker commissions.</p>
+        <nav className={ui.links} aria-label="On this page">
+          <a href="#pricing">Pricing</a>{choices.map(c => <a key={c.name} href={"#" + (c.path.slice(1) || "brain-os")}>{c.name}</a>)}
+        </nav>
+      </header>
+      <section className={`wrap ${styles.compare} ${styles.summary}`} id="pricing">
+        <h2>Compare scope and cost</h2>
+        <ComparisonTable/>
+        <h3>Does a Brain subscription cover TMS writes?</h3>
+        <p>No. Brain answers questions with sources. Ask for a separate Brain OS quote for workflow apps, TMS access and implementation. <GuideLink href="/pricing">See pricing details</GuideLink>.</p>
+      </section>
+      {choices.map(item => <section key={item.name} id={item.path.slice(1) || "brain-os"} className="wrap chapter ledger">
+        <div><p className="eyebrow">{item.buyer}</p><h2>{item.name}</h2>
+          <GuideLink className={ui.source} href={item.path}>Explore {item.name} ↗</GuideLink>
+        </div>
+        <div className="ledger-text">
+          <h3>{item.question}</h3><p>{item.start}</p><p>{item.limit}</p>
+          <GuideLink className={ui.source} href={item.proof}>{item.link} ↗</GuideLink>
+        </div>
+      </section>)}
+      <section id="credits" className="wrap chapter ledger">
+        <div><p className="eyebrow">Margins terms</p><h2>Two separate credits</h2></div>
+        <div className="ledger-text">
+          <h3>Implementation</h3>
+          <p>The {PRICE.implementation} implementation fee is due at signature. Subscription credits begin in the month the third live run closes and continue for twelve months.</p>
+          <h3>Mispayments caught</h3>
+          <p>The stated {PRICE.implementation} credit applies if Margins catches less than {PRICE.warrantyBar} in mispayments during the first twelve months.</p>
+          <p>Use your written quote to confirm eligibility, rounding, timing and whether the credits can be combined.</p>
+          <nav className={ui.links} aria-label="Buyer resources">
+            <GuideLink href="/margins/pricing">Check credit terms</GuideLink>
+            <GuideLink href="/trust">Check access and rollout</GuideLink>
+          </nav>
+        </div>
+      </section>
+      <section className="wrap contact"><h2>Bring one task to compare.</h2>
+        <a className="btn" data-workflow="Product comparison" href="/book">Book a walkthrough</a>
+      </section>
+    </main>
+  </Frame>;
+}

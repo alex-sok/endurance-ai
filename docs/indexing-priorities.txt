@@ -4,6 +4,12 @@ https://endurancelabs.ai/brain-os
 https://endurancelabs.ai/brain-os/technical
 https://endurancelabs.ai/brain-os/use-cases
 https://endurancelabs.ai/margins/proof
+https://endurancelabs.ai/products
+https://endurancelabs.ai/financial-ops/accounts-payable
+https://endurancelabs.ai/financial-ops/duplicate-invoices
+https://endurancelabs.ai/financial-ops/collections
+https://endurancelabs.ai/financial-ops/bank-reconciliation
+https://endurancelabs.ai/financial-ops/month-end-close
 https://endurancelabs.ai/research/freight-operations
 https://endurancelabs.ai/trust
 https://endurancelabs.ai/tools
@@ -12,6 +18,13 @@ https://endurancelabs.ai/tools/construction-wip
 https://endurancelabs.ai/tools/supplier-invoice
 https://endurancelabs.ai/tools/capital-draw
 https://endurancelabs.ai/tools/warranty-recovery
+https://endurancelabs.ai/tools/design-fee
+https://endurancelabs.ai/tools/field-ticket
+https://endurancelabs.ai/tools/vendor-visits
+https://endurancelabs.ai/tools/golf-outing
+https://endurancelabs.ai/tools/capital-call
+https://endurancelabs.ai/tools/delivery-payout
+https://endurancelabs.ai/tools/fee-realization
 https://endurancelabs.ai/pricing
 https://endurancelabs.ai/guides
 https://endurancelabs.ai/guides/mcleod-order-entry
