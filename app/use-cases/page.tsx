@@ -92,7 +92,7 @@ export default function UseCases(){
                 {sector && <p><a className="inline" href={hubPath(sector)}>{sector.name} workflows and guides</a></p>}
               </div>
               <div className="mini-result case-record">
-                <div className="screen-bar"><Icon size={16} aria-hidden="true"/>{label}<span>Sample</span></div>
+                <div className="screen-bar ribbon-label">{label}<span>Sample</span></div>
                 <dl>{rows.map(([field, value]) =>
                   <div key={field}><dt>{field}</dt><dd>{value}</dd></div>
                 )}</dl>

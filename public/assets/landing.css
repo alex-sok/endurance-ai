@@ -4,6 +4,12 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: "Inter Finance";
+  src: url("./inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
   --page:#090a0b;
   --ink:#f4f5f6;
@@ -14,7 +20,7 @@
   --orange:#f49355;
   --gutter:clamp(1.4rem,4.2vw,5.5rem);
   --space:clamp(4.75rem,9vw,9rem);
-  --nav:4.75rem;
+  --nav:4.5rem;
   --demo-font:Geist,Arial,sans-serif;
   font:100%/1.5 Geist,Arial,sans-serif;
   background:var(--page);
@@ -41,7 +47,7 @@ summary {list-style:none}
 summary::-webkit-details-marker {display:none}
 :focus-visible {outline:2px solid var(--orange);outline-offset:4px}
 ::selection {color:#fff;background:#7a4227}
-.wrap,.mast-inner {width:min(100% - var(--gutter) * 2,84rem);margin-inline:auto}
+.wrap {width:min(100% - var(--gutter) * 2,84rem);margin-inline:auto}
 .skip {position:fixed;top:-8rem;left:1rem;padding:.8rem 1.5rem;background:var(--panel);z-index:30}
 .skip:focus {top:1rem}
 h1,h2,h3 {font-weight:520;letter-spacing:-.045em;line-height:1.14;text-wrap:balance}
@@ -61,18 +67,29 @@ h2 span {display:block}
 .quiet {min-height:2.2rem;padding:.54rem .88rem;font-size:.875rem;font-weight:480;border-radius:.56rem}
 .inline,.team-details a,.plan-note a {font-weight:470;color:var(--soft);font-size:.95rem;line-height:1.5;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#ffffff33;text-decoration-thickness:1px}
 .inline:hover,.team-details a:hover,.plan-note a:hover {color:white;text-decoration-color:currentColor}
-.masthead {position:sticky;inset:0 0 auto;z-index:10;transition:background-color .3s,box-shadow .3s}
-.masthead.raised {background:#090a0bf0;box-shadow:0 1px 0 var(--line);backdrop-filter:blur(20px)}
-.mast-inner {display:flex;align-items:center;gap:1.32rem;height:var(--nav)}
-.wordmark {display:flex;width:7.6rem;margin-right:auto;align-items:center}
+.masthead {
+  position:sticky;inset:0 0 auto;z-index:10;
+  font-family:"Inter Finance",Geist,sans-serif;font-feature-settings:"cv01","ss03";letter-spacing:normal;
+}
+/* Fade the backdrop below the navigation without masking links or open menus. */
+.masthead::before {
+  content:"";position:absolute;inset:0 0 -1.25rem;z-index:-1;pointer-events:none;
+  background:var(--page);
+  background:color-mix(in srgb,var(--page) 95%,transparent);
+  backdrop-filter:blur(18px);
+  mask-image:linear-gradient(black var(--nav),transparent);
+}
+.mast-inner {display:flex;align-items:center;gap:1.32rem;height:var(--nav);width:min(93.6%,80rem);margin-inline:auto}
+.wordmark {display:flex;min-width:0;width:7.6rem;margin-right:auto;align-items:center}
 .wordmark img {width:100%}
-.wide-nav {display:flex;align-items:center;gap:clamp(1.15rem,2.12vw,2.2rem)}
+.wide-nav {display:flex;align-items:center;gap:1.5rem}
 .masthead a,.masthead summary {font-size:.9rem;font-weight:440;letter-spacing:-.014em;color:#b1b2b7}
+.wide-nav :is(a,summary) {font-size:.828rem}
 .wide-nav>a,.wide-nav summary {padding-block:.78rem}
 .wide-nav>a:hover,.masthead [aria-current],.masthead summary:hover,.nav-dropdown[open] summary {color:white}
 .wide-nav .view-demos {position:relative;padding-left:clamp(1.15rem,2.12vw,2.2rem)}
 .wide-nav .view-demos::before {content:"";position:absolute;left:0;top:33%;height:34%;width:1px;background:#ffffff26}
-.masthead a.nav-cta {font-size:.875rem;min-height:2.15rem;padding:.48rem 1rem;color:#111214;font-weight:520;white-space:nowrap}
+.masthead a.nav-cta {font-size:.83rem;min-height:2rem;padding:.38rem .9rem;color:#111214;font-weight:520;white-space:nowrap}
 .nav-dropdown {position:relative}
 .nav-dropdown summary {display:flex;align-items:center;gap:.22rem}
 .nav-dropdown[open] summary svg {transform:rotate(180deg)}
@@ -80,8 +97,13 @@ h2 span {display:block}
 .nav-panel a {padding:.65rem .84rem;border-radius:.55rem}
 .nav-panel a:hover {background:#ffffff09;color:white}
 .compact-nav {display:none}
+@media (min-width:941px) and (max-width:980px) {
+  .mast-inner,.wide-nav {gap:.95rem}
+  .wide-nav {white-space:nowrap}
+  .wide-nav .view-demos {padding-left:.95rem}
+}
 @media(max-width:940px) {
-  :root {--nav:4.25rem;--gutter:clamp(1.3rem,5.5vw,2.25rem)}
+  :root {--gutter:clamp(1.3rem,5.5vw,2.25rem)}
   .wide-nav {display:none}
   .mast-inner {gap:.92rem}
   .wordmark {width:min(7.2rem,34vw)}
@@ -93,9 +115,16 @@ h2 span {display:block}
   .compact-nav .nav-panel {left:auto;right:0;min-width:min(19rem,100vw - 2 * var(--gutter));max-height:calc(100dvh - var(--nav) - .5rem);overflow:auto}
   .compact-nav .nav-panel a {font-size:1rem}
 }
+@media(max-width:640px) {
+  :root {--nav:4rem}
+  .mast-inner {width:calc(100% - 2.75rem)}
+}
 @media(max-width:380px) {
-  .masthead a.nav-cta {font-size:.825rem;padding:.42rem .8rem}
   .mast-inner {gap:.65rem}
+}
+@media(max-width:355px) {
+  .mast-inner {width:calc(100% - 1.75rem);gap:.45rem}
+  .masthead a.nav-cta {font-size:.78rem;padding-inline:.62rem}
 }
 /* The link and the scene share a coordinate system so the entire cargo box is clickable. */
 .hero {position:relative;isolation:isolate;overflow:clip;margin-top:calc(-1 * var(--nav));display:flex;align-items:end;min-height:clamp(35rem,100svh,59vw);padding:var(--nav) 0 clamp(3.65rem,10.8svh,7.5rem)}

@@ -6,8 +6,11 @@ for (const [name,width] of [["port",1200],["guides",1120],["models",820],["studi
   await sharp(path+".webp").resize({width,withoutEnlargement:true})
     .webp({quality:85, effort:6}).toFile(path+"-compact.webp");
 }
-execFileSync("ffmpeg", [
-  "-v","error","-y","-i","public/assets/financial-ops.mp4","-vf","scale=800:-2:flags=lanczos",
-  "-an","-c:v","libx264","-crf","24","-preset","slow","-pix_fmt","yuv420p",
-  "-movflags","+faststart","public/assets/financial-ops-compact.mp4",
-]);
+for (const name of ["financial-ops", "brain-hero", "margins-hero", "industry-hero"]) {
+  const path = "public/assets/" + name;
+  execFileSync("ffmpeg", [
+    "-v","error","-y","-i",path+".mp4","-vf","scale=800:-2:flags=lanczos",
+    "-an","-c:v","libx264","-crf","24","-preset","slow","-pix_fmt","yuv420p",
+    "-movflags","+faststart",path+"-compact.mp4",
+  ]);
+}

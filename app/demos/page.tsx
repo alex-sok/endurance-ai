@@ -27,7 +27,7 @@ export default function DemoLibrary(){
         </div>
         <div aria-live="polite">
           {desks.map((d,i)=><div className="start-desk" hidden={i!==0} key={d.key} data-panel={i} id={d.key}>
-            <div><p className="eyebrow">{d.company}</p><h2>{d.title}</h2><p className="lead">{d.copy}</p></div>
+            <div><p className="eyebrow ribbon-label">{d.company}</p><h2>{d.title}</h2><p className="lead">{d.copy}</p></div>
             <div className="desk-actions">
               <button className="btn" data-demo={d.key} data-page={d.task}>Open workspace</button>
               <a className="btn ghost" target="_blank" rel="noopener" href={`/demos/${d.file}#${d.task}`}><Maximize2 size={14}/> Full screen</a>

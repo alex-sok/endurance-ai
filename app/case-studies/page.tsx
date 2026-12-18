@@ -1,3 +1,4 @@
+import { GuideLink } from "../guides/guide-link";
 import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
 
@@ -15,14 +16,14 @@ return <Frame current="/case-studies">
   <nav className="wrap study-pair" aria-label="Case studies">
     <a href="/brain-os/use-cases">
       <div className="model truck" aria-hidden="true"/>
-      <div><p className="eyebrow">Brain OS · Dispatch</p>
+      <div><p className="eyebrow ribbon-label">Brain OS · Dispatch</p>
         <h2>Freight dispatch with Brain OS</h2>
         <p>Five people created 94 orders at one brokerage in September 2026. Follow an order from a Teams message to a confirmed change in McLeod.</p>
         <span>Read the study ↗</span></div>
     </a>
     <a href="/margins/proof">
       <div className="model depot" aria-hidden="true"/>
-      <div><p className="eyebrow">Margins · Commissions</p>
+      <div><p className="eyebrow ribbon-label">Margins · Commissions</p>
         <h2>Twenty pay runs</h2>
         <p>One brokerage priced 24,299 loads over 20 closed weekly runs. Margins caught 20 duplicate loads worth about $5,491 in potential double payments.</p>
         <span>Read the study ↗</span></div>
@@ -62,7 +63,7 @@ return <Frame current="/case-studies">
     <h2>How would this work at your brokerage?</h2>
     <div className="actions">
       <a className="btn" href="/book" data-workflow="Freight brokerage">Book a walkthrough</a>
-      <a className="inline" href="/use-cases/freight-brokerage">Explore freight workflows</a>
+      <GuideLink className="inline" href="/use-cases/freight-brokerage">Explore freight workflows</GuideLink>
     </div>
   </section>
 </main>

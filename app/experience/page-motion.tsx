@@ -23,7 +23,8 @@ const pages = [
   ".ledger > .model, .ledger > .mini-result, .faq > details, .band-table tbody tr",
   ".about-at-a-glance > div, .about-section-heading h2, .about-section-body > :is(article, p, details)",
   ".about-segments > li, .about-team-list > article, .about-origin:not(.values-practice), .about-facts-table tbody tr, .values-index > a",
-  ".plan-grid section, .plan-note",
+  ".platform-plans section, .sales-row, .rate-list tbody tr",
+  ".story-intro, .story-panel, .story-pair > article, .story-specs details, .story-trio > *",
   ".fo-intro, .fo-art, .fo-board, .fo-question, .fo-inset, .fo-questions > button",
   ".fo-specs h2, .fo-specs details, .fo-systems, .fo-contact h2",
 ];

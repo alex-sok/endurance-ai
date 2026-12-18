@@ -16,8 +16,21 @@ body:has(.endurance-site){margin:0;background:#090a0b;color:#f4f5f6;font-family:
 .endurance-site .btn {min-width:max-content}
 .endurance-site .btn:focus-visible {outline-color:var(--orange)}
 .endurance-site .sr-only {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+/* Keep a fixed silver finish on the selected section labels, even with reduced motion. */
+.eyebrow.ribbon-label {display:flex;align-items:center;gap:.55rem;text-wrap:balance}
+.chapter .eyebrow.ribbon-label {margin-bottom:.75rem}
+:is(.story-eyebrow,.fo-inset .fo-label,.ribbon-label)::before {
+  content:"";flex:none;width:1.3125rem;height:1.3125rem;margin-inline:-.1875rem -.125rem;
+  mask:url("./endurance-ribbons.svg") center/contain no-repeat;
+  background:linear-gradient(107deg,#94a3b6 8%,#dbe1e9 37%,#b2bfce 62%,#8493a9 92%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.story-eyebrow,.fo-inset .fo-label,.ribbon-label)::before {
+    mask-image:url("./endurance-ribbons-flow.svg");
+  }
+}
 .endurance-site .masthead {isolation:isolate}
-.endurance-site .mast-inner,.endurance-site .hero-caption {max-width:94rem;width:min(92%,94rem)}
+.endurance-site .hero-caption {max-width:94rem;width:min(92%,94rem)}
 .endurance-site :is(.chapter,.section,.guide-intro,.guide-index .wrap,.bp-section .wrap,.about-page .wrap,.bp-close .wrap,.directory-intro,.desk-browser,.sectors-list,.contact,.plan-grid,.band-table) {max-width:76rem}
 .endurance-site .masthead .wordmark {margin-right:auto}
 .endurance-site :where(.guide-intro,.directory-intro,.about-hero,.subhero,.plan-intro) h1 {font-size:clamp(2.6rem,4.25vw,4rem);font-weight:510;letter-spacing:-.052em;line-height:1.07}

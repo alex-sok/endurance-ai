@@ -11,7 +11,6 @@
   --pm-soft: #d6d7dc;
   --pm-check: #97b69e;
 }
-.masthead a.nav-cta {color:#111214; font-weight:520; letter-spacing:-.014em; white-space:nowrap}
 .pm-home .hero-caption {position:relative}
 .hero-caption p {
   max-width:27rem; margin-top:.65rem; font-size:1.07rem; line-height:1.48;
@@ -24,11 +23,6 @@
 .hero-demo {display:flex; align-items:center; gap:1.05rem; margin-top:1.7rem; width:fit-content; pointer-events:auto}
 .hero-demo .btn {min-height:2.8rem; padding-inline:1.15rem; gap:.75rem; font-size:.98rem}
 .hero-demo small {font-size:.9rem; color:#a5a7ad; letter-spacing:-.012em}
-@media (min-width:941px) and (max-width:1050px) {
-  .mast-inner,.wide-nav {gap:.95rem}
-  .wide-nav {white-space:nowrap}
-  .wide-nav .view-demos {padding-left:.95rem}
-}
 @media (min-width:761px) and (max-width:1200px) {
   .pm-home .hero {min-height:clamp(41rem,94svh,90vw); padding-bottom:clamp(3rem,8svh,5rem)}
   .hero .quay {left:55%; top:47%}
@@ -51,6 +45,7 @@
 .pm-section, .pm-study {border-top:1px solid var(--pm-hairline)}
 .pm-section {padding-block:var(--pm-space)}
 .pm-width {width:min(calc(100% - 3rem), 81rem); margin-inline:auto}
+.pm-width .eyebrow.ribbon-label {padding-inline:var(--pm-inset);margin:0 0 .8rem}
 .pm-width h2 {
   padding-inline:var(--pm-inset); margin:0 0 var(--pm-chapter); font-size:clamp(1.8rem, 2.55vw, 2.32rem);
   line-height:1.21; font-weight:510; letter-spacing:-.041em; text-wrap:pretty;
@@ -444,7 +439,6 @@
 }
 @media (max-width:760px) {
   .pm-home {--pm-space:4.3rem; --pm-inset:1.25rem}
-  .masthead a.nav-cta {font-size:.843rem; padding-inline:.86rem}
   .pm-home .hero {min-height:max(38rem,100svh); padding-bottom:clamp(2rem,5.5svh,4rem)}
   .hero .quay {top:39%; left:57.5%}
   .hero-caption p,.hero-caption .tagline {font-size:1.04rem; margin-top:.7rem; line-height:1.45; max-width:21rem}
@@ -452,6 +446,7 @@
   .hero-demo .btn {font-size:.925rem; padding-inline:1rem; gap:.55rem}
   .hero-demo small {font-size:.84rem}
   .pm-home .port-motion {width:2.25rem; height:2.25rem; bottom:.25rem}
+  .pm-section .pm-width .eyebrow.ribbon-label {padding-inline:.45rem}
   .pm-width h2 {font-size:clamp(1.66rem,5vw,2rem); line-height:1.18; padding-inline:.45rem; text-wrap:balance}
   .pm-grid {grid-template-columns:1fr}
   .pm-grid article {display:grid; grid-template-columns:1fr .96fr; align-items:center}
@@ -475,7 +470,7 @@
   .pm-demos :is(button,a) {font-size:.94rem}
   .pm-growth .pm-width {grid-template-columns:1fr; padding-inline:.45rem}
   .pm-specs,.pm-study .pm-width {padding-inline:.45rem}
-  .pm-specs li,.pm-spec-nav,.pm-study .pm-width>* {padding-inline:0}
+  .pm-specs li,.pm-spec-nav,.pm-study .pm-width>*,.pm-study .pm-width :is(h3,.ribbon-label) {padding-inline:0}
   .pm-specs ul {gap:2.3rem 1.5rem}
 }
 @media (max-width:760px) and (max-height:700px) {

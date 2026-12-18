@@ -19,7 +19,10 @@ export default function Home() {
         <CityAtWork/>
         <aside className="pm-study" aria-label="Customer story">
           <div className="pm-width">
-            <h3>Inside a freight brokerage</h3>
+            <div>
+              <p className="eyebrow ribbon-label">Case study</p>
+              <h3>Inside a freight brokerage</h3>
+            </div>
             <p>One customer reported that planning a truckload from a packing list took 30 seconds with Brain OS, down from two hours by hand.</p>
             <a className="inline" href="/brain-os/use-cases">Read the case study</a>
           </div>

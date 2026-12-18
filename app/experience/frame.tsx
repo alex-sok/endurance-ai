@@ -34,13 +34,17 @@ function NavLinks({ links, current }: { links: string[][]; current: string }) {
 
 const pageStyles: Record<string, string[]> = {
   "/": ["product-modules"],
-  "/brain-os": ["industry-console"],
+  "/brain-os": ["industry-console", "product-story"],
+  "/brain": ["product-story"],
+  "/margins": ["product-story"],
+  "/pricing": ["product-story", "price-guide"],
   "/financial-ops": ["financial-ops"],
 };
 
 export function Frame({ current, children }: { current: string; children: ReactNode }) {
   const bookingLink = current === "/book" ? "#booking" : CALENDLY_URL;
   return <PageMotion>
+    <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
     <link rel="preload" href="/assets/endurance-fonts/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2"
       as="font" type="font/woff2" crossOrigin="anonymous" />
     {["brand", "store", "sales", "landing", "records", "experience", "contact", "icon-light", ...(pageStyles[current] ?? []), ...(current === "/" ? [] : ["page-motion"])].map(sheet =>

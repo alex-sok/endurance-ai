@@ -225,7 +225,7 @@ export default function UseCasesPage() {
             </ol>
             <div className="bp-aside">
               <div>
-                <p className="eyebrow">{REVENUE.aside.kicker}</p>
+                <p className="eyebrow ribbon-label">{REVENUE.aside.kicker}</p>
                 <h3>{REVENUE.aside.title}</h3>
                 <p className="bp-prose">{REVENUE.aside.body}</p>
                 <a className="bp-quiet-link" href={REVENUE.aside.link.href}>{REVENUE.aside.link.label} </a>

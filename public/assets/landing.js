@@ -2,11 +2,6 @@ import './site.js';
 
 const mast = document.querySelector('.masthead');
 const menu = () => mast.querySelector('.nav-dropdown[open]');
-function shadow() {
-  mast.classList.toggle('raised', scrollY > 8);
-}
-shadow();
-addEventListener('scroll', shadow, {passive:true});
 addEventListener('keydown', event => {
   if (event.key !== 'Escape' || !menu() || document.querySelector('dialog[open]')) return;
   const opened = menu();

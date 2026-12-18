@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="-4" y1="16" x2="36" y2="16" gradientTransform="rotate(17 16 16)">
+      <stop offset=".08" stop-color="#94a3b6"/>
+      <stop offset=".37" stop-color="#dbe1e9"/>
+      <stop offset=".62" stop-color="#b2bfce"/>
+      <stop offset=".92" stop-color="#8493a9"/>
+    </linearGradient>
+  </defs>
+  <style>
+    /* Darken the silver for contrast on light browser tabs. */
+    @media (prefers-color-scheme: light) {
+      #silver stop { stop-color: #4a586a }
+      #silver stop:nth-child(2) { stop-color: #79879a }
+      #silver stop:nth-child(3) { stop-color: #627185 }
+    }
+  </style>
+  <path fill="url(#silver)" d="M.3 7.6C10.4 10 15.6.7 26.4 3.8C21.3 5 19.5 9.5 14.1 11.8C8.8 14.1 3.4 13.1.3 7.6Z"/>
+  <path fill="url(#silver)" d="M0 16.4C13.2 21.1 18.8 4.6 32 9.7C25.6 10.7 21.7 18.3 15.3 20.9C9.6 23.2 3 22.2 0 16.4Z"/>
+  <path fill="url(#silver)" d="M4.5 25.7C15.8 28.4 20.3 15.3 31.4 17.2C24.7 19.4 23.3 27.8 14.7 29.1C10.5 29.7 7 28.6 4.5 25.7Z"/>
+</svg>

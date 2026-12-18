@@ -161,6 +161,7 @@ export function LoadReview() {
     <>
       <section className="pm-section" id="brain" aria-labelledby="brain-title">
         <div className="pm-width">
+          <p className="eyebrow ribbon-label">How it works</p>
           <h2 id="brain-title">One system for everyone.<span>From the loading dock to the boardroom.</span></h2>
           <div className="pm-grid" role="group" aria-label="Interactive example with sample data">
             <article>

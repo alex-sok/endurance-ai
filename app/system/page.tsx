@@ -45,7 +45,7 @@ export default function SystemPage() {
       <section className="wrap chapter ledger" id="parts">
         <div><h2>Components</h2><p className="lead">Keep the next step in reach. Use the filled button for the primary action.</p>
         <div className="actions"><a className="btn" href="/demos">Try a demo</a><a className="btn ghost" href="/pricing">View pricing</a></div></div>
-        <div className="mini-result"><div className="screen-bar">Shipper billing <span>Sample</span></div>
+        <div className="mini-result"><div className="screen-bar ribbon-label">Shipper billing <span>Sample</span></div>
           <p>The delivery is signed. The $200 unloading fee still needs a receipt.</p><button className="quiet" data-app="billing">Review the record</button></div>
       </section>
       <section className="wrap chapter ledger" id="recipes"><div><h2>Layouts</h2></div>

@@ -1,29 +1,13 @@
-@font-face {
-  font-family: "Inter Finance";
-  src: url("./inter-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 .endurance-site:has(.financial-ops) {
   --page: #08090a;
-  --nav: 4.5rem;
   --ink: #f7f8f8;
   --muted: #8a8f98;
   font-family: "Inter Finance", Geist, sans-serif;
   font-feature-settings: "cv01", "ss03";
   letter-spacing: normal;
 }
-.endurance-site:has(.financial-ops) .masthead {
-  background: #08090af2;
-  box-shadow: 0 1px 0 #ffffff1a;
-  backdrop-filter: blur(18px);
-}
-.endurance-site:has(.financial-ops) .mast-inner {width:min(93.6%,80rem)}
-.endurance-site:has(.financial-ops) .wide-nav {gap:1.5rem}
-.endurance-site:has(.financial-ops) .wide-nav :is(a,summary) {font-size:.828rem;color:var(--muted)}
+.endurance-site:has(.financial-ops) .wide-nav :is(a,summary) {color:var(--muted)}
 .endurance-site:has(.financial-ops) .wide-nav :is(a:hover,summary:hover,[aria-current]) {color:var(--ink)}
-.endurance-site:has(.financial-ops) .nav-cta {font-size:.83rem;min-height:2rem;padding:.38rem .9rem}
 .financial-ops {
   --gap: 12.5rem;
   --inset: 1.5rem;
@@ -188,9 +172,6 @@
 
 /* Questions and worked examples */
 .fo-inset .fo-label {display:flex;align-items:center;gap:.55rem}
-.fo-inset .fo-label::before {
-  content:"";width:1rem;height:1rem;background:url("./sun.svg") center/contain no-repeat;
-}
 .fo-cases h2 {margin-top:.625rem}
 .fo-questions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
 .fo-questions button {
@@ -291,8 +272,6 @@
   .fo-contact .actions {gap:.65rem;flex-wrap:wrap}
 }
 @media (max-width: 640px) {
-  .endurance-site:has(.financial-ops) {--nav:4rem}
-  .endurance-site:has(.financial-ops) .mast-inner {width:calc(100% - 2.75rem)}
   .fo-hero .fo-label {font-size:.875rem;line-height:1.5}
   .fo-hero h1,.fo-intro h2 {font-size:2rem;line-height:1.125}
   .fo-hero h1 {font-size:min(2rem,9.35vw)}
