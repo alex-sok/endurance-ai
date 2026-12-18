@@ -159,6 +159,10 @@ def read_dates(xml):
     assert len(release_days) >= 242, "Missing December release history"
 
 
+def check_text_sitemap(body, urls):
+    assert body.decode("utf-8").splitlines() == urls, "Text sitemap must match every canonical XML URL, one per line"
+
+
 def read_sitemap(base, preview=False):
     # Check the exact submitted path. A redirect, a login screen or a robots
     # exclusion can make a well-formed sitemap unreachable to a crawler.
@@ -169,8 +173,7 @@ def read_sitemap(base, preview=False):
         assert rules.can_fetch(agent, origin + "/sitemap.xml"), (base, agent, "sitemap blocked by robots.txt")
     headers, body = fetch("/sitemap.xml", base=base)
     assert headers.get_content_type() in {"application/xml", "text/xml"}, (base, "Sitemap MIME type", headers.get_content_type())
-    if preview:
-        assert "noindex" in headers.get("X-Robots-Tag", "").lower(), (base, "Preview sitemap missing noindex")
+    assert ("noindex" in headers.get("X-Robots-Tag", "").lower()) == preview, (base, "XML sitemap indexing policy")
     xml = ElementTree.fromstring(body.decode("utf-8"))
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     assert xml.tag == ns + "urlset" and len(xml) > 0, (base, "Expected a sitemap URL set")
@@ -184,6 +187,13 @@ def read_sitemap(base, preview=False):
             assert rules.can_fetch(agent, url), (base, agent, "disallowed", url)
         urls.append(url)
     assert len(set(urls)) == len(urls), (base, "Duplicate sitemap entries")
+    if base == options.base:
+        for agent in agents:
+            assert rules.can_fetch(agent, origin + "/sitemap.txt"), (agent, "text sitemap blocked")
+        headers, text = fetch("/sitemap.txt", base=base)
+        assert headers.get_content_type() == "text/plain", (base, "Text sitemap MIME type")
+        assert ("noindex" in headers.get("X-Robots-Tag", "").lower()) == preview, (base, "Text sitemap indexing policy")
+        check_text_sitemap(text, urls)
     if base == options.base and not options.sitemap_only:
         read_dates(xml)
     return rules, urls
@@ -609,7 +619,9 @@ if options.questions:
 if options.built_only:
     # The same HTML that ships to staging, without a server or a network call.
     build = Path(__file__).resolve().parents[1] / ".next/server/app"
-    read_dates(ElementTree.parse(build / "sitemap.xml.body").getroot())
+    xml = ElementTree.parse(build / "sitemap.xml.body").getroot()
+    read_dates(xml)
+    check_text_sitemap((build / "sitemap.txt.body").read_bytes(), [entry.findtext("{*}loc") for entry in xml])
     required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing", "/values"} | sector_paths.keys() | additions | companion_answers.keys() | next_steps.keys()
     documents = {}
     required.update(release_days.keys() - {"/book"})
@@ -632,7 +644,7 @@ if options.compare_live:
             assert urljoin(options.base, fetch(old, 308)[0]["Location"]) == urljoin(options.base, new)
     print(f"Retained {len(live_urls) - len(missing)} live URLs, redirected {len(missing)} and added {len(set(urls) - set(live_urls))}.")
 if options.sitemap_only:
-    print(f"Passed sitemap delivery and crawl rules for {len(urls)} URLs at {options.base}.")
+    print(f"Passed XML and text sitemap delivery and crawl rules for {len(urls)} URLs at {options.base}.")
     raise SystemExit(0)
 
 for agent in agents:
