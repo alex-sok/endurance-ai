@@ -2,28 +2,30 @@
 
 import { useEffect, useRef, useState } from "react";
 import { trackDiscovery } from "./discovery";
+import { DemoCalendar } from "../book/demo-calendar";
 import { ArrowUpRight, CalendarDays, Check, ChevronDown, Clock3, Globe2 } from "lucide-react";
 
 export type Meeting = { host: "alex" | "ramzy"; ticket: string };
 const names = { alex: "Alex Sok", ramzy: "Ramzy Azar" };
-type Slot = { start: string; end: string };
+export type Slot = { start: string; end: string };
+export type BookingState = "loading" | "ready" | "confirming" | "done" | "unavailable" | "uncertain";
 
 export function Booking({
   meeting,
   onClose,
   dialog,
+  expanded,
 }: {
   meeting: Meeting;
   onClose?: () => void;
   dialog: boolean;
+  expanded: boolean;
 }) {
   const [slots, setSlots] = useState<Slot[]>([]);
   const [minutes, setMinutes] = useState(30);
   const [day, setDay] = useState("");
   const [selected, select] = useState("");
-  const [state, setState] = useState<
-    "loading" | "ready" | "confirming" | "done" | "unavailable" | "uncertain"
-  >("loading");
+  const [state, setState] = useState<BookingState>("loading");
   const [refresh, setRefresh] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const name = names[meeting.host];
@@ -95,6 +97,16 @@ export function Booking({
     } catch {
       setState("uncertain");
     }
+  }
+
+  if (expanded) {
+    return (
+      <DemoCalendar
+        name={name} nativeUrl={nativeUrl} minutes={minutes} slots={slots}
+        state={state} refreshed={refresh > 0} chosen={chosen} select={select}
+        confirm={confirm} onClose={onClose}
+      />
+    );
   }
 
   const done = state === "done";

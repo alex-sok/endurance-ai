@@ -235,6 +235,7 @@ const nextConfig: NextConfig = {
       }).flatMap(([path, destination]) => [path, path + "/"].map(source => ({
         source, destination, permanent: true,
       }))),
+      { source: "/book-a-demo", destination: "/book", permanent: false },
       // Only normalize the marketing routes. Proxied apps rely on directory
       // URLs for their relative assets, especially /logistics/new/ and /remi/.
       ...Object.keys(publicPages).filter(path => path !== "/").map(path => ({

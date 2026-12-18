@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, X } from "lucide-react";
 import { Booking, type Meeting } from "./booking";
+import { DemoAgenda } from "../book/demo-agenda";
+import styles from "../book/demo.module.css";
 import { discoveryOptions, rememberSearchEntry, searchEntry } from "@/lib/search-referral";
 import { watchDiscovery, trackDiscovery } from "./discovery";
 
@@ -81,7 +83,8 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
     }
   }
   if (meeting)
-    return <Booking meeting={meeting} onClose={onClose} dialog={!!onClose && source !== "advisor"} />;
+    return <Booking meeting={meeting} onClose={onClose} dialog={!!onClose && source !== "advisor"}
+      expanded={demo || (source === "app-store" && !onClose)} />;
   const role = (
     <label>
       <span>
@@ -263,6 +266,7 @@ export function ContactDialog() {
   return (
     <dialog
       id="contact-dialog"
+      className={context?.source === "meeting" ? styles.demoDialog : undefined}
       ref={dialog}
       aria-labelledby={context && "inquiry-heading"}
       onClose={() => setContext(undefined)}
@@ -270,7 +274,12 @@ export function ContactDialog() {
         if (event.target === dialog.current) close();
       }}
     >
-      {context && <ContactForm {...context} onClose={close} />}
+      {context?.source === "meeting" ? (
+        <div className={styles.layout}>
+          <div className={styles.panel}><ContactForm {...context} onClose={close} /></div>
+          <DemoAgenda />
+        </div>
+      ) : context && <ContactForm {...context} onClose={close} />}
       <button className="el-close" type="button" aria-label="Close contact form" onClick={close}>
         <X size={17} />
       </button>
