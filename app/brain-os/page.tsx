@@ -20,7 +20,7 @@ export default function BrainOSPage() {
       <ProductStory
         product="industry"
         title={["Seven industries.", "One console."]}
-        description="Find an answer in your company records, check the source and use it to review a shipment or a project budget. All records are fictional."
+        description="Try AI workflow automation with fictional records. Trace a shipment, check the contract and find out what’s holding up payment."
         actions={
           <>
             <a className="btn" href="#workspace">
@@ -42,8 +42,8 @@ export default function BrainOSPage() {
               map, or check what’s holding up settlement. Switch industries to explore a different team’s work.
             </p>
             <p className="source-line">
-              DAT, Samsara and QuickBooks appear in the demo. The reference freight brokerage had no QuickBooks connection in September 2026.
-              DAT and Samsara were also outside that deployment. <GuideLink className="story-link" href="/integrations">See documented connections</GuideLink>
+              The reference freight brokerage had no QuickBooks connection in September 2026. The demo also shows DAT and Samsara.
+              The brokerage did not connect them. <GuideLink className="story-link" href="/integrations">See documented connections</GuideLink>
             </p>
           </StoryIntro>
           <div className="industry-console" id="console-tool">
@@ -76,6 +76,24 @@ export default function BrainOSPage() {
           </nav>
         </section>
         <Knowledge />
+        <section className="story-wrap story-section" id="order-entry">
+          <StoryIntro title="Can an AI agent update an order in my freight software?">
+            <p>
+              A brainOS agent can update an order if your connector supports the change and the user has permission.
+              At one brokerage, a dispatcher sent a load sheet in Microsoft Teams and reviewed the draft there.
+              A separate confirmation call saved the order in McLeod, where dispatch could check the pickup time.
+            </p>
+            <p>
+              Start with a closed order. Compare the saved fields with the approved draft and time every correction.
+              Check which actions your software supports before giving the agent write access.
+            </p>
+            <nav className="actions" aria-label="Plan an AI workflow">
+              <GuideLink className="story-link" href="/guides/mcleod-order-entry">Follow an order</GuideLink>
+              <GuideLink className="story-link" href="/compatibility">Check integrations</GuideLink>
+              <GuideLink className="story-link" href="/tools/ai-agent-roi">Estimate ROI</GuideLink>
+            </nav>
+          </StoryIntro>
+        </section>
         <StoryClose title="Start with one workflow." />
       </ProductStory>
     </>

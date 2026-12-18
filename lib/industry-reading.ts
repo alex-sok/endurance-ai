@@ -1,4 +1,4 @@
-import type { Sector } from "./industry-pages.ts";
+import { featuredIndustries, type Sector } from "./industry-pages.ts";
 import type { FinanceGuide } from "./finance-guides.ts";
 import { toolIndex, type Tool } from "./operations-tools.ts";
 import { walkthroughs, type Walkthrough } from "./walkthroughs.ts";
@@ -24,6 +24,8 @@ export const reading: Record<Industry, Reading> = {
 };
 
 export const industries = Object.keys(reading) as Industry[];
+export const featuredTools = featuredIndustries.map(({slug}) => reading[slug].tool);
+
 export function industryFor(tool: Tool) {
   const slug = industries.find(key => reading[key].tool === tool);
   if (!slug) throw new Error("No industry for " + tool);

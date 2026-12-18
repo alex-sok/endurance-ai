@@ -74,6 +74,6 @@ export const workflows: Record<WorkflowPath, Workflow> = {
       ["Record the difference once", "Send the correction and its source to the person who approves adjustments. Keep the earlier statement intact and link the approved adjustment to the affected run."],
     ],
     decision: ["How do you distinguish a duplicate from a correction?", "The same load and earner with unchanged amounts can repeat a payment. A changed bill calls for review of the difference. Across 20 closed weekly runs at one brokerage, Margins stopped 20 duplicate loads that would have paid about $5,491 twice."],
-    sources: [["See how the brokerage counted duplicates", "/margins/proof#counting"], ["Download the commission worksheet", "/guides/freight-commission-audit#worksheet"], ["Compare Margins with spreadsheets", "/compare/margins-vs-spreadsheets"]],
+    sources: [["See how the brokerage counted duplicates", "/margins/proof#counting"], ["Download the commission worksheet", "/guides/freight-commission-audit#worksheet"], ["Compare Margins with spreadsheets", "/compare/margins-vs-spreadsheets"], ["Compare brainOS and Margins by Endurance AI Labs", "/products"]],
   },
 };

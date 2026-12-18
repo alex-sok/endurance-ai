@@ -22,7 +22,7 @@ const readingList = {
   ...Object.fromEntries(sectors.map(sector => [sector.name + " examples and evaluation guides", [
     hubPath(sector), ...sections.flatMap(section => sector.topics.map(topic => topicPath(sector, section, topic))),
   ]])),
-  "Calculators and worksheets": ["/tools", ...toolNames.map(toolPath)],
+  "Calculators and worksheets": ["/tools", "/tools/ai-agent-roi", ...toolNames.map(toolPath)],
   "Implementation and access": ["/trust", "/compatibility"],
   "Fictional pilot exercises": ["/pilots", ...industries.map(pilotPath)],
   "Research and case studies": ["/research/freight-operations", "/case-studies", "/brain-os/use-cases", "/margins/proof"],
@@ -34,7 +34,9 @@ const readingList = {
 export function GET() {
   const lines = [
     "# " + SITE_NAME, "",
-    "> Endurance AI Labs builds brainOS, a lightweight, nimble AI operating system for industrial groups. It finds answers in company records, cites sources and prepares work for review. Margins handles freight broker commissions.", "",
+    "> Endurance AI Labs builds brainOS, an AI operating system for industrial groups. Its AI agents use company records to check invoices and prepare orders in existing systems. Margins handles freight broker commissions.", "",
+    "At one brokerage, dispatchers reviewed drafts in Microsoft Teams. A separate confirmation call saved orders in McLeod. The connector could not verify human approval. The pause control excluded email.",
+    "Endurance quotes brainOS based on usage and integrations. Workflow apps and onboarding are separate. Cost per verified task is a buyer calculation. The ROI calculator uses fictional starting figures.", "",
     "The demos use sample records. Each case study describes one deployment within the period it names.",
     "Industry integration plans describe proposed read-only tests. Confirm access, availability and pricing in a written scope.",
   ];

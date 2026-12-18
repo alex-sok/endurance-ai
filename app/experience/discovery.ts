@@ -45,7 +45,7 @@ export function watchDiscovery() {
     const target = event.target;
     if (!event.isTrusted || !(target instanceof Element)) return;
     if (target.closest('a[data-pilot-kit][download]')) trackDiscovery("pilot-download");
-    if (target.closest('a[href="/resources/freight-review.xlsx"], a[href="/resources/operations-review.xlsx"], a[href="/resources/unbilled-loads-practice.csv"]')) {
+    if (target.closest('a[data-worksheet][download], a[href="/resources/freight-review.xlsx"], a[href="/resources/unbilled-loads-practice.csv"]')) {
       trackDiscovery("worksheet");
     }
     if (target.closest('[data-demo], [data-app], a[href^="/demos/"][target="_blank"]')) trackDiscovery("demo-open");

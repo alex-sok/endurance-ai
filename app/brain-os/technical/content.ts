@@ -19,7 +19,7 @@ export const HERO = {
 export const SHAPE = {
   kicker: "01 · THE SHAPE",
   title: ["Four parts.", "One loop per message."],
-  lede: "When a message arrives, brainOS identifies the user’s access tier, reads the relevant knowledge, and calls the tools available to that session. The tools handle live records. Changes follow draft and confirmation steps, with the scope of each control described below.",
+  lede: "How does an AI agent turn a Teams request into a saved order? At this brokerage, brainOS checks the user’s role, looks up customer instructions and reads the live McLeod record. The dispatcher reviews a draft in Teams. A separate confirmation call saves the change, and the audit log records the action.",
   caption: "Access is restricted through the tools and pages made available to a session. Some controls are enforced in code; others, including checking for a person’s approval, also depend on model instructions. The limits section explains the distinction.",
 };
 

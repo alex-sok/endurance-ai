@@ -151,7 +151,8 @@ export const worksheets: Record<Tool, Worksheet> = {
   },
 };
 
-export const workbook = "/resources/operations-review.xlsx";
+export const featuredWorkbook = "/resources/industry-worksheets.xlsx";
+export const fullWorkbook = "/resources/operations-review.xlsx";
 const cents = (amount: number) => Math.round(amount * 100);
 
 export function calculate(tool: Tool, raw: string[]) {

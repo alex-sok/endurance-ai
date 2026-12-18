@@ -84,7 +84,7 @@ export const guides = {
       "Reading log · N, P4, meter M1, May 8 reading 2,040 hours",
       "Record 60 elapsed hours between the two readings. Show both meter identifiers when a replacement interrupts that series.",
     ],
-    costCheck: "Split ordinary readings from meter replacements. A reliable alert for routine intervals can still leave a planner reconciling the old and new counters by hand.",
+    costCheck: "Use maintenance system alerts for routine reminders when the meter readings and asset IDs are current. Measure the time the planner spends reconciling the old and new counters after a replacement.",
     manual: "Review each meter change against the installation record before accepting the maintenance alert’s remaining hours.",
     workload: [30, "meter histories", 6, 6],
     app: "maintenance",

@@ -77,12 +77,13 @@ export default async function Pilot(props: Props) {
       <section className="wrap chapter ledger">
         <div><p className="eyebrow">03 · Scope</p><h2>Before a live trial</h2></div>
         <div className="ledger-text">
-          <p>These are fictional cases. Confirm connector availability, access, approvals, fees and a stop procedure in writing before using company data.</p>
+          <p>These are fictional cases. Confirm connector availability, access, approvals, fees and a stop procedure in writing before using company data. Time the current process and the pilot on the same cases, including review and corrections.</p>
           <ul className={styles.reading}>
             <li><a href={calculator.guide}>{calculator.label}<ArrowUpRight size={17}/></a></li>
             <li><a href={"/use-cases/" + slug}>Explore {plan.industry.toLowerCase()} workflows<ArrowUpRight size={17}/></a></li>
             <li><a href="/trust">Review access and approval controls<ArrowUpRight size={17}/></a></li>
             <li><a href="/compatibility">Check software compatibility<ArrowUpRight size={17}/></a></li>
+            <li><GuideLink href="/tools/ai-agent-roi">Compare cost per verified task<ArrowUpRight size={17}/></GuideLink></li>
           </ul>
         </div>
       </section>

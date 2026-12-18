@@ -106,7 +106,7 @@ export function LastMile() {
   return (
     <section className="pm-section" id="work" aria-labelledby="work-title">
       <div className="pm-width">
-        <h2 id="work-title">The last mile.<span>Close a job, count a shipment, run payroll.</span></h2>
+        <h2 id="work-title">Where would you start?<span>Try a billing, receiving or payroll workflow with sample records.</span></h2>
         <div className="pm-grid pm-apps" id="apps">
           {apps.map(({id, art, title, copy}) => <article key={id}>
             <div className="pm-art" aria-hidden="true">{art}</div>
@@ -128,23 +128,25 @@ export function LastMile() {
 
 // Each highlight sits on the lit edge of its icon in Lucide's 24 × 24 viewBox.
 const capabilities = [
-  [MessagesSquare, [14, 2], "Multiplayer AI", "Work with brainOS in a shared conversation. Teammates can add context and ask follow-up questions."],
-  [UserRoundCheck, [14, 5], "Handoffs", "Pass a task to the next person with its history, supporting records and open decisions."],
-  [FileSearch, [17.5, 4.5], "Cited sources", "Trace an answer to the exact invoice, contract or delivery record it draws on."],
-  [Database, [19, 3], "Data governance", "Decide where your data lives, how long to keep it and which models can use it."],
-  [KeyRound, [19, 3], "Role-based access control", "Give dispatch access to shipments, let billing prepare invoices and reserve approval for a manager."],
-  [ShieldCheck, [18, 5], "Enterprise security", "Set limits on what brainOS can change in connected systems and require human review for sensitive actions."],
+  [MessagesSquare, [14, 2], "Connected systems", "At one brokerage, dispatchers worked in Microsoft Teams while brainOS looked up live orders in McLeod."],
+  [UserRoundCheck, [14, 5], "Order approvals", "Dispatchers reviewed a draft in Teams. Saving an order in McLeod required a separate confirmation call."],
+  [FileSearch, [17.5, 4.5], "Cited sources", "Reviewers could check an answer against the delivery record, invoice or customer instructions behind it."],
+  [Database, [19, 3], "Audit logs", "At the brokerage, each requested action had a log entry tied to the person who asked for it."],
+  [KeyRound, [19, 3], "Role-based access", "Dispatch could see shipment details. Billing and leadership had access to additional financial records."],
+  [ShieldCheck, [18, 5], "Pause controls", "The brokerage could pause record changes, driver texts and load board posts. Email stayed active."],
 ] as const;
 
 export function Enterprise() {
   return (
     <section className="pm-section pm-enterprise" id="trust" aria-labelledby="trust-title">
       <div className="pm-width">
-        <h2 id="trust-title">Built for enterprise.<span>Available to every size business.</span></h2>
+        <h2 id="trust-title">Who can change an order?<span>See how one freight brokerage put AI agents to work.</span></h2>
         <div className="pm-specs">
           <div className="pm-spec-nav">
-            <h3>How does brainOS help operations teams?</h3>
-            <p>brainOS by Endurance AI Labs connects company knowledge to the software your operations team uses. It finds the source, prepares the next action and lets your team review changes.</p>
+            <h3>From a load sheet to a saved order</h3>
+            <p>brainOS by Endurance AI Labs prepared the order using the customer’s instructions. A dispatcher checked the draft and could verify the saved appointment in McLeod.</p>
+            <GuideLink className="inline" href="/guides/mcleod-order-entry">Follow an order</GuideLink>
+            <a className="inline" href="/trust">Review AI agent controls</a>
             <a className="inline" href="/brain-os/technical">Technical overview</a>
             <a className="inline" href="/products">Compare products</a>
           </div>

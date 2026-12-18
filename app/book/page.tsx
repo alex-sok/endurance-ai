@@ -13,7 +13,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
         <section>
           <h1>{app ? "Try a brainOS workflow" : "Book a brainOS demo"}</h1>
           <p>
-            In 30 minutes, we’ll walk through one task, the tools you use and what your team needs to approve.
+            Bring one recurring task. In 30 minutes, we’ll map the systems it touches, who approves changes and how you’ll know the work is complete.
           </p>
           <p className="el-email">Prefer email? <a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a></p>
           <div className="model core" aria-hidden="true" />

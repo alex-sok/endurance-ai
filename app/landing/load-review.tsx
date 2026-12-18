@@ -163,19 +163,19 @@ export function LoadReview() {
       <section className="pm-section" id="brain" aria-labelledby="brain-title">
         <div className="pm-width">
           <p className="eyebrow ribbon-label">How it works</p>
-          <h2 id="brain-title">One system for everyone.<span>From the loading dock to the boardroom.</span></h2>
+          <h2 id="brain-title">One receipt changes the bill.<span>Match the $200 fee on a sample shipment and watch the total update.</span></h2>
           <div className="pm-grid" role="group" aria-label="Interactive example with sample data">
             <article>
               <div className="pm-art"><Report matched={matched}/></div>
-              <div className="pm-caption"><h3>Executives and leaders</h3><p>See financials and operating reports update in real time as your team works.</p></div>
+              <div className="pm-caption"><h3>Finance</h3><p>See how much is ready to bill and which charges still need proof.</p></div>
             </article>
             <article>
               <div className="pm-art"><Checklist matched={matched} toggle={toggle}/></div>
-              <div className="pm-caption"><h3>Operators</h3><p>Check proof of delivery and match a driver’s receipt before billing the customer.</p></div>
+              <div className="pm-caption"><h3>Billing</h3><p>Check proof of delivery and match the driver’s receipt to load 608.</p></div>
             </article>
             <article>
               <div className="pm-art"><Thread matched={matched}/></div>
-              <div className="pm-caption"><h3>Teams</h3><p>Share records and hand off the next step with the conversation attached.</p></div>
+              <div className="pm-caption"><h3>Dispatch</h3><p>Send the receipt to billing with the load number and the reason for the charge.</p></div>
             </article>
           </div>
           <p className="sr-only" role="status">{matched ? "Receipt matched. The team can review load 608. Total ready to bill is now $42,880." : "Sample load 608 has a $200 charge on hold."}</p>
@@ -183,7 +183,7 @@ export function LoadReview() {
       </section>
       <section className="pm-section" id="product" aria-labelledby="connections-title">
         <div className="pm-width">
-          <h2 id="connections-title">Connect your data and put it to work.<span>Get an answer without opening 50 tabs.</span></h2>
+          <h2 id="connections-title">Can we bill load 608?<span>Follow the charge from the signed delivery record to the draft invoice.</span></h2>
           <div className="pm-connect" id="how-it-works" tabIndex={-1}>
             <div className="pm-tabs" role="tablist" aria-label="Review load 608">
               {views.map(({title, copy, short}, i) =>

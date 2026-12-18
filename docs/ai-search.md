@@ -96,6 +96,21 @@ The crawl checks the main page text for evidence phrases, compares repeated amou
 
 Open the generated HTML locally. Use **Copy question** and record each answer separately. Check the actual recommendation, product, dates, monetary thresholds and whether a citation supports the claim. Keep sample amounts separate from customer measurements. Record other vendors and disputed details in the supplied fields. The tracker excludes unavailable responses from the answer counts. Export observations as CSV before changing browsers or moving the HTML file. Compare like-for-like engines, question groups and dates. Weekly visibility measures should use unbranded questions only.
 
+### Evaluating an AI workflow
+
+Use the following questions to review both the destination and the evidence an answer quotes. Track the brand-specific pricing question separately from general discovery. Check that a buyer can open each source from the main page content with scripts disabled.
+
+| Buyer question | Starting page | What an answer should make clear |
+| --- | --- | --- |
+| Can I add an AI agent to an existing ERP or TMS? | /compatibility | Read access, drafts and saving a change require different permissions. The freight deployment is one example. |
+| When does dispatch need an AI agent or a chat assistant? | /compare/brain-os-vs-ai-assistants | Compare both on current records, a restricted user and one verified save. |
+| How can I detect a silent failure or stop a queued action? | /trust#recovery and /trust#audit | Check the saved record before retrying. The freight pause control excludes email. |
+| When is a workflow ready for production? | /pilots#baseline | Establish targets and test failure recovery. The four fictional records are practice. |
+| How much does an AI agent cost after human review? | /tools/ai-agent-roi | Include failed attempts and corrections in cost. Count a verified result once. |
+| Does brainOS charge per seat or completed task? | /pricing#task-cost | Quotes depend on usage and integrations. Cost per task is a buyer calculation. |
+
+The ROI tool and the industry comparisons share `app/industry-resources/cost-model.ts`. Keep the example separate from customer results and list prices. Verify that changing the pilot’s monthly staff cost from $500 to $650 changes a $1,200 first-year saving to $600 in additional cost. For unequal volumes, show each unit cost and omit net savings and ROI. Run `node --test scripts/agent-roi.test.mjs scripts/cost-model.test.mjs` after changes.
+
 ## Checking citations and research
 
 Use `app/evidence/references.ts` for outside sources. Confirm the passage supports the specific workflow or term in the accompanying note. The fictional inputs, pilot proposals and product claims need their own labels or first-party evidence. The build checks visible links against article citations. Review external pages separately for changes, especially when a publisher restricts automated requests.

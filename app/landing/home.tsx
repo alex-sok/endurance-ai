@@ -39,7 +39,7 @@ export default function Home() {
           </div>
         </section>
         <section className="wrap contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Try brainOS with your team.</h2>
+          <h2 id="contact-title">Walk us through one task.</h2>
           <div className="actions">
             <a className="btn" href="/book">Book a walkthrough</a>
             <button className="btn ghost" data-signup="">Get early access</button>
