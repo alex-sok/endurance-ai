@@ -6,6 +6,7 @@ python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only
 """
 import argparse
 import csv
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from io import BytesIO, StringIO
 import json
@@ -112,12 +113,11 @@ if options.built_only == bool(options.base):
 if options.review and (not options.questions or options.built_only or options.sitemap_only):
     args.error("--review requires a full site crawl and a local --questions file")
 origin = "https://endurancelabs.ai"
-opener = build_opener(NoRedirects)
 
 
 def fetch(path, expected=200, *, base=options.base):
     request = Request(base.rstrip("/") + path, headers={"User-Agent": "EnduranceSEOCheck/1.0"})
-    with opener.open(request, timeout=20) as response:
+    with build_opener(NoRedirects).open(request, timeout=20) as response:
         assert response.status == expected, (request.full_url, response.status, response.headers.get("Location"))
         return response.headers, response.read()
 
@@ -155,6 +155,27 @@ def read_sitemap(base, preview=False):
 
 def check_evidence(pages):
     copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
+    for hub, paths in sector_paths.items():
+        assert hub in pages["/use-cases"].section_links["main"], (hub, "missing industry guide")
+        collection, = (item for item in pages[hub].schema if item["@type"] == "CollectionPage")
+        items = collection["mainEntity"]["itemListElement"]
+        assert len(items) == len(paths) and {item["url"] for item in items} == {origin + path for path in paths}, hub
+        assert paths <= pages[hub].section_links["main"], (hub, "incomplete industry directory")
+        for path in paths:
+            doc = pages[path]
+            group, topic = path.split("/")[-2:]
+            related = {f"{hub}/{section}/{topic}" for section in industry_sections} - {path}
+            assert related | {hub, "/pricing", "/book"} <= doc.section_links["main"], (path, "related links")
+            assert "Workflow apps and onboarding are separate" in copy[path], (path, "quote scope")
+            assert "By Endurance AI Labs" in copy[path] and "Brain OS" in copy[path], (path, "attribution")
+            assert "fictional" in copy[path].lower(), (path, "label the example")
+            assert any("dateCreated" in a or "datePublished" in a for a in doc.schema if a["@type"] == "Article"), path
+            if group == "integrations":
+                assert "Proposed pilot" in copy[path] and "Keep writes disabled" in copy[path], path
+            if group == "compare":
+                assert "Setup plus 12 months of fees and staff time" in copy[path], path
+    assert "Workflow apps and onboarding are separate" in copy["/pricing"]
+    assert "In build, autumn 2026" in copy["/brain-os/technical"] and "a synced copy" in copy["/brain-os/technical"]
     failures = []
     for row in questions:
         path = row["path"]
@@ -219,21 +240,40 @@ def check_evidence(pages):
 questions_path = Path(__file__).resolve().parents[1] / "docs/answer-evidence.csv"
 with questions_path.open(encoding="utf-8", newline="") as stream:
     questions = list(csv.DictReader(stream))
+industry_sections = ("workflows", "integrations", "compare")
+industries = {
+    "CN": "construction", "MF": "manufacturing", "RE": "real-estate", "AD": "auto-dealerships",
+    "AR": "architecture-firms", "EN": "energy", "FM": "facilities", "GC": "golf-courses",
+    "WM": "wealth-management", "HO": "hospitality", "LS": "legal-services",
+}
+assert [row["id"] for row in questions] == [f"{prefix}{i:02}" for prefix in ["", *industries] for i in range(1, 41)]
+sector_paths = {}
+for prefix, industry in industries.items():
+    hub = "/use-cases/" + industry
+    paths = {row["path"] for row in questions if row["id"].startswith(prefix)}
+    topics = {path.split("/")[-1] for path in paths}
+    assert len(topics) == 5 and paths == {f"{hub}/{group}/{topic}" for group in industry_sections for topic in topics}, hub
+    sector_paths[hub] = paths
+industry_articles = set.union(*sector_paths.values())
+industry_pages = industry_articles | sector_paths.keys()
 if options.questions:
     with options.questions.open(encoding="utf-8-sig", newline="") as stream:
         prompts = list(csv.DictReader(stream))
-    assert [(r["id"], r["path"]) for r in prompts] == [(r["id"], r["path"]) for r in questions]
+    # The original freight-only bank is still usable. Run every evidence check
+    # even when building a tracker for that subset.
+    assert len(prompts) in (40, len(questions))
+    assert [(r["id"], r["path"]) for r in prompts] == [(r["id"], r["path"]) for r in questions[:len(prompts)]]
     assert len({row["question"] for row in prompts}) == len(prompts)
     for row, prompt in zip(questions, prompts):
+        row["industry"] = prompt.get("industry") or "Freight brokerage"
         for key in ("group", "question", "expected"):
             assert prompt[key].strip(), (row["id"], key)
             row[key] = prompt[key]
-assert [row["id"] for row in questions] == [f"{i:02}" for i in range(1, 41)]
 
 if options.built_only:
     # The same HTML that ships to staging, without a server or a network call.
     build = Path(__file__).resolve().parents[1] / ".next/server/app"
-    required = {row["path"] for row in questions} | {"/brain-os"}
+    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys()
     documents = {}
     for path in required:
         filename = "index.html" if path == "/" else path.lstrip("/") + ".html"
@@ -267,13 +307,27 @@ assert brain_os | {"/", "/about", "/values", "/brain", "/brain/pricing", "/margi
                    "/margins/pricing", "/margins/proof", "/logistics/new/",
                    "/use-cases/freight-brokerage", "/demos", "/pricing", "/book"} <= paths
 assert not paths.intersection({"/logistics", "/investments", "/system", "/admin", "/mission"})
+assert industry_pages <= paths, ("Missing industry pages", industry_pages - paths)
 pages, images, titles, descriptions = {}, set(), set(), set()
-for url in urls:
+
+
+def read_page(url):
     path = urlsplit(url).path
     headers, raw = fetch(path)
+    if path not in ("/", "/logistics/new/"):
+        location = fetch(path + "/?utm_source=check", 308)[0]["Location"]
+        assert urljoin(options.base, location) == urljoin(options.base, path + "?utm_source=check"), (path, location)
+    return url, path, headers, Document(raw.decode())
+
+
+# Limit concurrent requests to the selected host. Process the results in
+# sitemap order so duplicate titles and broken links are reproducible.
+with ThreadPoolExecutor(max_workers=6) as workers:
+    documents = workers.map(read_page, urls)
+for url, path, headers, doc in documents:
     blocked = "noindex" in headers.get("X-Robots-Tag", "").lower()
     assert blocked == options.preview, (path, "unexpected X-Robots-Tag")
-    doc = pages[path] = Document(raw.decode())
+    pages[path] = doc
     assert len(doc.titles) == len(doc.h1) == 1 and doc.titles[0] and doc.h1[0], (path, "title or H1")
     assert doc.titles[0] not in titles, (path, "duplicate title")
     titles.add(doc.titles[0])
@@ -295,9 +349,6 @@ for url in urls:
     # A footer link alone can mask a missing or misdirected primary CTA.
     booking = "#booking" if path == "/book" else "/book"
     assert doc.booking_links == [booking], (path, "booking CTA", doc.booking_links)
-    if path != "/":
-        location = fetch(path + "/?utm_source=check", 308)[0]["Location"]
-        assert urljoin(options.base, location) == urljoin(options.base, path + "?utm_source=check"), (path, location)
     assert doc.meta["og:title"] == doc.meta["twitter:title"] == doc.titles, path
     assert doc.meta["og:description"] == doc.meta["twitter:description"] == [description], path
     image, = doc.meta["og:image"]
@@ -346,6 +397,12 @@ assert not unreached, ("Priority URLs more than two links from the homepage", un
 
 check_evidence(pages)
 
+for path in industry_pages:
+    assert distance[path] <= 2, (path, "industry discovery")
+for hub in sector_paths:
+    for section in industry_sections:
+        assert hub + "#" + section in pages["/" + section].section_links["main"], (hub, section)
+
 directories = {"/workflows", "/integrations", "/compare"}
 resources = set()
 for directory in directories:
@@ -360,6 +417,7 @@ for directory in directories:
         assert ("/margins/pricing" if "margins-" in child or "commission-" in child else "/pricing") in pages[child].section_links["main"]
     resources.update(children)
 assert resources <= {row["path"] for row in questions}
+resources.update(industry_articles)
 
 # Downloads must work without a login and contain working templates, not a
 # redirect or an HTML fallback at a file URL.
@@ -396,6 +454,7 @@ for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", 
     article, = (obj for obj in doc.schema if obj["@type"] == "Article")
     assert article["url"] == article["mainEntityOfPage"] == origin + path
     assert article["headline"] == doc.h1[0], path
+    assert doc.meta["og:image"] == [article["image"]], (path, "article image")
     assert article["publisher"]["name"] == "Endurance AI Labs"
     assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "Brain OS")
     assert article["author"]["name"] == "Endurance AI Labs" and "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split())
@@ -419,7 +478,7 @@ assert llms_headers.get_content_type() == "text/plain"
 assert ("noindex" in llms_headers.get("X-Robots-Tag", "")) == options.preview
 reading_list = re.findall(r"\]\(([^)]+)\)", llms_raw.decode())
 assert set(reading_list) <= set(urls) and len(set(reading_list)) == len(reading_list)
-for path in guides | brain_os | resources | directories | {"/", "/demos", "/book", "/margins/proof"}:
+for path in guides | brain_os | resources | directories | sector_paths.keys() | {"/", "/demos", "/book", "/margins/proof"}:
     assert origin + path in reading_list, path
 for path in ("/system", "/logistics/access", "/investments/access", "/copperline/access"):
     assert any("noindex" in s for s in Document(fetch(path)[1].decode()).meta["robots"]), path
@@ -435,7 +494,7 @@ for old, new in {
     assert urljoin(options.base, location) == urljoin(options.base, new), (old, location)
 if options.review:
     template = Path(__file__).with_name("answer-review.html").read_text(encoding="utf-8")
-    data = json.dumps({"date": date.today().isoformat(), "questions": questions}).replace("<", "\\u003c")
+    data = json.dumps({"date": date.today().isoformat(), "questions": questions[:len(prompts)]}).replace("<", "\\u003c")
     options.review.write_text(template.replace("__QUESTIONS__", data), encoding="utf-8")
 print(f"Passed source checks for {len(questions)} buyer questions. AI citations require independent observation.")
 print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, both downloads, "

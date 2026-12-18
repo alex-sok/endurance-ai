@@ -1,17 +1,21 @@
 import { publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { buyerPaths } from "@/lib/buyer-pages";
+import { sectors, sections, hubPath, topicPath } from "@/lib/industry-pages";
 
 // An optional reading list for clients that request Markdown. Only use the
 // public page inventory, the same descriptions and the same canonical hosts.
 export const dynamic = "force-static";
 
-const sections = {
+const readingList = {
   "Company and products": ["/", "/about", "/brain", "/financial-ops", "/margins"],
   "Use cases and integrations": ["/use-cases", "/use-cases/freight-brokerage", "/brain-os/technical"],
   "Freight guides": ["/guides", "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"],
   "Freight workflows": buyerPaths.filter(path => path.startsWith("/workflows")),
   "Freight integrations": buyerPaths.filter(path => path.startsWith("/integrations")),
   "Buyer comparisons": buyerPaths.filter(path => path.startsWith("/compare")),
+  ...Object.fromEntries(sectors.map(sector => [sector.name + " examples and evaluation guides", [
+    hubPath(sector), ...sections.flatMap(section => sector.topics.map(topic => topicPath(sector, section, topic))),
+  ]])),
   "Case studies": ["/case-studies", "/brain-os/use-cases", "/margins/proof"],
   "Pricing": ["/pricing", "/brain/pricing", "/margins/pricing"],
   "Explore Brain OS and book a walkthrough": ["/brain-os", "/demos", "/book"],
@@ -22,8 +26,9 @@ export function GET() {
     "# " + SITE_NAME, "",
     "> Endurance AI Labs builds Brain OS for operations teams. Brain provides answers with sources. Margins handles freight broker commissions.", "",
     "The demos use sample records. Each case study describes one deployment within the period it names.",
+    "Industry integration plans describe proposed read-only tests. Confirm access, availability and pricing in a written scope.",
   ];
-  for (const [section, paths] of Object.entries(sections)) {
+  for (const [section, paths] of Object.entries(readingList)) {
     lines.push("", "## " + section, "");
     for (const path of paths) {
       const page = publicPages[path];

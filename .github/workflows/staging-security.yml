@@ -31,5 +31,5 @@ jobs:
           VERCEL_ENV: preview
           VERCEL_TARGET_ENV: staging
           VERCEL_GIT_COMMIT_SHA: ${{ github.sha }}
-      - name: Check freight answers, pricing and integration claims
+      - name: Check industry answers, pricing and integration claims
         run: python3 scripts/check-seo.py --built-only

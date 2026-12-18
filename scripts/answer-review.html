@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Endurance · Freight answer review</title>
+<title>Endurance · Industry answer review</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#1c2228;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main,header{width:min(1140px,92%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:23px 0;border-bottom:1px solid #d8d9d9}
@@ -31,8 +31,9 @@ details{margin:18px 0;background:#fff;border-radius:14px;padding:20px}summary{cu
 </style>
 <header><b>Endurance AI Labs</b><button id="download">Export observations ↓</button></header>
 <main>
-<h1>Freight answer review</h1>
+<h1>Industry answer review</h1>
 <p id="summary"></p>
+<label style="margin-top:18px;max-width:24rem">Industry<select id="industry"><option value="">All industries</option></select></label>
 <div class="stats" id="stats"></div>
 <section>
 <article>
@@ -73,17 +74,32 @@ details{margin:18px 0;background:#fff;border-radius:14px;padding:20px}summary{cu
 "use strict";
 const el = id => document.getElementById(id);
 const data = JSON.parse(el("data").textContent);
-const rows = data.questions;
+let rows = data.questions;
 const form = el("entry");
 const fields = form.elements;
-const key = "endurance.freight.answers.v1";
+const key = data.questions.length === 40 ? "endurance.freight.answers.v1" : "endurance.industries.answers.v1";
 let records = [], index = 0, editing = -1, dirty = false;
 const feedback = text => { el("feedback").textContent = text; };
 try { records = JSON.parse(localStorage.getItem(key) || "[]"); }
 catch { feedback("Export before closing. Storage unavailable."); }
-for (const q of rows) el("question").add(new Option(q.id + " · " + q.question,q.id));
-el("summary").textContent = data.date + " · " + rows.filter(q => q.source_check === "Passed").length + " of " +
-  rows.length + " questions have matching evidence on " + new URL(rows[0].tested_url).hostname + ". Public AI results are recorded separately.";
+let industry = "";
+for (const name of new Set(rows.map(q => q.industry))) el("industry").add(new Option(name,name));
+function filterQuestions(name) {
+  if (dirty && !confirm("Discard unsaved changes to this observation?")) {
+    el("industry").value = industry;
+    return;
+  }
+  dirty = false;
+  industry = name;
+  el("industry").value = name;
+  rows = data.questions.filter(q => !industry || q.industry === industry);
+  el("question").replaceChildren(...rows.map(q => new Option(q.id + " · " + q.question,q.id)));
+  el("summary").textContent = data.date + " · " + rows.filter(q => q.source_check === "Passed").length + " of " +
+    rows.length + " questions have matching evidence on " + new URL(rows[0].tested_url).hostname + ". Public AI results are recorded separately.";
+  select(0);
+  historyList();
+}
+el("industry").onchange = event => filterQuestions(event.target.value);
 function add(parent, tag, value) {
   const node = document.createElement(tag);
   node.textContent = value;
@@ -91,7 +107,9 @@ function add(parent, tag, value) {
   return node;
 }
 function historyList() {
-  const valid = records.filter(r => r.mention !== "Answer unavailable");
+  const visible = r => !industry || (r.industry || "Freight brokerage") === industry;
+  const filtered = records.filter(visible);
+  const valid = filtered.filter(r => r.mention !== "Answer unavailable");
   const totals = [
     ["Answers observed",valid.length],
     ["Recommended",valid.filter(r=>r.mention === "Recommended").length],
@@ -101,9 +119,10 @@ function historyList() {
   ];
   el("stats").replaceChildren();
   for (const [label,n] of totals) add(add(el("stats"),"div",label),"strong",valid.length ? String(n) : "—");
-  el("count").textContent = "Observation history · " + records.length + " saved · " + (records.length-valid.length) + " unavailable";
+  el("count").textContent = "Observation history · " + filtered.length + " saved · " + (filtered.length-valid.length) + " unavailable";
   el("latest").replaceChildren();
   records.forEach((r,i)=>{
+    if (!visible(r)) return;
     const row = add(el("latest"),"div","");
     row.className = "log";
     add(row,"strong",r.id + " · " + r.engine + " · " + r.date);
@@ -142,8 +161,8 @@ function select(i) {
   index=(i+rows.length)%rows.length;
   const q=rows[index];
   el("question").selectedIndex=index;
-  el("number").textContent=q.id+" / "+rows.length;
-  el("category").textContent=q.group;
+  el("number").textContent=(index+1)+" / "+rows.length;
+  el("category").textContent=q.industry+" · "+q.group;
   el("prompt").textContent=q.question;
   el("expect").textContent=q.expected;
   el("source").href=q.tested_url;
@@ -171,7 +190,7 @@ form.onsubmit=e=>{
       return;
     }
   }
-  const row = {id:q.id,group:q.group,question:q.question,expected:q.expected,target:"https://endurancelabs.ai"+q.path,
+  const row = {id:q.id,industry:q.industry,group:q.group,question:q.question,expected:q.expected,target:"https://endurancelabs.ai"+q.path,
     market:"US English",mode:"Web search",...values};
   if (editing<0) records.push(row); else records[editing]=row;
   reset(); historyList();
@@ -179,7 +198,7 @@ form.onsubmit=e=>{
   catch {feedback("Export before closing. Storage unavailable.");}
 };
 el("download").onclick=()=>{
-  const headers=["id","group","question","expected","target","engine","date","market","mode","mention","product","accuracy","citation","competitors","notes"];
+  const headers=["id","industry","group","question","expected","target","engine","date","market","mode","mention","product","accuracy","citation","competitors","notes"];
   function escapeCell(value) {
     let s=String(value ?? "");
     if (/^\s*[=+\-@]/.test(s)) s="'"+s;
@@ -190,5 +209,5 @@ el("download").onclick=()=>{
   const a=document.createElement("a");a.href=href;a.download="Endurance-AI-observations.csv";a.click();
   setTimeout(()=>URL.revokeObjectURL(href),1000);
 };
-select(0);historyList();
+filterQuestions("");
 </script></html>

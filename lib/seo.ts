@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
+import { industryPages } from "./industry-pages.ts";
 
 export const SITE_URL = "https://endurancelabs.ai";
 export const SITE_NAME = "Endurance AI Labs";
@@ -34,7 +35,7 @@ export const publicPages = {
   },
   "/use-cases": {
     title: "AI Workflow Examples by Industry | Brain OS",
-    description: "Explore nine industries with sample workflows for freight billing, construction job costing, manufacturing invoice matching and more.",
+    description: "Try Brain OS workflows for twelve industries, from freight billing to construction job costing. Review integration plans and compare ways to handle the work.",
   },
   "/use-cases/freight-brokerage": {
     title: "AI for Freight Brokers | Dispatch and Billing with Brain OS",
@@ -132,10 +133,17 @@ export const publicPages = {
     description: "Book a live Brain OS demo with an Endurance co-founder. Walk through one task, the tools you use and which steps your team needs to approve.",
   },
   ...buyerPages,
+  ...industryPages,
 } satisfies Record<string, Page>;
 
+export function shareImage(path: keyof typeof publicPages) {
+  const page: Page = publicPages[path];
+  return page.image ?? port;
+}
+
 export function pageMetadata(path: keyof typeof publicPages): Metadata {
-  const { title, description, image = port, type = "website" }: Page = publicPages[path];
+  const { title, description, type = "website" }: Page = publicPages[path];
+  const image = shareImage(path);
   const url = SITE_URL + path;
   const images = [{ ...image, url: SITE_URL + image.url }];
   return {

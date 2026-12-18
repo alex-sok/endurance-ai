@@ -2,6 +2,7 @@
  * document so native dialogs and ES modules bind to that page's controls. */
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
 import { GuideLink } from "@/app/guides/guide-link";
+import { sectors, hubPath } from "@/lib/industry-pages";
 import { asset } from "@/lib/asset";
 import type { ReactNode } from "react";
 import Script from "next/script";
@@ -78,6 +79,11 @@ export function Frame({ current, children }: { current: string; children: ReactN
             <GuideLink href="/guides">Freight guides</GuideLink>
             <a href="/workflows">Freight workflows</a><a href="/integrations">Integrations</a>
             <a href="/compare">Compare options</a>
+            <details className="industry-links">
+              <summary>Industry guides</summary>
+              <a href="/use-cases/freight-brokerage">Freight brokerage</a>
+              {sectors.map(sector => <a key={sector.slug} href={hubPath(sector)}>{sector.name}</a>)}
+            </details>
             <a href="/case-studies">Case studies</a><a href="/brain-os/use-cases">Freight study</a>
             <a href="/brain-os/technical">Technical guide</a><a href="/brain-os/use-cases#calculator">Impact calculator</a>
             <a href="/#trust">Security and trust</a><a href="/use-cases#golf-courses">Golf courses</a>

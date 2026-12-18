@@ -1,0 +1,79 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { sectors, sections, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
+import { apps } from "../public/assets/catalog.js";
+import { policies } from "../public/assets/workflow-review-policies.js";
+
+test("industry directories list every guide under one public URL", () => {
+  const expected = [];
+  const topics = new Set();
+  for (const sector of sectors) {
+    expected.push(hubPath(sector));
+    assert.equal(sector.topics.length, 5, sector.name);
+    for (const topic of sector.topics) {
+      assert.ok(!topics.has(topic.slug), topic.slug);
+      topics.add(topic.slug);
+      for (const section of sections) {
+        const path = topicPath(sector, section, topic);
+        assert.equal(industryPages[path].type, "article", path);
+        expected.push(path);
+      }
+    }
+  }
+  assert.deepEqual(Object.keys(industryPages).sort(), expected.sort());
+  for (const field of ["title", "description"]) {
+    assert.equal(new Set(Object.values(industryPages).map(page => page[field])).size, expected.length, field);
+  }
+});
+
+test("industry guides open the right catalog entries with consistent sample policies", async () => {
+  const used = new Set();
+  for (const sector of sectors) {
+    const { guides } = await import("../app/industry-resources/content/" + sector.slug + ".ts");
+    assert.deepEqual(Object.keys(guides).sort(), sector.topics.map(topic => topic.slug).sort());
+    for (const guide of Object.values(guides)) {
+      assert.ok(!used.has(guide.app), guide.app);
+      used.add(guide.app);
+      const demo = apps.find(entry => entry.id === guide.app);
+      assert.ok(demo?.example && demo?.systems && demo?.steps.length, guide.app);
+      const shared = sector.slug === "facilities" && guide.app === "obligations";
+      assert.equal(demo.industry, shared ? "Cross-industry" : sector.name, guide.app);
+      if (!guide.example) continue;
+
+      // A worked example supplements the policy text for these demonstrations.
+      // Validate both the configured limit and which side of it triggers review.
+      const [direction, value, unit] = policies[guide.app];
+      const limit = unit === "$" ? "$" + value : value + (unit === "days" ? " " : "") + unit;
+      assert.ok(guide.example.includes(limit), [guide.app, limit].join(" "));
+      const below = /below|falls short/.test(guide.example);
+      assert.equal(below, direction === "min", guide.app);
+      if (!below) assert.match(guide.example, /above|exceeds|older than|crosses/, guide.app);
+    }
+  }
+});
+
+test("illustrative revisions and fee calculations reconcile", async () => {
+  const expectations = {
+    construction: [
+      ["wip-schedules", "example", 150000 * .68 - 90000],
+      ["wip-schedules", "revised", 150000 * .60],
+      ["pay-applications", "revised", 80000 * .90],
+    ],
+    manufacturing: [["job-cost-variance", "revised", 320 + 180 - 120]],
+    "real-estate": [["capital-draw-review", "revised", 500000 * .60 * .90 - 230000]],
+    "auto-dealerships": [["warranty-claim-follow-up", "revised", 690 - 610]],
+    "architecture-firms": [["design-scope-fees", "revised", 2 * 32 * 150]],
+    energy: [["field-ticket-billing", "revised", 8 * 145]],
+    "golf-courses": [["golf-outing-billing", "revised", 6300 - 2000 - 500]],
+    hospitality: [["delivery-payout-checks", "revised", 1200 - 1140 - 25]],
+  };
+  for (const [industry, checks] of Object.entries(expectations)) {
+    const { guides } = await import("../app/industry-resources/content/" + industry + ".ts");
+    for (const [slug, field, amount] of checks) {
+      const guide = guides[slug];
+      const demo = apps.find(app => app.id === guide.app);
+      const answer = guide[field] ?? demo[field];
+      assert.ok(answer.includes("$" + amount.toLocaleString("en-US")), slug);
+    }
+  }
+});

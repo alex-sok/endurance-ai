@@ -44,17 +44,19 @@ The website remembers a recognized entry for up to 30 minutes in the same tab. C
 
 ## Repeatable buyer questions
 
-The [40 source checks](answer-evidence.csv) cover the original discovery questions, identity checks, freight decisions, system access, buyer comparisons, price checks and case study interpretation. Keep the full prompt bank, answer key and observations outside the repository. Use the stable ID and path to pair each question with its evidence. After a build, run `python3 scripts/check-seo.py --built-only` to check the static articles offline.
+The [480 source checks](answer-evidence.csv) include the original 40 freight checks and 40 for each of eleven more industries. Each additional industry has five workflows. Each workflow has three questions about the sample and correction, three about access and integration plans and two about cost and alternatives. Keep the full prompt bank, answer key and observations outside the repository. Use the stable ID and path to pair each question with its evidence. After a build, run `python3 scripts/check-seo.py --built-only` to check the static articles offline.
+
+The industry directories, article titles and canonical paths come from `lib/industry-pages.ts`. The guides pair each App Store example with a proposed read-only test, a counterexample and a buyer comparison in `app/industry-resources/content`. The three desk-policy collections use worked examples with the same illustrative thresholds as the catalog. A pilot plan does not establish that a connector is available. Never reuse deployment results for another industry.
 
 Generate the private review files in a working directory outside the public website.
 
 ```sh
 python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-live \
-  --questions ../Endurance-buyer-questions.csv \
-  --answer-report ../Endurance-source-checks.csv --review ../Endurance-answer-review.html
+  --questions ../Endurance-industries-questions.csv \
+  --answer-report ../Endurance-industries-source-checks.csv --review ../Endurance-industries-review.html
 ```
 
-The crawl checks the main page text for evidence phrases, compares repeated amounts and access levels, verifies the sample invoice arithmetic and checks the article links. A pass establishes that the page contains the chosen evidence. A person still needs to judge whether an engine used it correctly.
+The crawl checks the main page text for evidence phrases, compares repeated amounts and access levels, verifies the sample invoice arithmetic and checks the article links. A pass establishes that the page contains the chosen evidence. A person still needs to judge whether an engine used it correctly. Filter the tracker by industry to review a question group and its observations. CSV exports include all industries.
 
 Open the generated HTML locally. Use **Copy question** and record each answer separately. Check the actual recommendation, product, dates, monetary thresholds and whether a citation supports the claim. Keep sample amounts separate from customer measurements. Record other vendors and disputed details in the supplied fields. The tracker excludes unavailable responses from the answer counts. Export observations as CSV before changing browsers or moving the HTML file. Compare like-for-like engines, question groups and dates. Weekly visibility measures should use unbranded questions only.
 

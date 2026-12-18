@@ -1,0 +1,148 @@
+import { ArrowLeft, ArrowUpRight, FileText, Plug, Plus } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { ArticleByline, ArticleData } from "@/app/structured-data";
+import { headline, hubPath, sections, topicPath, type Sector, type Topic, type Section, type TopicPath } from "@/lib/industry-pages";
+import { Cost } from "./cost";
+import { labels } from "./navigation";
+import { recordFor } from "./records";
+import styles from "../buyer-resources/resources.module.css";
+import ui from "./industry.module.css";
+
+type RecordData = ReturnType<typeof recordFor>;
+
+function Scenario({ guide }: { guide: RecordData }) {
+  return <div className={`${styles.exercise} ${ui.sample}`}>
+    <header><div><FileText size={18}/>Fictional record</div></header>
+    <p>{guide.example}</p>
+    <details data-scenario="">
+      <summary><span>Change the record<strong>{guide.change}</strong></span><Plus size={19} aria-hidden="true"/></summary>
+      <p>{guide.revised}</p>
+    </details>
+    <button className="quiet" type="button" data-app={guide.app}>Try {guide.demo.name} <ArrowUpRight size={16}/></button>
+  </div>;
+}
+
+function Pilot({ guide }: { guide: RecordData }) {
+  return <div className={`${styles.exercise} ${ui.sample}`}>
+    <header><div><Plug size={18}/>Proposed pilot · Read only</div></header>
+    <dl>
+      <div><dt>Source records</dt><dd>{guide.demo.systems}</dd></div>
+      <div><dt>Match fields</dt><dd>{guide.keys}</dd></div>
+      <div><dt>Review owner</dt><dd>{guide.reviewer}</dd></div>
+    </dl>
+  </div>;
+}
+
+function Comparison({ guide, topic }: { guide: RecordData; topic: Topic }) {
+  const rows = [
+    ["Setup", "Record how the team gathers these sources today. " + guide.demo.systems + ".",
+      "Confirm read access and check the proposed match on " + guide.keys + "."],
+    ["Review", "Have the reviewer record the decision, source references, time spent and any manual corrections.",
+      "Ask for a draft that identifies conflicting records. " + guide.test],
+    ["Cost", "Include extra licenses, setup work and the staff time to maintain the process and resolve exceptions.",
+      "Use a written quote. Include workflow apps, onboarding, support and staff review time once each."],
+  ];
+  return <section className={`wrap chapter ${styles.compare}`} id="evaluation">
+    <p className="eyebrow">{topic.title}</p>
+    <h2>Run the same test on both</h2>
+    <p className={ui.hint}>{guide.trial}</p>
+    <table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">{topic.alternative}</th><th scope="col">Brain OS pilot</th></tr></thead>
+      <tbody>{rows.map(([key, current, pilot]) => <tr key={key}><th scope="row">{key}</th>
+        <td><span>{topic.alternative}</span>{current}</td><td><span>Brain OS pilot</span>{pilot}</td></tr>)}</tbody>
+    </table>
+    <p className={ui.hint}>Track {topic.metric}. Compare review minutes and total cost only after both approaches handle the exceptions correctly.</p>
+  </section>;
+}
+
+function scopeFor(sector: Sector) {
+  if (sector.slug === "construction") {
+    return "Endurance documented one construction project in development in autumn 2026, with Teams, field service records and a dated copy of an accounting ledger. This workflow is a fictional example. Confirm connector availability in writing.";
+  }
+  return "This example uses fictional records. Endurance scopes access and connectors for each business. Confirm availability in writing before planning a rollout.";
+}
+
+type Props = { sector: Sector; topic: Topic; section: Section; path: TopicPath };
+
+export function IndustryGuide({ sector, topic, section, path }: Props) {
+  const guide = recordFor(topic);
+  const workflow = section === "workflows", comparison = section === "compare";
+  const hub = hubPath(sector);
+  const title = headline(section, topic);
+  const lead = workflow ? guide.answer : comparison
+    ? "Your current process may be enough when " + guide.sufficient[0].toLowerCase() + guide.sufficient.slice(1)
+    : "Start with read-only access. Match records by " + guide.keys + ". Confirm the connection with Endurance before using live data.";
+  const sources = [
+    ["How Endurance scopes integrations", "/brain-os/technical#travels"],
+    ["Permissions and approval controls", "/brain-os/technical#guard"],
+    ["Brain OS pricing and scope", "/pricing"],
+  ];
+
+  return <Frame current="/use-cases">
+    <ArticleData path={path} headline={title} product="/" industry={{ name: sector.name, path: hub }} sources={sources.map(([, href]) => href)}/>
+    <main id="main">
+      <article className={styles.resources}>
+        <header className={`wrap guide-intro ${styles.hero}`}>
+          <div>
+            <nav className="eyebrow" aria-label="Breadcrumb">
+              <a href={hub}><ArrowLeft size={16} aria-hidden="true"/>{sector.name}</a> / <a href={hub + "#" + section}>{labels[section]}</a>
+            </nav>
+            <h1>{title}</h1>
+            <p className={ui.question}>{workflow ? topic.question : topic.title}</p>
+            <p className="lead">{lead}</p>
+            <ArticleByline path={path}/>
+            <div className="actions">
+              <a className="btn" href={comparison ? "#evaluation" : "#example"}>
+                {workflow ? "See the steps" : comparison ? "Compare options" : "Test the connection"}
+              </a>
+              <a className="inline" href="/pricing">Brain OS pricing</a>
+            </div>
+          </div>
+          {workflow ? <Scenario guide={guide}/> : comparison ? <Cost alternative={topic.alternative}/> : <Pilot guide={guide}/>}
+        </header>
+        {comparison && <Comparison guide={guide} topic={topic}/>}
+        <section className="wrap chapter ledger" id="example">
+          <div>
+            <p className="eyebrow">{workflow ? "Workflow steps" : "Fictional test case"}</p>
+            <h2>{workflow ? guide.demo.name : comparison ? "Test a correction" : "What could go wrong?"}</h2>
+          </div>
+          <div className="ledger-text">
+            {workflow ? <>
+              <p><strong>Records to check</strong> · {guide.demo.systems}</p>
+              <ol className={styles.steps}>{guide.demo.steps.map((step, i) =>
+                <li key={step}><span aria-hidden="true">0{i+1}</span><p>{step}</p></li>)}</ol>
+              <p className={ui.follow}>Before closing the review, check {guide.keys}.</p>
+            </> : <>
+              <p>{guide.example}</p>
+              {comparison ? <>
+                <p><strong>{guide.change}</strong></p><p>{guide.revised}</p>
+                <p>Keep the existing process if it handles this case reliably at lower total cost. Pilot Brain OS when gathering and reconciling the records still takes substantial manual work.</p>
+              </> : <>
+                <p><strong>Exception test</strong> · {guide.test}</p>
+                <p><strong>Access test</strong> · Repeat the lookup as someone without permission. Check that neither the record nor a summary appears. Keep writes disabled and show the time of the last successful read.</p>
+                <p><strong>Measure</strong> · Track {topic.metric}.</p>
+              </>}
+            </>}
+            <p className={ui.follow}><strong>Review owner</strong> · {guide.reviewer}</p>
+          </div>
+        </section>
+        <section className="wrap chapter ledger" id="scope">
+          <div><p className="eyebrow">Scope and evidence</p><h2>What to confirm</h2></div>
+          <div className="ledger-text">
+            <p>{scopeFor(sector)}</p>
+            <p>Brain OS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>
+            <ul className={styles.links}>
+              {sections.filter(other => other !== section).map(other =>
+                <li key={other}><a href={topicPath(sector, other, topic)}>{headline(other, topic)}<ArrowUpRight size={18}/></a></li>)}
+              {sources.map(([label, href]) => <li key={href}><a href={href}>{label}<ArrowUpRight size={18}/></a></li>)}
+            </ul>
+          </div>
+        </section>
+        <section className="wrap contact">
+          <h2>Walk through a sample with us.</h2>
+          <a className="btn" href="/book" data-workflow={sector.name + " · " + topic.title}>Book a walkthrough</a>
+        </section>
+      </article>
+    </main>
+  </Frame>;
+}

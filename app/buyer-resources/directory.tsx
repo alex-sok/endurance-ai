@@ -1,4 +1,5 @@
 import { GuideLink } from "@/app/guides/guide-link";
+import { IndustryLinks } from "@/app/industry-resources/navigation";
 import { ArrowUpRight, ArrowRight, Truck, Plug, Scale } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { StructuredData } from "@/app/structured-data";
@@ -83,6 +84,7 @@ export function ResourceDirectory({ group }: { group: Directory }) {
           </ul>
         </div>
       </section>
+      <IndustryLinks group={group}/>
       <section className="wrap contact">
         <h2>Walk through a load with us.</h2>
         <a href="/book" className="btn" data-workflow="Freight brokerage">Book a walkthrough</a>

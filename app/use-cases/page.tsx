@@ -1,4 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
+import { sectors, hubPath } from "@/lib/industry-pages";
+import { IndustryLinks } from "../industry-resources/navigation";
+import { GuideLink } from "../guides/guide-link";
 import { Frame, EndSection } from "../experience/frame";
 import { industries } from "../landing/industries";
 import { CornerDownRight, Building2, CarFront, DraftingCompass, Factory, Flag, HardHat, Truck, Wrench, Zap } from "lucide-react";
@@ -67,23 +70,26 @@ export default function UseCases(){
     <main id="main">
       <div className="wrap directory-intro">
         <h1>Brain OS use cases</h1>
-        <p className="lead">Try sample workflows across nine industries, from freight billing to construction job costing.</p>
+        <p className="lead">Try sample workflows across twelve industries, from freight billing to construction job costing. Explore setup guides and compare the options for your team.</p>
+        <a className="inline" href="#industries">Browse all industry guides ↓</a>
       </div>
       <section className="wrap sectors-list" aria-label="Industry examples">
         {Object.keys(cases).map(key=>{
           const id=key as keyof typeof cases;
           const item=industries.find(i=>i.id===id)!;
           const {Icon,question,answer,label,app,rows}=cases[id];
+          const sector=sectors.find(item=>item.slug===id);
           return <details key={id} id={id} name="sector" open={id==="logistics"}>
             <summary><span><Icon size={19} strokeWidth={1.55}/>{item.label}</span><span>{question}</span></summary>
             <div className="sector-detail">
               <div><h2>{item.title}</h2><p className="lead">{item.copy}</p>
                 <p className="source-line">{item.examples.join(" · ")}</p>
                 {id === "logistics" && <>
-                  <a className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</a>
+                  <GuideLink className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</GuideLink>
                   <p><a className="inline" href="/logistics/new/">Freight marketplace for shippers and carriers</a></p>
                 </>}
                 {id === "manufacturing" && <a className="inline" href="/financial-ops">Invoice matching in Financial Ops</a>}
+                {sector && <p><a className="inline" href={hubPath(sector)}>{sector.name} workflows and guides</a></p>}
               </div>
               <div className="mini-result case-record">
                 <div className="screen-bar"><Icon size={16} aria-hidden="true"/>{label}<span>Sample</span></div>
@@ -100,6 +106,7 @@ export default function UseCases(){
           </details>;
         })}
       </section>
+      <IndustryLinks />
       <section className="wrap chapter app-invite">
         <p>Explore the complete catalog of workflows and integrations.</p>
         <button className="btn ghost" data-catalog="">Browse the App Store</button>

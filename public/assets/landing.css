@@ -211,6 +211,9 @@ h2 span {display:block}
 .foot p {margin:1.1rem 0 .7rem}
 .foot-top a:not(.wordmark),.foot p {color:var(--muted)}
 .foot a:hover {color:white}
+.foot .industry-links summary {cursor:pointer;color:var(--muted)}
+.foot .industry-links summary:hover {color:white}
+.foot .industry-links a {display:block;margin:.7rem 0}
 .foot-legal {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;border-top:1px solid var(--line);padding:1.5rem 0 1.8rem;font-size:.865rem;color:var(--muted)}
 @media(max-width:940px) {
  .examples {grid-template-columns:minmax(14rem,34%) 1fr}

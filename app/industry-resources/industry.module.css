@@ -1,0 +1,37 @@
+.art { width: min(100%,32rem); aspect-ratio: 1; object-fit: contain; margin: auto }
+.industries { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 2rem }
+.industries a, .list a {
+  display: flex; align-items: center; justify-content: space-between; gap: .9rem;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--line); line-height: 1.4;
+}
+.industries svg, .list svg, .sample svg { flex-shrink: 0; color: var(--orange) }
+.industries a:hover, .list a:hover h3 { text-decoration: underline; text-underline-offset: .22em }
+.list a:first-child { padding-top: .2rem }
+.list h3 { font-size: clamp(1.2rem,2vw,1.6rem); font-weight: 500; letter-spacing: -.025em }
+.list p, p.hint { font-size: 1.02rem; line-height: 1.6; color: #b6bac1; margin-top: .45rem; max-width: 46rem }
+p.hint { margin-top: 1.25rem }
+p.question { font-size: 1.09rem; font-weight: 510; letter-spacing: -.01em; line-height: 1.45; margin: 0 0 .7rem }
+p.follow { margin-top: 1.5rem }
+.sample p, .cost p { line-height: 1.6; margin: 1.25rem 0; font-size: 1.04rem }
+.sample details { border-block: 1px solid var(--line); margin-bottom: 1.25rem }
+.sample summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; cursor: pointer; color: #b6bac1; font-size: .92rem }
+.sample summary::-webkit-details-marker { display: none }
+.sample summary strong { display: block; color: white; font-size: 1.04rem; font-weight: 510; line-height: 1.4; margin-top: .35rem }
+.sample summary:hover strong { text-decoration: underline; text-underline-offset: .2em }
+.sample details[open] svg { transform: rotate(45deg) }
+.sample details p { margin: 0 0 1.2rem; color: #d4d6db }
+.sample button { display: inline-flex; text-align: left; align-items: center; gap: .55rem; line-height: 1.4; white-space: normal }
+.sample.sample dl { display: flex; flex-direction: column; margin-bottom: 0 }
+.sample.sample dd { font-size: 1.08rem; line-height: 1.45; letter-spacing: -.01em }
+.matrix { display: grid; grid-template-columns: .95fr 1fr 1fr; align-items: center; gap: .7rem; margin-top: 1rem; font-size: .92rem; line-height: 1.4 }
+.row { display: contents }
+.matrix strong { font-weight: 500; overflow-wrap: anywhere }
+.row input { min-width: 0; width: 100%; background: #ffffff0f; padding: .72rem .55rem; border: 1px solid var(--line); font: inherit; font-size: 1rem; color: white; border-radius: .55rem }
+.row input::placeholder { color: #a1a5ad }
+.row input:focus-visible, .sample summary:focus-visible { outline: 2px solid white; outline-offset: 3px }
+.cost p { overflow-wrap: anywhere; margin: .6rem 0 0 }
+@media (max-width: 760px) {
+  .industries { grid-template-columns: 1fr }
+  .art { width: min(90%,17rem) }
+  .matrix { gap: .5rem; font-size: .85rem }
+}

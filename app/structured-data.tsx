@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL } from "@/lib/conversation-flows";
-import { publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { publicPages, shareImage, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const companyLinkedIn = "https://www.linkedin.com/company/endurance-ai-labs";
 export const alexLinkedIn = "https://www.linkedin.com/in/alexsok";
@@ -84,11 +84,12 @@ export function productPage(path: PublicPath, product: Product) {
   };
 }
 
-export function ArticleData({ path, headline, product, sources }: {
+export function ArticleData({ path, headline, product, sources, industry }: {
   path: ArticlePath;
   headline: string;
   product: Product;
   sources?: string[];
+  industry?: { name: string; path: PublicPath };
 }) {
   const url = SITE_URL + path;
   const section = path.split("/")[1];
@@ -101,16 +102,17 @@ export function ArticleData({ path, headline, product, sources }: {
     datePublished: published[path],
     ...(published[path] ? { dateModified: editorialUpdate } : { dateCreated: editorialUpdate }),
     mainEntityOfPage: url, about: brands[product],
-    image: SITE_URL + (path === "/margins/proof" ? "/margins/opengraph-image" : "/opengraph-image.jpg"),
+    image: SITE_URL + shareImage(path).url,
     citation: sources?.map(source => SITE_URL + source),
   };
   const graph: object[] = [article];
-  if (labels[section]) {
+  if (industry || labels[section]) {
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: labels[section], item: SITE_URL + "/" + section },
-        { "@type": "ListItem", position: 2, name: headline, item: url },
+        { "@type": "ListItem", position: 1, name: industry ? "Use cases" : labels[section], item: SITE_URL + "/" + section },
+        ...(industry ? [{ "@type": "ListItem", position: 2, name: industry.name, item: SITE_URL + industry.path }] : []),
+        { "@type": "ListItem", position: industry ? 3 : 2, name: headline, item: url },
       ],
     });
   }
