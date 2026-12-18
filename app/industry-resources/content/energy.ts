@@ -63,6 +63,10 @@ export const guides = {
   },
   "maintenance-meter-records": {
     review: {
+      integrations: {
+        question: "Which reminders use the meter readings?",
+        answer: "Maintenance system alerts are the existing tool for these reminders. The planner sets the service intervals and verifies the asset identifiers. A reading at the threshold can then trigger the next alert.",
+      },
       compare: {
         question: "What if the meter feeds and asset IDs are current?",
         answer: "Maintenance system alerts can handle routine reminders when the service interval is verified. After a meter replacement, compare the last reading from the old meter with the first reading from the new one.",

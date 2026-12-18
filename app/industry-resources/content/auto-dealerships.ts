@@ -31,8 +31,8 @@ export const guides = {
   "special-parts-arrivals": {
     review: {
       integrations: {
-        question: "How does the parts desk verify a reservation?",
-        answer: "Match the store, special order and part number to the repair line. Check the vehicle on the open repair order before telling the customer that the part is ready.",
+        question: "Which entry does the parts counter use?",
+        answer: "The entry that links the special order to the repair is the repair line. In this example, the dealership reserved the mirror for line 6 of repair R8. A second job might call for the same mirror.",
       },
     },
     access: [

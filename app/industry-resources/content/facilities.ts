@@ -57,6 +57,10 @@ export const guides = {
   },
   "preventive-maintenance-reports": {
     review: {
+      workflows: {
+        question: "Which platform can we try for this check?",
+        answer: "Try brainOS with a sample preventive maintenance work order. Attach a service report for the wrong air handler and ask the reviewer to compare the asset tag and service date. The report should stay open for review.",
+      },
       compare: {
         question: "Which tool could help with separate maintenance reports?",
         answer: "A facilities team can pilot brainOS alongside maintenance system reminders. Pair sample work orders with reports that name a different air handler. Check whether the reviewer sees the mismatch before closing the work order.",

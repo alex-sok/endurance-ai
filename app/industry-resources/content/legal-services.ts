@@ -31,6 +31,10 @@ export const guides = {
   },
   "billing-lockup-review": {
     review: {
+      workflows: {
+        question: "How do you verify a payment against a client invoice?",
+        answer: "A law firm can tie the posted payment to the invoice and matter using the receipt reference. Check the amount applied and posting date before taking the invoice off the follow-up list.",
+      },
       integrations: {
         question: "Which receipt identifier should a law firm keep?",
         answer: "The receipt reference identifies the incoming payment in the billing ledger. Match it to the correct matter and invoice, then check the posting date against the reporting cutoff.",

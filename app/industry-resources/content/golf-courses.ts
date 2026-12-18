@@ -63,6 +63,10 @@ export const guides = {
   },
   "member-cart-charges": {
     review: {
+      integrations: {
+        question: "How can a golf club control charges from duplicate tickets?",
+        answer: "Use membership billing rules to check member cart rentals. With benefits and ticket IDs in one ledger, each ticket can use a benefit only once. The extra copy of ticket C8 should produce no charge.",
+      },
       compare: {
         question: "Which existing controls can handle golf cart charges?",
         answer: "Membership billing rules can be enough when cart tickets have unique IDs and one ledger records both member benefits and usage. Reconcile each rental against the member’s remaining allowance.",
