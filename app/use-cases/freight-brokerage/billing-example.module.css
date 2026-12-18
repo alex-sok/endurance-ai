@@ -1,0 +1,123 @@
+.invoice {
+  --inset: clamp(1.15rem, 2vw, 1.9rem);
+  container-type: inline-size;
+  min-width: 0;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  background: linear-gradient(180deg, #0b0c0d 8%, #141517 63%, #111214);
+  border: 1px solid #ffffff20;
+  border-radius: 1.25rem;
+  box-shadow: inset 0 1px 0 #ffffff05, 0 1rem 2rem #0003;
+  font-variant-numeric: tabular-nums;
+}
+
+.invoice:focus-visible { outline-color: var(--soft) }
+
+.header,
+.header h3,
+.header p,
+.charges > div,
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.header {
+  padding: 1.4rem var(--inset) .4rem;
+}
+
+.header h3 {
+  font-size: 1.125rem;
+  letter-spacing: -.025em;
+}
+
+.header h3 span {
+  font-size: .8125rem;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  padding-left: .75rem;
+  color: var(--muted);
+  border-left: 1px solid #ffffff30;
+}
+
+.header p {
+  gap: .6rem;
+  font-size: .875rem;
+  color: var(--soft);
+}
+
+.header svg { color: var(--muted) }
+
+.landscape {
+  aspect-ratio: 3;
+  background: url("./sierra.webp") center / cover no-repeat;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(transparent, black 19% 73%, transparent);
+}
+
+.charges, .summary { margin-inline: var(--inset) }
+
+.charges > div {
+  padding-block: .95rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.charges dt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .12rem .95rem;
+  font-size: 1rem;
+  font-weight: 480;
+  letter-spacing: -.02em;
+}
+
+.charges svg {
+  grid-row: 1 / 3;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--soft);
+  stroke-width: 1.5;
+}
+
+.charges span, .summary p {
+  font-size: .875rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+.charges dd { font-weight: 500 }
+.pending span { color: var(--orange) }
+.pending dd { color: var(--muted) }
+
+.summary { padding-block: 1.35rem 1.5rem }
+.summary strong {
+  display: block;
+  margin-top: .2rem;
+  color: var(--ink);
+  font-size: 2.125rem;
+  line-height: 1.1;
+  font-weight: 520;
+  letter-spacing: -.045em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settle {
+    from { opacity: .4; transform: translateY(.18em) }
+  }
+  .summary strong { animation: settle .32s ease-out }
+}
+
+@container (max-width: 27rem) {
+  .header { flex-direction: column; align-items: flex-start; gap: .4rem }
+  .landscape { aspect-ratio: 2.45 }
+  .charges dt { gap: .1rem .65rem; font-size: .9375rem }
+  .charges span { font-size: .8125rem }
+  .summary { flex-direction: column; align-items: stretch; gap: 1.15rem }
+  .summary p { display: flex; align-items: center; justify-content: space-between }
+  .summary strong { font-size: 1.8rem; margin-top: 0 }
+}

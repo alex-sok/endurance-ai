@@ -1,8 +1,10 @@
+import { ArrowDown } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { BillingExample } from "./billing-example";
+import styles from "./freight.module.css";
 
 const path = "/use-cases/freight-brokerage";
 export const metadata = pageMetadata(path);
@@ -23,6 +25,7 @@ export default function FreightBrokeragePage() {
         <section className="wrap guide-intro">
           <div>
             <nav className="eyebrow" aria-label="Breadcrumb">
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Frame initializes the demo catalog on document load. */}
               <a href="/use-cases">Use cases</a> / <span aria-current="page">Freight brokerage</span>
             </nav>
             <h1>AI for freight brokers</h1>
@@ -36,34 +39,30 @@ export default function FreightBrokeragePage() {
               <a className="inline" href="/book">Book a walkthrough</a>
             </div>
           </div>
-          <BillingExample />
+          <a className={styles.warehouse} href="#load-608">
+            <span className="model depot" aria-hidden="true" />
+            <span className={styles.tag}>Review load 608 <ArrowDown size={15} aria-hidden="true" /></span>
+          </a>
         </section>
 
-        <section className="wrap chapter ledger">
-          <div>
-            <h2>What can we bill today?</h2>
-            {/* The shared Frame binds dialogs and controls on a full document load. */}
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a className="inline" href="/#how-it-works">Inspect the documents for load 608</a>
-          </div>
+        <section className={`wrap chapter ${styles.split}`} aria-labelledby="billing-title">
           <div className="ledger-text">
-            <p>
-              Start with the loads marked delivered that have no bill date. For each one, check
-              the customer’s billing rules, the agreed rate and the signed proof of delivery.
-              A missing signature and a missing receipt can call for different follow-ups.
-            </p>
-            <p>
-              In this example, the customer allows the $2,400 freight charge once the receiver
-              signs. The $200 unloading charge needs a separate receipt. If the receipt names
-              a different load, dispatch needs to find the right one. Once the reference and
-              amount match, billing can review a $2,600 invoice.
-            </p>
+            <h2 id="billing-title">What can we bill today?</h2>
             <p>
               At one brokerage, Brain OS prepares a morning list of delivered loads that still
               need billing, flags missing proof of delivery and identifies which carrier to contact.
             </p>
+            <p>
+              On sample load 608, the receiver’s signature clears the $2,400 freight charge.
+              The $200 unloading fee needs its own receipt. Match the driver’s receipt to see
+              how the draft invoice changes.
+            </p>
+            {/* The shared Frame binds dialogs and controls on a full document load. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a className="inline" href="/#how-it-works">Inspect the documents for load 608</a>
             <a className="inline" href="/brain-os/use-cases#before-after">See the brokerage’s daily workflow</a>
           </div>
+          <BillingExample />
         </section>
 
         <section className="wrap chapter ledger">
@@ -150,7 +149,7 @@ export default function FreightBrokeragePage() {
 
         <section className="wrap contact" id="contact">
           <div>
-            <h2>Walk us through one load.</h2>
+            <h2>Supercharge your logistics ops</h2>
             <p className="lead">Bring your TMS name and the step that holds up billing.</p>
           </div>
           <div className="actions">
