@@ -3,6 +3,7 @@ import { GraceChat } from "../artfield/grace-chat";
 import { Harbor } from "./harbor";
 import { LoadReview } from "./load-review";
 import { Growth } from "./growth";
+import { CityAtWork } from "./city-at-work";
 import { Enterprise, IndustryDemos, LastMile } from "./product-modules";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <LastMile/>
         <Growth/>
         <Enterprise/>
+        <CityAtWork/>
         <aside className="pm-study" aria-label="Customer story">
           <div className="pm-width">
             <h3>Inside a freight brokerage</h3>

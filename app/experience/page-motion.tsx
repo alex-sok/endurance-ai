@@ -37,7 +37,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
     if (!main) return;
     const home = main.classList.contains("pm-home");
     const selectors = home
-      ? ".pm-section h2, .pm-art, .pm-stage, .pm-weekly, .pm-specs li"
+      ? ".pm-section h2, .pm-art, .pm-stage, .pm-weekly, .pm-specs li, #city"
       : (main.querySelector(".bp-section") ? guide : pages).join(", ");
     const stopArrivals = observeArrivals(main, selectors, home ? 0.25 : undefined);
     const stopGlimmers = observeIconGlimmers(root.current);
