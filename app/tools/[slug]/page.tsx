@@ -8,6 +8,7 @@ import { references } from "@/app/evidence/references";
 import { toolNames, toolIndex, toolPath } from "@/lib/operations-tools";
 import { pageMetadata } from "@/lib/seo";
 import { worksheets, workbook } from "../calculations";
+import { workedExample } from "../worked-example";
 import { Calculator } from "../calculator";
 import ui from "../../evidence/pages.module.css";
 import styles from "../../buyer-resources/resources.module.css";
@@ -51,6 +52,7 @@ export default async function ToolPage(props: Props) {
           <div><p className="eyebrow">Calculation method</p><h2>{sheet.question}</h2></div>
           <div className="ledger-text">
             <p>{sheet.method}</p>
+            <h3>Original example</h3><p data-example-result="">{workedExample(tool)}</p>
             <h3>Before you act</h3><p>{sheet.verify}</p>
             <Context source={ref}/>
             <nav className={ui.links} aria-label="Related guidance">

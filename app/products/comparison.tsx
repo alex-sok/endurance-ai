@@ -8,7 +8,7 @@ export const choices = [
     price: BRAIN_BANDS[0].monthly + " a month", terms: BRAIN_BANDS[0].range + " people. No setup fee.", pricing: "/brain/pricing",
     buyer: "Teams looking up company knowledge", question: "What did the customer agree to?",
     start: "Choose a folder and a team. Check a signed agreement against a later amendment. Require the answer to point to the right version and test a user who should have no access.",
-    limit: "A Brain plan covers answers with sources. Updating a TMS order requires a separately scoped Brain OS workflow.",
+    limit: "A company knowledge subscription cannot write dispatch orders. Updating a TMS order requires a separately scoped Brain OS workflow.",
     proof: "/brain/pricing", link: "Review Brain plans by number of people",
   },
   {

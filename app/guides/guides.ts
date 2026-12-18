@@ -77,7 +77,7 @@ export const guides: Guide[] = [
       ["Check for an existing invoice", "Match the load number and customer reference to the accounting ledger. An invoice can exist even when the TMS has a blank bill date. Resolve that discrepancy before drafting another invoice."],
       ["Separate the missing paperwork", "If the customer requires signed proof of delivery (POD), check that the document names the right shipment and receiver. Send the carrier the load number and ask for the missing signature or page.",
         { href: "/workflows/proof-of-delivery", label: "Find loads missing proof of delivery" }],
-      ["Review each extra charge", "An unloading fee, also called a lumper fee, may need its own receipt. Match the facility, date, load reference and amount to the shipment. Check the customer’s terms before billing a partial amount."],
+      ["Verify lumper receipts", "Freight brokers should match each unloading receipt to the facility, date, load reference and amount. Check the customer’s terms before adding a lumper fee to the shipper invoice."],
     ],
     question: "Can the freight charge go out before the receipt arrives?",
     explanation: "It depends on the customer’s billing rules. In the sample, a signed POD clears the $2,400 base charge. If the receipt belongs to a different load, keep the $200 fee on hold. Once the reference and amount match, billing can review a $2,600 draft. A customer that requires a single complete invoice would wait for both documents.",

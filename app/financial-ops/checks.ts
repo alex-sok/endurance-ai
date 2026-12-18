@@ -27,14 +27,14 @@ export const checks: Record<FinanceGuide, Review> = {
       ["Route the difference", "Compare the price and extra charges separately. Send the buyer the original terms and each unsupported line. Record the reviewer’s decision before anyone releases funds."],
     ],
     change: "The buyer finds a signed $100 stop fee",
-    revised: "The supported total rises to $2,300. The invoice still exceeds that amount by $50. Keep the remaining difference open and attach the signed change.",
+    revised: "The buyer should keep $50 open. The signed fee raises the supported amount to $2,300 against the $2,350 invoice. Attach the signed change.",
     reference: "match", next: "duplicate-invoices",
   },
   "duplicate-invoices": {
     answer: "Check the vendor’s identity and invoice number against both posted bills and pending approvals. Compare the currency, amount, date and order reference before treating the second document as a duplicate.",
     record: "Vendor bill 1098",
     amounts: [["Emailed copy", "$420"], ["Existing bill", "$420"], ["New amount to enter", "$0"]],
-    conclusion: "The same vendor billed the same order twice on paper. Hold the second copy and leave one $420 bill in the queue while a reviewer confirms the match.",
+    conclusion: "Enter $0 for the duplicate copy of bill 1098. Hold the second copy and leave one $420 bill in the queue while a reviewer confirms the match.",
     reviewer: "Accounts payable specialist",
     steps: [
       ["Search across channels", "Check both the invoice mailbox and the ledger. Search number variants with and without prefixes or spaces. Keep the original document number visible."],
@@ -57,7 +57,7 @@ export const checks: Record<FinanceGuide, Review> = {
       ["Decide on contact", "If cash is unallocated, ask the cash application team to resolve it first. Otherwise prepare a draft with the current balance and invoice. Leave sending to the authorized collector."],
     ],
     change: "A $1,600 payment is applied to invoice 901",
-    revised: "The open balance falls to $3,000. Update the draft to acknowledge the partial payment and check whether Atlas promised a different date for the remainder.",
+    revised: "Invoice 901 has $3,000 left to collect after the partial payment. Update the draft to acknowledge the partial payment and check whether Atlas promised a different date for the remainder.",
     reference: "aging", next: "bank-reconciliation",
   },
   "bank-reconciliation": {
@@ -72,7 +72,7 @@ export const checks: Record<FinanceGuide, Review> = {
       ["Explain the remainder", "Check pending transfers and cutoff differences before proposing an adjustment. Retain the settlement report and bank reference with the reconciliation."],
     ],
     change: "The same payout shows a deposit of $960",
-    revised: "The expected $970 exceeds the actual $960 by $10. Look for a separate adjustment or transfer before recording another fee or contacting the customer.",
+    revised: "The unexplained difference is $10. Compare the $970 settlement with the $960 bank deposit. Look for a separate adjustment or transfer before recording another fee or contacting the customer.",
     reference: "payout", next: "month-end-close",
   },
   "month-end-close": {
@@ -87,7 +87,7 @@ export const checks: Record<FinanceGuide, Review> = {
       ["Record the decision", "Distinguish an explained timing difference from a missing entry. Follow the controller’s documented approval policy for any deferral or adjustment and retain the sign-off."],
     ],
     change: "Treasury verifies the $30 processor fee",
-    revised: "The explained deposit closes one check. Two remain with accounts payable and collections. The controller still needs the decisions on those items before clearing the review queue.",
+    revised: "Two remain open after treasury verifies the fee. Accounts payable and collections each have one review to complete. The controller still needs the decisions on those items before clearing the review queue.",
     reference: "close", next: "collections",
   },
 };

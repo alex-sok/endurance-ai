@@ -170,7 +170,7 @@ finance_examples = {
     "/financial-ops/accounts-payable": ("$2,350", "$150", "$2,300", "$50"),
     "/financial-ops/duplicate-invoices": ("1098", "$420", "$0", "$30 increase"),
     "/financial-ops/collections": ("$4,600", "$1,600", "$3,000"),
-    "/financial-ops/bank-reconciliation": ("$1,000", "$970", "$30", "$0 unexplained", "$960 by $10"),
+    "/financial-ops/bank-reconciliation": ("$1,000", "$970", "$30", "$0 unexplained", "difference is $10", "$960 bank deposit"),
     "/financial-ops/month-end-close": ("12", "Three checks remain", "Two remain"),
 }
 additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", "/products", "/financial-ops"}
@@ -256,6 +256,7 @@ def check_evidence(pages):
     for path in calculators:
         assert {worksheet, "/book", "/tools"} <= pages[path].section_links["main"], path
         assert "Fictional example" in copy[path] and "Calculated in this tab" in copy[path]
+        assert "Original example" in copy[path] and "Before you act" in copy[path]
     assert finance_examples.keys() <= pages["/financial-ops"].section_links["main"]
     for target, facts in finance_examples.items():
         assert {"/trust", "/products", "/pricing", "/book", "/financial-ops"} <= pages[target].section_links["main"]

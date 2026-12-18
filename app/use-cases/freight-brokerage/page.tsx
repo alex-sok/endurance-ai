@@ -84,8 +84,7 @@ export default function FreightBrokeragePage() {
             </p>
             <p>
               On sample load 608, the receiver’s signature clears the $2,400 freight charge.
-              The $200 unloading fee needs its own receipt. Match the driver’s receipt to see
-              how the draft invoice changes.
+              The $200 unloading fee needs its own receipt. Check the load number, amount and customer terms before adding the fee to the shipper invoice.
             </p>
             {/* The shared Frame binds dialogs and controls on a full document load. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}

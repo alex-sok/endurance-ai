@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { calculate, worksheets } from "../app/tools/calculations.ts";
+import { workedExample } from "../app/tools/worked-example.ts";
 import { toolNames, toolIndex, toolForPage, toolPath, toolPages } from "../lib/operations-tools.ts";
 
 const examples = {
@@ -26,6 +27,7 @@ test("all twelve browser examples agree with the workbook and link back to their
     const input = worksheets[name].fields.map(field => String(field[2]));
     const result = calculate(name, input);
     assert.deepEqual([result.detail, result.signed], examples[name], name);
+    assert.ok(workedExample(name).includes("$" + result.signed.toLocaleString("en-US")), name);
     assert.equal(calculate(name, input.map(() => "0")).signed, 0);
     for (const invalid of ["", "-1", "Infinity", "10.999", "1e3"]) {
       assert.ok(calculate(name, [invalid, ...input.slice(1)]).error, name);
