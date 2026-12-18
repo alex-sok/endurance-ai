@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
+import { stat } from "node:fs/promises";
+import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
 import { showcases } from "../app/industry-resources/showcases.ts";
 import { sectors, sections, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
 import { apps } from "../public/assets/catalog.js";
@@ -41,6 +43,26 @@ test("each industry features a working example from its own guides and distinct 
     assert.deepEqual([scene.width, scene.height], [image.width, image.height], sector.slug);
     const model = await sharp("public/assets/industry/" + sector.slug + "-model.webp").metadata();
     assert.equal(model.width, model.height, sector.slug);
+  }
+});
+
+test("directory sources have accurate width descriptors and smaller mobile downloads", async () => {
+  for (const slug of ["freight-brokerage", ...sectors.map(sector => sector.slug)]) {
+    for (const kind of ["landscape", "model"]) {
+      if (slug === "freight-brokerage" && kind === "model") continue;
+      const original = slug === "freight-brokerage"
+        ? "app/use-cases/freight-brokerage/sierra.webp"
+        : `public/assets/industry/${slug}${kind === "model" ? "-model" : ""}.webp`;
+      const source = await stat(original);
+      for (const width of directoryWidths[kind]) {
+        const file = "public" + directoryImage(slug, kind, width);
+        const image = await sharp(file).metadata();
+        assert.equal(image.format, "webp", file);
+        assert.equal(image.width, width, file);
+        assert.equal(image.height, kind === "model" ? width : Math.round(width / 2.34), file);
+        assert.ok((await stat(file)).size < source.size, file);
+      }
+    }
   }
 });
 

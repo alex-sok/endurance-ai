@@ -1,9 +1,8 @@
 import { ArrowDown, ArrowUpRight, CirclePlay, Layers, ReceiptText, Truck } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "@/app/industry-resources/industry-main";
-import { IndustryModel } from "@/app/industry-resources/artwork";
 import { recordFor } from "@/app/industry-resources/records";
-import { Panorama } from "@/app/industry-resources/scene";
+import { DirectoryArtwork } from "./directory-artwork";
 import { showcases } from "@/app/industry-resources/showcases";
 import { StructuredData } from "@/app/structured-data";
 import { sectors, hubPath, topicPath, type Sector } from "@/lib/industry-pages";
@@ -76,11 +75,11 @@ export default function UseCases() {
       </header>
 
       <IndustryDirectory>
-        {industries.map(({ slug, id, name, href, app, workflow, fallback }) => (
+        {industries.map(({ slug, id, name, href, app, workflow, fallback }, index) => (
           <li key={slug} id={id} className={styles.entry}>
             <a href={href} className={styles.guide} aria-label={name + " use cases"}>
-              <div className={styles.landscape}><Panorama slug={slug} lazy/></div>
-              <div className={styles.model}><IndustryModel slug={slug}/></div>
+              <div className={styles.landscape}><DirectoryArtwork slug={slug} view="grid" priority={index === 0}/></div>
+              <div className={styles.model}><DirectoryArtwork slug={slug} view="list"/></div>
               <div className={styles.copy}>
                 <h3>{name} <ArrowUpRight size={20} aria-hidden="true"/></h3>
                 <p>{examples[slug]}</p>

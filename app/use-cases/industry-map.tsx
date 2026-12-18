@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import { IndustryModel, modelPin } from "@/app/industry-resources/artwork";
+import { DirectoryArtwork } from "./directory-artwork";
+import { modelPin } from "@/app/industry-resources/artwork";
 import { sectors, hubPath, type Sector } from "@/lib/industry-pages";
 import styles from "./directory.module.css";
 
@@ -38,7 +39,7 @@ export function IndustryMap() {
         const sector = sectors.find(item => item.slug === slug)!;
         return <a key={slug} className={`${styles.place} ${place}`} href={hubPath(sector)}
           style={modelPin(slug)} aria-label={sector.name}>
-          <IndustryModel slug={slug} priority/>
+          <DirectoryArtwork slug={slug} view="map"/>
           <span aria-hidden="true">{sector.name}<ArrowUpRight size={14}/></span>
         </a>;
       })}
