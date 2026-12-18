@@ -129,7 +129,7 @@
 /* The shipment review */
 .pm-connect {grid-template-columns:1fr 2fr}
 .pm-billing-guide {text-align:center;margin-top:1.5rem}
-.pm-billing-guide a {white-space:normal;text-wrap:balance}
+.pm-billing-guide a {display:inline-block;max-width:100%;white-space:normal;text-wrap:balance}
 .pm-billing-guide svg {display:inline;vertical-align:middle}
 .pm-home #how-it-works {scroll-margin-top:clamp(1rem,3.2vw,3rem)}
 .pm-tabs {display:grid; grid-template-rows:repeat(4,1fr); border-right:1px solid var(--pm-hairline)}
