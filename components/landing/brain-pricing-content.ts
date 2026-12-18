@@ -71,8 +71,8 @@ export const BRAIN_FAQ = {
       a: "No.",
     },
     {
-      q: "Do we pay more if we add people?",
-      a: `A team of 25 signing up for Brain will pay ${BRAIN_BANDS[0].monthly} per month. A new team of 26 will pay ${BRAIN_BANDS[1].monthly} per month. Your headcount at signature sets the price for twelve months. Adding people during that term does not change the price until renewal.`,
+      q: "Do we pay more if we add people to the smallest plan?",
+      a: `We set your plan at signature. If you start with 25 people and hire one more during the year, you still pay ${BRAIN_BANDS[0].monthly} per month for Brain until renewal.`,
     },
   ],
 };

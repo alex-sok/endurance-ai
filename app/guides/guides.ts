@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     desk: "Dispatch",
     illustration: "truck",
     headline: "McLeod order entry from Microsoft Teams",
-    answer: "At one brokerage, a dispatcher sends a load sheet to Brain OS in Microsoft Teams. Brain OS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. A separate confirmation call writes the order to the TMS.",
+    answer: "At one brokerage, a dispatcher sends a load sheet to Brain OS in Microsoft Teams. Brain OS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. After approval, the McLeod write tool checks for a separate confirmation call before it saves the order.",
     sample: {
       title: "Pickup appointment",
       rows: [
@@ -53,7 +53,7 @@ export const guides: Guide[] = [
       ["Dispatch activity and voids", "/brain-os/use-cases#order-counts"],
     ],
     pilot: "Test a familiar lane",
-    invitation: "Choose a repeat lane, one changed appointment and one order already on file. Compare the drafts with dispatch’s decisions before enabling writes to your TMS.",
+    invitation: "Choose a repeat lane, one changed appointment and one order already on file. Ask dispatch to verify both outcomes in a read-only test.",
   },
   {
     path: "/guides/unbilled-loads",
