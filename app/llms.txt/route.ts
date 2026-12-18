@@ -2,6 +2,7 @@ import { publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { financeGuides, financePath } from "@/lib/finance-guides";
 import { toolNames, toolPath } from "@/lib/operations-tools";
 import { buyerPaths } from "@/lib/buyer-pages";
+import { walkthroughNames, walkthroughPath } from "@/lib/walkthroughs";
 import { sectors, sections, hubPath, topicPath } from "@/lib/industry-pages";
 
 // An optional reading list for clients that request Markdown. Only use the
@@ -20,10 +21,11 @@ const readingList = {
     hubPath(sector), ...sections.flatMap(section => sector.topics.map(topic => topicPath(sector, section, topic))),
   ]])),
   "Calculators and worksheets": ["/tools", ...toolNames.map(toolPath)],
-  "Implementation and access": ["/trust"],
+  "Implementation and access": ["/trust", "/compatibility"],
   "Research and case studies": ["/research/freight-operations", "/case-studies", "/brain-os/use-cases", "/margins/proof"],
   "Pricing": ["/pricing", "/brain/pricing", "/margins/pricing"],
   "Explore Brain OS and book a walkthrough": ["/brain-os", "/demos", "/book"],
+  "Illustrated demo walkthroughs": walkthroughNames.map(walkthroughPath),
 } satisfies Record<string, Array<keyof typeof publicPages>>;
 
 export function GET() {

@@ -52,7 +52,7 @@ export function rememberSearchEntry() {
     const tagged = Object.hasOwn(aiHosts, source) ? aiHosts[source as keyof typeof aiHosts] : undefined;
     const engine = referrer ? hosts.get(referrer.hostname.replace(/^www\./, "")) : tagged;
     if (!engine || (tagged && engine !== tagged)) return;
-    sessionStorage.setItem(key, JSON.stringify({ engine, landing, time: Date.now() }));
+    sessionStorage.setItem(key, JSON.stringify({ engine, landing, time: Date.now(), tagged: !referrer }));
   } catch {
     // An invalid URL or disabled storage must not affect the form.
   }
@@ -66,6 +66,18 @@ export function searchEntry() {
         && typeof landing === "string" && publicPaths.has(landing)) {
       return { engine, landing };
     }
+  } catch {
+    return undefined;
+  }
+}
+
+// Keep the advisory signal out of the CRM payload.
+export function searchSignal() {
+  const entry = searchEntry();
+  if (!entry) return;
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(key) || "null");
+    if (typeof stored?.tagged === "boolean") return { engine: entry.engine, tagged: stored.tagged };
   } catch {
     return undefined;
   }

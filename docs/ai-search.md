@@ -42,6 +42,23 @@ The report separates HTTP 200 HTML requests from known AI referrer domains and H
 
 The website remembers a recognized entry for up to 30 minutes in the same tab. CRM contact notes distinguish `AI referral`, `Search referral` and `Self-reported discovery`. Source-only tags are hints. Paid campaign markers clear automatic credit. Use the contact ID on the booking to reconcile inquiries with calendar records. Count qualified meetings held once per opportunity and keep the Margins and Brain OS totals separate.
 
+### Opt-in activity by referral
+
+Use the same report for staging by passing `test.endurancelabs.ai`. Open **Analytics preferences** in the footer to opt in on a test browser. The site remembers this choice for 30 days on that host. Turning it off clears the cookie. DNT and Global Privacy Control override the choice. No additional analytics database is required.
+
+The `engagement` section groups successful, same-origin POSTs by source and action. It separates AI hosts, web search and source-tag hints. The endpoint accepts no request payload. It counts each action at most once per page load within the 30-minute referral window. Multiple page loads can produce multiple counts. Missing groups mean no events observed. Do not divide counts by total searches or treat them as unique people.
+
+| Action | What the visitor did |
+| --- | --- |
+| calculator | Edited a tool, cost comparison or impact calculator |
+| worksheet | Requested an Excel worksheet or practice CSV. The browser may cancel the save. |
+| demo-open | Selected an embedded demo, full-screen demo or workflow |
+| demo-use | Interacted with a sample workspace in a dialog or its catalog. Standalone full-screen actions stay outside the parent page. |
+| booking-start | Received a scheduling ticket after submitting the contact form |
+| booking-confirmed | Received confirmation after choosing a slot. Reconcile totals with CRM records for cancellations and actual attendance. |
+
+For the staging test, use a fresh tab and an organic source. Confirm default-off, opt-in and opt-out. Use local fixtures for scheduling. Keep test bookings and inquiries out of the live CRM.
+
 ## Repeatable buyer questions
 
 The [480 source checks](answer-evidence.csv) include the original 40 freight checks and 40 for each of eleven more industries. Each additional industry has five workflows. Each workflow has three questions about the sample and correction, three about access and integration plans and two about cost and alternatives. Keep the full prompt bank, answer key and observations outside the repository. Use the stable ID and path to pair each question with its evidence. After a build, run `python3 scripts/check-seo.py --built-only` to check the static articles offline.
@@ -71,6 +88,23 @@ Use `app/evidence/references.ts` for outside sources. Confirm the passage suppor
 Keep the freight analysis in `app/research/freight-operations/analysis.ts` aligned with the two published summaries. Keep the time windows and denominators separate. The research page and its downloadable table share the same calculations. Any change to the operations formulas requires a matching revision to the Excel file and the browser tests. The crawl checks the twelve example cells. It also checks the Financial Ops examples and all four product entries against their shared pricing terms. Also change the inputs in a spreadsheet editor and check zero, blank, excess-payment and partial-payment cases.
 
 For a private answer test, capture only the main text of Endurance pages. Rank pages for unbranded questions before giving the first result to a reading model. Record the intended page's rank, competing pages, answer span, expected phrase and the output when given the intended page directly. Keep initial and revised scenarios separate. A rerun after editing measures the same questions. Use new questions for an independent sample. Measure public citations separately after release.
+
+### Publisher monitoring
+
+Every push to staging runs the [citation review](../.github/workflows/staging-citations.yml). To repeat locally, install Poppler for PDF text extraction and run the following from the repository root.
+
+```sh
+python3 scripts/test-citations.py
+python3 scripts/check-citations.py --report /tmp/endurance-publishers.json
+```
+
+Compare each finding with the specific note in `app/evidence/references.ts`. A 404 or 410 is a broken-link finding. A redirect to another host, access restriction, unreadable document or timeout needs manual inspection. Check publisher material directly when automated access fails. Review changed titles, missing key phrases, changes to the cited note and substantial changes to sampled text. Stable fingerprints alone cannot establish that guidance is current. Recheck for superseding guidance at the 90-day review, which becomes due on the next staging run.
+
+The report never updates [the reviewed baseline](citation-baseline.json). After checking the new evidence, replace only that entry’s URL, note digest, title, destination and fingerprints from the report. Choose a short supporting phrase present in the source and set `reviewed` to the date of inspection. For manual-only sources record how you verified the page. Keep failures visible until resolved.
+
+### Buyer discovery and demo maintenance
+
+The 13 practical examples live in `app/evidence/practical-check.tsx`. The compatibility page uses the technical guide’s documented permissions and links to all 55 proposed tests. Keep internal use and illustrations distinct from customer deployments. When a fictional workspace changes, replay both steps from `lib/walkthroughs.ts`, capture the updated sample screens at 1440 × 930 and check the text and captions against the record. The HTML guide and downloadable text share those steps. The separate interactive demo files keep their indexing restrictions.
 
 ## Evidence and updates
 

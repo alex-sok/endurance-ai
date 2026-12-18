@@ -94,8 +94,9 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
 }) {
   const url = SITE_URL + path;
   const study = path === "/margins/proof" || path === "/brain-os/use-cases" || path.startsWith("/research/");
-  const section = study ? "case-studies" : path.split("/")[1];
+  const section = study ? "case-studies" : path.startsWith("/walkthroughs/") ? "demos" : path.split("/")[1];
   const labels: Record<string, string> = {
+    demos: "Demos",
     guides: "Freight guides", workflows: "Freight workflows", integrations: "Integrations", compare: "Comparisons",
     tools: "Calculators", "case-studies": "Case studies", "brain-os": "Brain OS", "financial-ops": "Financial Ops",
   };

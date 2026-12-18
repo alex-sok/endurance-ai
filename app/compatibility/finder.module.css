@@ -1,0 +1,33 @@
+.finder { max-width: 76rem }
+.finder section { margin: clamp(3rem,6vw,6rem) auto; scroll-margin-top: 7rem }
+.finder h2 { font-size: clamp(1.65rem,3.2vw,2.8rem); letter-spacing: -.045em; font-weight: 470; line-height: 1.12 }
+.finder p,.finder small,.finder span { color: #b8bfc7; line-height: 1.55; text-wrap: pretty }
+.finder p { margin: .6rem 0 1.6rem }
+.filters { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.2rem }
+.filters label,.filters select { display: flex; align-items: center; gap: .8rem; color-scheme: dark; background: #1b1f24; color: white; padding: 0 1rem; min-height: 3.3rem; max-width: 100%; border-radius: .6rem; font: inherit; border: 0 }
+.filters label { flex: 1 1 16rem }
+.filters select {
+  appearance: none;
+  height: 3.3rem;
+  padding-right: 2.65rem;
+  background-image: linear-gradient(45deg, transparent 50%, #ddd 50%), linear-gradient(135deg, #ddd 50%, transparent 50%);
+  background-position: calc(100% - 21px) center, calc(100% - 15px) center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+.filters input { padding: .7rem 0; min-width: 0; flex: 1; color: inherit; background: transparent; border: 0; font: inherit }
+.filters input::placeholder { color: #bec3ca }
+.filters :focus-visible { outline: 2px solid white; outline-offset: 3px }
+.filters button { min-height: 44px }
+.finder ul { padding: 0; margin: 0; list-style: none }
+.finder li { border-top: 1px solid #ffffff26 }
+.finder li a { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr) auto; gap: 1rem 2.5rem; padding: 1.35rem 0; align-items: start }
+.finder strong { font-size: 1.16rem; letter-spacing: -.02em; font-weight: 520; line-height: 1.28 }
+.finder small { display: block; margin-top: .35rem; font-size: .92rem; letter-spacing: 0; font-weight: 400 }
+.finder li a:hover strong { text-decoration: underline; text-underline-offset: .2em }
+@media (max-width: 660px) {
+  .finder li a { grid-template-columns: 1fr auto; gap: .65rem 1rem }
+  .finder li span { grid-area: 2/1/3/3 }
+  .filters label,.filters select { width: 100%; flex-basis: 100% }
+}

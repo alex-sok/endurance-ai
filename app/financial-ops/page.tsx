@@ -181,8 +181,8 @@ function Examples() {
           </div>
         </dialog>
       ))}
-      <div className="fo-systems">
-        <p>Illustrative connections · <GuideLink className="inline" href="/integrations">Check documented freight integrations</GuideLink></p>
+      <div className="fo-systems" id="fo-connections">
+        <p>Illustrative connections · <a className="inline" href="/compatibility#scope">Check software compatibility</a></p>
         <ul>
           {["QuickBooks", "Stripe", "Mercury", "Gusto", "Outlook", "Slack"].map((system) => (
             <li key={system}>{system}</li>

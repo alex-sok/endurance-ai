@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackDiscovery } from "./discovery";
 import { ArrowUpRight, CalendarDays, Check, ChevronDown, Clock3, Globe2 } from "lucide-react";
 
 export type Meeting = { host: "alex" | "ramzy"; ticket: string };
@@ -88,6 +89,7 @@ export function Booking({
         return;
       }
       if (!res.ok || !(await res.json()).ok) throw new Error();
+      trackDiscovery("booking-confirmed");
       setState("done");
       heading.current?.focus();
     } catch {

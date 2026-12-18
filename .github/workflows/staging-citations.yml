@@ -1,0 +1,36 @@
+name: Staging citation review
+on:
+  push:
+    branches: [staging]
+permissions:
+  contents: read
+concurrency:
+  group: staging-citations
+  cancel-in-progress: true
+jobs:
+  publishers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check reference monitor
+        run: python3 scripts/test-citations.py
+      - name: Compare cited passages and publisher pages
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 scripts/check-citations.py --report "$RUNNER_TEMP/citations.json" | tee "$RUNNER_TEMP/check.log"
+        shell: bash
+      - name: Summarize changes and publisher blocks
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/check.log"; then
+            sed 's/^/    /' "$RUNNER_TEMP/check.log" >> "$GITHUB_STEP_SUMMARY"
+            if grep -q '^unverified ' "$RUNNER_TEMP/check.log"; then
+              echo "::warning::Some publishers could not be checked directly. See job summary."
+            fi
+          fi

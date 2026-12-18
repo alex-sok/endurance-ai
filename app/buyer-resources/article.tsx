@@ -5,6 +5,7 @@ import { referenceFor } from "@/app/evidence/references";
 import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Context } from "@/app/evidence/context";
+import { PracticalCheck } from "@/app/evidence/practical-check";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import type { Detail, Directory } from "@/lib/buyer-pages";
 import { pageMetadata } from "@/lib/seo";
@@ -90,6 +91,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             technical ? <Connection entry={entry}/> :
             <div className={margins ? "model depot" : "model core"} aria-hidden="true"/>}
         </header>
+        {path === "/workflows/commission-reconciliation" && <PracticalCheck subject="commission-reconciliation"/>}
         {compare && <ComparisonTable entry={entry} product={product}/>}
         <section className="wrap chapter ledger" id="example">
           <div>
