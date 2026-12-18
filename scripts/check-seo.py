@@ -247,6 +247,7 @@ companion_answers = {
                             "driver texts and load board posts", "a separate confirmation call"),
     "/trust": ("The pause switch does not cover email", "cannot verify the person’s decision"),
     "/integrations": ("no QuickBooks connection", "September 22, 2026"),
+    "/workflows/rate-confirmation": ("unsigned revision", "keep the current rate", "signed copy for that load"),
     "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
     "/use-cases/freight-brokerage": ("Brain OS by Endurance AI Labs", "Margins is Endurance AI Labs’ separate product"),
     "/compare": ("Brain answers questions with sources", "TMS writes require a separately scoped Brain OS workflow"),
