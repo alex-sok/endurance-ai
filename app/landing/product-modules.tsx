@@ -1,4 +1,5 @@
 import { GuideLink } from "@/app/guides/guide-link";
+import { Relay } from "@lucasmarkes/hairline/react";
 import type { CSSProperties } from "react";
 import {
   ArrowRight, ArrowUpRight, Building2, Calculator, Check, Database, FileSearch, KeyRound,
@@ -67,7 +68,7 @@ function Payout() {
       <div className="pm-bar"><Calculator/>Weekly commissions</div>
       <dl>
         <div><dt>Eligible margin</dt><dd>$8,000</dd></div>
-        <div><dt>Broker split · 15%</dt><dd>$1,200</dd></div>
+        <div><dt>Broker split (15%)</dt><dd>$1,200</dd></div>
         <div><dt>Adjustment</dt><dd>−$50</dd></div>
         <div><dt><Check/>Payout</dt><dd>$1,150</dd></div>
       </dl>
@@ -91,7 +92,7 @@ export function IndustryDemos() {
   return (
     <section className="pm-demos" id="demos" aria-labelledby="demos-title">
       <div className="pm-width">
-        <h2 id="demos-title">See brainOS in your industry.</h2>
+        <h2 id="demos-title">Try brainOS in your industry</h2>
         {examples.map(([id, page, label]) =>
           <button type="button" data-demo={id} data-page={page} key={id}>
             {label}<ArrowUpRight aria-hidden="true"/>
@@ -106,7 +107,8 @@ export function LastMile() {
   return (
     <section className="pm-section" id="work" aria-labelledby="work-title">
       <div className="pm-width">
-        <h2 id="work-title">Where would you start?<span>Try a billing, receiving or payroll workflow with sample records.</span></h2>
+        <h2 id="work-title">Where would you start?</h2>
+        <p className="pm-intro">Try a billing, receiving or payroll workflow with sample records.</p>
         <div className="pm-grid pm-apps" id="apps">
           {apps.map(({id, art, title, copy}) => <article key={id}>
             <div className="pm-art" aria-hidden="true">{art}</div>
@@ -117,7 +119,7 @@ export function LastMile() {
           </article>)}
         </div>
         <div className="pm-explore">
-          <button data-catalog="" className="inline">Browse all 168 workflows</button>
+          <button data-catalog="" className="inline">Browse all 192 apps</button>
           <GuideLink className="inline" href="/use-cases">Explore all industries</GuideLink>
           <GuideLink className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</GuideLink>
         </div>
@@ -128,33 +130,34 @@ export function LastMile() {
 
 // Each highlight sits on the lit edge of its icon in Lucide's 24 × 24 viewBox.
 const capabilities = [
-  [MessagesSquare, [14, 2], "Connected systems", "At one brokerage, dispatchers worked in Microsoft Teams while brainOS looked up live orders in McLeod."],
-  [UserRoundCheck, [14, 5], "Order approvals", "Dispatchers reviewed a draft in Teams. Saving an order in McLeod required a separate confirmation call."],
-  [FileSearch, [17.5, 4.5], "Cited sources", "Reviewers could check an answer against the delivery record, invoice or customer instructions behind it."],
-  [Database, [19, 3], "Audit logs", "At the brokerage, each requested action had a log entry tied to the person who asked for it."],
-  [KeyRound, [19, 3], "Role-based access", "Dispatch could see shipment details. Billing and leadership had access to additional financial records."],
-  [ShieldCheck, [18, 5], "Pause controls", "The brokerage could pause record changes, driver texts and load board posts. Email stayed active."],
+  [MessagesSquare, [14, 2], "Connected systems", "Dispatchers worked in Microsoft Teams while brainOS looked up live orders in McLeod."],
+  [UserRoundCheck, [14, 5], "Order approvals", "Dispatchers reviewed drafts in Teams. Saving an order in McLeod required a separate confirmation call."],
+  [FileSearch, [17.5, 4.5], "Cited sources", "Reviewers could check the delivery record, invoice or customer instructions behind each answer."],
+  [Database, [19, 3], "Audit logs", "The log linked each action to the person who requested it."],
+  [KeyRound, [19, 3], "Role-based access", "Dispatch saw shipment details. Billing and leadership could also see financial records."],
+  [ShieldCheck, [18, 5], "Pause controls", "The team could pause order changes, driver texts and load board posts while keeping email active."],
 ] as const;
 
 export function Enterprise() {
   return (
     <section className="pm-section pm-enterprise" id="trust" aria-labelledby="trust-title">
       <div className="pm-width">
-        <h2 id="trust-title">Who can change an order?<span>See how one freight brokerage put AI agents to work.</span></h2>
+        <h2 id="trust-title">Who can change an order?</h2>
+        <p className="pm-intro">How one freight brokerage kept dispatchers in control of AI agents.</p>
         <div className="pm-specs">
           <div className="pm-spec-nav">
             <h3>From a load sheet to a saved order</h3>
-            <p>brainOS by Endurance AI Labs prepared the order using the customer’s instructions. A dispatcher checked the draft and could verify the saved appointment in McLeod.</p>
+            <p>brainOS by Endurance AI Labs prepared an order from the customer’s instructions. A dispatcher checked the draft and could verify the saved appointment in McLeod.</p>
+            <Relay className="pm-relay" theme="dark" intensity={0.35} label="A shared system routes an order through connected records and approvals."/>
             <GuideLink className="inline" href="/guides/mcleod-order-entry">Follow an order</GuideLink>
-            <a className="inline" href="/trust">Review AI agent controls</a>
-            <a className="inline" href="/brain-os/technical">Technical overview</a>
+            <a className="inline" href="/trust">AI agent controls</a>
+            <a className="inline" href="/brain-os/technical">Technical guide</a>
             <a className="inline" href="/products">Compare products</a>
           </div>
           <ul>
             {capabilities.map(([Icon, [x, y], title, description]) =>
               <li key={title}>
-                <Icon aria-hidden="true" data-highlight={[x, y].join(" ")}/>
-                <h3>{title}</h3>
+                <h3><Icon aria-hidden="true" data-highlight={[x, y].join(" ")}/>{title}</h3>
                 <p>{description}</p>
               </li>)}
           </ul>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { Icon } from "@astryxdesign/core/Icon";
 import { GuideLink } from "@/app/guides/guide-link";
 import {
   ArrowRight, ArrowUpRight, ChartNoAxesCombined, Check, CircleDashed, FileCheck2,
@@ -22,14 +24,14 @@ function Report({ matched }: { matched: boolean }) {
         <svg viewBox="0 0 300 122" className="pm-graph" aria-hidden="true">
           <defs>
             <linearGradient id="bill-fill" x2="0" y2="1">
-              <stop stopColor="#c6d6ef" stopOpacity=".21"/><stop offset="1" stopColor="#c6d6ef" stopOpacity="0"/>
+              <stop stopColor="var(--pm-chart-line)" stopOpacity=".21"/><stop offset="1" stopColor="var(--pm-chart-line)" stopOpacity="0"/>
             </linearGradient>
           </defs>
-          <path d="M0 16H300M0 48H300M0 80H300M0 112H300" stroke="#ffffff15" strokeDasharray="3 4"/>
+          <path d="M0 16H300M0 48H300M0 80H300M0 112H300" stroke="var(--pm-hairline)" strokeDasharray="3 4"/>
           <g className="pm-plot">
             <path d={line + " 294 " + last + "V122H0Z"} fill="url(#bill-fill)"/>
-            <path className="pm-line" d={line + " 294 " + last} fill="none" stroke="#bcc9dc" strokeWidth="1.7" strokeLinejoin="round"/>
-            <circle cx="294" cy={last} r="6" fill="#ffffff25"/><circle cx="294" cy={last} r="3.1" fill="#eef4ff"/>
+            <path className="pm-line" d={line + " 294 " + last} fill="none" stroke="var(--pm-chart-line)" strokeWidth="1.7" strokeLinejoin="round"/>
+            <circle cx="294" cy={last} r="6" fill="var(--pm-rim)"/><circle cx="294" cy={last} r="3.1" fill="var(--ink)"/>
           </g>
         </svg>
         <div className="pm-dates"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
@@ -39,19 +41,27 @@ function Report({ matched }: { matched: boolean }) {
 }
 
 function ReceiptButton({ matched, toggle }: { matched: boolean; toggle: () => void }) {
-  return <button type="button" className="pm-match" onClick={toggle}>
-    {matched ? <><RotateCcw/>Reset example</> : <><Paperclip/>Match $200 receipt</>}
-  </button>;
+  return (
+    <Button
+      className="pm-match"
+      type="button"
+      size="lg"
+      variant={matched ? "secondary" : "primary"}
+      icon={<Icon icon={matched ? RotateCcw : Paperclip} size="sm"/>}
+      label={matched ? "Reset example" : "Match $200 receipt"}
+      onClick={toggle}
+    />
+  );
 }
 
 function Checklist({ matched, toggle }: { matched: boolean; toggle: () => void }) {
   return (
     <div className="pm-window pm-checklist">
-      <div className="pm-bar"><Truck/>Load 608<small>Billing</small></div>
+      <div className="pm-bar"><Truck/>Load 608<small className={matched ? "pm-cleared" : "pm-pending"}>{matched ? "Ready to bill" : "$200 on hold"}</small></div>
       <ul>
         <li><Check/>Rate confirmed</li>
         <li><Check/>Delivery signed</li>
-        <li>{matched ? <Check/> : <CircleDashed className="pm-hold"/>}Unloading receipt</li>
+        <li>{matched ? <Check/> : <CircleDashed className="pm-hold"/>}{matched ? "$200 receipt matched" : "Unloading receipt"}</li>
       </ul>
       <ReceiptButton matched={matched} toggle={toggle}/>
     </div>
@@ -95,8 +105,10 @@ function Manifest({ matched, step, select, toggle }: {
     case 0: return (
       <div className="pm-answer">
         <p className="pm-ask">Can we bill load 608?</p>
-        <div className="pm-answer-name"><span className="pm-orbit"/>brainOS</div>
-        <h3>{matched ? "All $2,600 is ready to bill." : "Bill the freight. Hold the $200 fee."}</h3>
+        <h3>
+          <span className="pm-answer-name ribbon-label">brainOS</span>{" "}
+          {matched ? "All $2,600 is ready to bill." : "Bill the freight. Hold the $200 fee."}
+        </h3>
         <p>The customer signed for delivery. {matched ? "The driver’s receipt matches the unloading fee on this load." : "Match the driver’s receipt to load 608 before adding the unloading fee."}</p>
         <div className="pm-sources">
           <button onClick={() => select(1)}><FileCheck2/>Proof of delivery</button>
@@ -148,7 +160,9 @@ export function LoadReview() {
   const toggle = () => setMatched(value => !value);
   const select = (choice: number) => {
     setStep(choice);
-    controls.current[choice]?.focus({ preventScroll: true });
+    const tab = controls.current[choice];
+    tab?.focus({ preventScroll: true });
+    tab?.scrollIntoView({ block: "nearest", behavior: "instant" });
   };
 
   useEffect(() => {
@@ -162,8 +176,8 @@ export function LoadReview() {
     <>
       <section className="pm-section" id="brain" aria-labelledby="brain-title">
         <div className="pm-width">
-          <p className="eyebrow ribbon-label">How it works</p>
-          <h2 id="brain-title">One receipt changes the bill.<span>Match the $200 fee on a sample shipment and watch the total update.</span></h2>
+          <h2 id="brain-title">One receipt changes the bill.</h2>
+          <p className="pm-intro">Match the $200 unloading receipt to load 608 and watch the billing total change.</p>
           <div className="pm-grid" role="group" aria-label="Interactive example with sample data">
             <article>
               <div className="pm-art"><Report matched={matched}/></div>
@@ -183,7 +197,8 @@ export function LoadReview() {
       </section>
       <section className="pm-section" id="product" aria-labelledby="connections-title">
         <div className="pm-width">
-          <h2 id="connections-title">Can we bill load 608?<span>Match the $200 unloading receipt to bring the draft invoice from $2,400 to $2,600.</span></h2>
+          <h2 id="connections-title">Can we bill load 608?</h2>
+          <p className="pm-intro">Match the $200 unloading receipt to bring the draft invoice from $2,400 to $2,600.</p>
           <div className="pm-connect" id="how-it-works" tabIndex={-1}>
             <div className="pm-tabs" role="tablist" aria-label="Review load 608">
               {views.map(({title, copy, short}, i) =>
@@ -210,7 +225,7 @@ export function LoadReview() {
             </div>
           </div>
           <p className="pm-billing-guide">
-            <GuideLink className="inline" href="/guides/unbilled-loads">Build a delivered but unbilled loads report <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
+            <GuideLink className="inline" href="/guides/unbilled-loads">Report unbilled loads <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
           </p>
         </div>
       </section>

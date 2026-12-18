@@ -126,16 +126,14 @@ export function Harbor() {
     <section className="hero" aria-labelledby="headline">
       <div className="hero-caption wrap">
         <h1 id="headline">brainOS</h1>
-        <p className="tagline">An AI operating system for industrial groups.</p>
-        <p>Use AI agents to match receipts to invoices, flag missing paperwork and prepare orders for approval in the software your team already uses.</p>
+        <p className="harbor-intro">
+          <strong className="tagline">An AI operating system for industrial groups.</strong>{" "}
+          AI agents match receipts to invoices, flag missing paperwork and draft orders for approval in the tools you already use.
+        </p>
         <div className="hero-demo">
           <a className="btn" href="/demos">Try a demo <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
           <small>No account needed</small>
         </div>
-        <button type="button" className="port-motion" onClick={() => setPaused(!paused)}
-          aria-label={paused ? "Play crane animation" : "Pause crane animation"}>
-          {paused ? <Play size={14} fill="currentColor"/> : <Pause size={14} fill="currentColor"/>}
-        </button>
       </div>
       <div className="quay" ref={scene}>
         <picture>
@@ -144,10 +142,14 @@ export function Harbor() {
         </picture>
         <Rigging/>
         <a className="load" href="#how-it-works" aria-label="Ready to bill? Inspect load 608 in a sample billing review">
-          <span className="identify">Ready to bill?<Plus size={14} strokeWidth={1.3} aria-hidden="true"/></span>
+          <span className="identify">Ready to bill?<Plus size={16} strokeWidth={1.5} aria-hidden="true"/></span>
           <span className="thread" aria-hidden="true"/>
         </a>
       </div>
+      <button type="button" className="port-motion" onClick={() => setPaused(!paused)}
+        aria-label={paused ? "Play crane animation" : "Pause crane animation"}>
+        {paused ? <Play size={16} fill="currentColor" aria-hidden="true"/> : <Pause size={16} fill="currentColor" aria-hidden="true"/>}
+      </button>
     </section>
   );
 }

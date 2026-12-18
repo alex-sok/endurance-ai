@@ -1,6 +1,11 @@
+/* Hallmark · checked: 2026-12-17 · genre: modern-minimal (inferred)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 80 · A city at work uses Hairline by request · Visitors choose a landmark in the city skyline, such as the construction crane, to try a brainOS workflow with the pointer or keyboard. */
+
 .city {
   border-top: 1px solid var(--pm-hairline);
-  padding-top: clamp(4.5rem, 7.5vw, 8.5rem);
+  padding-block: var(--pm-space);
+  scroll-margin-top: calc(-1 * var(--pm-space));
   overflow: clip;
   isolation: isolate;
 }
@@ -9,65 +14,54 @@
   position: relative;
   z-index: 1;
   text-align: center;
-  padding-inline: 1.5rem;
+  padding-inline: var(--pm-gutter);
 }
 
 .heading h2 {
-  font-size: clamp(1.9rem, 3.2vw, 3.3rem);
-  letter-spacing: -.05em;
+  font-size: var(--pm-title);
+  letter-spacing: -.044em;
   line-height: 1.15;
-  font-weight: 510;
+  font-weight: 500;
+  text-wrap: balance;
 }
 
 .heading p {
   margin-top: .8rem;
   color: var(--pm-secondary);
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
   letter-spacing: -.018em;
   text-wrap: balance;
 }
 
 .scene {
+  --showroom-lead: 4cqw;
   position: relative;
-  width: min(100%, 120rem);
-  margin: max(4.5rem - 15vw, -12rem) auto 0;
-  aspect-ratio: 1659 / 948;
+  /* Keep the six labels in view below the masthead and section title. */
+  width: min(100%, clamp(40rem, (100svh - 18.5rem) / .75, 66rem));
+  margin: 2.625rem auto 0;
+  aspect-ratio: 5 / 4;
   container-type: inline-size;
 }
 
 .skyline {
-  width: 100%;
-  height: 100%;
-  filter: saturate(.22) brightness(.74) contrast(1.12);
-  mask-image:
-    linear-gradient(transparent 1%, #0002 17%, #000b 32%, #000 49%, #000 66%, transparent 97%),
-    radial-gradient(ellipse 67% 77% at 50% 52%, #000 46%, transparent 75%);
-  mask-composite: intersect;
+  --hairline-plate: var(--page);
+  --hairline-edge: var(--pm-secondary);
+  --hairline-hi: var(--pm-marker);
+  --hairline-mid: var(--pm-steel);
+  --hairline-lo: var(--pm-track);
+  --hairline-stroke: 1.1;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .locations {
   --anchor: 50%;
+  --reach: 4cqw;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-/* Bring up the light in the selected district without another image. */
-.locations li::before {
-  content: "";
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: 25%;
-  aspect-ratio: 1.4;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse closest-side, black 8%, transparent);
-  backdrop-filter: brightness(1.6) saturate(1.85);
-  opacity: 0;
-}
-
-.locations li:is(:hover, :focus-within)::before { opacity: 1; }
 
 /* The line and its pin share the link's hit area. */
 .place {
@@ -80,17 +74,17 @@
   align-items: center;
   white-space: nowrap;
   gap: .75rem;
-  padding: .57rem .75rem .57rem .88rem;
+  min-height: 2.75rem;
+  padding: .625rem .75rem .625rem .875rem;
   font-size: .89rem;
   line-height: 1.2;
   letter-spacing: -.013em;
   font-weight: 450;
-  color: #ededee;
-  background: #131417df;
-  border: 1px solid #ffffff2b;
+  color: var(--ink);
+  background: var(--pm-sheet);
+  border: 1px solid var(--pm-rim);
   border-radius: .65rem;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 3px 13px #0004;
+  box-shadow: 0 3px 13px var(--pm-shadow);
 }
 
 .pointer {
@@ -100,7 +94,7 @@
   width: 1.5rem;
   height: var(--reach);
   transform: translateX(-50%);
-  background: linear-gradient(#f7f7fa5e, #ffdfbfda) center / 1px 100% no-repeat;
+  background: linear-gradient(var(--pm-steel), var(--pm-marker)) center / 1px 100% no-repeat;
 }
 
 .pointer::after {
@@ -111,8 +105,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ffcf9e;
-  box-shadow: 0 0 0 4px #f4994a3b, 0 0 15px 4px #f5872b78;
+  background: var(--pm-marker);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--orange) 20%, transparent);
 }
 
 :is(.studio, .showroom, .factory) .place {
@@ -126,27 +120,73 @@
   transform: translateX(-50%) scaleY(-1);
 }
 
-.solar    { --x: 18%; --y: 49%;   --reach: 6.3cqw; }
-.tower    { --x: 41%; --y: 40%;   --reach: 6.9cqw; }
-.crane    { --x: 65%; --y: 44%;   --reach: 4.9cqw; }
-.studio   { --x: 40%; --y: 60%;   --reach: 7.2cqw; }
-.showroom { --x: 63%; --y: 67.5%; --reach: 7.4cqw; }
-.factory  { --x: 86%; --y: 56%;   --reach: 5.6cqw; }
+/* Coordinates follow the 400 × 320 drawing. The same link covers its label,
+   the leader and the landmark, even while the district is moving. */
+.solar    { --x: 14.5%;  --y: 28.5cqw; --reach: 7cqw; --dx: 4.5cqw; --height: 27cqw; }
+.tower    { --x: 50.25%; --y: 9.5cqw;                 --dx: -.25cqw; --height: 32cqw; }
+.crane    { --x: 81.5%;  --y: 24cqw;   --reach: 7cqw; --dx: -.5cqw; --height: 31.5cqw; }
+.studio   { --x: 26%;    --y: 60cqw;   --reach: 6cqw; --dx: 8.5cqw; --height: 15cqw; }
+.showroom { --x: 50%;    --y: 71cqw;   --reach: var(--showroom-lead); --height: 13cqw; }
+.factory  { --x: 74%;    --y: 60cqw;   --reach: 6cqw; --dx: -8.5cqw; --height: 21cqw; }
 
-.place svg { color: #b4b7be; }
-.place:is(:hover, :focus-visible) { background: #242529; border-color: #ffffff59; }
-.place:is(:hover, :focus-visible) svg { color: white; transform: rotate(90deg); }
-.place:is(:hover, :focus-visible) .pointer::after {
-  background: #fff8ed;
-  box-shadow: 0 0 0 6px #f4994a47, 0 0 19px 6px #ff8c2eaa;
+.place::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--anchor) + var(--dx, 0px));
+  top: calc(100% + var(--reach));
+  transform: translateX(-50%);
+  width: 25cqw;
+  height: var(--height);
+  clip-path: polygon(16% 0, 84% 0, 84% 69%, 100% 80%, 50% 100%, 0 80%, 16% 69%);
 }
+
+.solar .place::before {
+  /* Include the sweep of the outer rotor in the Energy link. */
+  clip-path: polygon(0 0, 84% 0, 84% 69%, 100% 80%, 50% 100%, 0 80%);
+}
+
+:is(.studio, .showroom, .factory) .place::before {
+  top: auto;
+  bottom: calc(100% + var(--reach));
+  clip-path: polygon(14% 0, 86% 0, 100% 63%, 50% 100%, 0 63%);
+}
+
+.place svg { color: var(--pm-secondary); }
+.place:is(:hover, :focus-visible) { background: var(--pm-control); border-color: var(--pm-steel); }
+.locations .place:active { background: var(--pm-raised); }
+.place:is(:hover, :focus-visible) svg { color: var(--ink); transform: rotate(90deg); }
+.place:is(:hover, :focus-visible) .pointer::after {
+  background: var(--ink);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--orange) 35%, transparent);
+}
+
+.motion {
+  position: absolute;
+  top: calc(71cqw + var(--showroom-lead));
+  right: 6.5%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--pm-rim);
+  border-radius: 50%;
+  color: var(--pm-soft);
+  background: var(--panel);
+}
+
+.motion:hover { background: var(--pm-control); color: var(--ink); }
+.skyline:has(svg:empty) ~ .motion { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .city[data-arrival="waiting"] .skyline { opacity: .5; }
   .city[data-arrival="shown"] .skyline { transition: opacity 1.2s ease-out; }
-  .locations li::before { transition: opacity .48s; }
   .place svg { transition: transform .36s, color .25s; }
   .pointer::after { transition: box-shadow .35s, background-color .25s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skyline svg > g { transform: none; }
+  .motion { display: none; }
 }
 
 @media (max-width: 900px) {
@@ -154,21 +194,43 @@
 }
 
 @media (max-width: 680px) {
-  .city { padding-bottom: 7.75rem; }
-  .scene { width: 110%; margin: max(4.5rem, 8rem - 10vw) -5% 0; }
-  .place { min-height: 2.75rem; }
-  .solar    { --reach: 18vw; }
-  .tower    { --reach: calc(13vw + 3.75rem); }
-  .crane    { --reach: 15vw; --anchor: 17%; }
-  .studio   { --reach: 16vw; --anchor: 84%; }
-  .showroom { --x: 59%; --reach: calc(11vw + 3.75rem); --anchor: 84%; }
-  .factory  { --reach: 18vw; --anchor: 78%; }
+  .city { padding-bottom: calc(var(--pm-space) + 4rem); }
+  .scene { margin-top: 5rem; --showroom-lead: calc(4cqw + 2.5rem); }
+  .skyline { --hairline-stroke: .8; }
+  .tower { --reach: calc(7cqw + .625rem); }
+  .studio { --anchor: 65%; }
+  .factory { --anchor: 36%; }
+  .crane { --anchor: 58%; }
 }
 
 @media (max-width: 400px) {
   .place { font-size: .8rem; gap: .33rem; padding: .64rem .52rem .64rem .6rem; }
 }
 
+@media (max-width: 680px) and (max-height: 620px) {
+  .scene { margin-top: 4rem; --showroom-lead: calc(6cqw + 1.25rem); }
+}
+
 @media (max-width: 360px) {
-  .place { font-size: .77rem; padding-inline: .45rem; gap: .25rem; }
+  .place { font-size: .8rem; padding-inline: .45rem; gap: .25rem; }
+}
+
+/* The workflow links also work before the figure loads or with scripting off. */
+.skyline:has(svg:empty) + .locations {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: .75rem;
+  padding-inline: var(--pm-gutter);
+  .place { position: static; transform: none; }
+  .place::before, .pointer { display: none; }
+}
+
+@media (scripting: none) {
+  .city { padding-bottom: var(--pm-space); }
+  .scene { aspect-ratio: auto; margin-top: 2rem; }
+  .skyline:has(svg:empty) + .locations { position: relative; }
 }

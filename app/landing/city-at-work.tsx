@@ -1,5 +1,8 @@
-import { Plus } from "lucide-react";
-import { asset } from "@/lib/asset";
+"use client";
+
+import { Pause, Play, Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { drawCity } from "./city-figure";
 import type { TopicPath } from "@/lib/industry-pages";
 import styles from "./city-at-work.module.css";
 
@@ -38,6 +41,32 @@ const locations = [
 ] satisfies { name: string; style: string; app: string; task: string; href: TopicPath }[];
 
 export function CityAtWork() {
+  const stage = useRef<HTMLDivElement>(null);
+  const drawing = useRef<ReturnType<typeof drawCity> | null>(null);
+  const [paused, setPaused] = useState(false);
+
+  function toggleMotion() {
+    drawing.current?.setPaused(!paused);
+    setPaused(!paused);
+  }
+
+  useEffect(() => {
+    const element = stage.current;
+    const svg = element?.querySelector("svg");
+    if (!element || !svg) return;
+
+    let disposed = false;
+    void import("./city-figure").then(({ drawCity }) => {
+      if (disposed) return;
+      drawing.current = drawCity(element, svg);
+    });
+    return () => {
+      disposed = true;
+      drawing.current?.destroy();
+      drawing.current = null;
+    };
+  }, []);
+
   return (
     <section className={styles.city} id="city" aria-labelledby="city-title">
       <header className={styles.heading}>
@@ -45,14 +74,18 @@ export function CityAtWork() {
         <p>Choose a location to try a brainOS workflow.</p>
       </header>
       <div className={styles.scene}>
-        {/* Keep the full frame at every width so the markers stay on their buildings. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/modern-city-twilight.webp")} width="1659" height="948" loading="lazy"
-          decoding="async" className={styles.skyline} alt="" />
+        <div ref={stage} className={styles.skyline} data-hairline="city" aria-hidden="true">
+          <svg viewBox="0 0 400 320" />
+        </div>
         <ul className={styles.locations}>
           {locations.map(({ name, style, app, task, href }) =>
             <li key={app} className={style}>
               <a className={styles.place} data-app={app} href={`${href}#try-workflow`}
+                onPointerEnter={() => drawing.current?.select(app)}
+                onPointerLeave={() => drawing.current?.select(null)}
+                onFocus={() => drawing.current?.select(app)}
+                onBlur={() => drawing.current?.select(null)}
+                onClick={(event) => event.currentTarget.focus({ preventScroll: true })}
                 aria-haspopup="dialog" aria-label={`${name}. ${task}`}>
                 {name}<Plus size={14} strokeWidth={1.5} aria-hidden="true"/>
                 <span className={styles.pointer} aria-hidden="true"/>
@@ -60,6 +93,10 @@ export function CityAtWork() {
             </li>
           )}
         </ul>
+        <button type="button" className={styles.motion} onClick={toggleMotion}
+          aria-label={paused ? "Play city animation" : "Pause city animation"}>
+          {paused ? <Play size={16} fill="currentColor" aria-hidden="true"/> : <Pause size={16} fill="currentColor" aria-hidden="true"/>}
+        </button>
       </div>
     </section>
   );

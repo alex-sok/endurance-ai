@@ -1,0 +1,79 @@
+/* Hallmark · checked: 2026-12-17 · genre: modern-minimal (inferred)
+ * built: the project · redesign: polish · v2.0.0 */
+
+/* The full-screen advisor uses a light canvas inside the dark marketing site. */
+.advisor {
+  color-scheme: light;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background: Canvas;
+  color: var(--page);
+  font-family: var(--demo-font);
+  --font-family-body: var(--demo-font);
+}
+
+/* Restore the overlay's utility styles where the marketing page resets them. */
+.advisor :is(button, a, textarea, img, p):where(:not(:global(.el-inquiry) *)) {
+  all: revert-layer;
+}
+
+.advisor img[alt="Endurance AI Labs"] {
+  height: 1.125rem;
+  width: auto;
+}
+
+.advisor button[aria-label="Close"] { min-height: 2.75rem; }
+.advisor :is(button, a, textarea):focus-visible { outline: 2px solid var(--page); outline-offset: 2px; }
+.advisor :global(.text-white) { color: var(--page); }
+
+.advisor [data-chat-prompts] button {
+  min-height: 2.75rem;
+  padding: .5rem .875rem;
+  border: 1px solid var(--soft);
+  border-radius: .5rem;
+  font: 450 .875rem/1.35 var(--demo-font);
+  cursor: pointer;
+}
+.advisor [data-chat-prompts] button:hover { background: var(--ink); }
+.advisor button:enabled:active { opacity: .8; }
+
+.advisor [data-chat-input] {
+  border: 1px solid var(--muted);
+  border-radius: .75rem;
+  padding: .5rem;
+  padding-left: .875rem;
+}
+.advisor [data-chat-input]:focus-within { outline: 2px solid var(--page); outline-offset: 1px; }
+.advisor [data-chat-input] textarea {
+  font: 400 1rem/1.5 var(--demo-font);
+  color: var(--page);
+  min-width: 0;
+  resize: none;
+  outline: none;
+}
+.advisor [data-chat-input] textarea::placeholder { color: color-mix(in srgb, var(--page) 65%, Canvas); }
+.advisor [data-chat-input] button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .5rem;
+  color: Canvas;
+  background: var(--page);
+  cursor: pointer;
+}
+.advisor [data-chat-input] button:disabled {
+  color: var(--muted);
+  background: var(--ink);
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .advisor [data-chat-prompts] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .advisor [data-chat-prompts] button { padding-inline: .5rem; text-wrap: balance; }
+  .advisor [data-chat-prompts] button:first-child { grid-column: 1 / -1; }
+}
+@media (max-height: 600px) {
+  .advisor [data-chat-prompts] { max-height: 34dvh; overflow: auto; padding: .25rem; }
+}
