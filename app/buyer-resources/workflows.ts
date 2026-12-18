@@ -50,7 +50,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     kind: "workflow",
     label: "Rate confirmation review",
     headline: "Does the signed rate match the TMS?",
-    answer: "Compare the signed carrier rate confirmation with the current load record before dispatch. Brain OS can help surface changes in the route, rate and extra charges. A dispatcher checks the controlling document before any rate change reaches the TMS.",
+    answer: "Compare the signed carrier rate confirmation with the current load record before dispatch. If an unsigned revision arrives, keep the current rate and request a signed copy for that load. Brain OS can flag route or price changes for the freight desk. A dispatcher checks the controlling document before updating the TMS.",
     record: "Load 742 · Revision B",
     example: "Before the extra stop, the TMS showed a carrier rate of $2,410. The revised rate confirmation raises carrier pay to $2,560. The additional stop accounts for the $150 increase. Dispatch still needs to establish whether the revised terms were signed and match this load.",
     steps: [
