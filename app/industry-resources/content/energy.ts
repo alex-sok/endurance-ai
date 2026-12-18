@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "inspection-closeout": {
     app: "inspection",
+    finding: "Obtain the supervisor signature as well as the two completion photos. Uploading the images alone leaves the closeout incomplete.",
     answer: "Compare the work order checklist with attached photos and the recorded supervisor sign-off. Keep the file open and give the coordinator a list of missing evidence.",
     change: "Both photos arrive",
     revised: "The photo count is complete for Site 17. The supervisor signature is still missing, so the inspection stays open.",
@@ -14,6 +15,7 @@ export const guides = {
   },
   "field-ticket-billing": {
     app: "tickets",
+    finding: "The ticket totals $1,250 when the equipment fee is supported. The signed hours account for the first $1,160.",
     answer: "Use the signed hours and applicable rate for the job, then add each supported equipment charge once. Keep disputed extras separate from the invoice draft.",
     change: "The equipment fee lacks a receipt",
     revised: "Eight hours at $145 support $1,160 in labor. Set the $90 equipment line aside for backup before billing it.",
@@ -25,6 +27,7 @@ export const guides = {
   },
   "maintenance-meter-records": {
     app: "maintenance",
+    finding: "The scheduled interval leaves 18 operating hours for Pump 4 on the recorded reading. Recheck the reading before changing the service queue.",
     answer: "Compare a timestamped meter reading with the service interval recorded for the asset. Show the remaining hours and flag stale readings for the planner to verify.",
     change: "The meter export is stale",
     revised: "Mark the 18-hour balance as unverified. Request a current reading before using the figure in the planning queue.",
@@ -36,6 +39,7 @@ export const guides = {
   },
   "backcharge-records": {
     app: "backcharges",
+    finding: "Request a matching site ticket for the $950 cleanup backcharge. A dollar match cannot establish where the work happened.",
     answer: "Match the charge to the job, service date, referenced terms and signed field ticket. Ask the reviewer to resolve missing support before assigning the amount to a contractor.",
     change: "A ticket for another site arrives",
     revised: "Keep the $950 charge unresolved. The cleanup description matches, but the site reference does not support this job.",
@@ -47,6 +51,7 @@ export const guides = {
   },
   "outage-documentation": {
     app: "outage",
+    finding: "Two job cards still await approved drawings. File names alone cannot establish whether the pending items are ready for review.",
     answer: "Compare each card’s document references against the approved revision register. List missing or superseded files for document control and keep work authorization separate.",
     change: "One drawing is approved",
     revised: "After verifying its card reference, one of the 18 cards still lacks an approved drawing. Document control can follow up on the remaining reference.",

@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "wip-schedules": {
     app: "cn-wip-close",
+    finding: "The $12,000 gap comes from subtracting cumulative billings from earned work. A lower progress estimate can erase that gap without another invoice.",
     answer: "Multiply the revised contract value by the approved completion percentage. Subtract cumulative billings through the same date. A positive balance calls for a billing review.",
     change: "Completion revised to 60%",
     revised: "At 60%, earned work drops to $90,000. That matches billing. Remove the $12,000 flag and keep the old estimate for comparison.",
@@ -14,6 +15,7 @@ export const guides = {
   },
   "change-order-billing": {
     app: "cn-change-orders",
+    finding: "The project manager and controller sign off on the change order before it enters a progress draw. Check earlier draws for the same conduit work.",
     answer: "Match each approved change to a schedule line and prior draws. Separate authorized work from pending requests before proposing an amount to bill.",
     change: "CO 17 was already billed",
     revised: "The prior draw accounts for all $8,400. Link that draw and remove the proposed addition to avoid billing twice.",
@@ -25,6 +27,7 @@ export const guides = {
   },
   "pay-applications": {
     app: "cn-pay-apps",
+    finding: "The current request is $76,000 after $4,000 of retainage. A change in retention alters the payment calculation while the value of completed work stays the same.",
     answer: "Apply the agreed retention percentage to eligible work for this period. Reconcile prior certificates separately so cumulative amounts do not become new charges.",
     change: "Retention changes to 10%",
     revised: "With $8,000 retained on $80,000 of eligible work, the current request drops to $72,000. Confirm the change before submission.",
@@ -36,6 +39,7 @@ export const guides = {
   },
   "bid-addenda": {
     app: "cn-addenda",
+    finding: "Reprice six additional sets only if the current estimate still carries 42. Applying the addendum a second time would overstate the bid.",
     answer: "Compare the latest issued schedule with the takeoff used for the bid. Give the estimator only the quantity differences, with a reference to each changed item.",
     change: "Six sets already included",
     revised: "The takeoff now shows 48 sets. Keep the addendum reference but drop the extra six from the repricing list.",
@@ -47,6 +51,7 @@ export const guides = {
   },
   "drawing-conflicts-and-rfis": {
     app: "cn-rfi",
+    finding: "Ask the designer for one coordinated dimension for the opening. Include both sheet references so the reply can resolve the construction team’s question.",
     answer: "Identify the opening, both sheet revisions and the exact discrepancy. Draft a question for the design team and leave the dimension unresolved until an authorized reply arrives.",
     change: "A coordinated revision arrives",
     revised: "Attach the newer sheets and ask the project manager to verify the opening. Retire the draft only if the discrepancy is resolved.",

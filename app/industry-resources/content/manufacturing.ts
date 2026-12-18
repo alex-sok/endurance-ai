@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "supplier-invoice-matching": {
     app: "supplier-match",
+    finding: "Receiving needs to verify 20 castings. A later receipt clears the quantity difference only if it covers the same order line and has a distinct receipt ID.",
     answer: "Match the purchase order line to all posted receipts in the same unit. Send the unmatched quantity to receiving for verification before accounts payable clears the invoice.",
     change: "A second receipt adds 20",
     revised: "The two receipts now support 500 castings. Clear the quantity flag and leave price and payment approval with accounts payable.",
@@ -14,6 +15,7 @@ export const guides = {
   },
   "production-shortages": {
     app: "shortages",
+    finding: "The initial shortage is 28 housings. A new reservation consumes stock and increases that shortage, even if the warehouse count stays the same.",
     answer: "Subtract usable, unreserved stock from the run requirement. Show inbound shipments separately until receiving confirms they are available for that run.",
     change: "12 housings reserved elsewhere",
     revised: "Only 80 housings remain available for Friday. The uncovered requirement increases to 40. Ask planning to check replenishment dates.",
@@ -25,6 +27,7 @@ export const guides = {
   },
   "job-cost-variance": {
     app: "job-margin",
+    finding: "Job 614 is $500 over plan before any material return. Look at the $320 material variance separately from the $180 labor variance.",
     answer: "Compare actual material and labor with the approved estimate for the same production order. Keep the two variances separate so costing can investigate each cause.",
     change: "A $120 material return posts",
     revised: "Net material overrun falls to $200. Labor remains $180 over plan, leaving a $380 combined variance for review.",
@@ -36,6 +39,7 @@ export const guides = {
   },
   "quality-hold-tracing": {
     app: "quality",
+    finding: "Three open jobs initially reference Lot 62. Removing a job from this trace requires evidence of a different lot, independently of the inspection decision.",
     answer: "Trace the lot through issue records to open production orders. Give quality staff the job list with inspection references and leave disposition to the authorized team.",
     change: "One job used a different lot",
     revised: "After verifying the corrected issue record, list two open jobs for Lot 62. Keep the quality hold in place for review.",
@@ -47,6 +51,7 @@ export const guides = {
   },
   "customer-order-entry": {
     app: "order-entry",
+    finding: "Confirm the delivery address on PO 842. The new destination is the reason the 240-unit order stays in draft.",
     answer: "Check the requested quantity and ship-to location against current customer records. Hold a new destination for independent confirmation before entering the order.",
     change: "The address is confirmed",
     revised: "Record the confirmation with PO 842 and present one 240-unit draft for review. A confirmed address alone does not authorize shipment.",

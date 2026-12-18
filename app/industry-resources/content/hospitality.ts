@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "food-cost-variance": {
     app: "food-cost",
+    finding: "Check ingredient prices on the latest supplier invoice before investigating portions. A new pack size may also change the cost per serving.",
     answer: "Compare recipe quantities and current ingredient costs with usage for the same period. Separate price changes from portion differences before asking the kitchen team to investigate.",
     change: "A supplier price update was missing",
     revised: "Recalculate the recipe baseline with the verified invoice. Ask the chef to check portions only if a usage difference remains after the price correction.",
@@ -15,6 +16,7 @@ export const guides = {
   },
   "daypart-labor-review": {
     app: "labor-plan",
+    finding: "Dinner accounts for the 30% labor share. Confirm the approved time punches before changing the staffing plan.",
     answer: "Align recorded labor cost and net sales to the same unit and service period. Flag the period that crosses the example setting and verify time entries before reviewing coverage.",
     change: "A late clock-out is corrected",
     revised: "Recalculate the affected period using the approved correction. Keep the earlier figure in the review history and have the manager verify the new labor share.",
@@ -27,6 +29,7 @@ export const guides = {
   },
   "menu-item-margins": {
     app: "menu-profit",
+    finding: "Separate full-price orders from discounted orders for each menu size. That isolates the selling price effect before comparing ingredient costs.",
     answer: "Pair actual selling prices with the recipe version and portion cost used during service. Separate promotional discounts from changes in food cost when reviewing a low item margin.",
     change: "A promotion explains the price drop",
     revised: "Tag the discounted sales and compare full-price orders separately. Keep the recipe unchanged until the kitchen confirms an actual cost change.",
@@ -39,6 +42,7 @@ export const guides = {
   },
   "delivery-payout-checks": {
     app: "channel-close",
+    finding: "The remaining payout gap is $35 once the refund is verified. A gap below the alert setting can still be unresolved.",
     answer: "Match the settlement to order totals, fees, refunds and credits in the same payout period. Give the platform contact a list of unexplained differences with order references.",
     change: "A $25 refund explains part of the gap",
     revised: "An initial $60 gap falls to $35 after the verified refund. That falls below the sample $40 flag, but the remaining difference still needs reconciliation.",
@@ -51,6 +55,7 @@ export const guides = {
   },
   "restaurant-unit-review": {
     app: "unit-performance",
+    finding: "The restaurant posted a shared cost twice. Reconcile the revised unit statement to accounting before requesting a recovery plan.",
     answer: "Compare each unit’s reported margin with the same period and account grouping. Highlight one-time entries and confirm the underlying figures with the unit manager before requesting a plan.",
     change: "A shared cost was posted twice",
     revised: "Link the duplicate entry and request a correction from accounting. Recheck the unit’s margin after the revised statement arrives.",

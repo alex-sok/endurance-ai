@@ -12,6 +12,7 @@ return <Frame current="/case-studies">
   <div className="directory-intro wrap">
     <h1>Freight brokerage case studies</h1>
     <p className="lead">What changed in dispatch and payroll, straight from the operating records.</p>
+    <GuideLink className="inline" href="/research/freight-operations">Explore five benchmarks and download the data ↗</GuideLink>
   </div>
   <nav className="wrap study-pair" aria-label="Case studies">
     <a href="/brain-os/use-cases">

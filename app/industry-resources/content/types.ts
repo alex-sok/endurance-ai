@@ -1,5 +1,6 @@
 export type Guide = {
   app: string;
+  finding: string;
   answer: string;
   example?: string;
   change: string;

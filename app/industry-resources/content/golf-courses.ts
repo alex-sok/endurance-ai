@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "tee-time-cancellations": {
     app: "tee-sheet",
+    finding: "The cancellation opens four spots at 9:20 AM on Saturday. Offer them to one eligible party at a time and check for an intervening booking.",
     answer: "Check available spots against group size, preferred time and waitlist order. Give the starter the first eligible group and confirm the slot is still open before outreach.",
     change: "The first group declines",
     revised: "Log the decline, recheck the four open spots and offer 9:20 to the next eligible group. Keep the booking open until someone accepts.",
@@ -14,6 +15,7 @@ export const guides = {
   },
   "golf-outing-billing": {
     app: "outing",
+    finding: "The golf outing organizer owes $4,300 after the first deposit. Apply a later deposit only after confirming it belongs to this event.",
     answer: "Reconcile the event total with posted deposits and credits assigned to that booking. Include clubhouse and course charges once and present the remaining balance for review.",
     change: "A second $500 deposit posts",
     revised: "Verified deposits now total $2,500. The remaining balance falls to $3,800 on the same $6,300 event.",
@@ -25,6 +27,7 @@ export const guides = {
   },
   "member-cart-charges": {
     app: "membership",
+    finding: "The disputed rental is $48. Review actual cart usage against the family plan before proposing an account adjustment.",
     answer: "Match cart charges to the membership terms in effect on the play date. Check included rentals against actual usage and identify the charge a manager should review.",
     change: "A third cart was rented",
     revised: "If the third rental is documented and outside the two included carts, keep the $48 line for normal review. Withdraw the duplicate flag.",
@@ -36,6 +39,7 @@ export const guides = {
   },
   "rain-check-review": {
     app: "weather",
+    finding: "Eight groups meet this club’s sample rain check rules. Before issuing a credit, distinguish earlier credits from newly eligible bookings.",
     answer: "Match the closure window to the affected tee times and the club’s written eligibility rules. Separate affected groups from eligible groups and check for credits already issued.",
     change: "Two eligible groups were credited",
     revised: "Of eight eligible groups, six still need review for a new credit. Leave the two earlier credits linked to their bookings.",
@@ -47,6 +51,7 @@ export const guides = {
   },
   "grounds-crew-handoff": {
     app: "course",
+    finding: "The proposed handoff is 6:50 AM. The ten-minute interval is a scheduling assumption for this example and needs the superintendent’s confirmation.",
     answer: "Pair the current first start with the crew’s agreed lead time. Show both times, identify affected work on the front nine and ask the superintendent to confirm the plan.",
     change: "First start moves to 7:20 AM",
     revised: "With the same ten-minute interval, the proposed handoff moves to 7:10 AM. Send the schedule change to the superintendent for review.",

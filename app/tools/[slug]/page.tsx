@@ -1,0 +1,68 @@
+import { notFound } from "next/navigation";
+import { ArrowLeft, Download } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { ArticleByline, ArticleData } from "@/app/structured-data";
+import { GuideLink } from "@/app/guides/guide-link";
+import { Context } from "@/app/evidence/context";
+import { references } from "@/app/evidence/references";
+import { toolNames, toolIndex, toolPath } from "@/lib/operations-tools";
+import { pageMetadata } from "@/lib/seo";
+import { worksheets, workbook } from "../calculations";
+import { Calculator } from "../calculator";
+import ui from "../../evidence/pages.module.css";
+import styles from "../../buyer-resources/resources.module.css";
+
+export const dynamicParams = false;
+type Props = { params: Promise<{ slug: string }> };
+export function generateStaticParams() { return toolNames.map(slug => ({ slug })); }
+async function find(props: Props) {
+  const { slug } = await props.params;
+  return toolNames.find(item => item === slug) ?? notFound();
+}
+export async function generateMetadata(props: Props) {
+  return pageMetadata(toolPath(await find(props)));
+}
+
+export default async function ToolPage(props: Props) {
+  const tool = await find(props);
+  const meta = toolIndex[tool];
+  const path = toolPath(tool), sheet = worksheets[tool], ref = references[meta.source];
+  return <Frame current="/tools">
+    <ArticleData path={path} product="/" headline={meta.title} sources={[ref.url, meta.guide, "/tools"]}/>
+    <main id="main" className={ui.page}>
+      <article className={styles.resources}>
+        <header className={`wrap guide-intro ${styles.hero}`}>
+          <div>
+            <nav className="eyebrow" aria-label="Breadcrumb">
+              <GuideLink href="/tools"><ArrowLeft size={15}/>All calculators</GuideLink> / {meta.industry}
+            </nav>
+            <h1>{meta.title}</h1>
+            <p className="lead">{sheet.answer}</p>
+            <ArticleByline path={path}/>
+            <div className="actions">
+              <a className="btn" href={workbook} download><Download size={16}/>Excel worksheets</a>
+              <a className="inline" href="#method">Check the math</a>
+            </div>
+            <p className="source-line">Open the {sheet.tab} tab. The workbook starts with fictional examples and blank rows.</p>
+          </div>
+          <Calculator tool={tool}/>
+        </header>
+        <section className="wrap chapter ledger" id="method">
+          <div><p className="eyebrow">Calculation method</p><h2>{sheet.question}</h2></div>
+          <div className="ledger-text">
+            <p>{sheet.method}</p>
+            <h3>Before you act</h3><p>{sheet.verify}</p>
+            <Context source={ref}/>
+            <nav className={ui.links} aria-label="Related guidance">
+              <GuideLink href={meta.guide}>{meta.label}</GuideLink>
+              <GuideLink href="/trust">Review access and approvals</GuideLink>
+            </nav>
+          </div>
+        </section>
+        <section className="wrap contact"><h2>Review a sample together.</h2>
+          <a href="/book" className="btn" data-workflow={meta.title}>Book a walkthrough</a>
+        </section>
+      </article>
+    </main>
+  </Frame>;
+}

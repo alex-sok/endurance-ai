@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
+import { referenceFor } from "@/app/evidence/references";
+import { Context } from "@/app/evidence/context";
 import { pageMetadata } from "@/lib/seo";
 import { guides } from "../guides";
 import { Practice } from "../practice";
@@ -27,11 +29,12 @@ export async function generateMetadata(props: Props) {
 export default async function GuidePage(props: Props) {
   const guide = await getGuide(props);
   const { path, product, desk, headline, answer, sample, sources } = guide;
+  const reference = referenceFor(path);
   const pricing = product === "/margins" ? "/margins/pricing" : "/pricing";
   return (
     <Frame current={path}>
       <ArticleData path={path} product={product} headline={headline}
-        sources={sources.map(([, href]) => href)} />
+        sources={[reference.url, ...sources.map(([, href]) => href)]} />
       <main id="main">
         <article className={styles.guide}>
           <header className="wrap guide-intro">
@@ -73,7 +76,9 @@ export default async function GuidePage(props: Props) {
             <div className="ledger-text">
               <p>{guide.explanation}</p>
               <p>{guide.evidence}</p>
+              <Context source={reference}/>
               <ul className={styles.sources}>
+                {path === "/guides/unbilled-loads" && <li><GuideLink href="/tools/accessorial-revenue">Accessorial revenue leakage calculator<ArrowUpRight size={16}/></GuideLink></li>}
                 {sources.map(([label, href]) => (
                   <li key={href}><a href={href}>{label}<ArrowUpRight size={16} aria-hidden="true"/></a></li>
                 ))}

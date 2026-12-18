@@ -7,7 +7,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     headline: "How do you audit a carrier invoice with AI?",
     answer: "Use Brain OS to compare the carrier’s bill with the signed rate confirmation, delivery record and receipts. Give the reviewer a list of differences with the document behind each amount. Leave the payment decision with accounts payable.",
     record: "Invoice CF-8121",
-    example: "The carrier bills $3,310 on load MF-1059. The signed rate supports $3,180. A $130 unloading fee needs a receipt under this agreement. The reviewer can explain the difference without reopening the whole file.",
+    example: "The carrier bills $3,310 on load MF-1059. The signed rate supports $3,180. A $130 unloading fee needs a receipt under this agreement. Ask the carrier for the unloading receipt and confirm the load ID on it.",
     steps: [
       ["Match the bill to the load", "Start with the invoice number, load ID and carrier. Search earlier bills and credits for the same shipment. If the carrier already received payment, send the new bill to reconciliation."],
       ["Read the signed terms", "Find the latest signed revision and separate linehaul from extra charges. A delivery signature shows that freight arrived. It cannot establish the price of unloading."],
@@ -52,7 +52,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     headline: "Does the signed rate match the TMS?",
     answer: "Compare the signed carrier rate confirmation with the current load record before dispatch. Brain OS can help surface changes in the route, rate and extra charges. A dispatcher checks the controlling document before any rate change reaches the TMS.",
     record: "Load 742 · Revision B",
-    example: "The TMS lists $2,410. A new rate confirmation adds a stop and raises carrier pay to $2,560. The $150 difference is easy to spot. Dispatch still needs to establish whether the revised terms were signed and match this load.",
+    example: "The original carrier rate in the TMS was $2,410. A new rate confirmation adds a stop and raises carrier pay to $2,560. The $150 difference is easy to spot. Dispatch still needs to establish whether the revised terms were signed and match this load.",
     steps: [
       ["Check the parties and the lane", "Match the carrier, load number, stops and appointment dates. A familiar lane is insufficient to identify the right trip."],
       ["Read the revision history", "Compare each version with the signed copy on file. Check whether the added stop is included in linehaul or priced separately so the fee appears only once."],
@@ -67,7 +67,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     headline: "Why did a broker’s commission change?",
     answer: "Reconcile the load’s revenue and carrier cost with the split in force when the broker earned the commission. Margins compares the result with prior runs, blocks exact duplicates and flags changed amounts for review before payroll closes.",
     record: "Load 804 · Correction",
-    example: "A load earned $4,100 in revenue against $3,180 in carrier cost. At a 20% split, the original commission was $184. A corrected carrier bill adds $130 of cost. The revised commission is $158, a $26 decrease. A reviewer decides how to handle that difference.",
+    example: "A load earned $4,100 in revenue against $3,180 in carrier cost. At a 20% split, the original commission was $184. A corrected carrier bill adds $130 of cost. The revised commission is $158, a $26 decrease. Review the revised commission of $158 against the payment already made before applying the difference.",
     steps: [
       ["Find the original statement", "Match the brokerage, load, earner and closed week. Keep the amount already paid in view. A load shared by two brokers can legitimately produce two lines."],
       ["Rebuild the corrected margin", "Identify the cost that changed and attach the approved bill. Use the split that applied to the original load. A later change to the broker’s plan may have a different effective date."],

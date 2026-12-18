@@ -1,4 +1,5 @@
 import { publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { toolNames, toolPath } from "@/lib/operations-tools";
 import { buyerPaths } from "@/lib/buyer-pages";
 import { sectors, sections, hubPath, topicPath } from "@/lib/industry-pages";
 
@@ -16,7 +17,9 @@ const readingList = {
   ...Object.fromEntries(sectors.map(sector => [sector.name + " examples and evaluation guides", [
     hubPath(sector), ...sections.flatMap(section => sector.topics.map(topic => topicPath(sector, section, topic))),
   ]])),
-  "Case studies": ["/case-studies", "/brain-os/use-cases", "/margins/proof"],
+  "Calculators and worksheets": ["/tools", ...toolNames.map(toolPath)],
+  "Implementation and access": ["/trust"],
+  "Research and case studies": ["/research/freight-operations", "/case-studies", "/brain-os/use-cases", "/margins/proof"],
   "Pricing": ["/pricing", "/brain/pricing", "/margins/pricing"],
   "Explore Brain OS and book a walkthrough": ["/brain-os", "/demos", "/book"],
 } satisfies Record<string, Array<keyof typeof publicPages>>;

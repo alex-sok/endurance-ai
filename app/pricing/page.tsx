@@ -126,6 +126,7 @@ return <Frame current="/pricing">
   <h3>Does a Brain subscription include writing orders to my TMS?</h3>
   <p>Brain answers questions with sources. Endurance quotes Brain OS workflows and the connection to your transportation management system separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
   <p><GuideLink href="/compare">Compare Brain OS and Margins with your current process</GuideLink></p>
+  <p><GuideLink href="/trust">Check permissions, rollout steps and pilot terms</GuideLink></p>
 </section>
 </main>
 </Frame>;

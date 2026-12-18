@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "household-statement-freshness": {
     app: "household-review",
+    finding: "Use the balance date on the custody statement. Downloading the file today does not refresh the balances for the household meeting.",
     answer: "Compare the balance date on each statement with the meeting cutoff. List accounts outside the team’s freshness window and request current records before assembling the meeting file.",
     change: "A new statement is 12 days old",
     revised: "The update is inside the example’s 30-day window. Remove that account from the stale list after verifying its statement date and account ID.",
@@ -15,6 +16,7 @@ export const guides = {
   },
   "advisory-fee-exceptions": {
     app: "fee-breaks",
+    finding: "Check the exclusion list effective during the fee period. The $75 difference prompts a review and does not establish a billing error.",
     answer: "Compare the statement charge with the approved billing worksheet for the same account and period. Route discrepancies over the example threshold with the exclusion list attached.",
     change: "The difference falls to $35",
     revised: "The revised difference falls below the sample $50 review setting. Keep the correction in the file and leave final reconciliation with billing staff.",
@@ -27,6 +29,7 @@ export const guides = {
   },
   "manager-report-review": {
     app: "manager-review",
+    finding: "Request the manager’s attribution note for the same share class and period as the reported drawdown.",
     answer: "Compare the drawdown figure reported for the period with the team’s example review limit. If it crosses that limit, look for the manager’s explanation for the same period.",
     change: "The manager supplies an explanation",
     revised: "Attach the matching attribution note to the flagged figure. Keep the review open until the committee analyst has checked the period and explanation.",
@@ -39,6 +42,7 @@ export const guides = {
   },
   "capital-call-records": {
     app: "capital-reserves",
+    finding: "Use the amended notice to confirm the due date. Record the prior version without counting both calls in the same forecast.",
     answer: "Pair the forecast version with the dated cash record and list the calls included in the review period. Ask the operations lead to explain any shortfall against the desk’s sample threshold.",
     change: "A call date moves beyond the period",
     revised: "Mark the previous coverage figure as needing a refresh. Ask the owner to confirm the amended notice and recompute the period before clearing the flag.",
@@ -51,6 +55,7 @@ export const guides = {
   },
   "allocation-drift-records": {
     app: "model-drift",
+    finding: "Check the policy statement effective on the holdings date. A newer model can give the wrong result for a historical review.",
     answer: "Check that the report uses the right policy version, account group and holdings date. Attach the measured difference and route it to the authorized reviewer for assessment.",
     change: "The policy version is outdated",
     revised: "Set the original flag aside for recalculation against the current policy. Preserve the original report and leave any portfolio action outside this exercise.",

@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "work-order-triage": {
     app: "triage",
+    finding: "The three tenants reported a leak in the same lobby. Preserve three contact histories even when maintenance receives one job.",
     answer: "Compare building, exact location, reported issue and time window. Link matching requests to one maintenance job while retaining each report and its original timestamp.",
     change: "One report is from another tower",
     revised: "Keep the two matching reports together. Open a separate review for the other tower so that its lobby issue reaches the right maintenance team.",
@@ -14,6 +15,7 @@ export const guides = {
   },
   "vendor-visit-verification": {
     app: "vendor-match",
+    finding: "Building logs support two vendor visits. Ask the site team for the third visit record before accepting all three charges.",
     answer: "Reconcile each billed visit to a completed work order or signed site log. Ask the vendor for evidence of unmatched visits before approving the disputed portion.",
     change: "A third visit log arrives",
     revised: "Verify the site, date and service reference. If all three are distinct, remove the visit-count exception and pass the rate check to accounts payable.",
@@ -25,6 +27,7 @@ export const guides = {
   },
   "preventive-maintenance-reports": {
     app: "pm",
+    finding: "Four air handlers were due. Request a report for the outstanding unit without presuming the technician missed the visit.",
     answer: "Join the scheduled asset list to the service logs for the same period. Separate a missing report from a confirmed missed visit so the coordinator can request the right evidence.",
     change: "A fourth report names the wrong unit",
     revised: "Keep one air handler on the follow-up list. Ask for a corrected asset reference before marking its file complete.",
@@ -36,6 +39,7 @@ export const guides = {
   },
   "shift-handoff": {
     app: "site-handoff",
+    finding: "The evening team should meet the plumbing contractor at Building C. Check the time again at handoff in case dispatch has moved the appointment.",
     answer: "List open requests, location, promised arrival time and receiving owner. Preserve the latest dispatch note and ask the incoming coordinator to acknowledge each change.",
     change: "The contractor moves to 7 PM",
     revised: "Replace the 6 PM arrival in the active handoff with 7 PM at Building C. Retain the earlier note and request acknowledgment.",
@@ -47,6 +51,7 @@ export const guides = {
   },
   "service-agreement-reminders": {
     app: "obligations",
+    finding: "The notice deadline is June 1 in this example. Treat the July 1 renewal as a separate calendar event and keep a reference to the applicable clause.",
     answer: "Extract both dates from the applicable service agreement and record the source clause. Ask the contract owner to confirm them before scheduling a reminder.",
     change: "A signed amendment changes notice to May 15",
     revised: "Ask the owner to verify May 15 against the amendment. Leave July 1 as the renewal date unless the signed terms also change it.",

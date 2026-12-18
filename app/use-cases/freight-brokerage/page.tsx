@@ -135,6 +135,7 @@ export default function FreightBrokeragePage() {
                 team prepares by hand.
               </p>
               <GuideLink className="inline" href="/guides/unbilled-loads">Build an unbilled loads report</GuideLink>
+              <GuideLink className="inline" href="/tools/accessorial-revenue">Check unbilled accessorials</GuideLink>
             </article>
             <article>
               <h3>Can we also calculate broker commissions?</h3>

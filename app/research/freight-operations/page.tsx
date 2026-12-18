@@ -1,0 +1,65 @@
+import { ArrowUpRight, Download } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { GuideLink } from "@/app/guides/guide-link";
+import { ArticleByline, ArticleData, StructuredData } from "@/app/structured-data";
+import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { display, observations, download, studyPath as path } from "./analysis";
+import ui from "../../evidence/pages.module.css";
+
+export const metadata = pageMetadata(path);
+const title = "Freight dispatch and commission benchmarks";
+const fmt = (value: number) => value.toLocaleString("en-US");
+
+export default function FreightResearch() {
+  const url = SITE_URL + path;
+  return <Frame current="/case-studies">
+    <ArticleData path={path} product="/" alsoAbout="/margins" headline={title} sources={observations.map(item => item.source)}/>
+    <StructuredData graph={[{
+      "@type": "Dataset", "@id": url + "#observations", name: title, url,
+      description: publicPages[path].description, creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+      variableMeasured: observations.flatMap(item => item.measures.map(m => m[0])),
+      isBasedOn: observations.map(item => SITE_URL + item.source),
+      distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE_URL + download }],
+    }]}/>
+    <main id="main" className={ui.page}>
+      <article>
+        <header className="wrap directory-intro">
+          <p className="eyebrow">Endurance research · Freight brokerage</p>
+          <h1>{title}</h1>
+          <p className="lead">Order creation accounted for {display(observations[0].measures[0])} of recorded changes in one dispatch study. In a separate payroll analysis, Margins stopped {display(observations[1].measures[0])} duplicate loads per 10,000 priced.</p>
+          <ArticleByline path={path}/>
+          <nav className={ui.links} aria-label="Study sections">
+            <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
+            <a href={download} download><Download size={17}/>Download the data · CSV</a>
+          </nav>
+        </header>
+        {observations.map(item => <section key={item.anchor} id={item.anchor} className="wrap chapter ledger">
+          <div><p className="eyebrow">{item.product} · One operation</p>
+            <h2>{item.title}</h2><p className="source-line">{item.window}</p>
+          </div>
+          <div className="ledger-text">
+            <p>{item.method}</p>
+            <dl className={ui.stats}>{item.measures.map(metric =>
+              <div key={metric[0]}>
+                <dt>{metric[0]}<small>{metric[4] === "USD" && "≈ $"}{fmt(metric[1])} ÷ {fmt(metric[2])}{metric[3] !== 1 && " × " + fmt(metric[3])}</small></dt>
+                <dd>{display(metric)}</dd>
+              </div>)}</dl>
+            <p>{item.interpretation}</p>
+            <h3>Limits of the data</h3><p>{item.limit}</p>
+            <h3>Repeat the check</h3><p>{item.check}</p>
+            <a className={ui.source} href={item.source}>{item.sourceLabel}<ArrowUpRight size={17}/></a>
+          </div>
+        </section>)}
+        <section id="observations" className="wrap chapter ledger">
+          <div><h2>How to use these figures</h2></div>
+          <div className="ledger-text">
+            <p>These are new calculations from two Endurance case studies. Each study covers a single operation and a different observation window. Compare each result with your own records using the same definitions. Do not combine the samples or extrapolate to the freight industry.</p>
+            <p>The download contains aggregate figures and the five calculations. Multiply each numerator by its multiplier and divide by its denominator before rounding. The original commission exposure was approximate.</p>
+            <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
+          </div>
+        </section>
+      </article>
+      <section className="wrap contact"><h2>Compare a closed week.</h2><a className="btn" href="/book" data-workflow="Freight research">Book a walkthrough</a></section>
+    </main>
+  </Frame>;
+}

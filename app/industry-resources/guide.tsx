@@ -1,5 +1,8 @@
 import { ArrowLeft, ArrowUpRight, FileText, Plug, Plus } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
+import { referenceFor } from "@/app/evidence/references";
+import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
+import { Context } from "@/app/evidence/context";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { headline, hubPath, sections, topicPath, type Sector, type Topic, type Section, type TopicPath } from "@/lib/industry-pages";
 import { Scene } from "./scene";
@@ -17,7 +20,7 @@ function Scenario({ guide, sector }: { guide: RecordData; sector: Sector }) {
     <Scene sector={sector}/>
     <p>{guide.example}</p>
     <details data-scenario="">
-      <summary><span>Change the record<strong>{guide.change}</strong></span><Plus size={19} aria-hidden="true"/></summary>
+      <summary><span>Separate scenario<strong>{guide.change}</strong></span><Plus size={19} aria-hidden="true"/></summary>
       <p>{guide.revised}</p>
     </details>
     <a className="quiet" id="try-workflow" href="#try-workflow" aria-haspopup="dialog" data-app={guide.app}>
@@ -71,6 +74,8 @@ type Props = { sector: Sector; topic: Topic; section: Section; path: TopicPath }
 
 export function IndustryGuide({ sector, topic, section, path }: Props) {
   const guide = recordFor(topic);
+  const reference = referenceFor(topic.slug);
+  const tool = toolForPage[topicPath(sector, "workflows", topic)];
   const workflow = section === "workflows", comparison = section === "compare";
   const hub = hubPath(sector);
   const title = headline(section, topic);
@@ -84,7 +89,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
   ];
 
   return <Frame current="/use-cases">
-    <ArticleData path={path} headline={title} product="/" industry={{ name: sector.name, path: hub }} sources={sources.map(([, href]) => href)}/>
+    <ArticleData path={path} headline={title} product="/" industry={{ name: sector.name, path: hub }} sources={[reference.url, ...sources.map(([, href]) => href)]}/>
     <main id="main">
       <article className={styles.resources}>
         <header className={`wrap guide-intro ${styles.hero}`}>
@@ -115,6 +120,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
           </div>
           <div className="ledger-text">
             {workflow ? <>
+              <p><strong>Initial review</strong> · {guide.finding}</p>
               <p><strong>Records to check</strong> · {guide.demo.systems}</p>
               <ol className={styles.steps}>{guide.demo.steps.map((step, i) =>
                 <li key={step}><span aria-hidden="true">0{i+1}</span><p>{step}</p></li>)}</ol>
@@ -136,9 +142,11 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
         <section className="wrap chapter ledger" id="scope">
           <div><p className="eyebrow">Scope and evidence</p><h2>What to confirm</h2></div>
           <div className="ledger-text">
+            <Context source={reference}/>
             <p>{scopeFor(sector)}</p>
             <p>Brain OS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>
             <ul className={styles.links}>
+              {tool && <li><a href={toolPath(tool)}>{toolIndex[tool].title}<ArrowUpRight size={18}/></a></li>}
               {sections.filter(other => other !== section).map(other =>
                 <li key={other}><a href={topicPath(sector, other, topic)}>{headline(other, topic)}<ArrowUpRight size={18}/></a></li>)}
               {sources.map(([label, href]) => <li key={href}><a href={href}>{label}<ArrowUpRight size={18}/></a></li>)}

@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "rfq-response-planning": {
     app: "rfp",
+    finding: "Include two staff résumés alongside the three civic projects. A shorter page limit changes the layout without reducing those requirements.",
     answer: "Extract the required project types, staff credentials and page limit from the solicitation. Pair each requirement with approved material and reserve space for mandatory forms.",
     change: "The client cuts the limit to ten pages",
     revised: "Keep the three civic examples and two résumés. Rework the layout to ten pages and flag any required material that no longer fits.",
@@ -14,6 +15,7 @@ export const guides = {
   },
   "submittal-coordination": {
     app: "submittals",
+    finding: "The envelope consultant should review the mismatch at the roof transition. Send both A5.2 and the specific revision of submittal 07-14.",
     answer: "Identify both details, the issue dates and the consultant responsible for the affected scope. Draft a focused request and hold the architect’s response until the consultant replies.",
     change: "The consultant replies",
     revised: "Attach the reply to 07-14 and route the referenced detail to the architect. Leave issuance pending the architect’s review.",
@@ -25,6 +27,7 @@ export const guides = {
   },
   "design-scope-fees": {
     app: "scope",
+    finding: "The additional concept fee is $12,000 for 80 design hours. Preserve the original fee and attach the extension for approval.",
     answer: "List the additional roles, hours per person and approved rates for the phase. Multiply each role’s hours by its rate and keep the extension separate from the base proposal.",
     change: "Hours fall to 32 per designer",
     revised: "Two designers at 32 hours each add 64 hours. At $150 per hour the proposed addition is $9,600, pending principal approval.",
@@ -36,6 +39,7 @@ export const guides = {
   },
   "unbilled-design-work": {
     app: "unbilled",
+    finding: "The amount awaiting invoicing is $9,200. The 85% figure describes use of the phase fee and cannot tell the billing team which entries are outstanding.",
     answer: "Compare approved timesheets to billed entries for the same project phase. Show fee usage separately from unbilled value and send outstanding entries to the project manager.",
     change: "An invoice covers $3,000",
     revised: "After matching the invoice to the logged entries, $6,200 remains unbilled. Fee usage stays at 85% because recorded work has not changed.",
@@ -47,6 +51,7 @@ export const guides = {
   },
   "drawing-revision-review": {
     app: "drawing-review",
+    finding: "Coordinate the rating for door D14 before resubmission. Confirm that both documents refer to the same building and door.",
     answer: "Record the door mark, both source references and the open review comment. Send the conflict to the design lead without choosing a technical rating.",
     change: "A corrected sheet is uploaded",
     revised: "Compare D14 again against the current specification. Keep the comment open until the design lead verifies the coordinated documents.",

@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "matter-budget-tracking": {
     app: "matter-budget",
+    finding: "The supervising partner should review changes to the fee cap. Preserve the signed authorization and its effective date with the revised budget.",
     answer: "Compare recorded fees with the latest authorized cap for the same matter and phase. Show pending entries separately and route a threshold flag to the supervising partner.",
     change: "A signed budget increase arrives",
     revised: "Verify the effective date, then rerun the ratio against the amended cap. Keep the previous calculation available for the partner’s review.",
@@ -15,6 +16,7 @@ export const guides = {
   },
   "billing-lockup-review": {
     app: "time-lockup",
+    finding: "The combined lockup is 78 days. The 32 days before invoicing and the 46 days awaiting collection call for different follow-ups.",
     answer: "Show work awaiting an invoice separately from invoices awaiting payment. Tie both periods to the same cutoff and give billing staff a list of the oldest unresolved entries.",
     change: "Payment posts after the cutoff",
     revised: "Keep the closed report intact. In the current review, match the receipt and remove the settled invoice from the follow-up list.",
@@ -27,6 +29,7 @@ export const guides = {
   },
   "rate-realization-review": {
     app: "rate-review",
+    finding: "The realization rate is 90%. Reconcile the $1,000 difference to agreed rates and discretionary adjustments before drawing conclusions.",
     answer: "Compare billed value with the firm’s reference value for the same time entries. Separate agreed rates, discretionary discounts and corrections so the billing lead can explain each difference.",
     change: "The discount was agreed in advance",
     revised: "Link the approved rate terms and move the difference out of the discretionary category. Keep the original billed value unchanged.",
@@ -39,6 +42,7 @@ export const guides = {
   },
   "matter-margin-review": {
     app: "case-profit",
+    finding: "The billing team verifies the time transfer between phases. The same cost should appear only once in the matter total.",
     answer: "Trace recorded revenue and assigned staffing costs to the same matter, phase and reporting period. Mark missing or reallocated time before presenting the variance to a partner.",
     change: "Time was assigned to the wrong phase",
     revised: "Ask the billing team to verify the transfer. Refresh the phase breakdown after the correction and reconcile it to the unchanged matter total.",
@@ -51,6 +55,7 @@ export const guides = {
   },
   "exhibit-collection": {
     app: "document-readiness",
+    finding: "Use the approved exhibit checklist for this matter. A second copy of an existing document cannot fill the missing slot.",
     answer: "Compare the approved exhibit checklist with the documents received for that matter. Record missing identifiers and version conflicts for staff review before circulating a packet.",
     change: "The last exhibit is uploaded",
     revised: "Confirm the matter number and version, then mark collection complete for staff review. File presence alone cannot establish legal sufficiency.",

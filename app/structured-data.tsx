@@ -84,10 +84,11 @@ export function productPage(path: PublicPath, product: Product) {
   };
 }
 
-export function ArticleData({ path, headline, product, sources, industry }: {
+export function ArticleData({ path, headline, product, sources, industry, alsoAbout }: {
   path: ArticlePath;
   headline: string;
   product: Product;
+  alsoAbout?: Product;
   sources?: string[];
   industry?: { name: string; path: PublicPath };
 }) {
@@ -95,22 +96,23 @@ export function ArticleData({ path, headline, product, sources, industry }: {
   const section = path.split("/")[1];
   const labels: Record<string, string> = {
     guides: "Freight guides", workflows: "Freight workflows", integrations: "Integrations", compare: "Comparisons",
+    tools: "Calculators", research: "Case studies",
   };
   const article = {
     "@type": "Article", "@id": url + "#article", url, headline,
     description: publicPages[path].description, author: { ...publisher, url: SITE_URL + "/about" }, publisher,
     datePublished: published[path],
     ...(published[path] ? { dateModified: editorialUpdate } : { dateCreated: editorialUpdate }),
-    mainEntityOfPage: url, about: brands[product],
+    mainEntityOfPage: url, about: alsoAbout ? [brands[product], brands[alsoAbout]] : brands[product],
     image: SITE_URL + shareImage(path).url,
-    citation: sources?.map(source => SITE_URL + source),
+    citation: sources?.map(source => source.startsWith("https://") ? source : SITE_URL + source),
   };
   const graph: object[] = [article];
   if (industry || labels[section]) {
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: industry ? "Use cases" : labels[section], item: SITE_URL + "/" + section },
+        { "@type": "ListItem", position: 1, name: industry ? "Use cases" : labels[section], item: SITE_URL + "/" + (section === "research" ? "case-studies" : section) },
         ...(industry ? [{ "@type": "ListItem", position: 2, name: industry.name, item: SITE_URL + industry.path }] : []),
         { "@type": "ListItem", position: industry ? 3 : 2, name: headline, item: url },
       ],

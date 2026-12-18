@@ -1,0 +1,380 @@
+import type { Topic } from "@/lib/industry-pages";
+import type { Detail } from "@/lib/buyer-pages";
+import type { publicPages } from "@/lib/seo";
+
+// External publications explain record types and methods. Deployment claims
+// come solely from the linked Endurance studies and technical guide.
+export const references = {
+  wip: {
+    label: "CMAA · Work in progress schedules",
+    url: "https://www.cmaanet.org/sites/default/files/resource/WIP%20Schedules.pdf",
+    note: "This construction accounting guide explains how a WIP schedule exposes underbilling and overbilling. Check the estimate and billing cutoff together before treating a gap as billable work.",
+  },
+  chg: {
+    label: "AIA Contract Documents · G701 change order",
+    url: "https://help.aiacontracts.com/hc/en-us/articles/1500009384382-Summary-G701-2017-Change-Order",
+    note: "G701 records changes to scope, contract sum and time. Check which change was executed before looking for its value on a payment application.",
+  },
+  aia: {
+    label: "AIA Contract Documents · G702 payment application",
+    url: "https://help.aiacontracts.com/hc/en-us/articles/1500009308242-instructions-g702-1992-application-and-certificate-for-payment",
+    note: "The G702 instructions separate work completed and stored, retainage and prior certificates. Reconcile certificates to the payment ledger because amounts certified and paid can differ.",
+  },
+  amend: {
+    label: "AIA Contract Documents · A701 instructions to bidders",
+    url: "https://help.aiacontracts.com/hc/en-us/articles/1500010280261-summary-a701-2018-instructions-to-bidders",
+    note: "A701 covers how bidders receive addenda. Compare the issue log with the precise document set the estimator used for the takeoff.",
+  },
+  rfi: {
+    label: "AIA Contract Documents · G716 information request",
+    url: "https://help.aiacontracts.com/hc/en-us/articles/1500009444782-summary-g716-2004-request-for-information-rfi",
+    note: "G716 provides a way to seek clarification of plans or materials. Record the exact ambiguity and keep the designer’s reply with the relevant issue set.",
+  },
+  match: {
+    label: "Microsoft Learn · Three-way invoice matching",
+    url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching",
+    note: "Microsoft distinguishes the order price check from the receipt quantity check. A quantity discrepancy alone cannot establish the final payable amount.",
+  },
+  plan: {
+    label: "Microsoft Learn · Master planning",
+    url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-planning-home-page",
+    note: "Master planning balances material needs and supply. For a specific run, check whether the supply is actually available by its start date.",
+  },
+  cost: {
+    label: "Microsoft Learn · Production variances",
+    url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/common-sources-of-production-variances",
+    note: "The guide distinguishes differences in production quantities and prices. Separate those causes before assigning a job overrun to extra material use.",
+  },
+  lot: {
+    label: "Microsoft Learn · Item and raw material tracing",
+    url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/trace-items-raw-materials-inventory-production-sales",
+    note: "The trace uses identifiers such as a batch or serial number. Preserve the material issue reference so a reviewer can reconstruct which jobs drew from a lot.",
+  },
+  ledger: {
+    label: "Microsoft Learn · Sales order entry",
+    url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/tasks/create-sales-orders",
+    note: "The sales order instructions include delivery address selection. Keep the destination supplied by the buyer alongside the account address when they differ.",
+  },
+  vendor: {
+    label: "Microsoft Learn · Duplicate detection rules",
+    url: "https://learn.microsoft.com/en-us/power-platform/admin/detect-duplicate-data",
+    note: "The rule examples show how records can be compared before merging. In a deal register, check whether two submissions cover the same offering or separate sale processes.",
+  },
+  re2: {
+    label: "OCC · Commercial real estate lending handbook",
+    url: "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/commercial-real-estate-lending/pub-ch-commercial-real-estate.pdf",
+    note: "The handbook describes review of rent rolls, leases and property operations. Use it to identify supporting records and check the date covered by each one.",
+  },
+  budget: {
+    label: "Microsoft Learn · Trial balance and budget",
+    url: "https://learn.microsoft.com/en-us/dynamics365/business-central/reports/report-9",
+    note: "The report compares ledger figures with budget amounts. Keep the approved period and account selection visible so a reviewer can reproduce the comparison.",
+  },
+  war: {
+    label: "General Motors · Warranty administration bulletin, 2020",
+    url: "https://static.nhtsa.gov/odi/tsbs/2020/MC-10186105-9999.pdf",
+    note: "This manufacturer example discusses technician comments and repair records. Confirm the applicable warranty program and current documentation rules for each claim.",
+  },
+  parts: {
+    label: "Microsoft Learn · Special orders",
+    url: "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-special-orders",
+    note: "The documented process links a customer order to a purchase order. In a parts department, follow that link to identify the repair waiting for the part.",
+  },
+  recon: {
+    label: "California Bureau of Automotive Repair · Write It Right",
+    url: "https://bar.ca.gov/wir",
+    note: "California’s guide distinguishes the repair estimate from authorization. Use the distinction to track waiting time and consult the rules applicable to your shop.",
+  },
+  vin: {
+    label: "NHTSA · VIN decoder",
+    url: "https://www.nhtsa.gov/vin-decoder",
+    note: "The decoder provides vehicle attributes for a VIN. Verify the model and trim before comparing sales across stores. The sales figures must come from dealer records.",
+  },
+  loane: {
+    label: "Capital One · Auto financing documentation",
+    url: "https://www.capitalone.com/cars/learn/getting-a-good-deal/auto-financing-5-essentials-you-need-when-applying-for-a-car-loan/1029",
+    note: "The lender describes documents it may request during financing. Use the latest request for the actual deal to determine which items remain outstanding.",
+  },
+  aia330: {
+    label: "U.S. General Services Administration · Standard Form 330",
+    url: "https://www.gsa.gov/reference/forms/architectengineer-qualifications",
+    note: "The federal qualifications form illustrates how résumés and project examples can be organized. The buyer’s own solicitation sets the page limit and required counts.",
+  },
+  sub: {
+    label: "AIA Contract Documents · G712 drawing and sample record",
+    url: "https://help.aiacontracts.com/hc/en-us/articles/1500009448001-Summary-G712-1972-Shop-Drawing-and-Sample-Record",
+    note: "This log tracks shop drawings and samples through review. Keep revisions separate so an earlier response cannot silently close a newer submission.",
+  },
+  fee: {
+    label: "AIA Contract Documents · Working with an architect",
+    url: "https://learn.aiacontracts.com/articles/6479328-construction-basics-for-owners-working-with-an-architect/",
+    note: "The guide describes hourly compensation as one fee arrangement. Use the applicable agreement to choose the rate for each role and phase.",
+  },
+  pay: {
+    label: "Microsoft Learn · Project invoicing",
+    url: "https://learn.microsoft.com/en-us/dynamics365/project-operations/invoicing/post-project-invoices",
+    note: "The billing process includes review of unbilled sales transactions. Match time entries to the corresponding invoice lines before treating them as open work.",
+  },
+  field: {
+    label: "Microsoft Learn · Work order inspections",
+    url: "https://learn.microsoft.com/en-us/dynamics365/field-service/inspections",
+    note: "This guide explains how an inspection relates to a work order. The site’s approved checklist determines which evidence must accompany each item.",
+  },
+  fstep: {
+    label: "Microsoft Learn · Field Service overview",
+    url: "https://learn.microsoft.com/en-us/dynamics365/field-service/overview",
+    note: "The work order ties service activity to products and services used in the field. Keep each ticket linked to one visit when checking billable items.",
+  },
+  meter: {
+    label: "Microsoft Learn · Maintenance plans",
+    url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/asset-management/preventive-and-reactive-maintenance/maintenance-plans",
+    note: "The documentation distinguishes counter-based schedules from calendar rules. Use an identified meter reading and its timestamp to interpret a service reminder.",
+  },
+  docs: {
+    label: "Autodesk Docs · Approval workflows",
+    url: "https://help.autodesk.com/cloudhelp/ENU/Docs-Reviews/files/getting-started-reviews/Reviews_Create_Edit.html",
+    note: "Autodesk documents review steps and approvers for controlled files. Confirm the issue and approval status separately before using a revision.",
+  },
+  case: {
+    label: "Microsoft Learn · Merging duplicate cases",
+    url: "https://learn.microsoft.com/en-us/dynamics365/developer/reference/mcp-tools/merge_cases",
+    note: "The merge operation distinguishes the surviving case from the duplicate. Verify the affected site before grouping reports and retain the original references.",
+  },
+  renew: {
+    label: "Microsoft Learn · Recurring work orders",
+    url: "https://learn.microsoft.com/en-us/dynamics365/field-service/create-work-order-from-agreement",
+    note: "A service agreement can generate a series of work orders. Distinguish scheduled work from completed visits and confirm dates against the signed agreement.",
+  },
+  safety: {
+    label: "UK Health and Safety Executive · Shift handover",
+    url: "https://www.hse.gov.uk/Humanfactors/topics/shift-handover.htm",
+    note: "The guidance describes communication between outgoing and incoming teams. Keep appointment changes and the receiving owner visible in the handoff.",
+  },
+  golfw: {
+    label: "Club Caddie · Tee sheet operations",
+    url: "https://support.clubcaddie.com/tee-sheet-overview",
+    note: "The tee sheet guide covers moving bookings and handling cancellations. Recheck the slot at the moment of an offer or crew schedule change.",
+  },
+  golfr: {
+    label: "Club Caddie · Issuing a rain check",
+    url: "https://support.clubcaddie.com/tee-sheet-issuing-a-rain-check",
+    note: "This example shows where an issued credit enters the booking process. The club sets eligibility and staff should check for earlier credits.",
+  },
+  out: {
+    label: "Square · Invoice deposits and payment schedules",
+    url: "https://squareup.com/help/us/en/article/6581-request-deposits-with-square-invoices",
+    note: "Square describes applying deposits to invoices. Reconcile each receipt to its event before calculating the remaining balance.",
+  },
+  cart: {
+    label: "Club Caddie · Class rate management",
+    url: "https://support.clubcaddie.com/settings-class-rate-management",
+    note: "Class rates provide a reference for member pricing. Check the individual agreement and rental tickets to establish which carts are included.",
+  },
+  wealth: {
+    label: "FINRA · Reviewing brokerage statements",
+    url: "https://syndication.finra.org/content/it-pays-pay-attention-your-brokerage-account-statements",
+    note: "FINRA explains how to review accounts and activity for a statement period. Use the date the balances cover when checking freshness.",
+  },
+  adviser: {
+    label: "SEC staff · Advisory fee and expense observations",
+    url: "https://www.sec.gov/files/ocie-risk-alert-advisory-fee-expense-compliance.pdf",
+    note: "SEC staff describe issues found in fee billing. Reconcile the calculation to the applicable agreement and exclusions. The dollar threshold here is fictional.",
+  },
+  manager: {
+    label: "CFA Institute · Investment manager selection",
+    url: "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/investment-manager-selection",
+    note: "The reading describes manager due diligence and performance evaluation. Match commentary to the appropriate period before treating it as evidence for a reported figure.",
+  },
+  ilpa: {
+    label: "ILPA · Capital call and distribution template",
+    url: "https://ilpa.org/industry-guidance/templates-standards-model-documents/ilpa-templates-hub/ilpa-capital-call-distribution-template/",
+    note: "The template standardizes the information supplied in a notice. Track the current notice version when assembling a list of upcoming calls.",
+  },
+  drift: {
+    label: "Investor.gov · Rebalancing",
+    url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing",
+    note: "The definition explains the relationship between an allocation and its target mix. The sample percentage is a review setting and provides no instruction to trade.",
+  },
+  food: {
+    label: "Restaurant365 · Actual versus theoretical analysis",
+    url: "https://docs.restaurant365.com/docs/actual-vs-theoretical-analysis",
+    note: "The report compares recorded usage with expected usage. Review changes in cost and quantity separately before attributing the difference to portions.",
+  },
+  labor: {
+    label: "Restaurant365 · Weekly sales and labor",
+    url: "https://docs.restaurant365.com/docs/advanced-weekly-sales-and-labor-report",
+    note: "The report brings labor and sales measures together. Align both sides of a ratio to the same service window before interpreting the result.",
+  },
+  menu: {
+    label: "Restaurant365 · Menu engineering",
+    url: "https://docs.restaurant365.com/docs/r365-intelligence-menu-engineering-dashboard-master",
+    note: "The report links sales from the point of sale with menu recipes. Check size and recipe version before comparing contribution across items.",
+  },
+  settle: {
+    label: "DoorDash · Merchant payouts and statements",
+    url: "https://merchants.doordash.com/en-us/learning-center/payout-and-monthly-statement",
+    note: "The payout report includes sales, fees, adjustments and net payments. Match each adjustment to the right order before escalating a difference.",
+  },
+  units: {
+    label: "Restaurant365 · Profit and loss report",
+    url: "https://docs.restaurant365.com/docs/profit-and-loss",
+    note: "The report offers location and period comparisons. Align fiscal calendars and identify the statement version behind each figure.",
+  },
+  clio: {
+    label: "Clio · Matter setup and budgets",
+    url: "https://help.clio.com/hc/en-us/articles/9285959663131-Create-Matters",
+    note: "Clio describes matter budgets and notifications. A review threshold can prompt staff to check terms. It provides no authority to increase a fee cap.",
+  },
+  lock: {
+    label: "Clio · Law firm performance measures",
+    url: "https://www.clio.com/resources/legal-trends/benchmarks/",
+    note: "Clio distinguishes realization, collection and lockup. Check the definition and denominator before comparing billing performance across teams.",
+  },
+  prof: {
+    label: "Clio · Matter productivity by user",
+    url: "https://help.clio.com/hc/en-us/articles/14351524759707-Clio-Manage-Productivity-Reports",
+    note: "The productivity report separates categories of time by person and matter. A margin calculation also needs the firm’s approved costs for the same period.",
+  },
+  exhib: {
+    label: "Clio · Document review",
+    url: "https://help.clio.com/hc/en-us/articles/55223630859419-Preview-and-Review-Documents",
+    note: "The document preview allows reviewers to inspect the underlying file. Compare its matter and version with the approved checklist before marking an exhibit received.",
+  },
+  freight: {
+    label: "FMCSA · Driver detention research",
+    url: "https://www.fmcsa.dot.gov/research-and-analysis/research/effects-detention-times-commercial-motor-vehicle-driver-fatigue",
+    note: "The research describes the time drivers spend at facilities. A broker still needs the applicable free time, rate and supporting timestamps for a specific claim.",
+  },
+  lading: {
+    label: "49 CFR § 373.103 · Freight or expense bills",
+    url: "https://www.law.cornell.edu/cfr/text/49/373.103",
+    note: "This provision describes freight bill details for covered carriers. Use the itemized charge record alongside the applicable agreement and supporting documentation.",
+  },
+  ladingb: {
+    label: "49 CFR § 373.101 · Bills of lading",
+    url: "https://www.law.cornell.edu/cfr/text/49/373.101",
+    note: "The provision describes shipment identifiers on bills of lading for covered carriers. A customer may separately require signed evidence of delivery.",
+  },
+  brok: {
+    label: "49 CFR § 371.3 · Brokerage records",
+    url: "https://www.law.cornell.edu/cfr/text/49/371.3",
+    note: "The rule lists transaction information for brokers, including compensation and freight charges. Commission terms and each employee’s share come from the separate pay agreement.",
+  },
+  teams: {
+    label: "Microsoft Learn · Teams app permissions",
+    url: "https://learn.microsoft.com/en-us/microsoftteams/app-permissions",
+    note: "Microsoft describes app permissions and consent. Confirm the scope of each Teams app and account before testing responses in different conversations.",
+  },
+  mail: {
+    label: "Microsoft Learn · Graph permission reference",
+    url: "https://learn.microsoft.com/en-us/graph/permissions-reference",
+    note: "The reference distinguishes mail-reading permissions from sending permissions. Confirm the granted mailbox scope with the administrator.",
+  },
+  tm: {
+    label: "McLeod Software · PowerBroker integrations",
+    url: "https://www.mcleodsoftware.com/powerbroker-integrations-logistics-brokerage-3pl/",
+    note: "McLeod describes its integration options. The Endurance study separately records the actions tested by the reference brokerage.",
+  },
+  truck: {
+    label: "Truckstop · Broker load board",
+    url: "https://truckstop.com/product/load-board/broker/",
+    note: "Truckstop describes posting loads and looking for capacity. Check which user account owns each posting before requesting a change.",
+  },
+  hw: {
+    label: "Highway · Connect",
+    url: "https://highway.com/products/connect",
+    note: "Highway describes carrier sourcing and vetting. The Endurance study explains the narrower lookup performed in one brokerage’s workflow.",
+  },
+  rules: {
+    label: "Microsoft Learn · Triggers and actions",
+    url: "https://learn.microsoft.com/en-us/power-automate/work-with-triggers-actions",
+    note: "The guide describes the role of a trigger and the actions it starts. Test a routine path and an exception separately before choosing a tool.",
+  },
+  nist: {
+    label: "NIST · AI Risk Management Framework 1.0",
+    url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    note: "NIST organizes AI risk work around governance, context, measurement and management. For a pilot, assign owners and define the failure cases they will test.",
+  },
+} as const;
+
+type GuidePath = Extract<keyof typeof publicPages, `/guides/${string}`>;
+type Key = Topic["slug"] | GuidePath | Detail;
+const byTopic: Record<Key, keyof typeof references> = {
+  "wip-schedules": "wip",
+  "change-order-billing": "chg",
+  "pay-applications": "aia",
+  "bid-addenda": "amend",
+  "drawing-conflicts-and-rfis": "rfi",
+  "supplier-invoice-matching": "match",
+  "production-shortages": "plan",
+  "job-cost-variance": "cost",
+  "quality-hold-tracing": "lot",
+  "customer-order-entry": "ledger",
+  "broker-deal-intake": "vendor",
+  "property-diligence": "re2",
+  "property-budget-variance": "budget",
+  "lease-rollover-tracking": "re2",
+  "capital-draw-review": "aia",
+  "warranty-claim-follow-up": "war",
+  "special-parts-arrivals": "parts",
+  "reconditioning-delays": "recon",
+  "aged-inventory-transfers": "vin",
+  "deal-funding-follow-up": "loane",
+  "rfq-response-planning": "aia330",
+  "submittal-coordination": "sub",
+  "design-scope-fees": "fee",
+  "unbilled-design-work": "pay",
+  "drawing-revision-review": "docs",
+  "inspection-closeout": "field",
+  "field-ticket-billing": "fstep",
+  "maintenance-meter-records": "meter",
+  "backcharge-records": "fstep",
+  "outage-documentation": "docs",
+  "work-order-triage": "case",
+  "vendor-visit-verification": "fstep",
+  "preventive-maintenance-reports": "field",
+  "shift-handoff": "safety",
+  "service-agreement-reminders": "renew",
+  "tee-time-cancellations": "golfw",
+  "golf-outing-billing": "out",
+  "member-cart-charges": "cart",
+  "rain-check-review": "golfr",
+  "grounds-crew-handoff": "golfw",
+  "household-statement-freshness": "wealth",
+  "advisory-fee-exceptions": "adviser",
+  "manager-report-review": "manager",
+  "capital-call-records": "ilpa",
+  "allocation-drift-records": "drift",
+  "food-cost-variance": "food",
+  "daypart-labor-review": "labor",
+  "menu-item-margins": "menu",
+  "delivery-payout-checks": "settle",
+  "restaurant-unit-review": "units",
+  "matter-budget-tracking": "clio",
+  "billing-lockup-review": "lock",
+  "rate-realization-review": "lock",
+  "matter-margin-review": "prof",
+  "exhibit-collection": "exhib",
+  "/workflows/carrier-invoice-audit": "lading",
+  "/workflows/detention-recovery": "freight",
+  "/workflows/proof-of-delivery": "ladingb",
+  "/workflows/rate-confirmation": "brok",
+  "/workflows/commission-reconciliation": "brok",
+  "/integrations/mcleod": "tm",
+  "/integrations/microsoft-teams": "teams",
+  "/integrations/truckstop": "truck",
+  "/integrations/highway": "hw",
+  "/integrations/microsoft-365": "mail",
+  "/compare/brain-os-vs-workflow-automation": "rules",
+  "/compare/brain-os-vs-in-house": "nist",
+  "/compare/brain-os-vs-ai-assistants": "nist",
+  "/compare/margins-vs-spreadsheets": "brok",
+  "/compare/margins-vs-tms": "brok",
+  "/guides/mcleod-order-entry": "tm",
+  "/guides/unbilled-loads": "lading",
+  "/guides/freight-commission-audit": "brok",
+};
+
+export function referenceFor(key: Key) {
+  return references[byTopic[key]];
+}

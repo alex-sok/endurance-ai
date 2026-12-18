@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "broker-deal-intake": {
     app: "re-deal-screen-underwrite-ic",
+    finding: "The inbox contains twelve separate deals. A new document for an existing offering can change its screening status without increasing the deal count.",
     answer: "Group submissions by property and offering, keep the newest package with its source and separate incomplete files from those reviewed against the team’s mandate.",
     change: "One held package is completed",
     revised: "Return the twelfth deal to the acquisitions lead for screening. Seven still meet the sample criteria until the new material is reviewed.",
@@ -14,6 +15,7 @@ export const guides = {
   },
   "property-diligence": {
     app: "re-diligence",
+    finding: "Ask for the concessions ledger separately from the rent roll. The rent roll alone leaves questions about property concessions, assessments and capital work unresolved.",
     answer: "Compare the deal checklist with the actual property, period and contents of each upload. Assign missing or outdated items to their workstream owners.",
     change: "The concessions ledger arrives",
     revised: "After the owner checks the period, leave two requests open for Cedar Row. The latest assessment and capital expenditure history still need evidence.",
@@ -25,6 +27,7 @@ export const guides = {
   },
   "property-budget-variance": {
     app: "re-budget-variance",
+    finding: "The catch-up expense is insurance. It explains $15,000 of the $24,000 shortfall only if the ledger supports the manager’s explanation.",
     answer: "Reconcile actual net operating income to the approved budget. Separate documented catch-up entries and flag the residual for a property manager’s explanation.",
     change: "Only $10,000 is substantiated",
     revised: "A $24,000 gap less $10,000 supported by the insurance entry leaves $14,000 to investigate. Request the remaining backup.",
@@ -36,6 +39,7 @@ export const guides = {
   },
   "lease-rollover-tracking": {
     app: "re-lease-rollover",
+    finding: "The tenant occupies 30,000 square feet at Paloma. Its share of leased area and the rent potentially at risk measure different things.",
     answer: "Match active suites to signed lease dates and the current rent roll. Show each suite’s share of leased area and keep downtime estimates separate from recorded rent.",
     change: "The tenant signs an extension",
     revised: "Verify the amendment and move the reminder to the revised expiry. Keep the earlier date in the history and label the old downtime estimate as superseded.",
@@ -47,6 +51,7 @@ export const guides = {
   },
   "capital-draw-review": {
     app: "re-capex-draws",
+    finding: "Certified work of $300,000 less $30,000 retention and $210,000 already paid supports a $60,000 draw. Verify transfers made since the last certificate.",
     answer: "Multiply the approved budget by certified progress, apply the agreed retention and subtract payments already recorded for that project. Send discrepancies to the project lead.",
     change: "An additional $20,000 was paid",
     revised: "The same $270,000 net certified value less $230,000 already paid leaves $40,000 for review. Check the payment date before adjusting the request.",

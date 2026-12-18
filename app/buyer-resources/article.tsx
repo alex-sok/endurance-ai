@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
+import { referenceFor } from "@/app/evidence/references";
+import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
+import { GuideLink } from "@/app/guides/guide-link";
+import { Context } from "@/app/evidence/context";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import type { Detail, Directory } from "@/lib/buyer-pages";
 import { pageMetadata } from "@/lib/seo";
@@ -54,6 +58,8 @@ function ComparisonTable({ entry, product }: { entry: Comparison; product: strin
 export async function ResourceArticle({ group, page }: { group: Directory; page: PageProps }) {
   const path = await findPath(group, page);
   const entry = resources[path];
+  const reference = referenceFor(path);
+  const tool = toolForPage[path];
   const margins = path.includes("/margins-") || path.endsWith("/commission-reconciliation");
   const product = margins ? "Margins" : "Brain OS";
   const technical = entry.kind === "integration";
@@ -64,7 +70,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   const label = directories[group].label;
   return <Frame current={path}>
     <ArticleData path={path} product={margins ? "/margins" : "/"} headline={entry.headline}
-      sources={[...new Set(sources.map(([, href]) => href))]}/>
+      sources={[reference.url, ...new Set(sources.map(([, href]) => href))]}/>
     <main id="main">
       <article className={styles.resources}>
         <header className={`wrap guide-intro ${styles.hero}`}>
@@ -104,8 +110,11 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
           <div><h2>{entry.decision[0]}</h2></div>
           <div className="ledger-text">
             <p>{entry.decision[1]}</p>
+            <Context source={reference}/>
             {technical && <p className={styles.scope}>These capabilities describe one September 2026 deployment. Confirm access, permissions and availability for your own systems.</p>}
             <ul className={styles.links}>
+              {tool && <li><a href={toolPath(tool)}>{toolIndex[tool].title}<ArrowUpRight size={18}/></a></li>}
+              <li><GuideLink href="/research/freight-operations">Freight research and calculations<ArrowUpRight size={18}/></GuideLink></li>
               {entry.sources.map(([text, href]) => <li key={href}><a href={href}>{text}<ArrowUpRight size={18} aria-hidden="true"/></a></li>)}
             </ul>
           </div>

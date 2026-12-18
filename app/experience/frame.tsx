@@ -83,6 +83,9 @@ export function Frame({ current, children }: { current: string; children: ReactN
             <GuideLink href="/guides">Freight guides</GuideLink>
             <a href="/workflows">Freight workflows</a><a href="/integrations">Integrations</a>
             <a href="/compare">Compare options</a>
+            <a href="/tools">Calculators and worksheets</a>
+            <a href="/research/freight-operations">Freight research</a>
+            <a href="/trust">Buyer trust center</a>
             <details className="industry-links">
               <summary>Industry guides</summary>
               <a href="/use-cases/freight-brokerage">Freight brokerage</a>

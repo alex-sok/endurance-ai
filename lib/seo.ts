@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
+import { toolPages } from "./operations-tools.ts";
 import { industryPages } from "./industry-pages.ts";
 
 export const SITE_URL = "https://endurancelabs.ai";
@@ -134,6 +135,20 @@ export const publicPages = {
   },
   ...buyerPages,
   ...industryPages,
+  "/research/freight-operations": {
+    title: "Freight dispatch and commission benchmarks | Endurance",
+    description: "Reproduce five calculations from a dispatch log and 20 closed commission runs. Check denominators, observation windows, limitations and aggregate data.",
+    type: "article",
+  },
+  "/trust": {
+    title: "Buyer trust center | Brain OS and Margins | Endurance",
+    description: "Review Endurance access controls, approvals, data handling questions and implementation evidence. Prepare a pilot and download a buyer checklist.",
+  },
+  "/tools": {
+    title: "Free operations calculators and Excel worksheets | Endurance",
+    description: "Reconcile freight charges, construction WIP, supplier receipts, capital draws and warranty payments in your browser or use the free Excel worksheets.",
+  },
+  ...toolPages,
 } satisfies Record<string, Page>;
 
 export function shareImage(path: keyof typeof publicPages) {

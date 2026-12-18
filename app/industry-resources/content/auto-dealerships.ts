@@ -3,6 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "warranty-claim-follow-up": {
     app: "ad-warranty",
+    finding: "Obtain a written technician narrative for claim 274. The $80 shortfall belongs to another claim and needs its own follow-up.",
     answer: "Check each repair order against the claim record. Route missing technician notes to service and reconcile the requested amount to remittance on each paid claim.",
     change: "The narrative arrives for 274",
     revised: "Attach the notes to claim 274 for resubmission review. The separate $80 difference still belongs on the payment follow-up list.",
@@ -14,6 +15,7 @@ export const guides = {
   },
   "special-parts-arrivals": {
     app: "ad-parts",
+    finding: "The backordered parts are two mirrors. Confirm which vehicle lacks an appointment before calling either customer.",
     answer: "Match received parts to open repair lines and check the appointment book. Ask service to arrange a visit only after the parts lead verifies the match.",
     change: "A return visit is booked",
     revised: "Both customers now have appointments. Link the new booking to its repair line and remove the duplicate outreach task.",
@@ -25,6 +27,7 @@ export const guides = {
   },
   "reconditioning-delays": {
     app: "ad-reconditioning",
+    finding: "The $420 paint estimate needs the used car manager’s decision. Time waiting for approval belongs in a separate category from repair time.",
     answer: "Find the oldest unresolved service step for each stock number. Distinguish time waiting for authorization from time in the shop before contacting the next owner.",
     change: "The estimate is approved",
     revised: "Close the approval follow-up for U182 and ask service for a scheduled start. The paint work remains open until completion is recorded.",
@@ -36,6 +39,7 @@ export const guides = {
   },
   "aged-inventory-transfers": {
     app: "ad-aged-inventory",
+    finding: "The sedan spent 97 days on this lot. The receiving store’s shorter average is meaningful only for comparable vehicles and completed retail sales.",
     answer: "Compare time on the lot with recent sales of a comparable model at another location. Present the transport quote and the limits of the comparison to both managers.",
     change: "The comparison includes a different trim",
     revised: "Separate the trim levels and request enough comparable sales. Hold the suggestion until the receiving store can verify demand.",
@@ -47,6 +51,7 @@ export const guides = {
   },
   "deal-funding-follow-up": {
     app: "ad-funding",
+    finding: "The lender needs proof of residence for deal 518. Record when finance sent it and check funding separately.",
     answer: "Compare the lender’s latest request with the deal jacket and posting status. Give finance staff the outstanding item and preserve the distinction between a submitted file and received funds.",
     change: "Proof of residence was sent",
     revised: "Record submission against deal 518. Keep funding open until the lender updates its status and accounting matches the receipt.",
