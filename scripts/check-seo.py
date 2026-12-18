@@ -36,6 +36,7 @@ class Document(HTMLParser):
         self.footer_guides = []
         self.pilot_links = []
         self.calculator_links = []
+        self.main_options, self.main_sections = [], []
         self.demos, self.walkthroughs = set(), set()
         self.booking_links, self.form_methods, self.required = [], [], set()
         self.sections = []
@@ -64,6 +65,10 @@ class Document(HTMLParser):
             self.exclude_copy += 1
         if tag == "time" and "main" in self.sections and "datetime" in attrs:
             self.dates.append(attrs["datetime"])
+        if tag == "option" and "main" in self.sections:
+            self.main_options.append(attrs.get("value"))
+        if tag == "section" and "main" in self.sections and "id" in attrs:
+            self.main_sections.append(attrs["id"])
         if tag == "a" and attrs.get("href"):
             self.links.add(attrs["href"])
             if "footer" in self.sections and attrs["href"].startswith("/use-cases/"):
@@ -374,8 +379,14 @@ def check_evidence(pages):
         path, = [p for p in pages if p.endswith("/workflows/" + topic)]
         assert "practical-check" in pages[path].ids and phrase in copy[path], (path, phrase)
     directory = pages["/compatibility"]
+    # Keep the original freight bookmark while matching the Use cases order.
+    anchors = ["freight", *featured[1:]]
+    assert directory.main_options == ["", *anchors], "Compatibility filter order"
+    assert directory.main_sections == [*anchors, "requirements"] and "scope" in directory.ids, "Compatibility sections"
     plans = {p for p in industry_articles if "/integrations/" in p}
-    assert len(plans) == 55 and plans <= directory.section_links["main"]
+    featured_plans = {p for p in plans if p.split("/")[2] in featured}
+    assert len(plans) == 55 and len(featured_plans) == 5 * (len(featured) - 1)
+    assert plans & main["/compatibility"] == featured_plans, "Featured integration plans"
     cases, failures, responses = set(), set(), set()
     for path in plans:
         matched = re.search(r"What if a user lacks permission\? (.+?) Fail the test if this happens (.+?) Expected response (.+?) Keep writes disabled", copy[path])
@@ -384,8 +395,16 @@ def check_evidence(pages):
             assert part not in unique and len(part) >= 40, (path, part)
             unique.add(part)
     collection, = (obj for obj in directory.schema if obj["@type"] == "CollectionPage")
-    systems = collection["mainEntity"]["itemListElement"]
+    groups = collection["mainEntity"]["itemListElement"]
+    assert [(group["position"], group["url"]) for group in groups] == [
+        (i, origin + "/compatibility#" + anchor) for i, anchor in enumerate(anchors, 1)
+    ], "Compatibility industry list"
+    systems = groups[0]["item"]["itemListElement"]
     assert len(systems) == 9 and all(row["name"].split(" · ")[0] in copy["/compatibility"] for row in systems)
+    for group, slug in zip(groups[1:], featured[1:]):
+        assert {row["url"] for row in group["item"]["itemListElement"]} == {
+            origin + path for path in featured_plans if path.startswith(f"/use-cases/{slug}/")
+        }, slug
     for phrase in ("In development", "Read and write", "Write, per user", "Proposed read-only tests",
                    "Internal use", "Finance illustrations", "September 22, 2026", "written quote"):
         assert phrase in copy["/compatibility"], phrase
@@ -758,9 +777,8 @@ if options.corpus:
     options.corpus.write_text(json.dumps(corpus, ensure_ascii=False), encoding="utf-8")
 
 # Guides outside the footer are reached through the resource directories.
-# Integration articles still have a direct link from /compatibility.
 via_directory = {article for hub, articles in sector_paths.items() if hub not in pages["/"].footer_guides
-                 for article in articles if "/integrations/" not in article}
+                 for article in articles}
 # Unlisted pilot kits and calculators remain linked from their industry guides.
 via_directory.update(pilot_pages - set(pages["/pilots"].pilot_links))
 via_directory.update(calculators - set(pages["/tools"].calculator_links))

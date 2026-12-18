@@ -3,41 +3,44 @@ import { Frame } from "@/app/experience/frame";
 import { TOOLS } from "@/app/brain-os/technical/content";
 import { integrations } from "@/app/buyer-resources/integrations";
 import { StructuredData } from "@/app/structured-data";
-import { sectors, topicPath } from "@/lib/industry-pages";
+import { featuredIndustries, topicPath } from "@/lib/industry-pages";
 import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { Finder, type Group } from "./finder";
 import ui from "@/app/evidence/pages.module.css";
 
 export const metadata = pageMetadata("/compatibility");
 
-const groups: Group[] = [
-  {
-    id: "freight", title: "Documented at one freight brokerage",
-    scope: "September 22, 2026 · Access in this deployment",
-    rows: TOOLS.integrations.map(({system, access, what}) => {
-      const guide = Object.entries(integrations).find(([, entry]) => entry.system === system);
-      return { name: guide?.[1].label ?? system, access, detail: what, href: guide?.[0] ?? "/brain-os/technical#tools" };
-    }),
-  },
-  {
-    id: "scope", title: "Other deployments and examples",
-    scope: "Each entry describes a different environment. Check your software edition and the actions you need.",
-    rows: [
-      { name: "DAT", access: "In development", detail: "As of September 22, DAT was still in development for the reference brokerage. Truckstop handled its live load board posts.", href: "/brain-os/technical#tools" },
-      { name: "Samsara", access: "Demo only at that brokerage", detail: "The freight demo illustrates fleet data. The brokerage had no Samsara connection on September 22.", href: "/integrations#scope" },
-      { name: "QuickBooks", access: "Illustrative", detail: "The freight broker had no QuickBooks connection on September 22, 2026. Confirm ledger access separately.", href: "/integrations#scope" },
-      { name: "Microsoft Teams and a construction ledger", access: "In development", detail: "In autumn 2026 a construction project paired Teams with field service records and a synced copy of an on-premises ledger. Check the copy’s age before relying on a balance.", href: "/brain-os/technical#travels" },
-      { name: "Slack, GitHub, Linear, Notion and Google Docs", access: "Internal use", detail: "Endurance’s engineering team works in Slack and uses project records to plan and review work. Ask which permissions a customer setup would require.", href: "/brain-os/technical#travels" },
-      { name: "Stripe, Mercury, Gusto, Outlook and Slack", access: "Finance illustrations", detail: "These names illustrate a Financial Ops setup. Confirm each connection in writing. The freight mailbox and internal Slack use above have different scopes.", href: "/financial-ops#fo-connections" },
-    ],
-  },
-  ...sectors.map(sector => ({
-    id: sector.slug, title: sector.name, scope: "Proposed read-only tests · Confirm availability before a pilot",
+const industries: Group[] = featuredIndustries.map(({ slug, name, sector }) => {
+  if (slug === "freight-brokerage") {
+    return {
+      id: "freight", title: name,
+      scope: "Access documented at one freight brokerage on September 22, 2026",
+      rows: TOOLS.integrations.map(({ system, access, what }) => {
+        const guide = Object.entries(integrations).find(([, entry]) => entry.system === system);
+        return { name: guide?.[1].label ?? system, access, detail: what, href: guide?.[0] ?? "/brain-os/technical#tools" };
+      }),
+    };
+  }
+  return {
+    id: slug, title: name, scope: "Proposed read-only tests · Confirm availability before a pilot",
     rows: sector.topics.map(topic => ({
       name: topic.title, access: topic.system, detail: topic.question, href: topicPath(sector, "integrations", topic),
     })),
-  })),
-];
+  };
+});
+
+const examples: Group = {
+  id: "scope", title: "Other deployments and examples",
+  scope: "Each entry describes a different environment. Check your software edition and the actions you need.",
+  rows: [
+    { name: "DAT", access: "In development", detail: "As of September 22, DAT was still in development for the reference brokerage. Truckstop handled its live load board posts.", href: "/brain-os/technical#tools" },
+    { name: "Samsara", access: "Demo only at that brokerage", detail: "The freight demo illustrates fleet data. The brokerage had no Samsara connection on September 22.", href: "/integrations#scope" },
+    { name: "QuickBooks", access: "Illustrative", detail: "The freight broker had no QuickBooks connection on September 22, 2026. Confirm ledger access separately.", href: "/integrations#scope" },
+    { name: "Microsoft Teams and a construction ledger", access: "In development", detail: "In autumn 2026 a construction project paired Teams with field service records and a synced copy of an on-premises ledger. Check the copy’s age before relying on a balance.", href: "/brain-os/technical#travels" },
+    { name: "Slack, GitHub, Linear, Notion and Google Docs", access: "Internal use", detail: "Endurance’s engineering team works in Slack and uses project records to plan and review work. Ask which permissions a customer setup would require.", href: "/brain-os/technical#travels" },
+    { name: "Stripe, Mercury, Gusto, Outlook and Slack", access: "Finance illustrations", detail: "These names illustrate a Financial Ops setup. Confirm each connection in writing. The freight mailbox and internal Slack use above have different scopes.", href: "/financial-ops#fo-connections" },
+  ],
+};
 
 export default function Compatibility() {
   const title = "Can AI agents connect to my existing software?";
@@ -46,9 +49,18 @@ export default function Compatibility() {
       "@type": "CollectionPage", url: SITE_URL + "/compatibility", name: title,
       description: publicPages["/compatibility"].description,
       publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
-      mainEntity: { "@type": "ItemList", name: groups[0].title, itemListElement: groups[0].rows.map((item, i) => ({
-        "@type": "ListItem", position: i + 1, url: SITE_URL + item.href, name: item.name + " · " + item.access,
-      })) },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: industries.map((group, i) => ({
+          "@type": "ListItem", position: i + 1, name: group.title, url: SITE_URL + "/compatibility#" + group.id,
+          item: {
+            "@type": "ItemList", description: group.scope,
+            itemListElement: group.rows.map((row, j) => ({
+              "@type": "ListItem", position: j + 1, url: SITE_URL + row.href, name: row.name + " · " + row.access,
+            })),
+          },
+        })),
+      },
     }]}/>
     <main id="main" className={ui.page}>
       <header className="wrap directory-intro">
@@ -60,7 +72,7 @@ export default function Compatibility() {
           <GuideLink href="/pilots">Download a read-only pilot exercise</GuideLink>
         </nav>
       </header>
-      <Finder groups={groups}/>
+      <Finder industries={industries} examples={examples}/>
       <section className="wrap chapter ledger" id="requirements">
         <h2>Can an AI agent work with a legacy ERP or TMS?</h2>
         <div className="ledger-text">

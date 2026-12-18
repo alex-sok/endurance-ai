@@ -131,7 +131,7 @@ The report never updates [the reviewed baseline](citation-baseline.json). After 
 
 ### Buyer discovery and demo maintenance
 
-The 13 practical examples live in `app/evidence/practical-check.tsx`. The compatibility page uses the technical guide’s documented permissions and links to all 55 proposed tests. Keep internal use and illustrations distinct from customer deployments. When a fictional workspace changes, replay both steps from `lib/walkthroughs.ts`, capture the updated sample screens at 1440 × 930 and check the text and captions against the record. The HTML guide and downloadable text share those steps. The separate interactive demo files keep their indexing restrictions.
+The 13 practical examples live in `app/evidence/practical-check.tsx`. The compatibility page follows the industry order on Use cases. It shows the technical guide’s documented freight permissions and links to 35 proposed tests for the other seven featured industries. All 55 proposed tests remain available through the industry guides. Keep internal use and illustrations distinct from customer deployments. When a fictional workspace changes, replay both steps from `lib/walkthroughs.ts`, capture the updated sample screens at 1440 × 930 and check the text and captions against the record. The HTML guide and downloadable text share those steps. The separate interactive demo files keep their indexing restrictions.
 
 ### Pilot exercises and links
 
