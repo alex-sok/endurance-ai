@@ -47,6 +47,10 @@ Mission Control requires a confirmed account on the production `WEBSITE_ADMIN_EM
 
 The public forms save inquiries in Endurance CRM. Booking and company routing use the dedicated website database. Production does not require an additional waitlist table in the portal database.
 
+The workflow runs the release build for pull requests to `main` on a disposable runner with no production credentials. Vercel tracks `main` for production. Merging is the release action. Keep the pull request in draft until launch approval.
+
+Before release, check production binding scopes, confirm provider key rotation and a usable recovery point, and verify that the candidate includes the team's latest public work. No portal database or sender changes are needed. During verification, check that the public site is indexable, legacy admin sign-in is denied, existing client portals remain gated and disabled portals stay closed. Use approved records for any live CRM, notification or calendar check. If recovery is needed, keep administrative access closed and preserve portal restrictions. Reverting to the previous admin implementation would restore password-only access.
+
 Run the release checks under Node 24 without production secrets loaded.
 
 ```sh

@@ -3,7 +3,7 @@ on:
   push:
     branches: [staging]
   pull_request:
-    branches: [staging]
+    branches: [staging, main]
 permissions:
   contents: read
 concurrency:
@@ -29,8 +29,9 @@ jobs:
       - run: node --test --test-force-exit scripts/*.test.mjs
       - run: npm run build
         env:
-          VERCEL_ENV: preview
-          VERCEL_TARGET_ENV: staging
+          # Build locally on the runner. No deployment credentials or publish step.
+          VERCEL_ENV: ${{ github.base_ref == 'main' && 'production' || 'preview' }}
+          VERCEL_TARGET_ENV: ${{ github.base_ref == 'main' && 'production' || 'staging' }}
           VERCEL_GIT_COMMIT_SHA: ${{ github.sha }}
       - name: Check industry answers, pricing and integration claims
         run: python3 scripts/check-seo.py --built-only
