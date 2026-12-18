@@ -25,13 +25,19 @@ export async function POST(request: Request) {
   try {
     const { auth } = await createClient();
     const result = await auth.signInWithPassword({email,password});
-    if (result.error || !result.data.user?.email_confirmed_at) return denied();
+    if (result.error || !result.data.session) return denied();
     try {
+      const user = result.data.user;
+      if (!user?.id || !user.email_confirmed_at || user.email?.toLowerCase() !== email) return denied();
       const factors = await auth.mfa.listFactors();
       const factor = factors.data?.totp.find(f => f.status === "verified");
       if (!factor) return denied();
       const check = await auth.mfa.challengeAndVerify({factorId:factor.id,code});
-      if (check.error || !check.data) return denied();
+      if (check.error || !check.data?.access_token || check.data.user?.id !== user.id ||
+          !check.data.user.email_confirmed_at || check.data.user.email?.toLowerCase() !== email) return denied();
+      // The auth client is scoped to this request and holds only the provider's session.
+      const assurance = await auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assurance.error || assurance.data?.currentLevel !== "aal2") return denied();
       const jar = await cookies();
       await revoke(jar.get("admin_auth")?.value);
       jar.set("admin_auth", await issueSession("admin","mfa-v1",3600,email),cookieOptions(3600));

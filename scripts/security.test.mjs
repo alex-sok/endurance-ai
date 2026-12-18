@@ -71,6 +71,72 @@ test("limits are atomic, origin is exact and the body limit counts actual bytes"
   await assert.rejects(readJson(post([])),TypeError);
 });
 
+test("admin sign-in requires an allowed, confirmed identity and a verified TOTP session at AAL2",async()=>{
+  const {POST:login}=await import("../app/api/admin/auth/route.ts");
+  const {adminAuthorized}=await import("@/lib/admin-auth");
+  const admins=["alex@example.invalid","ramzy@example.invalid"];
+  process.env.WEBSITE_ADMIN_EMAILS=admins.join(",");
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY="fixture";
+  const encode=value=>Buffer.from(JSON.stringify(value)).toString("base64url");
+  const user={id:randomUUID(),email:admins[0],email_confirmed_at:new Date().toISOString(),
+    factors:[{id:randomUUID(),factor_type:"totp",status:"verified"}]};
+  const session=(aal,principal=user)=>({
+    user:principal,token_type:"bearer",expires_in:3600,refresh_token:randomUUID(),
+    access_token:[{alg:"HS256",typ:"JWT"},{sub:principal.id,aal,exp:Math.floor(Date.now()/1000)+3600},"fixture"].map(encode).join(".")
+  });
+  let step,attempts=0,logouts=0;
+  globalThis.fetch=async(input,init)=>{
+    const url=new URL(input.url||input);
+    assert.equal(url.origin,site);
+    const path=url.pathname.slice("/auth/v1".length);
+    if(path==="/token"){
+      attempts++;
+      user.email=JSON.parse(init.body).email;
+      if(step==="unconfirmed") return Response.json(session("aal1",{...user,email_confirmed_at:null}));
+      return Response.json(session("aal1"));
+    }
+    if(path==="/user") return Response.json(step==="unenrolled"?{...user,factors:[]}:user);
+    if(path==="/factors/"+user.factors[0].id+"/challenge") return Response.json({id:randomUUID()});
+    if(path==="/factors/"+user.factors[0].id+"/verify"){
+      if(step==="wrong-code") return Response.json({message:"Invalid code"},{status:400});
+      if(step==="other-user") return Response.json(session("aal2",{...user,id:randomUUID()}));
+      return Response.json(session(step==="low-assurance"?"aal1":"aal2"));
+    }
+    if(path==="/logout"){logouts++;return new Response(null,{status:204})}
+    return offline();
+  };
+  let ip=0;
+  const run=(email,code="123456")=>login(post({email,password:randomUUID(),code},{"x-real-ip":"192.0.2."+(++ip)}));
+  try{
+    assert.equal((await run("someone@example.invalid")).status,401);
+    assert.equal((await run(admins[0],"")).status,401);
+    assert.equal(attempts,0);
+    for(step of ["unconfirmed","unenrolled","wrong-code","other-user","low-assurance"]){
+      assert.equal((await run(admins[0])).status,401,step);
+      assert.equal(jar.has("admin_auth"),false,step);
+    }
+    step="verified";
+    for(const email of admins){
+      assert.equal((await run(email)).status,200);
+      const cookie=jar.get("admin_auth");
+      assert.equal(await adminAuthorized(cookie),true);
+      assert.deepEqual(await verifySession(cookie,"admin","mfa-v1"),{subject:email});
+      process.env.WEBSITE_ADMIN_EMAILS="";
+      assert.equal(await adminAuthorized(cookie),false);
+      process.env.WEBSITE_ADMIN_EMAILS=admins.join(",");
+      await revoke(cookie);
+      assert.equal(await adminAuthorized(cookie),false);
+      jar.clear();
+    }
+    assert.equal(logouts,7);
+  }finally{
+    globalThis.fetch=offline;
+    jar.clear();
+    delete process.env.WEBSITE_ADMIN_EMAILS;
+    delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  }
+});
+
 test("signed notifications are bound to the raw body, path, time and event ID, with no client data relayed",async()=>{
   const path = "/api/webhooks/portal-created";
   const body = {record:{is_published:true,client_name:"private",password_hint:"secret"}};

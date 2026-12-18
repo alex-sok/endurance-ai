@@ -11,6 +11,48 @@ const sql = path => readFile(new URL("../"+path,import.meta.url),"utf8");
 const migrationPaths = (await readdir(new URL("../supabase/migrations",import.meta.url)))
   .filter(file=>file.endsWith(".sql")).sort();
 
+test("portal helpers retain invoker rights and resolve the hosted vector operator independently of the caller",async()=>{
+  const db=new PGlite({extensions:{vector}});
+  try {
+    await db.exec(`
+      create role anon; create role authenticated; create role service_role bypassrls;
+      create schema extensions;
+      create extension vector with schema extensions;
+      grant usage on schema extensions to service_role;
+      set search_path = public, extensions;
+    `);
+    for (const name of ["001_mission_portal.sql","008_notion_sync.sql"]) {
+      await db.exec(await sql("supabase/migrations/"+name));
+    }
+    const pin=await sql("supabase/migrations/"+migrationPaths.find(name=>name.endsWith("_pin_portal_function_search_paths.sql")));
+    await db.exec("grant create on schema public to anon");
+    await assert.rejects(db.exec(pin), /requires trusted schemas/);
+    await db.exec("revoke create on schema public from anon");
+    await db.exec(pin);
+    await db.exec(pin);
+    const config=await db.query(`
+      select proname,prosecdef,proconfig from pg_proc where pronamespace='public'::regnamespace
+        and proname in ('match_chunks','set_updated_at') order by proname
+    `);
+    assert.deepEqual(config.rows,[
+      {proname:"match_chunks",prosecdef:false,proconfig:["search_path=pg_catalog, public, extensions, pg_temp"]},
+      {proname:"set_updated_at",prosecdef:false,proconfig:["search_path=pg_catalog, pg_temp"]},
+    ]);
+    const id=randomUUID(), embedding=JSON.stringify([1,...Array(1535).fill(0)]);
+    await db.query("insert into public.portals(id,slug,client_name) values($1,'test','Fixture')",[id]);
+    await db.query("insert into public.portal_chunks(portal_id,content,embedding) values($1,'example',$2)",[id,embedding]);
+    await db.exec("grant select,update on all tables in schema public to service_role; set role service_role; set search_path=pg_catalog");
+    const result=await db.query("select similarity from public.match_chunks($1::extensions.vector,$2::uuid)",[embedding,id]);
+    assert.deepEqual(result.rows,[{similarity:1}]);
+    const updated=await db.query("update public.portals set updated_at='epoch' where id=$1 returning updated_at=now() as current",[id]);
+    assert.equal(updated.rows[0].current,true);
+    for (const role of ["anon","authenticated"]) {
+      await db.exec("reset role; set role "+role);
+      await assert.rejects(db.query("select * from public.match_chunks(null,null)"),{code:"42501"});
+    }
+  } finally { await db.close(); }
+});
+
 test("full portal cutover quarantines retired credentials, enforces grants, and revokes re-published sessions",async()=>{
   const db=new PGlite({extensions:{vector}});
   try {
