@@ -4,9 +4,9 @@ export const dispatchSource = "/brain-os/use-cases#actions";
 export const payrollSource = "/margins/proof#counting";
 export const download = "/research/freight-operations/observations.csv";
 export const studyPath = "/research/freight-operations";
-const actions = ACTIONS.chart.rows.filter(row => row.group.startsWith("System of record"));
-const writes = actions.reduce((total, row) => total + row.value, 0);
-const created = actions.find(row => row.label === "Orders created")!.value;
+export const dispatchChanges = ACTIONS.chart.rows.filter(row => row.group.startsWith("System of record"));
+export const dispatchTotal = dispatchChanges.reduce((total, row) => total + row.value, 0);
+const created = dispatchChanges.find(row => row.label === "Orders created")!.value;
 
 // Count later voids in the creation cohort, not every void action that
 // happened in the calendar window. Reconcile to the study in check-seo.py.
@@ -19,7 +19,7 @@ export const observations = [
     window: "September 21 to September 25, 2026, through 11:09 a.m. Eastern",
     method: "At one freight operation, nine people requested changes to the system of record. We summed the nine action categories in the session log summary. Each successful entry counted once. Scheduled jobs, load board actions and email were excluded.",
     measures: [
-      ["Order creations as a share of changes", created, writes, 100, "%", 1],
+      ["Order creations as a share of changes", created, dispatchTotal, 100, "%", 1],
       ["Created orders later voided through Brain OS", laterVoids, created, 100, "%", 1],
     ],
     interpretation: "The log also lists 13 void actions during the window. That count can include orders created earlier. To measure what happened to the 94 orders created by five people in this group, count only the nine later voids tied to those orders.",

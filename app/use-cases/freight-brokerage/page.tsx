@@ -1,10 +1,12 @@
 import { ArrowDown } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
+import { dispatchChanges, dispatchTotal, studyPath } from "@/app/research/freight-operations/analysis";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { BillingExample } from "./billing-example";
 import styles from "../showcase.module.css";
+import freight from "./freight.module.css";
 
 const path = "/use-cases/freight-brokerage";
 export const metadata = pageMetadata(path);
@@ -16,6 +18,33 @@ const breadcrumbs = {
     { "@type": "ListItem", position: 2, name: "Freight brokerage", item: SITE_URL + path },
   ],
 };
+
+function DispatchChart() {
+  const changes = dispatchChanges.toSorted((a, b) => b.value - a.value).slice(0, 5);
+  const largest = changes[0]?.value;
+  if (!largest) return null;
+
+  return (
+    <figure className={freight.chart}>
+      <figcaption>Five most frequent changes in the TMS</figcaption>
+      <ul>
+        {changes.map(({ label, value }) => (
+          <li key={label} className={label === "Orders created" ? freight.orders : undefined}>
+            <span>{label}</span>
+            <strong>{value}</strong>
+            <div aria-hidden="true">
+              <span style={{ width: `${(value / largest) * 100}%` }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Nine people made {dispatchTotal} changes in total.{" "}
+        <a className="inline" href={`${studyPath}#dispatch`}>See how we counted them</a>
+      </p>
+    </figure>
+  );
+}
 
 export default function FreightBrokeragePage() {
   return (
@@ -69,6 +98,7 @@ export default function FreightBrokeragePage() {
           <div>
             <h2>Where dispatch uses AI</h2>
             <a className="inline" href="/brain-os/technical#tools">See the TMS integrations and controls</a>
+            <div className={`model ${freight.truck}`} aria-hidden="true" />
           </div>
           <div className="ledger-text">
             <article>
@@ -97,20 +127,17 @@ export default function FreightBrokeragePage() {
           </div>
         </section>
 
-        <section className="wrap chapter ledger">
-          <div>
-            <h2>What one brokerage measured</h2>
-            <a className="inline" href="/brain-os/use-cases">Read the dispatch case study</a>
-          </div>
+        <section className={`wrap chapter ${styles.split}`} aria-labelledby="study-title">
           <div className="ledger-text">
+            <h2 id="study-title">What one brokerage measured</h2>
             <p>
               From September 21 through 11:09 a.m. Eastern on September 25, 2026, five people
-              created 94 orders with Brain OS. The team later voided nine. Those counts describe
-              activity at one operation. To estimate the impact on your desk, start with how
-              many questions your team handles and how often you plan truckloads.
+              created 94 orders with Brain OS. The team later voided nine of those orders.
             </p>
+            <a className="inline" href="/brain-os/use-cases">Read the dispatch case study</a>
             <a className="inline" href="/brain-os/use-cases#calculator">Estimate time savings for your team</a>
           </div>
+          <DispatchChart />
         </section>
 
         <section className="wrap chapter ledger">
