@@ -26,6 +26,7 @@ const DESCRIPTION =
   "AI-powered investment platform for multifamily operators. From deal screening to LP distributions — one platform.";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },

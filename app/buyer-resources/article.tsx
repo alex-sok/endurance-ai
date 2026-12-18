@@ -1,0 +1,135 @@
+import { notFound } from "next/navigation";
+import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { referenceFor } from "@/app/evidence/references";
+import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
+import { GuideLink } from "@/app/guides/guide-link";
+import { Context } from "@/app/evidence/context";
+import { ArticleByline, ArticleData } from "@/app/structured-data";
+import type { Detail, Directory } from "@/lib/buyer-pages";
+import { pageMetadata } from "@/lib/seo";
+import { directories, pathsFor, resources } from "./directory";
+import { Exercise } from "./exercise";
+import type { Comparison, Integration, WorkflowPath } from "./types";
+import styles from "./resources.module.css";
+
+export type PageProps = { params: Promise<{ slug: string }> };
+
+export function slugs(group: Directory) {
+  return pathsFor(group).map(path => ({ slug: path.slice(group.length + 1) }));
+}
+
+async function findPath(group: Directory, props: PageProps): Promise<Detail> {
+  const { slug } = await props.params;
+  return pathsFor(group).find(path => path === group + "/" + slug) ?? notFound();
+}
+
+export async function resourceMetadata(group: Directory, props: PageProps) {
+  return pageMetadata(await findPath(group, props));
+}
+
+function Connection({ entry }: { entry: Integration }) {
+  return <aside className={styles.brief} aria-label="Deployment details">
+    <div className="model core" aria-hidden="true"/>
+    <h2>{entry.label}</h2>
+    <dl>
+      <div><dt>Access</dt><dd>{entry.access}</dd></div>
+      <div><dt>Scope</dt><dd>One brokerage</dd></div>
+      <div><dt>Documented</dt><dd>September 2026</dd></div>
+    </dl>
+    <a href="/brain-os/technical#tools">See the system record<ArrowUpRight size={17}/></a>
+  </aside>;
+}
+
+function ComparisonTable({ entry, product }: { entry: Comparison; product: string }) {
+  return <section className={`wrap chapter ${styles.compare}`} id="comparison">
+    <h2 id="table-title">{entry.label}</h2>
+    <table aria-labelledby="table-title">
+      <thead><tr><th scope="col">Consideration</th><th scope="col">{entry.alternative}</th><th scope="col">{product}</th></tr></thead>
+      <tbody>{entry.rows.map(([title, a, b]) => <tr key={title}>
+        <th scope="row">{title}</th>
+        <td><span aria-hidden="true">{entry.alternative}</span>{a}</td>
+        <td><span aria-hidden="true">{product}</span>{b}</td>
+      </tr>)}</tbody>
+    </table>
+  </section>;
+}
+
+export async function ResourceArticle({ group, page }: { group: Directory; page: PageProps }) {
+  const path = await findPath(group, page);
+  const entry = resources[path];
+  const reference = referenceFor(path);
+  const tool = toolForPage[path];
+  const margins = path.includes("/margins-") || path.endsWith("/commission-reconciliation");
+  const product = margins ? "Margins" : "Brain OS";
+  const technical = entry.kind === "integration";
+  const compare = entry.kind === "comparison";
+  const sources = [...entry.sources];
+  if (technical) sources.unshift(["Check documented systems and permissions", "/brain-os/technical#tools"]);
+  const destination = compare ? "#comparison" : "#example";
+  const label = directories[group].label;
+  return <Frame current={path}>
+    <ArticleData path={path} product={margins ? "/margins" : "/"} headline={entry.headline}
+      sources={[reference.url, ...new Set(sources.map(([, href]) => href))]}/>
+    <main id="main">
+      <article className={styles.resources}>
+        <header className={`wrap guide-intro ${styles.hero}`}>
+          <div>
+            <nav className="eyebrow" aria-label="Breadcrumb">
+              <a href={group}><ArrowLeft size={15} aria-hidden="true"/>{label}</a> / {product}
+            </nav>
+            <h1>{entry.headline}</h1>
+            <p className="lead">{entry.answer}</p>
+            <ArticleByline path={path} />
+            <div className="actions">
+              <a className="btn" href={destination}>{compare ? "Compare side by side" : technical ? "See an example" : "See the steps"}</a>
+              <a className="inline" href={margins ? "/margins/pricing" : "/pricing"}>{product} pricing</a>
+            </div>
+          </div>
+          {entry.kind === "workflow" ? <Exercise path={path as WorkflowPath} record={entry.record}/> :
+            technical ? <Connection entry={entry}/> :
+            <div className={margins ? "model depot" : "model core"} aria-hidden="true"/>}
+        </header>
+        {compare && <ComparisonTable entry={entry} product={product}/>}
+        <section className="wrap chapter ledger" id="example">
+          <div>
+            <p className="eyebrow">{compare ? "Buyer evaluation" : "Fictional example"}</p>
+            <h2>{compare ? "Try the same test on both" : technical ? "At the freight desk" : entry.record}</h2>
+          </div>
+          <div className="ledger-text">
+            <p>{entry.example}</p>
+            {!compare && <ol className={styles.steps}>
+              {entry.steps.map(([step, text], index) => <li key={step}>
+                <span aria-hidden="true">0{index + 1}</span>
+                <div><h3>{step}</h3><p>{text}</p></div>
+              </li>)}
+            </ol>}
+          </div>
+        </section>
+        <section className="wrap chapter ledger" id="evidence">
+          <div><h2>{entry.decision[0]}</h2></div>
+          <div className="ledger-text">
+            <p>{entry.decision[1]}</p>
+            <Context source={reference}/>
+            {technical && <p className={styles.scope}>These capabilities describe one September 2026 deployment. Confirm access, permissions and availability for your own systems.</p>}
+            <ul className={styles.links}>
+              {tool && <li><a href={toolPath(tool)}>{toolIndex[tool].title}<ArrowUpRight size={18}/></a></li>}
+              <li><GuideLink href="/research/freight-operations">Freight research and calculations<ArrowUpRight size={18}/></GuideLink></li>
+              {entry.sources.map(([text, href]) => <li key={href}><a href={href}>{text}<ArrowUpRight size={18} aria-hidden="true"/></a></li>)}
+            </ul>
+          </div>
+        </section>
+        <section className="wrap contact" id="contact">
+          <div>
+            <h2>{margins ? "Compare one closed week." : "Walk through a sample load."}</h2>
+            <p className="lead">{margins ? "Bring a split rule and an anonymized statement." : "Choose a task and the systems your team uses to finish it."}</p>
+          </div>
+          <div className="actions">
+            <a className="btn" href="/book" data-workflow={entry.label}>Book a walkthrough</a>
+            <a className="inline" href={group}>{label}<ArrowRight size={16} aria-hidden="true"/></a>
+          </div>
+        </section>
+      </article>
+    </main>
+  </Frame>;
+}

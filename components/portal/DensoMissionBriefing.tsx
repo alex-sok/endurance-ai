@@ -248,9 +248,9 @@ function Overview() {
       <Card>
         <SectionHead label="Situation" />
         <div className="space-y-3 text-sm text-[#262510] leading-relaxed">
-          <p>DENSO Products & Services Americas — the most profitable entity within Denso North America's 8-company network — is operating a Foreign Trade Zone in Southern California with a 3PL partner that cannot electronically connect to Oracle. Every inbound receipt, outbound shipment, and order is logged manually by both parties, and the records don't match.</p>
+          <p>DENSO Products & Services Americas — the most profitable entity within Denso North America&apos;s 8-company network — is operating a Foreign Trade Zone in Southern California with a 3PL partner that cannot electronically connect to Oracle. Every inbound receipt, outbound shipment, and order is logged manually by both parties, and the records don&apos;t match.</p>
           <p>The first 8 shipments to Latin America contained the wrong parts. DENSO is now holding millions of dollars in delayed inventory while attempting to reconcile 410+ part numbers across two disconnected systems — with a Project Manager piecing it together by hand.</p>
-          <p>With 5 annual audits (Deloitte, Japan HQ, Michigan) and ISO 9001 compliance requirements, inaccurate inventory isn't just an operational headache — it's a compliance liability. The company's IT team is at capacity and cannot prioritize a fix for 6+ months.</p>
+          <p>With 5 annual audits (Deloitte, Japan HQ, Michigan) and ISO 9001 compliance requirements, inaccurate inventory isn&apos;t just an operational headache — it&apos;s a compliance liability. The company&apos;s IT team is at capacity and cannot prioritize a fix for 6+ months.</p>
           <p>Endurance AI Labs can deploy a purpose-built AI agent solution in weeks, not quarters — no IT team required, no complex integration, designed to sunset cleanly when DENSO transitions to Panama operations in 12–18 months.</p>
         </div>
       </Card>
@@ -386,7 +386,7 @@ function AboutUs() {
       <Card>
         <SectionHead label="About Endurance AI Labs" />
         <p className="text-sm text-[#262510] leading-relaxed mb-4">
-          Endurance AI Labs is a specialized AI deployment firm that builds production-grade AI agent systems for large enterprises. We operate like a special forces team — fast, precise, and focused on outcomes that matter. We don't chase nice-to-haves. We solve the problems that are costing your organization real money right now.
+          Endurance AI Labs is a specialized AI deployment firm that builds production-grade AI agent systems for large enterprises. We operate like a special forces team — fast, precise, and focused on outcomes that matter. We don&apos;t chase nice-to-haves. We solve the problems that are costing your organization real money right now.
         </p>
         <div className="space-y-2">
           {TEAM.map(([name, title, bio]) => (
@@ -578,7 +578,7 @@ ${cssLinks}
           </div>
           <p className="text-xs text-[#7a7974] mb-4">A disconnected 3PL is costing DENSO time, money, and compliance confidence</p>
           <div className="space-y-3 text-sm text-[#262510] leading-relaxed">
-            <p>DENSO's Southern California Foreign Trade Zone (FTZ) operates through a third-party logistics partner whose systems cannot connect to Oracle. Every transaction is logged manually by both parties, and the two records do not match.</p>
+            <p>DENSO&apos;s Southern California Foreign Trade Zone (FTZ) operates through a third-party logistics partner whose systems cannot connect to Oracle. Every transaction is logged manually by both parties, and the two records do not match.</p>
             <p>The consequences are already playing out: 8 consecutive shipments to Latin America contained wrong parts. DENSO is now holding millions of dollars in delayed inventory while a Project Manager works to reconcile 410+ part numbers by hand.</p>
           </div>
           <div className="grid grid-cols-2 gap-3 mt-4">
@@ -595,8 +595,8 @@ ${cssLinks}
             ))}
           </div>
           <div className="mt-3 p-3 rounded border border-[#fecaca] bg-[#fef2f2]">
-            <p className="text-sm font-semibold text-[#262510] mb-1">Why this can't wait</p>
-            <p className="text-xs text-[#7a7974] leading-relaxed">DENSO operates under ISO 9001 certification and is subject to audit by Japan HQ, Deloitte, and Michigan on a rolling basis. An inaccurate inventory ledger isn't a backlog item — it's a citation risk. The 3PL migration to Panama takes 12–18 months. The problem is live today.</p>
+            <p className="text-sm font-semibold text-[#262510] mb-1">Why this can&apos;t wait</p>
+            <p className="text-xs text-[#7a7974] leading-relaxed">DENSO operates under ISO 9001 certification and is subject to audit by Japan HQ, Deloitte, and Michigan on a rolling basis. An inaccurate inventory ledger isn&apos;t a backlog item — it&apos;s a citation risk. The 3PL migration to Panama takes 12–18 months. The problem is live today.</p>
           </div>
         </Card>
 
@@ -607,7 +607,7 @@ ${cssLinks}
             <p className="text-sm font-semibold text-[#262510]">The Proposed Solution</p>
           </div>
           <p className="text-xs text-[#7a7974] mb-4">A lightweight AI agent system — no IT team, no integration project, no long lead time</p>
-          <p className="text-sm text-[#262510] leading-relaxed mb-4">Endurance AI Labs will deploy a purpose-built AI agent orchestration system that bridges the gap between DENSO's Oracle environment and the 3PL's manual outputs — without requiring the 3PL to change anything about how they operate.</p>
+          <p className="text-sm text-[#262510] leading-relaxed mb-4">Endurance AI Labs will deploy a purpose-built AI agent orchestration system that bridges the gap between DENSO&apos;s Oracle environment and the 3PL&apos;s manual outputs — without requiring the 3PL to change anything about how they operate.</p>
           <div className="space-y-2 mb-4">
             <SectionHead label="How It Works" />
             {[
@@ -713,7 +713,7 @@ ${cssLinks}
             <NumCircle n={5} color="#8b5cf6" />
             <p className="text-sm font-semibold text-[#262510]">About Endurance AI Labs</p>
           </div>
-          <p className="text-xs text-[#7a7974] mb-4">Who we are and why we're the right team for this</p>
+          <p className="text-xs text-[#7a7974] mb-4">Who we are and why we&apos;re the right team for this</p>
           <p className="text-sm text-[#262510] leading-relaxed mb-4">Endurance AI Labs is a specialized AI deployment firm that builds production-grade agent systems for large enterprises. We focus exclusively on mission-critical problems — the ones actively costing organizations money, compliance exposure, or operational capacity.</p>
           <div className="space-y-2">
             {[

@@ -1,0 +1,45 @@
+Endurance AI Labs
+Buyer review checklist for a proposed deployment
+December 17, 2026
+https://endurancelabs.ai/trust
+
+Record the owner, evidence location and decision for each item. Keep this
+working copy in your own approved storage. Use fictional records in a demo.
+
+Workflow __________________  Product ______________  Review date __________
+Decision owner ___________________  Technical owner _______________________
+
+01   Access
+[ ] Identify users, roles, data sources, linked accounts and chat channels.
+[ ] Run an allowed lookup and a denied lookup. Check the resulting summaries.
+Owner / evidence / decision ______________________________________________
+
+02   Approvals
+[ ] Mark each action as read, draft, confirmed write or scheduled work.
+[ ] Identify which checks are enforced in code. Reject a proposed change.
+Owner / evidence / decision ______________________________________________
+
+03   Audit
+[ ] Inspect requester, action, result, source identifier and time in a test log.
+[ ] Pause pending writes. Verify restart authority and the correction process.
+Owner / evidence / decision ______________________________________________
+
+04   Data handling
+[ ] Obtain a data-flow diagram, hosting region and provider list.
+[ ] Review model training terms, retention, logs, backups and deletion.
+[ ] Confirm incident contacts and applicable reports for this deployment.
+Owner / evidence / decision ______________________________________________
+
+05   Integrations
+[ ] Confirm edition, supported operations, credentials and record freshness.
+[ ] Repeat the test with an expired permission and an outdated record.
+Owner / evidence / decision ______________________________________________
+
+06   Pilot and terms
+[ ] Agree on a small sample, baseline, expected corrections and stop criteria.
+[ ] Record dates, onboarding, app fees, support, usage and integration terms.
+[ ] Confirm the eligibility and interaction of any credits in the written quote.
+Owner / evidence / decision ______________________________________________
+
+Open items and due dates _________________________________________________
+Pilot decision _____________________________  Sign-off ___________________

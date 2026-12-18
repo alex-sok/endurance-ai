@@ -31,17 +31,20 @@ function beacon(slug: string, payload: Record<string, unknown>) {
 
 export function usePortalAnalytics(slug: string, activeSection: string | null) {
   const sessionId    = useRef<string | null>(null);
-  const sessionStart = useRef<number>(Date.now());
-  const sectionStart = useRef<number>(Date.now());
+  const sessionStart = useRef(0);
+  const sectionStart = useRef(0);
   const prevSection  = useRef<string | null>(null);
   const sessionEnded = useRef(false);
   const idleTimer    = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hiddenTimer  = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Grab the session cookie on mount
+  // Start timing when the portal mounts. Don't carry a section across portals.
   useEffect(() => {
-    sessionId.current  = getCookie(`portal_sid_${slug}`);
+    sessionId.current = getCookie(`portal_sid_${slug}`);
     sessionStart.current = Date.now();
+    sectionStart.current = sessionStart.current;
+    prevSection.current = null;
+    sessionEnded.current = false;
   }, [slug]);
 
   // Send page_exit beacon — guarded so it only fires once per mount

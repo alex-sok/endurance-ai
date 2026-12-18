@@ -1,0 +1,174 @@
+.city {
+  border-top: 1px solid var(--pm-hairline);
+  padding-top: clamp(4.5rem, 7.5vw, 8.5rem);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.heading {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding-inline: 1.5rem;
+}
+
+.heading h2 {
+  font-size: clamp(1.9rem, 3.2vw, 3.3rem);
+  letter-spacing: -.05em;
+  line-height: 1.15;
+  font-weight: 510;
+}
+
+.heading p {
+  margin-top: .8rem;
+  color: var(--pm-secondary);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.scene {
+  position: relative;
+  width: min(100%, 120rem);
+  margin: max(4.5rem - 15vw, -12rem) auto 0;
+  aspect-ratio: 1659 / 948;
+  container-type: inline-size;
+}
+
+.skyline {
+  width: 100%;
+  height: 100%;
+  filter: saturate(.22) brightness(.74) contrast(1.12);
+  mask-image:
+    linear-gradient(transparent 1%, #0002 17%, #000b 32%, #000 49%, #000 66%, transparent 97%),
+    radial-gradient(ellipse 67% 77% at 50% 52%, #000 46%, transparent 75%);
+  mask-composite: intersect;
+}
+
+.locations {
+  --anchor: 50%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Bring up the light in the selected district without another image. */
+.locations li::before {
+  content: "";
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 25%;
+  aspect-ratio: 1.4;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse closest-side, black 8%, transparent);
+  backdrop-filter: brightness(1.6) saturate(1.85);
+  opacity: 0;
+}
+
+.locations li:is(:hover, :focus-within)::before { opacity: 1; }
+
+/* The line and its pin share the link's hit area. */
+.place {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: calc(var(--y) - var(--reach));
+  transform: translate(calc(-1 * var(--anchor)), -100%);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: .75rem;
+  padding: .57rem .75rem .57rem .88rem;
+  font-size: .89rem;
+  line-height: 1.2;
+  letter-spacing: -.013em;
+  font-weight: 450;
+  color: #ededee;
+  background: #131417df;
+  border: 1px solid #ffffff2b;
+  border-radius: .65rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 13px #0004;
+}
+
+.pointer {
+  position: absolute;
+  top: 100%;
+  left: var(--anchor);
+  width: 1.5rem;
+  height: var(--reach);
+  transform: translateX(-50%);
+  background: linear-gradient(#f7f7fa5e, #ffdfbfda) center / 1px 100% no-repeat;
+}
+
+.pointer::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffcf9e;
+  box-shadow: 0 0 0 4px #f4994a3b, 0 0 15px 4px #f5872b78;
+}
+
+:is(.studio, .showroom, .factory) .place {
+  top: calc(var(--y) + var(--reach));
+  transform: translateX(calc(-1 * var(--anchor)));
+}
+
+:is(.studio, .showroom, .factory) .pointer {
+  top: auto;
+  bottom: 100%;
+  transform: translateX(-50%) scaleY(-1);
+}
+
+.solar    { --x: 18%; --y: 49%;   --reach: 6.3cqw; }
+.tower    { --x: 41%; --y: 40%;   --reach: 6.9cqw; }
+.crane    { --x: 65%; --y: 44%;   --reach: 4.9cqw; }
+.studio   { --x: 40%; --y: 60%;   --reach: 7.2cqw; }
+.showroom { --x: 63%; --y: 67.5%; --reach: 7.4cqw; }
+.factory  { --x: 86%; --y: 56%;   --reach: 5.6cqw; }
+
+.place svg { color: #b4b7be; }
+.place:is(:hover, :focus-visible) { background: #242529; border-color: #ffffff59; }
+.place:is(:hover, :focus-visible) svg { color: white; transform: rotate(90deg); }
+.place:is(:hover, :focus-visible) .pointer::after {
+  background: #fff8ed;
+  box-shadow: 0 0 0 6px #f4994a47, 0 0 19px 6px #ff8c2eaa;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .city[data-arrival="waiting"] .skyline { opacity: .5; }
+  .city[data-arrival="shown"] .skyline { transition: opacity 1.2s ease-out; }
+  .locations li::before { transition: opacity .48s; }
+  .place svg { transition: transform .36s, color .25s; }
+  .pointer::after { transition: box-shadow .35s, background-color .25s; }
+}
+
+@media (max-width: 900px) {
+  .place { font-size: .84rem; gap: .48rem; padding: .59rem .63rem .59rem .73rem; }
+}
+
+@media (max-width: 680px) {
+  .city { padding-bottom: 7.75rem; }
+  .scene { width: 110%; margin: max(4.5rem, 8rem - 10vw) -5% 0; }
+  .place { min-height: 2.75rem; }
+  .solar    { --reach: 18vw; }
+  .tower    { --reach: calc(13vw + 3.75rem); }
+  .crane    { --reach: 15vw; --anchor: 17%; }
+  .studio   { --reach: 16vw; --anchor: 84%; }
+  .showroom { --x: 59%; --reach: calc(11vw + 3.75rem); --anchor: 84%; }
+  .factory  { --reach: 18vw; --anchor: 78%; }
+}
+
+@media (max-width: 400px) {
+  .place { font-size: .8rem; gap: .33rem; padding: .64rem .52rem .64rem .6rem; }
+}
+
+@media (max-width: 360px) {
+  .place { font-size: .77rem; padding-inline: .45rem; gap: .25rem; }
+}

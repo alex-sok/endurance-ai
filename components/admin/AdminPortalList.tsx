@@ -13,7 +13,6 @@ interface PortalRow {
   hero_body: string | null;
   accent_color: string;
   is_published: boolean;
-  password_hint: string | null;
   config: { notion_pages?: string[] };
   chunk_count: number;
   session_count: number;
@@ -218,8 +217,11 @@ function PortalCard({ portal, onSaved }: { portal: PortalRow; onSaved: () => voi
 
           {/* New password */}
           <UnderlineField
+            type="password"
+            autoComplete="new-password"
+            maxLength={72}
             label="New Password"
-            hint={portal.password_hint ? `Current: ${portal.password_hint}` : undefined}
+            hint="Changing the password signs everyone out."
             placeholder="Leave blank to keep current"
             value={form.new_password}
             onChange={(e) => set("new_password", e.target.value)}
@@ -283,16 +285,19 @@ export default function AdminPortalList() {
   const [portals, setPortals] = useState<PortalRow[]>([]);
   const [loading, setLoading] = useState(true);
 
-  async function load() {
-    const res = await fetch("/api/admin/portals/list");
-    if (res.ok) {
-      const data = await res.json();
-      setPortals(data);
-    }
-    setLoading(false);
+  function load(signal?: AbortSignal) {
+    return fetch("/api/admin/portals/list", {signal})
+      .then(res => res.ok ? res.json() : [])
+      .then(data => { if (!signal?.aborted) setPortals(data); })
+      .catch(() => {})
+      .finally(() => { if (!signal?.aborted) setLoading(false); });
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    void load(controller.signal);
+    return () => controller.abort();
+  }, []);
 
   if (loading) {
     return <p className="text-sm text-[#7a7974] py-8 text-center">Loading portals…</p>;
@@ -305,7 +310,7 @@ export default function AdminPortalList() {
   return (
     <div className="space-y-3">
       {portals.map((p) => (
-        <PortalCard key={p.id} portal={p} onSaved={load} />
+        <PortalCard key={p.id} portal={p} onSaved={() => load()} />
       ))}
     </div>
   );

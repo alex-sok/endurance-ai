@@ -2,7 +2,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { MobileNavigation } from './mobile-navigation';
 
-export const callUrl = 'https://calendar.notion.so/meet/alexsok/endurance-intro';
+export const callUrl = '/book';
 
 type SitePage = 'home' | 'about' | 'use-cases' | 'technical' | 'values';
 type ChromeProps = { about?: boolean; current?: SitePage };
@@ -37,6 +37,6 @@ export function SiteHeader({ about = false, current = about ? 'about' : 'home' }
 export function SiteFooter({ about = false, current = about ? 'about' : 'home' }: ChromeProps) {
   return <footer className="site-footer">
     <div className="footer-top wrap"><a className="wordmark" href={current === 'home' ? '#top' : '/'} aria-label="Endurance AI Labs home"><img src="/endurance-logo-white.png" alt="Endurance" width="1370" height="238" /></a><p>A research and engineering team in San Francisco.<br />We sit in the operation, find the burden, and build in steps.</p><a href="mailto:hello@endurancelabs.ai">Say hello <ArrowUpRight size={16} /></a></div>
-    <div className="footer-bottom wrap"><span>© 2026 ENDURANCE AI LABS</span><div className="footer-page-links"><a href="/brain-os">Brain OS console</a><a href="/brain-os/use-cases" aria-current={current === 'use-cases' ? 'page' : undefined}>Case studies</a><a href="/brain-os/technical" aria-current={current === 'technical' ? 'page' : undefined}>Technical</a><a href="/brain-os#golf-courses">Golf Courses</a><a href="/about" aria-current={current === 'about' ? 'page' : undefined}>About us</a><a href="https://www.linkedin.com/company/endurance-ai-labs" target="_blank" rel="noreferrer">LinkedIn</a></div><a href="#top">Back to top ↑</a></div>
+    <div className="footer-bottom wrap"><span>© 2026 ENDURANCE AI LABS</span><div className="footer-page-links"><a href="/brain-os/use-cases" aria-current={current === 'use-cases' ? 'page' : undefined}>Case studies</a><a href="/brain-os/technical" aria-current={current === 'technical' ? 'page' : undefined}>Technical</a><a href="/brain-os#golf-courses">Golf Courses</a><a href="/about" aria-current={current === 'about' ? 'page' : undefined}>About us</a><a href="https://www.linkedin.com/company/endurance-ai-labs" target="_blank" rel="noreferrer">LinkedIn</a></div><a href="#top">Back to top ↑</a></div>
   </footer>;
 }

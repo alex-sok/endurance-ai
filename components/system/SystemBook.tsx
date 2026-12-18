@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChatOverlay } from "@/components/landing/ChatOverlay";
@@ -87,7 +88,7 @@ export function SystemBook() {
       <nav className={scrolled ? "lp-nav is-scrolled" : "lp-nav"} aria-label="Marketing system">
         <div className="lp-nav-inner">
           <Link className="lp-wordmark" href="/" aria-label="Endurance AI Labs">
-            <img src="/logo-endurance.svg" alt="" />
+            <Image width={811} height={117} src="/logo-endurance.svg" alt="" />
           </Link>
           <div className="lp-nav-links">
             {NAV.map((link) => (
@@ -453,7 +454,7 @@ export function SystemBook() {
 
         <footer className="lp-close" id="close">
           <div className="lp-close-inner">
-            <img className="lp-close-logo" src="/logo-endurance-white.svg" alt="Endurance AI Labs" />
+            <Image width={811} height={117} className="lp-close-logo" src="/logo-endurance-white.svg" alt="Endurance AI Labs" />
             <h2 className="lp-h2">The work, then the software.</h2>
             <p className="lp-lede">If there is a system worth building, we will say so.</p>
             <div className="lp-cta-actions">

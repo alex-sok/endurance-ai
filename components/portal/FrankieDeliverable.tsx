@@ -120,20 +120,6 @@ function DeliverableTag({ children, color = "blue" }: { children: React.ReactNod
   );
 }
 
-function SectionHeader({ number, title, subtitle }: { number: string; title: string; subtitle: string }) {
-  return (
-    <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", marginBottom: "16px" }}>
-      <div style={{ flexShrink: 0, width: 32, height: 32, borderRadius: "50%", background: "#ede9fe", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <span style={{ fontSize: "11px", fontWeight: 600, color: "#3b0764" }}>{number}</span>
-      </div>
-      <div>
-        <p style={{ fontSize: "13px", fontWeight: 500, color: "#262510" }}>{title}</p>
-        <p style={{ fontSize: "11px", color: "#7a7974" }}>{subtitle}</p>
-      </div>
-    </div>
-  );
-}
-
 function FeatureRow({ icon, title, description, tags = [] }: {
   icon: string;
   title: string;

@@ -1,3 +1,9 @@
+import { nonProduction } from "@/lib/security-store";
+
+export function notionKey() {
+  return nonProduction ? process.env.STAGING_NOTION_API_TOKEN : process.env.NOTION_API_TOKEN;
+}
+
 /**
  * Fetches Notion pages via the REST API and splits them into text chunks
  * ready for embedding and storage in portal_chunks.
@@ -38,14 +44,13 @@ function headers(token: string) {
 }
 
 async function getPage(pageId: string, token: string): Promise<{ title: string; url: string }> {
-  const res = await fetch(`${NOTION_API}/pages/${pageId}`, { headers: headers(token) });
+  const res = await fetch(`${NOTION_API}/pages/${pageId}`, { headers: headers(token), redirect:"error", signal:AbortSignal.timeout(10000) });
   if (!res.ok) throw new Error(`Notion getPage ${pageId}: ${res.status}`);
   const data = await res.json();
 
   // Extract title from properties
-  const titleProp = Object.values(data.properties ?? {}).find(
-    (p: any) => p.type === "title"
-  ) as any;
+  const properties: Record<string, {type:string; title?:RichText[]}> = data.properties ?? {};
+  const titleProp = Object.values(properties).find(p => p.type === "title");
   const title = titleProp?.title?.[0]?.plain_text ?? "Untitled";
   const url = data.url ?? `https://notion.so/${pageId.replace(/-/g, "")}`;
   return { title, url };
@@ -57,7 +62,7 @@ async function getBlocks(blockId: string, token: string): Promise<Block[]> {
 
   do {
     const url = `${NOTION_API}/blocks/${blockId}/children?page_size=100${cursor ? `&start_cursor=${cursor}` : ""}`;
-    const res = await fetch(url, { headers: headers(token) });
+    const res = await fetch(url, { headers: headers(token), redirect:"error", signal:AbortSignal.timeout(10000) });
     if (!res.ok) throw new Error(`Notion getBlocks ${blockId}: ${res.status}`);
     const data = await res.json();
     blocks.push(...(data.results ?? []));
@@ -69,8 +74,10 @@ async function getBlocks(blockId: string, token: string): Promise<Block[]> {
 
 // ── Rich text extraction ──────────────────────────────────────────────────────
 
-function richTextToString(richText: any[]): string {
-  return (richText ?? []).map((t: any) => t.plain_text ?? "").join("");
+type RichText = { plain_text?: string; href?: string; text?: {link?: {url?: string}} };
+
+function richTextToString(richText?: RichText[]): string {
+  return (richText ?? []).map(t => t.plain_text ?? "").join("");
 }
 
 // ── Block tree → plain text ───────────────────────────────────────────────────
@@ -121,7 +128,7 @@ async function blocksToText(blockId: string, token: string, depth = 0): Promise<
         // Notion uploaded file or embedded PDF — download and parse
         const fileObj = block[block.type];
         const fileUrl: string | undefined =
-          fileObj?.file?.url ?? fileObj?.external?.url;
+          fileObj?.type === "file" ? fileObj.file?.url : undefined;
         const fileName: string =
           fileObj?.name ?? (block.type === "pdf" ? "attachment.pdf" : "attachment");
         if (fileUrl) {
@@ -215,7 +222,7 @@ function extractNotionHrefLinks(blocks: Block[]): string[] {
     const blockContent = block[block.type];
     if (!blockContent) continue;
 
-    const richTextArrays: any[][] = [
+    const richTextArrays: RichText[][] = [
       blockContent.rich_text,
       blockContent.title,
       blockContent.caption,
@@ -302,13 +309,13 @@ export async function fetchAndChunkPage(
               allChunks.push(...dbPageChunks);
             }
           }
-        } catch (err) {
-          console.error(`[notion-sync] Failed to query database ${block.id}:`, err);
+        } catch {
+          console.error("[notion-sync] Retrieval failed");
         }
       }
     }
-  } catch (err) {
-    console.error(`[notion-sync] Failed to fetch page ${pageId}:`, err);
+  } catch {
+    console.error("[notion-sync] Retrieval failed");
   }
 
   return allChunks;

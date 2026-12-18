@@ -1,0 +1,198 @@
+nav.directory {
+  max-width: 76rem;
+}
+.directory > a {
+  display: grid;
+  grid-template-columns: clamp(8rem, 18vw, 15rem) 1fr auto;
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 6rem);
+  padding: 1.2rem 1.5rem 1.2rem 0;
+  border-top: 1px solid var(--line);
+}
+.directory > a > div:first-child {
+  margin: 0;
+}
+.directory h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  max-width: 26ch;
+}
+.directory p:first-child {
+  margin-bottom: .65rem;
+}
+.directory p:last-child {
+  max-width: 54ch;
+  color: var(--muted);
+  margin-top: .8rem;
+  text-wrap: pretty;
+}
+.directory > a > svg, .sources svg {
+  color: var(--orange);
+  flex-shrink: 0;
+  transition: transform .2s ease-out;
+}
+.directory a:is(:hover,:focus-visible) svg, .sources a:is(:hover,:focus-visible) svg {
+  transform: translate(2px,-2px);
+}
+.guide header a:hover, .sources a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.directory + section p a:global(.inline) {
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #ffffff55;
+  text-underline-offset: .2em;
+}
+.record {
+  max-width: 29rem;
+  width: 100%;
+  margin: auto;
+  padding: 0 clamp(1.25rem, 3vw, 2.15rem) 1.5rem;
+  background: linear-gradient(145deg, #191b1f, #101113);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 36px #0003, inset 0 0 0 1px #ffffff10;
+}
+.record figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: .6rem;
+}
+.record figcaption > div:first-child {
+  order: 1;
+  width: min(37%, 8.6rem);
+  margin: 0;
+}
+.record figcaption span {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.record strong {
+  display: block;
+  font-size: clamp(1.18rem, 2vw, 1.55rem);
+  font-weight: 520;
+  letter-spacing: -.04em;
+}
+.record dl > div, .sources a, .record a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+  font-size: .96rem;
+  padding: .92rem 0;
+  border-top: 1px solid var(--line);
+}
+.record dt { color: #b5b7bd }
+.record dd { text-align: right; font-variant-numeric: tabular-nums }
+.record a { justify-content: flex-start; color: var(--orange); padding-bottom: 0 }
+.record a svg { flex: none }
+.steps, .sources { list-style: none; margin: 0; padding: 0 }
+.steps { counter-reset: step }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3rem;
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: .12rem;
+  left: 0;
+  color: var(--orange);
+  font-size: .87rem;
+  font-variant-numeric: tabular-nums;
+}
+.steps li + li { margin-top: 2rem }
+.steps h3 { font-size: 1.24rem; line-height: 1.3 }
+.steps p {
+  color: #bbbfc5;
+  font-size: clamp(1rem, 1.2vw, 1.06rem);
+  line-height: 1.68;
+  margin-top: .6rem;
+}
+.sources { margin-top: 2rem; color: var(--ink) }
+.sources a { font-weight: 480 }
+.practice { scroll-margin-top: 4.5rem }
+section.practice > h2 { max-width: 28ch; margin: .7rem 0 1.25rem; text-wrap: balance }
+.practice p:not(:first-child) { max-width: 72ch; line-height: 1.65; color: #bbbfc5 }
+.practice table { margin: 2.3rem 0 1.6rem }
+.practice :is(th,td) {
+  padding: 1.25rem 2.4rem 1.25rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+  font-weight: 430;
+  line-height: 1.6;
+  vertical-align: top;
+  text-wrap: pretty;
+}
+.decisions tr > :last-child { width: 40%; padding-right: 0 }
+.practice th:first-child { width: 18%; font-weight: 510; font-variant-numeric: tabular-nums }
+.practice thead th { font-size: .9rem; color: var(--muted); padding-block: .8rem }
+.practice td:first-of-type { color: #bbbfc5 }
+.practice :global(.btn) svg { flex: none }
+.guide header :global(.inline), .practice > :global(.inline), .intro :global(.inline) {
+  display: inline-block;
+  margin-top: 1.35rem;
+}
+.practice > :global(.actions) { margin-top: 1.75rem }
+@media (max-width: 720px) {
+  .practice :is(th,td) { font-size: .94rem; padding: 1rem .85rem 1rem 0 }
+  .decisions tr > :last-child { width: 45% }
+  .practice table { margin-top: 1.8rem }
+  .practice th:first-child { width: auto }
+  .directory > a {
+    grid-template-columns: 1fr auto;
+    gap: .5rem 1.2rem;
+    padding: .5rem 0 2rem;
+  }
+  .directory > a > div:first-child { width: 8rem }
+  .directory > a > div:nth-child(2) { grid-column: 1/-1 }
+  .directory > a > svg { grid-column: 2; grid-row: 1 }
+  .steps li { padding-left: 2rem }
+  .record { margin-block: .75rem 1.4rem }
+  .record dl > div, .record a { font-size: .88rem }
+  .practice :global(.btn) { font-size: .9rem; padding-inline: 1rem; min-width: 0; white-space: normal }
+}
+.steps :global(.inline) { display: inline-block; margin-top: .75rem }
+.preview { margin: 1.4rem 0; background: #ffffff06; border-radius: .9rem; padding: 0 1.15rem }
+.preview summary {
+  display: flex; gap: .65rem; align-items: center; justify-content: space-between;
+  font-size: 1.04rem; line-height: 1.45; padding: 1.2rem 0; cursor: pointer;
+}
+.preview summary::-webkit-details-marker, .sheet span { display: none }
+.preview summary svg { flex: none }
+.preview[open] summary svg { transform: rotate(45deg) }
+.preview summary:hover { text-decoration: underline; text-underline-offset: .25rem }
+.preview[open] { padding-bottom: 1.25rem }
+.sheet { margin: .35rem 0 1rem }
+.sheet table { margin: 0; font-variant-numeric: tabular-nums; width: 100% }
+.sheet caption { text-align: left; color: var(--muted); font-size: .89rem; margin-bottom: .5rem }
+.sheet :is(th,td) { padding: .85rem 1.4rem .85rem 0; font-size: .96rem; white-space: nowrap }
+.sheet tr > :last-child { padding-right: 0 }
+.sheet tbody tr:last-child > * { border: 0 }
+@media (max-width: 740px) {
+  .sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .sheet :is(table,caption,tbody,tr) { display: block }
+  .sheet tr { padding: .75rem 0; border-top: 1px solid var(--line) }
+  .sheet tbody tr > :is(th,td) {
+    display: flex; justify-content: space-between; gap: .75rem; padding: .25rem 0;
+    border: none; width: auto; text-align: right; white-space: normal; font-size: .92rem;
+  }
+  .sheet span { display: block; text-align: left; color: var(--muted); font-weight: 430 }
+  .sheet tr td:first-of-type { color: var(--ink) }
+}
+@media (max-width: 570px) {
+  .decisions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .decisions, .decisions tbody, .decisions tr { display: block }
+  .decisions tr { border-top: 1px solid var(--line); padding: 1.4rem 0 }
+  .decisions tr:last-child { border-bottom: 1px solid var(--line) }
+  .decisions tr > :is(th,td), .decisions tr > :last-child { display: block; width: 100%; padding: 0; border: none }
+  .decisions tbody th:first-child { font-size: 1.15rem }
+  .decisions td { margin-top: .65rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .directory > a > svg, .sources svg { transition: none }
+}

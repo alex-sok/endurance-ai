@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChatShell } from "@/components/chat/ChatShell";
@@ -41,7 +42,7 @@ export function ChatOverlay({ open, onClose, getSessionId }: Props) {
             className="flex-shrink-0 flex items-center justify-between px-6 h-14"
             style={{ borderBottom: "1px solid rgba(28,27,22,0.12)" }}
           >
-            <img src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-3.5 w-auto" />
+            <Image width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-3.5 w-auto" />
             <button
               type="button"
               onClick={onClose}

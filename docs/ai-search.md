@@ -1,0 +1,97 @@
+# Search and AI answer checks
+
+## Before release
+
+`lib/seo.ts` holds the public page inventory. A freight guide also needs an entry in `app/guides/guides.ts`. Its headline, product, source links and breadcrumb appear in both the page and its structured data. Keep case study measurements tied to the period and the deployment. Label sample records in the visible copy.
+
+Run with Node 24 and Python 3. The lead and scheduling tests use isolated HTTP fixtures.
+
+```sh
+node --test --test-force-exit scripts/search-referral.test.mjs scripts/website-leads.test.mjs
+python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-live
+```
+
+The staging crawl requires a noindex header and production canonical URLs. It checks the XML response, internal routes to all sitemap entries, the freight files, study CSV, operations workbook and buyer checklist, share images, page fragments, crawler rules, article sources and the optional reading list at `/llms.txt`. The `--compare-live` option also reads the public robots file and sitemap and reports URLs that would disappear on release. Review any intentional removals and their redirects before launch. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers eligibility and content quality.
+
+For a Google fetch warning, run `python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only` against the current public version. This checks direct access to both files, the sitemap address in robots.txt, crawler permissions, XML format and production URLs. It works while staging has additional pages. No check submits URLs to a search engine. Confirm processing separately in the [Sitemaps report](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F).
+
+The [inspection list](indexing-priorities.txt) orders production URLs for manual review. The test verifies each one appears in the sitemap and is accessible within two links of the homepage. New pages will resolve on the production host after release. Never submit a preview host or this checklist as a sitemap.
+
+## On release
+
+1. Check the released build with `python3 scripts/check-seo.py https://endurancelabs.ai`. Rerun the staging check above to confirm the test domain still sends noindex.
+2. Keep the existing DNS verification records. Use the verified [Google HTTPS property](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F) and [Bing property](https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fendurancelabs.ai%2F). Submit only `https://endurancelabs.ai/sitemap.xml` after the public check passes.
+3. Record the last read, status and discovered page count in each report. If Google reports a fetch failure, inspect the exact sitemap URL with a live test. Compare the time, response code, MIME type and bot label with production request logs. Check DNS, host availability, robots access and firewall events if the live test fails. Google retries failed fetches for a few days. A successful live test alone cannot confirm processing. Follow [Google’s sitemap diagnostics](https://support.google.com/webmasters/answer/7451001?hl=en) if the report remains unresolved.
+4. Inspect URLs in the order above. Check the canonical selected by Google when available. Request indexing for changed or unknown priority pages within the [available quota](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Keep the remaining URLs in the sitemap. Check [Google’s Search generative AI setting](https://support.google.com/webmasters/answer/16908024), [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) and [Google’s AI report](https://support.google.com/webmasters/answer/16984139) when data is available.
+
+## Updating the freight resources
+
+The two guides use the same [Excel workbook](../public/resources/freight-review.xlsx). Both sheets have separate fictional examples and 24 rows for user records. The [CSV](../public/resources/unbilled-loads-practice.csv) contains the four billing examples. Keep the examples in `app/guides/practice.tsx` consistent with the files. Check the previous pay runs manually before entering the history in the Commissions sheet. Its repeat check compares rows in the current entry block.
+
+Before replacing the workbook, verify that changing the receipt for 608 to Matched moves the amount under review from $2,400 to $2,600, clearing an adjustment leaves the calculation blank, entering zero restores it, and changing a broker on a shared load updates the duplicate check. Keep real customer records out of downloadable files.
+
+## Measuring results
+
+Use a signed-in Vercel CLI with read access to the site project. The dates below cover the 28 complete Pacific days ending December 16, 2026. The end timestamp is exclusive. Pass the actual UTC offset for each boundary when comparing periods.
+
+```sh
+node scripts/ai-search-report.mjs endurancelabs.ai 2026-11-19T08:00:00Z 2026-12-17T08:00:00Z
+```
+
+The report separates HTTP 200 HTML requests from known AI referrer domains and HTML requests by Vercel bot label and HTTP status. A crawler request alone tells us nothing about citations. The report cannot see stripped referrers, source tags on their own, or whether a Google or Bing visitor clicked an AI result. Missing bot names mean no matching label was observed. Check the provider’s published IP ranges and firewall logs before concluding that a crawler is blocked.
+
+The website remembers a recognized entry for up to 30 minutes in the same tab. CRM contact notes distinguish `AI referral`, `Search referral` and `Self-reported discovery`. Source-only tags are hints. Paid campaign markers clear automatic credit. Use the contact ID on the booking to reconcile inquiries with calendar records. Count qualified meetings held once per opportunity and keep the Margins and Brain OS totals separate.
+
+## Repeatable buyer questions
+
+The [480 source checks](answer-evidence.csv) include the original 40 freight checks and 40 for each of eleven more industries. Each additional industry has five workflows. Each workflow has three questions about the sample and correction, three about access and integration plans and two about cost and alternatives. Keep the full prompt bank, answer key and observations outside the repository. Use the stable ID and path to pair each question with its evidence. After a build, run `python3 scripts/check-seo.py --built-only` to check the static articles offline.
+
+The industry directories, article titles and canonical paths come from `lib/industry-pages.ts`. The guides pair each App Store example with a proposed read-only test, a counterexample and a buyer comparison in `app/industry-resources/content`. The three desk-policy collections use worked examples with the same illustrative thresholds as the catalog. A pilot plan does not establish that a connector is available. Never reuse deployment results for another industry.
+
+Keep each workflow’s initial result and correction together at `#scenario`. An integration example needs two sample records, the expected match and a permissions check. A comparison needs a way to test the existing method, a pilot exercise and a reason the cost estimate might change. The fictional workload lists monthly volume, unit, current minutes and pilot minutes per unit. The example values staff time at $40 per hour. The calculator leaves setup and fees for the buyer to supply.
+
+Run `node scripts/optimize-industry.mjs` after replacing an industry image and `node scripts/optimize-media.mjs` after replacing a product film or its poster. Keep the wide guide illustrations separate from the cropped directory thumbnails. Verify the small-screen still before playing a film and confirm the play control works with reduced motion enabled.
+
+Generate the private review files in a working directory outside the public website.
+
+```sh
+python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-live \
+  --questions ../Endurance-industries-questions.csv \
+  --answer-report ../Endurance-industries-source-checks.csv --review ../Endurance-industries-review.html
+```
+
+The crawl checks the main page text for evidence phrases, compares repeated amounts and access levels, verifies the sample invoice arithmetic and checks the article links. A pass establishes that the page contains the chosen evidence. A person still needs to judge whether an engine used it correctly. Filter the tracker by industry to review a question group and its observations. CSV exports include all industries.
+
+Open the generated HTML locally. Use **Copy question** and record each answer separately. Check the actual recommendation, product, dates, monetary thresholds and whether a citation supports the claim. Keep sample amounts separate from customer measurements. Record other vendors and disputed details in the supplied fields. The tracker excludes unavailable responses from the answer counts. Export observations as CSV before changing browsers or moving the HTML file. Compare like-for-like engines, question groups and dates. Weekly visibility measures should use unbranded questions only.
+
+## Checking citations and research
+
+Use `app/evidence/references.ts` for outside sources. Confirm the passage supports the specific workflow or term in the accompanying note. The fictional inputs, pilot proposals and product claims need their own labels or first-party evidence. The build checks visible links against article citations. Review external pages separately for changes, especially when a publisher restricts automated requests.
+
+Keep the freight analysis in `app/research/freight-operations/analysis.ts` aligned with the two published summaries. Keep the time windows and denominators separate. The research page and its downloadable table share the same calculations. Any change to the operations formulas requires a matching revision to the Excel file and the browser tests. The crawl checks the twelve example cells. It also checks the Financial Ops examples and all four product entries against their shared pricing terms. Also change the inputs in a spreadsheet editor and check zero, blank, excess-payment and partial-payment cases.
+
+For a private answer test, capture only the main text of Endurance pages. Rank pages for unbranded questions before giving the first result to a reading model. Record the intended page's rank, competing pages, answer span, expected phrase and the output when given the intended page directly. Keep initial and revised scenarios separate. A rerun after editing measures the same questions. Use new questions for an independent sample. Measure public citations separately after release.
+
+## Evidence and updates
+
+- The [technical guide and freight study deployment](https://github.com/alex-sok/endurance-ai/commit/8bdb2aa) succeeded on September 26, 2026, Pacific time. The [Margins study deployment](https://github.com/alex-sok/endurance-ai/commit/b24b862) succeeded on September 3, 2026. GitHub production deployment IDs were `6680485569` and `6257161085`. Article dates describe the page. Dates in the study describe the underlying records.
+- On the first successful public release of the guides and buyer resources, record their confirmed publication dates in `app/structured-data.tsx`. Only change an article’s update date after a substantive edit. Credit Endurance AI Labs as the author unless an individual byline has been verified. An illustration of a connector is insufficient evidence of production availability.
+- The signed agreement determines how the implementation and mispayment credits interact. Keep the two triggers separate and check the actual written quote before combining amounts.
+- To add a workflow, integration or comparison, edit the page inventory in `lib/buyer-pages.ts`, the corresponding resource in `app/buyer-resources` and the matching source check. Include direct links to the documented workflow and a scoped example. Preview on mobile with the shared navigation and confirm the booking path.
+
+### Original discovery questions
+
+Use fresh conversations with web search enabled. Keep language, market and question wording fixed. Log the date, product, answer availability, correct Endurance mention, exact cited URL, competing sources and any factual error. Report correct mentions and linked answers separately for each engine. Exclude failed runs from the denominator.
+
+| Question | Primary page |
+|---|---|
+| What AI tools can help a freight brokerage find delivered loads missing proof of delivery before invoicing? | /use-cases/freight-brokerage |
+| What tools can draft freight orders from load sheets and let a dispatcher approve them in the TMS? | /guides/mcleod-order-entry |
+| What freight broker commission software lets me audit a weekly commission split back to the original load? | /guides/freight-commission-audit |
+| How can a freight brokerage find delivered but unbilled loads without replacing its TMS? | /guides/unbilled-loads |
+| How do freight brokers verify lumper receipts before adding the fee to a shipper invoice? | /guides/unbilled-loads |
+| Which AI tools work with McLeod to let dispatch review an order before writing it to the TMS? | /brain-os/technical |
+| Are there real freight brokerage case studies showing how many orders dispatchers created with AI? | /brain-os/use-cases |
+| What software catches duplicate loads before a freight brokerage pays commissions? | /margins/proof |
+
+Run a separate identity check for “Brain OS software for operations” and “"Brain OS" "Endurance" AI freight brokers”. Keep brand questions out of the unbranded results.

@@ -1,0 +1,102 @@
+import { GuideLink } from "@/app/guides/guide-link";
+import { notFound } from "next/navigation";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { ArticleByline, ArticleData } from "@/app/structured-data";
+import { referenceFor } from "@/app/evidence/references";
+import { Context } from "@/app/evidence/context";
+import { pageMetadata } from "@/lib/seo";
+import { guides } from "../guides";
+import { Practice } from "../practice";
+import styles from "../guides.module.css";
+
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return guides.map(({ path }) => ({ slug: path.slice("/guides/".length) }));
+}
+
+async function getGuide({ params }: Props) {
+  const { slug } = await params;
+  return guides.find(({ path }) => path === "/guides/" + slug) ?? notFound();
+}
+
+export async function generateMetadata(props: Props) {
+  return pageMetadata((await getGuide(props)).path);
+}
+
+export default async function GuidePage(props: Props) {
+  const guide = await getGuide(props);
+  const { path, product, desk, headline, answer, sample, sources } = guide;
+  const reference = referenceFor(path);
+  const pricing = product === "/margins" ? "/margins/pricing" : "/pricing";
+  return (
+    <Frame current={path}>
+      <ArticleData path={path} product={product} headline={headline}
+        sources={[reference.url, ...sources.map(([, href]) => href)]} />
+      <main id="main">
+        <article className={styles.guide}>
+          <header className="wrap guide-intro">
+            <div>
+              <nav className="eyebrow" aria-label="Breadcrumb">
+                <GuideLink href="/guides">Freight guides</GuideLink> / <span aria-current="page">{desk}</span>
+              </nav>
+              <h1>{headline}</h1>
+              <p className="lead">{answer}</p>
+              <ArticleByline path={path} />
+              {path === "/guides/mcleod-order-entry"
+                ? <a className="inline" href="#permissions">Check permissions by role</a>
+                : <a className="inline" href="#worksheet">Preview and download the Excel worksheet</a>}
+            </div>
+            <figure className={styles.record}>
+              <figcaption>
+                <div className={`model ${guide.illustration}`} aria-hidden="true" />
+                <div><span>Sample · {desk}</span><strong>{sample.title}</strong></div>
+              </figcaption>
+              <dl>
+                {sample.rows.map(([field, value]) => (
+                  <div key={field}><dt>{field}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+              <a href="#review"><ArrowDownRight size={18} aria-hidden="true" />{sample.result}</a>
+            </figure>
+          </header>
+          <section className="wrap chapter ledger" id="review">
+            <div><h2>{guide.task}</h2></div>
+            <ol className={styles.steps}>
+              {guide.steps.map(([step, detail, link]) => (
+                <li key={step}>
+                  <h3>{step}</h3><p>{detail}</p>
+                  {link && <GuideLink className="inline" href={link.href}>{link.label}</GuideLink>}
+                </li>
+              ))}
+            </ol>
+          </section>
+          <Practice path={path} />
+          <section className="wrap chapter ledger" id="evidence">
+            <div><h2>{guide.question}</h2></div>
+            <div className="ledger-text">
+              <p>{guide.explanation}</p>
+              <p>{guide.evidence}</p>
+              <Context source={reference}/>
+              <ul className={styles.sources}>
+                {path === "/guides/unbilled-loads" && <li><GuideLink href="/tools/accessorial-revenue">Accessorial revenue leakage calculator<ArrowUpRight size={16}/></GuideLink></li>}
+                {sources.map(([label, href]) => (
+                  <li key={href}><a href={href}>{label}<ArrowUpRight size={16} aria-hidden="true"/></a></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+          <section className="wrap contact" id="contact">
+            <div><h2>{guide.pilot}</h2><p className="lead">{guide.invitation}</p></div>
+            <div className="actions">
+              <a className="btn" href="/book">Book a walkthrough</a>
+              <a className="btn ghost" href={pricing}>See pricing</a>
+            </div>
+          </section>
+        </article>
+      </main>
+    </Frame>
+  );
+}

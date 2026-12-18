@@ -1,3 +1,6 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { allowed, gateCookie } from "@/lib/gates";
 import { Hero } from "./sections/Hero";
 import { ExecutiveSummary } from "./sections/ExecutiveSummary";
 import { Problem } from "./sections/Problem";
@@ -25,7 +28,8 @@ import { RevealClient } from "./components/RevealClient";
  *  09 — Long-term vision
  *  10 — Close & CTA
  */
-export default function InvestmentsPage() {
+export default async function InvestmentsPage() {
+  if (!await allowed("investments",(await cookies()).get(gateCookie("investments"))?.value)) redirect("/investments/access");
   return (
     <main>
       <RevealClient />

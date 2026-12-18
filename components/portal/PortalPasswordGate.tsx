@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Btn } from "@/components/ui/Btn";
@@ -55,7 +56,7 @@ export function PortalPasswordGate({ slug }: Props) {
       >
         {/* Wordmark */}
         <div className="flex justify-center mb-10">
-          <img src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-4 w-auto opacity-50" />
+          <Image unoptimized width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-4 w-auto opacity-50" />
         </div>
 
         {/* Card */}

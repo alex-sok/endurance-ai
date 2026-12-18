@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
 import { HERO } from "./content";
@@ -130,12 +131,14 @@ export function MorphHero({ onCtaClick }: Props) {
   return (
     <section className="lp-morph" id="top" data-section="hero" ref={sectionRef}>
       <div className="lp-morph-stage" ref={stageRef} data-phase={phase}>
-        <img
+        <Image
           className="lp-morph-bg"
           src={BACKDROP.src}
           alt=""
           width={BACKDROP.w}
           height={BACKDROP.h}
+          sizes="100vw"
+          loading="eager"
           decoding="async"
           fetchPriority="high"
         />

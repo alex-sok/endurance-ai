@@ -1,0 +1,54 @@
+#job-schedule{min-width:0;max-width:100%;color:var(--brand-ink);font-size:13px}
+#job-schedule :is(button,input,select){font:inherit;color:inherit}
+#job-schedule button{cursor:pointer}
+#job-schedule .ws-tools,.ws-nav,.ws-focus form{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0}
+#job-schedule .ws-tools :is(button,input,select),#job-schedule .ws-focus :is(input,button){background:var(--brand-paper);border:1px solid var(--brand-rule);padding:9px 11px;border-radius:6px;min-width:0;max-width:100%}
+#job-schedule .ws-tools button:is([aria-pressed=true],[data-download]){background:var(--brand-ink);color:var(--on-action,white)}
+.ws-tools [data-download],#ws-month{margin-left:auto}
+.ws-tools input{flex:1 1 200px}
+.ws-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.ws-metrics div,.ws-paper{padding:16px;border:1px solid var(--brand-rule);background:var(--brand-paper);border-radius:10px;min-width:0}
+.ws-metrics strong{display:block;font-weight:500;font-size:clamp(16px,1.6vw,26px);margin-top:6px;font-variant-numeric:tabular-nums}
+#job-schedule .ws-paper h2{font:26px Georgia,serif;margin:0}
+.ws-paper p{line-height:1.55;margin:7px 0 14px}
+.ws-paper summary{cursor:pointer}
+.ws-scroll{overflow:auto;max-height:65vh;border:1px solid var(--brand-rule);margin-bottom:12px;isolation:isolate}
+#job-schedule table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+#job-schedule :is(td,th){padding:9px 10px;text-align:right;border-right:1px solid var(--brand-selected);border-bottom:1px solid var(--brand-selected);background:var(--brand-paper)}
+#job-schedule :is(td,th):first-child,#job-schedule td:nth-child(3){text-align:left}
+#job-schedule table button{padding:0;background:none;border:0}
+#job-schedule thead th{position:sticky;top:0;z-index:3;background:var(--brand-secondary);white-space:normal;min-width:106px;font-weight:600}
+#job-schedule thead th button{text-align:inherit}
+#job-schedule table:has([data-job]) tr:not(.ws-group,.ws-total)>:nth-child(3){position:sticky;left:0;box-shadow:3px 0 5px -3px #20201e40}
+#job-schedule [data-job]{font-weight:600;text-align:left;color:var(--brand-deep)}
+#job-schedule tbody tr:hover td{background:var(--brand-inset)}
+#job-schedule .ws-group>*{background:var(--brand-selected)}
+#job-schedule .ws-total>*{background:var(--brand-inset);font-weight:650}
+#job-schedule tfoot .ws-total>*{position:sticky;bottom:0;background:var(--brand-ink);color:var(--on-action,white);z-index:2}
+#job-schedule :is(.ws-group,.ws-total)>th{position:sticky;left:0}
+.ws-focus{background:var(--brand-inset);border-radius:8px;margin-bottom:12px;padding:14px}
+.ws-focus [data-dismiss]{float:right}
+@media(max-width:760px){
+.ws-metrics{grid-template-columns:1fr 1fr;gap:5px}
+.ws-metrics div,.ws-paper{padding:9px}
+#job-schedule .ws-tools>*{margin:0;flex:auto}
+#job-schedule .ws-tools :is(button,select){font-size:12px;padding:8px 5px}
+#job-schedule .ws-nav button{flex:auto}
+#job-schedule table:has([data-job]) tr:not(.ws-group,.ws-total)>:nth-child(3),#job-schedule :is(.ws-group,.ws-total)>th{left:auto}
+#job-schedule .ws-focus [data-dismiss]{float:none}
+.ws-metrics strong{font-size:clamp(12px,3.7vw,17px)}
+}
+#job-schedule table :is(td,th){height:auto;line-height:1.35;font-size:12px;font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:normal}
+#job-schedule .ws-scroll thead th:nth-child(-n+2){min-width:65px}
+#job-schedule .ws-scroll thead th:nth-child(3){text-align:left}
+#job-schedule .ws-focus details{margin:8px 0}
+#job-schedule .ws-history{overflow:auto;max-height:220px}
+#job-schedule .ws-history th{min-width:75px}
+#job-schedule .ws-focus td{padding:6px}
+@media(max-width:760px){
+#job-schedule .ws-paper{padding:9px}
+#job-schedule .ws-scroll table:has([data-job]) tr:not(.ws-group,.ws-total)>:nth-child(3){max-width:112px;white-space:normal;left:0}
+#job-schedule .ws-scroll thead th:nth-child(3){min-width:104px}
+#job-schedule .ws-scroll th:nth-child(-n+2){min-width:50px}
+#job-schedule .ws-scroll :is(td,th){padding:7px 5px}
+}

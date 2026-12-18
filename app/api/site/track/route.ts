@@ -1,3 +1,7 @@
+import { safeReferrer, sameOrigin, privateHeaders } from "@/lib/http-security";
+import { readEvent } from "@/lib/analytics";
+import { cookies } from "next/headers";
+import { verifySession, cookieOptions, issueSession } from "@/lib/sessions";
 /**
  * POST /api/site/track
  *
@@ -10,32 +14,33 @@
  *   { type: "page_exit",     session_id, duration_seconds, last_section?, last_section_duration? }
  */
 
-import { createHmac } from "crypto";
-import { createClient } from "@/lib/supabase/server";
+import { fingerprint } from "@/lib/security-store";
+import { createClient, hasPortalStore } from "@/lib/supabase/server";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   // ── Rate limiting — 60 events/min per IP ─────────────────────────────────────
+  if (!sameOrigin(request)) return new Response(null,{status:403});
+  const jar = await cookies();
+  if (!hasPortalStore() || jar.get("endurance_analytics")?.value!=="yes" ||
+      request.headers.get("sec-gpc")==="1" || request.headers.get("dnt")==="1") {
+    return Response.json({session_id:null},{headers:privateHeaders});
+  }
   const ip = getIP(request);
-  if (!rateLimit(ip, 60, 60_000)) {
+  if (!await rateLimit("site/track:" + ip, 60, 60_000)) {
     return new Response("Too many requests", { status: 429 });
   }
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return new Response("Invalid JSON", { status: 400 });
-  }
-
+  const body = await readEvent(request);
+  if (!body) return new Response(null,{status:400});
   const type = typeof body.type === "string" ? body.type : null;
   if (!type) return new Response("Bad request", { status: 400 });
 
   const supabase = await createClient(true);
   const ipHash = ip
-    ? createHmac("sha256", "site-ip-salt").update(ip).digest("hex").slice(0, 16)
+    ? fingerprint("site-ip:" + ip).slice(0,16)
     : null;
 
   // ── Session start ─────────────────────────────────────────────────────────
@@ -43,8 +48,8 @@ export async function POST(request: Request) {
     const { data: session, error } = await supabase
       .from("site_sessions")
       .insert({
-        referrer:   request.headers.get("referer") ?? null,
-        user_agent: request.headers.get("user-agent") ?? null,
+        referrer:   safeReferrer(request),
+        user_agent: request.headers.get("user-agent")?.slice(0,256) ?? null,
         ip_hash:    ipHash,
       })
       .select("id")
@@ -54,14 +59,16 @@ export async function POST(request: Request) {
       return Response.json({ error: "Failed to create session" }, { status: 500 });
     }
 
-    return Response.json({ session_id: session.id });
+    jar.set("web_visitor",await issueSession("analytics","site",3600,session.id),cookieOptions(3600));
+    return Response.json({session_id:session.id},{headers:privateHeaders});
   }
 
   // ── All other events require a valid session_id ────────────────────────────
   const session_id = typeof body.session_id === "string" ? body.session_id : null;
   if (!session_id) return new Response("session_id required", { status: 400 });
 
-  // Verify the session actually exists (prevents event injection against random UUIDs)
+  const visitor = await verifySession(jar.get("web_visitor")?.value,"analytics","site");
+  if (visitor?.subject !== session_id) return new Response(null,{status:403});
   const { data: session } = await supabase
     .from("site_sessions")
     .select("id")

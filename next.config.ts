@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { publicPages } from "./lib/seo";
+import { readFileSync } from "node:fs";
+import { staticScripts } from "./scripts/static-scripts.mjs";
 
 const securityHeaders = [
   // Prevent cross-origin clickjacking (same-origin framing allowed for the /brain demo shell)
@@ -16,18 +19,20 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      // Next.js requires unsafe-inline for its runtime scripts; Apollo tracker CDN
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://assets.apollo.io",
+      process.env.NODE_ENV === "development"
+        ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+        : "script-src 'self' 'unsafe-inline'",
+      "object-src 'none'",
+      "script-src-attr 'none'",
       // Inline styles used by Tailwind + Google Fonts
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       // OpenStreetMap raster tiles for the Margins demo's live shipment map (/margins)
       "img-src 'self' data: blob: https://*.tile.openstreetmap.org",
-      // Allow calls to our own API, xAI (streaming), OpenAI (embeddings), and Apollo tracking
-      "connect-src 'self' https://api.x.ai https://hooks.slack.com https://api.openai.com https://*.apollo.io https://aplo-evnt.com",
+      "connect-src 'self'",
       // Draco/GLTF decoders (proxied /logistics/new WebGL hero) run in blob-URL workers
       "worker-src 'self' blob:",
-      // No iframes anywhere
+      // First-party demo frames only
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -38,7 +43,29 @@ const securityHeaders = [
 // The dev overlay sits over the page and pollutes design captures.
 const devIndicators = false as const;
 
+// Preserve links shared from the HTML version of the staging site.
+const legacyPages = {
+  index: "/",
+  technical: "/brain-os/technical",
+  "industry-console": "/brain-os",
+  "freight-study": "/brain-os/use-cases",
+  "margins-study": "/margins/proof",
+  "margins-plans": "/margins/pricing",
+  "brain-plans": "/brain/pricing",
+  ...Object.fromEntries([
+    "about", "brain", "case-studies", "demos", "financial-ops", "margins",
+    "pricing", "system", "use-cases", "values",
+  ].map(page => [page, "/" + page])),
+};
+
+const version = process.env.VERCEL_GIT_COMMIT_SHA?.match(/^[a-f0-9]{12}/)?.[0];
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_ASSET_RELEASE: version ?? "",
+    // Referral attribution needs only the public paths, not the full SEO content.
+    NEXT_PUBLIC_SEARCH_PATHS: Object.keys(publicPages).join("|"),
+  },
+  poweredByHeader: false,
   devIndicators,
   // Home dir has a stray package-lock.json; pin Turbopack to this app so
   // tailwindcss resolves from endurance-ai/node_modules, not ~/ .
@@ -54,10 +81,48 @@ const nextConfig: NextConfig = {
   // modules with file-system side effects that break when bundled
   serverExternalPackages: ["pdf-parse", "mammoth"],
   async headers() {
+    const demos = ["brain-console", "brain-demo", "brain-reel", "freight", "dealership",
+      "real-estate", "construction/index"];
+    const policies = demos.flatMap(name => {
+      const source = "/demos/" + name + ".html";
+      const html = readFileSync("public" + source,"utf8");
+      const policy = securityHeaders.find(h => h.key === "Content-Security-Policy")!.value;
+      const routes = [source];
+      if (name.startsWith("brain-")) routes.push("/brain/"+name.slice(6));
+      return routes.map(route=>({source:route,headers:[{key:"Content-Security-Policy",
+        value:policy.replace(/script-src [^;]+/,staticScripts(html))}]}));
+    });
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers: process.env.VERCEL_ENV === "preview"
+          ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
+          : securityHeaders,
+      },
+      ...policies,
+      {
+        source: "/api/:path*",
+        headers: [
+          {key:"Content-Security-Policy", value:"default-src 'none'; base-uri 'none'; frame-ancestors 'none'"},
+          {key:"Cache-Control", value:"private, no-store"},
+          {key:"Referrer-Policy", value:"no-referrer"},
+          {key:"X-Robots-Tag", value:"noindex, nofollow"},
+        ],
+      },
+      ...(version ? [{
+        source: "/assets/:asset*",
+        has: [{ type: "query" as const, key:"v", value:version }],
+        headers: [{key:"Cache-Control",value:"public, max-age=31536000, immutable"}],
+      }] : []),
+      // Keep the demo directory discoverable, but keep fictional workspaces
+      // and their duplicate HTML entry points out of search results.
+      ...["/demos/:path+", "/brain/demo", "/brain/console", "/brain/reel", "/margins/app/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
+      {
+        source: "/logistics/new",
+        headers: [{ key: "Link", value: '<https://endurancelabs.ai/logistics/new/>; rel="canonical"' }],
       },
     ];
   },
@@ -75,14 +140,6 @@ const nextConfig: NextConfig = {
       // stays on our domain, no redirect.
       { source: "/BPOS", destination: "https://brain-powered-os.vercel.app/BPOS" },
       { source: "/BPOS/:path*", destination: "https://brain-powered-os.vercel.app/BPOS/:path*" },
-      // Copperline Logistics — the freight-brokerage platform demo (Next.js app on
-      // Vercel) at endurancelabs.ai/copperline. Same clean-proxy pattern as /BPOS:
-      // the app is served under basePath "/copperline", so every route and asset is
-      // self-contained under that subpath and nothing resolves root-absolute.
-      // Password-gated in proxy.ts; /copperline/access is a real page in this app and
-      // wins over these rewrites because an array return is matched afterFiles.
-      { source: "/copperline", destination: "https://copperline-portal-gray.vercel.app/copperline" },
-      { source: "/copperline/:path*", destination: "https://copperline-portal-gray.vercel.app/copperline/:path*" },
       // Remi (AI conversation-intelligence demo on GitHub Pages) at endurancelabs.ai/remi
       // via a reverse-proxy rewrite. skipTrailingSlashRedirect (above) keeps /remi/ from
       // being stripped; the page itself hops /remi -> /remi/ client-side so its external
@@ -105,8 +162,7 @@ const nextConfig: NextConfig = {
       { source: "/margins/:path+", destination: "https://payline-commissions-demo-sigma.vercel.app/margins/:path+" },
       // Endurance Logistics marketing site (GitHub Pages) at endurancelabs.ai/logistics/new
       // via a reverse-proxy rewrite, same pattern as /1100 and /remi. Public — proxy.ts
-      // exempts /logistics/new from the /logistics investor-page gate. The page hops
-      // /logistics/new -> /logistics/new/ client-side so its relative assets resolve.
+      // exempts /logistics/new from the /logistics investor-page gate.
       { source: "/logistics/new", destination: "https://endurance-ai-labs.github.io/endurance-logistics/index.html" },
       { source: "/logistics/new/:path*", destination: "https://endurance-ai-labs.github.io/endurance-logistics/:path*" },
       // Whitmore Vance LLP — law firm operating-system demo (GitHub Pages) at
@@ -171,6 +227,14 @@ const nextConfig: NextConfig = {
   // under a subpath proxy. Lowercase variants included for typed URLs.
   async redirects() {
     return [
+      // Only normalize the marketing routes. Proxied apps rely on directory
+      // URLs for their relative assets, especially /logistics/new/ and /remi/.
+      ...Object.keys(publicPages).filter(path => path !== "/").map(path => ({
+        source: path + "/", destination: path, permanent: true,
+      })),
+      ...Object.entries(legacyPages).map(([page, destination]) => ({
+        source: `/${page}.html`, destination, permanent: true,
+      })),
       // Artfield is now the homepage. Exact paths leave its image assets intact.
       { source: "/artfield", destination: "/", permanent: true },
       { source: "/artfield/", destination: "/", permanent: true },

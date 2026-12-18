@@ -1,0 +1,665 @@
+"""Check the public site with Python 3. No credentials or third-party packages.
+
+python3 scripts/check-seo.py http://127.0.0.1:3000
+python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-live
+python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only
+"""
+import argparse
+import csv
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import re
+from zipfile import ZipFile
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.robotparser import RobotFileParser
+from xml.etree import ElementTree
+
+
+class NoRedirects(HTTPRedirectHandler):
+    def http_error_302(self, req, fp, code, msg, headers):
+        return fp
+
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
+
+
+class Document(HTMLParser):
+    def __init__(self, body):
+        super().__init__()
+        self.titles, self.h1, self.canonicals, self.schema = [], [], [], []
+        self.links, self.ids, self.meta = set(), set(), {}
+        self.section_links = {"main": set(), "footer": set()}
+        self.demos, self.walkthroughs = set(), set()
+        self.booking_links, self.form_methods, self.required = [], [], set()
+        self.sections = []
+        self.copy, self.dates = [], []
+        self.exclude_copy = 0
+        self.head = False
+        self.capture = None
+        self.feed(body)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "head":
+            self.head = True
+        if tag == "meta":
+            name = attrs.get("name", attrs.get("property"))
+            self.meta.setdefault(name, []).append(attrs.get("content", ""))
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs["href"])
+        if tag in self.section_links:
+            self.sections.append(tag)
+        if tag in {"script", "style", "svg", "noscript"}:
+            self.exclude_copy += 1
+        if tag == "time" and "main" in self.sections and "datetime" in attrs:
+            self.dates.append(attrs["datetime"])
+        if tag == "a" and attrs.get("href"):
+            self.links.add(attrs["href"])
+            if "main" in self.sections:
+                if attrs.get("data-app"):
+                    self.demos.add(attrs["data-app"])
+                if attrs["href"] == "/book" and attrs.get("data-workflow"):
+                    self.walkthroughs.add(attrs["data-workflow"])
+            if "nav-cta" in attrs.get("class", "").split():
+                self.booking_links.append(attrs["href"])
+            if self.sections:
+                self.section_links[self.sections[0]].add(attrs["href"])
+        if tag == "form":
+            self.form_methods.append(attrs.get("method", "get").lower())
+        if tag in {"input", "select", "textarea"} and "required" in attrs:
+            self.required.add(attrs.get("name"))
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if (tag == "title" and self.head) or tag == "h1" or (
+            tag == "script" and attrs.get("type") == "application/ld+json"
+        ):
+            self.capture, self.buffer = tag, []
+
+    def handle_data(self, data):
+        if "main" in self.sections and not self.exclude_copy:
+            self.copy.append(data)
+        if self.capture:
+            self.buffer.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style", "svg", "noscript"}:
+            self.exclude_copy -= 1
+        if self.sections and tag == self.sections[-1]:
+            self.sections.pop()
+        if tag == "head":
+            self.head = False
+        if tag == self.capture:
+            text = "".join(self.buffer).strip()
+            if tag == "script":
+                data = json.loads(text)
+                self.schema.extend(data.get("@graph", [data]))
+            else:
+                (self.titles if tag == "title" else self.h1).append(text)
+            self.capture = None
+
+
+args = argparse.ArgumentParser(description=__doc__)
+args.add_argument("base", nargs="?", help="Website origin, omitted for --built-only")
+args.add_argument("--built-only", action="store_true", help="Check the local build for buyer evidence and conflicting claims")
+args.add_argument("--questions", type=Path, help="Local question bank with id, group, question, path and expected columns")
+args.add_argument("--preview", action="store_true", help="Require a noindex response header")
+args.add_argument("--sitemap-only", action="store_true", help="Check robots.txt and sitemap delivery without crawling pages")
+args.add_argument("--compare-live", action="store_true", help="Check that every current production URL survives the release")
+args.add_argument("--answer-report", type=Path, help="Save the question evidence checks as a CSV outside the public site")
+args.add_argument("--review", type=Path, help="Create a private offline HTML tracker for the tested sources")
+options = args.parse_args()
+if not __debug__:
+    args.error("Checks require assertions. Run Python without optimization.")
+if options.built_only == bool(options.base):
+    args.error("Provide a site origin or --built-only")
+if options.review and (not options.questions or options.built_only or options.sitemap_only):
+    args.error("--review requires a full site crawl and a local --questions file")
+origin = "https://endurancelabs.ai"
+
+
+def fetch(path, expected=200, *, base=options.base):
+    request = Request(base.rstrip("/") + path, headers={"User-Agent": "EnduranceSEOCheck/1.0"})
+    with build_opener(NoRedirects).open(request, timeout=20) as response:
+        assert response.status == expected, (request.full_url, response.status, response.headers.get("Location"))
+        return response.headers, response.read()
+
+
+agents = ("Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot")
+
+
+def read_sitemap(base, preview=False):
+    # Check the exact submitted path. A redirect, a login screen or a robots
+    # exclusion can make a well-formed sitemap unreachable to a crawler.
+    rules = RobotFileParser()
+    rules.parse(fetch("/robots.txt", base=base)[1].decode().splitlines())
+    assert rules.site_maps() == [origin + "/sitemap.xml"], (base, "Unexpected sitemap reference", rules.site_maps())
+    for agent in agents:
+        assert rules.can_fetch(agent, origin + "/sitemap.xml"), (base, agent, "sitemap blocked by robots.txt")
+    headers, body = fetch("/sitemap.xml", base=base)
+    assert headers.get_content_type() in {"application/xml", "text/xml"}, (base, "Sitemap MIME type", headers.get_content_type())
+    if preview:
+        assert "noindex" in headers.get("X-Robots-Tag", "").lower(), (base, "Preview sitemap missing noindex")
+    xml = ElementTree.fromstring(body.decode("utf-8"))
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    assert xml.tag == ns + "urlset" and len(xml) > 0, (base, "Expected a sitemap URL set")
+    urls = []
+    for entry in xml:
+        assert entry.tag == ns + "url" and len(entry.findall(ns + "loc")) == 1, (base, "Invalid sitemap entry")
+        url = entry.findtext(ns + "loc")
+        path = urlsplit(url).path
+        assert path.startswith("/") and url == origin + path, (base, "Expected a production URL", url)
+        for agent in agents:
+            assert rules.can_fetch(agent, url), (base, agent, "disallowed", url)
+        urls.append(url)
+    assert len(set(urls)) == len(urls), (base, "Duplicate sitemap entries")
+    return rules, urls
+
+
+research = "/research/freight-operations"
+table_path = research + "/observations.csv"
+worksheet = "/resources/operations-review.xlsx"
+checklist = "/resources/buyer-review.txt"
+calculators = {"/tools/" + slug for slug in (
+    "accessorial-revenue", "construction-wip", "supplier-invoice", "capital-draw", "warranty-recovery",
+    "design-fee", "field-ticket", "vendor-visits", "golf-outing", "capital-call", "delivery-payout", "fee-realization")}
+finance_examples = {
+    "/financial-ops/accounts-payable": ("$2,350", "$150", "$2,300", "$50"),
+    "/financial-ops/duplicate-invoices": ("1098", "$420", "$0", "$30 increase"),
+    "/financial-ops/collections": ("$4,600", "$1,600", "$3,000"),
+    "/financial-ops/bank-reconciliation": ("$1,000", "$970", "$30", "$0 unexplained", "difference is $10", "$960 bank deposit"),
+    "/financial-ops/month-end-close": ("12", "Three checks remain", "Two remain"),
+}
+additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", "/products", "/financial-ops"}
+# Require contextual links in the rendered article, even if a footer links to the same URL.
+next_steps = {
+    "/": {"/guides/unbilled-loads"},
+    "/guides/unbilled-loads": {"/workflows/proof-of-delivery", "/compare/brain-os-vs-workflow-automation", "/tools/accessorial-revenue"},
+    "/guides/mcleod-order-entry": {"/integrations/mcleod"},
+    "/guides/freight-commission-audit": {"/margins/proof#catches"},
+    "/margins": {"/compare/margins-vs-spreadsheets"},
+    "/margins/pricing": {"/compare/margins-vs-tms"},
+    "/margins/proof": {"/workflows/commission-reconciliation", research + "#payroll"},
+    "/brain-os/technical": {"/compare/brain-os-vs-in-house"},
+    "/brain-os/use-cases": {research + "#dispatch"},
+    "/use-cases/freight-brokerage": {"/compare/brain-os-vs-ai-assistants"},
+    "/financial-ops": {"/tools/supplier-invoice"},
+}
+reference_file = Path(__file__).resolve().parents[1] / "app/evidence/references.ts"
+references = set(re.findall(r'url: "(https://[^"]+)"', reference_file.read_text(encoding="utf-8")))
+
+
+# A guide can directly answer a question whose original evidence lives on
+# a longer study. Preserve both sources and keep the original 480 targets.
+companion_answers = {
+    "/guides/unbilled-loads": ("Brain OS", "missing proof of delivery", "receipt"),
+    "/guides/mcleod-order-entry": ("dispatcher reviews the draft", "separate confirmation call", "TMS"),
+    "/case-studies": ("Five people created 94 orders", "later voided nine"),
+    "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
+    "/use-cases/freight-brokerage": ("Brain OS by Endurance AI Labs", "Margins is Endurance AI Labs’ separate product"),
+    "/compare": ("Brain answers questions with sources", "TMS writes require a separately scoped Brain OS workflow"),
+    research: ("94 new orders", "nine later voids", "13 void actions"),
+}
+
+
+def check_evidence(pages):
+    copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
+    for alternate, original in (
+        ("/guides/unbilled-loads", "/use-cases/freight-brokerage"),
+        ("/guides/mcleod-order-entry", "/brain-os/technical"),
+        ("/case-studies", "/brain-os/use-cases"),
+        ("/margins/pricing", "/margins/proof"),
+        ("/use-cases/freight-brokerage", "/about"),
+        ("/compare", "/pricing"),
+        (research, "/brain-os/use-cases"),
+    ):
+        assert original in {urlsplit(url).path for url in pages[alternate].section_links["main"]}, (alternate, original)
+    for path, facts in companion_answers.items():
+        for fact in facts:
+            assert fact in copy[path], (path, "companion answer", fact)
+    for path, targets in next_steps.items():
+        missing = targets - pages[path].section_links["main"]
+        assert not missing, (path, "missing related reading", missing)
+    headings = {}
+    for path, doc in pages.items():
+        heading, = doc.h1
+        key = " ".join(heading.casefold().split())
+        assert key and key not in headings, (path, "empty or repeated main heading", headings.get(key))
+        headings[key] = path
+    assert "Explore all industries" in copy["/"] and "Brain OS by Endurance AI Labs" in copy["/"]
+    assert {"dispatch", "payroll", "cite"} <= pages[research].ids
+    for guide, values in {
+        "unbilled-loads": ("Excel preview", "G12", "$2,600", "Review full draft"),
+        "freight-commission-audit": ("Excel preview", "BR01", "BR02", "20% = $650", "+$50"),
+        "mcleod-order-entry": ("Teams draft", "10:30 a.m.", "Before approval", "After approval"),
+    }.items():
+        assert all(value in copy["/guides/" + guide] for value in values), guide
+    cited = set()
+    for path in industry_articles | calculators | finance_examples.keys() | {p for p in pages if p.startswith(("/guides/", "/workflows/", "/compare/", "/integrations/"))}:
+        doc = pages[path]
+        article, = (item for item in doc.schema if item["@type"] == "Article")
+        external = references.intersection(article["citation"])
+        assert external and external <= doc.section_links["main"], (path, "missing visible industry reference")
+        cited.update(external)
+    assert cited == references, ("unused references", references - cited)
+    for phrase in ["25.1% of all 375 recorded changes", "9.6% of the 94 new orders", "8.23", "exposure per duplicate load was $274.55", "1.56", "partial day", "605 exceptions", "38,015 audit lines"]:
+        assert phrase in copy[research], (research, phrase)
+    assert "38,015 audit lines" in copy["/margins/proof"] and "605 exceptions" in copy["/margins/proof"]
+    assert "nine of those orders" in copy["/brain-os/use-cases"] and "375 changes" in copy["/brain-os/use-cases"]
+    for phrase in ["separate confirmation call", "draft-first instruction", "does not block", "nine weeks", "two to three days"]:
+        assert phrase in copy["/trust"], ("trust center", phrase)
+    assert checklist in pages["/trust"].section_links["main"]
+    assert calculators | {worksheet} <= pages["/tools"].section_links["main"]
+    for path in calculators:
+        assert {worksheet, "/book", "/tools"} <= pages[path].section_links["main"], path
+        assert "Fictional example" in copy[path] and "Calculated in this tab" in copy[path]
+        assert "Original example" in copy[path] and "Before you act" in copy[path]
+    assert finance_examples.keys() <= pages["/financial-ops"].section_links["main"]
+    for target, facts in finance_examples.items():
+        assert {"/trust", "/products", "/pricing", "/book", "/financial-ops"} <= pages[target].section_links["main"]
+        for fact in (*facts, "Fictional example", "Separate scenario", "Review owner", "read-only"):
+            assert fact in copy[target], (target, fact)
+    product_list, = (o for o in pages["/products"].schema if o["@type"] == "CollectionPage")
+    expected_urls = {origin + url for url in ("/brain", "/", "/margins", "/financial-ops")}
+    assert {o["url"] for o in product_list["mainEntity"]["itemListElement"]} == expected_urls
+    for target in ("/products", "/pricing"):
+        for fact in ("Financial Ops", "Brain OS", "Margins", "$1,250", "$1,950", "TMS", "quote"):
+            assert fact in copy[target], (target, fact)
+    for fact in ("third live run", "$9,500", "$12,000", "written quote", "whether the credits can be combined"):
+        assert fact in copy["/products"], fact
+    directory = pages["/use-cases"]
+    hubs = {*sector_paths, "/use-cases/freight-brokerage"}
+    assert hubs <= directory.section_links["main"], "Missing industry guide"
+    assert {"industries", "logistics", *(hub.split("/")[-1] for hub in sector_paths)} <= directory.ids, "Industry bookmarks"
+    assert len(directory.demos) == len(hubs) <= len(directory.walkthroughs), "Industry demo and booking links"
+    collection, = (item for item in directory.schema if item["@type"] == "CollectionPage")
+    items = collection["mainEntity"]["itemListElement"]
+    assert len(items) == len(hubs) and {item["url"] for item in items} == {origin + hub for hub in hubs}, "Industry list"
+    for hub, paths in sector_paths.items():
+        collection, = (item for item in pages[hub].schema if item["@type"] == "CollectionPage")
+        items = collection["mainEntity"]["itemListElement"]
+        assert len(items) == len(paths) and {item["url"] for item in items} == {origin + path for path in paths}, hub
+        assert paths <= pages[hub].section_links["main"], (hub, "incomplete industry directory")
+        for path in paths:
+            doc = pages[path]
+            group, topic = path.split("/")[-2:]
+            related = {f"{hub}/{section}/{topic}" for section in industry_sections} - {path}
+            assert related | {hub, "/pricing", "/book"} <= doc.section_links["main"], (path, "related links")
+            assert "Workflow apps and onboarding are separate" in copy[path], (path, "quote scope")
+            assert "By Endurance AI Labs" in copy[path] and "Brain OS" in copy[path], (path, "attribution")
+            assert "fictional" in copy[path].lower(), (path, "label the example")
+            assert any("dateCreated" in a or "datePublished" in a for a in doc.schema if a["@type"] == "Article"), path
+            if group == "workflows":
+                assert "Initial result" in copy[path] and "Revised result" in copy[path], path
+            if group == "integrations":
+                assert "permissions" in doc.ids and "Who should review" in copy[path] and "user lacks permission" in copy[path]
+                assert "Proposed pilot" in copy[path] and "Keep writes disabled" in copy[path], path
+                assert all(label in copy[path] for label in ("Source fields", "Related fields", "Expected result")), path
+            if group == "compare":
+                assert f"{hub}/workflows/{topic}#scenario" in doc.section_links["main"], path
+                assert "Setup plus 12 months of fees and staff time" in copy[path], path
+                assert "Fictional cost example" in copy[path] and "Staff time and cost" in copy[path] and "costs" in doc.ids, path
+    assert "Workflow apps and onboarding are separate" in copy["/pricing"]
+    assert "In build, autumn 2026" in copy["/brain-os/technical"] and "a synced copy" in copy["/brain-os/technical"]
+    failures = []
+    for row in questions:
+        path = row["path"]
+        expected = row["evidence"].split("|")
+        assert len(expected) >= 2 and all(expected) and path in pages, row["id"]
+        missing = [s for s in expected if s.casefold() not in copy[path].casefold()]
+        if missing:
+            failures.append((row["id"], path, missing))
+        row["tested_url"] = options.base.rstrip("/") + path if options.base else path
+        row["source_check"] = "Missing " + ", ".join(missing) if missing else "Passed"
+    if options.answer_report:
+        with options.answer_report.open("w", newline="", encoding="utf-8") as stream:
+            report = csv.DictWriter(stream, fieldnames=list(questions[0]))
+            report.writeheader()
+            report.writerows(questions)
+    assert not failures, ("Missing evidence for buyer questions", failures)
+
+    # Check claims across pages as well as the evidence for each individual answer.
+    # A number appearing elsewhere on the page cannot satisfy a different price band.
+    def claim_amounts(path, pattern):
+        match = re.search(pattern, copy[path], re.I)
+        assert match, (path, "Check claim", pattern)
+        return tuple(int(amount.replace(",", "")) for amount in match.groups())
+
+
+    for path, band, expected in [
+        ("/brain/pricing", "Up to 25", 1250),
+        ("/margins/pricing", "25 to 40", 1950),
+    ]:
+        monthly, annual = claim_amounts(path, band + r" \$([\d,]+) \$([\d,]+)")
+        assert monthly == expected and monthly * 12 == annual, (path, monthly, annual)
+        assert f"${monthly:,} a month {band}" in copy["/pricing"]
+    for path in ("/compare/margins-vs-spreadsheets", "/compare/margins-vs-tms"):
+        terms = claim_amounts(path, r"\$([\d,]+) a month for 25 to 40 weekly payees, plus \$([\d,]+) implementation")
+        assert terms == (1950, 9500), (path, terms)
+    assert "about $792 per month" in copy["/margins/pricing"]
+    assert "Implementation costs $9,500 at signature" in copy["/margins/pricing"]
+    for path in ("/margins/proof", "/guides/freight-commission-audit"):
+        results = claim_amounts(path, r"([\d,]+) loads across (\d+) closed weekly pay runs.{0,90}?stopped (\d+) duplicate loads.{0,60}?\$([\d,]+)")
+        assert results == (24299, 20, 20, 5491), (path, results)
+    for path in ("/brain-os/use-cases", "/use-cases/freight-brokerage", "/guides/mcleod-order-entry"):
+        assert re.search(r"five people created 94 orders.{0,190}voided nine", copy[path], re.I), (path, "dispatch scope")
+    architecture = copy["/brain-os/technical"]
+    for slug, name, access, following in [
+        ("mcleod", "McLeod, the transportation management system", "Read and write", "Microsoft Teams"),
+        ("microsoft-teams", "Microsoft Teams", "Read and write", "Microsoft 365 mail"),
+        ("microsoft-365", "Microsoft 365 mail", "Read and write", "Twilio"),
+        ("truckstop", "Truckstop", "Write, per user", "Highway"),
+        ("highway", "Highway", "Read", "Federal Motor Carrier Safety Administration"),
+    ]:
+        assert re.search(re.escape(name) + r" .{1,240}? " + re.escape(access + " " + following), architecture), (slug, "guide access")
+        assert f"Access {access} Scope One brokerage" in copy["/integrations/" + slug], (slug, "directory access")
+    assert "DAT (in development, not shipped), Samsara, QuickBooks" in architecture
+    assert "did not connect them" in copy["/brain-os"]
+    invoice, rate, disputed, lumper, approved, held = claim_amounts("/brain-os/technical",
+        r"INV-88214 · \$([\d,]+).{1,40}Rate confirmation \$([\d,]+).{1,75}Detention \$(\d+) · lumper \$(\d+).{1,180}Approved amount \$([\d,]+).{1,80}Disputed \$(\d+)")
+    assert rate + lumper == approved and invoice - approved == disputed == held, "Invoice breakdown does not reconcile"
+
+
+# Score the words buyers can read. JSON-LD, scripts and global navigation do
+# not count as evidence. Search engine mentions and citations are a separate test.
+questions_path = Path(__file__).resolve().parents[1] / "docs/answer-evidence.csv"
+with questions_path.open(encoding="utf-8", newline="") as stream:
+    questions = list(csv.DictReader(stream))
+industry_sections = ("workflows", "integrations", "compare")
+industries = {
+    "CN": "construction", "MF": "manufacturing", "RE": "real-estate", "AD": "auto-dealerships",
+    "AR": "architecture-firms", "EN": "energy", "FM": "facilities", "GC": "golf-courses",
+    "WM": "wealth-management", "HO": "hospitality", "LS": "legal-services",
+}
+assert [row["id"] for row in questions] == [f"{prefix}{i:02}" for prefix in ["", *industries] for i in range(1, 41)]
+sector_paths = {}
+for prefix, industry in industries.items():
+    hub = "/use-cases/" + industry
+    paths = {row["path"] for row in questions if row["id"].startswith(prefix)}
+    topics = {path.split("/")[-1] for path in paths}
+    assert len(topics) == 5 and paths == {f"{hub}/{group}/{topic}" for group in industry_sections for topic in topics}, hub
+    sector_paths[hub] = paths
+industry_articles = set.union(*sector_paths.values())
+industry_pages = industry_articles | sector_paths.keys()
+if options.questions:
+    with options.questions.open(encoding="utf-8-sig", newline="") as stream:
+        prompts = list(csv.DictReader(stream))
+    # The original freight-only bank is still usable. Run every evidence check
+    # even when building a tracker for that subset.
+    assert len(prompts) in (40, len(questions))
+    assert [(r["id"], r["path"]) for r in prompts] == [(r["id"], r["path"]) for r in questions[:len(prompts)]]
+    assert len({row["question"] for row in prompts}) == len(prompts)
+    for row, prompt in zip(questions, prompts):
+        row["industry"] = prompt.get("industry") or "Freight brokerage"
+        for key in ("group", "question", "expected"):
+            assert prompt[key].strip(), (row["id"], key)
+            row[key] = prompt[key]
+
+if options.built_only:
+    # The same HTML that ships to staging, without a server or a network call.
+    build = Path(__file__).resolve().parents[1] / ".next/server/app"
+    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys() | additions | companion_answers.keys() | next_steps.keys()
+    documents = {}
+    for path in required:
+        filename = "index.html" if path == "/" else path.lstrip("/") + ".html"
+        assert ".." not in filename and not filename.startswith("/")
+        documents[path] = Document((build / filename).read_text(encoding="utf-8"))
+    check_evidence(documents)
+    print(f"Verified {len(questions)} answer sources and cross-page claims in the static build.")
+    raise SystemExit(0)
+
+rules, urls = read_sitemap(options.base, options.preview)
+if options.compare_live:
+    _, live_urls = read_sitemap(origin)
+    missing = set(live_urls) - set(urls)
+    assert not missing, ("Live URLs missing from the release sitemap", sorted(missing))
+    print(f"Retained all {len(live_urls)} live URLs and found {len(urls) - len(live_urls)} additions.")
+if options.sitemap_only:
+    print(f"Passed sitemap delivery and crawl rules for {len(urls)} URLs at {options.base}.")
+    raise SystemExit(0)
+
+for agent in agents:
+    for private in ("/admin/", "/mission/example"):
+        assert not rules.can_fetch(agent, origin + private), (agent, private)
+priorities = (Path(__file__).resolve().parents[1] / "docs/indexing-priorities.txt").read_text().splitlines()
+assert priorities and len(priorities) == len(set(priorities)), "Missing or duplicate inspection priorities"
+assert set(priorities) <= set(urls), ("Priority URLs missing from sitemap", set(priorities) - set(urls))
+paths = {urlsplit(url).path for url in urls}
+guides = {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/guides/freight-commission-audit"}
+assert guides | {"/guides"} <= paths
+brain_os = {"/brain-os", "/brain-os/technical", "/brain-os/use-cases"}
+assert brain_os | {"/", "/about", "/values", "/brain", "/brain/pricing", "/margins",
+                   "/margins/pricing", "/margins/proof", "/logistics/new/",
+                   "/use-cases/freight-brokerage", "/demos", "/pricing", "/book"} <= paths
+assert not paths.intersection({"/logistics", "/investments", "/system", "/admin", "/mission"})
+assert industry_pages <= paths, ("Missing industry pages", industry_pages - paths)
+assert additions <= paths, ("Missing tools, research or buyer resources", additions - paths)
+pages, images, titles, descriptions = {}, set(), set(), set()
+
+
+def read_page(url):
+    path = urlsplit(url).path
+    headers, raw = fetch(path)
+    if path not in ("/", "/logistics/new/"):
+        location = fetch(path + "/?utm_source=check", 308)[0]["Location"]
+        assert urljoin(options.base, location) == urljoin(options.base, path + "?utm_source=check"), (path, location)
+    return url, path, headers, Document(raw.decode())
+
+
+# Limit concurrent requests to the selected host. Process the results in
+# sitemap order so duplicate titles and broken links are reproducible.
+with ThreadPoolExecutor(max_workers=6) as workers:
+    documents = workers.map(read_page, urls)
+for url, path, headers, doc in documents:
+    blocked = "noindex" in headers.get("X-Robots-Tag", "").lower()
+    assert blocked == options.preview, (path, "unexpected X-Robots-Tag")
+    pages[path] = doc
+    assert len(doc.titles) == len(doc.h1) == 1 and doc.titles[0] and doc.h1[0], (path, "title or H1")
+    assert doc.titles[0] not in titles, (path, "duplicate title")
+    titles.add(doc.titles[0])
+    description, = doc.meta["description"]
+    assert description and description not in descriptions, (path, "missing or duplicate description")
+    descriptions.add(description)
+    # Next serializes the site root without its optional trailing slash.
+    canonical = origin if path == "/" else url
+    assert doc.meta["og:url"] == [canonical], (path, "incorrect share URL")
+    directives = [s for key in ("robots", "googlebot", "bingbot") for s in doc.meta.get(key, [])]
+    if not options.preview:
+        directives.extend(headers.get_all("X-Robots-Tag", []))
+    for value in directives:
+        assert not re.search(r"\b(noindex|nosnippet|none)\b|max-snippet:\s*0\b", value, re.I), (path, value)
+    # The proxied marketplace owns its own HTML and share artwork.
+    if path == "/logistics/new/":
+        continue
+    assert doc.canonicals == [canonical], (path, doc.canonicals)
+    # A footer link alone can mask a missing or misdirected primary CTA.
+    booking = "#booking" if path == "/book" else "/book"
+    assert doc.booking_links == [booking], (path, "booking CTA", doc.booking_links)
+    assert doc.meta["og:title"] == doc.meta["twitter:title"] == doc.titles, path
+    assert doc.meta["og:description"] == doc.meta["twitter:description"] == [description], path
+    image, = doc.meta["og:image"]
+    assert image.startswith(origin + "/") and doc.meta["twitter:image"] == [image], path
+    images.add(urlsplit(image).path)
+
+booking_page = pages["/book"]
+assert booking_page.form_methods == ["post"], "Booking details must never appear in a GET URL"
+assert booking_page.required == {"name", "company", "email"}, booking_page.required
+assert "mailto:hello@endurancelabs.ai" in booking_page.section_links["main"]
+for path in ("/pricing", "/demos", "/case-studies", "/use-cases", "/use-cases/freight-brokerage"):
+    assert "/book" in pages[path].section_links["main"], (path, "missing in-page booking path")
+
+for image in images:
+    assert fetch(image)[0].get_content_type().startswith("image/"), image
+for path, doc in pages.items():
+    for href in doc.links:
+        target = urlsplit(urljoin(origin + path, href))
+        if target.netloc == urlsplit(origin).netloc and target.path in pages and target.fragment:
+            assert target.fragment in pages[target.path].ids, (path, href)
+
+# A fragment link to an industry or a hidden menu alone must not replace
+# the direct links from the indexed pages and between the Brain OS pages.
+for path in brain_os | {"/", "/values"}:
+    missing = brain_os - {path} - pages[path].links
+    assert not missing, (path, "missing direct Brain OS links", missing)
+for path in ("/", "/values"):
+    assert "/brain-os" in pages[path].section_links["footer"], path
+console = pages["/brain-os"]
+assert "Brain OS" in console.h1[0], console.h1
+assert brain_os - {"/brain-os"} <= console.section_links["main"], "Missing console resources"
+
+# Start at the homepage and follow real links in the HTML. The sitemap alone
+# cannot tell us if a user or a crawler has a route to each destination.
+distance = {"/": 0}
+queue = ["/"]
+for page in queue:
+    for href in pages[page].links:
+        link = urlsplit(urljoin(origin + page, href))
+        if link.netloc == urlsplit(origin).netloc and link.path in pages and link.path not in distance:
+            distance[link.path] = distance[page] + 1
+            queue.append(link.path)
+assert not paths - distance.keys(), ("Check internal links for sitemap pages", paths - distance.keys())
+unreached = {url for url in priorities if distance[urlsplit(url).path] > 2}
+assert not unreached, ("Priority URLs more than two links from the homepage", unreached)
+
+check_evidence(pages)
+
+for path in industry_pages | additions:
+    assert distance[path] <= 2, (path, "industry discovery")
+for hub in sector_paths:
+    for section in industry_sections:
+        assert hub + "#" + section in pages["/" + section].section_links["main"], (hub, section)
+
+directories = {"/workflows", "/integrations", "/compare"}
+resources = set()
+for directory in directories:
+    children = {p for p in paths if p.startswith(directory + "/")}
+    assert len(children) >= 5 and directory in pages["/"].links
+    assert children <= pages[directory].section_links["main"]
+    collection, = (o for o in pages[directory].schema if o["@type"] == "CollectionPage")
+    assert {x["url"] for x in collection["mainEntity"]["itemListElement"]} == {origin + p for p in children}
+    for child in children:
+        assert distance[child] <= 2 and directory in pages[child].section_links["main"]
+        assert "/book" in pages[child].section_links["main"]
+        assert ("/margins/pricing" if "margins-" in child or "commission-" in child else "/pricing") in pages[child].section_links["main"]
+    resources.update(children)
+assert resources <= {row["path"] for row in questions}
+resources.update(industry_articles)
+resources.update(calculators)
+resources.update(finance_examples)
+assert table_path in pages[research].section_links["main"]
+dataset, = (item for item in pages[research].schema if item["@type"] == "Dataset")
+assert dataset["distribution"][0]["contentUrl"] == origin + table_path
+headers, data = fetch(table_path)
+assert headers.get_content_type() == "text/csv"
+records = list(csv.DictReader(StringIO(data.decode("utf-8-sig"))))
+assert len(records) == 5
+for row, expected in zip(records, [(94, 375, 100), (9, 94, 100), (20, 24299, 10000), (5491, 20, 1), (38015, 24299, 1)]):
+    n, d, factor = (int(row[k]) for k in ("Numerator", "Denominator", "Multiplier"))
+    assert (n, d, factor) == expected and row["Result"] == f"{n / d * factor:.{1 if factor == 100 else 2}f}", row
+    assert row["Source"].startswith(origin + "/") and row["Source"][len(origin):] in pages[research].links
+assert b"Pilot decision" in fetch(checklist)[1]
+with ZipFile(BytesIO(fetch(worksheet)[1])) as workbook:
+    tabs = ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")
+    assert [tab.get("name") for tab in tabs] == ["Accessorials", "WIP", "Receipts", "Draws", "Warranty",
+                                               "Design", "Tickets", "Visits", "Outings", "Calls", "Payouts", "Realization"]
+    for i, reference in enumerate((150, 12000, 240, 10000, 80, 12000, 1250, 175, 4300, 10000, 35, 200), 1):
+        sheet = ElementTree.fromstring(workbook.read(f"xl/worksheets/sheet{i}.xml"))
+        assert sheet.findall(".//{*}dataValidation") and not sheet.findall('.//{*}c[@t="e"]')
+        column = {4: "I", 7: "H"}.get(i, "G")
+        assert float(sheet.find(f'.//{{*}}c[@r="{column}12"]/{{*}}v').text) == reference
+        assert sheet.find(f'.//{{*}}c[@r="{column}44"]/{{*}}f') is not None
+
+# Downloads must work without a login and contain working templates, not a
+# redirect or an HTML fallback at a file URL.
+book = "/resources/freight-review.xlsx"
+practice = "/resources/unbilled-loads-practice.csv"
+for path in ("/guides", "/guides/unbilled-loads", "/guides/freight-commission-audit"):
+    assert book in pages[path].links, path
+assert practice in pages["/guides/unbilled-loads"].links
+assert "compare" in pages["/pricing"].ids and "permissions" in pages["/guides/mcleod-order-entry"].ids
+for resource in (book, practice):
+    headers, payload = fetch(resource)
+    assert headers.get_content_type() != "text/html", resource
+    if resource == book:
+        with ZipFile(BytesIO(payload)) as workbook:
+            names = [tab.get("name") for tab in ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")]
+            assert names == ["Billing", "Commissions"], names
+            for i in (1, 2):
+                sheet = ElementTree.fromstring(workbook.read(f"xl/worksheets/sheet{i}.xml"))
+                assert sheet.findall(".//{*}f") and sheet.findall(".//{*}dataValidation"), i
+    else:
+        rows = list(csv.reader(StringIO(payload.decode("utf-8-sig"))))
+        assert [r[0] for r in rows[1:]] == ["608", "609", "610", "611"]
+        assert all(len(r) == len(rows[0]) for r in rows)
+for path, required in {
+    "/": {"Organization", "WebSite", "WebPage"},
+    "/about": {"Organization", "AboutPage"},
+    "/use-cases/freight-brokerage": {"BreadcrumbList", "WebPage"},
+    "/guides": {"CollectionPage"},
+}.items():
+    assert required <= {obj["@type"] for obj in pages[path].schema}, path
+assert "/guides" in pages["/"].links and guides <= pages["/guides"].links
+for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof", research}:
+    doc = pages[path]
+    article, = (obj for obj in doc.schema if obj["@type"] == "Article")
+    assert article["url"] == article["mainEntityOfPage"] == origin + path
+    assert article["headline"] == doc.h1[0], path
+    assert doc.meta["og:image"] == [article["image"]], (path, "article image")
+    assert article["publisher"]["name"] == "Endurance AI Labs"
+    if path in finance_examples:
+        assert article["about"]["name"] == "Financial Ops"
+    elif path == research:
+        assert [brand["name"] for brand in article["about"]] == ["Brain OS", "Margins"]
+    else:
+        assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "Brain OS")
+    assert article["author"]["name"] == "Endurance AI Labs" and "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split())
+    stamps = [article[key] for key in ("datePublished", "dateCreated", "dateModified") if key in article]
+    assert stamps and stamps == sorted(stamps) and all(day in doc.dates for day in stamps), (path, stamps)
+    breadcrumbs, = (obj["itemListElement"] for obj in doc.schema if obj["@type"] == "BreadcrumbList")
+    assert breadcrumbs[-1]["item"] == article["url"] and breadcrumbs[-1]["name"] == article["headline"], path
+    assert breadcrumbs[0]["item"].removeprefix(origin) in pages, (path, "missing breadcrumb destination")
+    if path in guides | resources | {research}:
+        assert len(article["citation"]) >= 2 and "/book" in doc.links, path
+        for source in article["citation"]:
+            if source in references:
+                assert source in doc.section_links["main"], (path, source)
+                continue
+            assert source.startswith(origin + "/") and source[len(origin):] in doc.links, (path, source)
+            assert urlsplit(source).path in pages, source
+for path, brand in {"/": "Brain OS", "/brain": "Brain", "/margins": "Margins",
+                    "/financial-ops": "Financial Ops"}.items():
+    for target in (path, (path.rstrip("/") + "/pricing")):
+        if target not in pages:
+            continue
+        page, = (obj for obj in pages[target].schema if obj["@type"] == "WebPage")
+        assert page["url"] == origin + target and page["about"]["name"] == brand, target
+llms_headers, llms_raw = fetch("/llms.txt")
+assert llms_headers.get_content_type() == "text/plain"
+assert ("noindex" in llms_headers.get("X-Robots-Tag", "")) == options.preview
+reading_list = re.findall(r"\]\(([^)]+)\)", llms_raw.decode())
+assert set(reading_list) <= set(urls) and len(set(reading_list)) == len(reading_list)
+for path in guides | brain_os | resources | directories | sector_paths.keys() | additions | {"/", "/demos", "/book", "/margins/proof"}:
+    assert origin + path in reading_list, path
+for path in ("/system", "/logistics/access", "/investments/access", "/copperline/access"):
+    assert any("noindex" in s for s in Document(fetch(path)[1].decode()).meta["robots"]), path
+for path in ("/demos/freight.html", "/demos/dealership.html", "/demos/construction/index.html",
+             "/demos/real-estate.html", "/brain/demo", "/brain/reel", "/brain/console"):
+    assert "noindex" in fetch(path)[0]["X-Robots-Tag"], path
+for old, new in {
+    "/index.html": "/", "/technical.html": "/brain-os/technical",
+    "/technical": "/brain-os/technical", "/brain-os/case-studies": "/case-studies",
+    "/logistics/new?source=check": "/logistics/new/?source=check",
+}.items():
+    location = fetch(old, 308)[0]["Location"]
+    assert urljoin(options.base, location) == urljoin(options.base, new), (old, location)
+if options.review:
+    template = Path(__file__).with_name("answer-review.html").read_text(encoding="utf-8")
+    data = json.dumps({"date": date.today().isoformat(), "questions": questions[:len(prompts)]}).replace("<", "\\u003c")
+    options.review.write_text(template.replace("__QUESTIONS__", data), encoding="utf-8")
+print(f"Passed source checks for {len(questions)} buyer questions. AI citations require independent observation.")
+print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, five downloads, {len(references)} references, "
+      f"{len(images)} share images, {len(agents)} crawler policies, "
+      f"{len(reading_list)} reading list URLs, booking paths, internal fragments, schema, guide sources, exclusions and redirects.")

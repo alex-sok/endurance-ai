@@ -14,19 +14,25 @@ export default function AdminLogin() {
     setLoading(true);
     setError("");
 
-    const res = await fetch("/api/admin/auth", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
+    try {
+      const res = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+        redirect: "error",
+        signal: AbortSignal.timeout(20000),
+      });
 
-    if (res.ok) {
-      window.location.reload();
-    } else {
-      const data = await res.json();
-      setError(data.error ?? "Invalid password");
-      setLoading(false);
+      if (res.ok) {
+        window.location.reload();
+        return;
+      }
+      setError(res.status === 429 ? "Too many attempts. Please try again later." : "Sign-in failed.");
+    } catch {
+      setError("Couldn’t reach the sign-in service. Try again.");
     }
+    setPassword("");
+    setLoading(false);
   }
 
   return (

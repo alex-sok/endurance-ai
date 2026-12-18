@@ -1,0 +1,192 @@
+import { ArrowDown } from "lucide-react";
+import { GuideLink } from "@/app/guides/guide-link";
+import { Frame } from "@/app/experience/frame";
+import { IndustryMain } from "@/app/industry-resources/industry-main";
+import { dispatchChanges, dispatchTotal, studyPath } from "@/app/research/freight-operations/analysis";
+import { productPage, StructuredData } from "@/app/structured-data";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { BillingExample } from "./billing-example";
+import styles from "../showcase.module.css";
+import freight from "./freight.module.css";
+
+const path = "/use-cases/freight-brokerage";
+export const metadata = pageMetadata(path);
+
+const breadcrumbs = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Use cases", item: SITE_URL + "/use-cases" },
+    { "@type": "ListItem", position: 2, name: "Freight brokerage", item: SITE_URL + path },
+  ],
+};
+
+function DispatchChart() {
+  const changes = dispatchChanges.toSorted((a, b) => b.value - a.value).slice(0, 5);
+  const largest = changes[0]?.value;
+  if (!largest) return null;
+
+  return (
+    <figure className={freight.chart}>
+      <figcaption>Five most frequent changes in the TMS</figcaption>
+      <ul>
+        {changes.map(({ label, value }) => (
+          <li key={label} className={label === "Orders created" ? freight.orders : undefined}>
+            <span>{label}</span>
+            <strong>{value}</strong>
+            <div aria-hidden="true">
+              <span style={{ width: `${(value / largest) * 100}%` }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Nine people made {dispatchTotal} changes in total.{" "}
+        <a className="inline" href={`${studyPath}#dispatch`}>See how we counted them</a>
+      </p>
+    </figure>
+  );
+}
+
+export default function FreightBrokeragePage() {
+  return (
+    <Frame current="/use-cases">
+      <StructuredData graph={[productPage(path, "/"), breadcrumbs]} />
+      <IndustryMain>
+        <section className="wrap guide-intro">
+          <div>
+            <nav className="eyebrow" aria-label="Breadcrumb">
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Frame initializes the demo catalog on document load. */}
+              <a href="/use-cases">Use cases</a> / <span aria-current="page">Freight brokerage</span>
+            </nav>
+            <h1>AI for freight brokers</h1>
+            <p className="lead">
+              Brain OS by <GuideLink className="inline" href="/about">Endurance AI Labs</GuideLink> connects your transportation management system (TMS) with dispatch messages
+              and delivery paperwork. Draft orders, find unbilled loads and see which charges
+              still need a receipt.
+            </p>
+            <div className="actions">
+              <button className="btn" data-demo="freight" data-page="loads">Try the freight demo</button>
+              <a className="inline" href="/book">Book a walkthrough</a>
+            </div>
+          </div>
+          <a className={styles.illustration} href="#load-608">
+            <span className="model depot" aria-hidden="true" />
+            <span className={styles.tag}>Review load 608 <ArrowDown size={15} aria-hidden="true" /></span>
+          </a>
+        </section>
+
+        <section className={`wrap chapter ${styles.split}`} aria-labelledby="billing-title">
+          <div className="ledger-text">
+            <h2 id="billing-title">What can we bill today?</h2>
+            <p>
+              At one brokerage, Brain OS prepares a morning list of delivered loads that still
+              need billing, flags missing proof of delivery and identifies which carrier to contact.
+            </p>
+            <p>
+              On sample load 608, the receiver’s signature clears the $2,400 freight charge.
+              The $200 unloading fee needs its own receipt. Check the load number, amount and customer terms before adding the fee to the shipper invoice.
+            </p>
+            {/* The shared Frame binds dialogs and controls on a full document load. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a className="inline" href="/#how-it-works">Inspect the documents for load 608</a>
+            <a className="inline" href="/brain-os/use-cases#before-after">See the brokerage’s daily workflow</a>
+          </div>
+          <BillingExample />
+        </section>
+
+        <section className="wrap chapter ledger">
+          <div>
+            <h2>Where dispatch uses AI</h2>
+            <a className="inline" href="/brain-os/technical#tools">See the TMS integrations and controls</a>
+            <div className={`model ${freight.truck}`} aria-hidden="true" />
+          </div>
+          <div className="ledger-text">
+            <article>
+              <h3>Draft an order from a load sheet</h3>
+              <p>
+                In one brokerage’s Microsoft Teams workflow, a dispatcher shares a load sheet.
+                Brain OS checks the previous trip in McLeod and applies the customer’s rules.
+                The dispatcher reviews the draft in Teams before confirming the order.
+              </p>
+              <GuideLink className="inline" href="/guides/mcleod-order-entry">See order approval in McLeod</GuideLink>
+            </article>
+            <article>
+              <h3>Find a carrier for a lane</h3>
+              <p>
+                Ask who ran the lane before. Compare the equipment, last trip and contact details
+                for each carrier, then decide who to call.
+              </p>
+            </article>
+            <article>
+              <h3>Answer a shipper’s status request</h3>
+              <p>
+                Compare the stop record, driver’s latest text and carrier’s email in one place.
+                If the arrival times disagree, open the source messages before updating the shipper.
+              </p>
+              <GuideLink className="inline" href="/compare/brain-os-vs-ai-assistants">Compare a chat assistant with a connected dispatch workflow</GuideLink>
+            </article>
+          </div>
+        </section>
+
+        <section className={`wrap chapter ${styles.split}`} aria-labelledby="study-title">
+          <div className="ledger-text">
+            <h2 id="study-title">What one brokerage measured</h2>
+            <p>
+              From September 21 through 11:09 a.m. Eastern on September 25, 2026, five people
+              created 94 orders with Brain OS. The team later voided nine of those orders.
+            </p>
+            <a className="inline" href="/brain-os/use-cases">Read the dispatch case study</a>
+            <a className="inline" href="/brain-os/use-cases#calculator">Estimate time savings for your team</a>
+          </div>
+          <DispatchChart />
+        </section>
+
+        <section className="wrap chapter ledger">
+          <div>
+            <h2>Planning a pilot</h2>
+            <GuideLink className="inline" href="/guides">Explore the freight guides</GuideLink>
+            <p><GuideLink className="inline" href="/workflows">Try five freight workflows</GuideLink></p>
+            <p><GuideLink className="inline" href="/integrations">Check your systems</GuideLink></p>
+          </div>
+          <div className="ledger-text">
+            <article>
+              <h3>What stops a draft from changing McLeod?</h3>
+              <p>The first request produces a preview. Brain OS is instructed to wait for the dispatcher’s approval. McLeod changes require a separate confirmation call. The tool checks for that call and cannot independently verify the human reply.</p>
+              <a className="inline" href="/brain-os/technical#guard">Check permissions by role</a>
+            </article>
+            <article>
+              <h3>Do we need to change our TMS?</h3>
+              <p>
+                Brain OS connects to the system you already use. Start by checking which records
+                your TMS makes available, who can read them and which changes need approval.
+                One way to test the fit is to compare a read-only billing list with the one your
+                team prepares by hand.
+              </p>
+              <GuideLink className="inline" href="/guides/unbilled-loads">Build an unbilled loads report</GuideLink>
+              <GuideLink className="inline" href="/tools/accessorial-revenue">Check unbilled accessorials</GuideLink>
+            </article>
+            <article>
+              <h3>Can we also calculate broker commissions?</h3>
+              <p>
+                Margins is Endurance AI Labs’ separate product for calculating splits, reviewing exceptions and
+                tracing a payout back to the original load.
+              </p>
+              <a className="inline" href="/margins">Explore freight broker commission software</a>
+            </article>
+          </div>
+        </section>
+
+        <section className="wrap contact" id="contact">
+          <div>
+            <h2>Supercharge your logistics ops</h2>
+            <p className="lead">Bring your TMS name and the step that holds up billing.</p>
+          </div>
+          <div className="actions">
+            <a className="btn" href="/book">Book a Brain OS demo</a>
+            <a className="btn ghost" href="/pricing#compare">Compare products</a>
+          </div>
+        </section>
+      </IndustryMain>
+    </Frame>
+  );
+}

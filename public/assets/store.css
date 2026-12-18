@@ -1,0 +1,187 @@
+#store-root {
+  --pine: var(--brand-ink);
+  --leaf: var(--brand-selected);
+  --hairline: var(--brand-line);
+  color: var(--brand-ink);
+  container-type: inline-size;
+  scroll-margin-top: 20px;
+}
+.os-shell {
+  background: var(--brand-paper);
+  border: 1px solid var(--brand-rule);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(185px, 19%) minmax(0, 1fr);
+  box-shadow: 0 12px 36px -18px #20201e2b;
+  font-size: 15px;
+  line-height: 1.48;
+}
+.os-shell svg {width: 20px; height: 20px; flex: none}
+.os-shell button {font: inherit; text-align: left; color: inherit; cursor:pointer}
+.os-shell .os-filters button {border:0;background:transparent;color:var(--brand-muted);font-size:13px}
+.os-shell .os-filters button:hover {background:var(--brand-inset)}
+.os-shell .os-filters button[aria-pressed=true] {color:var(--brand-ink);background:var(--brand-secondary);font-weight:600}
+.os-store-nav {border-bottom:1px solid var(--hairline);padding-bottom:10px}
+.os-shell .os-store-nav button[aria-pressed=true] {background:transparent;box-shadow:0 2px var(--pine);border-radius:0}
+.os-shell button:focus-visible {outline-offset: -3px}
+.os-rail {background: var(--brand-canvas); border-right: 1px solid var(--hairline)}
+.os-brand, .os-nav button, .os-row, .os-bar, .os-actions, .os-output b {
+  display: flex; align-items: center; gap: 10px;
+}
+.os-brand {font-size: 21px; font-weight: 650; letter-spacing: -.6px; padding: 22px}
+.os-shell i {width: 38px; height: 38px; display: grid; place-items: center; background: var(--leaf); color: var(--pine); border-radius: 9px}
+.os-brand i {width: 32px; height: 32px; background: var(--pine); color: var(--on-action,white)}
+.os-nav {padding: 12px}
+.os-nav button {padding: 11px 12px; border-radius: 7px; width: 100%; margin-bottom: 5px; font-weight: 500}
+.os-shell button:hover {background-color: var(--brand-inset)}
+.os-shell button[aria-pressed=true] {color: var(--pine); background: var(--leaf); font-weight: 600}
+.os-row, .os-bar {justify-content: space-between}
+.os-bar {padding: 17px 28px; border-bottom: 1px solid var(--hairline); font-size: 14px; color: var(--brand-muted)}
+.os-bar strong {color: var(--pine)}
+.os-shell small {color: var(--brand-brown); font-size: 13px}
+.os-bar small:before {content: ''; display: inline-block; margin-right: 7px; width: 6px; height: 6px; border-radius: 50%; background: #876b56; vertical-align: middle}
+.os-main {padding: clamp(18px, 2.3cqw, 32px); min-height: 530px}
+#store-root h3 {font-size: clamp(24px, 3cqw, 33px); line-height: 1.15; font-weight: 600; letter-spacing: -.04em}
+.os-heading {flex-wrap: wrap}
+.os-heading input {border: 1px solid var(--brand-rule); border-radius: 7px; padding: 9px 14px; width: min(100%, 320px); background: var(--brand-paper); font-size: 15px}
+.os-filters {display: flex; flex-wrap: wrap; gap: 4px; margin: 20px 0}
+.os-filters button, .os-actions button, .os-pages button, .os-foot b {font-size: 14px; padding: 7px 10px; border-radius: 6px; font-weight: 500}
+.os-cards {display: grid; gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr))}
+.os-shell .os-card {
+  padding: 18px; display: flex; flex-direction: column; gap: 8px; align-items: stretch; background:#f8f8f7; min-width:0; overflow-wrap:anywhere;
+  border: 1px solid var(--hairline); border-radius: 10px;
+  font-size: 14px; color: var(--brand-text);
+}
+.os-shell .os-card:hover,.os-shell .os-card:focus-visible {border-color:#a68a71;background:var(--brand-inset)}
+.os-card .os-row {width:100%;min-width:0;flex-wrap:wrap}
+.os-card .os-row:first-child {margin-bottom:12px}
+.os-card .os-row svg {width:18px;height:18px;color:var(--brand-text)}
+.os-card .os-row small {font-size:10px;font-weight:550;letter-spacing:.055em;text-transform:uppercase;color:var(--brand-text)}
+.os-shell .os-card .os-foot {padding-top:11px;border-top:1px solid var(--hairline);font-size:12px;gap:6px;color:var(--brand-muted)}
+.os-card .os-foot b {display:inline-flex;align-items:center;gap:6px;padding:0;border:none;background:transparent;font-size:12px;font-weight:550}
+.os-card .os-foot svg {width:15px;height:15px}
+.os-card > span:nth-child(3) {margin-bottom:12px;line-height:1.55;font-size:13px}
+.os-shell .os-card strong {font-weight:560;letter-spacing:-.025em}
+.os-card strong {font-weight: 620; font-size: 18px; letter-spacing: -.035em; line-height: 1.2; color: var(--brand-ink)}
+.os-foot {margin-top: auto; padding-top: 8px; font-size: 13px}
+.os-actions button, .os-pages button, .os-foot b {border: 1px solid var(--brand-rule); color: var(--pine); background: var(--brand-paper)}
+.os-pages {margin-top: 18px; color: var(--brand-muted); font-size: 14px}
+.os-pages button:disabled {opacity: .45; cursor: default}
+.os-main h3 + .os-cards {margin-top: 22px}
+#store-root .os-main p {margin: 14px 0; color: var(--brand-text)}
+.os-shell .os-back, .os-shell [data-clear] {color: var(--pine); text-decoration: underline; text-underline-offset: 4px; margin-bottom: 18px}
+.os-detail {display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0}
+.os-detail ol {list-style: decimal; padding-left: 20px; margin: 10px 0 20px}
+.os-detail li {margin-bottom: 7px}
+.os-output {border:1px solid var(--hairline);border-radius: 10px; background: var(--brand-canvas); padding: 24px; color: var(--pine)}
+.os-shell .os-primary {padding: 10px 16px; color: var(--on-action,white); background: var(--pine); border-radius: 6px; font-weight: 550}
+.os-shell .os-primary:hover {background: var(--brand-deep)}
+.os-actions {flex-wrap: wrap}
+.os-note {font-size: 13px}
+.os-shell .os-list {display: grid; gap: 6px; width: 100%; margin-top: 14px; border-bottom: 1px solid var(--hairline); padding: 16px 0}
+@container (max-width: 1030px) {
+  .os-shell {display: block}
+  .os-rail, .os-nav {display: flex; flex-wrap: wrap; align-items: center; border-right: none}
+  .os-brand {padding: 12px 18px}
+  .os-nav {padding: 6px 12px}
+  .os-nav button {width: auto; font-size: 14px; margin: 0; padding: 9px}
+}
+@container (max-width: 770px) {
+  .os-cards {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .os-detail {grid-template-columns: 1fr; gap: 8px}
+  .os-bar {padding: 12px 18px}
+}
+@container (max-width: 540px) {
+  .os-cards {grid-template-columns: 1fr}
+  .os-shell .os-card {padding: 14px; gap: 6px}
+  .os-card .os-foot {padding-top: 0}
+  .os-nav button svg,.os-bar span {display: none}
+  .os-nav {padding: 0 6px 8px}
+  .os-nav button {font-size: 13px; padding: 8px 6px}
+  .os-filters {gap: 2px; margin: 12px 0}
+  .os-filters button {font-size: 13px; padding: 6px}
+  .os-heading input {width: 100%}
+  .os-main {padding: 13px; min-height: 340px}
+  .os-pages {flex-wrap: wrap}
+}
+
+.os-toolbar {margin: .65rem 0}
+.os-toolbar label {display: inline-flex; gap: 9px; align-items: center; font-size: 13px}
+.os-toolbar select,.os-run-form :is(input,select) {
+  border: 1px solid var(--brand-rule); border-radius: 7px; padding: 7px 9px; color: var(--brand-ink); background: var(--brand-paper);
+  min-width: 0; width: 100%; font: inherit;
+}
+#store-root .os-main .os-count {font-size: 13px; margin-block: 12px}
+.os-workflow-heading {margin-bottom: 12px}
+.os-workflow-heading small {font-size: 13px; font-weight: 550}
+.os-workflow-meta {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-block: 16px}
+.os-workflow-meta div,.os-playbooks section,.os-run-report {
+  padding: 14px; border: 1px solid var(--hairline); border-radius: 9px;
+}
+.os-workflow-meta dt {font-weight: 620; font-size: 13px; margin-bottom: 4px}
+.os-workflow-meta dd {margin: 0; color: var(--brand-text); font-size: 14px}
+#store-root h4 {font-size: 16px; margin: 0 0 6px; font-weight: 650}
+.os-playbooks {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 15px 0 22px}
+.os-playbooks section {background: var(--brand-canvas)}
+.os-playbooks section p {font-size: 14px}
+.os-index {margin-block: 8px; padding: 9px 12px; border: 1px solid var(--hairline); border-radius: 7px}
+.os-index summary,.os-run-notes summary {cursor: pointer; font-weight: 600}
+.os-index ul,.os-run-notes ul {list-style: disc; padding-left: 20px; margin-block: 10px}
+.os-index li button,.os-index li a {display: inline-block; padding-block: 3px; text-decoration: underline; text-underline-offset: 3px}
+.os-index summary small {margin-left: 5px; font-weight: 400}
+.os-run-form fieldset {border: none; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 0 0 14px}
+.os-run-form legend {padding: 0 0 6px; font-size: 13px; font-weight: 650}
+.os-run-form label {display: grid; align-content: start; gap: 4px; font-size: 13px}
+.os-run-error:empty {display: none}
+.os-run-report {margin-block: 12px; background: var(--brand-paper)}
+.os-run-report h4 {margin-top: 8px!important}
+.os-report-scroll {overflow: auto; border: 1px solid var(--hairline); border-radius: 7px; margin-bottom: 12px}
+.os-report-scroll table {min-width: 580px; width: 100%; border-collapse: collapse; font-size: 13px; background: var(--brand-paper)}
+.os-report-scroll :is(th,td) {padding: 8px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top}
+.os-report-scroll th {background: var(--brand-inset)}
+.os-report-scroll tr:last-child td {border-bottom: none}
+.os-run-notes {margin: 10px 0}
+.os-run-notes li {margin-bottom: 7px}
+@container (max-width: 600px) {
+  .os-playbooks,.os-workflow-meta {grid-template-columns: 1fr}
+}
+.os-run-documents dl {display: grid; gap: 8px; margin: 12px 0}
+.os-run-documents dt {font-weight: 650}
+.os-run-documents dd {margin: 2px 0 0}
+.os-run-documents button {border: 1px solid var(--hairline); border-radius: 6px; padding: 6px 9px}
+
+.os-policy-groups {display: grid; gap: 10px}
+.os-run-form .os-policy-groups fieldset {border: 1px solid var(--brand-line); border-radius: 8px; padding: 9px 11px 11px; margin: 0}
+.os-run-form .os-policy-groups legend {padding: 0 5px; margin-left: -2px}
+.os-run-form label small {color: var(--brand-text); font-size: 11px; line-height: 1.3}
+.os-run-form-actions {display: flex; flex-wrap: wrap; gap: 7px 11px; align-items: center; margin-top: 13px}
+.os-run-form-actions [data-defaults] {text-decoration: underline; text-underline-offset: 3px}
+.os-decision-summary {display: flex; gap: 6px; flex-wrap: wrap; padding: 0; margin: 9px 0 12px; list-style: none}
+.os-decision-summary li {border: 1px solid var(--hairline); border-radius: 6px; padding: 3px 8px; font-size: 13px}
+.os-applied-criteria {margin: 10px 0 14px}
+.os-applied-criteria summary {font-weight: 600; cursor: pointer}
+.os-applied-criteria dl {display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 7px}
+.os-applied-criteria dl div {border: 1px solid var(--hairline); border-radius: 6px; padding: 7px 9px}
+.os-applied-criteria dt {font-size: 12px; color: var(--brand-text)}
+.os-applied-criteria dd {margin: 2px 0 0; font-weight: 600}
+@container (max-width: 400px) {
+  .os-run-form .os-policy-groups fieldset {grid-template-columns: 1fr}
+}
+
+@container (min-width: 741px) {
+  .os-interactive-detail {grid-template-columns: minmax(190px, 1fr) minmax(0, 2fr); align-items: start}
+}
+#store-root .os-heading h3 {margin:0}
+#store-root .os-heading p {margin:6px 0 0}
+#store-root .os-store-nav {margin:0 0 24px}
+
+/* Keep the actions reachable on large review registers. */
+#store-root .os-report-scroll {max-height: min(56dvh, 480px); overscroll-behavior-x: contain}
+#store-root .os-report-scroll th {position: sticky; top: 0; z-index: 1; background: var(--brand-inset)}
+#store-root .os-report-scroll td {font-variant-numeric: tabular-nums}
+#store-root .os-report-scroll tbody tr:hover {background: var(--brand-canvas)}
+#store-root .os-run-report {scroll-margin-block-start: 24px}
+#store-root :is(.os-main,.os-output,.os-policy-groups,.os-run-form fieldset,.os-run-form label) {min-width: 0}
+#store-root .os-run-form :is(select,input) {max-width: 100%; box-sizing: border-box}
+#store-root .os-shell.os-workspace {display: block}

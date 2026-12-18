@@ -9,7 +9,7 @@
 export const closeCTAs = {
   // TODO(alex): swap for a /logistics-specific Cal.com link if desired —
   // currently pointing at the main intro calendar.
-  callUrl: "https://calendar.notion.so/meet/alexsok/endurance-intro",
+  callUrl: "/book",
   callLabel: "Book a call with Alex",
 
   // TODO(alex): drop the deck PDF in /public/logistics/endurance-logistics-deck.pdf

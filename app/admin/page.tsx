@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { cookies } from "next/headers";
-import { computeAdminToken } from "@/lib/admin-auth";
+import { adminAuthorized } from "@/lib/admin-auth";
 import { createClient } from "@/lib/supabase/server";
 import AdminLogin from "@/components/admin/AdminLogin";
 import AdminDashboard from "@/components/admin/AdminDashboard";
@@ -38,8 +39,8 @@ async function fetchStats() {
 export default async function AdminPage() {
   const cookieStore = await cookies();
   const authCookie = cookieStore.get("admin_auth")?.value;
-  const expectedToken = computeAdminToken();
-  const isAuthenticated = !!expectedToken && authCookie === expectedToken;
+  const allowed = await adminAuthorized(authCookie);
+  const isAuthenticated = allowed;
 
   const stats = isAuthenticated ? await fetchStats() : null;
   const message = MESSAGES[new Date().getDay() % MESSAGES.length];
@@ -48,7 +49,7 @@ export default async function AdminPage() {
     <div className="min-h-screen" style={{ background: "#f7f7f4", color: "#262510", fontFamily: "var(--font-figtree)" }}>
       <div className="max-w-2xl mx-auto px-6 py-16">
         <div className="mb-10">
-          <img src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-5 w-auto mb-3" />
+          <Image unoptimized width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-5 w-auto mb-3" />
           <h1 className="text-2xl font-semibold" style={{ letterSpacing: "-0.025em" }}>Mission Control</h1>
           <p className="text-sm mt-1" style={{ color: "#7a7974" }}>Portal Administration</p>
         </div>
@@ -75,7 +76,7 @@ export default async function AdminPage() {
                   </p>
                   {quote ? (
                     <p className="text-sm font-medium leading-snug" style={{ color: "#262510", letterSpacing: "-0.01em" }}>
-                      "{quote}"
+                      &ldquo;{quote}&rdquo;
                     </p>
                   ) : (
                     <>

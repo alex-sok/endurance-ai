@@ -1,0 +1,28 @@
+#modal:has(.sales-info){width:min(490px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--brand-paper);color:var(--brand-ink);padding:0;border:1px solid var(--brand-rule);border-radius:8px}
+:is(#modal,#pricing-signup) .sales-info{padding:28px;line-height:1.4}
+:is(#modal,#pricing-signup) .sales-info .eyebrow{font-size:11px;letter-spacing:.11em;color:var(--brand-muted)}
+:is(#modal,#pricing-signup) .sales-info h2{font:500 clamp(25px,5vw,31px)/1.1 var(--demo-font,Arial,sans-serif)!important;letter-spacing:-.045em;margin:13px 0 20px!important}
+:is(#modal,#pricing-signup) .sales-info .sales-calendar{display:flex;align-items:center;gap:13px;background:var(--brand-ink);color:#fff;padding:15px 17px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:600}
+:is(#modal,#pricing-signup) .sales-calendar:hover{background:var(--brand-deep)}
+:is(#modal,#pricing-signup) .sales-calendar svg{flex:none;width:20px;height:20px}
+:is(#modal,#pricing-signup) .sales-calendar small{display:block;font-size:12px;color:var(--brand-selected);font-weight:400;margin-top:2px}
+.sales-divider{font-size:13px;display:flex;gap:12px;align-items:center;color:var(--brand-text);margin:19px 0 14px}
+.sales-divider:before,.sales-divider:after{content:"";height:1px;background:var(--brand-rule);flex:1}
+:is(#modal,#pricing-signup) .sales-info form{display:grid;gap:12px}
+:is(#modal,#pricing-signup) .sales-info label{display:grid;font-size:13px;font-weight:550;gap:4px}
+:is(#modal,#pricing-signup) .sales-info :is(input,select,textarea){display:block;box-sizing:border-box;min-width:0;width:100%;line-height:1.4;font-family:inherit;font-weight:400;font-size:14px;color:var(--brand-ink);background:white;border:1px solid var(--brand-rule);padding:10px 11px;border-radius:5px}
+:is(#modal,#pricing-signup) .sales-info textarea{resize:vertical;min-height:72px}
+:is(#modal,#pricing-signup) .sales-info :focus-visible{outline:2px solid var(--brand-brown);outline-offset:2px}
+:is(#modal,#pricing-signup) .sales-info .button{padding:13px 16px;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--brand-ink);color:white;border-radius:5px;font-size:14px;margin-top:5px}
+:is(#modal,#pricing-signup) .sales-info .status:empty,:is(#modal,#pricing-signup) .sales-info [hidden]{display:none!important}
+:is(#modal,#pricing-signup) .sales-info .status{font-size:13px}
+@media(max-width:550px){
+ :is(#modal,#pricing-signup) .sales-info{padding:20px 16px}
+ :is(#modal,#pricing-signup) .sales-info :is(input,select,textarea){font-size:16px}
+ :is(#modal,#pricing-signup) .sales-info .sales-calendar{padding:12px;gap:9px}
+ :is(#modal,#pricing-signup) .sales-info .sales-calendar small{font-size:11px}
+}
+#modal .sales-info .extra-fields summary{font-size:13px;cursor:pointer;color:var(--brand-text)}
+#modal .sales-info .extra-fields label{margin-top:10px}
+#modal .sales-info form small{font-size:12px;color:var(--brand-muted);text-align:center}
+#modal .sales-info .button svg{width:16px;height:16px}

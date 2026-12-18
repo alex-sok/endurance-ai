@@ -12,13 +12,6 @@ export const BRAIN_BANDS = [
   { range: "141 and up", monthly: "Quoted", annual: "Quoted" },
 ];
 
-export const BRAIN_PRICING_META = {
-  title: "Pricing — Brain",
-  description:
-    "One monthly number, priced on the people who can ask. No setup fee. Running in production inside a freight brokerage since June 2026.",
-  canonical: "https://endurancelabs.ai/brain/pricing",
-};
-
 export const BRAIN_PRICING_HERO = {
   kicker: "Brain · Pricing",
   h1: "Priced on the people",

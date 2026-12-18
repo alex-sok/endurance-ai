@@ -1,0 +1,149 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import sharp from "sharp";
+import { stat } from "node:fs/promises";
+import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
+import { showcases } from "../app/industry-resources/showcases.ts";
+import { sectors, sections, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
+import { apps } from "../public/assets/catalog.js";
+import { policies } from "../public/assets/workflow-review-policies.js";
+
+test("industry directories list every guide under one public URL", () => {
+  const expected = [];
+  const topics = new Set();
+  for (const sector of sectors) {
+    expected.push(hubPath(sector));
+    assert.equal(sector.topics.length, 5, sector.name);
+    for (const topic of sector.topics) {
+      assert.ok(!topics.has(topic.slug), topic.slug);
+      topics.add(topic.slug);
+      for (const section of sections) {
+        const path = topicPath(sector, section, topic);
+        assert.equal(industryPages[path].type, "article", path);
+        expected.push(path);
+      }
+    }
+  }
+  assert.deepEqual(Object.keys(industryPages).sort(), expected.sort());
+  for (const field of ["title", "description"]) {
+    assert.equal(new Set(Object.values(industryPages).map(page => page[field])).size, expected.length, field);
+  }
+});
+
+test("each industry features a working example from its own guides and distinct artwork", async () => {
+  const images = new Set();
+  for (const sector of sectors) {
+    const { topic, sample, modelWidth } = showcases[sector.slug];
+    assert.ok(sector.topics.some(item => item.slug === topic), topic);
+    assert.notEqual(sample.original.result, sample.revised.result, topic);
+    const { image } = industryPages[hubPath(sector)];
+    assert.ok(!images.has(image.url), sector.slug);
+    images.add(image.url);
+    const scene = await sharp("public" + image.url).metadata();
+    assert.deepEqual([scene.width, scene.height], [image.width, image.height], sector.slug);
+    const model = await sharp("public/assets/industry/" + sector.slug + "-model.webp").metadata();
+    assert.deepEqual([model.width, model.height], [modelWidth, modelWidth], sector.slug);
+  }
+});
+
+test("directory sources have accurate width descriptors and smaller mobile downloads", async () => {
+  for (const slug of ["freight-brokerage", ...sectors.map(sector => sector.slug)]) {
+    for (const kind of ["landscape", "model"]) {
+      if (slug === "freight-brokerage" && kind === "model") continue;
+      const original = slug === "freight-brokerage"
+        ? "app/use-cases/freight-brokerage/sierra.webp"
+        : `public/assets/industry/${slug}${kind === "model" ? "-model" : ""}.webp`;
+      const source = await stat(original);
+      for (const width of directoryWidths[kind]) {
+        const file = "public" + directoryImage(slug, kind, width);
+        const image = await sharp(file).metadata();
+        assert.equal(image.format, "webp", file);
+        assert.equal(image.width, width, file);
+        assert.equal(image.height, kind === "model" ? width : Math.round(width / 2.34), file);
+        assert.ok((await stat(file)).size < source.size, file);
+      }
+    }
+  }
+});
+
+test("industry guides open the right catalog entries with consistent sample policies", async () => {
+  const used = new Set();
+  for (const sector of sectors) {
+    const { guides } = await import("../app/industry-resources/content/" + sector.slug + ".ts");
+    assert.deepEqual(Object.keys(guides).sort(), sector.topics.map(topic => topic.slug).sort());
+    for (const guide of Object.values(guides)) {
+      assert.ok(!used.has(guide.app), guide.app);
+      used.add(guide.app);
+      const demo = apps.find(entry => entry.id === guide.app);
+      assert.ok(demo?.example && demo?.systems && demo?.steps.length, guide.app);
+      const shared = sector.slug === "facilities" && guide.app === "obligations";
+      assert.equal(demo.industry, shared ? "Cross-industry" : sector.name, guide.app);
+      if (!guide.example) continue;
+
+      // A worked example supplements the policy text for these demonstrations.
+      // Validate both the configured limit and which side of it triggers review.
+      const [direction, value, unit] = policies[guide.app];
+      const limit = unit === "$" ? "$" + value : value + (unit === "days" ? " " : "") + unit;
+      assert.ok(guide.example.includes(limit), [guide.app, limit].join(" "));
+      const below = /below|falls short/.test(guide.example);
+      assert.equal(below, direction === "min", guide.app);
+      if (!below) assert.match(guide.example, /above|exceeds|older than|crosses/, guide.app);
+    }
+  }
+});
+
+test("illustrative revisions and fee calculations reconcile", async () => {
+  const expectations = {
+    construction: [
+      ["wip-schedules", "example", 150000 * .68 - 90000],
+      ["wip-schedules", "revised", 150000 * .60],
+      ["pay-applications", "revised", 80000 * .90],
+    ],
+    manufacturing: [["job-cost-variance", "revised", 320 + 180 - 120]],
+    "real-estate": [["capital-draw-review", "revised", 500000 * .60 * .90 - 230000]],
+    "auto-dealerships": [["warranty-claim-follow-up", "revised", 690 - 610]],
+    "architecture-firms": [["design-scope-fees", "revised", 2 * 32 * 150]],
+    energy: [["field-ticket-billing", "revised", 8 * 145]],
+    "golf-courses": [["golf-outing-billing", "revised", 6300 - 2000 - 500]],
+    hospitality: [["delivery-payout-checks", "revised", 1200 - 1140 - 25]],
+  };
+  for (const [industry, checks] of Object.entries(expectations)) {
+    const { guides } = await import("../app/industry-resources/content/" + industry + ".ts");
+    for (const [slug, field, amount] of checks) {
+      const guide = guides[slug];
+      const demo = apps.find(app => app.id === guide.app);
+      const answer = guide[field] ?? demo[field];
+      assert.ok(answer.includes("$" + amount.toLocaleString("en-US")), slug);
+    }
+  }
+});
+
+test("responsive assets match their declared widths and preserve aspect ratios", async () => {
+  async function check(name, dimensions) {
+    const image = await sharp("public/assets/" + name + "-compact.webp").metadata();
+    assert.deepEqual([image.width, image.height], dimensions, name);
+  }
+  for (const { slug } of sectors) {
+    await check("industry/" + slug, [768, 256]);
+  }
+  await check("industry/freight-brokerage", [768, 256]);
+  for (const film of ["brain-hero", "margins-hero", "industry-hero", "financial-ops"]) {
+    await check(film, [960, 480]);
+  }
+});
+
+test("integration and comparison examples have distinct records and review methods", async () => {
+  const examples = new Set();
+  for (const { slug } of sectors) {
+    const { guides } = await import("../app/industry-resources/content/" + slug + ".ts");
+    for (const { mapping, manual, workload, costCheck } of Object.values(guides)) {
+      assert.equal(mapping.length, 3);
+      for (const line of [...mapping, manual, costCheck]) {
+        assert.ok(line.trim() && !examples.has(line), line);
+        examples.add(line);
+      }
+      const [count, unit, current, pilot] = workload;
+      assert.ok(unit.trim() && [count, current, pilot].every(n => Number.isInteger(n) && n > 0), slug);
+    }
+  }
+});

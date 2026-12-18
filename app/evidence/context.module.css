@@ -1,0 +1,5 @@
+.reference { margin: 1.5rem 0; padding-block: 1.3rem; border-block: 1px solid var(--line) }
+.reference a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; line-height: 1.42; font-weight: 500; color: var(--ink) }
+.reference a:hover { text-decoration: underline; text-underline-offset: .22em }
+.reference svg { color: var(--orange); flex: none }
+.reference p { margin: .65rem 0 0; font-size: .98rem; line-height: 1.6; color: var(--soft) }

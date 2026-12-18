@@ -1,3 +1,5 @@
+import { notionKey } from "@/lib/notion-sync";
+import { readJson, sameOrigin } from "@/lib/http-security";
 /**
  * POST /api/admin/portals
  *
@@ -8,7 +10,7 @@
  */
 
 import { cookies } from "next/headers";
-import { computeAdminToken } from "@/lib/admin-auth";
+import { adminAuthorized } from "@/lib/admin-auth";
 import { createClient } from "@/lib/supabase/server";
 import { fetchAndChunkPage } from "@/lib/notion-sync";
 import { embedBatch } from "@/lib/embed";
@@ -36,24 +38,28 @@ function parseNotionPageId(url: string): string | null {
 
 export async function POST(request: Request) {
   // ── Rate limiting ─────────────────────────────────────────────────────────────
+  if (!sameOrigin(request)) return new Response(null,{status:403});
   const ip = getIP(request);
-  if (!rateLimit(ip, 30, 60_000)) {
+  if (!await rateLimit("admin/portals:" + ip, 30, 60_000)) {
     return Response.json({ error: "Too many requests" }, { status: 429 });
   }
 
   // ── Auth ─────────────────────────────────────────────────────────────────────
   const cookieStore = await cookies();
   const authCookie = cookieStore.get("admin_auth")?.value;
-  const expectedToken = computeAdminToken();
+  const allowed = await adminAuthorized(authCookie);
 
-  if (!expectedToken || authCookie !== expectedToken) {
+  if (!allowed) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   // ── Parse body ───────────────────────────────────────────────────────────────
   let body: Record<string, string>;
   try {
-    body = await request.json();
+    body = await readJson(request,16384);
+    if (Object.entries(body).some(([key,value]) =>
+      typeof value !== "string" && !(key === "is_published" && typeof value === "boolean")
+    )) return new Response(null,{status:400});
   } catch {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }
@@ -67,7 +73,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!/^[a-z0-9-]+$/.test(slug)) {
+  if (!/^[a-z0-9-]{1,100}$/.test(slug)) {
     return Response.json(
       { error: "Slug must be lowercase letters, numbers, and hyphens only" },
       { status: 400 }
@@ -84,8 +90,8 @@ export async function POST(request: Request) {
   }
 
   // ── Hash password ─────────────────────────────────────────────────────────────
+  if (typeof password !== "string" || password.trim() !== password || !password.length || Buffer.byteLength(password)>72) return Response.json({error:"Use an access code up to 72 bytes."},{status:400});
   const passwordHash = await bcrypt.hash(password, 12);
-  const passwordHint = `${password.slice(0, 2)}****`;
 
   const supabase = await createClient(true);
 
@@ -111,7 +117,6 @@ export async function POST(request: Request) {
       accent_color: accent_color?.trim() || "#7c3aed",
       is_published: true,
       password_hash: passwordHash,
-      password_hint: passwordHint,
       config: { notion_pages: notionPageId ? [notionPageId] : [] },
     })
     .select("id")
@@ -119,19 +124,19 @@ export async function POST(request: Request) {
 
   if (portalError || !portal) {
     return Response.json(
-      { error: portalError?.message ?? "Failed to create portal" },
+      { error: "Failed to create portal" },
       { status: 500 }
     );
   }
 
   // ── Create sections ───────────────────────────────────────────────────────────
   const { error: sectionsError } = await supabase.from("portal_sections").insert(
-    DEFAULT_SECTIONS.map((s) => ({ ...s, portal_id: portal.id, body: "" }))
+    DEFAULT_SECTIONS.map((s) => ({ ...s, portal_id: portal.id, content: {} }))
   );
 
   if (sectionsError) {
     return Response.json(
-      { error: `Portal created but sections failed: ${sectionsError.message}` },
+      { error: "Portal created but sections failed" },
       { status: 500 }
     );
   }
@@ -139,9 +144,10 @@ export async function POST(request: Request) {
   // ── Sync Notion (if page provided) ────────────────────────────────────────────
   let syncResult: Record<string, unknown> | null = null;
 
-  if (notionPageId && process.env.NOTION_API_TOKEN) {
+  const notionToken = notionKey();
+  if (notionPageId && notionToken) {
     try {
-      const chunks = await fetchAndChunkPage(notionPageId, process.env.NOTION_API_TOKEN);
+      const chunks = await fetchAndChunkPage(notionPageId, notionToken);
 
       if (chunks.length > 0) {
         const BATCH_SIZE = 20;
@@ -174,17 +180,16 @@ export async function POST(request: Request) {
       } else {
         syncResult = { chunks_found: 0, chunks_embedded: 0, note: "No content found in Notion page" };
       }
-    } catch (err) {
-      console.error("[admin] Sync failed:", err);
+    } catch {
+      console.error("[admin] Sync failed");
       syncResult = { error: "Sync failed — run manually after fixing Notion connection" };
     }
   }
 
   return Response.json({
     ok: true,
-    portal_url: `${process.env.NEXT_PUBLIC_SITE_URL}/mission/${slug}`,
+    portal_url: `${new URL(request.url).origin}/mission/${slug}`,
     slug,
-    password,
     sync: syncResult,
   });
 }

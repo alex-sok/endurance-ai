@@ -1,0 +1,31 @@
+.freight-workflow .board{padding:0}
+.freight-workflow .portal-tools input{width:min(100%,360px)}
+.freight-workflow .portal-table th button{text-decoration:none;font:inherit}
+.freight-workflow .detail.over{inset:auto var(--ds-page-gutter) auto auto;top:76px;margin:0;color:var(--ds-on-surface)}
+.freight-workflow .detail.over::backdrop{background:#0002}
+.freight-workflow .floor-main,.freight-workflow .queue-list{min-width:0}
+.freight-workflow .head-acts{max-width:100%}
+@media(max-width:680px){
+  .freight-workflow .searchbar{min-width:0;max-width:100%}
+  .freight-workflow .searchbar input{min-width:0}
+  .freight-workflow .ds-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.freight-workflow .ca-scope-chips .chip:not(.on){opacity:1}
+.freight-workflow .ca-scope-chips .chip.on{background:var(--ds-on-surface);color:var(--ds-surface)}
+.freight-workflow .portal-table .tbl :is(th,td){padding-inline:8px}
+.freight-workflow .portal-table .tbl .btn{min-height:30px;white-space:nowrap}
+.freight-workflow .portal-table .tbl .code{text-underline-offset:3px}
+
+.freight-board-asof {display:flex;flex-wrap:wrap;gap:6px 18px;margin:5px 0 14px;color:var(--muted);font-size:var(--fs-small)}
+.freight-history-toggle {display:flex;align-items:center;gap:7px;margin:8px 0 13px;width:fit-content;font-size:var(--fs-small);cursor:pointer}
+.freight-detail-records {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:13px 0}
+.freight-detail-records div {padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.freight-detail-records dt {color:var(--muted);font-size:var(--fs-small)}
+.freight-detail-records dd {margin:0;font-weight:500;overflow-wrap:anywhere}
+.freight-map {padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.freight-map-heading {display:flex;gap:8px;align-items:center;justify-content:space-between}
+.freight-map-heading h2 {margin:0;font-size:var(--fs-h2,18px)}
+.freight-map-caption {margin:4px 0 12px;color:var(--muted);font-size:var(--fs-small)}
+.freight-map canvas {display:block;width:100%;height:clamp(240px,40vw,510px);border-radius:8px;cursor:crosshair}
+.freight-map-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:5px;max-height:210px;overflow:auto;margin-top:9px}
+.freight-map-list button {text-align:left;white-space:normal}

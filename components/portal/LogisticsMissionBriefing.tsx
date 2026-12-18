@@ -296,8 +296,6 @@ function RadarChart({ data }: { data: { label: string; value: number }[] }) {
         const lr = r + 22;
         const lx = cx + lr * Math.cos(angle);
         const ly = cy + lr * Math.sin(angle);
-        // Score dot position (slightly further)
-        const sr = r + 8;
         return (
           <g key={i}>
             <text
@@ -366,7 +364,7 @@ export function LogisticsMissionBriefing() {
           </div>
         </div>
         <p className="text-sm mt-4 leading-relaxed text-[#7a7974]">
-          Complete engagement overview covering company context, identified challenges, Endurance AI's approach, phase roadmap, joint team, and success metrics.
+          Complete engagement overview covering company context, identified challenges, Endurance AI&apos;s approach, phase roadmap, joint team, and success metrics.
         </p>
       </div>
 
@@ -407,7 +405,7 @@ export function LogisticsMissionBriefing() {
                 technological differentiation.
               </p>
               <p>
-                Endurance AI was introduced through the client's president in February 2026. After two intro meetings,
+                Endurance AI was introduced through the client&apos;s president in February 2026. After two intro meetings,
                 an onsite discovery visit by Ben Keeney, and ongoing communication, the opportunity is now at
                 <span
                   className="mx-1 px-1.5 py-0.5 text-xs"
@@ -814,7 +812,7 @@ export function LogisticsMissionBriefing() {
               ))}
             </div>
             <p className="text-xs text-[#7a7974] mt-4" style={{ fontFamily: "var(--font-jetbrains)" }}>
-              Hours saved per week at 5 hrs/employee. The client's headcount across both
+              Hours saved per week at 5 hrs/employee. The client&apos;s headcount across both
               offices makes even conservative adoption meaningful.
             </p>
           </Card>
@@ -831,7 +829,7 @@ export function LogisticsMissionBriefing() {
               </Bullet>
               <Bullet>
                 <span className="font-semibold text-[#262510]">Or an honest no-go</span>{" "}
-                which is totally okay. Either outcome delivers maximum value for the client's time invested.
+                which is totally okay. Either outcome delivers maximum value for the client&apos;s time invested.
               </Bullet>
             </div>
             <p className="text-sm leading-relaxed text-[#7a7974] mt-3">

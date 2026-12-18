@@ -2,7 +2,7 @@
 // rate card, the year drawn, and two product frames carry most of the page.
 export const PRICE = {
   implementation: "$9,500",
-  implementationCredit: "$792",     // 12 x 792 returns the fee, so year one equals year two
+  implementationCredit: "$792", // Approximate monthly amount, rounded to whole dollars.
   warrantyBar: "$12,000",
   floor: 25,
   effective: "September 2026",
@@ -16,13 +16,6 @@ export const BANDS = [
   { range: "176 to 275", monthly: "$6,500", annual: "$78,000" },
   { range: "276 and up", monthly: "Quoted", annual: "Quoted" },
 ];
-
-export const PRICING_META = {
-  title: "Pricing — Margins",
-  description:
-    "One monthly number, set from your own pay runs and fixed for the year. Implementation credited back in full. The pilot is free.",
-  canonical: "https://endurancelabs.ai/margins/pricing",
-};
 
 export const PRICING_HERO = {
   kicker: "Margins · Pricing",
@@ -43,8 +36,8 @@ export const PRICE_BLOCK = {
 
 export const YEAR_BLOCK = {
   kicker: "02 · What a year costs",
-  title: "Implementation, credited back in full.",
-  note: "Implementation is $9,500 at signature. Beginning in the month your third live run closes, we apply a $792 monthly credit for twelve months. That milestone determines when the credits start.",
+  title: "How the implementation credit works",
+  note: `Implementation costs ${PRICE.implementation} at signature. Subscription credits begin in the month your third live run closes and continue for twelve months. That works out to about ${PRICE.implementationCredit} per month. Your written quote sets the exact installments and rounding.`,
 };
 
 export const BUYS_BLOCK = {
@@ -65,7 +58,7 @@ export const BUYS_BLOCK = {
 
 export const TRUST_BLOCK = {
   kicker: "04 · What we take on",
-  title: "The pilot and implementation credit.",
+  title: "The pilot and mispayment credit",
   points: [
     {
       label: "The pilot is free",
@@ -73,7 +66,11 @@ export const TRUST_BLOCK = {
     },
     {
       label: "A credit tied to mispayments caught",
-      body: "If Margins does not catch $12,000 of mispayment in your first twelve months, we credit the $9,500 back.",
+      body: `If Margins catches less than ${PRICE.warrantyBar} in mispayments during your first twelve months, the stated credit is ${PRICE.implementation}. The published threshold concerns mispayments caught before payment.`,
+    },
+    {
+      label: "How do the two credits interact?",
+      body: "The monthly credit depends on when a live run closes. The mispayment credit depends on the amount caught. Use your written quote to confirm eligibility, timing and whether the credits can be combined before calculating your total cost.",
     },
   ],
 };
@@ -102,6 +99,7 @@ export const FAQ = {
     },
     {
       q: "Our TMS already reports commissions.",
+      related: { href: "/compare/margins-vs-tms" as const, label: "Check whether your TMS can handle commissions" },
       a: "Compare how it handles effective dates, approvals, duplicate loads, and locked statements. Margins connects those controls to the pay run; in the published case study, that helped identify roughly $39,400 assigned to the wrong broker before payment.",
     },
     {

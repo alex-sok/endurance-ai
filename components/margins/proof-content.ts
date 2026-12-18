@@ -49,13 +49,6 @@ export type LedgerRow = {
   figure: string;
 };
 
-export const PROOF_META = {
-  title: "Margins in production — Endurance AI Labs",
-  description:
-    "Twenty weeks of commission settlement at one freight brokerage. Examine the production figures, approval rules, exceptions, and audit trail.",
-  canonical: "https://endurancelabs.ai/margins/proof",
-};
-
 export const PROOF_HERO = {
   kicker: "Margins · The record",
   title: "Margins in production.",

@@ -8,7 +8,7 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
-  if (!rateLimit(`proposal-auth:${getIP(request)}`, 10, 60000))
+  if (!await rateLimit(`proposal-auth:${getIP(request)}`, 10, 60000))
     return new Response("Please try again shortly.", { status: 429 });
   const { slug } = await params;
   let code: string;

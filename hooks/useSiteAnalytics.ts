@@ -14,12 +14,14 @@ function post(payload: Record<string, unknown>, beacon = false) {
 
 export function useSiteAnalytics() {
   const sessionId    = useRef<string | null>(null);
-  const sessionStart = useRef<number>(Date.now());
-  const sectionStart = useRef<number>(Date.now());
+  const sessionStart = useRef<number>(0);
+  const sectionStart = useRef<number>(0);
   const activeSection = useRef<string | null>(null);
 
   // Create session on mount
   useEffect(() => {
+    if (!document.cookie.split("; ").includes("endurance_analytics=yes") ||
+        navigator.doNotTrack === "1" || ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)) return;
     fetch("/api/site/track", {
       method:  "POST",
       headers: { "Content-Type": "application/json" },
@@ -29,6 +31,7 @@ export function useSiteAnalytics() {
       .then((d) => {
         sessionId.current    = d.session_id ?? null;
         sessionStart.current = Date.now();
+        sectionStart.current = sessionStart.current;
       })
       .catch(() => {});
   }, []);

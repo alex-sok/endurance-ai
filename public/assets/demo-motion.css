@@ -1,0 +1,20 @@
+@import url("./icon-light.css");
+
+/* Keep tables, drag surfaces and navigation stationary. The demo player
+   animates its own timeline, so only the framing controls change here. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes desk-open {from {opacity:.76}}
+  @keyframes desk-detail {from {opacity:.58;translate:0 3px}}
+
+  :is([data-brain],[data-desk]) main {animation:desk-open .36s ease-out}
+  main [data-arrival="shown"] {animation:desk-open .46s ease-out}
+  main :is(.stat,.bbox,.bw-launch,.home-app,.kpi,.metric)[data-arrival="shown"] {
+    animation:desk-detail .46s cubic-bezier(.2,.68,.25,1) backwards;
+  }
+  [data-brain="demo"] .bar .tabs button, [data-brain="console"] .side-item,
+  [data-desk] :is(.ws-nav-link,.bw-nav-link,.nav-link) {
+    transition:background-color .18s ease-out,color .18s ease-out;
+  }
+  [data-brain="demo"] .bar .demo-note, [data-brain="console"] .demostrip,
+  [data-brain="reel"] .overlay .ohint {animation:desk-detail .52s cubic-bezier(.2,.68,.25,1) backwards}
+}

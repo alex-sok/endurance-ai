@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-desk="real-estate">
+<head>
+<link rel="stylesheet" href="/assets/brand.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackwater Partners | BrainOS</title>
+<link rel="stylesheet" href="/assets/demo-theme.css">
+<link rel="stylesheet" href="/assets/real-estate.css">
+<link rel="stylesheet" href="/assets/store.css">
+<link rel="stylesheet" href="/assets/brain-chat.css">
+<script type="module" src="/assets/brain-chat.js"></script>
+<script type="module" src="/assets/real-estate.js"></script>
+<link rel="stylesheet" href="/assets/demo-analytics.css">
+<link rel="stylesheet" href="/assets/real-estate-comps.css">
+<link rel="stylesheet" href="/assets/real-estate-ic.css">
+<link rel="stylesheet" href="/assets/portal-unified.css"><link rel="stylesheet" href="/assets/sales.css"><link rel="stylesheet" href="/assets/workbench.css">
+<link rel="stylesheet" href="/assets/demo-motion.css">
+<script type="module" src="/assets/demo-motion.js"></script>
+</head>
+<body data-brain-chat-workspace="real-estate">
+<a class="bw-skip" href="#bw-main">Skip to content</a>
+<div id="bw-shell">
+  <aside id="bw-sidebar" class="bw-sidebar" aria-label="Workspace">
+    <a class="bw-brand" href="#overview"><span aria-hidden="true">BP</span><span>Blackwater Partners<small>Your workspace</small></span></a>
+    <button type="button" class="bw-nav-search" data-search><span data-ui-icon="search"></span>Search <kbd>⌘K</kbd></button>
+    <nav id="bw-navigation" aria-label="Workspace navigation"></nav>
+    <a class="bw-user" href="#settings"><span aria-hidden="true">MP</span><span>Morgan Price<small>Managing partner</small></span></a>
+  </aside>
+  <div class="bw-content">
+    <header class="bw-header">
+      <div class="bw-location">
+        <button type="button" class="bw-mobile" aria-label="Open workspace navigation" aria-expanded="false" aria-controls="bw-sidebar">☰</button>
+        <span>Workspace</span><span aria-hidden="true">›</span><strong id="bw-crumb">Home</strong>
+      </div>
+      <div class="bw-header-actions">
+        <a class="bw-button demo-primary" href="#app-store"><span data-ui-icon="grid"></span>App Store</a>
+        <button class="bw-button" type="button" data-brain-chat><span data-ui-icon="spark"></span>BrainOS Chat</button>
+      </div>
+    </header>
+    <main id="bw-main" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="bw-detail" aria-labelledby="bw-detail-title">
+  <form method="dialog"><button class="bw-button" aria-label="Close detail">×</button></form>
+  <div id="bw-property"></div>
+</dialog>
+<dialog id="modal" aria-labelledby="modal-title">
+  <button type="button" class="bw-dialog-close bw-button" data-close aria-label="Close">×</button>
+  <div id="modal-content"></div>
+</dialog>
+</body>
+</html>

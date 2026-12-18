@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { computeAdminToken } from "@/lib/admin-auth";
+import { adminAuthorized } from "@/lib/admin-auth";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -59,8 +59,8 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   // ── Admin auth gate ───────────────────────────────────────────────────────
   const cookieStore = await cookies();
   const authCookie  = cookieStore.get("admin_auth")?.value;
-  const expected    = computeAdminToken();
-  if (!expected || authCookie !== expected) redirect("/admin");
+  const allowed = await adminAuthorized(authCookie);
+  if (!allowed) redirect("/admin");
 
   const { portal: activePortalSlug, view = "portals" } = await searchParams;
   const isSiteView = view === "site";

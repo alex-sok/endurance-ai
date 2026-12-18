@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
-import { computeAuthToken } from "@/lib/portal-auth";
+import { portalAuthorized } from "@/lib/portal-auth";
 import { embedText } from "@/lib/embed";
 
 export const dynamic = "force-dynamic";
@@ -56,7 +56,7 @@ export async function POST(
 
   // Rate limiting
   const ip = getIP(request);
-  if (!rateLimit(ip, 15, 60_000)) {
+  if (!await rateLimit("portal-chat:" + ip, 15, 60_000)) {
     return new Response("Too many requests", { status: 429 });
   }
 
@@ -73,14 +73,9 @@ export async function POST(
     return new Response("Portal not found", { status: 404 });
   }
 
-  // ── Auth gate: require valid portal cookie if portal is password-protected ──
-  if (portal.password_hash) {
-    const cookieStore = await cookies();
-    const authCookie = cookieStore.get(`portal_auth_${slug}`)?.value;
-    const expectedToken = computeAuthToken(slug, portal.password_hash);
-    if (authCookie !== expectedToken) {
-      return new Response("Unauthorized", { status: 401 });
-    }
+  const authCookie = (await cookies()).get(`portal_auth_${slug}`)?.value;
+  if (!portalAuthorized(slug, portal.password_hash, authCookie)) {
+    return new Response("Unauthorized", { status: 401 });
   }
 
   // Parse messages

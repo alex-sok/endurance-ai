@@ -1,0 +1,107 @@
+/* Shared inquiry and CRM time picker. */
+#contact-dialog {
+  position:fixed;inset:0;margin:auto;padding:0;width:min(35.5rem,94vw);max-width:none;
+  max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain;
+  border:0;border-radius:1.15rem;background:#131416;box-shadow:0 20px 90px #0009;
+}
+#contact-dialog::backdrop {background:#030405bc;backdrop-filter:blur(6px)}
+html:has(#contact-dialog[open]) {overflow:hidden}
+#contact-dialog .el-close {
+  position:absolute;top:1rem;right:1rem;display:grid;place-items:center;width:2rem;height:2rem;
+  border:0;border-radius:50%;background:transparent;color:#b8bbc0;cursor:pointer;
+}
+#contact-dialog .el-close:hover {background:#ffffff0d;color:white}
+.el-inquiry {
+  color-scheme:dark;min-width:0;max-width:100%;padding:clamp(1.25rem,3vw,2.15rem);
+  box-sizing:border-box;border-radius:1.15rem;background:#131416;box-shadow:inset 0 0 0 1px #ffffff15;
+  color:#f5f6f7;font:400 .91rem/1.5 Geist,Arial,sans-serif;text-align:left;letter-spacing:-.01em;
+}
+.el-inquiry * {box-sizing:border-box}
+.el-inquiry [hidden] {display:none!important}
+.el-inquiry :is(h2,p,form) {margin:0;max-width:none;padding:0}
+.el-inquiry .el-kicker,.el-inquiry .el-spec,.el-spec span,.el-inquiry small,.el-inquiry .el-calendar-link {
+  display:flex;align-items:center;gap:.4rem;color:#a6a9b2;font-size:.813rem;font-weight:430;letter-spacing:-.006em;
+}
+.el-inquiry svg {flex:none}
+.el-inquiry .el-kicker {margin-bottom:.62rem}
+.el-inquiry h2,.endurance-site .el-inquiry h2 {
+  color:#f6f6f7;font-size:clamp(1.5rem,2.3vw,1.83rem);line-height:1.17;font-weight:530;letter-spacing:-.041em;
+}
+.el-inquiry h2:focus {outline:0}
+.el-inquiry .el-help {margin:.5rem 0 1.35rem;color:#abaeb6;font-size:.92rem;line-height:1.47}
+.el-inquiry form,.el-inquiry .el-pair {display:grid;gap:.92rem}
+.el-inquiry .el-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+.el-inquiry .el-pair label {grid-template-rows:1fr auto}
+.el-inquiry label {display:grid;min-width:0;gap:.35rem;color:#dfe0e3;font-size:.835rem;font-weight:480}
+.el-inquiry :is(label,summary) em {font-size:.77rem;font-style:normal;color:#9a9da6;font-weight:400}
+.el-inquiry .el-more summary {display:list-item;list-style:revert;cursor:pointer;color:#c4c7cc;font-size:.83rem;padding-block:.3rem}
+.el-inquiry .el-more summary:hover {color:white}
+.el-inquiry .el-more > :not(summary) {margin-top:.8rem}
+.el-inquiry :is(input,textarea,select,.el-times button) {
+  margin:0;padding:.6rem .76rem;border-radius:.55rem;border:1px solid #ffffff22;
+  min-height:2.56rem;min-width:0;width:100%;background:#0e0f11;color:#f1f2f3;
+  font:400 .92rem/1.4 Geist,Arial,sans-serif;letter-spacing:-.01em;transition:border-color .15s,background-color .15s;
+}
+.el-inquiry :is(input,textarea)::placeholder {color:#868993;opacity:1}
+.el-inquiry :is(input,textarea,select,.el-times button):hover {border-color:#ffffff42}
+.el-inquiry :is(input,textarea,select,a,button,summary):focus-visible,#contact-dialog .el-close:focus-visible {
+  outline:2px solid #e6e7eb;outline-offset:2px;
+}
+.el-inquiry textarea {resize:vertical;min-height:4.35rem;max-height:13rem}
+.el-inquiry select,.el-inquiry button {cursor:pointer}
+.el-inquiry .el-submit {
+  display:flex;width:100%;justify-content:center;align-items:center;gap:.55rem;
+  margin:.25rem 0 0;min-height:2.78rem;background:#ededee;color:#0d0e10;border:0;
+  border-radius:2rem;font:540 .93rem/1.3 Geist,Arial,sans-serif;letter-spacing:-.015em;transition:background .2s;
+}
+.el-inquiry .el-submit:hover:not(:disabled) {background:#fff}
+.el-inquiry button:disabled {opacity:.52;cursor:default}
+.el-inquiry small {font-size:.77rem;justify-content:center}
+.el-inquiry .el-error {color:#f1b9ae}
+.el-inquiry .el-spec {flex-wrap:wrap;gap:1.1rem;margin:.9rem 0 1.6rem}
+.el-inquiry .el-message,.el-inquiry .el-summary {margin:1rem 0;padding:1.25rem;border-radius:.7rem;background:#ffffff07;color:#c4c7cc}
+.el-inquiry .el-summary strong {font-weight:510;color:#f1f2f3}
+.el-inquiry .el-summary p {margin-top:.45rem}
+.el-inquiry .el-select {display:grid;position:relative;align-items:center}
+.el-inquiry .el-select select {appearance:none;padding-right:2.5rem}
+.el-inquiry .el-select svg {position:absolute;right:.9rem;color:#b5b8bf;pointer-events:none}
+.el-inquiry .el-day {position:relative;align-items:center;margin:.95rem 0}
+.el-inquiry .el-day select {appearance:none;padding:.8rem 2.7rem;background:#1d1e21;font-weight:510}
+.el-inquiry .el-day svg {position:absolute;left:1rem;pointer-events:none}
+.el-inquiry .el-day svg:last-child {left:auto;right:1rem}
+.el-inquiry .el-times {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.52rem;margin:-.3rem -.3rem .9rem;padding:.3rem;max-height:12.8rem;overflow:auto}
+.el-inquiry .el-times button {font-size:.86rem;padding:.6rem .24rem;font-variant-numeric:tabular-nums}
+.el-inquiry .el-times button[aria-pressed=true] {background:#e3e4e6;color:#101114}
+.el-inquiry .el-skip,.el-inquiry .el-calendar-link {width:fit-content;margin:1rem auto 0;color:#b9bbc3;text-decoration:none;font-size:.84rem}
+.el-inquiry .el-skip {display:block;background:none;padding:.1rem .2rem;border:0}
+.el-inquiry :is(.el-calendar-link,.el-skip):hover {color:white}
+.endurance-site .el-book {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--column-gap);align-items:start;padding-block:clamp(3rem,6vw,6rem) var(--section-space);max-width:74rem}
+.el-book h1 {font-size:clamp(2.65rem,4.25vw,4rem);line-height:1.07;font-weight:510;letter-spacing:-.053em;margin:.5rem 0 1.2rem}
+.el-book section p {max-width:24em;font-size:clamp(1.05rem,1.45vw,1.2rem);line-height:1.55;color:#aaadb5;letter-spacing:-.016em}
+.el-book .model {max-width:27rem;margin:.6rem auto 0}
+.el-book #booking {scroll-margin-top:calc(var(--nav) + 1rem);min-width:0}
+.el-book section .el-email {margin-top:1rem;font-size:.9rem}
+.el-book .el-email a,.el-inquiry noscript a,.el-inquiry .el-error a {color:#ececee;text-decoration:underline;text-underline-offset:.2em}
+.early-access .el-inquiry {margin-top:2rem}
+.endurance-site .directory-intro:has(+ .desk-browser) .lead {font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.5;font-weight:420;letter-spacing:-.012em}
+@media (prefers-reduced-motion:no-preference) {
+  #contact-dialog[open],.el-calendar {animation:el-appear .28s cubic-bezier(.2,.7,.3,1)}
+  @keyframes el-appear {from {opacity:0;transform:translateY(7px)}}
+}
+@media (max-width:900px) {
+  .endurance-site .el-book {max-width:36rem;grid-template-columns:minmax(0,1fr);gap:2rem;padding-block:2.6rem 4rem}
+  .el-book .model {display:none}
+}
+@media (max-width:600px) {
+  .endurance-site .el-book {gap:1.35rem;padding-top:1.6rem}
+  .el-book h1 {font-size:clamp(1.9rem,8.5vw,2.5rem);text-wrap:balance;margin:0 0 .9rem}
+  .el-book section p {font-size:1rem;line-height:1.5}
+  #contact-dialog {max-height:calc(100dvh - 1rem);width:calc(100vw - 1rem)}
+  .el-inquiry :is(input,select,textarea) {font-size:1rem}
+  .el-inquiry .el-pair,.el-inquiry form {gap:.72rem}
+  .el-inquiry .el-help {font-size:.875rem;margin-bottom:1rem}
+  .el-inquiry small {justify-content:start;font-size:.745rem}
+}
+@media (max-width:370px) {
+  .el-inquiry .el-pair {grid-template-columns:1fr}
+}

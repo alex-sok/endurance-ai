@@ -450,7 +450,7 @@ export function GTProjectPlan() {
       {/* ── TIMELINE ───────────────────────────────────────────────────────── */}
       {activeTab === "timeline" && (
         <Section>
-          {TIMELINE.map((w, wi) => (
+          {TIMELINE.map((w) => (
             <Card key={w.week}>
               <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
                 <div>

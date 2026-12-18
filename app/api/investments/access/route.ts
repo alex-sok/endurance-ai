@@ -7,8 +7,6 @@ import { NextRequest, NextResponse } from "next/server";
  * On match, sets the httpOnly access cookie and returns 200.
  */
 
-export const runtime = "edge";
-
 const COOKIE_NAME = "endurance-investments-access";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 

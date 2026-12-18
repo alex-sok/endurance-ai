@@ -8,13 +8,7 @@ import { NextRequest, NextResponse } from "next/server";
  * Constant-time compares the submitted password against COPPERLINE_PASSWORD.
  * On match, sets the httpOnly access cookie and returns 200. On mismatch,
  * returns 401 with no detail.
- *
- * Runtime: edge — matches the middleware that gates the route, and keeps
- * the password env var off the Node bundle. Mirrors the /logistics gate;
- * the salt differs so a leaked cookie from one route never unlocks another.
  */
-
-export const runtime = "edge";
 
 const COOKIE_NAME = "endurance-copperline-access";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days

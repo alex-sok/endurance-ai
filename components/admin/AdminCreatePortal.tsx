@@ -9,7 +9,6 @@ interface PortalResult {
   ok: boolean;
   portal_url: string;
   slug: string;
-  password: string;
   sync: {
     chunks_found?: number;
     chunks_embedded?: number;
@@ -118,7 +117,7 @@ export default function AdminCreatePortal() {
 
           <div className="space-y-3">
             <ResultRow label="Portal URL" value={result.portal_url} />
-            <ResultRow label="Password" value={result.password} />
+            <p>Share the client password separately.</p>
           </div>
 
           {result.sync && (
@@ -169,9 +168,11 @@ export default function AdminCreatePortal() {
         </div>
 
         <UnderlineField
+          type="password"
+          autoComplete="new-password"
+          maxLength={72}
           label="Password"
-          hint="Client login password"
-          placeholder="GT2024"
+          hint="Use a unique password for this client."
           value={form.password}
           onChange={(e) => set("password", e.target.value)}
           required

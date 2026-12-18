@@ -1,0 +1,5 @@
+Fictional load ID,Delivery status,TMS bill date,Ledger invoice match,Proof of delivery,Base freight USD,Unloading fee USD,Unloading receipt,Sample customer terms,Expected decision,Next step
+608,Delivered,Blank,None,Signed,2400,200,Missing,Signed proof required for freight and a matching receipt for fees. Split invoices allowed.,Review base freight only,Send 2400 USD for review and hold the 200 USD fee until the receipt matches.
+609,Delivered,Blank,Existing invoice matches load and customer reference,Signed,1800,0,No fee,Signed proof required.,Reconcile existing invoice,Confirm the ledger match and reconcile the TMS bill date before creating any new invoice.
+610,Delivered,Blank,None,Signed,2100,150,Receipt shows a different load,One complete invoice required with signed proof and matching receipts.,Hold full draft,Request the correct receipt for the 150 USD fee and verify it against this shipment.
+611,Delivered,Blank,None,Signature page missing,1950,0,No fee,Signed proof required.,Hold full draft,Request the signature page from the carrier and retain the load on the follow-up list.

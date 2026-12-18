@@ -1,0 +1,231 @@
+/* Only the guide below each pricing intro adopts the Financial Ops typography. */
+.price-guide {
+  --ink:#f7f8f8;
+  --muted:#999da6;
+  --rule:1px solid #ffffff1d;
+  --section-gap:calc(1.35 * var(--section-space));
+  --detail-gap:clamp(3rem,5vw,4.75rem);
+  color:var(--ink);
+  color-scheme:dark;
+  font-family:"Inter Finance",Geist,sans-serif;
+  font-feature-settings:"cv01","ss03";
+  letter-spacing:normal;
+}
+.price-guide .btn {font-size:.875rem;min-height:2.35rem;padding:.5rem 1.08rem;letter-spacing:-.014em}
+.price-guide .story-wrap h2 {font-weight:510}
+.price-panel {
+  --pad:clamp(1.75rem,3vw,3rem);
+  width:min(70rem,100% - 2 * var(--gutter));margin-inline:auto;
+  display:grid;overflow:hidden;isolation:isolate;border:var(--rule);border-radius:.85rem;
+  background:linear-gradient(138deg,#141518,#0f1012 70%);
+  box-shadow:inset 0 1px #ffffff04;
+}
+.price-guide :is(.sales-row,.rate-notes) {font-size:.9375rem;letter-spacing:-.012em;line-height:1.6;color:#aaaeb6}
+.sales-row {
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:.85rem 2rem;padding:2rem 0;border-bottom:var(--rule);
+}
+.sales-row .story-link {font-size:.91rem}
+.price-guide .price-source {font-size:.84rem;letter-spacing:-.005em;line-height:1.6;color:#9498a1;text-wrap:pretty}
+
+/* One continuous canvas, separated by the same fine rules as the paired product features. */
+.platform-plans {grid-template-columns:repeat(3,minmax(0,1fr))}
+.platform-plans section {
+  display:grid;align-items:start;grid-template-rows:auto auto auto auto 1fr auto auto;
+  padding:0 var(--pad) calc(var(--pad) + .4rem);min-width:0;position:relative;
+}
+@supports (grid-template-rows:subgrid) {
+  .platform-plans section {grid-row:span 7;grid-template-rows:subgrid}
+}
+.platform-plans section+section {border-left:var(--rule)}
+.platform-plans .business-plan {background:linear-gradient(180deg,#ffffff06,#ffffff0b 55%,#ffffff05)}
+.plan-flow {
+  width:calc(100% + 2 * var(--pad));margin:.65rem calc(-1 * var(--pad)) .45rem;
+  height:clamp(5.5rem,8.15vw,7.25rem);display:block;
+  background:radial-gradient(#ffffff0c .7px,transparent .9px) center/13px 13px;
+  mask-image:linear-gradient(transparent,black 20%,black 80%,transparent);
+}
+.platform-plans h2 {font-size:1.24rem;font-weight:510;letter-spacing:-.03em;color:#d2d4d9}
+.platform-plans strong {
+  display:block;font-size:clamp(2.35rem,3.25vw,2.9rem);
+  font-weight:520;line-height:1.1;letter-spacing:-.042em;margin-top:1.35rem;
+}
+.platform-plans small {color:#a2a6b0;font-size:.87rem;margin-top:.45rem}
+.platform-plans p,.platform-plans li {
+  font-size:.917rem;line-height:1.54;letter-spacing:-.012em;text-wrap:pretty
+}
+.platform-plans p {margin:1.34rem 0 1.6rem;color:#b7bac2}
+.platform-plans .btn {width:100%;min-height:2.55rem}
+.platform-plans ul {
+  border-top:var(--rule);margin-top:2.05rem;padding:1.8rem 0 0;
+  list-style:none;display:grid;gap:.8rem;color:#d2d4da
+}
+.platform-plans li {display:flex;align-items:baseline;gap:.74rem;font-size:.89rem}
+.platform-plans li::before {
+  content:"";flex:none;width:.9rem;height:.9rem;align-self:flex-start;margin-top:.24em;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m2 8 4 4 8-8' stroke='%23b8bbc4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.price-guide .product-rates {margin-top:var(--section-space)}
+.price-guide .product-rates .story-eyebrow {margin-top:0;color:#969ba5;font-size:.9rem}
+.price-guide .product-rates h2 {font-size:clamp(1.875rem,2.75vw,2.5rem)}
+.product-rates p {max-width:26rem}
+.product-rates .btn {margin-top:1.75rem}
+
+/* Price bands. Keep both billing periods visible as the selection moves. */
+.rate-table {
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  max-width:76rem;width:calc(100% - 2 * var(--gutter));margin-top:1.75rem;font-variant-numeric:tabular-nums;
+}
+.rates-brain {--accent:#b0bcff;--glow:#7f8cf61f}
+.rates-margins {--accent:#ffbc91;--glow:#f199641a}
+.rate-display {
+  padding:var(--pad);position:relative;isolation:isolate;min-height:22.5rem;
+  background:radial-gradient(ellipse at 38% 98%,var(--glow),transparent 68%);
+  border-right:var(--rule);
+}
+.rate-display .story-eyebrow {color:#b7bac2}
+.rate-display .rate-figure {font-size:clamp(2.7rem,4.55vw,4.1rem);font-weight:520;line-height:1.13;letter-spacing:-.049em;margin:.85rem 0 .5rem}
+.rate-figure span {font-size:1rem;color:#a3a7ae;font-weight:430;letter-spacing:-.012em}
+.rate-display .annual-rate {font-size:.98rem;letter-spacing:-.015em;color:#b0b3bb}
+.rate-display .story-link {margin-top:.45rem}
+.rate-plot {
+  position:absolute;inset:auto var(--pad) -1.2% auto;width:calc(100% - 2 * var(--pad));height:42%;
+  z-index:-1;color:#5d616b;mask-image:linear-gradient(black 56%,#000c 76%,transparent);
+}
+.rate-plot .active-rate {color:var(--accent)}
+.rate-plot .active-rate path {filter:drop-shadow(0 0 5px currentColor)}
+.rate-plot .active-rate rect {opacity:.76}
+.rate-list {align-self:center;overflow-x:auto;padding:clamp(1.3rem,2.45vw,2.4rem)}
+.rate-table table {font-size:.965rem;letter-spacing:-.015em;line-height:1.4;table-layout:fixed}
+.rate-table th {font-weight:455}
+.rate-table :is(td,th) {text-align:right;vertical-align:middle;padding:.96rem 1.2rem;white-space:nowrap}
+.rate-table th:first-child {text-align:left;width:42%}
+.rate-table thead th {font-size:.875rem;color:#a4a8b1;padding-top:.5rem;padding-bottom:1.3rem}
+.rate-table tbody tr {position:relative;color:#c5c7cf}
+.rate-table tbody tr+tr {border-top:1px solid #ffffff0e}
+.rate-table tbody button {display:flex;align-items:center;gap:.9rem}
+.rate-table tbody button::before {
+  content:"";width:.9rem;height:.9rem;flex:none;border-radius:50%;
+  box-shadow:inset 0 0 0 1px #ffffff3d;
+}
+.rate-table tbody button::after {content:"";position:absolute;inset:0;border-radius:.52rem}
+.rate-table tbody button:focus-visible {outline:none}
+.rate-table tbody button:focus-visible::after {outline:2px solid var(--orange);outline-offset:1px}
+.rate-table tbody tr:hover {color:white}
+.rate-table tbody tr:hover button::after {background:#ffffff06}
+.rate-table tbody tr:has([aria-pressed=true]) {color:#fff}
+.rate-table tbody [aria-pressed=true]::before {box-shadow:inset 0 0 0 1.25px var(--accent);background:radial-gradient(circle,var(--accent) 33%,transparent 36%)}
+.rate-table tbody [aria-pressed=true]::after {background:#ffffff0c;box-shadow:inset 0 0 0 1px #ffffff10}
+.rate-notes {display:grid;grid-template-columns:1.25fr 1fr;gap:var(--column-gap);margin-top:2.3rem}
+
+/* Deployment figures and the implementation credit example */
+.deployment-metrics {
+  display:grid;grid-template-columns:1.03fr 1.3fr 1.3fr 1fr .76fr;
+  border-block:var(--rule);padding-block:2.75rem;margin-top:var(--detail-gap)
+}
+.deployment-metrics>div {display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.75rem;padding-right:1.35rem}
+.deployment-metrics>div+div {border-left:var(--rule);padding-left:clamp(1.15rem,2.3vw,2.15rem)}
+.deployment-metrics>div:last-child {padding-right:0}
+.deployment-metrics dd {font-weight:510;letter-spacing:-.04em;font-size:clamp(2rem,3.2vw,2.85rem);line-height:1.12}
+.deployment-metrics dt {font-size:.93rem;letter-spacing:-.012em;line-height:1.44;color:#cbccd2}
+.deployment-metrics small {display:block;color:var(--muted);margin-top:.42rem;font-size:.83rem}
+.deployment .price-source {margin-top:1.55rem;max-width:47rem}
+.credit-example {margin:var(--detail-gap) auto 0;padding:clamp(1.75rem,3.9vw,3.5rem);border:var(--rule);border-radius:.85rem;background:linear-gradient(145deg,#151619,#101113)}
+.credit-example figcaption {font-weight:510;font-size:1.1rem;letter-spacing:-.022em;margin-bottom:2.25rem}
+.credit-row {display:grid;grid-template-columns:10rem minmax(0,1fr) 6rem;align-items:center;gap:1rem;margin-top:1rem;font-size:.93rem;color:#c4c6cc}
+.credit-row strong {text-align:right;font-variant-numeric:tabular-nums;font-size:1.15rem;letter-spacing:-.02em}
+.credit-track {display:flex;gap:3px;overflow:hidden;border-radius:.35rem}
+.credit-track>span {
+  display:flex;align-items:center;min-height:2.8rem;font-weight:520;color:#e0deff;
+  background:linear-gradient(90deg,#393553,#27243a);padding-left:1rem;font-size:.89rem;
+}
+.credit-track>span:last-child {flex:1}
+.credit-track>span:not(:last-child) {color:#ffe0cb;background:linear-gradient(100deg,#7d4936,#543023)}
+.credit-key {display:flex;gap:1.4rem;justify-content:center;margin:1.4rem 0 2.1rem}
+.credit-key span {display:flex;align-items:center;gap:.55rem;color:#bcbec6;font-size:.84rem}
+.credit-key span::before {content:"";width:.6rem;height:.6rem;border-radius:.16rem;background:#efa77b}
+.credit-key span+span::before {background:#b5acf4}
+.credit-example .price-source {padding-top:1.5rem;border-top:var(--rule)}
+.price-trust {padding-top:var(--section-space);border-top:var(--rule)}
+.price-trust h3 {font-size:1.15rem;font-weight:510;letter-spacing:-.02em;margin-bottom:.65rem}
+.price-trust article+article {margin-top:2.2rem}
+.price-trust .story-link {margin-top:1.5rem}
+.price-trust .grace-link {display:flex;margin-top:1.25rem;color:#adb0b9}
+.price-trust+.story-specs {margin-top:var(--section-space)}
+
+@media (max-width:1050px) {
+  .price-panel {--pad:1.55rem}
+  .rate-table {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .rate-list {padding:1.25rem}
+  .rate-table :is(td,th) {padding-inline:.8rem}
+  .deployment-metrics {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2.5rem}
+  .deployment-metrics>div:nth-child(4) {border:none;padding-left:0}
+}
+@media (max-width:880px) {
+  .platform-plans {--pad:1.15rem}
+  .platform-plans .btn {font-size:.81rem;padding-inline:.7rem}
+  .rate-table table {font-size:.9rem}
+  .rate-table tbody button {gap:.55rem}
+  .rate-table :is(th,td) {padding-inline:.65rem}
+  .rate-table .rate-figure {font-size:2.4rem}
+  .rate-figure span {font-size:.85rem}
+  .credit-row {grid-template-columns:8.5rem minmax(0,1fr) 5rem}
+}
+@media (max-width:760px) {
+  .price-panel {grid-template-columns:minmax(0,1fr);--pad:clamp(1.4rem,6%,2.35rem)}
+  .platform-plans {max-width:30rem}
+  .platform-plans section {grid-row:auto;grid-template-rows:auto;display:flex;flex-direction:column;align-items:stretch}
+  .platform-plans section+section {border:0;border-top:var(--rule)}
+  .platform-plans .btn {font-size:.875rem}
+  .platform-plans strong {margin-top:.95rem}
+  .platform-plans ul {margin-top:1.45rem;padding-top:1.45rem}
+  .sales-row {flex-direction:column;align-items:flex-start;padding-block:1.5rem}
+  .rate-display {min-height:0;border:none;border-bottom:var(--rule);padding:1.75rem var(--pad)}
+  .rate-display .story-eyebrow {font-size:.875rem}
+  .rate-display .annual-rate {font-size:.88rem}
+  .rate-plot {inset:auto 0 0 auto;width:46%;height:65%;mask-image:linear-gradient(black 64%,transparent 100%)}
+  .rate-table .rate-figure {font-size:clamp(2rem,6.65vw,2.55rem);margin:.6rem 0 .3rem}
+  .rate-table .story-link {font-size:.85rem}
+  .rate-list {padding:1.15rem .9rem}
+  .rate-table :is(td,th) {padding:.87rem .55rem}
+  .rate-table thead th {font-size:.81rem;padding-top:.4rem;padding-bottom:.85rem}
+  .rate-notes {grid-template-columns:1fr;gap:1rem;margin-top:1.5rem}
+  .credit-example {padding:1.5rem}
+  .credit-example figcaption {font-size:1rem;margin-bottom:1.8rem}
+  .credit-row {grid-template-columns:1fr auto;gap:.55rem;margin-top:1.4rem;font-size:.9rem}
+  .credit-row strong {font-size:1rem}
+  .credit-track {grid-row:2;grid-column:1/-1}
+  .credit-track>span {min-height:2.5rem;padding-left:.75rem}
+  .credit-key {gap:1.15rem;justify-content:flex-start}
+  .credit-key span {font-size:.78rem;gap:.38rem}
+}
+@media (max-width:600px) {
+  .deployment-metrics {grid-template-columns:1fr 1fr;gap:2rem 1.25rem;padding-block:2rem}
+  .deployment-metrics>div,.deployment-metrics>div+div {padding:0;border:none}
+  .deployment-metrics>div:last-child {grid-column:1/-1}
+  .deployment-metrics dd {font-size:clamp(1.85rem,7vw,2.16rem)}
+  .deployment-metrics dt {font-size:.875rem}
+  .rate-plot {width:39%;height:51%}
+  .price-guide .sales-row .story-link {font-size:.875rem}
+}
+@media (max-width:440px) {
+  .rate-table table {font-size:clamp(.775rem,3.55vw,.895rem)}
+  .rate-table :is(th,td) {padding-inline:.38rem}
+  .rate-table thead th {font-size:.76rem}
+  .rate-table tbody button {gap:.37rem}
+  .rate-table tbody button::before {width:.75rem;height:.75rem}
+  .rate-list {padding-inline:.55rem}
+  .credit-example {padding:1.15rem}
+  .credit-key {gap:.75rem;flex-wrap:wrap}
+  .credit-key span {font-size:.73rem}
+  .credit-track>span {padding-left:.45rem;font-size:.8rem}
+}
+@media (max-width:360px) {
+  .rate-table :is(td,th) {padding-inline:.22rem}
+  .rate-table .rate-figure {font-size:1.8rem}
+  .rate-table .rate-figure span {font-size:.78rem}
+  .rate-plot {width:30%;height:46%}
+  .rate-display {padding:1.25rem 1rem}
+  .credit-example {padding:.9rem}
+  .credit-track>span {font-size:.76rem}
+}

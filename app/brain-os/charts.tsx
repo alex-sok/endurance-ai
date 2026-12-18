@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 
 /* Charts for the Brain OS pages, drawn in the page's own hand.
    Columns are SVG so they scale with the card; ranked lists are HTML so the
@@ -10,6 +10,11 @@ export type Point = { label: string; value: number; sub?: string; partial?: bool
 export type Row = { label: string; value: number; sub?: string; group?: string; tone?: 'blue' | 'warm' | 'light' };
 
 const fmt = (n: number) => n.toLocaleString('en-US');
+
+// Spread a series across the same short interval regardless of point count.
+const sequence = (i: number, length: number) => ({
+  '--plot-delay': Math.round(260 * i / Math.max(1, length - 1)) + 'ms',
+} as CSSProperties);
 
 function niceTop(max: number) {
   const raw = max / 4;
@@ -83,7 +88,7 @@ export function ColumnChart({ points, unit, label }: { points: Point[]; unit?: s
         const yTop = y(p.value);
         const labelled = i === 0 || i === points.length - 1 || i === extreme;
         return (
-          <g key={p.label}>
+          <g key={p.label} className="bp-column" style={sequence(i, points.length)}>
             <title>{`${p.label}${p.sub ? `, ${p.sub}` : ''}: ${fmt(p.value)}${unit ? ` ${unit}` : ''}`}</title>
             <path d={column(x, yTop, bw, T + plotH - yTop, 4)} fill={p.partial ? 'var(--bp-accent-light)' : 'var(--bp-accent)'} />
             {labelled ? <text className="bp-value" x={x + bw / 2} y={yTop - 9} textAnchor="middle">{fmt(p.value)}</text> : null}
@@ -123,7 +128,7 @@ export function PairedColumnChart({ labels, series, label }: { labels: string[];
         {labels.map((lab, i) => {
           const x0 = L + band * i + (band - (bw * 2 + gap)) / 2;
           return (
-            <g key={lab}>
+            <g key={lab} className="bp-column" style={sequence(i, labels.length)}>
               {series.map((s, k) => {
                 const v = s.values[i];
                 if (v === null) return null;
@@ -235,7 +240,7 @@ export function TimelineChart({ events, start, end, months, label }: { events: M
         const { cx, side, level, endAnchor } = layout[i];
         const ly = side === 'above' ? above[level] : below[level];
         return (
-          <g key={e.iso + e.short}>
+          <g key={e.iso + e.short} className="bp-milestone" style={sequence(i, events.length)}>
             <title>{`${e.date}: ${e.short}`}</title>
             <line x1={cx} x2={cx} y1={AXIS} y2={side === 'above' ? ly + 6 : ly - 12} stroke="var(--bp-border)" strokeWidth="1" />
             <circle cx={cx} cy={AXIS} r={5} fill="var(--bp-accent)" stroke="#ffffff" strokeWidth="2" />
@@ -293,7 +298,7 @@ export function CadenceChart({ rows, label }: { rows: CadenceRow[]; label: strin
             {i > 0 ? <line className="bp-axis" x1={0} x2={W - R} y1={y} y2={y} /> : null}
             <text x={0} y={mid - 2} className="bp-value" fontSize="13">{r.what}</text>
             <text x={0} y={mid + 14} fontSize="11">{r.note}</text>
-            {marks}
+            <g className="bp-schedule" style={sequence(i, rows.length)}>{marks}</g>
           </g>
         );
       })}
@@ -306,7 +311,7 @@ export type Spoke = { name: string; access: 'rw' | 'read' | 'write' | 'signin'; 
 
 // Brain OS in the middle, every system on a spoke, arrows for the direction data moves.
 export function IntegrationMap({ spokes, label }: { spokes: Spoke[]; label: string }) {
-  const W = 1200, H = 560, cx = W / 2, cy = H / 2, HUB = 64, RX = 440, RY = 200, NW = 190, NH = 46;
+  const W = 1200, H = 560, cx = W / 2, cy = H / 2, HUB = 64, RX = 440, RY = 200, NW = 190, NH = 62;
   const edge = (dx: number, dy: number) => Math.min(Math.abs(dx) > 1e-6 ? (NW / 2) / Math.abs(dx) : Infinity, Math.abs(dy) > 1e-6 ? (NH / 2) / Math.abs(dy) : Infinity);
   return (
     <>
@@ -327,12 +332,12 @@ export function IntegrationMap({ spokes, label }: { spokes: Spoke[]; label: stri
           const toHub = s.access === 'read' || s.access === 'rw';
           const toSystem = s.access === 'write' || s.access === 'rw';
           return (
-            <g key={s.name}>
+            <g key={s.name} className="bp-spoke" style={sequence(i, spokes.length)}>
               <title>{`${s.name}: ${s.note}`}</title>
-              <line x1={hx} y1={hy} x2={ex} y2={ey} stroke={s.access === 'signin' ? 'var(--bp-muted)' : 'var(--bp-accent)'} strokeWidth="1.5" markerStart={toHub ? 'url(#bp-arrow)' : undefined} markerEnd={toSystem ? 'url(#bp-arrow)' : undefined} />
-              <rect x={nx - NW / 2} y={ny - NH / 2} width={NW} height={NH} rx={8} fill="#ffffff" stroke="var(--bp-border)" />
-              <text x={nx} y={ny + 4} textAnchor="middle" className="bp-value" fontSize="13">{s.name}</text>
-              <text x={nx} y={ny + NH / 2 + 16} textAnchor="middle" fontSize="11">{s.note}</text>
+              <line pathLength="1" x1={hx} y1={hy} x2={ex} y2={ey} stroke={s.access === 'signin' ? 'var(--bp-muted)' : 'var(--bp-accent)'} strokeWidth="1.5" markerStart={toHub ? 'url(#bp-arrow)' : undefined} markerEnd={toSystem ? 'url(#bp-arrow)' : undefined} />
+              <rect x={nx - NW / 2} y={ny - NH / 2} width={NW} height={NH} rx={8} fill="var(--panel)" stroke="var(--bp-border)" />
+              <text x={nx} y={ny - 3} textAnchor="middle" className="bp-value" fontSize="13">{s.name}</text>
+              <text x={nx} y={ny + 15} textAnchor="middle" fontSize="11">{s.note}</text>
             </g>
           );
         })}

@@ -1,8 +1,4 @@
--- ─────────────────────────────────────────────────────────────────────────────
--- Seed: General Trucking Portal
--- AI Recruiting Initiative
--- ─────────────────────────────────────────────────────────────────────────────
-
+-- Freshly seeded customer portals remain private until provisioned.
 insert into portals (
   slug, client_name, tagline, hero_title, hero_body,
   accent_color, is_published, password_hash
@@ -14,8 +10,8 @@ values (
   'Your Mission Briefing',
   'General Trucking has 14 open dedicated driver lanes costing an estimated $1M+ in annual profit — business currently being sold off to partner carriers. This briefing outlines a phased AI-powered recruiting solution to fill those lanes faster, reduce qualification time from days to minutes, and improve driver retention through better expectation-setting.',
   '#5b8dee',
-  true,
-  '3a42920e62e556b1982a37df14d73be01d637675ac2637417bc08f2e63d767aa'
+  false,
+  null
 )
 on conflict (slug) do nothing;
 

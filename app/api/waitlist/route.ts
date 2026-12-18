@@ -1,76 +1,44 @@
-import { rateLimit, getIP } from "@/lib/rate-limit";
-import { createClient } from "@/lib/supabase/server";
+import { readJson } from "@/lib/http-security";
+import { getIP, rateLimit } from "@/lib/rate-limit";
+import { createClient, hasPortalStore } from "@/lib/supabase/server";
+import { allowInquiry, leadSchema, recordLead, sameSite } from "@/lib/website-leads";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 45;
 
-/* Waitlist signups. Same posture as /api/notify: origin allowlist, per-IP
-   rate limit, sanitized input, and a service-role insert into a table the
-   anon key can neither read nor write. Duplicates return ok without saying
-   so, so the endpoint cannot be used to test which emails are on the list. */
+export async function POST(request: Request) {
+  if (!sameSite(request)) return new Response("Forbidden", { status: 403 });
+  if (!await rateLimit("inquiry:" + getIP(request), 5, 60_000))
+    return new Response("Try again shortly", { status: 429 });
+  if (!request.headers.get("content-type")?.includes("application/json"))
+    return new Response(null, { status: 415 });
+  const raw = await readJson(request,16384).catch(() => null);
+  if (raw?.website) return Response.json({ ok: true });
+  const result = leadSchema.safeParse(raw);
+  if (!result.success) return new Response("Check your details", { status: 400 });
 
-const ALLOWED_ORIGINS = [
-  "https://endurancelabs.ai",
-  "https://www.endurancelabs.ai",
-];
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function sanitize(value: unknown, maxLen = 200): string {
-  return String(value ?? "")
-    .trim()
-    .replace(/[<>&"']/g, "")
-    .slice(0, maxLen);
-}
-
-export async function POST(req: Request) {
-  const origin = req.headers.get("origin") ?? "";
-  const isDev = process.env.NODE_ENV !== "production";
-  const isPreview = origin.endsWith(".vercel.app");
-  if (!isDev && !isPreview && !ALLOWED_ORIGINS.includes(origin)) {
-    return new Response("forbidden", { status: 403 });
-  }
-
-  if (!rateLimit(`waitlist:${getIP(req)}`, 5, 60_000)) {
-    return new Response("too many requests", { status: 429 });
-  }
-
-  let body: Record<string, unknown>;
+  const lead = result.data;
+  if (!await allowInquiry(lead)) return new Response(null,{status:429});
   try {
-    body = await req.json();
-  } catch {
-    return new Response("bad request", { status: 400 });
-  }
-
-  // honeypot: real people never fill this field
-  if (typeof body.website === "string" && body.website.length > 0) {
-    return new Response("ok", { status: 200 });
-  }
-
-  const email = sanitize(body.email).toLowerCase();
-  if (!EMAIL_RE.test(email)) {
-    return new Response("invalid email", { status: 400 });
-  }
-
-  const row = {
-    email,
-    name: sanitize(body.name) || null,
-    company: sanitize(body.company) || null,
-    source: "waitlist-page",
-  };
-
-  try {
-    const supabase = await createClient(true);
-    const { error } = await supabase.from("waitlist").insert(row);
-    // 23505 = unique violation: already on the list. Treat as success so the
-    // endpoint never reveals membership.
-    if (error && error.code !== "23505") {
-      console.error("[waitlist] insert failed:", error.message);
-      return new Response("storage error", { status: 500 });
+    const booking = await recordLead(lead);
+    if (process.env.VERCEL_ENV !== "production" && lead.source !== "meeting" && hasPortalStore()) {
+      // Only isolated test environments have the optional waitlist mirror.
+      // The CRM remains the confirmation boundary for public submissions.
+      try {
+        const { email, name, company, source } = lead;
+        const { error } = await (
+          await createClient(true)
+        )
+          .from("waitlist")
+          .insert({ email, name, company, source });
+        if (error && error.code !== "23505") console.error("[inquiry] waitlist copy failed", error.code);
+      } catch {
+        console.error("[inquiry] waitlist unavailable");
+      }
     }
-  } catch (err) {
-    console.error("[waitlist] insert threw:", err);
-    return new Response("storage error", { status: 500 });
+    return Response.json({ ok: true, ...booking }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch {
+    console.error("[inquiry] CRM submission incomplete");
+    return new Response("Please retry", { status: 503 });
   }
-
-  return new Response("ok", { status: 200 });
 }

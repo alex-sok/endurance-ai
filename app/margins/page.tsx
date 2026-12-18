@@ -1,22 +1,12 @@
-import type { Metadata } from "next";
-import { MarginsLanding } from "@/components/margins/MarginsLanding";
-import { MARGINS_META } from "@/components/margins/content";
-import "../landing.css";
+import { productPage, StructuredData } from "@/app/structured-data";
+import { pageMetadata } from "@/lib/seo";
+import { Commissions } from "@/app/experience/products";
 
-export const metadata: Metadata = {
-  title: MARGINS_META.title,
-  description: MARGINS_META.description,
-  alternates: {
-    canonical: MARGINS_META.canonical,
-  },
-  openGraph: {
-    title: MARGINS_META.title,
-    description: MARGINS_META.description,
-    url: MARGINS_META.canonical,
-    type: "website",
-  },
-};
+export const metadata = pageMetadata("/margins");
 
 export default function MarginsPage() {
-  return <MarginsLanding />;
+  return <>
+    <StructuredData graph={[productPage("/margins", "/margins")]} />
+    <Commissions />
+  </>;
 }

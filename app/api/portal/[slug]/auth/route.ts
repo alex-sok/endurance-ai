@@ -1,6 +1,7 @@
+import { readJson, sameOrigin, safeReferrer } from "@/lib/http-security";
 import { createHmac } from "crypto";
 import bcrypt from "bcryptjs";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, hasPortalStore } from "@/lib/supabase/server";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 import { computeAuthToken } from "@/lib/portal-auth";
 
@@ -11,10 +12,11 @@ export async function POST(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
+  if (!sameOrigin(request) || !hasPortalStore() || !/^[a-z0-9-]{1,100}$/.test(slug)) return new Response(null, {status:403});
 
   // ── Rate limit: 10 attempts per minute per IP ─────────────────────────────
   const ip = getIP(request);
-  if (!rateLimit(`auth:${ip}`, 10, 60_000)) {
+  if (!await rateLimit(`auth:${ip}`, 10, 60_000)) {
     return new Response("Too many requests", { status: 429 });
   }
 
@@ -22,7 +24,7 @@ export async function POST(
   let email: string;
   let name: string;
   try {
-    const body = await request.json();
+    const body = await readJson(request, 16384);
     password = typeof body.password === "string" ? body.password.trim() : "";
     email    = typeof body.email    === "string" ? body.email.trim().toLowerCase() : "";
     name     = typeof body.name     === "string" ? body.name.trim() : "";
@@ -40,14 +42,13 @@ export async function POST(
     .eq("is_published", true)
     .single();
 
-  if (error || !portal) {
+  if (error || !portal?.password_hash) {
     await new Promise((r) => setTimeout(r, 200));
     return new Response("Unauthorized", { status: 401 });
   }
 
-  if (portal.password_hash) {
-    const valid = await bcrypt.compare(password, portal.password_hash);
-    if (!valid) return new Response("Unauthorized", { status: 401 });
+  if (!await bcrypt.compare(password, portal.password_hash)) {
+    return new Response("Unauthorized", { status: 401 });
   }
 
   // ── Create analytics session ──────────────────────────────────────────────
@@ -58,7 +59,7 @@ export async function POST(
       portal_id:  portal.id,
       email,
       name:       name || null,
-      referrer:   request.headers.get("referer") ?? null,
+      referrer:   safeReferrer(request),
       user_agent: userAgent,
       ip_hash:    ip ? createHmac("sha256", "ip-salt").update(ip).digest("hex").slice(0, 16) : null,
     })
@@ -66,7 +67,7 @@ export async function POST(
     .single();
 
   // ── Set cookies ───────────────────────────────────────────────────────────
-  const authToken  = computeAuthToken(slug, portal.password_hash ?? "");
+  const authToken  = computeAuthToken(slug, portal.password_hash);
   const sessionId  = session?.id ?? "";
   const isProd     = process.env.NODE_ENV === "production";
   const maxAge     = 60 * 60 * 24 * 30; // 30 days

@@ -52,7 +52,7 @@ export type MissionIntakeData = {
   company?: string;
 };
 
-export const CALENDLY_URL = "https://calendar.notion.so/meet/alexsok/endurance-intro";
+export const CALENDLY_URL = "/book";
 export const CONTACT_EMAIL = "hello@endurancelabs.ai";
 
 export const conversationFlows: Record<string, ChatNode> = {

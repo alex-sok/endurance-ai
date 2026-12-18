@@ -5,23 +5,28 @@
  */
 
 import OpenAI from "openai";
+import { nonProduction } from "@/lib/security-store";
+
+export function embeddingKey() {
+  return nonProduction ? process.env.STAGING_OPENAI_API_KEY : process.env.OPENAI_API_KEY;
+}
 
 const EMBEDDING_MODEL = "text-embedding-3-small";
 
 function client(): OpenAI {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = embeddingKey();
   if (!apiKey) throw new Error("OPENAI_API_KEY is not set");
-  return new OpenAI({ apiKey });
+  return new OpenAI({ apiKey, timeout:7000, maxRetries:0 });
 }
 
 /** Embed a single string. Returns null on failure. */
-export async function embedText(text: string): Promise<number[] | null> {
+export async function embedText(text: string, signal?:AbortSignal): Promise<number[] | null> {
   try {
     const xai = client();
-    const res = await xai.embeddings.create({ model: EMBEDDING_MODEL, input: text });
+    const res = await xai.embeddings.create({ model: EMBEDDING_MODEL, input: text }, {signal});
     return res.data[0]?.embedding ?? null;
-  } catch (err) {
-    console.error("[embed] embedText failed:", err);
+  } catch {
+    console.error("[embed] embedText failed");
     return null;
   }
 }
@@ -34,8 +39,8 @@ export async function embedBatch(texts: string[]): Promise<(number[] | null)[]> 
     const res = await xai.embeddings.create({ model: EMBEDDING_MODEL, input: texts });
     // API returns results in order
     return res.data.map((d) => d.embedding ?? null);
-  } catch (err) {
-    console.error("[embed] embedBatch failed:", err);
+  } catch {
+    console.error("[embed] embedBatch failed");
     return texts.map(() => null);
   }
 }

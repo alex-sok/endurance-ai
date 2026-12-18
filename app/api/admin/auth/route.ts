@@ -1,3 +1,5 @@
+import { readJson, sameOrigin } from "@/lib/http-security";
+import { equal } from "@/lib/security-store";
 import { cookies } from "next/headers";
 import { computeAdminToken } from "@/lib/admin-auth";
 import { rateLimit, getIP } from "@/lib/rate-limit";
@@ -5,21 +7,22 @@ import { rateLimit, getIP } from "@/lib/rate-limit";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return new Response(null, {status:403});
   // ── Rate limiting — 5 attempts per minute per IP ──────────────────────────
   const ip = getIP(request);
-  if (!rateLimit(ip, 5, 60_000)) {
+  if (!await rateLimit("admin-auth:" + ip, 5, 60_000)) {
     return Response.json({ error: "Too many attempts — try again later" }, { status: 429 });
   }
 
   try {
-    const { password } = await request.json();
+    const { password } = await readJson(request, 2048);
     const adminSecret = process.env.ADMIN_SECRET;
 
     if (!adminSecret) {
       return Response.json({ error: "ADMIN_SECRET not configured" }, { status: 500 });
     }
 
-    if (password !== adminSecret) {
+    if (typeof password !== "string" || !equal(password, adminSecret)) {
       return Response.json({ error: "Invalid password" }, { status: 401 });
     }
 

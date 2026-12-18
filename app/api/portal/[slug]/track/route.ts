@@ -1,4 +1,8 @@
-import { createClient } from "@/lib/supabase/server";
+import { sameOrigin } from "@/lib/http-security";
+import { cookies } from "next/headers";
+import { readEvent } from "@/lib/analytics";
+import { portalAuthorized } from "@/lib/portal-auth";
+import { createClient, hasPortalStore } from "@/lib/supabase/server";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -11,30 +15,31 @@ export async function POST(
 ) {
   // ── Rate limiting — 60 events/min per IP ─────────────────────────────────────
   const ip = getIP(request);
-  if (!rateLimit(ip, 60, 60_000)) {
+  if (!await rateLimit("portal/[slug]/track:" + ip, 60, 60_000)) {
     return new Response("Too many requests", { status: 429 });
   }
 
   const { slug } = await params;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return new Response("Invalid JSON", { status: 400 });
-  }
-
+  if (!sameOrigin(request) || !hasPortalStore() || !/^[a-z0-9-]{1,100}$/.test(slug)) return new Response(null,{status:403});
+  const body = await readEvent(request);
+  if (!body || body.type === "session_start" || body.type === "cta_click") return new Response(null,{status:400});
   const session_id = typeof body.session_id === "string" ? body.session_id : null;
   const type       = typeof body.type       === "string" ? body.type       : null;
   if (!session_id || !type) return new Response("Bad request", { status: 400 });
 
   const supabase = await createClient(true);
 
-  // Verify session belongs to this portal (prevents cross-portal event injection)
+  const {data:portal} = await supabase.from("portals").select("id,password_hash").eq("slug",slug).eq("is_published",true).single();
+  if (!portal?.password_hash) return new Response(null,{status:404});
+  const jar = await cookies();
+  if (!portalAuthorized(slug, portal.password_hash, jar.get("portal_auth_" + slug)?.value)
+      || jar.get("portal_sid_" + slug)?.value !== session_id) return new Response(null,{status:403});
   const { data: session } = await supabase
     .from("portal_sessions")
     .select("id, portal_id")
     .eq("id", session_id)
+    .eq("portal_id",portal.id)
     .single();
 
   if (!session) return new Response("Not found", { status: 404 });

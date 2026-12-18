@@ -12,7 +12,7 @@ values (
   'Your Mission Briefing',
   'We''ve built a strategic assessment of how AI can accelerate your investment underwriting process — from deal screening to close. Explore the analysis below, then speak directly with our system to go deeper.',
   '#5b8dee',
-  true
+  false
 )
 on conflict (slug) do nothing;
 

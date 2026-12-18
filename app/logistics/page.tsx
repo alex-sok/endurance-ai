@@ -1,3 +1,6 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { allowed, gateCookie } from "@/lib/gates";
 import { Hero } from "./sections/Hero";
 import { Problem } from "./sections/Problem";
 import { Shift } from "./sections/Shift";
@@ -21,7 +24,8 @@ import { Close } from "./sections/Close";
  * If you add a section: update sitemap.ts so it's indexed, and add an
  * analytics scroll-depth marker once PostHog/Plausible is wired.
  */
-export default function LogisticsPage() {
+export default async function LogisticsPage() {
+  if (!await allowed("logistics",(await cookies()).get(gateCookie("logistics"))?.value)) redirect("/logistics/access");
   return (
     <main>
       <Hero />

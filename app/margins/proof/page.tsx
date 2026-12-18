@@ -1,22 +1,13 @@
-import type { Metadata } from "next";
-import { MarginsProof } from "@/components/margins/MarginsProof";
-import { PROOF_META } from "@/components/margins/proof-content";
-import "../../landing.css";
+import { pageMetadata } from "@/lib/seo";
+import { ArticleData } from "@/app/structured-data";
+import { MarginsReport } from "@/app/experience/reports";
 
-export const metadata: Metadata = {
-  title: PROOF_META.title,
-  description: PROOF_META.description,
-  alternates: {
-    canonical: PROOF_META.canonical,
-  },
-  openGraph: {
-    title: PROOF_META.title,
-    description: PROOF_META.description,
-    url: PROOF_META.canonical,
-    type: "article",
-  },
-};
+export const metadata = pageMetadata("/margins/proof");
 
 export default function MarginsProofPage() {
-  return <MarginsProof />;
+  const headline = "Freight commissions across 20 pay runs";
+  return <>
+    <ArticleData path="/margins/proof" headline={headline} product="/margins" />
+    <MarginsReport headline={headline} />
+  </>;
 }

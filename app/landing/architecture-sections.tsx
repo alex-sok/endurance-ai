@@ -124,7 +124,7 @@ export function SecurityArchitecture() {
           </div>
           <div className="security-design-footer">
             <p>Let’s walk through the architecture with your team.</p>
-            <a href="https://calendar.notion.so/meet/alexsok/endurance-intro" target="_blank" rel="noreferrer">Talk security with us <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href="/book" target="_blank" rel="noreferrer">Talk security with us <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
       </div>

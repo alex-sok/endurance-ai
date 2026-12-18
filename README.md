@@ -29,12 +29,33 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployments
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Vercel builds each push to `staging` and publishes the latest successful build at [test.endurancelabs.ai](https://test.endurancelabs.ai). The project's custom staging environment tracks the exact branch name `staging`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Production at [endurancelabs.ai](https://endurancelabs.ai) tracks `main` separately. A push to `staging` leaves production unchanged.
 
 ## Environment
 
 `PORTAL_PUBLISH_SECRET` — server-only bearer for `POST /api/internal/portals/sections`. Unset denies every request (fail closed). Must match CRM. No production default. Do not reuse `SUPABASE_WEBHOOK_SECRET`.
+
+## Public website release
+
+Production uses the existing Mission Control password, portal access codes, proposal sessions and private demo cookies. Portal notifications still use the existing shared webhook credential. The admin MFA, one-time portal enrollment and signed webhook changes on staging require a separate database and sender rollout. Keep these routes together at release time.
+
+The public forms save inquiries in Endurance CRM. Booking and company routing use the dedicated website database. Production does not require an additional waitlist table in the portal database.
+
+Run the release checks under Node 24 without production secrets loaded.
+
+```sh
+npm ci --ignore-scripts
+npm run check:secrets
+npm run check:release
+npm audit --include=dev --audit-level=low
+npm run lint -- --max-warnings=0
+node --test --test-force-exit scripts/*.test.mjs
+VERCEL_ENV=production VERCEL_TARGET_ENV=production npm run build
+python3 scripts/check-seo.py --built-only
+```
+
+The environment check reads Vercel binding names and scopes. The tests use synthetic credentials and local fixtures. For the deployed site, run `python3 scripts/check-seo.py https://endurancelabs.ai` and recheck anonymous access to the private pages.

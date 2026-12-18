@@ -1,44 +1,33 @@
-import type { Metadata } from 'next';
-import { ArrowUpRight, ChartColumn, Clock, Eye, FileText, Inbox, Receipt } from 'lucide-react';
-import LandingFrame from '@/app/landing/landing-frame';
-import pages from '../brain-pages.module.css';
-import { SiteFooter, SiteHeader } from '@/app/landing/site-chrome';
+import { GuideLink } from "@/app/guides/guide-link";
+import { pageMetadata } from "@/lib/seo";
+import { ArticleData } from "@/app/structured-data";
+import { RequestTrace } from "./trace";
+import { Frame } from "@/app/experience/frame";
+import { ChartColumn, Clock, Eye, FileText, Inbox, Receipt } from 'lucide-react';
 import { BrainPageHero } from '../page-hero';
 import { ContextImage } from '../product-image';
 import { RateVarianceMockup } from '@/app/landing/rate-variance-mockup';
 import { BarList, CadenceChart, ChartCard, IntegrationMap } from '../charts';
 import { Heading } from '../heading';
 import { Architecture, DeployDiagram, PageAnatomy, TierMatrix, WritePath } from './diagrams';
-import { BRAIN, CLOSE, DESKS, GUARD, HERO, JOBS, NOT, RUNS, SHAPE, TECH_META, TOOLS, TRAVELS } from './content';
+import { BRAIN, CLOSE, DESKS, GUARD, HERO, JOBS, NOT, RUNS, SHAPE, TOOLS, TRAVELS } from './content';
 
-export const metadata: Metadata = {
-  title: TECH_META.title,
-  description: TECH_META.description,
-  alternates: { canonical: TECH_META.canonical },
-  openGraph: {
-    title: TECH_META.title,
-    description: TECH_META.description,
-    url: TECH_META.canonical,
-    siteName: 'Endurance AI Labs',
-    type: 'website',
-    locale: 'en_US',
-  },
-  twitter: { card: 'summary_large_image', title: TECH_META.title, description: TECH_META.description },
-};
+export const metadata = pageMetadata("/brain-os/technical");
+const headline = "Brain OS architecture";
 
 const jobIcons = { eye: Eye, clock: Clock, file: FileText, inbox: Inbox, receipt: Receipt, chart: ChartColumn } as const;
 
 export default function TechnicalPage() {
   return (
-    <LandingFrame className={pages.pages}>
-      <SiteHeader current="technical" />
+    <Frame current="/brain-os/technical">
+      <ArticleData path="/brain-os/technical" headline={headline} product="/" />
       <main id="main">
-        <BrainPageHero hero={HERO}
-          image={{ src: '/trust-architecture.webp', alt: 'Concrete and bronze structural frames opening onto a sunlit desert courtyard.', caption: 'STRUCTURE. CLARITY. CONTROL. / ARCHITECTURAL CONCEPT' }}
+        <BrainPageHero hero={HERO} kind="technical" headline={headline}
           sections={[{ href: '#shape', label: 'Architecture' }, { href: '#brain', label: 'Knowledge' }, { href: '#tools', label: 'Integrations' }, { href: '#product-review', label: 'Product view' }, { href: '#guard', label: 'Controls' }, { href: '#runs', label: 'Deployment' }, { href: '#limits', label: 'Limits' }]}
         />
 
-        <section id="shape" className="bp-section is-sky" aria-labelledby="shape-title">
+        <RequestTrace />
+        <section id="shape" className="bp-section" aria-labelledby="shape-title">
           <div className="wrap">
             <Heading kicker={SHAPE.kicker} title={SHAPE.title} lede={SHAPE.lede} id="shape-title" />
             <Architecture />
@@ -46,14 +35,14 @@ export default function TechnicalPage() {
           </div>
         </section>
 
-        <section id="brain" className="bp-section is-white" aria-labelledby="brain-title">
+        <section id="brain" className="bp-section" aria-labelledby="brain-title">
           <div className="wrap">
             <Heading kicker={BRAIN.kicker} title={BRAIN.title} lede={BRAIN.lede} id="brain-title" />
             <div className="bp-layers">
               {BRAIN.layers.map(l => (
                 <div className="bp-layer" key={l.code}>
                   <div><code>{l.code}</code><span className="bp-arch-label">{l.owner}</span></div>
-                  <div><h4>{l.title}</h4><p>{l.body}</p></div>
+                  <div><h3>{l.title}</h3><p>{l.body}</p></div>
                   <ul>{l.points.map(p => <li key={p}>{p}</li>)}</ul>
                 </div>
               ))}
@@ -92,7 +81,7 @@ export default function TechnicalPage() {
           </div>
         </section>
 
-        <section id="tools" className="bp-section is-mist" aria-labelledby="tools-title">
+        <section id="tools" className="bp-section" aria-labelledby="tools-title">
           <div className="wrap">
             <Heading kicker={TOOLS.kicker} title={TOOLS.title} lede={TOOLS.lede} id="tools-title" />
             {TOOLS.body.map(p => <p className="bp-prose" key={p}>{p}</p>)}
@@ -109,6 +98,12 @@ export default function TechnicalPage() {
               </tbody>
             </table>
             <p className="bp-source">{TOOLS.notConnected}</p>
+            <p><GuideLink className="inline" href="/integrations">Explore freight integrations and their access limits</GuideLink></p>
+            <div className="bp-callout" id="teams-mcleod">
+              <h3 className="small-label">How does Microsoft Teams connect to McLeod?</h3>
+              <p>In the September 2026 deployment, Teams carries the request and the reply. Brain OS checks the sender’s role, then its McLeod connector retrieves the live order. A change starts with a preview. The connector writes only after a separate confirmation request.</p>
+              <GuideLink className="bp-quiet-link" href="/guides/mcleod-order-entry">Check a dispatcher’s access and approval steps</GuideLink>
+            </div>
             <div id="product-review" className="bp-product-detail">
               <div>
                 <p className="eyebrow">FROM RECORDS TO REVIEW</p>
@@ -121,7 +116,7 @@ export default function TechnicalPage() {
           </div>
         </section>
 
-        <section id="guard" className="bp-section is-sky" aria-labelledby="guard-title">
+        <section id="guard" className="bp-section" aria-labelledby="guard-title">
           <div className="wrap">
             <Heading kicker={GUARD.kicker} title={GUARD.title} lede={GUARD.lede} id="guard-title" />
             <WritePath steps={GUARD.path} brake={GUARD.brake} />
@@ -139,14 +134,14 @@ export default function TechnicalPage() {
           </div>
         </section>
 
-        <section id="desks" className="bp-section is-white" aria-labelledby="desks-title">
+        <section id="desks" className="bp-section" aria-labelledby="desks-title">
           <div className="wrap">
             <Heading kicker={DESKS.kicker} title={DESKS.title} lede={DESKS.lede} id="desks-title" />
             <ol className="bp-ladder">
               {DESKS.ladder.map(l => (
                 <li key={l.n} className={l.now ? 'is-now' : undefined}>
                   <p className="bp-step-n">{l.n}</p>
-                  <h4>{l.title}</h4>
+                  <h3>{l.title}</h3>
                   <p>{l.body}</p>
                   <p className="bp-status"><i aria-hidden="true" />{l.status}</p>
                 </li>
@@ -161,7 +156,7 @@ export default function TechnicalPage() {
           </div>
         </section>
 
-        <section id="jobs" className="bp-section is-mist" aria-labelledby="jobs-title">
+        <section id="jobs" className="bp-section" aria-labelledby="jobs-title">
           <div className="wrap">
             <Heading kicker={JOBS.kicker} title={JOBS.title} lede={JOBS.lede} id="jobs-title" />
             <ul className="bp-jobs">
@@ -173,7 +168,7 @@ export default function TechnicalPage() {
           </div>
         </section>
 
-        <section id="runs" className="bp-section is-deep" aria-labelledby="runs-title">
+        <section id="runs" className="bp-section" aria-labelledby="runs-title">
           <div className="wrap">
             <Heading kicker={RUNS.kicker} title={RUNS.title} lede={RUNS.lede} id="runs-title" />
             <DeployDiagram columns={RUNS.deploy} />
@@ -184,6 +179,7 @@ export default function TechnicalPage() {
                 {RUNS.spec.map(s => <tr key={s.part}><th scope="row">{s.part}</th><td>{s.what}</td><td>{s.note}</td></tr>)}
               </tbody>
             </table>
+            <p><GuideLink className="bp-quiet-link" href="/compare/brain-os-vs-in-house">Compare building freight AI in-house with Brain OS</GuideLink></p>
             <div className="bp-split is-gap">
               <div>
                 <p className="eyebrow">{RUNS.conversation.title.toUpperCase()}</p>
@@ -200,11 +196,11 @@ export default function TechnicalPage() {
           </div>
         </section>
 
-        <section id="travels" className="bp-section is-white" aria-labelledby="travels-title">
+        <section id="travels" className="bp-section" aria-labelledby="travels-title">
           <div className="wrap">
             <div className="bp-context-heading">
               <Heading kicker={TRAVELS.kicker} title={TRAVELS.title} lede={TRAVELS.lede} id="travels-title" />
-              <ContextImage src="/city-districts/construction.webp" alt="Cranes and construction teams building a modern district in a desert city." caption="DIFFERENT SITES. SHARED KNOWLEDGE." />
+              <ContextImage src="construction" />
             </div>
             <ul className="bp-deploys">
               {TRAVELS.deployments.map(d => (
@@ -219,7 +215,7 @@ export default function TechnicalPage() {
           </div>
         </section>
 
-        <section id="limits" className="bp-section is-sky" aria-labelledby="limits-title">
+        <section id="limits" className="bp-section" aria-labelledby="limits-title">
           <div className="wrap">
             <Heading kicker={NOT.kicker} title={NOT.title} lede={NOT.lede} id="limits-title" />
             <ul className="bp-limits">
@@ -233,15 +229,14 @@ export default function TechnicalPage() {
             <p className="eyebrow">{CLOSE.kicker}</p>
             <h2 id="close-title">{CLOSE.title[0]}<br /><span className="text-accent">{CLOSE.title[1]}</span></h2>
             <p>{CLOSE.body}</p>
-            <a className="primary-button" href={CLOSE.primary.href} target="_blank" rel="noreferrer"><span>{CLOSE.primary.label}</span><ArrowUpRight size={20} /></a>
+            <a className="primary-button" href={CLOSE.primary.href} target="_blank" rel="noreferrer"><span>{CLOSE.primary.label}</span></a>
             <div className="bp-close-links">
-              {CLOSE.links.map(l => <a key={l.href} href={l.href}>{l.label} <ArrowUpRight size={14} /></a>)}
+              {CLOSE.links.map(l => <a key={l.href} href={l.href}>{l.label} </a>)}
             </div>
             <p className="bp-colophon">{CLOSE.colophon}</p>
           </div>
         </section>
       </main>
-      <SiteFooter current="technical" />
-    </LandingFrame>
+      </Frame>
   );
 }

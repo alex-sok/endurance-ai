@@ -1,0 +1,19 @@
+/* Shared visual tokens for the four fictional BrainOS workspaces. */
+:root {
+  --demo-canvas: #fff;
+  --demo-surface: #f5f5f4;
+  --demo-row: #fafaf9;
+  --demo-selected: var(--brand-selected);
+  --demo-line: var(--brand-selected);
+  --demo-ink: var(--brand-ink);
+  --demo-muted: var(--brand-muted);
+  --demo-accent: var(--brand-ink);
+  --demo-accent-soft: var(--brand-secondary);
+  --demo-warning: #75531a;
+  --demo-radius: 12px;
+  --demo-rail: 220px;
+  --demo-font: Inter, system-ui, sans-serif;
+  --demo-display: Georgia, 'Times New Roman', serif;
+  --demo-gutter: clamp(17px, 3.7vw, 56px);
+}
+.demo-primary {color: white; background: var(--demo-accent); border-color: var(--demo-accent)}

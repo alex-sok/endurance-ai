@@ -1,18 +1,9 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from "@/lib/seo";
+import { Frame } from "@/app/experience/frame";
 import { ArrowUpRight } from 'lucide-react';
-import LandingFrame from '../landing/landing-frame';
-import { SiteHeader, SiteFooter, callUrl } from '../landing/site-chrome';
+import { callUrl } from "../landing/site-chrome";
 
-const siteUrl = 'https://endurancelabs.ai';
-const description = 'Three values, said plainly: always learning, be of service, finish the job.';
-
-export const metadata: Metadata = {
-  title: 'Core values | Endurance AI Labs',
-  description,
-  alternates: { canonical: `${siteUrl}/values` },
-  openGraph: { title: 'Core values | Endurance AI Labs', description, url: `${siteUrl}/values`, type: 'website' },
-  twitter: { card: 'summary_large_image', title: 'Core values | Endurance AI Labs', description },
-};
+export const metadata = pageMetadata("/values");
 
 /* The three values, in the About page's editorial frame: one section per
    value, heading on the left, the reasoning and the practice on the right. */
@@ -66,8 +57,7 @@ const VALUES = [
 ];
 
 export default function ValuesPage() {
-  return <LandingFrame>
-    <SiteHeader current="values" />
+  return <Frame current="/values">
     <main id="main" className="about-page values-page">
       <section className="about-hero values-hero wrap" aria-labelledby="values-title">
         <div className="about-hero-copy">
@@ -83,7 +73,7 @@ export default function ValuesPage() {
         {VALUES.map(v => (
           <section key={v.id} id={v.id} className="about-section" aria-labelledby={`${v.id}-title`}>
             <div className="about-section-heading">
-              <span className="about-chapter">{v.n} / CORE VALUE</span>
+
               <h2 id={`${v.id}-title`}>{v.name}</h2>
               <p className="about-heading-note">{v.creed}</p>
             </div>
@@ -107,6 +97,5 @@ export default function ValuesPage() {
         </div>
       </section>
     </main>
-    <SiteFooter current="values" />
-  </LandingFrame>;
+    </Frame>;
 }

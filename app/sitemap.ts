@@ -1,21 +1,8 @@
 import type { MetadataRoute } from "next";
+import { publicPages, SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Only public destinations. Login redirects and the internal design library
-  // are excluded. The marketplace requires a slash for its relative assets.
-  const paths = [
-    "/",
-    "/brain-os",
-    "/brain-os/technical",
-    "/brain-os/use-cases",
-    "/brain",
-    "/brain/pricing",
-    "/margins",
-    "/margins/pricing",
-    "/margins/proof",
-    "/about",
-    "/values",
-    "/logistics/new/",
-  ];
-  return paths.map((path) => ({ url: "https://endurancelabs.ai" + path }));
+  // The separately hosted marketplace uses relative assets under a trailing slash.
+  const paths = [...Object.keys(publicPages), "/logistics/new/"];
+  return paths.map((path) => ({ url: SITE_URL + path }));
 }

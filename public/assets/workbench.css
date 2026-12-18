@@ -1,0 +1,118 @@
+/* Shared screen styles. The print styles in each application own the paper layout. */
+@font-face {
+  font-family: Geist;
+  src: url('/assets/endurance-fonts/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@media screen {
+  :root[data-desk][data-theme=dark] { color-scheme:dark }
+  :root[data-desk] {
+    --portal-ui:Geist,system-ui,sans-serif;
+    --portal-display:var(--portal-ui);
+    --demo-font:var(--portal-ui);
+    --demo-display:var(--portal-ui);
+    --font-inter:var(--portal-ui);
+    --fn-font-display:var(--portal-ui);
+    --ds-font-display:var(--portal-ui);
+    --portal-gap:clamp(16px,3.25vw,56px);
+    --demo-radius:10px;
+    --fn-radius-panel:12px;
+    --fn-radius-row:9px;
+    --fn-radius-control:8px;
+    --ds-radius-panel:12px;
+    --brand-ink:light-dark(#191a1c,#eeeff1);
+    --brand-text:light-dark(#323439,#ced0d4);
+    --brand-muted:light-dark(#595c65,#9fa2ab);
+    --brand-canvas:light-dark(#f6f7f9,#101114);
+    --brand-paper:light-dark(white,#16171b);
+    --brand-inset:light-dark(#f4f5f7,#1a1b20);
+    --brand-secondary:light-dark(#eeeff3,#202126);
+    --brand-selected:light-dark(#e5e6eb,#28292f);
+    --brand-rule:light-dark(#d3d5dc,#35373e);
+    --brand-line:light-dark(#e1e2e6,#292b31);
+    --brand-brown:light-dark(#9a511c,#efa875);
+    --brand-deep:light-dark(#393a43,white);
+    --demo-canvas:var(--brand-canvas);
+    --demo-surface:var(--brand-paper);
+    --demo-row:var(--brand-inset);
+    --demo-line:var(--brand-line);
+    --demo-warning:light-dark(#754a17,#e7bc8d);
+    --on-action:light-dark(white,#141518);
+    --paper:var(--brand-paper);
+    --amber:var(--demo-warning);
+    --amber-light:light-dark(#faf2e3,#392e25);
+    --comparison:light-dark(#576583,#9cabc9);
+    --fn-dark-canvas:#101114;
+    --fn-dark-surface:#16171b;
+    --fn-dark-inset:#1a1b20;
+    --fn-dark-raised:#25262d;
+    --fn-dark-border:#2a2b32;
+    --fn-dark-border-strong:#44464f;
+    --fn-dark-text:#eeeff1;
+    --fn-dark-muted:#abadb5;
+    --fn-dark-subtle:#9c9fa8;
+    --fn-info-wash:light-dark(#edf1fc,#1c2c3e);
+    --ds-info-wash:var(--fn-info-wash);
+    --ds-success-wash:light-dark(#eff7f2,#1c2b25);
+    --fn-accent:var(--brand-brown);
+    --ds-dark-canvas:var(--fn-dark-canvas);
+    --ds-dark-surface:var(--fn-dark-surface);
+    --ds-dark-inset:var(--fn-dark-inset);
+    --ds-dark-raised:var(--fn-dark-raised);
+    --ds-dark-border:var(--fn-dark-border);
+    --ds-dark-border-strong:var(--fn-dark-border-strong);
+    --ds-dark-text:var(--fn-dark-text);
+    --ds-dark-muted:var(--fn-dark-muted);
+    --ds-dark-subtle:var(--fn-dark-subtle);
+    --ds-accent:var(--brand-brown);
+    --focus:var(--brand-brown);
+    --hairline:var(--brand-line);
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+    scrollbar-color:var(--brand-rule) transparent;
+  }
+  body {background-color:var(--brand-canvas);color:var(--brand-ink);font-family:var(--portal-ui);letter-spacing:-.012em}
+  :root[data-desk] :is(.ws-sidebar,.sidebar,.bw-sidebar) {
+    background:light-dark(#f7f8fa,#0c0d10);
+    border-right:1px solid var(--brand-line);
+    color:var(--brand-text)
+  }
+  :root[data-desk] :is(.ws-sidebar,.sidebar,.bw-sidebar) :is(.ws-monogram,.workspace-mark,.mono),
+  :root[data-desk] .bw-sidebar .bw-brand>span:first-child {
+    background:var(--brand-selected);color:var(--brand-ink);width:32px;height:32px;
+    border-radius:8px;box-shadow:inset 0 0 0 1px var(--brand-rule);font-weight:550
+  }
+  :root[data-desk] :is(.sidebar,.ws-sidebar,.bw-sidebar) :is(.nav-item,.nav-link,.ws-nav-link,.bw-nav-link) {
+    color:var(--brand-muted);border-radius:7px;font-weight:450;min-height:36px;
+    padding-block:7px;transition:background .13s,color .13s
+  }
+  :root[data-desk] :is(.sidebar,.ws-sidebar,.bw-sidebar) :is(.nav-item,.nav-link,.ws-nav-link,.bw-nav-link):hover {color:var(--brand-ink);background:var(--brand-inset)}
+  :root[data-desk] :is(.sidebar,.ws-sidebar,.bw-sidebar) :is(.nav-item,.nav-link,.ws-nav-link,.bw-nav-link):is([aria-current=page],.active,.is-active) {
+    background:var(--brand-secondary);color:var(--brand-ink);font-weight:520
+  }
+  :root[data-desk] :is(.ws-topbar,.bw-header,.topbar) {
+    background:color-mix(in srgb,var(--brand-canvas) 96%,transparent);
+    border-bottom:1px solid var(--brand-line);backdrop-filter:blur(12px)
+  }
+  :root[data-desk] :is(.workspace-home .ds-workspace-heading,.workspace-body .page-heading,#bw-main .bw-title,.greet-block) h1 {
+    font:510 clamp(26px,2.82vw,42px)/1.12 var(--portal-ui);
+    letter-spacing:-.045em;color:var(--brand-ink)
+  }
+  :root[data-desk] :is(.bw-header,.topbar,.ws-topbar) :is(.dealer-store,.cr-store,.workspace-store-cta,.bw-button.demo-primary,.ws-assistant),
+  :root[data-desk] :is(.bc-launch,.bc-send,.demo-primary) {
+    background:var(--brand-ink);color:var(--on-action);border-color:transparent;font-weight:540;border-radius:8px
+  }
+  :root[data-desk] :is(.bw-header,.topbar,.ws-topbar) :is(.dealer-store,.cr-store,.workspace-store-cta,.bw-button,.ws-assistant):hover {filter:brightness(.9)}
+  :root[data-desk] :is(input,select,textarea)::placeholder {color:var(--brand-muted)}
+  :root[data-desk] :focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+  :root[data-desk] tbody tr:hover {background-color:var(--brand-inset)}
+  :root[data-desk] :is(.bc-dialog,.bc-composer input,.bc-close,.bc-examples,.bw-search,.bw-table,.asset-rule,.quarter-letter) {background:var(--brand-paper);color:var(--brand-ink)}
+  :root[data-desk] :is(.bw-toolbar,.cr-controls,#job-schedule .ws-tools) :is(input,select,textarea) {background:var(--brand-paper);color:var(--brand-ink)}
+  :root[data-desk] :is(.pipe-scopes .bw-button,.cr-task,.cr-choices button)[aria-pressed=true],
+  :root[data-desk] :is(.letter-masthead,.letter-masthead .letter-subject) {color:var(--on-action)}
+  :root[data-desk] .bw-card,:root[data-desk] .os-card {border-color:var(--brand-line)}
+  @media(prefers-reduced-motion:reduce) {
+    * {transition-duration:0s!important;scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  }
+}

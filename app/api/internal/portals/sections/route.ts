@@ -1,3 +1,4 @@
+import { readJson } from "@/lib/http-security";
 /**
  * POST /api/internal/portals/sections
  *
@@ -81,7 +82,7 @@ async function upsertSectionContent(
 
 export async function POST(request: Request) {
   const ip = getIP(request);
-  if (!rateLimit(ip, 30, 60_000)) {
+  if (!await rateLimit("internal/portals/sections:" + ip, 30, 60_000)) {
     return Response.json({ error: "Too many requests" }, { status: 429 });
   }
 
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
 
   let json: unknown;
   try {
-    json = await request.json();
+    json = await readJson(request,1000000);
   } catch {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }

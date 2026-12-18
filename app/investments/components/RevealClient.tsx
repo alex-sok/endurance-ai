@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import {
   gsap,
-  ScrollTrigger,
   prefersReducedMotion,
 } from "../lib/animations";
 

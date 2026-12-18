@@ -1,0 +1,36 @@
+/* Leave the icon's size, hit area and any existing transforms in its own layout. */
+svg[data-icon-light] {
+  overflow: visible;
+  color: #d1d3d8;
+  stroke: url(#el-silver) #d1d3d8;
+  filter: drop-shadow(0 0 4px #ffffff21);
+}
+:is(.btn:not(.ghost), .el-submit, [data-theme="light"], .demo-primary,
+    .workspace-store-cta, .ws-assistant, .cr-store, .dealer-store) svg[data-icon-light] {
+  color: #34363c;
+  stroke: url(#el-graphite) #34363c;
+  filter: none;
+  --glint: #858992;
+  --glint-halo: #8a8e964d;
+}
+/* Reveal just a sliver of the lettering's glow, with room for its soft edges. */
+.wordmark { position: relative; }
+.wordmark-sheen {
+  position: absolute;
+  inset: -6px;
+  padding: 6px;
+  pointer-events: none;
+  background: center / contain no-repeat content-box;
+  filter: drop-shadow(0 0 1px #ffffff80) drop-shadow(0 0 3px #ffffff5c);
+  mask: linear-gradient(106deg, transparent 43%, #0004 47%, #000 50%, #0004 53%, transparent 57%)
+    100% 50% / 260% 100% no-repeat;
+  opacity: 0;
+}
+.el-glint {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.35);
+  fill: var(--glint, white);
+  stroke: none;
+  filter: drop-shadow(0 0 2px var(--glint-halo, #ffffffb3));
+}

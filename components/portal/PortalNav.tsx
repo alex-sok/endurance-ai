@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import type { Portal, PortalSection } from "@/types/portal";
@@ -36,7 +37,9 @@ export function PortalNav({ portal, sections, activeSection, onSelectSection, on
 
           {/* Left: wordmark + client */}
           <div className="flex items-center gap-2.5">
-            <img
+            <Image
+              width={811}
+              height={117}
               src="/logo-endurance.svg"
               alt="Endurance AI Labs"
               className="block w-auto"
@@ -76,7 +79,7 @@ export function PortalNav({ portal, sections, activeSection, onSelectSection, on
           {/* Right: Book a call (desktop) + mobile chat toggle */}
           <div className="flex items-center gap-3">
             <a
-              href="https://calendar.notion.so/meet/alexsok/endurance-intro"
+              href="/book"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden lg:flex items-center gap-2 px-4 py-1.5 text-xs uppercase tracking-widest font-medium transition-all duration-150 text-[#262510] hover:bg-[#e6e5e0]"

@@ -8,12 +8,7 @@ import { NextRequest, NextResponse } from "next/server";
  * Constant-time compares the submitted password against LOGISTICS_PASSWORD.
  * On match, sets the httpOnly access cookie and returns 200. On mismatch,
  * returns 401 with no detail.
- *
- * Runtime: edge — matches the middleware that gates the route, and keeps
- * the password env var off the Node bundle.
  */
-
-export const runtime = "edge";
 
 const COOKIE_NAME = "endurance-logistics-access";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days

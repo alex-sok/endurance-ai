@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useReducer, useRef, useEffect, useCallback, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -50,25 +51,14 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
   const [streamingText, setStreamingText] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [showLeadForm, setShowLeadForm] = useState(false);
   const [leadDismissed, setLeadDismissed] = useState(false);
-  const [leadInfo, setLeadInfo] = useState<{ name: string; email: string; company: string } | null>(null);
-  const [leadSent, setLeadSent] = useState(false);
-  const leadInfoRef = useRef<{ name: string; email: string; company: string } | null>(null);
-  const leadSentRef = useRef(false);
-
   // Has the conversation started (beyond the initial welcome)?
   const hasStarted = state.messages.length > 1;
 
   // Show lead form after the 2nd assistant message (welcome + first real reply)
   // — user is engaged at this point, not cold
   const assistantMessageCount = state.messages.filter((m) => m.role === "assistant").length;
-  useEffect(() => {
-    if (!leadDismissed && assistantMessageCount >= 2) {
-      setShowLeadForm(true);
-    }
-  }, [assistantMessageCount, leadDismissed]);
-
+  const showLeadForm = !leadDismissed && assistantMessageCount >= 2;
 
   // ── Scroll to bottom ────────────────────────────────────────────────────
   // Smooth scroll when a message is added or typing indicator changes
@@ -95,7 +85,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...payload,
-        messages: messages.map((m) => ({ role: m.role, content: m.content })),
+        messages: messages.slice(-8).map((m) => ({ role: m.role, content: m.content.slice(0,2000) })),
       }),
     }).catch(() => {});
   }, []);
@@ -115,7 +105,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            messages: messages.map((m) => ({ role: m.role, content: m.content })),
+            messages: messages.slice(-8).map((m) => ({ role: m.role, content: m.content.slice(0,2000) })),
             session_id: getSessionId?.() ?? null,
           }),
           signal: abortRef.current.signal,
@@ -135,33 +125,8 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
           setStreamingText(fullText.replace(/\n?\[LEAD:[\s\S]*$/, ""));
         }
 
-        // Extract lead capture signal before dispatching to UI
-        const leadMatch = fullText.match(/\[LEAD:(\{[\s\S]*?\})\]/);
+        // Only an explicit form submission may create a CRM record.
         const cleanText = fullText.replace(/\n?\[LEAD:[\s\S]*$/, "").trim();
-
-        if (leadMatch) {
-          try {
-            const lead = JSON.parse(leadMatch[1]);
-            const messagesForNotify = [
-              ...messages.map((m) => ({ role: m.role, content: m.content })),
-              { role: "assistant" as const, content: cleanText },
-            ];
-            fetch("/api/notify", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                type: "lead-capture",
-                name: lead.name ?? "",
-                email: lead.email ?? "",
-                company: lead.company ?? "",
-                messages: messagesForNotify,
-              }),
-            }).catch(console.error);
-          } catch (e) {
-            console.error("[lead-capture] Failed to parse signal:", e);
-          }
-        }
-
         dispatch({ type: "ASSISTANT_MESSAGE", payload: cleanText });
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
@@ -177,7 +142,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
         dispatch({ type: "SET_INPUT_DISABLED", payload: false });
       }
     },
-    []
+    [getSessionId]
   );
 
   // ── Send a user message and call the LLM ────────────────────────────────
@@ -214,78 +179,6 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
     [sendMessage]
   );
 
-  // ── Lead form: store info and fire immediately ───────────────────────────
-  const handleLeadSubmit = useCallback(
-    async (name: string, email: string, company: string) => {
-      const info = { name, email, company };
-      setLeadInfo(info);
-      leadInfoRef.current = info;
-      setLeadDismissed(true);
-      // Fire right away — don't wait for the 4th message trigger
-      if (!leadSentRef.current) {
-        leadSentRef.current = true;
-        setLeadSent(true);
-        fetch("/api/notify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            type: "lead-capture",
-            name,
-            email,
-            company,
-            messages: state.messages.map((m) => ({ role: m.role, content: m.content })),
-          }),
-        }).catch(console.error);
-      }
-    },
-    [state.messages]
-  );
-
-  // ── Fire lead to Slack (once only) ──────────────────────────────────────
-  const fireLeadNotify = useCallback(
-    (messages: ChatMessage[]) => {
-      if (!leadInfoRef.current || leadSentRef.current) return;
-      leadSentRef.current = true;
-      setLeadSent(true);
-      fetch("/api/notify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "lead-capture",
-          ...leadInfoRef.current,
-          messages: messages.map((m) => ({ role: m.role, content: m.content })),
-        }),
-      }).catch(console.error);
-    },
-    []
-  );
-
-  // Trigger 1: after 4th user message — enough context for a rich score
-  const userMessageCount = state.messages.filter((m) => m.role === "user").length;
-  useEffect(() => {
-    if (userMessageCount >= 4 && leadInfo && !leadSent) {
-      fireLeadNotify(state.messages);
-    }
-  }, [userMessageCount, leadInfo, leadSent, fireLeadNotify, state.messages]);
-
-  // Trigger 2: page unload — sendBeacon as safety net for early leavers
-  useEffect(() => {
-    const handleUnload = () => {
-      if (!leadInfoRef.current || leadSentRef.current) return;
-      const messages = state.messages.map((m) => ({ role: m.role, content: m.content }));
-      navigator.sendBeacon(
-        "/api/notify",
-        new Blob(
-          [JSON.stringify({ type: "lead-capture", ...leadInfoRef.current, messages })],
-          { type: "application/json" }
-        )
-      );
-    };
-    window.addEventListener("beforeunload", handleUnload);
-    return () => window.removeEventListener("beforeunload", handleUnload);
-  }, [state.messages]);
-
-
   return (
     <div className="flex flex-col h-full max-w-2xl mx-auto w-full">
       {/* ── Header ───────────────────────────────────────── */}
@@ -297,7 +190,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
           className="flex items-center justify-between px-1 pt-6 pb-4 shrink-0 border-b border-[#e6e5e0]"
         >
           <div className="flex items-center">
-            <img src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-5 w-auto" />
+            <Image unoptimized width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-5 w-auto" />
           </div>
           <a
             href="mailto:hello@endurancelabs.ai"
@@ -343,8 +236,8 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
           {showLeadForm && (
             <motion.div key="lead-form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <LeadCaptureCard
-                onSubmit={handleLeadSubmit}
-                onSkip={() => { setShowLeadForm(false); setLeadDismissed(true); }}
+                messages={state.messages.map(({role, content}) => ({role,content}))}
+                onSkip={() => { setLeadDismissed(true); }}
               />
             </motion.div>
           )}
@@ -384,7 +277,6 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
                 href={CALENDLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => fireLeadNotify(state.messages)}
                 className="px-4 py-2 text-xs uppercase transition-all duration-150 text-[#f7f7f4] bg-[#262510] hover:bg-[#141414]"
                 style={{
                   fontFamily: "var(--font-jetbrains)",
@@ -395,7 +287,7 @@ export function ChatShell({ hideHeader = false, getSessionId }: ChatShellProps) 
                 Book a call →
               </a>
               <button
-                onClick={() => { fireLeadNotify(state.messages); sendMessage("I'd like to talk to the team.", true); }}
+                onClick={() => { sendMessage("I'd like to talk to the team.", true); }}
                 className="px-4 py-2 text-xs uppercase transition-all duration-150 text-[#f54e00] hover:bg-[#f54e00]/5"
                 style={{
                   fontFamily: "var(--font-jetbrains)",

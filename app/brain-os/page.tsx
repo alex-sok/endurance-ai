@@ -1,75 +1,78 @@
-import Link from "next/link";
-import Image from "next/image";
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { GuideLink } from "@/app/guides/guide-link";
+import { productPage, StructuredData } from "@/app/structured-data";
+import { pageMetadata } from "@/lib/seo";
+import { CarFront, DraftingCompass, Flag } from "lucide-react";
 import { BrainOSConsole } from "@/components/landing/BrainOSConsole";
+import { ProductStory, StoryClose, StoryIntro } from "../experience/product-story";
 import { industries } from "@/app/landing/industries";
-import { callUrl } from "@/app/landing/site-chrome";
-import "../landing.css";
-import styles from "./console.module.css";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
-const industryExamples = industries.filter(({ id }) => id === "auto-dealerships" || id === "architecture-firms" || id === "golf-courses");
+const industryExamples = industries.filter(
+  ({ id }) => id === "auto-dealerships" || id === "architecture-firms" || id === "golf-courses",
+);
 
-const url = "https://endurancelabs.ai/brain-os";
-const title = "Brain OS — Endurance AI Labs";
-const description =
-  "Explore Brain OS workflows and specialized products for golf courses, auto dealerships, architecture firms, and more.";
-
-const images = [{
-  url: "https://endurancelabs.ai/opengraph-image.jpg",
-  width: 1200,
-  height: 630,
-  alt: "The Endurance wordmark beside a crane lifting a bright orange container from a ship in a monochrome port.",
-}];
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: url },
-  openGraph: { title, description, url, images, type: "website", siteName: "Endurance AI Labs", locale: "en_US" },
-  twitter: { card: "summary_large_image", title, description, images },
-};
+export const metadata = pageMetadata("/brain-os");
 
 export default function BrainOSPage() {
   return (
-    <div className={`theme-paper bos-page ${styles.console} ${geist.variable}`}>
-      <header className="bos-top">
-        <Link className="bos-back" href="/">
-          <span aria-hidden="true">&larr;</span> Endurance AI Labs
-        </Link>
-        <div className="bos-title">
-          <span className="bpos-sq">B</span>
-          <h1>Brain OS</h1>
-          <span className="bos-sub">Brain powered operating systems</span>
-        </div>
-        <Link className="bos-cta" href="/#contact">
-          See what we’d build for you
-        </Link>
-      </header>
-
-      <main className="bos-main">
-        <BrainOSConsole variant="full" />
-        <section className={styles.industryExamples} aria-labelledby="industry-examples-title">
-          <h2 id="industry-examples-title">Brain OS for your industry</h2>
-          <div className={styles.industryGrid}>
-            {industryExamples.map((industry) => (
-              <article key={industry.id} id={industry.id}>
-                <Image src={industry.imageSrc} alt={industry.imageLabel} width={1536} height={512} sizes="(max-width: 700px) 100vw, 33vw" />
-                <h3>{industry.label}</h3>
-                <p>{industry.copy}</p>
-                <ul>{industry.examples.map((example) => <li key={example}>{example}</li>)}</ul>
-                {industry.id === "golf-courses" && <a href={callUrl} target="_blank" rel="noreferrer">Talk about your golf operation</a>}
-              </article>
-            ))}
+    <>
+      <StructuredData graph={[productPage("/brain-os", "/")]} />
+      <ProductStory
+        product="industry"
+        title={["Seven industries.", "One console."]}
+        description="Track a shipment, check a project budget, or review a client portfolio. All records are fictional."
+        actions={
+          <>
+            <a className="btn" href="#workspace">
+              Explore the console
+            </a>
+            <a className="story-link" href="#workflows">
+              View workflows
+            </a>
+          </>
+        }
+      >
+        <section className="story-wrap story-section" id="workspace">
+          <StoryIntro title="Industry console">
+            <p>
+              <strong>Start with a day in logistics.</strong> Open the load board to see active freight lanes on the
+              map, or check what’s holding up settlement. Switch industries to explore a different team’s work.
+            </p>
+            <p className="source-line">
+              DAT, Samsara and QuickBooks appear in the demo. The September 2026 brokerage deployment did not
+              connect them. <GuideLink className="story-link" href="/integrations">See documented connections</GuideLink>
+            </p>
+          </StoryIntro>
+          <div className="industry-console" id="console-tool">
+            <BrainOSConsole variant="full" />
           </div>
-          <nav aria-label="Brain OS resources" className={styles.resources}>
-            <Link href="/brain-os/use-cases">Read the freight dispatch case study</Link>
-            <Link href="/brain-os/technical">Explore the Brain OS technical guide</Link>
-            <Link href="/#work">Explore the industry map</Link>
+        </section>
+        <section className="story-wrap story-section" id="workflows">
+          <p className="story-eyebrow">Use cases</p>
+          <h2>Workflows by industry</h2>
+          <div className="story-trio">
+            {industryExamples.map((industry, index) => {
+              const Icon = [CarFront, DraftingCompass, Flag][index];
+              return (
+                <a key={industry.id} id={industry.id} href={"/use-cases#" + industry.id}>
+                  <span className="workflow-label">
+                    <Icon size={18} />
+                    {industry.label}
+                  </span>
+                  <h3>{industry.title}</h3>
+                  <p>{industry.copy}</p>
+                </a>
+              );
+            })}
+          </div>
+          <nav className="actions" aria-label="Brain OS resources">
+            <GuideLink className="story-link" href="/use-cases#industries">All industries</GuideLink>
+            <GuideLink className="story-link" href="/use-cases/freight-brokerage">AI for freight brokers</GuideLink>
+            <a className="story-link" href="/brain-os/use-cases">Freight dispatch case study</a>
+            <a className="story-link" href="/brain-os/technical">Brain OS technical guide</a>
           </nav>
         </section>
-      </main>
-    </div>
+        <StoryClose title="Start with one workflow." />
+      </ProductStory>
+    </>
   );
 }

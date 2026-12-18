@@ -1,0 +1,93 @@
+/* Keep shared control accents neutral inside Use Cases only. */
+.industry {
+  --orange: #d0d2d8;
+  --ink: #f0f1f3;
+  --muted: #a1a3ab;
+}
+.industry ::selection { background: #404247; color: white }
+.industry :global(.btn) { border-radius: .55rem; font-weight: 500 }
+.industry :global(.btn):focus-visible, .industry :focus-visible { outline-color: var(--ink) }
+.industry :global(.model), .model { filter: grayscale(1) contrast(1.05) brightness(.93) }
+.model {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+}
+.scene { filter: grayscale(1) contrast(1.04) brightness(.91) }
+.contents {
+  max-width: 76rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  flex-wrap: wrap;
+  padding-block: .75rem;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  color: var(--soft);
+}
+.contents a { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .55rem }
+.contents svg { color: var(--muted) }
+.contents a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em }
+.panorama {
+  margin: 1rem calc(0px - clamp(1.15rem, 2.7vw, 2rem)) 0;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(transparent, black 19% 73%, transparent);
+}
+.panorama img { display: block; width: 100%; height: auto }
+.industries { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 2rem }
+.industries a, .list a {
+  display: flex; align-items: center; justify-content: space-between; gap: .9rem;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--line); line-height: 1.4;
+}
+.industries svg, .list svg, .sample svg { flex-shrink: 0; color: var(--muted) }
+.industries a:hover, .list a:hover h3 { text-decoration: underline; text-underline-offset: .22em }
+.list a:first-child { padding-top: .2rem }
+.list h3 { font-size: clamp(1.2rem,2vw,1.6rem); font-weight: 500; letter-spacing: -.025em }
+.list p, p.hint { font-size: 1.02rem; line-height: 1.6; color: #b6bac1; margin-top: .45rem; max-width: 46rem }
+p.hint { margin-top: 1.25rem }
+.check { margin-top: 2.2rem; font-size: 1.35rem; line-height: 1.3; letter-spacing: -.02em }
+p.question { font-size: 1.09rem; font-weight: 510; letter-spacing: -.01em; line-height: 1.45; margin: 0 0 .7rem }
+p.follow { margin-top: 1.5rem }
+.industry [id="permissions"] { scroll-margin-top: 6rem; margin-block: 1.8rem }
+.industry [id="permissions"] h3 { font-size: 1.25rem; font-weight: 530; line-height: 1.35; margin-bottom: .8rem }
+.sample p, .cost p { line-height: 1.6; margin: 1.25rem 0; font-size: 1.04rem }
+.sample p.result { font-size: .97rem; color: #d4d6db }
+.sample p.result strong, .sample details p strong { display: block; margin-bottom: .3rem; font-weight: 550; color: white }
+.sample details { border-block: 1px solid var(--line); margin-bottom: 1.25rem }
+.sample summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; cursor: pointer; color: #b6bac1; font-size: .92rem }
+.sample summary::-webkit-details-marker { display: none }
+.sample summary strong { display: block; color: white; font-size: 1.04rem; font-weight: 510; line-height: 1.4; margin-top: .35rem }
+.sample summary:hover strong { text-decoration: underline; text-underline-offset: .2em }
+.sample details[open] svg { transform: rotate(45deg) }
+.sample details p { margin: 0 0 1.2rem; color: #d4d6db }
+.sample a { display: inline-flex; text-align: left; align-items: center; gap: .55rem; line-height: 1.4; white-space: normal }
+.sample.sample dl { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 0 }
+.sample.sample dl > div { display: block; padding: 0 }
+.sample.sample dd { font-size: 1.08rem; line-height: 1.45; letter-spacing: -.01em; margin-top: .25rem }
+.matrix { display: grid; grid-template-columns: .95fr 1fr 1fr; align-items: center; gap: .7rem; margin-top: 1rem; font-size: .92rem; line-height: 1.4 }
+.row { display: contents }
+.matrix strong { font-weight: 500; overflow-wrap: anywhere }
+.row input { min-width: 0; width: 100%; background: #ffffff0f; padding: .72rem .55rem; border: 1px solid var(--line); font: inherit; font-size: 1rem; color: white; border-radius: .55rem }
+.row input::placeholder { color: #a1a5ad }
+.row input:focus-visible, .sample summary:focus-visible { outline: 2px solid white; outline-offset: 3px }
+.cost p { overflow-wrap: anywhere; margin: .6rem 0 0 }
+.cost, .sample { scroll-margin-top: 5rem }
+.estimate {
+  font: inherit; font-size: .9rem; line-height: 1.4; text-align: left;
+  margin-top: 1rem; color: var(--ink); text-decoration: underline; text-underline-offset: .22rem;
+}
+.estimate:disabled { color: var(--muted); cursor: default; text-decoration: none }
+.industry article dl.mapping { margin-bottom: 1.5rem }
+.industry article dl.mapping > div { display: block; padding: 1rem 0; border-bottom: 1px solid var(--line); line-height: 1.55 }
+.mapping dt { color: var(--muted); font-size: .92rem; margin-bottom: .25rem }
+.industry dl.mapping dd { text-align: left; margin: 0; color: var(--ink); font-variant-numeric: tabular-nums }
+@media (max-width: 760px) {
+  .industries { grid-template-columns: 1fr }
+  .contents { justify-content: space-between; gap: .25rem; font-size: .88rem; padding-block: .5rem }
+  .contents a { gap: .35rem }
+  .matrix { gap: .5rem; font-size: .85rem }
+}
+@media (max-width: 360px) {
+  .contents svg { display: none }
+}

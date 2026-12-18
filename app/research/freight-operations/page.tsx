@@ -1,0 +1,80 @@
+import { ArrowUpRight, Download } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { GuideLink } from "@/app/guides/guide-link";
+import { ArticleByline, ArticleData, StructuredData } from "@/app/structured-data";
+import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { display, result, observations, download, studyPath as path } from "./analysis";
+import ui from "../../evidence/pages.module.css";
+
+export const metadata = pageMetadata(path);
+const title = "Freight dispatch and commission benchmarks";
+const fmt = (value: number) => value.toLocaleString("en-US");
+
+export default function FreightResearch() {
+  const url = SITE_URL + path;
+  const [creations, voids] = observations[0].measures;
+  const [frequency, exposure] = observations[1].measures;
+  return <Frame current="/case-studies">
+    <ArticleData path={path} product="/" alsoAbout="/margins" headline={title} sources={observations.map(item => item.source)}/>
+    <StructuredData graph={[{
+      "@type": "Dataset", "@id": url + "#observations", name: title, url,
+      description: publicPages[path].description, creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+      variableMeasured: observations.flatMap(item => item.measures.map(m => m[0])),
+      isBasedOn: observations.map(item => SITE_URL + item.source),
+      distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE_URL + download }],
+    }]}/>
+    <main id="main" className={ui.page}>
+      <article>
+        <header className="wrap directory-intro">
+          <nav className="eyebrow" aria-label="Breadcrumb"><GuideLink href="/case-studies">Case studies</GuideLink> / <span aria-current="page">Freight research</span></nav>
+          <h1>{title}</h1>
+          <p className="lead">The dispatch log shows {fmt(creations[1])} new orders among {fmt(creations[2])} recorded changes. A separate payroll review found {display(frequency)} duplicate loads per 10,000 priced. Each study covers one freight operation.</p>
+          <ArticleByline path={path}/>
+          <nav className={ui.links} aria-label="Study sections">
+            <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
+            <a href="#cite">Cite the findings</a>
+            <a href={download} download><Download size={17}/>Download the data · CSV</a>
+          </nav>
+        </header>
+        {observations.map(item => <section key={item.anchor} id={item.anchor} className="wrap chapter ledger">
+          <div><p className="eyebrow">{item.product} · One operation</p>
+            <h2>{item.title}</h2><p className="source-line">{item.window}</p>
+          </div>
+          <div className="ledger-text">
+            {item.anchor === "dispatch" ? <p>In this dispatch study, <strong>{display(voids)}</strong> of the {fmt(voids[2])} new orders were later voided through Brain OS. Order creation accounted for {display(creations)} of all {fmt(creations[2])} recorded changes.</p>
+              : <p>Estimated exposure per duplicate load was <strong>{"$" + result(exposure)}</strong>. Margins flagged roughly {"$" + fmt(exposure[1])} in potential double payments across {fmt(exposure[2])} duplicate loads.</p>}
+            <p>{item.method}</p>
+            <dl className={ui.stats}>{item.measures.map(metric =>
+              <div key={metric[0]}>
+                <dt>{metric[0]}<small>{metric[4] === "USD" && "≈ $"}{fmt(metric[1])} ÷ {fmt(metric[2])}{metric[3] !== 1 && " × " + fmt(metric[3])}</small></dt>
+                <dd>{display(metric)}</dd>
+              </div>)}</dl>
+            <p>{item.interpretation}</p>
+            <h3>Limits of the data</h3><p>{item.limit}</p>
+            <h3>Repeat the check</h3><p>{item.check}</p>
+            <a className={ui.source} href={item.source}>{item.sourceLabel}<ArrowUpRight size={17}/></a>
+          </div>
+        </section>)}
+        <section id="cite" className="wrap chapter ledger">
+          <div><h2>Cite the findings</h2></div>
+          <div className="ledger-text">
+            <h3><a className="inline" href="#dispatch">Dispatch activity at one brokerage</a></h3>
+            <p>Endurance AI Labs recorded {fmt(creations[1])} new orders among {fmt(creations[2])} changes at one freight brokerage from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided {fmt(voids[1])} of those orders through Brain OS.</p>
+            <h3><a className="inline" href="#payroll">Duplicate commission payments</a></h3>
+            <p>In a separate study of 20 closed weekly pay runs from March 29 through August 16, 2026, Endurance AI Labs found {fmt(frequency[1])} duplicate loads among {fmt(frequency[2])} loads priced at one brokerage. Potential duplicate payouts totaled approximately {"$" + fmt(exposure[1])}.</p>
+            <p>Source · Endurance AI Labs, <cite>{title}</cite> (2026). Include the observation window and link to the relevant calculation when quoting a figure.</p>
+          </div>
+        </section>
+        <section id="observations" className="wrap chapter ledger">
+          <div><h2>How to use these figures</h2></div>
+          <div className="ledger-text">
+            <p>These are new calculations from two Endurance case studies. Each study covers a single operation and a different observation window. Compare each result with your own records using the same definitions. Do not combine the samples or extrapolate to the freight industry.</p>
+            <p>The download contains aggregate figures and the five calculations. Multiply each numerator by its multiplier and divide by its denominator before rounding. The original commission exposure was approximate.</p>
+            <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
+          </div>
+        </section>
+      </article>
+      <section className="wrap contact"><h2>Compare a closed week.</h2><a className="btn" href="/book" data-workflow="Freight research">Book a walkthrough</a></section>
+    </main>
+  </Frame>;
+}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import { ApolloTracker } from "@/components/ApolloTracker";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 // The pairing: one American grotesque on claims and figures, one humanist
@@ -9,6 +9,7 @@ import "./globals.css";
 // IBM Plex Sans — the grotesque, body and nav
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
+  preload: false,
   variable: "--font-plex-sans",
   weight: ["400", "700"],
 });
@@ -16,6 +17,7 @@ const plexSans = IBM_Plex_Sans({
 // IBM Plex Mono — the grotesque's mono, kickers and labels
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
+  preload: false,
   variable: "--font-plex-mono",
   weight: ["400", "700"],
 });
@@ -25,40 +27,17 @@ const plexMono = IBM_Plex_Mono({
 // eyebrow is what every lab site converged on, and this is a freight ledger.
 const archivo = Archivo({
   subsets: ["latin"],
+  preload: false,
   variable: "--font-display",
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const SITE_URL = "https://endurancelabs.ai";
-const TITLE = "Endurance | A company brain for the businesses building our future.";
-const DESCRIPTION =
-  "Brain OS connects company knowledge and workflows for manufacturing, construction, logistics, energy, facilities management, real estate, auto dealerships, architecture firms, and golf courses.";
-
+// A canonical URL belongs to the individual page. Inheriting the homepage
+// here used to collapse other routes and even error pages onto the root.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: SITE_URL,
-  },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: SITE_URL,
-    siteName: "Endurance AI Labs",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  title: SITE_NAME,
   manifest: "/site.webmanifest",
 };
 
@@ -71,52 +50,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Endurance AI Labs",
-    url: "https://endurancelabs.ai",
-    logo: "https://endurancelabs.ai/logo-endurance.svg",
-    description: DESCRIPTION,
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: "hello@endurancelabs.ai",
-      contactType: "customer service",
-    },
-    founder: [
-      { "@type": "Person", name: "Alex Sok", jobTitle: "CEO" },
-    ],
-    employee: [
-      { "@type": "Person", name: "Ramzy Azar", jobTitle: "Chief AI Strategy & Ops" },
-      { "@type": "Person", name: "Brennan Burks", jobTitle: "Chief GTM Engineer" },
-    ],
-    knowsAbout: [
-      "Vertical SaaS",
-      "AI research",
-      "Software engineering",
-      "Institutional knowledge systems",
-      "Construction software",
-      "Manufacturing software",
-      "Logistics software",
-      "Energy operations software",
-      "ERP and system of record integration",
-      "Commission settlement",
-      "Industry operating systems",
-    ],
-    sameAs: [],
-  };
-
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable} ${archivo.variable} h-full`}>
       <head>
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#e85925" />
       </head>
       <body className="h-full antialiased">
-        <ApolloTracker />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         {children}
       </body>
     </html>

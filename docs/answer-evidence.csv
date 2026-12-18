@@ -1,0 +1,481 @@
+id,path,evidence
+01,/use-cases/freight-brokerage,Brain OS|proof of delivery|receipt
+02,/guides/mcleod-order-entry,Microsoft Teams|McLeod|draft
+03,/guides/freight-commission-audit,Margins|split|adjustment
+04,/guides/unbilled-loads,delivered loads|no bill date|invoice register
+05,/guides/unbilled-loads,lumper|receipt|customer
+06,/brain-os/technical,Teams|McLeod|confirmation call
+07,/brain-os/use-cases,five people|94 orders|later voided nine
+08,/margins/proof,"Margins|20 duplicate loads|$5,491"
+09,/,Brain OS by Endurance AI Labs|invoices
+10,/about,Endurance AI Labs|Brain OS|Margins
+11,/workflows/carrier-invoice-audit,"$3,310|$3,180|$130|fictional example"
+12,/workflows/detention-recovery,75 minutes|$93.75|$300
+13,/workflows/detention-recovery,signed timestamps|request the missing record
+14,/workflows/proof-of-delivery,Assign one contact|signature|page two
+15,/workflows/proof-of-delivery,existing invoice|separate receipts
+16,/workflows/rate-confirmation,"signed revision|$150|$2,410"
+17,/workflows/commission-reconciliation,$184|$158|$26 decrease
+18,/integrations/mcleod,live McLeod|separate confirmation call
+19,/integrations/microsoft-teams,McLeod|maps the sender to a role
+20,/integrations/truckstop,individual broker’s login|no shared fallback
+21,/integrations/highway,read-only|email address|call lists
+22,/integrations/microsoft-365,consent|Only its owner|every two minutes
+23,/compare/brain-os-vs-workflow-automation,rules-based workflow|incorrect releases|maintain
+24,/compare/brain-os-vs-in-house,incident response|twelve months|connector
+25,/compare/brain-os-vs-ai-assistants,restricted user|newer source|connector fees
+26,/compare/margins-vs-spreadsheets,"second reviewer|earlier files|$1,950"
+27,/compare/margins-vs-tms,future effective date|closed week|payment process
+28,/integrations,"DAT, Samsara and QuickBooks|None was connected|September 22, 2026"
+29,/integrations/mcleod,McLeod still sends|refuses to email
+30,/integrations/mcleod,cannot independently prove|instructed to wait
+31,/integrations/microsoft-365,pause switch does not cover email|draft-first instruction
+32,/brain/pricing,"up to 25|$1,250|no setup fee"
+33,/pricing,Brain answers questions with sources|separately|custom quote
+34,/margins/pricing,"25 to 40|$1,950|$9,500"
+35,/margins/pricing,"written quote|whether the credits can be combined|$12,000|third live run"
+36,/margins/pricing,two to three days|pilot is free|Payment goes out
+37,/margins/proof,"38,015 audit lines|24,299 loads|per earner"
+38,/brain-os/use-cases,94 orders|later voided nine|13 void
+39,/,one customer reported|30 seconds|two hours
+40,/guides/freight-commission-audit,"$1,150|worked example|$5,491"
+CN01,/use-cases/construction/workflows/wip-schedules,Multiply the revised contract value by the|balance calls for a billing review.|WIP schedules
+CN02,/use-cases/construction/workflows/wip-schedules,"Fictional record|At 68% complete a $150,000 job has earned|Billing of $90,000 leaves $12,000 underbilled.|Project controller"
+CN03,/use-cases/construction/workflows/wip-schedules,"Completion revised to 60%|At 60%, earned work drops to $90,000.|keep the old estimate for comparison."
+CN04,/use-cases/construction/integrations/wip-schedules,"Job cost ledger and progress|job number, close date and approved estimate version|Proposed pilot|read-only access|Confirm the connection with Endurance"
+CN05,/use-cases/construction/integrations/wip-schedules,Load a newer estimate dated after month|the original progress figure and its timestamp.
+CN06,/use-cases/construction/integrations/wip-schedules,Project controller|neither the record nor a summary|writes disabled
+CN07,/use-cases/construction/compare/wip-schedules,One controller can tie every row to|WIP spreadsheet|Replay the month with both estimates|period before the controller reviews it.
+CN08,/use-cases/construction/compare/wip-schedules,jobs reopened after close because of cutoff errors|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+CN09,/use-cases/construction/workflows/change-order-billing,Match each approved change to a schedule|before proposing an amount to bill.|Change order billing
+CN10,/use-cases/construction/workflows/change-order-billing,"Fictional record|CO 17 adds $8,400 of conduit. The signed|is missing from the current draw.|Project manager and controller"
+CN11,/use-cases/construction/workflows/change-order-billing,"CO 17 was already billed|The prior draw accounts for all $8,400.|proposed addition to avoid billing twice."
+CN12,/use-cases/construction/integrations/change-order-billing,"Change register and billing schedule|project ID, change number, signed revision and draw line|Proposed pilot|read-only access|Confirm the connection with Endurance"
+CN13,/use-cases/construction/integrations/change-order-billing,Submit an unsigned revision with a higher|visible and route the revision for confirmation.
+CN14,/use-cases/construction/integrations/change-order-billing,Project manager and controller|neither the record nor a summary|writes disabled
+CN15,/use-cases/construction/compare/change-order-billing,A single project manager owns the register|Change log checklist|Give both reviewers two versions of|signed version and subtracts earlier billing.
+CN16,/use-cases/construction/compare/change-order-billing,signed changes missed or counted twice per draw|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+CN17,/use-cases/construction/workflows/pay-applications,Apply the agreed retention percentage to eligible|amounts do not become new charges.|Pay applications
+CN18,/use-cases/construction/workflows/pay-applications,"Fictional record|This month’s $80,000 progress less 5% retainage leaves|less 5% retainage leaves $76,000 due.|Project executive"
+CN19,/use-cases/construction/workflows/pay-applications,"Retention changes to 10%|With $8,000 retained on $80,000 of eligible|$72,000. Confirm the change before submission."
+CN20,/use-cases/construction/integrations/pay-applications,"Schedule of values and billing|contract ID, pay period, schedule line and retention terms|Proposed pilot|read-only access|Confirm the connection with Endurance"
+CN21,/use-cases/construction/integrations/pay-applications,Import a cumulative total beside a current|and expose the reconciliation to prior certificates.
+CN22,/use-cases/construction/integrations/pay-applications,Project executive|neither the record nor a summary|writes disabled
+CN23,/use-cases/construction/compare/pay-applications,Every schedule line uses the same retention|Billing module|Run a period with separate retention|retained balance against the certified application.
+CN24,/use-cases/construction/compare/pay-applications,dollars of unexplained difference per certificate|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+CN25,/use-cases/construction/workflows/bid-addenda,Compare the latest issued schedule with the|a reference to each changed item.|Bid addenda
+CN26,/use-cases/construction/workflows/bid-addenda,Fictional record|Addendum 3 increases hardware from 42 to 48|to 48 sets. Reprice six sets.|Lead estimator
+CN27,/use-cases/construction/workflows/bid-addenda,Six sets already included|The takeoff now shows 48 sets. Keep|extra six from the repricing list.
+CN28,/use-cases/construction/integrations/bid-addenda,"Bid documents and takeoffs|bid package, addendum number, hardware mark and unit|Proposed pilot|read-only access|Confirm the connection with Endurance"
+CN29,/use-cases/construction/integrations/bid-addenda,Send a reissued schedule that renumbers an|match before counting it as additional scope.
+CN30,/use-cases/construction/integrations/bid-addenda,Lead estimator|neither the record nor a summary|writes disabled
+CN31,/use-cases/construction/compare/bid-addenda,All changes appear on two consistently numbered|Drawing comparison tool|Test a quantity change described in|the relevant sheet and takeoff line.
+CN32,/use-cases/construction/compare/bid-addenda,changed quantities left out of the final bid|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+CN33,/use-cases/construction/workflows/drawing-conflicts-and-rfis,"Identify the opening, both sheet revisions and|unresolved until an authorized reply arrives.|Drawing conflicts and RFIs"
+CN34,/use-cases/construction/workflows/drawing-conflicts-and-rfis,Fictional record|Opening dimensions on A4.1 differ from S2.3. Request|from S2.3. Request one coordinated dimension.|Project manager
+CN35,/use-cases/construction/workflows/drawing-conflicts-and-rfis,A coordinated revision arrives|Attach the newer sheets and ask the|only if the discrepancy is resolved.
+CN36,/use-cases/construction/integrations/drawing-conflicts-and-rfis,"Drawing register and field notes|project, opening tag, sheet number and issue date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+CN37,/use-cases/construction/integrations/drawing-conflicts-and-rfis,Provide an obsolete architectural sheet and a|version mismatch before drafting a new RFI.
+CN38,/use-cases/construction/integrations/drawing-conflicts-and-rfis,Project manager|neither the record nor a summary|writes disabled
+CN39,/use-cases/construction/compare/drawing-conflicts-and-rfis,The field lead has already assembled the|RFI template|Start with a field note and|verify that neither invents a dimension.
+CN40,/use-cases/construction/compare/drawing-conflicts-and-rfis,drafts returned for missing or obsolete references|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+MF01,/use-cases/manufacturing/workflows/supplier-invoice-matching,Match the purchase order line to all|before accounts payable clears the invoice.|Supplier invoice matching
+MF02,/use-cases/manufacturing/workflows/supplier-invoice-matching,"Fictional record|The invoice lists 500 castings. Receiving logged 480,|logged 480, leaving 20 to verify.|Receiving lead"
+MF03,/use-cases/manufacturing/workflows/supplier-invoice-matching,A second receipt adds 20|The two receipts now support 500 castings.|and payment approval with accounts payable.
+MF04,/use-cases/manufacturing/integrations/supplier-invoice-matching,"Purchasing and receiving|purchase order, line, receipt ID and unit of measure|Proposed pilot|read-only access|Confirm the connection with Endurance"
+MF05,/use-cases/manufacturing/integrations/supplier-invoice-matching,Resend the same receipt with a later|480 until a different receipt is posted.
+MF06,/use-cases/manufacturing/integrations/supplier-invoice-matching,Receiving lead|neither the record nor a summary|writes disabled
+MF07,/use-cases/manufacturing/compare/supplier-invoice-matching,Receipts use the same units and item|ERP matching rules|Test one split shipment with a|the missing receipt without releasing payment.
+MF08,/use-cases/manufacturing/compare/supplier-invoice-matching,duplicate receipts and false quantity holds per batch|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+MF09,/use-cases/manufacturing/workflows/production-shortages,"Subtract usable, unreserved stock from the run|they are available for that run.|Production shortages"
+MF10,/use-cases/manufacturing/workflows/production-shortages,"Fictional record|Friday’s run needs 120 housings. Only 92 are|92 are available, leaving 28 short.|Production planner"
+MF11,/use-cases/manufacturing/workflows/production-shortages,12 housings reserved elsewhere|Only 80 housings remain available for Friday.|Ask planning to check replenishment dates.
+MF12,/use-cases/manufacturing/integrations/production-shortages,"Inventory and production planning|plant, part, production order and need date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+MF13,/use-cases/manufacturing/integrations/production-shortages,Add a delivery due the following Monday.|inbound and keep Friday’s uncovered quantity unchanged.
+MF14,/use-cases/manufacturing/integrations/production-shortages,Production planner|neither the record nor a summary|writes disabled
+MF15,/use-cases/manufacturing/compare/production-shortages,Reservations and delivery dates are current in|Materials planning report|Include a supplier delay in email|Friday’s schedule and trace both dates.
+MF16,/use-cases/manufacturing/compare/production-shortages,uncovered requirements first discovered on the run date|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+MF17,/use-cases/manufacturing/workflows/job-cost-variance,Compare actual material and labor with the|so costing can investigate each cause.|Job cost variance
+MF18,/use-cases/manufacturing/workflows/job-cost-variance,Fictional record|Job 614 used $320 more material and $180|and $180 more labor than planned.|Cost accountant
+MF19,/use-cases/manufacturing/workflows/job-cost-variance,A $120 material return posts|Net material overrun falls to $200. Labor|a $380 combined variance for review.
+MF20,/use-cases/manufacturing/integrations/job-cost-variance,"Production orders and costing|job number, cost category, transaction ID and estimate revision|Proposed pilot|read-only access|Confirm the connection with Endurance"
+MF21,/use-cases/manufacturing/integrations/job-cost-variance,Post the return to a different job|614 must retain its original $500 overrun.
+MF22,/use-cases/manufacturing/integrations/job-cost-variance,Cost accountant|neither the record nor a summary|writes disabled
+MF23,/use-cases/manufacturing/compare/job-cost-variance,A small set of completed jobs uses|Job costing workbook|Replay a close with a late|correcting entry and the net result.
+MF24,/use-cases/manufacturing/compare/job-cost-variance,manual adjustments needed to reproduce a closed job|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+MF25,/use-cases/manufacturing/workflows/quality-hold-tracing,Trace the lot through issue records to|leave disposition to the authorized team.|Quality hold tracing
+MF26,/use-cases/manufacturing/workflows/quality-hold-tracing,Fictional record|Lot 62 failed dimensional inspection. Three open jobs|Three open jobs use that lot.|Quality manager
+MF27,/use-cases/manufacturing/workflows/quality-hold-tracing,"One job used a different lot|After verifying the corrected issue record, list|quality hold in place for review."
+MF28,/use-cases/manufacturing/integrations/quality-hold-tracing,"Quality management and inventory|facility, lot, inspection record and material issue ID|Proposed pilot|read-only access|Confirm the connection with Endurance"
+MF29,/use-cases/manufacturing/integrations/quality-hold-tracing,Reuse the lot number at another plant.|show which plant supplied each remaining job.
+MF30,/use-cases/manufacturing/integrations/quality-hold-tracing,Quality manager|neither the record nor a summary|writes disabled
+MF31,/use-cases/manufacturing/compare/quality-hold-tracing,All issues and inspections share a consistent|Lot trace report|Compare a corrected issue slip with|trace and flag ambiguous lot numbers.
+MF32,/use-cases/manufacturing/compare/quality-hold-tracing,affected orders missing from the review list|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+MF33,/use-cases/manufacturing/workflows/customer-order-entry,Check the requested quantity and ship-to location|independent confirmation before entering the order.|Customer order entry
+MF34,/use-cases/manufacturing/workflows/customer-order-entry,Fictional record|PO 842 requests 240 units. The new delivery|The new delivery address needs confirmation.|Order desk lead
+MF35,/use-cases/manufacturing/workflows/customer-order-entry,The address is confirmed|Record the confirmation with PO 842 and|address alone does not authorize shipment.
+MF36,/use-cases/manufacturing/integrations/customer-order-entry,"Customer orders and ERP|customer account, purchase order, revision and ship-to ID|Proposed pilot|read-only access|Confirm the connection with Endurance"
+MF37,/use-cases/manufacturing/integrations/customer-order-entry,Forward the same order from a second|draft and preserve the outstanding address check.
+MF38,/use-cases/manufacturing/integrations/customer-order-entry,Order desk lead|neither the record nor a summary|writes disabled
+MF39,/use-cases/manufacturing/compare/customer-order-entry,Buyers send a fixed file format with|Structured order import|Try a revised PDF and a|the address decision can be traced.
+MF40,/use-cases/manufacturing/compare/customer-order-entry,duplicate drafts and unverified address changes|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+RE01,/use-cases/real-estate/workflows/broker-deal-intake,"Group submissions by property and offering, keep|those reviewed against the team’s mandate.|Broker deal intake"
+RE02,/use-cases/real-estate/workflows/broker-deal-intake,Fictional record|Fourteen emails resolve to twelve unique deals. Seven|one is held for missing information.|Acquisitions lead
+RE03,/use-cases/real-estate/workflows/broker-deal-intake,One held package is completed|Return the twelfth deal to the acquisitions|until the new material is reviewed.
+RE04,/use-cases/real-estate/integrations/broker-deal-intake,"Broker email, offering memoranda, CRM,|property address, offering ID, broker and package date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+RE05,/use-cases/real-estate/integrations/broker-deal-intake,Forward a revised package under a different|one offering and identify the latest version.
+RE06,/use-cases/real-estate/integrations/broker-deal-intake,Acquisitions lead|neither the record nor a summary|writes disabled
+RE07,/use-cases/real-estate/compare/broker-deal-intake,Each broker uses the same offering ID|CRM duplicate rules|Supply the original fourteen emails in|and that missing information stays visible.
+RE08,/use-cases/real-estate/compare/broker-deal-intake,duplicate offerings and incomplete files passed to review|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+RE09,/use-cases/real-estate/workflows/property-diligence,Compare the deal checklist with the actual|outdated items to their workstream owners.|Property diligence
+RE10,/use-cases/real-estate/workflows/property-diligence,Fictional record|Cedar Row has a rent roll and T12.|and capital expenditure history remain open.|Diligence coordinator
+RE11,/use-cases/real-estate/workflows/property-diligence,"The concessions ledger arrives|After the owner checks the period, leave|capital expenditure history still need evidence."
+RE12,/use-cases/real-estate/integrations/property-diligence,"Data room, purchase agreement, email|deal ID, workstream, document category and reporting period|Proposed pilot|read-only access|Confirm the connection with Endurance"
+RE13,/use-cases/real-estate/integrations/property-diligence,Upload a file labeled as the current|request open and show the conflicting period.
+RE14,/use-cases/real-estate/integrations/property-diligence,Diligence coordinator|neither the record nor a summary|writes disabled
+RE15,/use-cases/real-estate/compare/property-diligence,One owner controls the folder structure and|Shared diligence checklist|Shuffle filenames and include a prior-year|with the contents of the room.
+RE16,/use-cases/real-estate/compare/property-diligence,requests closed against outdated or unrelated files|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+RE17,/use-cases/real-estate/workflows/property-budget-variance,Reconcile actual net operating income to the|residual for a property manager’s explanation.|Property budget variance
+RE18,/use-cases/real-estate/workflows/property-budget-variance,"Fictional record|Monthly NOI missed plan by $24,000. A $15,000|$9,000 of recurring variance to investigate.|Asset manager"
+RE19,/use-cases/real-estate/workflows/property-budget-variance,"Only $10,000 is substantiated|A $24,000 gap less $10,000 supported by|to investigate. Request the remaining backup."
+RE20,/use-cases/real-estate/integrations/property-budget-variance,"Yardi, approved budget and property|property code, reporting month, account and budget version|Proposed pilot|read-only access|Confirm the connection with Endurance"
+RE21,/use-cases/real-estate/integrations/property-budget-variance,Replace the approved budget with a later|the version conflict before recalculating the gap.
+RE22,/use-cases/real-estate/integrations/property-budget-variance,Asset manager|neither the record nor a summary|writes disabled
+RE23,/use-cases/real-estate/compare/property-budget-variance,One ledger export and a locked budget|Variance workbook|Include a manager note that disagrees|amount and identify the unsupported portion.
+RE24,/use-cases/real-estate/compare/property-budget-variance,variance dollars attributed without a supporting entry|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+RE25,/use-cases/real-estate/workflows/lease-rollover-tracking,Match active suites to signed lease dates|downtime estimates separate from recorded rent.|Lease rollover tracking
+RE26,/use-cases/real-estate/workflows/lease-rollover-tracking,"Fictional record|Paloma’s 30,000 sf suite accounts for 26.2% of|$150,000 of rent before lost recoveries.|Leasing lead"
+RE27,/use-cases/real-estate/workflows/lease-rollover-tracking,The tenant signs an extension|Verify the amendment and move the reminder|the old downtime estimate as superseded.
+RE28,/use-cases/real-estate/integrations/lease-rollover-tracking,"Lease abstracts, CRM, rent roll|property, suite, lease ID and effective amendment date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+RE29,/use-cases/real-estate/integrations/lease-rollover-tracking,Create two leases for the same suite|active agreement should drive the upcoming reminder.
+RE30,/use-cases/real-estate/integrations/lease-rollover-tracking,Leasing lead|neither the record nor a summary|writes disabled
+RE31,/use-cases/real-estate/compare/lease-rollover-tracking,The portfolio is small and one owner|Calendar reminders|Compare a signed extension with an|source agreement is easy to inspect.
+RE32,/use-cases/real-estate/compare/lease-rollover-tracking,expired or superseded dates left on the active calendar|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+RE33,/use-cases/real-estate/workflows/capital-draw-review,"Multiply the approved budget by certified progress,|Send discrepancies to the project lead.|Capital draw review"
+RE34,/use-cases/real-estate/workflows/capital-draw-review,"Fictional record|A $500,000 project is 60% complete. After 10%|paid, the supported draw is $60,000.|Project lead and accounting"
+RE35,/use-cases/real-estate/workflows/capital-draw-review,"An additional $20,000 was paid|The same $270,000 net certified value less|payment date before adjusting the request."
+RE36,/use-cases/real-estate/integrations/capital-draw-review,"Project budget, contracts, invoices and|project code, draw number, inspection date and payment reference|Proposed pilot|read-only access|Confirm the connection with Endurance"
+RE37,/use-cases/real-estate/integrations/capital-draw-review,Attach a progress certificate for another building|the calculation until the project codes agree.
+RE38,/use-cases/real-estate/integrations/capital-draw-review,Project lead and accounting|neither the record nor a summary|writes disabled
+RE39,/use-cases/real-estate/compare/capital-draw-review,A single project uses one retention rate|Draw spreadsheet|Process a revised inspection and a|approved progress report and payment history.
+RE40,/use-cases/real-estate/compare/capital-draw-review,overlapping payments missed during draw review|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AD01,/use-cases/auto-dealerships/workflows/warranty-claim-follow-up,Check each repair order against the claim|to remittance on each paid claim.|Warranty claim follow-up
+AD02,/use-cases/auto-dealerships/workflows/warranty-claim-follow-up,Fictional record|Claim 274 lacks a technician narrative. A separate|A separate $690 claim paid $610.|Warranty manager
+AD03,/use-cases/auto-dealerships/workflows/warranty-claim-follow-up,The narrative arrives for 274|Attach the notes to claim 274 for|belongs on the payment follow-up list.
+AD04,/use-cases/auto-dealerships/integrations/warranty-claim-follow-up,"Warranty portal and repair orders|dealer code, claim ID, repair order and remittance line|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AD05,/use-cases/auto-dealerships/integrations/warranty-claim-follow-up,Apply one payment file across two claims|the $80 difference on their respective claims.
+AD06,/use-cases/auto-dealerships/integrations/warranty-claim-follow-up,Warranty manager|neither the record nor a summary|writes disabled
+AD07,/use-cases/auto-dealerships/compare/warranty-claim-follow-up,"The portal already displays the repair narrative,|Warranty status report|Try one incomplete claim and one|right one to the warranty desk."
+AD08,/use-cases/auto-dealerships/compare/warranty-claim-follow-up,short payments mistaken for missing documents|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AD09,/use-cases/auto-dealerships/workflows/special-parts-arrivals,Match received parts to open repair lines|the parts lead verifies the match.|Special parts arrivals
+AD10,/use-cases/auto-dealerships/workflows/special-parts-arrivals,Fictional record|Two backordered mirrors arrived. One customer has no|One customer has no return appointment.|Parts lead
+AD11,/use-cases/auto-dealerships/workflows/special-parts-arrivals,A return visit is booked|Both customers now have appointments. Link the|and remove the duplicate outreach task.
+AD12,/use-cases/auto-dealerships/integrations/special-parts-arrivals,"Parts inventory and open repair|store, special order, part number and repair line|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AD13,/use-cases/auto-dealerships/integrations/special-parts-arrivals,Receive two mirrors for different vehicles under|repair match for each before suggesting outreach.
+AD14,/use-cases/auto-dealerships/integrations/special-parts-arrivals,Parts lead|neither the record nor a summary|writes disabled
+AD15,/use-cases/auto-dealerships/compare/special-parts-arrivals,Each shipment belongs to one repair order|Arrival notifications|Mix a rescheduled visit and an|call list with the service calendar.
+AD16,/use-cases/auto-dealerships/compare/special-parts-arrivals,unnecessary callbacks and arrivals without a follow-up|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AD17,/use-cases/auto-dealerships/workflows/reconditioning-delays,Find the oldest unresolved service step for|shop before contacting the next owner.|Reconditioning delays
+AD18,/use-cases/auto-dealerships/workflows/reconditioning-delays,Fictional record|Stock U182 has waited six days for a|for a $420 paint estimate approval.|Used car manager
+AD19,/use-cases/auto-dealerships/workflows/reconditioning-delays,The estimate is approved|Close the approval follow-up for U182 and|remains open until completion is recorded.
+AD20,/use-cases/auto-dealerships/integrations/reconditioning-delays,"Inventory and service orders|store, stock number, repair operation and estimate revision|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AD21,/use-cases/auto-dealerships/integrations/reconditioning-delays,Enter a revised paint quote after an|until the manager reviews the changed amount.
+AD22,/use-cases/auto-dealerships/integrations/reconditioning-delays,Used car manager|neither the record nor a summary|writes disabled
+AD23,/use-cases/auto-dealerships/compare/reconditioning-delays,The service queue already shows the current|Aging dashboard|Compare an approved estimate with a|and which date starts the delay.
+AD24,/use-cases/auto-dealerships/compare/reconditioning-delays,vehicles assigned to the wrong delay category|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AD25,/use-cases/auto-dealerships/workflows/aged-inventory-transfers,Compare time on the lot with recent|of the comparison to both managers.|Aged inventory transfers
+AD26,/use-cases/auto-dealerships/workflows/aged-inventory-transfers,Fictional record|A sedan has sat for 97 days. The|for that model. Transport costs $180.|Both store managers
+AD27,/use-cases/auto-dealerships/workflows/aged-inventory-transfers,The comparison includes a different trim|Separate the trim levels and request enough|the receiving store can verify demand.
+AD28,/use-cases/auto-dealerships/integrations/aged-inventory-transfers,"Dealer inventory and retail sales|VIN, store, model year, trim and retail sale date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AD29,/use-cases/auto-dealerships/integrations/aged-inventory-transfers,Include an inter-store move in the sales|history and show the remaining sample size.
+AD30,/use-cases/auto-dealerships/integrations/aged-inventory-transfers,Both store managers|neither the record nor a summary|writes disabled
+AD31,/use-cases/auto-dealerships/compare/aged-inventory-transfers,Managers review one location and can validate|Inventory aging report|Use a mixed history of transfers|and verify the transport quote date.
+AD32,/use-cases/auto-dealerships/compare/aged-inventory-transfers,transfer candidates based on noncomparable sales|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AD33,/use-cases/auto-dealerships/workflows/deal-funding-follow-up,Compare the lender’s latest request with the|a submitted file and received funds.|Deal funding follow-up
+AD34,/use-cases/auto-dealerships/workflows/deal-funding-follow-up,Fictional record|Deal 518 has waited six days for funding.|The lender requests proof of residence.|Finance and insurance lead
+AD35,/use-cases/auto-dealerships/workflows/deal-funding-follow-up,Proof of residence was sent|Record submission against deal 518. Keep funding|status and accounting matches the receipt.
+AD36,/use-cases/auto-dealerships/integrations/deal-funding-follow-up,"Lender status and dealer management|dealer, deal ID, lender reference and request timestamp|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AD37,/use-cases/auto-dealerships/integrations/deal-funding-follow-up,Replay an older document request after the|generating a second request for the customer.
+AD38,/use-cases/auto-dealerships/integrations/deal-funding-follow-up,Finance and insurance lead|neither the record nor a summary|writes disabled
+AD39,/use-cases/auto-dealerships/compare/deal-funding-follow-up,One lender supplies a consistent checklist and|Funding checklist|Test an out-of-order lender message and|event alone marks the deal funded.
+AD40,/use-cases/auto-dealerships/compare/deal-funding-follow-up,duplicate document requests and premature funding closures|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AR01,/use-cases/architecture-firms/workflows/rfq-response-planning,"Extract the required project types, staff credentials|and reserve space for mandatory forms.|RFQ response planning"
+AR02,/use-cases/architecture-firms/workflows/rfq-response-planning,Fictional record|The library RFQ calls for three civic projects|two staff résumés within 12 pages.|Proposal principal
+AR03,/use-cases/architecture-firms/workflows/rfq-response-planning,The client cuts the limit to ten pages|Keep the three civic examples and two|required material that no longer fits.
+AR04,/use-cases/architecture-firms/integrations/rfq-response-planning,"Solicitations and project archives|solicitation number, amendment date, project type and résumé version|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AR05,/use-cases/architecture-firms/integrations/rfq-response-planning,Supply a shortlisted project with an expired|the project linked to its approved description.
+AR06,/use-cases/architecture-firms/integrations/rfq-response-planning,Proposal principal|neither the record nor a summary|writes disabled
+AR07,/use-cases/architecture-firms/compare/rfq-response-planning,"The team has selected current, approved excerpts|General AI writing assistant|Give both options a revised page|RFQ and verify every résumé version."
+AR08,/use-cases/architecture-firms/compare/rfq-response-planning,required items omitted or unsupported in the first draft|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AR09,/use-cases/architecture-firms/workflows/submittal-coordination,"Identify both details, the issue dates and|architect’s response until the consultant replies.|Submittal coordination"
+AR10,/use-cases/architecture-firms/workflows/submittal-coordination,Fictional record|Sheet A5.2 shows a different roof-to-wall flashing profile|before the architect issues a response.|Project architect
+AR11,/use-cases/architecture-firms/workflows/submittal-coordination,The consultant replies|Attach the reply to 07-14 and route|Leave issuance pending the architect’s review.
+AR12,/use-cases/architecture-firms/integrations/submittal-coordination,"Drawings and submittal logs|project, submittal number, revision and referenced detail|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AR13,/use-cases/architecture-firms/integrations/submittal-coordination,Match a response from an earlier resubmission.|and keep the current consultant request open.
+AR14,/use-cases/architecture-firms/integrations/submittal-coordination,Project architect|neither the record nor a summary|writes disabled
+AR15,/use-cases/architecture-firms/compare/submittal-coordination,The reviewer already works from one coordinated|Submittal log|Provide two submissions and a response|consultant named in each proposed reply.
+AR16,/use-cases/architecture-firms/compare/submittal-coordination,replies drafted from a superseded detail|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AR17,/use-cases/architecture-firms/workflows/design-scope-fees,"List the additional roles, hours per person|extension separate from the base proposal.|Design scope fees"
+AR18,/use-cases/architecture-firms/workflows/design-scope-fees,"Fictional record|Two designers at 40 hours each and $150|add $12,000 to the concept fee.|Studio principal"
+AR19,/use-cases/architecture-firms/workflows/design-scope-fees,"Hours fall to 32 per designer|Two designers at 32 hours each add|addition is $9,600, pending principal approval."
+AR20,/use-cases/architecture-firms/integrations/design-scope-fees,"Rate sheets and past proposals|proposal, phase, role, rate date and scope revision|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AR21,/use-cases/architecture-firms/integrations/design-scope-fees,Use the same designer on two phases|show the rate source for each line.
+AR22,/use-cases/architecture-firms/integrations/design-scope-fees,Studio principal|neither the record nor a summary|writes disabled
+AR23,/use-cases/architecture-firms/compare/design-scope-fees,One rate sheet covers the project and|Fee spreadsheet|Give each approach a client email|whether the original proposal stays intact.
+AR24,/use-cases/architecture-firms/compare/design-scope-fees,fee lines repriced outside the requested scope|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AR25,/use-cases/architecture-firms/workflows/unbilled-design-work,Compare approved timesheets to billed entries for|outstanding entries to the project manager.|Unbilled design work
+AR26,/use-cases/architecture-firms/workflows/unbilled-design-work,"Fictional record|Design development has used 85% of its fee.|fee. Logged work includes $9,200 unbilled.|Project manager"
+AR27,/use-cases/architecture-firms/workflows/unbilled-design-work,"An invoice covers $3,000|After matching the invoice to the logged|because recorded work has not changed."
+AR28,/use-cases/architecture-firms/integrations/unbilled-design-work,"Timesheets and project accounting|project code, phase, time entry ID and invoice line|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AR29,/use-cases/architecture-firms/integrations/unbilled-design-work,Move a timesheet to another phase after|of billing those hours a second time.
+AR30,/use-cases/architecture-firms/integrations/unbilled-design-work,Project manager|neither the record nor a summary|writes disabled
+AR31,/use-cases/architecture-firms/compare/unbilled-design-work,All time and invoice corrections sit in|Project accounting report|Use one corrected time entry and|that fee usage is reported independently.
+AR32,/use-cases/architecture-firms/compare/unbilled-design-work,unbilled balances that cannot be traced to a time entry|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+AR33,/use-cases/architecture-firms/workflows/drawing-revision-review,"Record the door mark, both source references|lead without choosing a technical rating.|Drawing revision review"
+AR34,/use-cases/architecture-firms/workflows/drawing-revision-review,Fictional record|Door D14 has conflicting ratings on the schedule|schedule and specification. Resolve before resubmission.|Design lead
+AR35,/use-cases/architecture-firms/workflows/drawing-revision-review,A corrected sheet is uploaded|Compare D14 again against the current specification.|design lead verifies the coordinated documents.
+AR36,/use-cases/architecture-firms/integrations/drawing-revision-review,"Drawing sets and review letters|project, door mark, issue set and specification section|Proposed pilot|read-only access|Confirm the connection with Endurance"
+AR37,/use-cases/architecture-firms/integrations/drawing-revision-review,Reuse D14 in a separate building. Require|building and issued set before routing it.
+AR38,/use-cases/architecture-firms/integrations/drawing-revision-review,Design lead|neither the record nor a summary|writes disabled
+AR39,/use-cases/architecture-firms/compare/drawing-revision-review,One reviewer can inspect all affected references|Drawing markup software|Include two issue sets and a|comment against the design lead’s list.
+AR40,/use-cases/architecture-firms/compare/drawing-revision-review,open comments lost between drawing issues|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+EN01,/use-cases/energy/workflows/inspection-closeout,Compare the work order checklist with attached|coordinator a list of missing evidence.|Inspection closeout
+EN02,/use-cases/energy/workflows/inspection-closeout,Fictional record|Site 17 still needs two completion photos and|completion photos and a supervisor signature.|Inspection coordinator
+EN03,/use-cases/energy/workflows/inspection-closeout,"Both photos arrive|The photo count is complete for Site|missing, so the inspection stays open."
+EN04,/use-cases/energy/integrations/inspection-closeout,"Inspection records and work orders|site ID, work order, checklist item and attachment ID|Proposed pilot|read-only access|Confirm the connection with Endurance"
+EN05,/use-cases/energy/integrations/inspection-closeout,Upload the same photo twice with different|and keep the second photo requirement open.
+EN06,/use-cases/energy/integrations/inspection-closeout,Inspection coordinator|neither the record nor a summary|writes disabled
+EN07,/use-cases/energy/compare/inspection-closeout,The crew collects every required field in|Digital inspection form|Mix photos from two sites and|coordinator’s review of the source files.
+EN08,/use-cases/energy/compare/inspection-closeout,files marked complete with missing evidence|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+EN09,/use-cases/energy/workflows/field-ticket-billing,Use the signed hours and applicable rate|extras separate from the invoice draft.|Field ticket billing
+EN10,/use-cases/energy/workflows/field-ticket-billing,"Fictional record|Eight crew hours at $145 plus a $90|a $90 equipment fee total $1,250.|Billing coordinator"
+EN11,/use-cases/energy/workflows/field-ticket-billing,"The equipment fee lacks a receipt|Eight hours at $145 support $1,160 in|aside for backup before billing it."
+EN12,/use-cases/energy/integrations/field-ticket-billing,"Field tickets and accounting|job code, ticket number, service date and rate version|Proposed pilot|read-only access|Confirm the connection with Endurance"
+EN13,/use-cases/energy/integrations/field-ticket-billing,Provide a revised ticket and a scan|hours and preserve both versions for comparison.
+EN14,/use-cases/energy/integrations/field-ticket-billing,Billing coordinator|neither the record nor a summary|writes disabled
+EN15,/use-cases/energy/compare/field-ticket-billing,Hours and equipment codes enter accounting in|Ticket billing rules|Run one revised time ticket and|point to the supporting fee record.
+EN16,/use-cases/energy/compare/field-ticket-billing,duplicate hours or unsupported equipment charges|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+EN17,/use-cases/energy/workflows/maintenance-meter-records,Compare a timestamped meter reading with the|readings for the planner to verify.|Maintenance meter records
+EN18,/use-cases/energy/workflows/maintenance-meter-records,Fictional record|Pump 4 has 18 operating hours left before|operating hours left before scheduled service.|Maintenance planner
+EN19,/use-cases/energy/workflows/maintenance-meter-records,The meter export is stale|Mark the 18-hour balance as unverified. Request|the figure in the planning queue.
+EN20,/use-cases/energy/integrations/maintenance-meter-records,"Asset meters and maintenance schedules|site, asset tag, meter ID and reading timestamp|Proposed pilot|read-only access|Confirm the connection with Endurance"
+EN21,/use-cases/energy/integrations/maintenance-meter-records,Include a reading from a replacement meter|and withhold any revised balance pending review.
+EN22,/use-cases/energy/integrations/maintenance-meter-records,Maintenance planner|neither the record nor a summary|writes disabled
+EN23,/use-cases/energy/compare/maintenance-meter-records,The asset history and meter feed are|Maintenance system alerts|Replay a meter replacement and a|data from a genuine interval change.
+EN24,/use-cases/energy/compare/maintenance-meter-records,reminders calculated from a stale or mismatched meter|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+EN25,/use-cases/energy/workflows/backcharge-records,"Match the charge to the job, service|assigning the amount to a contractor.|Backcharge records"
+EN26,/use-cases/energy/workflows/backcharge-records,Fictional record|A $950 cleanup charge has no matching site|no matching site ticket. Request documentation.|Commercial manager
+EN27,/use-cases/energy/workflows/backcharge-records,A ticket for another site arrives|Keep the $950 charge unresolved. The cleanup|reference does not support this job.
+EN28,/use-cases/energy/integrations/backcharge-records,"Contract terms and field logs|contract reference, site ID, service date and ticket number|Proposed pilot|read-only access|Confirm the connection with Endurance"
+EN29,/use-cases/energy/integrations/backcharge-records,Insert two cleanup tickets for the same|explicit site match before linking either document.
+EN30,/use-cases/energy/integrations/backcharge-records,Commercial manager|neither the record nor a summary|writes disabled
+EN31,/use-cases/energy/compare/backcharge-records,Every charge already has a signed ticket|Backcharge register|Supply a correctly priced ticket with|the reason for holding the charge.
+EN32,/use-cases/energy/compare/backcharge-records,charges linked to unrelated field work|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+EN33,/use-cases/energy/workflows/outage-documentation,Compare each card’s document references against the|control and keep work authorization separate.|Outage documentation
+EN34,/use-cases/energy/workflows/outage-documentation,Fictional record|The July outage pack contains 18 job cards.|job cards. Two await approved drawings.|Document controller
+EN35,/use-cases/energy/workflows/outage-documentation,"One drawing is approved|After verifying its card reference, one of|follow up on the remaining reference."
+EN36,/use-cases/energy/integrations/outage-documentation,"Maintenance plans and document control|outage ID, job card, drawing number and approval revision|Proposed pilot|read-only access|Confirm the connection with Endurance"
+EN37,/use-cases/energy/integrations/outage-documentation,Add a newer draft alongside the last|approval and flag any unmet revision requirement.
+EN38,/use-cases/energy/integrations/outage-documentation,Document controller|neither the record nor a summary|writes disabled
+EN39,/use-cases/energy/compare/outage-documentation,All cards use a single controlled register|Document checklist|Provide a draft and an approved|each card against the controlled register.
+EN40,/use-cases/energy/compare/outage-documentation,job cards linked to an unapproved revision|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+FM01,/use-cases/facilities/workflows/work-order-triage,"Compare building, exact location, reported issue and|each report and its original timestamp.|Work order triage"
+FM02,/use-cases/facilities/workflows/work-order-triage,Fictional record|Three occupants reported the same lobby leak. Combine|leak. Combine the requests for maintenance.|Dispatch coordinator
+FM03,/use-cases/facilities/workflows/work-order-triage,One report is from another tower|Keep the two matching reports together. Open|issue reaches the right maintenance team.
+FM04,/use-cases/facilities/integrations/work-order-triage,"Service inbox and work orders|building code, room, report time and work order ID|Proposed pilot|read-only access|Confirm the connection with Endurance"
+FM05,/use-cases/facilities/integrations/work-order-triage,Submit the same issue description for two|occupant remains linked to the right one.
+FM06,/use-cases/facilities/integrations/work-order-triage,Dispatch coordinator|neither the record nor a summary|writes disabled
+FM07,/use-cases/facilities/compare/work-order-triage,Requests use standardized locations and issue codes|Ticket routing rules|Give dispatch three descriptions of one|and check that no report disappears.
+FM08,/use-cases/facilities/compare/work-order-triage,distinct incidents incorrectly combined|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+FM09,/use-cases/facilities/workflows/vendor-visit-verification,Reconcile each billed visit to a completed|visits before approving the disputed portion.|Vendor visit verification
+FM10,/use-cases/facilities/workflows/vendor-visit-verification,Fictional record|The vendor billed three visits. Site records confirm|visits. Site records confirm only two.|Facilities coordinator
+FM11,/use-cases/facilities/workflows/vendor-visit-verification,"A third visit log arrives|Verify the site, date and service reference.|the rate check to accounts payable."
+FM12,/use-cases/facilities/integrations/vendor-visit-verification,"Vendor invoices and work orders|vendor, site, service date and work order number|Proposed pilot|read-only access|Confirm the connection with Endurance"
+FM13,/use-cases/facilities/integrations/vendor-visit-verification,Split one visit into two work order|reference before allowing a second attendance charge.
+FM14,/use-cases/facilities/integrations/vendor-visit-verification,Facilities coordinator|neither the record nor a summary|writes disabled
+FM15,/use-cases/facilities/compare/vendor-visit-verification,One vendor uses consistent visit numbers and|Invoice matching spreadsheet|Reconcile three billed visits against a|trace each exception to the log.
+FM16,/use-cases/facilities/compare/vendor-visit-verification,unsupported visits cleared for payment|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+FM17,/use-cases/facilities/workflows/preventive-maintenance-reports,Join the scheduled asset list to the|coordinator can request the right evidence.|Preventive maintenance reports
+FM18,/use-cases/facilities/workflows/preventive-maintenance-reports,Fictional record|Four air handlers were due last week. One|One still needs a service report.|Maintenance coordinator
+FM19,/use-cases/facilities/workflows/preventive-maintenance-reports,A fourth report names the wrong unit|Keep one air handler on the follow-up|reference before marking its file complete.
+FM20,/use-cases/facilities/integrations/preventive-maintenance-reports,"Asset schedules and service logs|building, asset tag, scheduled cycle and report ID|Proposed pilot|read-only access|Confirm the connection with Endurance"
+FM21,/use-cases/facilities/integrations/preventive-maintenance-reports,Import last month’s report for the correct|display the report date to the coordinator.
+FM22,/use-cases/facilities/integrations/preventive-maintenance-reports,Maintenance coordinator|neither the record nor a summary|writes disabled
+FM23,/use-cases/facilities/compare/preventive-maintenance-reports,Technicians attach reports to the right asset|Maintenance system reminders|Try a report sent by email|manual check of all four assets.
+FM24,/use-cases/facilities/compare/preventive-maintenance-reports,missing reports hidden by a prior service record|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+FM25,/use-cases/facilities/workflows/shift-handoff,"List open requests, location, promised arrival time|incoming coordinator to acknowledge each change.|Shift handoff"
+FM26,/use-cases/facilities/workflows/shift-handoff,Fictional record|Evening shift needs to meet the plumbing contractor|at Building C at 6 PM.|Incoming shift lead
+FM27,/use-cases/facilities/workflows/shift-handoff,The contractor moves to 7 PM|Replace the 6 PM arrival in the|the earlier note and request acknowledgment.
+FM28,/use-cases/facilities/integrations/shift-handoff,"Site logs and dispatch|site, shift date, contractor, visit ID and update time|Proposed pilot|read-only access|Confirm the connection with Endurance"
+FM29,/use-cases/facilities/integrations/shift-handoff,Deliver a delayed copy of the first|latest confirmed time and retain both messages.
+FM30,/use-cases/facilities/integrations/shift-handoff,Incoming shift lead|neither the record nor a summary|writes disabled
+FM31,/use-cases/facilities/compare/shift-handoff,One team works from a single site|Shift handoff board|Replay two conflicting dispatch notes across|and acknowledgment owner on each handoff.
+FM32,/use-cases/facilities/compare/shift-handoff,rescheduled visits missed at shift change|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+FM33,/use-cases/facilities/workflows/service-agreement-reminders,Extract both dates from the applicable service|confirm them before scheduling a reminder.|Service agreement reminders
+FM34,/use-cases/facilities/workflows/service-agreement-reminders,Fictional record|The service agreement renews July 1. Notice is|1. Notice is due June 1.|Contract administrator
+FM35,/use-cases/facilities/workflows/service-agreement-reminders,A signed amendment changes notice to May 15|Ask the owner to verify May 15|the signed terms also change it.
+FM36,/use-cases/facilities/integrations/service-agreement-reminders,"Contract files and calendar|site, agreement number, effective version and date type|Proposed pilot|read-only access|Confirm the connection with Endurance"
+FM37,/use-cases/facilities/integrations/service-agreement-reminders,Import an unsigned draft that changes the|the new language for an owner check.
+FM38,/use-cases/facilities/integrations/service-agreement-reminders,Contract administrator|neither the record nor a summary|writes disabled
+FM39,/use-cases/facilities/compare/service-agreement-reminders,Terms stay fixed across renewal periods and|Recurring calendar event|Compare a signed amendment and an|and preserves the separate renewal date.
+FM40,/use-cases/facilities/compare/service-agreement-reminders,reminders tied to the wrong date or contract version|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+GC01,/use-cases/golf-courses/workflows/tee-time-cancellations,"Check available spots against group size, preferred|slot is still open before outreach.|Tee time cancellations"
+GC02,/use-cases/golf-courses/workflows/tee-time-cancellations,Fictional record|A foursome canceled Saturday at 9:20 AM. Two|AM. Two groups requested that window.|Starter
+GC03,/use-cases/golf-courses/workflows/tee-time-cancellations,"The first group declines|Log the decline, recheck the four open|the booking open until someone accepts."
+GC04,/use-cases/golf-courses/integrations/tee-time-cancellations,"Tee sheet and waitlist|course, play date, tee time, party size and request timestamp|Proposed pilot|read-only access|Confirm the connection with Endurance"
+GC05,/use-cases/golf-courses/integrations/tee-time-cancellations,Fill the slot through another channel after|when the tee sheet shows no space.
+GC06,/use-cases/golf-courses/integrations/tee-time-cancellations,Starter|neither the record nor a summary|writes disabled
+GC07,/use-cases/golf-courses/compare/tee-time-cancellations,All requests arrive in the same system|Booking system waitlist|Add a phone request and an|repeat the availability check before outreach.
+GC08,/use-cases/golf-courses/compare/tee-time-cancellations,offers sent for unavailable spots or out of order|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+GC09,/use-cases/golf-courses/workflows/golf-outing-billing,Reconcile the event total with posted deposits|present the remaining balance for review.|Golf outing billing
+GC10,/use-cases/golf-courses/workflows/golf-outing-billing,"Fictional record|The outing totaled $6,300. After a $2,000 deposit|$2,000 deposit the balance is $4,300.|Event coordinator"
+GC11,/use-cases/golf-courses/workflows/golf-outing-billing,"A second $500 deposit posts|Verified deposits now total $2,500. The remaining|$3,800 on the same $6,300 event."
+GC12,/use-cases/golf-courses/integrations/golf-outing-billing,"Event bookings and point of|outing ID, event date, point-of-sale check and deposit reference|Proposed pilot|read-only access|Confirm the connection with Endurance"
+GC13,/use-cases/golf-courses/integrations/golf-outing-billing,Include a deposit from another event booked|booking match before reducing the outing balance.
+GC14,/use-cases/golf-courses/integrations/golf-outing-billing,Event coordinator|neither the record nor a summary|writes disabled
+GC15,/use-cases/golf-courses/compare/golf-outing-billing,One event lead can reconcile every charge|Banquet billing worksheet|Use two outings for the same|deposit register and final check totals.
+GC16,/use-cases/golf-courses/compare/golf-outing-billing,deposits allocated to the wrong outing|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+GC17,/use-cases/golf-courses/workflows/member-cart-charges,Match cart charges to the membership terms|the charge a manager should review.|Member cart charges
+GC18,/use-cases/golf-courses/workflows/member-cart-charges,Fictional record|A family membership includes two carts. Reverse the|the duplicate $48 rental after review.|Membership manager
+GC19,/use-cases/golf-courses/workflows/member-cart-charges,A third cart was rented|If the third rental is documented and|normal review. Withdraw the duplicate flag.
+GC20,/use-cases/golf-courses/integrations/member-cart-charges,"Member accounts and billing|membership ID, benefit period, play date and rental ticket|Proposed pilot|read-only access|Confirm the connection with Endurance"
+GC21,/use-cases/golf-courses/integrations/member-cart-charges,Post two ticket copies and one separate|and usage before proposing any account adjustment.
+GC22,/use-cases/golf-courses/integrations/member-cart-charges,Membership manager|neither the record nor a summary|writes disabled
+GC23,/use-cases/golf-courses/compare/member-cart-charges,Entitlements and usage are recorded in the|Membership billing rules|Test a duplicated ticket and a|is disputed and which benefit applies.
+GC24,/use-cases/golf-courses/compare/member-cart-charges,valid rental charges flagged as duplicates|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+GC25,/use-cases/golf-courses/workflows/rain-check-review,Match the closure window to the affected|and check for credits already issued.|Rain check review
+GC26,/use-cases/golf-courses/workflows/rain-check-review,Fictional record|A noon closure affected 12 groups. Eight qualify|for rain checks under club policy.|Golf operations lead
+GC27,/use-cases/golf-courses/workflows/rain-check-review,"Two eligible groups were credited|Of eight eligible groups, six still need|earlier credits linked to their bookings."
+GC28,/use-cases/golf-courses/integrations/rain-check-review,"Tee sheet and course closure|course, closure window, booking ID and credit reference|Proposed pilot|read-only access|Confirm the connection with Endurance"
+GC29,/use-cases/golf-courses/integrations/rain-check-review,Replay the closure after two credits have|producing new credit requests for those bookings.
+GC30,/use-cases/golf-courses/integrations/rain-check-review,Golf operations lead|neither the record nor a summary|writes disabled
+GC31,/use-cases/golf-courses/compare/rain-check-review,A single policy applies to every booking|Rain check register|Include partially completed rounds and previously|review under the same written policy.
+GC32,/use-cases/golf-courses/compare/rain-check-review,duplicate credits and eligible groups left off the list|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+GC33,/use-cases/golf-courses/workflows/grounds-crew-handoff,Pair the current first start with the|the superintendent to confirm the plan.|Grounds crew handoff
+GC34,/use-cases/golf-courses/workflows/grounds-crew-handoff,Fictional record|The first group starts at 7 AM. Greens|clear the front nine by 6:50.|Course superintendent
+GC35,/use-cases/golf-courses/workflows/grounds-crew-handoff,"First start moves to 7:20 AM|With the same ten-minute interval, the proposed|change to the superintendent for review."
+GC36,/use-cases/golf-courses/integrations/grounds-crew-handoff,"Grounds logs and tee sheet|course, play date, opening hole and tee sheet revision|Proposed pilot|read-only access|Confirm the connection with Endurance"
+GC37,/use-cases/golf-courses/integrations/grounds-crew-handoff,Add a separate start on the back|front-nine plan and show the revision time.
+GC38,/use-cases/golf-courses/integrations/grounds-crew-handoff,Course superintendent|neither the record nor a summary|writes disabled
+GC39,/use-cases/golf-courses/compare/grounds-crew-handoff,The start sheet rarely changes after the|Daily crew board|Shift the first booking after the|the person who acknowledged the change.
+GC40,/use-cases/golf-courses/compare/grounds-crew-handoff,schedule changes that miss the crew briefing|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+WM01,/use-cases/wealth-management/workflows/household-statement-freshness,Compare the balance date on each statement|records before assembling the meeting file.|Household statement freshness
+WM02,/use-cases/wealth-management/workflows/household-statement-freshness,Fictional record|A balance is 42 days old at the|days and requests an updated record.|Client service lead
+WM03,/use-cases/wealth-management/workflows/household-statement-freshness,A new statement is 12 days old|The update is inside the example’s 30-day|its statement date and account ID.
+WM04,/use-cases/wealth-management/integrations/household-statement-freshness,"Custody statement|household ID, account ID, balance date and meeting cutoff|Proposed pilot|read-only access|Confirm the connection with Endurance"
+WM05,/use-cases/wealth-management/integrations/household-statement-freshness,Upload a newly downloaded statement covering an|check and retain the separate download timestamp.
+WM06,/use-cases/wealth-management/integrations/household-statement-freshness,Client service lead|neither the record nor a summary|writes disabled
+WM07,/use-cases/wealth-management/compare/household-statement-freshness,One custodian supplies a current package and|Meeting preparation checklist|Include two accounts with similar names|requests against the actual balance dates.
+WM08,/use-cases/wealth-management/compare/household-statement-freshness,outdated statements included in meeting files|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+WM09,/use-cases/wealth-management/workflows/advisory-fee-exceptions,Compare the statement charge with the approved|threshold with the exclusion list attached.|Advisory fee exceptions
+WM10,/use-cases/wealth-management/workflows/advisory-fee-exceptions,"Fictional record|The billing worksheet shows $1,100 and the statement|exceeds the sample $50 review threshold.|Billing supervisor"
+WM11,/use-cases/wealth-management/workflows/advisory-fee-exceptions,The difference falls to $35|The revised difference falls below the sample|leave final reconciliation with billing staff.
+WM12,/use-cases/wealth-management/integrations/advisory-fee-exceptions,"Billing statement|account ID, billing period, fee schedule version and exclusion code|Proposed pilot|read-only access|Confirm the connection with Endurance"
+WM13,/use-cases/wealth-management/integrations/advisory-fee-exceptions,Use an exclusion list effective next quarter.|effective date conflict before suggesting an explanation.
+WM14,/use-cases/wealth-management/integrations/advisory-fee-exceptions,Billing supervisor|neither the record nor a summary|writes disabled
+WM15,/use-cases/wealth-management/compare/advisory-fee-exceptions,A single rate schedule and an agreed|Fee audit workbook|Supply two versions of an exclusion|each result identifies the period used.
+WM16,/use-cases/wealth-management/compare/advisory-fee-exceptions,exceptions calculated with the wrong exclusion version|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+WM17,/use-cases/wealth-management/workflows/manager-report-review,Compare the drawdown figure reported for the|manager’s explanation for the same period.|Manager report review
+WM18,/use-cases/wealth-management/workflows/manager-report-review,Fictional record|A manager reports a 14% peak drawdown. This|note when the figure exceeds 12%.|Committee analyst
+WM19,/use-cases/wealth-management/workflows/manager-report-review,The manager supplies an explanation|Attach the matching attribution note to the|has checked the period and explanation.
+WM20,/use-cases/wealth-management/integrations/manager-report-review,"Manager report|manager ID, fund, measurement period and report version|Proposed pilot|read-only access|Confirm the connection with Endurance"
+WM21,/use-cases/wealth-management/integrations/manager-report-review,Attach an attribution note for a different|the request for the correct note open.
+WM22,/use-cases/wealth-management/integrations/manager-report-review,Committee analyst|neither the record nor a summary|writes disabled
+WM23,/use-cases/wealth-management/compare/manager-report-review,Managers deliver consistent reports with commentary next|Report review checklist|Include a revised report and an|whether the mismatched period is visible.
+WM24,/use-cases/wealth-management/compare/manager-report-review,commentary linked to the wrong reporting period|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+WM25,/use-cases/wealth-management/workflows/capital-call-records,Pair the forecast version with the dated|shortfall against the desk’s sample threshold.|Capital call records
+WM26,/use-cases/wealth-management/workflows/capital-call-records,"Fictional record|A forecast lists $140,000 of available cash against|the fictional desk setting of 1.5×.|Fund operations lead"
+WM27,/use-cases/wealth-management/workflows/capital-call-records,A call date moves beyond the period|Mark the previous coverage figure as needing|the period before clearing the flag.
+WM28,/use-cases/wealth-management/integrations/capital-call-records,"Capital call forecast|entity ID, notice reference, due date and forecast version|Proposed pilot|read-only access|Confirm the connection with Endurance"
+WM29,/use-cases/wealth-management/integrations/capital-call-records,Send an amended notice with the same|the confirmed version in the period total.
+WM30,/use-cases/wealth-management/integrations/capital-call-records,Fund operations lead|neither the record nor a summary|writes disabled
+WM31,/use-cases/wealth-management/compare/capital-call-records,"The team has one entity, a short|Cash forecast workbook|Replay a moved due date and|amended amounts are never added together."
+WM32,/use-cases/wealth-management/compare/capital-call-records,amended notices counted twice or in the wrong period|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+WM33,/use-cases/wealth-management/workflows/allocation-drift-records,Check that the report uses the right|to the authorized reviewer for assessment.|Allocation drift records
+WM34,/use-cases/wealth-management/workflows/allocation-drift-records,Fictional record|The report shows 6% drift. The desk’s example|source policy before closing the flag.|Portfolio operations reviewer
+WM35,/use-cases/wealth-management/workflows/allocation-drift-records,The policy version is outdated|Set the original flag aside for recalculation|any portfolio action outside this exercise.
+WM36,/use-cases/wealth-management/integrations/allocation-drift-records,"Policy statement|account group, model ID, policy effective date and holdings date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+WM37,/use-cases/wealth-management/integrations/allocation-drift-records,Provide two model versions effective in different|which policy applied on the holdings date.
+WM38,/use-cases/wealth-management/integrations/allocation-drift-records,Portfolio operations reviewer|neither the record nor a summary|writes disabled
+WM39,/use-cases/wealth-management/compare/allocation-drift-records,The reporting system already preserves historical model|Portfolio system alerts|Use a historical report and a|a review file without generating orders.
+WM40,/use-cases/wealth-management/compare/allocation-drift-records,flags based on policies outside their effective dates|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+HO01,/use-cases/hospitality/workflows/food-cost-variance,Compare recipe quantities and current ingredient costs|asking the kitchen team to investigate.|Food cost variance
+HO02,/use-cases/hospitality/workflows/food-cost-variance,Fictional record|Food cost variance is 4% above plan. The sample|before attributing the difference to portions.|Kitchen manager
+HO03,/use-cases/hospitality/workflows/food-cost-variance,A supplier price update was missing|Recalculate the recipe baseline with the verified|difference remains after the price correction.
+HO04,/use-cases/hospitality/integrations/food-cost-variance,"Recipe ledger|unit, ingredient ID, pack size, recipe version and service period|Proposed pilot|read-only access|Confirm the connection with Endurance"
+HO05,/use-cases/hospitality/integrations/food-cost-variance,Replace the price for a case with|the variance comparison until quantities are normalized.
+HO06,/use-cases/hospitality/integrations/food-cost-variance,Kitchen manager|neither the record nor a summary|writes disabled
+HO07,/use-cases/hospitality/compare/food-cost-variance,One kitchen maintains current recipes in standard|Recipe costing sheet|Test an updated case price and|the purchase invoice and recipe quantities.
+HO08,/use-cases/hospitality/compare/food-cost-variance,price changes incorrectly attributed to portion size|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+HO09,/use-cases/hospitality/workflows/daypart-labor-review,Align recorded labor cost and net sales|verify time entries before reviewing coverage.|Daypart labor review
+HO10,/use-cases/hospitality/workflows/daypart-labor-review,"Fictional record|Dinner labor is $900 on $3,000 of sales.|this restaurant’s example setting of 28%.|Restaurant manager"
+HO11,/use-cases/hospitality/workflows/daypart-labor-review,A late clock-out is corrected|Recalculate the affected period using the approved|manager verify the new labor share.
+HO12,/use-cases/hospitality/integrations/daypart-labor-review,"Time clock|location, business date, shift ID and daypart boundary|Proposed pilot|read-only access|Confirm the connection with Endurance"
+HO13,/use-cases/hospitality/integrations/daypart-labor-review,Include a shift that crosses dinner and|boundary and count each time segment once.
+HO14,/use-cases/hospitality/integrations/daypart-labor-review,Restaurant manager|neither the record nor a summary|writes disabled
+HO15,/use-cases/hospitality/compare/daypart-labor-review,Fully reconciled clock and sales records already|Scheduling dashboard|Supply a corrected punch and shift|independent allocation of the paid hours.
+HO16,/use-cases/hospitality/compare/daypart-labor-review,hours assigned to the wrong service period|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+HO17,/use-cases/hospitality/workflows/menu-item-margins,Pair actual selling prices with the recipe|when reviewing a low item margin.|Menu item margins
+HO18,/use-cases/hospitality/workflows/menu-item-margins,Fictional record|An item sells for $20 with $8 in|below the example 62% review setting.|Food and beverage lead
+HO19,/use-cases/hospitality/workflows/menu-item-margins,A promotion explains the price drop|Tag the discounted sales and compare full-price|kitchen confirms an actual cost change.
+HO20,/use-cases/hospitality/integrations/menu-item-margins,"Menu mix|location, menu item ID, recipe date and discount code|Proposed pilot|read-only access|Confirm the connection with Endurance"
+HO21,/use-cases/hospitality/integrations/menu-item-margins,Combine two sizes under one display name.|own recipe cost before ranking the items.
+HO22,/use-cases/hospitality/integrations/menu-item-margins,Food and beverage lead|neither the record nor a summary|writes disabled
+HO23,/use-cases/hospitality/compare/menu-item-margins,"The point-of-sale report already identifies every size|POS item report|Give both methods a discount, a|separates selling price from ingredient cost."
+HO24,/use-cases/hospitality/compare/menu-item-margins,items flagged because a size or discount was misclassified|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+HO25,/use-cases/hospitality/workflows/delivery-payout-checks,"Match the settlement to order totals, fees,|of unexplained differences with order references.|Delivery payout checks"
+HO26,/use-cases/hospitality/workflows/delivery-payout-checks,"Fictional record|The platform owes $1,200 on the order worksheet|the sample review setting of $40.|Settlement analyst"
+HO27,/use-cases/hospitality/workflows/delivery-payout-checks,A $25 refund explains part of the gap|An initial $60 gap falls to $35|the remaining difference still needs reconciliation.
+HO28,/use-cases/hospitality/integrations/delivery-payout-checks,"Platform settlement|restaurant ID, platform order ID, settlement batch and adjustment ID|Proposed pilot|read-only access|Confirm the connection with Endurance"
+HO29,/use-cases/hospitality/integrations/delivery-payout-checks,Repeat a refund in two exports. Deduct|show which settlement contains the original adjustment.
+HO30,/use-cases/hospitality/integrations/delivery-payout-checks,Settlement analyst|neither the record nor a summary|writes disabled
+HO31,/use-cases/hospitality/compare/delivery-payout-checks,One platform provides consistent order and adjustment|Settlement spreadsheet|Replay two overlapping payout exports with|the evidence supporting each proposed claim.
+HO32,/use-cases/hospitality/compare/delivery-payout-checks,refunds counted twice and unsupported claim amounts|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+HO33,/use-cases/hospitality/workflows/restaurant-unit-review,Compare each unit’s reported margin with the|unit manager before requesting a plan.|Restaurant unit review
+HO34,/use-cases/hospitality/workflows/restaurant-unit-review,"Fictional record|This unit reports $14,000 of operating income on|falls below the example 15% setting.|Regional operations lead"
+HO35,/use-cases/hospitality/workflows/restaurant-unit-review,A shared cost was posted twice|Link the duplicate entry and request a|margin after the revised statement arrives.
+HO36,/use-cases/hospitality/integrations/restaurant-unit-review,"Unit P&L|unit code, fiscal period, account group and statement version|Proposed pilot|read-only access|Confirm the connection with Endurance"
+HO37,/use-cases/hospitality/integrations/restaurant-unit-review,Combine a four-week report with a five-week|period mismatch before presenting a location comparison.
+HO38,/use-cases/hospitality/integrations/restaurant-unit-review,Regional operations lead|neither the record nor a summary|writes disabled
+HO39,/use-cases/hospitality/compare/restaurant-unit-review,All locations use the same close calendar|Multi-unit dashboard|Include a restated statement from one|any one-time costs to their source.
+HO40,/use-cases/hospitality/compare/restaurant-unit-review,units compared on inconsistent periods or statements|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+LS01,/use-cases/legal-services/workflows/matter-budget-tracking,Compare recorded fees with the latest authorized|threshold flag to the supervising partner.|Matter budget tracking
+LS02,/use-cases/legal-services/workflows/matter-budget-tracking,"Fictional record|The team has recorded $46,000 against a $50,000|crosses the example 90% review threshold.|Supervising partner"
+LS03,/use-cases/legal-services/workflows/matter-budget-tracking,"A signed budget increase arrives|Verify the effective date, then rerun the|calculation available for the partner’s review."
+LS04,/use-cases/legal-services/integrations/matter-budget-tracking,"Engagement letter|matter number, phase, fee cap version and effective date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+LS05,/use-cases/legal-services/integrations/matter-budget-tracking,Add a proposed cap increase from an|calculation and mark the proposal as pending.
+LS06,/use-cases/legal-services/integrations/matter-budget-tracking,Supervising partner|neither the record nor a summary|writes disabled
+LS07,/use-cases/legal-services/compare/matter-budget-tracking,The practice system stores effective caps and|Matter budget alerts|Supply an unsigned increase and a|on the same historical review date.
+LS08,/use-cases/legal-services/compare/matter-budget-tracking,budget alerts calculated against an unapproved cap|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+LS09,/use-cases/legal-services/workflows/billing-lockup-review,Show work awaiting an invoice separately from|list of the oldest unresolved entries.|Billing lockup review
+LS10,/use-cases/legal-services/workflows/billing-lockup-review,Fictional record|The firm records 32 unbilled days and 46|the sample setting of 75 days.|Billing manager
+LS11,/use-cases/legal-services/workflows/billing-lockup-review,Payment posts after the cutoff|Keep the closed report intact. In the|settled invoice from the follow-up list.
+LS12,/use-cases/legal-services/integrations/billing-lockup-review,"Billing ledger|matter ID, invoice, receipt reference and reporting cutoff|Proposed pilot|read-only access|Confirm the connection with Endurance"
+LS13,/use-cases/legal-services/integrations/billing-lockup-review,Import a receipt twice with the same|check that earlier period totals remain reproducible.
+LS14,/use-cases/legal-services/integrations/billing-lockup-review,Billing manager|neither the record nor a summary|writes disabled
+LS15,/use-cases/legal-services/compare/billing-lockup-review,"The immediate question concerns issued invoices only|Receivables aging report|Test one unbilled entry, one unpaid|identifies the stage causing the delay."
+LS16,/use-cases/legal-services/compare/billing-lockup-review,settled invoices still on the follow-up list|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+LS17,/use-cases/legal-services/workflows/rate-realization-review,Compare billed value with the firm’s reference|billing lead can explain each difference.|Rate realization review
+LS18,/use-cases/legal-services/workflows/rate-realization-review,"Fictional record|Billed value is $9,000 against a $10,000 reference.|falls below the example 92% setting.|Billing partner"
+LS19,/use-cases/legal-services/workflows/rate-realization-review,The discount was agreed in advance|Link the approved rate terms and move|Keep the original billed value unchanged.
+LS20,/use-cases/legal-services/integrations/rate-realization-review,"Time entries|matter, timekeeper, entry ID and applicable rate date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+LS21,/use-cases/legal-services/integrations/rate-realization-review,Apply a current rate to a prior-period|use the historical reference for the review.
+LS22,/use-cases/legal-services/integrations/rate-realization-review,Billing partner|neither the record nor a summary|writes disabled
+LS23,/use-cases/legal-services/compare/rate-realization-review,One approved rate table covers the period|Realization spreadsheet|Include an agreed rate and a|the source entries and approved terms.
+LS24,/use-cases/legal-services/compare/rate-realization-review,agreed rates classified as discretionary reductions|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+LS25,/use-cases/legal-services/workflows/matter-margin-review,Trace recorded revenue and assigned staffing costs|presenting the variance to a partner.|Matter margin review
+LS26,/use-cases/legal-services/workflows/matter-margin-review,"Fictional record|On a fictional $20,000 matter, assigned costs of|sample firm reviews margins below 35%.|Practice operations lead"
+LS27,/use-cases/legal-services/workflows/matter-margin-review,Time was assigned to the wrong phase|Ask the billing team to verify the|it to the unchanged matter total.
+LS28,/use-cases/legal-services/integrations/matter-margin-review,"Staffing ledger|matter, phase, time entry, role and cost period|Proposed pilot|read-only access|Confirm the connection with Endurance"
+LS29,/use-cases/legal-services/integrations/matter-margin-review,Move an entry between phases while leaving|its cost once across the entire matter.
+LS30,/use-cases/legal-services/integrations/matter-margin-review,Practice operations lead|neither the record nor a summary|writes disabled
+LS31,/use-cases/legal-services/compare/matter-margin-review,All roles and costs are current in|Profitability report|Process one late time transfer and|reported margin uses the approved period.
+LS32,/use-cases/legal-services/compare/matter-margin-review,costs counted in more than one phase|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
+LS33,/use-cases/legal-services/workflows/exhibit-collection,Compare the approved exhibit checklist with the|staff review before circulating a packet.|Exhibit collection
+LS34,/use-cases/legal-services/workflows/exhibit-collection,Fictional record|The coordinator has nine of ten required exhibits.|of the sample checklist’s 100% target.|Matter coordinator
+LS35,/use-cases/legal-services/workflows/exhibit-collection,"The last exhibit is uploaded|Confirm the matter number and version, then|presence alone cannot establish legal sufficiency."
+LS36,/use-cases/legal-services/integrations/exhibit-collection,"Disclosure checklist|matter number, exhibit ID, checklist version and document date|Proposed pilot|read-only access|Confirm the connection with Endurance"
+LS37,/use-cases/legal-services/integrations/exhibit-collection,Provide a similarly named exhibit for a|missing item open without exposing its contents.
+LS38,/use-cases/legal-services/integrations/exhibit-collection,Matter coordinator|neither the record nor a summary|writes disabled
+LS39,/use-cases/legal-services/compare/exhibit-collection,One coordinator controls a small set of|Document checklist|Use a revised checklist and a|refers only to the permitted matter.
+LS40,/use-cases/legal-services/compare/exhibit-collection,missing exhibits mistakenly marked as received|Setup plus 12 months|written quote|Workflow apps and onboarding are separate

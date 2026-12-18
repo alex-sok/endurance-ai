@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { CALENDLY_URL, CONTACT_EMAIL } from "@/lib/conversation-flows";
 import { EmailCapture } from "./EmailCapture";
 
@@ -12,7 +13,9 @@ export function LandingClose({ onOpenChat }: Props) {
     <footer className="lp-close" id="cta" data-section="close">
       <div className="lp-close-photo" aria-hidden="true" />
       <div className="lp-close-inner">
-        <img
+        <Image
+          width={811}
+          height={117}
           className="lp-close-logo"
           src="/logo-endurance-white.svg"
           alt="Endurance AI Labs"
