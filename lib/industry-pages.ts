@@ -357,7 +357,7 @@ export function hubPath(sector: Sector): HubPath {
   return `/use-cases/${sector.slug}`;
 }
 
-// Use cases, pilot kits and the footer share this order. All guides and kits keep their routes.
+// Use cases, pilot kits, calculators and the footer share this order. All industries keep their routes.
 const featuredSlugs = [
   "freight-brokerage", "manufacturing", "construction", "energy",
   "architecture-firms", "real-estate", "golf-courses", "auto-dealerships",

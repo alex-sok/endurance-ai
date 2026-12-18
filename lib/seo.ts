@@ -146,7 +146,7 @@ export const publicPages = {
   },
   "/tools": {
     title: "Free operations calculators and Excel worksheets | Endurance",
-    description: "Try 12 industry calculators for billing, payments, fees and coverage. Review the math in your browser or download the Excel workbook with sample records.",
+    description: `Try ${featuredIndustries.length} industry calculators for billing, invoices and payments. Review the math in your browser or download the Excel workbook with sample records.`,
   },
   ...financePages,
   "/products": {

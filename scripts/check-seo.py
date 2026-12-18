@@ -35,6 +35,7 @@ class Document(HTMLParser):
         self.section_links = {"main": set(), "footer": set(), "header": set()}
         self.footer_guides = []
         self.pilot_links = []
+        self.calculator_links = []
         self.demos, self.walkthroughs = set(), set()
         self.booking_links, self.form_methods, self.required = [], [], set()
         self.sections = []
@@ -70,6 +71,8 @@ class Document(HTMLParser):
             if "main" in self.sections:
                 if attrs["href"].startswith("/pilots/"):
                     self.pilot_links.append(attrs["href"])
+                if attrs["href"].startswith("/tools/"):
+                    self.calculator_links.append(attrs["href"])
                 if attrs.get("data-app"):
                     self.demos.add(attrs["data-app"])
                 if attrs["href"] == "/book" and attrs.get("data-workflow"):
@@ -188,11 +191,25 @@ def read_sitemap(base, preview=False):
 
 research = "/research/freight-operations"
 table_path = research + "/observations.csv"
-worksheet = "/resources/operations-review.xlsx"
+featured_workbook = "/resources/industry-worksheets.xlsx"
+full_workbook = "/resources/operations-review.xlsx"
 checklist = "/resources/buyer-review.txt"
-calculators = {"/tools/" + slug for slug in (
-    "accessorial-revenue", "construction-wip", "supplier-invoice", "capital-draw", "warranty-recovery",
-    "design-fee", "field-ticket", "vendor-visits", "golf-outing", "capital-call", "delivery-payout", "fee-realization")}
+# Tab and first example result in the original workbook's order.
+calculator_examples = {
+    "/tools/accessorial-revenue": ("Accessorials", 150),
+    "/tools/construction-wip": ("WIP", 12000),
+    "/tools/supplier-invoice": ("Receipts", 240),
+    "/tools/capital-draw": ("Draws", 10000),
+    "/tools/warranty-recovery": ("Warranty", 80),
+    "/tools/design-fee": ("Design", 12000),
+    "/tools/field-ticket": ("Tickets", 1250),
+    "/tools/vendor-visits": ("Visits", 175),
+    "/tools/golf-outing": ("Outings", 4300),
+    "/tools/capital-call": ("Calls", 10000),
+    "/tools/delivery-payout": ("Payouts", 35),
+    "/tools/fee-realization": ("Realization", 200),
+}
+calculators = set(calculator_examples)
 finance_examples = {
     "/financial-ops/accounts-payable": ("$2,350", "$150", "$2,300", "$50"),
     "/financial-ops/duplicate-invoices": ("1098", "$420", "$0", "$30 increase"),
@@ -304,10 +321,12 @@ def check_evidence(pages):
     kits = ["/pilots/" + slug for slug in featured]
     assert pages["/pilots"].pilot_links == kits, "Featured pilot kit order"
     assert pages["/pilots"].titles == [f"{len(kits)} industry pilot kits | brainOS"], "Pilot kit count"
+    kit_tools = {}
     for pilot in pilot_pages:
         slug = pilot.split("/")[-1]
         hub = "/use-cases/" + slug
         tool, = main[pilot] & calculators
+        kit_tools[pilot] = tool
         guide, = main[hub] & finance_examples.keys()
         assert {pilot, tool} <= main[hub] and {pilot, guide} <= main[tool], hub
         assert tool in main[guide], guide
@@ -388,9 +407,14 @@ def check_evidence(pages):
     for phrase in ["separate confirmation call", "draft-first instruction", "does not block", "nine weeks", "two to three days"]:
         assert phrase in copy["/trust"], ("trust center", phrase)
     assert checklist in pages["/trust"].section_links["main"]
-    assert calculators | {worksheet} <= pages["/tools"].section_links["main"]
+    tools = [kit_tools[kit] for kit in kits]
+    assert pages["/tools"].calculator_links == tools, "Featured calculator order"
+    assert featured_workbook in main["/tools"] and full_workbook not in main["/tools"]
+    assert f"Download {len(tools)} Excel worksheets" in copy["/tools"]
     for path in calculators:
-        assert {worksheet, "/book", "/tools"} <= pages[path].section_links["main"], path
+        workbook = featured_workbook if path in tools else full_workbook
+        assert {workbook, "/book", "/tools"} <= main[path], path
+        assert f"Open the {calculator_examples[path][0]} tab" in copy[path], path
         assert "Fictional example" in copy[path] and "Calculated in this tab" in copy[path]
         assert "Original example" in copy[path] and "Before you act" in copy[path]
     assert finance_examples.keys() <= pages["/financial-ops"].section_links["main"]
@@ -424,7 +448,7 @@ def check_evidence(pages):
     assert {"industries", "logistics", *featured[1:]} <= directory.ids, "Industry bookmarks"
     assert f"Explore {len(hubs)} industries" in copy["/use-cases"], "Industry count"
     assert len(directory.demos) == len(hubs) <= len(directory.walkthroughs), "Industry demo and booking links"
-    for path, links in (("/use-cases", hubs), ("/pilots", kits)):
+    for path, links in (("/use-cases", hubs), ("/pilots", kits), ("/tools", tools)):
         collection, = (item for item in pages[path].schema if item["@type"] == "CollectionPage")
         items = collection["mainEntity"]["itemListElement"]
         assert [(item["position"], item["url"]) for item in items] == [
@@ -700,8 +724,9 @@ if options.corpus:
 # Integration articles still have a direct link from /compatibility.
 via_directory = {article for hub, articles in sector_paths.items() if hub not in pages["/"].footer_guides
                  for article in articles if "/integrations/" not in article}
-# Unlisted pilot kits remain linked from their industry guides and calculators.
+# Unlisted pilot kits and calculators remain linked from their industry guides.
 via_directory.update(pilot_pages - set(pages["/pilots"].pilot_links))
+via_directory.update(calculators - set(pages["/tools"].calculator_links))
 
 
 def within_reach(path):
@@ -755,16 +780,17 @@ assert b"Pilot decision" in fetch(checklist)[1]
 for pilot in sorted(pilot_pages):
     kit = "/resources" + pilot + ".zip"
     assert fetch(kit)[1] == (Path(__file__).parent.parent / "public" / kit.lstrip("/")).read_bytes(), kit
-with ZipFile(BytesIO(fetch(worksheet)[1])) as workbook:
-    tabs = ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")
-    assert [tab.get("name") for tab in tabs] == ["Accessorials", "WIP", "Receipts", "Draws", "Warranty",
-                                               "Design", "Tickets", "Visits", "Outings", "Calls", "Payouts", "Realization"]
-    for i, reference in enumerate((150, 12000, 240, 10000, 80, 12000, 1250, 175, 4300, 10000, 35, 200), 1):
-        sheet = ElementTree.fromstring(workbook.read(f"xl/worksheets/sheet{i}.xml"))
-        assert sheet.findall(".//{*}dataValidation") and not sheet.findall('.//{*}c[@t="e"]')
-        column = {4: "I", 7: "H"}.get(i, "G")
-        assert float(sheet.find(f'.//{{*}}c[@r="{column}12"]/{{*}}v').text) == reference
-        assert sheet.find(f'.//{{*}}c[@r="{column}44"]/{{*}}f') is not None
+for path, tools in ((full_workbook, calculator_examples), (featured_workbook, pages["/tools"].calculator_links)):
+    with ZipFile(BytesIO(fetch(path)[1])) as workbook:
+        tabs = ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")
+        assert [tab.get("name") for tab in tabs] == [calculator_examples[tool][0] for tool in tools], path
+        for i, tool in enumerate(tools, 1):
+            tab, reference = calculator_examples[tool]
+            sheet = ElementTree.fromstring(workbook.read(f"xl/worksheets/sheet{i}.xml"))
+            assert sheet.findall(".//{*}dataValidation") and not sheet.findall('.//{*}c[@t="e"]')
+            column = {"Draws": "I", "Tickets": "H"}.get(tab, "G")
+            assert float(sheet.find(f'.//{{*}}c[@r="{column}12"]/{{*}}v').text) == reference, tab
+            assert sheet.find(f'.//{{*}}c[@r="{column}44"]/{{*}}f') is not None, tab
 
 # Downloads must work without a login and contain working templates, not a
 # redirect or an HTML fallback at a file URL.
@@ -862,6 +888,6 @@ if options.review:
     data = json.dumps({"date": date.today().isoformat(), "questions": questions[:len(prompts)]}).replace("<", "\\u003c")
     options.review.write_text(template.replace("__QUESTIONS__", data), encoding="utf-8")
 print(f"Passed source checks for {len(questions)} buyer questions. AI citations require independent observation.")
-print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, five downloads, 12 pilot kits, {len(references)} references, "
+print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, six downloads, 12 pilot kits, {len(references)} references, "
       f"{len(images)} share images, {len(agents)} crawler policies, "
       f"{len(reading_list)} reading list URLs, booking paths, internal fragments, schema, guide sources, exclusions and redirects.")

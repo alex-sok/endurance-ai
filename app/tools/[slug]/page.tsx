@@ -5,13 +5,13 @@ import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { GuideLink } from "@/app/guides/guide-link";
 import { financeIndex, financePath } from "@/lib/finance-guides";
 import { pilotPath, pilotTitle } from "@/lib/pilots";
-import { industryFor, reading } from "@/lib/industry-reading";
+import { featuredTools, industryFor, reading } from "@/lib/industry-reading";
 import { walkthroughPath, walkthroughs } from "@/lib/walkthroughs";
 import { Context } from "@/app/evidence/context";
 import { references } from "@/app/evidence/references";
 import { toolNames, toolIndex, toolPath } from "@/lib/operations-tools";
 import { pageMetadata } from "@/lib/seo";
-import { worksheets, workbook } from "../calculations";
+import { worksheets, featuredWorkbook, fullWorkbook } from "../calculations";
 import { workedExample } from "../worked-example";
 import { Calculator } from "../calculator";
 import ui from "../../evidence/pages.module.css";
@@ -32,6 +32,7 @@ export default async function ToolPage(props: Props) {
   const tool = await find(props);
   const { finance, walkthrough } = reading[industryFor(tool)];
   const meta = toolIndex[tool];
+  const workbook = featuredTools.includes(tool) ? featuredWorkbook : fullWorkbook;
   const path = toolPath(tool), sheet = worksheets[tool], ref = references[meta.source];
   return <Frame current="/tools">
     <ArticleData path={path} product="/" headline={meta.title} sources={[ref.url, meta.guide, "/tools"]}/>
@@ -40,13 +41,13 @@ export default async function ToolPage(props: Props) {
         <header className={`wrap guide-intro ${styles.hero}`}>
           <div>
             <nav className="eyebrow" aria-label="Breadcrumb">
-              <GuideLink href="/tools"><ArrowLeft size={15}/>All calculators</GuideLink> / {meta.industry}
+              <GuideLink href="/tools"><ArrowLeft size={15}/>Calculators</GuideLink> / {meta.industry}
             </nav>
             <h1>{meta.title}</h1>
             <p className="lead">{sheet.answer}</p>
             <ArticleByline path={path}/>
             <div className="actions">
-              <a className="btn" href={workbook} download><Download size={16}/>Excel worksheets</a>
+              <a className="btn" href={workbook} download data-worksheet=""><Download size={16}/>Excel worksheets</a>
               <a className="inline" href="#method">Check the math</a>
             </div>
             <p className="source-line">Open the {sheet.tab} tab. The workbook starts with fictional examples and blank rows.</p>
