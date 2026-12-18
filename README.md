@@ -41,7 +41,9 @@ Production at [endurancelabs.ai](https://endurancelabs.ai) tracks `main` separat
 
 ## Public website release
 
-Production uses the existing Mission Control password, portal access codes, proposal sessions and private demo cookies. Portal notifications still use the existing shared webhook credential. The admin MFA, one-time portal enrollment and signed webhook changes on staging require a separate database and sender rollout. Keep these routes together at release time.
+The public release preserves existing customer portal passwords, proposal sessions and private demo cookies. It uses the current portal schema and notification sender. Do not apply the separate portal enrollment migrations or replace the sender during this release.
+
+Mission Control requires a confirmed account on the production `WEBSITE_ADMIN_EMAILS` allowlist, a verified authenticator and a successful MFA challenge. The previous shared password and old admin cookies no longer grant access. Keep the allowlist restricted to Alex Sok and Ramzy Azar. Each must finish their own enrollment before signing in. Admin enrollment can follow the public launch.
 
 The public forms save inquiries in Endurance CRM. Booking and company routing use the dedicated website database. Production does not require an additional waitlist table in the portal database.
 
