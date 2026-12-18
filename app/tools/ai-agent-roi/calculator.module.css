@@ -1,0 +1,22 @@
+.matrix {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(.85rem, 1.3vw, .97rem);
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+.matrix :is(th, td) { padding: .4rem 0 .4rem .65rem; text-align: right; overflow-wrap: anywhere }
+.matrix th { font-weight: 480 }
+.matrix th:first-child { width: 40%; text-align: left; padding-left: 0; color: var(--soft) }
+.matrix :is(th,td) input { width: 100%; padding: .65rem .55rem; font-variant-numeric: tabular-nums }
+.matrix input[aria-invalid="true"] { border-color: var(--ink) }
+.matrix tbody:first-of-type tr:last-child > * { padding-bottom: 1.15rem }
+.totals { border-top: 1px solid var(--line) }
+.totals tr:first-child > * { padding-top: 1.1rem; font-weight: 580 }
+.totals td { color: var(--ink) }
+@media (max-width: 420px) {
+  .matrix :is(th, td) { padding-left: .4rem }
+  .matrix th:first-child { width: 37% }
+  .matrix :is(th,td) input { padding-inline: .32rem }
+}

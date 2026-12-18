@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
+import { GuideLink } from "@/app/guides/guide-link";
 import { StructuredData } from "@/app/structured-data";
 import { featuredIndustries } from "@/lib/industry-pages";
 import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
@@ -11,7 +12,7 @@ import ui from "../evidence/pages.module.css";
 export const metadata = pageMetadata("/pilots");
 
 export default function Pilots() {
-  const title = "Industry pilot kits";
+  const title = "AI workflow pilot kits by industry";
   const plans = featuredIndustries.map(({ slug }) => planFor(slug));
   return <Frame current="/pilots">
     <StructuredData graph={[{
@@ -25,8 +26,11 @@ export default function Pilots() {
       <header className="wrap directory-intro">
         <p className="eyebrow">brainOS · Read-only exercises</p>
         <h1>{title}</h1>
-        <p className="lead">Test a workflow against four fictional records. Each kit includes a CSV, an answer key and six checks to run before you consider connecting real data.</p>
-        <a className="inline" href="/compatibility">Check software compatibility</a>
+        <p className="lead">Pick one workflow. Run four fictional records through your current process and compare the results with the answer key. Each kit includes a CSV and six checks before you connect real data.</p>
+        <nav className={ui.links} aria-label="Plan a workflow pilot">
+          <a href="#baseline">Check production readiness</a>
+          <a href="/compatibility">Check software compatibility</a>
+        </nav>
       </header>
       <nav className={`wrap ${styles.directory}`} aria-label="Industry pilot kits">
         {plans.map(plan => <a key={plan.slug} href={pilotPath(plan.slug)}>
@@ -34,6 +38,18 @@ export default function Pilots() {
           <ArrowUpRight size={20} aria-hidden="true"/>
         </a>)}
       </nav>
+      <section className="wrap chapter ledger" id="baseline">
+        <h2>How do you know an AI pilot is ready for production?</h2>
+        <div className="ledger-text">
+          <p>An AI workflow is ready for a limited rollout when it meets your cost and accuracy targets and the team can catch, stop and correct a failed action. Decide who approves each change and what would halt the pilot before testing.</p>
+          <p>Use the kit to rehearse. Then run both methods on the same approved set of closed cases. Compare completion rates, incorrect actions, staff minutes and cost per verified task. For invoice matching, ask the reviewer to trace each charge to a receipt or explain the hold.</p>
+          <p>Keep production writes disabled if a restricted user can change a record, a failed save goes unnoticed or a retry creates a duplicate.</p>
+          <nav className={ui.links} aria-label="Evaluate a pilot">
+            <GuideLink href="/tools/ai-agent-roi">Calculate AI agent ROI</GuideLink>
+            <a href="/trust#recovery">Test failure recovery</a>
+          </nav>
+        </div>
+      </section>
       <section className="wrap contact"><h2>Choose a test with your team.</h2>
         <a className="btn" href="/book" data-workflow="Industry pilot kits">Book a walkthrough</a>
       </section>

@@ -15,7 +15,7 @@ return <Frame current="/pricing">
 <main id="main" className="plans">
 <div className="plan-intro wrap">
 <h1>brainOS pricing</h1>
-<p>Try a demo for free. For a quote, bring one workflow and the systems your team uses.</p>
+<p className={styles.intro}>What determines the monthly price of brainOS? Endurance bases your operations team’s quote on usage and integrations.</p>
 </div>
 <PriceGuide>
   <div className="price-panel platform-plans">
@@ -39,7 +39,7 @@ return <Frame current="/pricing">
       <h2>Business</h2>
       <strong>Custom</strong>
       <small>Monthly subscription</small>
-      <p>Start with one team and choose the workflows you want to automate.</p>
+      <p>Start with one team. Choose the work you want to automate and who approves changes.</p>
       <button className="btn" data-signup="" data-plan="Business">
         Get early access
       </button>
@@ -76,7 +76,7 @@ return <Frame current="/pricing">
       <article>
         <p className="story-eyebrow">Company knowledge</p>
         <h2>brainOS</h2>
-        <p>Find answers in your company’s documents and messages. Check the source before using an answer to draft an order.</p>
+        <p>brainOS finds answers in company records and shows the original source. Check the customer’s instructions before drafting an order.</p>
         <a className="btn ghost" href="/brain-os#answers">
           Try a contract question
         </a>
@@ -98,6 +98,12 @@ return <Frame current="/pricing">
   <p className="eyebrow">Compare products</p>
   <h2 id="compare-title">Which Endurance product do I need?</h2>
   <ComparisonTable/>
+  <h3 id="task-cost">Does brainOS charge per seat or per completed task?</h3>
+  <p>We don’t publish a flat rate per seat or per completed task. Endurance bases the monthly price of a brainOS Business subscription on usage and integrations. Workflow apps and onboarding are separate.</p>
+  <h3>How can we limit AI spending?</h3>
+  <p>One freight brokerage ran Claude with a <a href="/brain-os/technical#runs">spending cap per message</a>. For your own quote, ask for costs at normal and peak volume. Check whether your agreement limits total spend and how it treats retries and overages.</p>
+  <h3>How much does a completed task cost?</h3>
+  <p>Divide the full cost of the workflow by the number of results your team verified over the same period. Include setup, fees and time spent checking and correcting work. When comparing a pay-per-task offer, check whether a draft, a retry or only a verified result counts toward the bill. <GuideLink href="/tools/ai-agent-roi">Compare cost per task and first-year ROI</GuideLink>.</p>
   <h3>Can brainOS update orders in my TMS?</h3>
   <p>brainOS answers questions with sources. To update an order, you also need a workflow and a connection to your transportation management system (TMS). We quote these separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
   <p><GuideLink href="/products">Compare products and implementation steps</GuideLink></p>

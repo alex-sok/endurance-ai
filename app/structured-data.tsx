@@ -45,7 +45,7 @@ export const organization = {
   alternateName: "Endurance",
   url: SITE_URL + "/",
   logo: SITE_URL + "/favicon/icon-512.png",
-  description: "Endurance AI Labs builds brainOS to connect company knowledge with the systems operations teams use every day.",
+  description: "Endurance AI Labs builds brainOS, an AI operating system for industrial groups. Its AI agents check invoices and prepare orders in the software operations teams already use.",
   foundingDate: "2025",
   founder: [
     { "@type": "Person", name: "Alex Sok", jobTitle: "Co-founder & CEO", sameAs: alexLinkedIn },

@@ -225,6 +225,7 @@
 .pm-growth .story h2 {margin:0; padding:0}
 .pm-growth .lead {max-width:23em; margin-top:.9rem; text-wrap:balance}
 .pm-growth .pm-estimate {margin-top:1.65rem; min-height:2.75rem; padding-inline:1.1rem; font-size:.95rem}
+.pm-growth .story > .inline {display:flex; width:fit-content; align-items:center; gap:.45rem; margin-top:.65rem; min-height:2.75rem}
 /* Scale the clock housing and the type on its split flaps together. */
 .pm-weekly {container-type:inline-size; width:min(100%,28rem); margin-inline:auto; text-align:center}
 .pm-clock {

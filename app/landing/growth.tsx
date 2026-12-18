@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type MouseEvent } from "react";
 import { ArrowRight, Calculator, RotateCcw, X } from "lucide-react";
+import { GuideLink } from "@/app/guides/guide-link";
 import { WORKING_DAYS, WORKING_WEEKS, weeklyTaskHours } from "../brain-os/use-cases/time-savings";
 
 const defaults = { people: 10, tasks: 3, minutes: 5, rate: 40 };
@@ -32,7 +33,7 @@ function Walkthrough({ savings, inDialog = false }: { savings: ReturnType<typeof
       <p>{savings.h || savings.m
         ? <>What would your team do with <strong>{timeBack(savings)}</strong> a week?</>
         : "Which tasks take up the most time each week?"}</p>
-      <p>Let’s find the workflows that could give you that time back.</p>
+      <p>Bring one recurring task and the time it takes today.</p>
       <a className={inDialog ? "btn" : "inline"} href="/book" data-workflow="Time savings estimate" onClick={event => {
         if (inDialog && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
           event.currentTarget.closest("dialog")?.close();
@@ -106,12 +107,13 @@ export function Growth() {
     <section className="pm-section pm-growth" id="growth" aria-labelledby="growth-title">
       <div className="pm-width">
         <div className="story">
-          <h2 id="growth-title">Get more done, faster.</h2>
-          <p className="lead">Scale revenue and growth without increasing admin and ops budgets.</p>
+          <h2 id="growth-title">What’s one workflow worth?</h2>
+          <p className="lead">Start with the time you save after review and corrections. Then check whether it covers setup and monthly fees.</p>
           <button type="button" className="quiet pm-estimate" aria-haspopup="dialog" aria-controls="savings-dialog"
             onClick={openCalculator}>
             <Calculator aria-hidden="true"/>Estimate time savings
           </button>
+          <GuideLink className="inline" href="/tools/ai-agent-roi">Calculate AI agent ROI <ArrowRight aria-hidden="true"/></GuideLink>
         </div>
         <figure className="pm-weekly">
           <button type="button" className="pm-clock" aria-haspopup="dialog" aria-controls="savings-dialog"
@@ -150,7 +152,7 @@ export function Growth() {
             <Slider label="Time saved per task" value={inputs.minutes} min={0} max={30} display={`${inputs.minutes} min`} onChange={update("minutes")}/>
             <Slider label="Hourly labor cost" value={inputs.rate} min={10} max={200} step={5} display={money.format(inputs.rate)} onChange={update("rate")}/>
             <footer>
-              <p>Estimates assume {WORKING_DAYS} workdays a week and {WORKING_WEEKS} working weeks a year.</p>
+              <p>Use minutes saved after review and rework. The estimate assumes {WORKING_DAYS} workdays a week and {WORKING_WEEKS} working weeks a year, before software costs.</p>
               <button type="button" onClick={() => setInputs(defaults)}><RotateCcw aria-hidden="true"/>Reset</button>
             </footer>
             <Walkthrough savings={preview} inDialog/>

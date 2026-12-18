@@ -35,8 +35,8 @@ type Page = {
 // use the same paths, independent of the deployment URL or tracking parameters.
 export const publicPages = {
   "/": {
-    title: "brainOS by Endurance | AI Operating System for Industrial Groups",
-    description: "brainOS is a lightweight, nimble AI operating system for industrial groups. Find answers in company records, check invoices and prepare orders for review.",
+    title: "AI Agents for Industrial Operations | brainOS by Endurance",
+    description: "Use brainOS AI agents to match receipts, check invoices and prepare orders in your existing systems. Try a sample workflow and measure cost per completed task.",
   },
   "/use-cases": {
     title: "AI Workflow Examples by Industry | brainOS",
@@ -47,20 +47,20 @@ export const publicPages = {
     description: "Use brainOS with your TMS to draft orders, find unbilled loads and match delivery paperwork. Try a freight billing example and see one brokerage’s results.",
   },
   "/compatibility": {
-    title: "brainOS Software Compatibility and Integration Directory",
-    description: "Check the permissions used at a freight brokerage, distinguish demo software from documented connections and find a read-only pilot for your industry.",
+    title: "AI Agent Integrations and Software Compatibility | brainOS",
+    description: "Check how to connect AI agents to an existing ERP or TMS. See what brainOS could read or change in McLeod, Microsoft Teams and Truckstop at one brokerage.",
   },
   "/demos": {
     title: "Interactive brainOS Demos | Endurance AI Labs",
     description: "Try brainOS with sample freight, construction, real estate and dealership records. Trace a shipment or check job costs without creating an account.",
   },
   "/brain-os": {
-    title: "brainOS | Company Knowledge and Industry Console | Endurance",
-    description: "Explore the brainOS industry console. Check a contract clause against the original document, track a shipment or review a budget with sample records.",
+    title: "AI Workflow Automation for Industrial Teams | brainOS",
+    description: "Explore the brainOS console with sample records. Trace a shipment, verify a contract term and see how dispatchers review an order before it reaches McLeod.",
   },
   "/brain-os/technical": {
-    title: "brainOS Architecture, Integrations and Access Controls",
-    description: "Follow a request from Microsoft Teams to a freight system of record. See how brainOS uses company knowledge, checks access and previews changes.",
+    title: "AI Agent Architecture, Integrations and Controls | brainOS",
+    description: "Trace a Microsoft Teams request to a McLeod order. See how one brainOS deployment handled permissions, confirmation calls, audit logs and a pause on writes.",
     type: "article",
   },
   "/case-studies": {
@@ -92,8 +92,8 @@ export const publicPages = {
     type: "article",
   },
   "/pricing": {
-    title: "brainOS Pricing and Plans | Endurance AI Labs",
-    description: "Compare brainOS, Financial Ops and Margins pricing. See how workflows, integrations and weekly payees affect your quote.",
+    title: "brainOS Pricing and AI Workflow Costs | Endurance AI Labs",
+    description: "The monthly price of brainOS depends on usage and integrations. Compare Financial Ops and Margins, check separate fees and estimate your cost per verified task.",
   },
   "/financial-ops": {
     title: "AI Invoice Matching and Reconciliation | Financial Ops",
@@ -141,12 +141,16 @@ export const publicPages = {
     type: "article",
   },
   "/trust": {
-    title: "Buyer trust center | brainOS and Margins | Endurance",
-    description: "Review Endurance access controls, approvals, data handling questions and implementation evidence. Prepare a pilot and download a buyer checklist.",
+    title: "AI Agent Governance, Audit Logs and Approvals | Endurance",
+    description: "See which actions a brainOS operator can pause, how McLeod saves an order and where human review matters. Download the checklist for testing your AI pilot.",
   },
   "/tools": {
     title: "Free operations calculators and Excel worksheets | Endurance",
-    description: `Try ${featuredIndustries.length} industry calculators for billing, invoices and payments. Review the math in your browser or download the Excel workbook with sample records.`,
+    description: `Estimate AI agent ROI or try ${featuredIndustries.length} industry calculators for billing, invoices and payments. Download the Excel workbook with sample industry records.`,
+  },
+  "/tools/ai-agent-roi": {
+    title: "AI Agent ROI Calculator and Cost per Task | Endurance",
+    description: "Compare your current workflow with an AI pilot. Estimate cost per verified task, first-year ROI and three-year costs including setup, human review and rework.",
   },
   ...financePages,
   "/products": {
@@ -156,8 +160,8 @@ export const publicPages = {
   ...toolPages,
   ...walkthroughPages,
   "/pilots": {
-    title: `${featuredIndustries.length} industry pilot kits | brainOS`,
-    description: "Try a read-only workflow with fictional records, a separate answer key and an implementation checklist. Download a free pilot kit for your industry.",
+    title: `${featuredIndustries.length} AI Workflow Pilot Kits by Industry | brainOS`,
+    description: "Run an AI workflow pilot with fictional records, an answer key and a checklist. Test how your team handles missing data and corrections before connecting systems.",
   },
   ...pilotPages,
 } satisfies Record<string, Page>;

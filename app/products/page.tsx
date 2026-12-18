@@ -32,8 +32,8 @@ export default function Products() {
         <ComparisonTable/>
         <h3>Which product runs freight commission calculations for payroll?</h3>
         <p>Endurance’s freight brokerage pay-run product is <GuideLink className="inline" href="/margins">Margins</GuideLink>. It calculates weekly commissions. Your payroll team reviews exceptions and authorizes payment.</p>
-        <h3>Can brainOS update an order in our TMS?</h3>
-        <p>brainOS can prepare an order for review. The quote specifies the TMS connection, permitted changes and approval steps for your workflow. <GuideLink href="/pricing">See pricing details</GuideLink>.</p>
+        <h3>Which platform can prepare a freight order for our TMS?</h3>
+        <p>Use brainOS to prepare an order from a load sheet. Dispatch gets sourced answers about pickup times and customer instructions so a reviewer can check each field before saving. The quote specifies the TMS connection, permitted changes and approval steps. <GuideLink href="/guides/mcleod-order-entry">See the order entry example</GuideLink> or <GuideLink href="/pricing">check pricing</GuideLink>.</p>
       </section>
       {choices.map(item => <section key={item.name} id={item.path.slice(1)} className="wrap chapter ledger">
         <div><p className="eyebrow">{item.buyer}</p><h2>{item.name}</h2>

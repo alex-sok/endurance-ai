@@ -23,7 +23,7 @@ function payback(extraSetup: number, monthlySavings: number) {
   return "Month " + Math.ceil(extraSetup / monthlySavings);
 }
 
-export function compareCosts(values: string[], variation: Variation) {
+export function compareCosts(values: string[], variation: Variation = 20) {
   const inputs = values.map(cents);
   if (inputs.length !== 6 || !inputs.every((x): x is number => x !== null)) return null;
   const [setup, fees, staff, pilotSetup, pilotFees, pilotStaff] = inputs;
@@ -48,6 +48,7 @@ export function compareCosts(values: string[], variation: Variation) {
   const base = scenario("Your estimate", 0);
   return {
     current, investment, base,
+    threeYears: { current: setup + 36 * (fees + staff), pilot: pilotSetup + 36 * (pilotFees + pilotStaff) },
     cases: [scenario("Conservative", variation), base, scenario("Optimistic", -variation)],
   };
 }

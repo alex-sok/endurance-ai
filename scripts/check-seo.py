@@ -210,6 +210,7 @@ calculator_examples = {
     "/tools/fee-realization": ("Realization", 200),
 }
 calculators = set(calculator_examples)
+agent_roi = "/tools/ai-agent-roi"
 finance_examples = {
     "/financial-ops/accounts-payable": ("$2,350", "$150", "$2,300", "$50"),
     "/financial-ops/duplicate-invoices": ("1098", "$420", "$0", "$30 increase"),
@@ -217,7 +218,7 @@ finance_examples = {
     "/financial-ops/bank-reconciliation": ("$1,000", "$970", "$30", "$0 unexplained", "difference is $10", "$960 bank deposit"),
     "/financial-ops/month-end-close": ("12", "Three checks remain", "Two remain"),
 }
-additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", "/products", "/financial-ops"}
+additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", agent_roi, "/products", "/financial-ops"}
 walkthroughs = {
     "/walkthroughs/late-load": "MF-1051",
     "/walkthroughs/construction-wip": "Westhaven",
@@ -244,7 +245,14 @@ practical_checks = {
 next_steps = {
     "/integrations": {"/compatibility"},
     "/demos": set(walkthroughs),
-    "/": {"/guides/unbilled-loads"},
+    "/": {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/trust", agent_roi},
+    "/brain-os": {"/compatibility", agent_roi},
+    "/trust": {agent_roi, "/pilots", "/guides/mcleod-order-entry"},
+    "/pricing": {agent_roi},
+    "/pilots": {agent_roi, "/trust#recovery"},
+    "/tools": {agent_roi},
+    "/compare/brain-os-vs-ai-assistants": {agent_roi},
+    agent_roi: {"/pricing", "/pilots", "/trust#recovery", research + "#dispatch", "/book"},
     "/guides/unbilled-loads": {"/workflows/proof-of-delivery", "/compare/brain-os-vs-workflow-automation", "/tools/accessorial-revenue"},
     "/guides/mcleod-order-entry": {"/integrations/mcleod"},
     "/guides/freight-commission-audit": {"/margins/proof#catches"},
@@ -268,7 +276,14 @@ companion_answers = {
     "/case-studies": ("Five people created 94 orders", "later voided nine", "13 void actions", "earlier orders"),
     "/brain-os/technical": ("The pause switch does not cover email", "cannot verify human approval",
                             "driver texts and load board posts", "a separate confirmation call"),
-    "/trust": ("The pause switch does not cover email", "cannot verify the person’s decision"),
+    "/trust": ("The pause switch does not cover email", "cannot verify the person’s decision",
+               "audit log before retrying", "silent AI agent failure"),
+    "/pricing": ("operations team’s quote on usage and integrations", "Workflow apps and onboarding are separate",
+                 "don’t publish a flat rate per seat or per completed task", "spending cap per message"),
+    "/compatibility": ("without replacing your ERP or TMS", "An export alone cannot save a change"),
+    "/pilots": ("ready for production", "cost and accuracy targets", "a retry creates a duplicate"),
+    agent_roi: ("Fictional example", "Cost per verified task", "First-year ROI is 25%", "$10,800",
+                "incorrect-action rate is 2%", "$600 more", "three-year total"),
     "/integrations": ("no QuickBooks connection", "September 22, 2026"),
     "/workflows/rate-confirmation": ("unsigned revision", "keep the current rate", "signed copy for that load"),
     "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
@@ -295,11 +310,20 @@ def check_evidence(pages):
             assert "Prepared " not in copy[path], path
             dated += 1
     assert dated >= 208, ("Missing article dates", dated)
-    for path, n in {"/margins/pricing": 10, research: 10, "/trust": 6}.items():
+    for path, n in {"/margins/pricing": 10, research: 10, "/trust": 7}.items():
         doc = pages[path]
         assert len(doc.citation_controls) == len(set(doc.citation_controls)) == n, path
         for anchor in doc.citation_controls:
             assert anchor in doc.ids and ("#" + anchor) in doc.section_links["main"], (path, anchor)
+    faq, = (node for node in pages["/trust"].schema if node["@type"] == "FAQPage")
+    assert [q["url"] for q in faq["mainEntity"]] == [origin + "/trust#" + anchor for anchor in pages["/trust"].citation_controls]
+    for question in faq["mainEntity"]:
+        answer = question["acceptedAnswer"]
+        assert question["@type"] == "Question" and question["name"] in copy["/trust"], question
+        assert answer["@type"] == "Answer" and answer["text"] in copy["/trust"], answer
+    tool, = (node["mainEntity"] for node in pages[agent_roi].schema if node["@type"] == "WebPage")
+    assert tool["@type"] == "WebApplication" and tool["url"] == origin + agent_roi
+    assert tool["name"] == pages[agent_roi].h1[0]
     challenges = json.loads((Path(__file__).parent.parent / "docs/answer-challenges.json").read_text(encoding="utf-8"))
     assert len({r["question"] for r in challenges}) == len(challenges) == 24
     for row in challenges:
@@ -320,7 +344,7 @@ def check_evidence(pages):
                 "architecture-firms", "real-estate", "golf-courses", "auto-dealerships")
     kits = ["/pilots/" + slug for slug in featured]
     assert pages["/pilots"].pilot_links == kits, "Featured pilot kit order"
-    assert pages["/pilots"].titles == [f"{len(kits)} industry pilot kits | brainOS"], "Pilot kit count"
+    assert pages["/pilots"].titles == [f"{len(kits)} AI Workflow Pilot Kits by Industry | brainOS"], "Pilot kit count"
     kit_tools = {}
     for pilot in pilot_pages:
         slug = pilot.split("/")[-1]
@@ -330,7 +354,7 @@ def check_evidence(pages):
         guide, = main[hub] & finance_examples.keys()
         assert {pilot, tool} <= main[hub] and {pilot, guide} <= main[tool], hub
         assert tool in main[guide], guide
-        assert {hub, "/pilots", f"/resources/pilots/{slug}.zip"} <= main[pilot], pilot
+        assert {hub, "/pilots", agent_roi, f"/resources/pilots/{slug}.zip"} <= main[pilot], pilot
         assert {"checklist", "test-records"} <= pages[pilot].ids, pilot
         assert copy[pilot].count("Check answer") == 4 and "0 of 6 passed" in copy[pilot], pilot
     for walk in walkthroughs:
@@ -408,7 +432,8 @@ def check_evidence(pages):
         assert phrase in copy["/trust"], ("trust center", phrase)
     assert checklist in pages["/trust"].section_links["main"]
     tools = [kit_tools[kit] for kit in kits]
-    assert pages["/tools"].calculator_links == tools, "Featured calculator order"
+    directory_tools = [agent_roi, *tools]
+    assert pages["/tools"].calculator_links == directory_tools, "Featured calculator order"
     assert featured_workbook in main["/tools"] and full_workbook not in main["/tools"]
     assert f"Download {len(tools)} Excel worksheets" in copy["/tools"]
     for path in calculators:
@@ -448,7 +473,7 @@ def check_evidence(pages):
     assert {"industries", "logistics", *featured[1:]} <= directory.ids, "Industry bookmarks"
     assert f"Explore {len(hubs)} industries" in copy["/use-cases"], "Industry count"
     assert len(directory.demos) == len(hubs) <= len(directory.walkthroughs), "Industry demo and booking links"
-    for path, links in (("/use-cases", hubs), ("/pilots", kits), ("/tools", tools)):
+    for path, links in (("/use-cases", hubs), ("/pilots", kits), ("/tools", directory_tools)):
         collection, = (item for item in pages[path].schema if item["@type"] == "CollectionPage")
         items = collection["mainEntity"]["itemListElement"]
         assert [(item["position"], item["url"]) for item in items] == [
@@ -776,11 +801,13 @@ for row, expected in zip(records, evidence):
     n, d, factor = (int(row[k]) for k in ("Numerator", "Denominator", "Multiplier"))
     assert (n, d, factor) == expected and row["Result"] == f"{n / d * factor:.{1 if factor == 100 else 2}f}", row
     assert row["Source"].startswith(origin + "/") and row["Source"][len(origin):] in pages[research].links
-assert b"Pilot decision" in fetch(checklist)[1]
+buyer_review = fetch(checklist)[1].decode()
+assert all(phrase in buyer_review for phrase in ("Pilot decision", "Failure recovery", "Cost per verified task", origin + agent_roi))
 for pilot in sorted(pilot_pages):
     kit = "/resources" + pilot + ".zip"
     assert fetch(kit)[1] == (Path(__file__).parent.parent / "public" / kit.lstrip("/")).read_bytes(), kit
-for path, tools in ((full_workbook, calculator_examples), (featured_workbook, pages["/tools"].calculator_links)):
+featured_calculators = [path for path in pages["/tools"].calculator_links if path in calculators]
+for path, tools in ((full_workbook, calculator_examples), (featured_workbook, featured_calculators)):
     with ZipFile(BytesIO(fetch(path)[1])) as workbook:
         tabs = ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")
         assert [tab.get("name") for tab in tabs] == [calculator_examples[tool][0] for tool in tools], path

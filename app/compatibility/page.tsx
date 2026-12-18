@@ -40,7 +40,7 @@ const groups: Group[] = [
 ];
 
 export default function Compatibility() {
-  const title = "brainOS software compatibility";
+  const title = "Can AI agents connect to my existing software?";
   return <Frame current="/compatibility">
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/compatibility", name: title,
@@ -52,16 +52,19 @@ export default function Compatibility() {
     }]}/>
     <main id="main" className={ui.page}>
       <header className="wrap directory-intro">
-        <p className="eyebrow">Integration directory</p>
+        <p className="eyebrow">brainOS · Software compatibility</p>
         <h1>{title}</h1>
-        <p className="lead">Check which systems brainOS used at one freight brokerage, what each connection could do and which other workflows you can evaluate with a read-only pilot.</p>
-        <p className="lead">Every deployment needs its own access review. <a className="inline" href="#requirements">What should a written scope include?</a></p>
-        <GuideLink className="inline" href="/pilots">Download a read-only pilot exercise</GuideLink>
+        <p className="lead">You can connect an AI agent without replacing your ERP or TMS if the system supports the actions you need. Check what brainOS could read or change at one freight brokerage and which connections are still proposals.</p>
+        <nav className={ui.links} aria-label="Plan an integration">
+          <a href="#requirements">How do I check a legacy system?</a>
+          <GuideLink href="/pilots">Download a read-only pilot exercise</GuideLink>
+        </nav>
       </header>
       <Finder groups={groups}/>
       <section className="wrap chapter ledger" id="requirements">
-        <h2>Before you connect a system</h2>
+        <h2>Can an AI agent work with a legacy ERP or TMS?</h2>
         <div className="ledger-text">
+          <p>One brokerage kept McLeod as its transportation management system (TMS) and used brainOS from Microsoft Teams. If your enterprise resource planning (ERP) system lacks a live connector, start with an approved read-only export. Check its date against the live record. An export alone cannot save a change.</p>
           <p>Bring the product name, edition, hosting setup and one anonymized record. Identify the owner of each field and how recent the data must be. Ask which records come from a live lookup and which use a dated export.</p>
           <p>List read, draft, send and write permissions separately. Test with a restricted account. Agree on the approver and check the result in the original system. A McLeod confirmation call alone cannot prove a person approved the change. Email relies on draft-first instructions.</p>
           <p>Get the supported actions, setup fees, recurring charges and acceptance tests in the written quote. <a className="inline" href="/trust">Review access controls</a> or <a className="inline" href="/brain-os/technical#tools">read the deployment notes</a>.</p>

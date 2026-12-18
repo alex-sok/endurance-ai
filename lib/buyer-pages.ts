@@ -73,8 +73,8 @@ export const buyerPages = {
     type: "article",
   },
   "/compare/brain-os-vs-ai-assistants": {
-    title: "brainOS vs. General AI Assistants for Freight | Endurance",
-    description: "Test a general assistant and brainOS on the same dispatch request. Check source records, role permissions, write access and ongoing costs.",
+    title: "AI Agents vs. AI Assistants for Freight Dispatch | brainOS",
+    description: "Compare a chat assistant with a connected AI agent on one load. Test record freshness, approval steps, failed saves and cost per completed order.",
     type: "article",
   },
   "/compare/margins-vs-spreadsheets": {
