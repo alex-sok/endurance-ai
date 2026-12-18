@@ -33,6 +33,7 @@ class Document(HTMLParser):
         self.titles, self.h1, self.canonicals, self.schema = [], [], [], []
         self.links, self.ids, self.meta = set(), set(), {}
         self.section_links = {"main": set(), "footer": set()}
+        self.demos, self.walkthroughs = set(), set()
         self.booking_links, self.form_methods, self.required = [], [], set()
         self.sections = []
         self.copy, self.dates = [], []
@@ -58,6 +59,11 @@ class Document(HTMLParser):
             self.dates.append(attrs["datetime"])
         if tag == "a" and attrs.get("href"):
             self.links.add(attrs["href"])
+            if "main" in self.sections:
+                if attrs.get("data-app"):
+                    self.demos.add(attrs["data-app"])
+                if attrs["href"] == "/book" and attrs.get("data-workflow"):
+                    self.walkthroughs.add(attrs["data-workflow"])
             if "nav-cta" in attrs.get("class", "").split():
                 self.booking_links.append(attrs["href"])
             if self.sections:
@@ -185,8 +191,15 @@ def check_evidence(pages):
     for path in calculators:
         assert {worksheet, "/book", "/tools"} <= pages[path].section_links["main"], path
         assert "Fictional example" in copy[path] and "Calculated in this tab" in copy[path]
+    directory = pages["/use-cases"]
+    hubs = {*sector_paths, "/use-cases/freight-brokerage"}
+    assert hubs <= directory.section_links["main"], "Missing industry guide"
+    assert {"industries", "logistics", *(hub.split("/")[-1] for hub in sector_paths)} <= directory.ids, "Industry bookmarks"
+    assert len(directory.demos) == len(hubs) <= len(directory.walkthroughs), "Industry demo and booking links"
+    collection, = (item for item in directory.schema if item["@type"] == "CollectionPage")
+    items = collection["mainEntity"]["itemListElement"]
+    assert len(items) == len(hubs) and {item["url"] for item in items} == {origin + hub for hub in hubs}, "Industry list"
     for hub, paths in sector_paths.items():
-        assert hub in pages["/use-cases"].section_links["main"], (hub, "missing industry guide")
         collection, = (item for item in pages[hub].schema if item["@type"] == "CollectionPage")
         items = collection["mainEntity"]["itemListElement"]
         assert len(items) == len(paths) and {item["url"] for item in items} == {origin + path for path in paths}, hub

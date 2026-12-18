@@ -1,11 +1,19 @@
 import { asset } from "@/lib/asset";
 import { panorama, type Sector } from "@/lib/industry-pages";
+import sierra from "../use-cases/freight-brokerage/sierra.webp";
 import ui from "./industry.module.css";
 
-export function Scene({ sector, inRecord = false }: { sector: Sector; inRecord?: boolean }) {
-  const { url, width, height } = panorama(sector.slug);
-  // This local WebP is already sized for the largest panel at 2×.
+type Slug = Sector["slug"] | "freight-brokerage";
+
+export function Panorama({ slug, lazy = false }: { slug: Slug; lazy?: boolean }) {
+  const image = slug === "freight-brokerage" ? sierra : panorama(slug);
+  const src = "url" in image ? asset(image.url) : image.src;
+  // These WebPs are already sized for the largest panel at 2×.
   // eslint-disable-next-line @next/next/no-img-element
-  const image = <img src={asset(url)} alt="" width={width} height={height} loading={inRecord ? "lazy" : "eager"} />;
+  return <img className={ui.scene} src={src} alt="" width={image.width} height={image.height} loading={lazy ? "lazy" : "eager"} />;
+}
+
+export function Scene({ sector, inRecord = false }: { sector: Sector; inRecord?: boolean }) {
+  const image = <Panorama slug={sector.slug} lazy={inRecord}/>;
   return inRecord ? image : <div className={ui.panorama}>{image}</div>;
 }

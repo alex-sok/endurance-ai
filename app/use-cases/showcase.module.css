@@ -8,7 +8,6 @@
 }
 
 .illustration:has(img) { width: min(100%, 27rem) }
-.illustration img { display: block; width: 100%; height: auto; filter: contrast(1.06); mix-blend-mode: screen }
 
 .illustration > span:first-child {
   width: 100%;
@@ -30,7 +29,7 @@
 .illustration::before {
   height: calc(83% - var(--pin-y, 58%));
   width: 1px;
-  background: linear-gradient(#fff1d9, #ffffff68);
+  background: linear-gradient(var(--industry-accent, #fff1d9), #ffffff68);
 }
 
 .illustration::after {
@@ -39,7 +38,7 @@
   margin-top: -3px;
   background: white;
   border-radius: 50%;
-  box-shadow: 0 0 0 5px #ffe8cf40, 0 0 14px #ffac66;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--industry-accent, #ffe8cf) 25%, transparent), 0 0 14px var(--industry-accent, #ffac66);
 }
 
 .tag {

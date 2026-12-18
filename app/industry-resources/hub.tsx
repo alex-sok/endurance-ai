@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import {
   ArrowDown, ArrowUpRight, Banknote, Building2, CalendarDays, Camera, ClipboardCheck, Clock,
   Coins, FileCheck2, FileText, Flag, FolderOpen, HardHat, Inbox, MapPin, PackageCheck,
@@ -8,7 +7,7 @@ import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
 import { StructuredData } from "@/app/structured-data";
 import { SampleRecord } from "@/app/use-cases/sample-record";
-import { asset } from "@/lib/asset";
+import { IndustryModel, industryStyle, modelPin } from "./artwork";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { headline, hubPath, sections, topicPath, type Sector } from "@/lib/industry-pages";
 import { labels } from "./navigation";
@@ -57,7 +56,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
   };
   return <Frame current="/use-cases">
     <StructuredData graph={[collection]}/>
-    <main id="main">
+    <main id="main" style={industryStyle(sector.slug)} className={ui.industry}>
       <header className="wrap guide-intro">
         <div>
           <nav className="eyebrow" aria-label="Breadcrumb">
@@ -73,10 +72,8 @@ export function IndustryHub({ sector }: { sector: Sector }) {
           </div>
         </div>
         <a className={styles.illustration} href="#example"
-          style={{ "--pin-x": feature.pin[0] + "%", "--pin-y": feature.pin[1] + "%" } as CSSProperties}>
-          {/* The square models ship as pre-optimized WebP files. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/assets/industry/" + sector.slug + "-model.webp")} alt="" width={432} height={432} fetchPriority="high"/>
+          style={modelPin(sector.slug)}>
+          <IndustryModel slug={sector.slug} priority/>
           <span className={styles.tag}>{feature.marker}<ArrowDown size={15} aria-hidden="true"/></span>
         </a>
       </header>

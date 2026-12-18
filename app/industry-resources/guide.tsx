@@ -5,6 +5,7 @@ import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
 import { Context } from "@/app/evidence/context";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { headline, hubPath, sections, topicPath, type Sector, type Topic, type Section, type TopicPath } from "@/lib/industry-pages";
+import { industryStyle } from "./artwork";
 import { Scene } from "./scene";
 import { Cost } from "./cost";
 import { labels } from "./navigation";
@@ -90,7 +91,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
 
   return <Frame current="/use-cases">
     <ArticleData path={path} headline={title} product="/" industry={{ name: sector.name, path: hub }} sources={[reference.url, ...sources.map(([, href]) => href)]}/>
-    <main id="main">
+    <main id="main" style={industryStyle(sector.slug)} className={ui.industry}>
       <article className={styles.resources}>
         <header className={`wrap guide-intro ${styles.hero}`}>
           <div>

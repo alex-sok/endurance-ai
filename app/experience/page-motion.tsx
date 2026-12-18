@@ -16,7 +16,7 @@ const guide = [
 ];
 
 const pages = [
-  ".sectors-list summary, .study-pair > a, .case-numbers h2, .metrics > div, .ledger-case .sample",
+  "[data-industry-gallery] > li, .study-pair > a, .case-numbers h2, .metrics > div, .ledger-case .sample",
   ".desk-browser [aria-live], .demo-links > a, .bpos-band, .bpos-body > .bpos-card",
   ".chapter > h2, .chapter > div:first-child > h2, .app-invite > p, .contact h2",
   ".ledger-text > :is(article, figure, p), .ledger > dl > div, .ledger-text > dl > div",

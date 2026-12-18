@@ -1,117 +1,120 @@
-import { pageMetadata } from "@/lib/seo";
-import { sectors, hubPath } from "@/lib/industry-pages";
-import { IndustryLinks } from "../industry-resources/navigation";
-import { GuideLink } from "../guides/guide-link";
-import { Frame, EndSection } from "../experience/frame";
-import { industries } from "../landing/industries";
-import { CornerDownRight, Building2, CarFront, DraftingCompass, Factory, Flag, HardHat, Truck, Wrench, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CirclePlay, Layers, ReceiptText, Truck } from "lucide-react";
+import { Frame } from "@/app/experience/frame";
+import { IndustryModel, industryStyle } from "@/app/industry-resources/artwork";
+import { recordFor } from "@/app/industry-resources/records";
+import { Panorama } from "@/app/industry-resources/scene";
+import { showcases } from "@/app/industry-resources/showcases";
+import { StructuredData } from "@/app/structured-data";
+import { sectors, hubPath, topicPath, type Sector } from "@/lib/industry-pages";
+import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
+import { IndustryDirectory } from "./industry-directory";
+import { IndustryMap } from "./industry-map";
+import styles from "./directory.module.css";
 
-export const metadata = pageMetadata("/use-cases");
+const path = "/use-cases";
+export const metadata = pageMetadata(path);
 
-const cases = {
-  logistics: {
-    Icon: Truck, question: "Can we bill this delivery?",
-    label: "Shipper Billing", app: "billing",
-    rows: [["Proof of delivery", "Signed"], ["Unloading fee", "$200"]],
-    answer: "Get the unloading receipt before billing.",
-  },
-  construction: {
-    Icon: HardHat, question: "Are we billing enough?",
-    label: "WIP Schedules", app: "cn-wip-close",
-    rows: [["Earned at 68% complete", "$102,000"], ["Billed to date", "$90,000"]],
-    answer: "The crew has earned $12,000 more than the team has billed.",
-  },
-  manufacturing: {
-    Icon: Factory, question: "Did the entire order arrive?",
-    label: "Supplier Invoice Match", app: "supplier-match",
-    rows: [["Supplier invoice", "500 castings"], ["Receiving log", "480 castings"]],
-    answer: "Verify the 20 missing castings before paying.",
-  },
-  "real-estate": {
-    Icon: Building2, question: "Which opportunities fit the fund?",
-    label: "Broker Intake to IC Memo", app: "re-deal-screen-underwrite-ic",
-    rows: [["Broker inbox", "14 emails"], ["Unique deals", "12"]],
-    answer: "Seven fit the mandate. One needs more information.",
-  },
-  "auto-dealerships": {
-    Icon: CarFront, question: "Which claims need follow-up?",
-    label: "Warranty Recovery", app: "ad-warranty",
-    rows: [["Claim 274", "Missing notes"], ["Second claim", "$80 short"]],
-    answer: "Request the technician’s notes and check the payment gap.",
-  },
-  "architecture-firms": {
-    Icon: DraftingCompass, question: "What belongs in this proposal?",
-    label: "RFP & RFQ Response Builder", app: "rfp",
-    rows: [["Civic projects", "3"], ["Staff résumés", "2"]],
-    answer: "Keep the library proposal within twelve pages.",
-  },
-  "golf-courses": {
-    Icon: Flag, question: "Can we fill the empty tee time?",
-    label: "Tee Sheet Recovery", app: "tee-sheet",
-    rows: [["Saturday cancellation", "4 spots"], ["Waitlist matches", "2 groups"]],
-    answer: "Offer the time to the first group on the waiting list.",
-  },
-  energy: {
-    Icon: Zap, question: "Can the crew close this inspection?",
-    label: "Inspection Closeout", app: "inspection",
-    rows: [["Completion photos", "2 missing"], ["Supervisor signature", "Pending"]],
-    answer: "Keep the inspection at Site 17 open until both arrive.",
-  },
-  facilities: {
-    Icon: Wrench, question: "Are these separate work orders?",
-    label: "Work Order Triage", app: "triage",
-    rows: [["Lobby leak", "3 reports"], ["Maintenance jobs", "1"]],
-    answer: "Route one work order to maintenance and link all three reports.",
-  },
-} as const;
+const examples = {
+  "freight-brokerage": "Match a $200 unloading receipt to a delivered load and see what’s ready to bill.",
+  manufacturing: "Check a supplier’s invoice for 500 castings against two receiving slips.",
+  "golf-courses": "Find the next group on the waitlist when a foursome cancels its Saturday tee time.",
+  construction: "Compare progress on a $150,000 job with what the contractor has billed.",
+  "architecture-firms": "Fit three civic projects and two résumés into a library proposal after the page limit changes.",
+  "real-estate": "Sort 14 broker emails into distinct deals and flag the property missing a rent roll.",
+  "auto-dealerships": "Check which warranty claim needs technician notes and which came back $80 short.",
+  energy: "Check the photos and signatures still needed to close an inspection at Site 17.",
+  "wealth-management": "Spot an outdated account statement before a household review meeting.",
+  facilities: "Sort three reports of a lobby leak into work orders for the right buildings.",
+  hospitality: "Trace a $60 shortfall in a restaurant’s delivery payout back to the orders and refunds.",
+  "legal-services": "Check a matter’s recorded fees against the original budget and a signed amendment.",
+} satisfies Record<Sector["slug"] | "freight-brokerage", string>;
 
-export default function UseCases(){
-  return <Frame current="/use-cases">
-    <main id="main">
-      <div className="wrap directory-intro">
-        <h1>Brain OS use cases</h1>
-        <p className="lead">Try sample workflows across twelve industries, from freight billing to construction job costing. Explore setup guides and compare the options for your team.</p>
-        <a className="inline" href="#industries">Browse all industry guides ↓</a>
-      </div>
-      <section className="wrap sectors-list" aria-label="Industry examples">
-        {Object.keys(cases).map(key=>{
-          const id=key as keyof typeof cases;
-          const item=industries.find(i=>i.id===id)!;
-          const {Icon,question,answer,label,app,rows}=cases[id];
-          const sector=sectors.find(item=>item.slug===id);
-          return <details key={id} id={id} name="sector" open={id==="logistics"}>
-            <summary><span><Icon size={19} strokeWidth={1.55}/>{item.label}</span><span>{question}</span></summary>
-            <div className="sector-detail">
-              <div><h2>{item.title}</h2><p className="lead">{item.copy}</p>
-                <p className="source-line">{item.examples.join(" · ")}</p>
-                {id === "logistics" && <>
-                  <GuideLink className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</GuideLink>
-                  <p><a className="inline" href="/logistics/new/">Freight marketplace for shippers and carriers</a></p>
-                </>}
-                {id === "manufacturing" && <a className="inline" href="/financial-ops">Invoice matching in Financial Ops</a>}
-                {sector && <p><a className="inline" href={hubPath(sector)}>{sector.name} workflows and guides</a></p>}
+function industry(slug: keyof typeof examples) {
+  if (slug === "freight-brokerage") return {
+    slug, id: "logistics", name: "Freight brokerage", href: "/use-cases/freight-brokerage",
+    app: "billing", workflow: "Shipper Billing", fallback: "/use-cases/freight-brokerage#load-608",
+  };
+
+  const sector = sectors.find(item => item.slug === slug);
+  const topic = sector?.topics.find(item => item.slug === showcases[slug].topic);
+  if (!sector || !topic) throw new Error("Missing featured workflow for " + slug);
+  const { app, demo } = recordFor(topic);
+  return {
+    slug, id: slug, name: sector.name, href: hubPath(sector),
+    app, workflow: demo.name, fallback: topicPath(sector, "workflows", topic) + "#try-workflow",
+  };
+}
+
+const industries = (Object.keys(examples) as (keyof typeof examples)[]).map(industry);
+const collection = {
+  "@type": "CollectionPage", name: "Brain OS use cases", url: SITE_URL + path,
+  description: publicPages[path].description,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: industries.map(({ name, href }, index) => ({
+      "@type": "ListItem", position: index + 1, name, url: SITE_URL + href,
+    })),
+  },
+};
+
+export default function UseCases() {
+  return <Frame current={path}>
+    <StructuredData graph={[collection]}/>
+    <main id="main" className={styles.cases}>
+      <header className={`wrap ${styles.hero}`}>
+        <div>
+          <h1>Brain OS use cases</h1>
+          <p className="lead">Check a freight invoice, review a warranty claim or fill an open tee time.
+            Try Brain OS with sample records from your industry.</p>
+          <div className="actions">
+            <a className="btn" href="#industries">Explore 12 industries <ArrowDown size={16} aria-hidden="true"/></a>
+            <a className="inline" href="/book" data-workflow="Brain OS use cases">Book a walkthrough</a>
+          </div>
+        </div>
+        <IndustryMap/>
+      </header>
+
+      <IndustryDirectory>
+        {industries.map(({ slug, id, name, href, app, workflow, fallback }) => (
+          <li key={slug} id={id} className={styles.entry} style={industryStyle(slug)}>
+            <a href={href} className={styles.guide} aria-label={name + " use cases"}>
+              <div className={styles.landscape}><Panorama slug={slug} lazy/></div>
+              <div className={styles.model}><IndustryModel slug={slug}/></div>
+              <div className={styles.copy}>
+                <h3>{name} <ArrowUpRight size={20} aria-hidden="true"/></h3>
+                <p>{examples[slug]}</p>
               </div>
-              <div className="mini-result case-record">
-                <div className="screen-bar ribbon-label">{label}<span>Sample</span></div>
-                <dl>{rows.map(([field, value]) =>
-                  <div key={field}><dt>{field}</dt><dd>{value}</dd></div>
-                )}</dl>
-                <p><CornerDownRight size={16} aria-hidden="true"/>{answer}</p>
-                <div className="actions">
-                  <button data-app={app} className="quiet">Explore workflow</button>
-                  <a className="inline" href="/book" data-workflow={label}>Book a walkthrough</a>
-                </div>
-              </div>
+            </a>
+            <div className={styles.actions}>
+              <a href={fallback} data-app={app} aria-haspopup="dialog" aria-label={"Try demo for " + name}>
+                <CirclePlay size={18} aria-hidden="true"/>Try demo
+              </a>
+              <a href="/book" data-workflow={workflow} aria-label={"Book a walkthrough for " + name}>Book a walkthrough</a>
             </div>
-          </details>;
-        })}
+          </li>
+        ))}
+      </IndustryDirectory>
+
+      <section className={`wrap chapter ledger ${styles.related}`} aria-labelledby="related-title">
+        <div><h2 id="related-title">More from Endurance</h2></div>
+        <div>
+          <button type="button" data-catalog="" aria-haspopup="dialog">
+            <Layers aria-hidden="true"/>Browse the App Store<ArrowUpRight aria-hidden="true"/>
+          </button>
+          <a href="/financial-ops"><ReceiptText aria-hidden="true"/>Invoice matching in Financial Ops<ArrowUpRight aria-hidden="true"/></a>
+          <a href="/logistics/new/"><Truck aria-hidden="true"/>Freight marketplace for shippers and carriers<ArrowUpRight aria-hidden="true"/></a>
+        </div>
       </section>
-      <IndustryLinks />
-      <section className="wrap chapter app-invite">
-        <p>Explore the complete catalog of workflows and integrations.</p>
-        <button className="btn ghost" data-catalog="">Browse the App Store</button>
+      <section className="wrap contact" id="contact">
+        <div>
+          <h2>See Brain OS with your workflow</h2>
+          <p className="lead">Bring the tools you use and one task that slows your team down.</p>
+        </div>
+        <div className="actions">
+          <a className="btn" href="/book" data-workflow="Brain OS use cases">Book a Brain OS demo</a>
+          <a className="btn ghost" href="/demos">Explore demos</a>
+        </div>
       </section>
-      <EndSection title="See what changes in practice."/>
     </main>
   </Frame>;
 }

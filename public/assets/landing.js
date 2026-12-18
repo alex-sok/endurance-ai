@@ -54,8 +54,7 @@ if (pendingWorkflow) {
   pendingWorkflow.click();
 }
 
-// Each selector operates on its own set of panels. Links can open a
-// particular industry directly, including closed details in the directory.
+// Each selector operates on its own set of panels.
 for (const area of document.querySelectorAll('[data-switcher]')) {
   const triggers = [...area.querySelectorAll('[data-switch]')];
   const panels = [...area.querySelectorAll('[data-panel]')];
@@ -79,30 +78,12 @@ for (const area of document.querySelectorAll('[data-switcher]')) {
 }
 function openLinkedIndustry(){
   const target=document.getElementById(location.hash.slice(1));
-  if(!target || !target.matches('.sectors-list details, .start-desk'))return;
-  if (target.matches('details')) target.open = true;
-  else document.querySelector('[aria-controls="'+target.id+'"]')?.click();
+  if (!target?.matches('.start-desk')) return;
+  document.querySelector('[aria-controls="'+target.id+'"]')?.click();
   target.scrollIntoView({block:"start",behavior:"instant"});
 }
 openLinkedIndustry();
 addEventListener('hashchange',openLinkedIndustry);
-
-// Named details close the previous example before opening the next one.
-// Keep the selected summary in view if that collapse pulls it under the nav.
-document.querySelector('.sectors-list')?.addEventListener('click', event => {
-  const summary = event.target.closest('summary');
-  if (!summary) return;
-  const example = summary.parentElement;
-  requestAnimationFrame(() => {
-    if (!example.open) return;
-    const {top, bottom} = summary.getBoundingClientRect();
-    if (top < mast.getBoundingClientRect().bottom) {
-      example.scrollIntoView({block:'start', behavior:'instant'});
-    } else if (bottom > innerHeight - 120) {
-      example.scrollIntoView({block:'start'});
-    }
-  });
-});
 
 const index = document.querySelector('.guide-index');
 if (index) {

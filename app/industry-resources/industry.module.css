@@ -1,3 +1,12 @@
+.industry { --orange: var(--industry-accent) }
+.model {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: contrast(1.06) hue-rotate(var(--industry-hue));
+  mix-blend-mode: screen;
+}
+.scene { filter: hue-rotate(var(--industry-hue)) }
 .contents {
   max-width: 76rem;
   display: flex;
