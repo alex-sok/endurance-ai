@@ -4,6 +4,7 @@ import { IndustryMain } from "./industry-main";
 import { referenceFor } from "@/app/evidence/references";
 import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
 import { Context } from "@/app/evidence/context";
+import { PracticalCheck } from "@/app/evidence/practical-check";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { headline, hubPath, sections, topicPath, type Sector, type Topic, type Section, type TopicPath } from "@/lib/industry-pages";
 import { Scene } from "./scene";
@@ -158,6 +159,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
             <Cost alternative={topic.alternative} sample={staffCosts(guide.workload)}><Scene sector={sector}/></Cost> :
             <Pilot guide={guide} sector={sector}/>}
         </header>
+        {workflow && <PracticalCheck subject={topic.slug}/>}
         {workflow ? (
           <section className="wrap chapter ledger" id="example">
             <div>

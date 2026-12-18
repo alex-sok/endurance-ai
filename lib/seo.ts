@@ -3,6 +3,7 @@ import { buyerPages } from "./buyer-pages.ts";
 import { financePages } from "./finance-guides.ts";
 import { toolPages } from "./operations-tools.ts";
 import { industryPages } from "./industry-pages.ts";
+import { walkthroughPages } from "./walkthroughs.ts";
 
 export const SITE_URL = "https://endurancelabs.ai";
 export const SITE_NAME = "Endurance AI Labs";
@@ -42,6 +43,10 @@ export const publicPages = {
   "/use-cases/freight-brokerage": {
     title: "AI for Freight Brokers | Dispatch and Billing with Brain OS",
     description: "Use Brain OS with your TMS to draft orders, find unbilled loads and match delivery paperwork. Try a freight billing example and see one brokerage’s results.",
+  },
+  "/compatibility": {
+    title: "Brain OS Software Compatibility and Integration Directory",
+    description: "Check the permissions used at a freight brokerage, distinguish demo software from documented connections and find a read-only pilot for your industry.",
   },
   "/demos": {
     title: "Interactive Brain OS Demos | Endurance AI Labs",
@@ -155,6 +160,7 @@ export const publicPages = {
     description: "Compare Endurance products by task, source records, approval steps and pricing. See what to include when requesting a quote or planning a pilot.",
   },
   ...toolPages,
+  ...walkthroughPages,
 } satisfies Record<string, Page>;
 
 export function shareImage(path: keyof typeof publicPages) {

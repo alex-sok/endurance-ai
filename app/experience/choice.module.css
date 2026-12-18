@@ -1,0 +1,9 @@
+.choice { max-width: 30rem; font-size: .9rem; color: #b8bfc7 }
+.choice summary { cursor: pointer; padding: .6rem 0 }
+.choice summary:hover { color: white }
+.choice div { padding: 1rem; border-radius: .75rem; background: #191c20; line-height: 1.55 }
+.choice p { margin: 0 0 .6rem; color: inherit }
+.choice button { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; width: 100%; color: white; text-align: left; gap: 1rem }
+.choice span { padding: .2rem .85rem; border-radius: 1rem; background: #393d43 }
+.choice [aria-checked=true] span { background: white; color: #16191d }
+.choice :focus-visible { outline: 2px solid white; outline-offset: 3px }

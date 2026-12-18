@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { PageMotion } from "./page-motion";
 import { ContactDialog } from "./contact-form";
+import { AnalyticsChoice } from "./analytics-choice";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 
 const primary = [
@@ -82,6 +83,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
           <nav aria-label="Resources"><h3>Resources</h3>
             <GuideLink href="/guides">Freight guides</GuideLink>
             <a href="/workflows">Freight workflows</a><a href="/integrations">Integrations</a>
+            <a href="/compatibility">Software compatibility</a>
             <a href="/compare">Compare options</a>
             <a href="/products">Compare products</a>
             <a href="/tools">Calculators and worksheets</a>
@@ -102,7 +104,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
             <a href={bookingLink}>Book a meeting</a>
           </nav>
         </div>
-        <div className="foot-legal"><span>© 2026 Endurance AI Labs</span><a href="#top">Back to top</a></div>
+        <div className="foot-legal"><span>© 2026 Endurance AI Labs</span><AnalyticsChoice/><a href="#top">Back to top</a></div>
       </div>
     </footer>
     <dialog id="catalog" aria-labelledby="catalog-title">

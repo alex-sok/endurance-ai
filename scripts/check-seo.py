@@ -174,8 +174,32 @@ finance_examples = {
     "/financial-ops/month-end-close": ("12", "Three checks remain", "Two remain"),
 }
 additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", "/products", "/financial-ops"}
+walkthroughs = {
+    "/walkthroughs/late-load": "MF-1051",
+    "/walkthroughs/construction-wip": "Westhaven",
+    "/walkthroughs/property-screening": "D-241",
+    "/walkthroughs/deal-funding": "CIT-42200",
+}
+additions.update({"/compatibility", "/demos", *walkthroughs})
+practical_checks = {
+    "commission-reconciliation": "shipment and rep",
+    "supplier-invoice-matching": "only 70 arrived",
+    "production-shortages": "promised ship date",
+    "capital-draw-review": "signed progress report",
+    "deal-funding-follow-up": "delivered cars",
+    "unbilled-design-work": "hours left off the invoice",
+    "field-ticket-billing": "signed work slips",
+    "vendor-visit-verification": "cleaning company",
+    "golf-outing-billing": "68 played",
+    "advisory-fee-exceptions": "signed advisory agreement",
+    "delivery-payout-checks": "delivery app’s settlement ID",
+    "daypart-labor-review": "slow lunch",
+    "billing-lockup-review": "issued bills",
+}
 # Require contextual links in the rendered article, even if a footer links to the same URL.
 next_steps = {
+    "/integrations": {"/compatibility"},
+    "/demos": set(walkthroughs),
     "/": {"/guides/unbilled-loads"},
     "/guides/unbilled-loads": {"/workflows/proof-of-delivery", "/compare/brain-os-vs-workflow-automation", "/tools/accessorial-revenue"},
     "/guides/mcleod-order-entry": {"/integrations/mcleod"},
@@ -207,6 +231,21 @@ companion_answers = {
 
 def check_evidence(pages):
     copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
+    for topic, phrase in practical_checks.items():
+        path, = [p for p in pages if p.endswith("/workflows/" + topic)]
+        assert "practical-check" in pages[path].ids and phrase in copy[path], (path, phrase)
+    directory = pages["/compatibility"]
+    plans = {p for p in industry_articles if "/integrations/" in p}
+    assert len(plans) == 55 and plans <= directory.section_links["main"]
+    collection, = (obj for obj in directory.schema if obj["@type"] == "CollectionPage")
+    systems = collection["mainEntity"]["itemListElement"]
+    assert len(systems) == 9 and all(row["name"].split(" · ")[0] in copy["/compatibility"] for row in systems)
+    for phrase in ("In development", "Read and write", "Write, per user", "Proposed read-only tests",
+                   "Internal use", "Finance illustrations", "September 22, 2026", "written quote"):
+        assert phrase in copy["/compatibility"], phrase
+    for path, record in walkthroughs.items():
+        assert record in copy[path] and "transcript" in pages[path].ids, path
+        assert {path + "-1.webp", path + "-2.webp", path + "/transcript", "/demos", "/book"} <= pages[path].section_links["main"], path
     for alternate, original in (
         ("/guides/unbilled-loads", "/use-cases/freight-brokerage"),
         ("/guides/mcleod-order-entry", "/brain-os/technical"),
@@ -603,7 +642,13 @@ for path, required in {
 }.items():
     assert required <= {obj["@type"] for obj in pages[path].schema}, path
 assert "/guides" in pages["/"].links and guides <= pages["/guides"].links
-for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof", research}:
+for path, record in walkthroughs.items():
+    headers, transcript = fetch(path + "/transcript")
+    assert headers.get_content_type() == "text/plain" and record in transcript.decode(), path
+    assert "attachment" in headers.get("Content-Disposition", "") and "noindex" in headers.get("X-Robots-Tag", ""), path
+    for step in (1, 2):
+        assert fetch(f"{path}-{step}.webp")[0].get_content_type() == "image/webp", path
+for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof", research}:
     doc = pages[path]
     article, = (obj for obj in doc.schema if obj["@type"] == "Article")
     assert article["url"] == article["mainEntityOfPage"] == origin + path
@@ -622,7 +667,7 @@ for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", 
     breadcrumbs, = (obj["itemListElement"] for obj in doc.schema if obj["@type"] == "BreadcrumbList")
     assert breadcrumbs[-1]["item"] == article["url"] and breadcrumbs[-1]["name"] == article["headline"], path
     assert breadcrumbs[0]["item"].removeprefix(origin) in pages, (path, "missing breadcrumb destination")
-    if path in guides | resources | {research}:
+    if path in guides | resources | walkthroughs.keys() | {research}:
         assert len(article["citation"]) >= 2 and "/book" in doc.links, path
         for source in article["citation"]:
             if source in references:

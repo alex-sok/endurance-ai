@@ -1,6 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import { Frame, EndSection } from "../experience/frame";
 import { Maximize2 } from "lucide-react";
+import { walkthroughNames, walkthroughPath, walkthroughs } from "@/lib/walkthroughs";
+import styles from "../walkthroughs/walkthrough.module.css";
 
 export const metadata = pageMetadata("/demos");
 
@@ -34,6 +36,15 @@ export default function DemoLibrary(){
               <button className="inline" data-app={d.app}>Try {d.label.toLowerCase()}</button>
             </div>
           </div>)}
+        </div>
+      </section>
+      <section className={`wrap chapter ${styles.library}`} id="walkthroughs">
+        <p className="eyebrow">Screens and transcripts</p>
+        <h2>Follow a sample record</h2>
+        <div className={styles.links}>
+          {walkthroughNames.map(slug => <a key={slug} href={walkthroughPath(slug)}>
+            <span>{walkthroughs[slug].name}</span><strong>{walkthroughs[slug].title}</strong>
+          </a>)}
         </div>
       </section>
       <section className="wrap chapter demo-extras">

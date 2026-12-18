@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import { ArrowRight, CalendarDays, ChevronDown, X } from "lucide-react";
 import { Booking, type Meeting } from "./booking";
 import { discoveryOptions, rememberSearchEntry, searchEntry } from "@/lib/search-referral";
+import { watchDiscovery, trackDiscovery } from "./discovery";
 
 const modes = {
   "brain-os-business": ["Brain OS", "Get early access", "Request access"],
@@ -72,6 +73,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
       if (!response.ok) throw new Error();
       const result = await response.json();
       if (!result.ticket) throw new Error();
+      trackDiscovery("booking-start");
       setMeeting(result);
     } catch {
       setError("We couldn’t confirm your request. Please try again.");
@@ -218,6 +220,7 @@ export function ContactDialog() {
   const [context, setContext] = useState<Context>();
   useEffect(() => {
     rememberSearchEntry();
+    const dispose = watchDiscovery();
     function open(event: MouseEvent) {
       if (
         event.defaultPrevented ||
@@ -249,7 +252,10 @@ export function ContactDialog() {
       });
     }
     document.addEventListener("click", open);
-    return () => document.removeEventListener("click", open);
+    return () => {
+      dispose();
+      document.removeEventListener("click", open);
+    };
   }, []);
   useEffect(() => {
     if (context && !dialog.current?.open) dialog.current?.showModal();
