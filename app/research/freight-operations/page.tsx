@@ -43,7 +43,7 @@ export default function FreightResearch() {
             <h2>{item.title}</h2><p className="source-line">{item.window}</p>
           </div>
           <div className="ledger-text">
-            {item.anchor === "dispatch" ? <p>In this dispatch study, <strong>{display(voids)}</strong> of the {fmt(voids[2])} new orders were later voided through Brain OS. Order creation accounted for {display(creations)} of all {fmt(creations[2])} recorded changes.</p>
+            {item.anchor === "dispatch" ? <p>In this dispatch study, <strong>{display(voids)}</strong> of the {fmt(voids[2])} new orders were later voided through brainOS. Order creation accounted for {display(creations)} of all {fmt(creations[2])} recorded changes.</p>
               : item.anchor === "payroll" ? <p>Estimated exposure per duplicate load was <strong>{"$" + result(exposure)}</strong>. Across 20 closed weekly runs, Margins flagged roughly {"$" + fmt(exposure[1])} in potential double payments for {fmt(exposure[2])} duplicate loads.</p> : null}
             <p>{item.method}</p>
             <dl className={ui.stats}>{item.measures.map(metric =>
@@ -64,7 +64,7 @@ export default function FreightResearch() {
           <div><h2>Cite the findings</h2></div>
           <div className="ledger-text">
             <h3><a className="inline" href="#dispatch">Dispatch activity at one brokerage</a></h3>
-            <p>Endurance AI Labs recorded {fmt(creations[1])} new orders among {fmt(creations[2])} changes at one freight brokerage from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided {fmt(voids[1])} of those orders through Brain OS.</p>
+            <p>Endurance AI Labs recorded {fmt(creations[1])} new orders among {fmt(creations[2])} changes at one freight brokerage from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided {fmt(voids[1])} of those orders through brainOS.</p>
             <h3><a className="inline" href="#payroll">Duplicate commission payments</a></h3>
             <p>In a separate study of 20 closed weekly pay runs from March 29 through August 16, 2026, Endurance AI Labs found {fmt(frequency[1])} duplicate loads among {fmt(frequency[2])} loads priced at one brokerage. Potential duplicate payouts totaled approximately {"$" + fmt(exposure[1])}.</p>
             <p>Use the copy button beside any result to include its calculation, observation window, limits and source link.</p>

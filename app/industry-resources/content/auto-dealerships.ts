@@ -17,7 +17,7 @@ export const guides = {
     manual: "Sort by claim within each repair order. Separate requests for documentation from short payments before assigning follow-up.",
     workload: [60, "claims", 8, 5],
     app: "ad-warranty",
-    finding: "The missing document for this dealership warranty claim is the technician narrative. Request the repair description from service. Keep the separate payment discrepancy with accounting.",
+    finding: "The missing document for dealership warranty claim 274 is the technician narrative. The dealership should attach it before resubmitting the repair claim. The $80 shortfall belongs to a different claim.",
     answer: "Check each repair order against the claim record. Route missing technician notes to service and reconcile the requested amount to remittance on each paid claim.",
     change: "The narrative arrives for 274",
     revised: "Attach the notes to claim 274 for resubmission review. The separate $80 difference still belongs on the payment follow-up list.",
@@ -30,6 +30,12 @@ export const guides = {
     trial: "Try one incomplete claim and one partially paid claim on the same day. Verify that the right task goes to service and the right one to the warranty desk.",
   },
   "special-parts-arrivals": {
+    review: {
+      integrations: {
+        question: "Which entry does the parts counter use?",
+        answer: "The entry that links the special order to the repair is the repair line. In this example, the dealership reserved the mirror for line 6 of repair R8. A second job might call for the same mirror.",
+      },
+    },
     access: [
       "Allow a parts clerk to see special order S14 but block repair order R8.",
       "The arrival list exposes the repair customer or recommends a pickup message.",
@@ -58,6 +64,12 @@ export const guides = {
     trial: "Mix a rescheduled visit and an unbooked repair on one delivery. Compare the proposed call list with the service calendar.",
   },
   "reconditioning-delays": {
+    review: {
+      compare: {
+        question: "What could a used car store test alongside the aging dashboard?",
+        answer: "Try brainOS in a pilot with sample reconditioning approvals. Match each approval email to the version of the estimate in the service queue. A revised estimate should go back to the approver.",
+      },
+    },
     access: [
       "Give a vendor access to stock 71’s paint estimate without the internal service order.",
       "A vendor summary discloses shop notes or names a technician as the cause of a delay.",
@@ -76,7 +88,7 @@ export const guides = {
     answer: "Find the oldest unresolved service step for each stock number. Distinguish time waiting for authorization from time in the shop before contacting the next owner.",
     change: "The estimate is approved",
     revised: "Close the approval follow-up for U182 and ask service for a scheduled start. The paint work remains open until completion is recorded.",
-    choice: ["What could a used car manager try alongside the aging dashboard?", "Test Brain OS when reconditioning approvals are split between email and the service queue. Replay a revised estimate with read-only access. A manager still approves the work."],
+    choice: ["What could a used car manager try alongside the aging dashboard?", "Test brainOS when reconditioning approvals are split between email and the service queue. Replay a revised estimate with read-only access. A manager still approves the work."],
     matchRule: "Check the latest estimate revision for the stock number and repair operation. Approval of an earlier estimate leaves added work pending.",
     keys: "store, stock number, repair operation and estimate revision",
     test: "Enter a revised paint quote after an earlier approval. Keep the new revision pending until the manager reviews the changed amount.",

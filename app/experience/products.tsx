@@ -2,8 +2,7 @@ import { FileText, Library, MessagesSquare, NotebookText, Play, Plus, ScrollText
 import { LedgerArt } from "./commissions";
 import { PriceGuide, PricingFAQ, RateTable } from "./price-guide";
 import { Frame } from "./frame";
-import { ProductStory, StoryClose, StoryIntro } from "./product-story";
-import { BRAIN_BANDS } from "@/components/landing/brain-pricing-content";
+import { StoryClose, StoryIntro } from "./product-story";
 import { BRAIN, BRAIN_ANSWERS } from "@/components/landing/product-content";
 import {
   BANDS,
@@ -21,7 +20,7 @@ import { Citation } from "@/app/evidence/citation";
 
 export { Commissions } from "./commissions";
 
-// One fictional agreement, using the three terms in the existing Brain example.
+// One fictional agreement, using the three terms in the brainOS example.
 const clauses = [
   [
     "Notice",
@@ -40,11 +39,11 @@ function ContractReview() {
   return (
     <div className="story-panel contract-review" data-switcher="">
       <div className="story-toolbar">
-        <Library size={16} /> Brain <span>/</span> Contracts <small>Fictional example</small>
+        <Library size={16} /> brainOS <span>/</span> Contracts <small>Fictional example</small>
       </div>
       <div className="story-window">
         <div className="contract-answer">
-          <p className="story-kicker">Ask Brain</p>
+          <p className="story-kicker">Ask brainOS</p>
           <h3>{BRAIN_ANSWERS[2].label}</h3>
           <p>
             The agreement renews on March 1 unless you give 30 days’ notice. Fees are capped at 110% of the
@@ -138,37 +137,23 @@ function SourceIllustration({ linked }: { linked: boolean }) {
 
 export function Knowledge() {
   return (
-    <ProductStory
-      product="brain"
-      title={["Company knowledge.", "Answers you can trace."]}
-      description="Ask Brain a question and follow the answer back to the document, meeting, or message behind it."
-      actions={
-        <>
-          <a href="/brain/demo" className="btn" target="_top">
-            Try Brain
-          </a>
-          <a className="story-link" href="/brain/pricing">
-            See pricing
-          </a>
-        </>
-      }
-    >
+    <>
       <section className="story-wrap story-section" id="answers">
         <StoryIntro title={BRAIN.proofTitle}>
           <p>
-            <strong>Check the terms yourself.</strong> Choose a clause to see the wording behind Brain’s answer.
+            <strong>Check the terms yourself.</strong> Ask brainOS about a service agreement. Choose a clause to see the wording behind its answer.
           </p>
         </StoryIntro>
         <ContractReview />
         <div className="story-callout">
           <p>{BRAIN.proofNote}</p>
           <a className="btn ghost" href="/brain/console">
-            Open the console
+            Explore the knowledge base
           </a>
         </div>
       </section>
       <section className="story-wrap story-section" id="knowledge">
-        <StoryIntro title="How Brain works">
+        <StoryIntro title="How brainOS organizes company knowledge">
           <p>{BRAIN.steps[2].body}</p>
           <a className="story-link" href="/brain-os/technical#brain">
             Read the technical guide
@@ -206,10 +191,7 @@ export function Knowledge() {
           ))}
         </div>
       </section>
-      <StoryClose title="Bring a question from your team.">
-        <GraceChat />
-      </StoryClose>
-    </ProductStory>
+    </>
   );
 }
 
@@ -223,7 +205,7 @@ export function CommissionPricing() {
           <p className="lead">{PRICING_HERO.lede}</p>
         </div>
         <PriceGuide>
-          <RateTable product="Margins" bands={BANDS} title={PRICE_BLOCK.title} />
+          <RateTable bands={BANDS} title={PRICE_BLOCK.title} />
           <aside className="story-wrap rate-notes">
             <p>{PRICE_BLOCK.note}</p>
             <p className="price-source">{PRICE_BLOCK.colophon}</p>
@@ -271,8 +253,8 @@ export function CommissionPricing() {
           </section>
           <PricingFAQ name="margins-faq" fit={LINE_BLOCK} items={FAQ.items} />
           <section className="story-wrap story-section">
-            <StoryIntro title="Looking for knowledge base pricing?">
-              <p><a className="inline" href="/brain/pricing#brain-up-to-25">Brain</a> costs {BRAIN_BANDS[0].monthly} per month for {BRAIN_BANDS[0].range.toLowerCase()} people with no setup fee. The rate depends on headcount at signature for the first twelve months. Margins prices commission processing by weekly payees.</p>
+            <StoryIntro title="How does brainOS pricing differ?">
+              <p>Margins pricing depends on weekly payees. <a className="inline" href="/pricing">brainOS pricing</a> depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote.</p>
             </StoryIntro>
           </section>
           <StoryClose title="Start with one workflow." />

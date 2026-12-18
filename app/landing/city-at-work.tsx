@@ -42,7 +42,7 @@ export function CityAtWork() {
     <section className={styles.city} id="city" aria-labelledby="city-title">
       <header className={styles.heading}>
         <h2 id="city-title">A city at work.</h2>
-        <p>Choose a location to try a Brain OS workflow.</p>
+        <p>Choose a location to try a brainOS workflow.</p>
       </header>
       <div className={styles.scene}>
         {/* Keep the full frame at every width so the markers stay on their buildings. */}

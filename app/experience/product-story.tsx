@@ -7,9 +7,8 @@ import { ProductFilm } from "./product-film";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 
 const products = {
-  brain: { href: "/brain", name: "Brain", scene: "source connections" },
   margins: { href: "/margins", name: "Margins", scene: "commission split" },
-  industry: { href: "/brain-os", name: "Brain OS", scene: "freight routes" },
+  industry: { href: "/brain-os", name: "brainOS", scene: "freight routes" },
 };
 
 export function ProductStory({

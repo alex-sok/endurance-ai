@@ -19,7 +19,7 @@ export function Cost({ alternative, intro, children, sample }: {
 }) {
   const [values, setValues] = useState(empty);
   const [variation, setVariation] = useState<Variation>(initialRange);
-  const choices = [alternative, "Brain OS"];
+  const choices = [alternative, "brainOS"];
   const result = compareCosts(values, variation);
   const invalid = values.map(v => v !== "" && cents(v) === null);
   // A valid prefix of an unfinished amount should not count as a comparison.
@@ -72,7 +72,7 @@ export function Cost({ alternative, intro, children, sample }: {
         <div id="cost-summary" className={styles.result} aria-live="polite">
           <span>Setup plus 12 months of fees and staff time</span>
           {!result ? <p>{message}</p> : <>
-            <p>{alternative} · {money(result.current)}<br/>Brain OS · {money(result.base.total)}</p>
+            <p>{alternative} · {money(result.current)}<br/>brainOS · {money(result.base.total)}</p>
             <p>{result.base.net === 0 ? "Both estimates are equal." :
               choices[result.base.net < 0 ? 0 : 1] + " costs " + money(Math.abs(result.base.net)) + " less in this estimate."}</p>
             <a className="inline" href="#payback">See break-even and payback</a>
@@ -82,9 +82,9 @@ export function Cost({ alternative, intro, children, sample }: {
     </header>
     <section className={`wrap chapter ${ui.returns}`} id="payback" aria-labelledby="payback-title">
       <p className="eyebrow">First-year comparison · USD</p>
-      <h2 id="payback-title">When would Brain OS pay for itself?</h2>
+      <h2 id="payback-title">When would brainOS pay for itself?</h2>
       <div className={ui.assumptions}>
-        <p>Compare Brain OS with your current method over twelve months. Only the monthly cost of staff time for Brain OS changes between scenarios. Setup, fees and workload stay fixed.</p>
+        <p>Compare brainOS with your current method over twelve months. Only the monthly cost of staff time for brainOS changes between scenarios. Setup, fees and workload stay fixed.</p>
         <label>Staff cost range
           <select value={variation} onChange={event => {
             const next = variations.find(v => v === Number(event.target.value));
@@ -117,14 +117,14 @@ export function Cost({ alternative, intro, children, sample }: {
           </div>
           <p className={ui.explain}>{result.investment > 0
             ? "The added first-year investment in setup and fees is " + money(result.investment) + "."
-            : "ROI does not apply because Brain OS adds no first-year spending on setup and fees combined."} A negative net value means Brain OS costs more. Staff time saved may free capacity without reducing payroll.</p>
+            : "ROI does not apply because brainOS adds no first-year spending on setup and fees combined."} A negative net value means brainOS costs more. Staff time saved may free capacity without reducing payroll.</p>
         </>}
       </div>
       <details>
         <summary>How break-even, payback and ROI work</summary>
-        <p><b>Break-even fee.</b> Subtract Brain OS setup and a year of its staff costs from the other option’s first-year total. Divide by twelve and round down to the cent. This is the highest monthly fee that keeps Brain OS within the same first-year budget.</p>
+        <p><b>Break-even fee.</b> Subtract brainOS setup and a year of its staff costs from the other option’s first-year total. Divide by twelve and round down to the cent. This is the highest monthly fee that keeps brainOS within the same first-year budget.</p>
         <p><b>Setup payback.</b> Divide any extra setup cost by monthly savings on fees and staff, rounding up to a full month. With higher monthly costs, an initial advantage can run out. A projection beyond month twelve assumes unchanged costs.</p>
-        <p><b>First-year ROI.</b> Subtract the full Brain OS cost from the other option’s cost. Divide this net saving by the extra setup and subscription spending over twelve months. The percentage applies only when the extra spending is positive.</p>
+        <p><b>First-year ROI.</b> Subtract the full brainOS cost from the other option’s cost. Divide this net saving by the extra setup and subscription spending over twelve months. The percentage applies only when the extra spending is positive.</p>
       </details>
     </section>
   </>;

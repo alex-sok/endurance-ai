@@ -14,13 +14,13 @@ export function BrainPageHero({ hero, headline, sections, kind }: {
     <section className="wrap guide-intro">
       <div>
         <nav className="eyebrow" aria-label="Breadcrumb">
-          <GuideLink href={technical ? "/brain-os" : "/case-studies"}>{technical ? "Brain OS" : "Case studies"}</GuideLink>
+          <GuideLink href={technical ? "/brain-os" : "/case-studies"}>{technical ? "brainOS" : "Case studies"}</GuideLink>
           {" / "}<span aria-current="page">{technical ? "Technical guide" : "Freight dispatch"}</span>
         </nav>
         <h1>{headline}</h1>
         <p className="lead">{technical
-          ? "At one freight brokerage, Brain OS by Endurance AI Labs lets dispatch review a McLeod order draft in Microsoft Teams. The write tool requires a separate confirmation call. Human approval also depends on instructions to the assistant."
-          : "At one brokerage, five people created 94 orders with Brain OS by Endurance AI Labs from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided nine."}</p>
+          ? "At one freight brokerage, brainOS by Endurance AI Labs lets dispatch review a McLeod order draft in Microsoft Teams. The write tool requires a separate confirmation call. Human approval also depends on instructions to the assistant."
+          : "At one brokerage, five people created 94 orders with brainOS by Endurance AI Labs from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided nine."}</p>
         <ArticleByline path={technical ? "/brain-os/technical" : "/brain-os/use-cases"}/>
         <div className="actions">
           <a className="btn" href={technical ? "#trace" : "#before-after"}>{technical ? "Trace a request" : "See the workflows"}</a>

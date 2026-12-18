@@ -23,21 +23,23 @@ export default function Home() {
               <p className="eyebrow ribbon-label">Case study</p>
               <h3>Inside a freight brokerage</h3>
             </div>
-            <p>One customer reported that planning a truckload from a packing list took 30 seconds with Brain OS, down from two hours by hand.</p>
+            <p>One customer reported that planning a truckload from a packing list took 30 seconds with brainOS, down from two hours by hand.</p>
             <a className="inline" href="/brain-os/use-cases">Read the case study</a>
           </div>
         </aside>
         <section id="belief" className="mission wrap" aria-labelledby="mission-title">
           <div className="story">
+            <p className="eyebrow">Our mission</p>
             <h2 id="mission-title">Give people time back.</h2>
             <p className="lead">An hour spent chasing a receipt is an hour of someone’s life. We sit with the people doing the work to find those lost hours.</p>
             <div className="actions">
               <a className="inline" href="/about">Meet Endurance</a>
+              <a className="inline" href="/values">Our core values</a>
             </div>
           </div>
         </section>
         <section className="wrap contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Try Brain OS with your team.</h2>
+          <h2 id="contact-title">Try brainOS with your team.</h2>
           <div className="actions">
             <a className="btn" href="/book">Book a walkthrough</a>
             <button className="btn ghost" data-signup="">Get early access</button>

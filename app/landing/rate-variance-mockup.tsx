@@ -10,9 +10,9 @@ const records = [
 // Keep this screen as native text, rather than a screenshot, at every display size.
 export function RateVarianceMockup() {
   return (
-    <figure id="rate-variance" className="variance-figure" aria-label="Illustrative Brain OS invoice review">
+    <figure id="rate-variance" className="variance-figure" aria-label="Illustrative brainOS invoice review">
       <div className="variance-label">
-        <span>BRAIN OS / INVOICE REVIEW</span>
+        <span>brainOS / INVOICE REVIEW</span>
         <span>ILLUSTRATIVE SCREEN</span>
       </div>
       <div className="variance-screen">

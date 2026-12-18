@@ -12,7 +12,7 @@ export async function GET(_request: Request, { params }: {params: Promise<{ slug
   if (!key) return new Response(null, { status: 404 });
   const guide = walkthroughs[key];
   const text = [
-    guide.title, "Endurance AI Labs · Brain OS · " + guide.name, "All records in this demo are fictional.",
+    guide.title, "Endurance AI Labs · brainOS · " + guide.name, "All records in this demo are fictional.",
     guide.lead, ...guide.steps.flatMap(([title, body, caption], i) => [
       (i + 1) + ". " + title, body, "On screen — " + caption,
     ]), "What happens next?", guide.decision,

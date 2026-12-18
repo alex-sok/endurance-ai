@@ -15,7 +15,7 @@ const sections = [
     links: [["Role permissions and controls", "/brain-os/technical#guard"], ["Teams conversations", "/integrations/microsoft-teams"]],
   },
   {
-    id: "approval", title: "Can Brain OS make changes without a person?",
+    id: "approval", title: "Can brainOS make changes without a person?",
     evidence: "For a chat request to change a McLeod record at the reference brokerage, the first call returns a draft. Writing the change requires a separate confirmation call. The assistant is instructed to wait for human approval. The connector checks the call and cannot verify the person’s decision. Email relies on a draft-first instruction. Scheduled tasks can run separately.",
     verify: "List every action as read, draft, confirmed write or scheduled job. Ask which controls the software enforces. Test a rejected change, an expired permission and a scheduled run using sample records before authorizing live writes.",
     links: [["Connector permissions and email limits", "/brain-os/technical#tools"], ["Scheduled work", "/brain-os/technical#jobs"]],
@@ -39,10 +39,10 @@ const sections = [
     links: [["Software compatibility", "/compatibility"], ["Five freight connections", "/integrations"], ["Other implementation contexts", "/brain-os/technical#travels"]],
   },
   {
-    id: "pilot", title: "How long did the freight brokerage take to roll out Brain OS?",
+    id: "pilot", title: "How long did the freight brokerage take to roll out brainOS?",
     evidence: "At the reference freight broker, the implementation took nine weeks from the start of read access to company access. The separate Margins pilot compares a pay run over two to three days. These are different scopes. Confirm the schedule and cost for your own deployment.",
     verify: "Choose one workflow, an owner and a closed example with a known correction. Agree on the expected result and failure conditions. Ask for a written quote covering usage, integrations, workflow apps and onboarding. Keep any implementation credit separate from any mispayment credit until the quote explains their interaction.",
-    links: [["Brain OS rollout timeline", "/brain-os/use-cases#rollout"], ["Margins pilot", "/margins#pilot"], ["Margins pricing terms", "/margins/pricing"], ["Compare product pricing", "/pricing#compare"]],
+    links: [["brainOS rollout timeline", "/brain-os/use-cases#rollout"], ["Margins pilot", "/margins#pilot"], ["Margins pricing terms", "/margins/pricing"], ["Compare product pricing", "/pricing#compare"]],
   },
 ];
 
@@ -53,7 +53,7 @@ export default function TrustCenter() {
       <header className="wrap directory-intro">
         <p className="eyebrow">Endurance AI Labs · December 17, 2026</p>
         <h1>Buyer trust center</h1>
-        <p className="lead">Review how one freight team controlled access, approved changes and paused automation. Use the checklist to document what your own Brain OS or Margins deployment needs.</p>
+        <p className="lead">Review how one freight team controlled access, approved changes and paused automation. Use the checklist to document what your own brainOS or Margins deployment needs.</p>
         <a className={ui.source} href="/resources/buyer-review.txt" download><Download size={18}/>Download the buyer checklist</a>
         <nav className={ui.links} aria-label="Review topics">
           {sections.map(({ id }, i) => <a href={"#" + id} key={id}>{["Access", "Approvals", "Audit", "Data", "Integrations", "Pilot"][i]}</a>)}

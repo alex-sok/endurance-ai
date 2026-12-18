@@ -357,6 +357,19 @@ export function hubPath(sector: Sector): HubPath {
   return `/use-cases/${sector.slug}`;
 }
 
+// Use cases, pilot kits and the footer share this order. All guides and kits keep their routes.
+const featuredSlugs = [
+  "freight-brokerage", "manufacturing", "construction", "energy",
+  "architecture-firms", "real-estate", "golf-courses", "auto-dealerships",
+] as const satisfies readonly (Sector["slug"] | "freight-brokerage")[];
+
+export const featuredIndustries = featuredSlugs.map(slug => {
+  if (slug === "freight-brokerage") return { slug, name: "Freight brokerage", href: "/use-cases/freight-brokerage" };
+  const sector = sectors.find(item => item.slug === slug);
+  if (!sector) throw new Error("Missing industry guide for " + slug);
+  return { slug, name: sector.name, href: hubPath(sector), sector };
+});
+
 export function topicPath(sector: Sector, section: Section, topic: Topic): TopicPath {
   return `${hubPath(sector)}/${section}/${topic.slug}` as TopicPath;
 }
@@ -365,7 +378,7 @@ export function headline(section: Section, topic: Topic) {
   switch (section) {
     case "workflows": return topic.title;
     case "integrations": return topic.system + " integration plan";
-    case "compare": return topic.alternative + " vs. Brain OS";
+    case "compare": return topic.alternative + " vs. brainOS";
   }
 }
 
@@ -378,7 +391,7 @@ function describe(section: Section, topic: Topic) {
   switch (section) {
     case "workflows": return `${topic.question} Try a worked example and check for ${topic.metric}.`;
     case "integrations": return `Plan a read-only pilot for ${task}. Match sample fields, test permissions and track ${topic.metric}.`;
-    case "compare": return `Compare ${phrase(topic.alternative)} and Brain OS for ${task}. Estimate review costs and track ${topic.metric}.`;
+    case "compare": return `Compare ${phrase(topic.alternative)} and brainOS for ${task}. Estimate review costs and track ${topic.metric}.`;
   }
 }
 
@@ -406,13 +419,13 @@ const articles = {} as Record<TopicPath, Entry & { type: "article" }>;
 for (const sector of sectors) {
   const image = panorama(sector.slug);
   hubs[hubPath(sector)] = {
-    title: sector.name + " AI workflows and integrations | Brain OS",
+    title: sector.name + " AI workflows and integrations | brainOS",
     description: sector.intro, image,
   };
   for (const section of sections) {
     for (const topic of sector.topics) {
       articles[topicPath(sector, section, topic)] = {
-        title: headline(section, topic) + " | " + sector.name + (section === "workflows" ? " · Brain OS" : ""),
+        title: headline(section, topic) + " | " + sector.name + (section === "workflows" ? " · brainOS" : ""),
         description: describe(section, topic), image,
         type: "article",
       };

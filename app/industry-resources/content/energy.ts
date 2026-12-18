@@ -30,6 +30,12 @@ export const guides = {
   },
   "field-ticket-billing": {
     limit: "A signature on crew hours cannot authorize the equipment fee. The billing coordinator must verify the separate supporting record.",
+    review: {
+      integrations: {
+        question: "How do you avoid billing an old price?",
+        answer: "The field that distinguishes the current price from the old one is the rate version. When matching a field ticket to a job, check that the version was in effect on the service date.",
+      },
+    },
     access: [
       "Allow the crew lead to view signed ticket 34B but block the J7 commercial rate table.",
       "The preview shows a negotiated rate or a bill total for the eight hours.",
@@ -58,6 +64,16 @@ export const guides = {
     trial: "Run one revised time ticket and a separate equipment attachment. Compare each draft to the signed hours and point to the supporting fee record.",
   },
   "maintenance-meter-records": {
+    review: {
+      integrations: {
+        question: "Which reminders use the meter readings?",
+        answer: "Maintenance system alerts are the existing tool for these reminders. The planner sets the service intervals and verifies the asset identifiers. A reading at the threshold can then trigger the next alert.",
+      },
+      compare: {
+        question: "What if the meter feeds and asset IDs are current?",
+        answer: "Maintenance system alerts can handle routine reminders when the service interval is verified. After a meter replacement, compare the last reading from the old meter with the first reading from the new one.",
+      },
+    },
     access: [
       "Grant a technician access to pump P4 at site N and deny access to another site with meter M1.",
       "The service interval uses a reading from the other site or reveals its runtime.",

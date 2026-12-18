@@ -116,7 +116,7 @@ function WorkedReturn({ guide, topic, sector }: Example) {
     <p className={ui.hint}><strong>{outcome}</strong> {limit}</p>
     <p className={ui.hint}>{caveat}</p>
     <Citation anchor="worked-return" label={topic.title + " return example"}
-      text={`${sector.name} · ${topic.title} · ${topic.alternative} vs. Brain OS. ${caveat} ${assumptions} ${outcome} ${limit}`}
+      text={`${sector.name} · ${topic.title} · ${topic.alternative} vs. brainOS. ${caveat} ${assumptions} ${outcome} ${limit}`}
       source={topicPath(sector, "compare", topic) + "#evaluation"}/>
   </section>;
 }
@@ -129,7 +129,7 @@ function Comparison({ guide, topic, sector }: Example) {
     count + " × " + minutes + " minutes = " + count * minutes + " minutes monthly. " +
     dollars(cost) + " monthly, " + dollars(cost * 12) + " annually.";
   const rows = [
-    ...(guide.choice ? [["When it fits", guide.sufficient, "Consider a Brain OS pilot when " + guide.pilotWhen + "."]] : []),
+    ...(guide.choice ? [["When it fits", guide.sufficient, "Consider a brainOS pilot when " + guide.pilotWhen + "."]] : []),
     ["Review method", guide.manual, guide.trial],
     ["Staff time and cost", estimate(current, left), estimate(pilot, right)],
   ];
@@ -138,9 +138,9 @@ function Comparison({ guide, topic, sector }: Example) {
     <h2>What would it cost to review {count} {unit} a month?</h2>
     <p className={ui.hint}>Both estimates use {dollars(hourlyRate)} per staff hour, including overhead. Replace the sample times with your own.</p>
     <table>
-      <thead><tr><th scope="col">Decision</th><th scope="col">{topic.alternative}</th><th scope="col">Brain OS pilot</th></tr></thead>
+      <thead><tr><th scope="col">Decision</th><th scope="col">{topic.alternative}</th><th scope="col">brainOS pilot</th></tr></thead>
       <tbody>{rows.map(([key, current, proposed]) => <tr key={key}><th scope="row">{key}</th>
-        <td><span>{topic.alternative}</span>{current}</td><td><span>Brain OS pilot</span>{proposed}</td></tr>)}</tbody>
+        <td><span>{topic.alternative}</span>{current}</td><td><span>brainOS pilot</span>{proposed}</td></tr>)}</tbody>
     </table>
     <p className={ui.hint}>{delta > 0
       ? `At ${count} ${unit} a month, the estimated time saved covers up to ${dollars(delta)} in additional first-year fees and setup.`
@@ -154,7 +154,7 @@ function Comparison({ guide, topic, sector }: Example) {
     <p className={ui.hint}><a className="inline" href={topicPath(sector, "workflows", topic) + "#scenario"}>
       Test a correction · {guide.change}
     </a></p>
-    {["supplier-invoice-matching", "drawing-revision-review"].includes(topic.slug) &&
+    {["supplier-invoice-matching", "drawing-revision-review", "maintenance-meter-records", "member-cart-charges"].includes(topic.slug) &&
       <p className={ui.hint}><strong>Expected result</strong> · {guide.revised}</p>}
     {topic.slug === "change-order-billing" &&
       <p className={ui.hint}>For a construction draw, match the change order register to the signed revision. Keep a proposed revision separate until it is authorized.</p>}
@@ -183,6 +183,7 @@ function introduction(section: Section, topic: Topic, guide: RecordData) {
 
 export function IndustryGuide({ sector, topic, section, path }: Props) {
   const guide = recordFor(topic);
+  const review = guide.review?.[section];
   const reference = referenceFor(topic.slug);
   const tool = toolForPage[topicPath(sector, "workflows", topic)];
   const workflow = section === "workflows", comparison = section === "compare";
@@ -192,7 +193,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
   const sources = [
     ["How Endurance scopes integrations", "/brain-os/technical#travels"],
     ["Permissions and approval controls", "/brain-os/technical#guard"],
-    ["Brain OS pricing and scope", "/pricing"],
+    ["brainOS pricing and scope", "/pricing"],
   ];
 
   const intro = <div>
@@ -202,13 +203,13 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
     <h1>{title}</h1>
     <p className={ui.question}>{question}</p>
     <p className="lead">{lead}</p>
-    {comparison && !guide.choice && <p className={ui.hint}>Consider a Brain OS pilot when {guide.pilotWhen}.</p>}
+    {comparison && !guide.choice && <p className={ui.hint}>Consider a brainOS pilot when {guide.pilotWhen}.</p>}
     <ArticleByline path={path}/>
     <div className="actions">
       <a className="btn" href={comparison ? "#evaluation" : "#example"}>
         {workflow ? "See the steps" : comparison ? "Compare options" : "Test the connection"}
       </a>
-      <a className="inline" href="/pricing">Brain OS pricing</a>
+      <a className="inline" href="/pricing">brainOS pricing</a>
     </div>
   </div>;
 
@@ -242,11 +243,15 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
           </section>
         ) : comparison ? <Comparison guide={guide} topic={topic} sector={sector}/> : <FieldMapping guide={guide} topic={topic} sector={sector}/>}
         <section className="wrap chapter ledger" id="scope">
-          <div><p className="eyebrow">Scope and evidence</p><h2>What to confirm</h2></div>
+          <div>
+            <p className="eyebrow">Scope and evidence</p>
+            <h2>{review?.question ?? "What to confirm"}</h2>
+          </div>
           <div className="ledger-text">
+            {review && <p>{review.answer}</p>}
             <Context source={reference}/>
             <p>{scopeFor(sector)}</p>
-            <p>Brain OS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>
+            <p>brainOS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>
             <ul className={styles.links}>
               {(workflow || comparison) && <li>
                 <a href={topicPath(sector, "integrations", topic) + "#permissions"}>Check pilot permissions<ArrowUpRight size={18}/></a>

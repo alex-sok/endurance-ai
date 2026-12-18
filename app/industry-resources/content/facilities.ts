@@ -56,6 +56,16 @@ export const guides = {
     trial: "Reconcile three billed visits against a split order and a late signed report. Check the supported count and trace each exception to the log.",
   },
   "preventive-maintenance-reports": {
+    review: {
+      workflows: {
+        question: "Which platform can we try for this check?",
+        answer: "Try brainOS with a sample work order and a service report for the wrong air handler. The maintenance coordinator should check the tag and date before closing the job.",
+      },
+      compare: {
+        question: "Which tool could help with separate maintenance reports?",
+        answer: "A facilities team can pilot brainOS alongside maintenance system reminders. Pair sample work orders with reports that name a different air handler. Check whether the reviewer sees the mismatch before closing the work order.",
+      },
+    },
     access: [
       "Let a tenant see the AH3 service schedule while keeping technician report SR8 internal.",
       "A tenant response reveals the technician’s notes or marks the June service complete.",
@@ -74,8 +84,8 @@ export const guides = {
     answer: "Join the scheduled asset list to the service logs for the same period. Separate a missing report from a confirmed missed visit so the coordinator can request the right evidence.",
     change: "A fourth report names the wrong unit",
     revised: "Keep one air handler on the follow-up list. Ask for a corrected asset reference before marking its file complete.",
-    choice: ["What can a facilities team pilot alongside maintenance system reminders?", "Pilot Brain OS to compare maintenance reports with open work orders. Test a report naming the wrong air handler. The correct unit must stay open for review."],
-    matchRule: "Check the asset tag and scheduled cycle on the service report. A report for a neighboring unit cannot close this unit’s maintenance task.",
+    choice: ["When are existing maintenance system reminders enough for preventive maintenance reports?", "Keep your reminders when each service report is attached to the right equipment and cycle. Before paying for an AI workflow, pilot brainOS with a report naming the wrong air handler. The correct unit must stay open for review."],
+    matchRule: "Compare preventive maintenance reports with the asset schedules and service logs. Check the asset tag and scheduled cycle on the service report. A report for a neighboring unit cannot close this unit’s maintenance task.",
     keys: "building, asset tag, scheduled cycle and report ID",
     test: "Import last month’s report for the correct asset. Leave the current cycle open and display the report date to the coordinator.",
     reviewer: "Maintenance coordinator",

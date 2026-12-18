@@ -45,7 +45,7 @@ export const guides = {
     workload: [60, "fee records", 9, 6],
     app: "fee-breaks",
     finding: "Check the exclusion list effective during the fee period. The $75 difference prompts a review and does not establish a billing error.",
-    answer: "Compare the statement charge with the approved billing worksheet for the same account and period. Route discrepancies over the example threshold with the exclusion list attached.",
+    answer: "The exclusion code on a billing statement flags a possible fee exemption. Compare the statement charge with the approved billing worksheet for the same account and period. Route discrepancies over the example threshold with the exclusion list attached.",
     change: "The difference falls to $35",
     revised: "The revised difference falls below the sample $50 review setting. Keep the correction in the file and leave final reconciliation with billing staff.",
     matchRule: "Check the exclusion code against the approved fee schedule for that account and billing period. Send any mismatch to the billing supervisor.",
@@ -58,6 +58,12 @@ export const guides = {
     example: "The billing worksheet shows $1,100 and the statement shows $1,175. The $75 gap exceeds the sample $50 review threshold.",
   },
   "manager-report-review": {
+    review: {
+      compare: {
+        question: "What simple review tool fits a few manager reports?",
+        answer: "Use a report review checklist when investment managers put commentary beside each figure. Check the share class and reporting period before relying on the explanation.",
+      },
+    },
     access: [
       "Share the June F6 report for class A with a reviewer but restrict the attribution note.",
       "The response quotes the private analysis or invents an explanation for a performance change.",

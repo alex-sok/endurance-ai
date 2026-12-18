@@ -4,14 +4,14 @@
 <link rel="stylesheet" href="/assets/brand.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suncrest Motor Group | BrainOS</title>
-<meta name="description" content="BrainOS Chat, a Brain OS for multi-store dealer groups by Endurance AI Labs. Explore sales, inventory, and service across 15 fictional Sun Belt dealerships.">
-<meta property="og:title" content="Suncrest Motor Group | BrainOS demo">
+<title>Suncrest Motor Group | brainOS</title>
+<meta name="description" content="brainOS Chat, a brainOS for multi-store dealer groups by Endurance AI Labs. Explore sales, inventory, and service across 15 fictional Sun Belt dealerships.">
+<meta property="og:title" content="Suncrest Motor Group | brainOS demo">
 <meta property="og:description" content="15 fictional dealerships across five Sun Belt states. An interactive demo on synthetic data by Endurance AI Labs.">
 <script>try{var t=localStorage.getItem('suncrest-demo:theme');if(t==='light'||t==='dark'||t==='system')document.documentElement.setAttribute('data-theme',t);var y=localStorage.getItem('suncrest-demo:style');if(y==='boss'||y==='fun'||y==='turbo')document.documentElement.setAttribute('data-style',y);if(localStorage.getItem('suncrest-demo:nav-compact')==='1')document.documentElement.classList.add('rail');}catch(e){}</script>
 <link rel="stylesheet" href="/assets/demo-theme.css">
 <style>
-/* ===== BrainOS Chat design system tokens (from the BrainOS Chat design-system prompt) ===== */
+/* ===== brainOS Chat design system tokens (from the brainOS Chat design-system prompt) ===== */
 :root{
   color-scheme:light;
   --font-inter:Inter;
@@ -572,7 +572,7 @@ svg.chart circle:focus-visible{outline:2px solid var(--fn-focus)}
     <span id="funSlot"></span>
     <div class="spacer"></div>
     <a class="dealer-store" aria-label="App Store" title="App Store" data-demo-store="Auto dealerships" href="/demos/freight.html#app-store?industry=Auto%20dealerships"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">App Store</span></a>
-    <button class="btn askbtn" type="button" data-brain-chat aria-label="BrainOS Chat"><span data-icon="spark"></span><span class="lbl">BrainOS Chat</span><span class="kbd">⌘J</span></button>
+    <button class="btn askbtn" type="button" data-brain-chat aria-label="brainOS Chat"><span data-icon="spark"></span><span class="lbl">brainOS Chat</span><span class="kbd">⌘J</span></button>
     <span class="wslabel" id="wslabel"></span>
     <button class="iconbtn bellbtn" id="bellBtn" data-act="notes" aria-label="Notifications"><span data-icon="bell"></span><span class="bell-n" id="bellN" hidden></span></button>
     <button class="iconbtn" data-act="cmdk" aria-label="Search"><span data-icon="search"></span></button>
@@ -581,13 +581,13 @@ svg.chart circle:focus-visible{outline:2px solid var(--fn-focus)}
 </div>
 <div class="drawer-bg" id="drawerBg" data-act="closefinn"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-  <div class="drawer-head"><div><div class="eyebrow">Brain</div><h2 id="drawerTitle">BrainOS Chat</h2></div><button class="iconbtn sm" data-act="closefinn" aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="drawer-head"><div><div class="eyebrow">brainOS</div><h2 id="drawerTitle">brainOS Chat</h2></div><button class="iconbtn sm" data-act="closefinn" aria-label="Close"><span data-icon="x"></span></button></div>
   <div class="drawer-body" id="finnBody"></div>
-  <div class="drawer-foot"><input class="input" id="finnInput" style="flex:1;min-width:0" placeholder="Ask about any store, car, customer or payout" aria-label="BrainOS Chat"><button class="btn primary" data-act="ask">Ask</button></div>
+  <div class="drawer-foot"><input class="input" id="finnInput" style="flex:1;min-width:0" placeholder="Ask about any store, car, customer or payout" aria-label="brainOS Chat"><button class="btn primary" data-act="ask">Ask</button></div>
 </aside>
 <div class="drawer-bg" id="notesBg" data-act="closenotes"></div>
 <aside class="drawer notes" id="notes" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
-  <div class="drawer-head"><div><div class="eyebrow">BrainOS Chat</div><h2 id="notesTitle">Notifications</h2></div><button class="iconbtn sm" data-act="closenotes" aria-label="Close notifications"><span data-icon="x"></span></button></div>
+  <div class="drawer-head"><div><div class="eyebrow">brainOS Chat</div><h2 id="notesTitle">Notifications</h2></div><button class="iconbtn sm" data-act="closenotes" aria-label="Close notifications"><span data-icon="x"></span></button></div>
   <div class="drawer-body" id="notesBody"></div>
 </aside>
 <div class="overlay" id="cmdkBg"><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="cmdkTitle">
@@ -926,7 +926,7 @@ const SYSTEMS = [
 ];
 
 /* ============ roles ============ */
-/* Navigation: order and grouping follow the BrainOS Chat design prompt (Group, Customers, Departments, Brain). */
+/* Navigation: order and grouping follow the brainOS Chat design prompt (Group, Customers, Departments, Brain). */
 const NAV = [
   {group:null, items:['home']},
   {group:'Group', items:['command','analytics','operations','stores','financials','systems','security']},
@@ -961,7 +961,7 @@ const TABS = {
   fixed:{label:'Fixed ops', icon:'wrench', group:'Departments'}, leads:{label:'Leads', icon:'inbox', group:'Departments'},
   people:{label:'People', icon:'usersRound', group:'Departments'}, pay:{label:'Pay plans', icon:'dollar', group:'Departments'},
   oem:{label:'OEM programs', icon:'flag', group:'Departments'}, mypay:{label:'My pay', icon:'dollar', group:'Me'},
-  brain:{label:'Ask the Brain', icon:'spark', group:'Brain'}, settings:{label:'Settings', icon:'gear', group:null}
+  brain:{label:'Ask brainOS', icon:'spark', group:'brainOS'}, settings:{label:'Settings', icon:'gear', group:null}
 };
 const ROUTE_TAB = { review:'operations', store:'stores', customer:'customers', draft:'outreach', unit:'inventory' };
 
@@ -1056,7 +1056,7 @@ const groupVsc = GROUP.vsc;
 function findings(){
   const sc = scoped(); const slugs = new Set(sc.map(s=>s.slug)); const out=[];
   const tr = TRANSFERS.filter(t=>slugs.has(t.from) && !mem.transfers[t.id]);
-  if(tr.length) out.push({lvl:'warning', title:`${num(tr.length)} aged used ${tr.length===1?'car':'cars'} should move stores`, sub:`BrainOS Chat matched each to the store that sells that segment fastest`, val:money(sum(tr,t=>t.save))+' saved', go:'inventory'});
+  if(tr.length) out.push({lvl:'warning', title:`${num(tr.length)} aged used ${tr.length===1?'car':'cars'} should move stores`, sub:`brainOS Chat matched each to the store that sells that segment fastest`, val:money(sum(tr,t=>t.save))+' saved', go:'inventory'});
   const px = PAYX.filter(p=>slugs.has(p.store) && !mem.pay[p.id]);
   if(px.length) out.push({lvl:'danger', title:`${px.length} commission ${px.length===1?'payout doesn\'t':'payouts don\'t'} match the pay plan`, sub:'Chargebacks not clawed back, duplicate minis, wrong tiers', val:money(sum(px,p=>p.over))+' this month', go:'pay'});
   const has = k => slugs.has(STORY[k]);
@@ -1113,7 +1113,7 @@ function retailHistory(list){
     <thead><tr><th scope="col">Month</th><th scope="col">New</th><th scope="col">Used</th><th scope="col">Total</th><th scope="col">Monthly change</th></tr></thead>
     <tbody>${rows.map((r,i)=>`<tr><th scope="row">${r.label}</th><td>${num(r.fresh)}</td><td>${num(r.used)}</td><td>${num(r.total)}</td><td>${change(i)}</td></tr>`).reverse().join('')}</tbody></table></div></details>`;
 }
-function heading(title, desc, right='', eyebrow){ const t=TABS[ROUTE_TAB[st.route]||st.route]; const eb = eyebrow || (t&&t.group) || 'BrainOS'; const section=!!TABS[st.route]; if(section && desc) ui.pageAbout=desc;
+function heading(title, desc, right='', eyebrow){ const t=TABS[ROUTE_TAB[st.route]||st.route]; const eb = eyebrow || (t&&t.group) || 'brainOS'; const section=!!TABS[st.route]; if(section && desc) ui.pageAbout=desc;
   return `<div class="page-head"><div><div class="eyebrow">${esc(eb)}</div><div class="title-row"><h1>${title}</h1>${section&&desc?`<button class="iconbtn" data-act="notes" aria-label="About this page" data-tip="About this page">${ic('info',16)}</button>`:''}</div>${reportingCaption()}${desc&&!section?`<div class="desc">${desc}</div>`:''}</div>${right?`<div class="split">${right}</div>`:''}</div>`+dealerShortcut(st.route); }
 // A note about the current page: listed under Notifications > About this page instead of on the page.
 const about = html => { ui.pageNotes.push(html); return ''; };
@@ -1158,7 +1158,7 @@ PAGES.home = () => {
     <div class="eyebrow">${TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div>
     <h1 class="greet">${greet}</h1>
     <div class="sc-reporting">${esc(scopeLabel())} · October 2026 results · Trailing year from November 2025</div>
-  </div>${about(`${esc(scopeLabel().startsWith('All ') ? scopeLabel()+' of '+ORG().name : role().lock&&role().lock.store ? scopeLabel()+', part of '+ORG().name : ORG().name+' stores in '+scopeLabel())}, with CDK and every connected app in one place. BrainOS Chat writes this briefing overnight from last night's sync.`)}
+  </div>${about(`${esc(scopeLabel().startsWith('All ') ? scopeLabel()+' of '+ORG().name : role().lock&&role().lock.store ? scopeLabel()+', part of '+ORG().name : ORG().name+' stores in '+scopeLabel())}, with CDK and every connected app in one place. brainOS Chat writes this briefing overnight from last night's sync.`)}
   <section class="brief" aria-label="Your briefing"><div class="panel-head"><h2>Your briefing</h2><span class="panel-sub">Sample briefing · Nov 5, 6:30 am</span></div>
     ${bboxes(brief, brief.length>4?3:brief.length)}</section>
   ${retailHistory(sc)}
@@ -1234,7 +1234,7 @@ PAGES.store = (slugv) => {
   if(tab==='fi') body = fimTable('fim-'+s.slug, fims);
   if(tab==='cust'){ const cs=CUSTOMERS.filter(c=>c.home===s.slug); body = `<div class="kpis">${kpi('Customers in demo set',num(cs.length))}${kpi('Service retention',pct(s.retention,0))}${kpi('Defection risk (score > 70)',num(cs.filter(c=>c.defection>70).length))}${kpi('Opportunity value',big(sum(cs,c=>c.value)),'Estimate')}</div><div class="section">${custTable('sc-'+s.slug, cs.slice().sort((a,b)=>b.value-a.value).slice(0,100))}</div>`; }
   if(tab==='ops') body=dealerDesk(s);
-  return heading(esc(s.name), `${STATES[s.state]} · ${s.brand} · ${dotw(s.h.lvl, s.h.word)} · health score ${s.h.score}`, `<button class="btn" data-act="finnstore" data-slug="${s.slug}">${ic('spark',16)} BrainOS Chat about this store</button>`) +
+  return heading(esc(s.name), `${STATES[s.state]} · ${s.brand} · ${dotw(s.h.lvl, s.h.word)} · health score ${s.h.score}`, `<button class="btn" data-act="finnstore" data-slug="${s.slug}">${ic('spark',16)} brainOS Chat about this store</button>`) +
   `<div class="kpis">${kpi('Revenue, T12',big(s.revenue))}${kpi('Net profit',big(s.net),pct(s.netPct)+' net')}${kpi('Retail units',num(s.units),`October pace ${pct(s.h.pace,0)} of objective`)}${kpi('Absorption',pct(s.absorption,0))}</div>
   <div class="tabs section" role="tablist">${[['pnl','P&L'],['inv','Inventory'],['svc','Service'],['fi','F&I'],['cust','Customers'],['ops','Operations desk']].map(t=>`<button class="${tab===t[0]?'on':''}" data-tab="store|${t[0]}">${t[1]}</button>`).join('')}</div>${body}`;
 };
@@ -1250,7 +1250,7 @@ PAGES.sales = () => {
   ${(()=>{ const cb=comebacks(slugs); if(!cb.length) return ''; const by={}; cb.forEach(c=>{ (by[c.home]=by[c.home]||[]).push(c); }); const rows=Object.entries(by).map(([k,v])=>({s:S[k],n:v.length,g:sum(v,c=>c.triggers.find(t=>t.k==='credit').v)})).sort((a,b)=>b.g-a.g);
     return `<div class="section grid"><div class="panel c6"><div class="panel-head"><h2>Credit comebacks by store</h2><span class="panel-sub">Declined applicants who now qualify · estimated gross</span></div>${barList(rows.slice(0,10).map(r=>({label:r.s.name,v:r.g,text:`${num(r.n)} · ${money(r.g)}`,go:'store:'+r.s.slug})))}</div>
     <div class="panel c6"><div class="panel-head"><h2>Recovered from credit declines</h2></div><div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="fact"><div class="k">Now approvable</div><div class="v">${num(cb.length)}</div></div><div class="fact"><div class="k">Gross if half close</div><div class="v">${big(sum(cb,c=>c.triggers.find(t=>t.k==='credit').v)/2)}</div></div><div class="fact"><div class="k">Average score gain</div><div class="v">+${Math.round(sum(cb,c=>c.credit.gain)/cb.length)}</div></div><div class="fact"><div class="k">Have a similar car in stock</div><div class="v">${num(cb.filter(c=>c.credit.matches.length).length)}</div></div></div>
-    <div class="split" style="margin-top:16px"><button class="btn" data-go="retention">See the list</button><button class="btn" data-act="finnq" data-q="11">BrainOS Chat</button></div></div></div>`; })()}
+    <div class="split" style="margin-top:16px"><button class="btn" data-go="retention">See the list</button><button class="btn" data-act="finnq" data-q="11">brainOS Chat</button></div></div></div>`; })()}
   <div class="section"><div class="panel-head"><h2>F&I managers</h2><span class="panel-sub">Group service contract rate ${pct(groupVsc,0)}</span></div>${fimTable('fim', FIM.filter(f=>slugs.has(f.store)))}</div>`;
 };
 // Age bands are ordered, so one hue runs light (fresh) to dark (oldest). Exact counts live in the bar's tooltip and accessible name.
@@ -1289,7 +1289,7 @@ PAGES.inventory = () => {
     a: col==='open' ? `<button class="btn sm" data-act="tr" data-id="${t.id}" data-v="approved">Approve</button><button class="btn quiet sm" data-act="tr" data-id="${t.id}" data-v="rejected">Keep here</button>` : `<button class="btn quiet sm" data-act="tr" data-id="${t.id}" data-v="">Undo</button>`}); };
   return heading('Inventory', 'Every used car in the group, and the store most likely to sell it. Any store can sell any brand, so the whole group is one lot.') + scopeBar() + `
   ${about('Holding cost is floorplan interest plus depreciation on used cars over 60 days.')}${bboxes([{l:'Used cars in stock',v:num(a.inv),s:big(a.invCost)+' at cost'},{l:'Over 60 days',v:num(a.aged60),s:pct(a.aged60/a.inv,0)+' of stock'},{l:'Over 90 days',v:num(a.aged90),s:pct(a.aged90/a.inv,0)+' of stock'},{l:'Holding cost a day',v:money(a.burn),s:'Cars over 60 days'}])}
-  <div class="section"><div class="panel-head"><h2>${ic('spark',16)} Transfer queue</h2></div>${about('Each card is an aged used car BrainOS Chat would move to the store that sells that kind of car fastest, net of freight. Hover a car for the reasoning, or open it for the full record.')}${about('Approving queues the move for the used car director. Nothing is dispatched.')}
+  <div class="section"><div class="panel-head"><h2>${ic('spark',16)} Transfer queue</h2></div>${about('Each card is an aged used car brainOS Chat would move to the store that sells that kind of car fastest, net of freight. Hover a car for the reasoning, or open it for the full record.')}${about('Approving queues the move for the used car director. Nothing is dispatched.')}
     ${board('tr', [{id:'open', label:'Recommended', items:open, sum:money(sum(open,t=>t.save))+' to save', empty:'No moves recommended in this scope.'},{id:'approved', label:'Approved', items:done, sum:done.length?money(sum(done,t=>t.save))+' saved':'', empty:'Approve a move and it lands here.'},{id:'rejected', label:'Kept here', items:kept, empty:'Cars you keep at their store land here.'}], trCard, {label:'Transfer queue', per:4})}</div>
   <div class="section"><div class="panel-head"><h2>Aging by store</h2></div>${invAging(sc)}</div>
   <div class="section"><div class="panel-head"><h2>Oldest units</h2></div>${unitTable('units', UNITS.filter(u=>slugs.has(u.store)))}</div>`;
@@ -1319,7 +1319,7 @@ PAGES.pay = () => {
   const plan = st.q.plan || 'flat'; const sim = planSim(sc, plan);
   return heading('Pay plans and commissions', 'Every payout recalculated from its pay plan rules before payroll runs.') + scopeBar() + `
   ${bboxes([{l:'Variable comp, October',v:big(payroll),s:'Sales, F&I and service advisors'},{l:'Payout lines checked',v:num(Math.round(a.units/12*2.6)),s:'100% of October lines'},{l:'Exceptions open',v:num(open.length),s:`${num(px.length-open.length)} corrected`},{l:'Overpaid this month',v:money(sum(open,p=>p.over)),s:`${money(sum(open,p=>p.over)*12)} a year if it repeats`}])}
-  <div class="section"><div class="panel-head"><h2>Exceptions</h2></div>${about('Correct queues the adjustment for the next payroll run.')}${about('Hover an issue for what BrainOS Chat found on the deal.')}
+  <div class="section"><div class="panel-head"><h2>Exceptions</h2></div>${about('Correct queues the adjustment for the next payroll run.')}${about('Hover an issue for what brainOS Chat found on the deal.')}
   ${table('payx', px, [{h:'Person',k:'p',v:p=>`${esc(p.person)}<span class="tsub opt">${p.role}</span><span class="tsub ponly">${esc(p.type)}</span>`,sv:p=>p.person,ent:1},{h:'Store',k:'s',v:p=>esc(S[p.store].name),sv:p=>p.store,opt:1},{h:'Issue',k:'t',v:p=>`<span data-tip="${esc(p.detail)}">${esc(p.type)}</span><span class="tsub">${p.deal}</span>`,sv:p=>p.type,opt:1},{h:'Paid',k:'pd',v:p=>money(p.paid),sv:p=>p.paid,num:1,opt:1},{h:'Plan says',k:'c',v:p=>money(p.correct),num:1,opt:1},{h:'Over',k:'o',v:p=>money(p.over),sv:p=>p.over,num:1},{h:'',k:'x',v:p=> mem.pay[p.id]?badge('success','Corrected'):`<button class="btn sm" data-act="pay" data-id="${p.id}">Correct</button>`}], {def:{k:'o',d:-1}, per:10, label:'Pay exceptions', quiet:1})}</div>
   <div class="section"><div class="panel-head"><h2>Model a plan change</h2></div>${about('Model a plan change replays the last 12 months of deals under a different salesperson plan.')}
     <div class="toolbar"><div class="seg" role="group" aria-label="Salesperson plan">${[['flat','Flat 25% of front gross'],['slide','Sliding scale 20/25/30%'],['unit','Flat 25% + $100 per unit over 12']].map(p=>`<button class="${plan===p[0]?'on':''}" aria-pressed="${plan===p[0]}" data-plan="${p[0]}">${p[1]}</button>`).join('')}</div></div>
@@ -1365,8 +1365,8 @@ function creditPanel(c){
   const st_=CREDIT_STATUS[k.status]; const stock=k.matches.map(x=>UNITS.find(u=>u.stock===x)).filter(Boolean);
   const steps = [
     `<div class="ev"><div class="muted small">${fmtDate(k.date)}</div><div><div class="lr-title">Declined for financing at ${k.then}</div><div class="lr-sub">${esc(k.reason)} · wanted a ${k.yr} ${esc(k.model)}, about ${money(k.price)}</div></div></div>`,
-    k.consent ? `<div class="ev"><div class="muted small">${fmtDate(k.lastCheck)}</div><div><div class="lr-title">Monthly prescreen: ${k.now} ${k.gain>=0?`(<span class="up">+${k.gain}</span>)`:`(${k.gain})`}</div><div class="lr-sub">${k.tier?`Qualifies for ${k.tier} at about ${pct(k.apr,1)} APR`:'Still below the 600 lender minimum. BrainOS Chat re-checks every month'}</div></div></div>`
-              : `<div class="ev"><div class="muted small">Not checked</div><div><div class="lr-title">No re-checks</div><div class="lr-sub">No prescreen consent on file, so BrainOS Chat does not pull or track this customer's credit</div></div></div>`
+    k.consent ? `<div class="ev"><div class="muted small">${fmtDate(k.lastCheck)}</div><div><div class="lr-title">Monthly prescreen: ${k.now} ${k.gain>=0?`(<span class="up">+${k.gain}</span>)`:`(${k.gain})`}</div><div class="lr-sub">${k.tier?`Qualifies for ${k.tier} at about ${pct(k.apr,1)} APR`:'Still below the 600 lender minimum. brainOS Chat re-checks every month'}</div></div></div>`
+              : `<div class="ev"><div class="muted small">Not checked</div><div><div class="lr-title">No re-checks</div><div class="lr-sub">No prescreen consent on file, so brainOS Chat does not pull or track this customer's credit</div></div></div>`
   ];
   return `<div class="section panel"><div class="panel-head"><h2>Credit history</h2>${badge(st_[0],st_[1])}</div>
     <div class="timeline">${steps.reverse().join('')}</div>
@@ -1399,11 +1399,11 @@ PAGES.retention = () => {
   const loyal = all.filter(c=>c.vehicles>1 || c.lifetime>15000).length/all.length;
   const recall = all.filter(c=>c.triggers.some(t=>t.k==='recall'));
   const defect = all.filter(c=>c.defection>70).sort((a,b)=>b.lifetime-a.lifetime);
-  return heading('Retention', `Who keeps coming back, who is drifting, and what BrainOS Chat found overnight across ${num(all.length)} customers in this demo.`) + scopeBar() + `
+  return heading('Retention', `Who keeps coming back, who is drifting, and what brainOS Chat found overnight across ${num(all.length)} customers in this demo.`) + scopeBar() + `
   <div class="kpis">${kpi('Service retention',pct(ret,0),'Sold 12 to 48 months ago, serviced in the group in the last 12')}${kpi('Owner loyalty',pct(loyal,0),'Repeat buyers in the demo set')}${kpi('Defection rate',pct(defect.length/all.length,1),`${num(defect.length)} customers score over 70`)}${kpi('Open recalls reachable',num(recall.filter(c=>c.sms==='in'||c.email==='in').length),`of ${num(recall.length)} with an open recall`)}</div>
   <div class="section grid"><div class="panel c6"><div class="panel-head"><h2>Service retention by store</h2><span class="panel-sub">Lowest first</span></div>${barList(sc.slice().sort((x,y)=>x.retention-y.retention).slice(0,10).map(s=>({label:s.name,v:s.retention,text:pct(s.retention,0),go:'store:'+s.slug})),{max:.8})}</div>
-  <div class="panel c6"><div class="panel-head"><h2>What BrainOS Chat found overnight</h2>${about('Click a finding under What BrainOS Chat found overnight to filter the customer list.')}</div>${Object.keys(TRIG).map(k=>{ const n=all.filter(c=>c.triggers.some(t=>t.k===k)); return n.length?`<div class="list-row" data-filt="trig|${k}"><div><div class="lr-title">${TRIG[k].label}</div><div class="lr-sub">${TRIG[k].act}</div></div><div class="lr-val">${num(n.length)}<div class="small muted">${big(sum(n,c=>c.triggers.find(t=>t.k===k).v))}</div></div></div>`:''; }).join('')}</div></div>
-  ${(()=>{ const cr=creditIn(slugs); const cb=comebacks(slugs); if(!cr.length) return ''; return `<div class="section"><div class="panel-head"><h2>Now approvable: credit comeback</h2><span class="panel-sub">${num(cb.length)} of ${num(cr.length)} customers declined in the last two years · ${num(cr.filter(c=>c.credit.status==='noconsent').length)} not tracked without consent</span></div>${cb.length?comebackTable('comeback', cb):emptyState('No comebacks in this scope','BrainOS Chat re-checks consented customers every month.','')}${about(`BrainOS Chat only re-checks customers who opted in to prescreened offers when they applied. Every invite carries a firm offer of credit and the opt-out notice, and goes through Outreach approval.`)}</div>`; })()}
+  <div class="panel c6"><div class="panel-head"><h2>What brainOS Chat found overnight</h2>${about('Click a finding under What brainOS Chat found overnight to filter the customer list.')}</div>${Object.keys(TRIG).map(k=>{ const n=all.filter(c=>c.triggers.some(t=>t.k===k)); return n.length?`<div class="list-row" data-filt="trig|${k}"><div><div class="lr-title">${TRIG[k].label}</div><div class="lr-sub">${TRIG[k].act}</div></div><div class="lr-val">${num(n.length)}<div class="small muted">${big(sum(n,c=>c.triggers.find(t=>t.k===k).v))}</div></div></div>`:''; }).join('')}</div></div>
+  ${(()=>{ const cr=creditIn(slugs); const cb=comebacks(slugs); if(!cr.length) return ''; return `<div class="section"><div class="panel-head"><h2>Now approvable: credit comeback</h2><span class="panel-sub">${num(cb.length)} of ${num(cr.length)} customers declined in the last two years · ${num(cr.filter(c=>c.credit.status==='noconsent').length)} not tracked without consent</span></div>${cb.length?comebackTable('comeback', cb):emptyState('No comebacks in this scope','brainOS Chat re-checks consented customers every month.','')}${about(`brainOS Chat only re-checks customers who opted in to prescreened offers when they applied. Every invite carries a firm offer of credit and the opt-out notice, and goes through Outreach approval.`)}</div>`; })()}
   <div class="section"><div class="panel-head"><h2>Top 10 customers about to defect</h2><span class="panel-sub">By lifetime gross</span></div>${custTable('defect', defect.slice(0,10))}</div>`;
 };
 PAGES.leads = () => {
@@ -1423,9 +1423,9 @@ window.brainOSAnalyticsRecords=()=>scoped().map(s=>{
   const units=UNITS.filter(unit=>unit.store===s.slug);
   return {name:s.name,state:s.state,sales:s.units,gross:s.gross,inventory:units.length,aged:units.filter(unit=>unit.days>90).length};
 });
-PAGES.brain = () => heading('Ask the Brain', `Ask anything about ${esc(scopePhrase())}. BrainOS Chat reads the data, cites every number, and says so when the data doesn't cover it.`, `<span class="badge ${BRAIN.state==='live'?'info':''}">${BRAIN.state==='live'?'Live · Claude':'Demo answers'}</span>`) + `
+PAGES.brain = () => heading('Ask brainOS', `Ask anything about ${esc(scopePhrase())}. brainOS Chat reads the data, cites every number, and says so when the data doesn't cover it.`, `<span class="badge ${BRAIN.state==='live'?'info':''}">${BRAIN.state==='live'?'Live · Claude':'Demo answers'}</span>`) + `
   <div class="panel brainpage"><div class="convo" id="brainBody"></div>
-  <div class="split"><input class="input" id="brainInput" style="flex:1;min-width:0" placeholder="Ask about any store, car, customer or payout" aria-label="Ask the Brain"><button class="btn primary" data-act="askpage">Ask</button></div></div>`;
+  <div class="split"><input class="input" id="brainInput" style="flex:1;min-width:0" placeholder="Ask about any store, car, customer or payout" aria-label="Ask brainOS"><button class="btn primary" data-act="askpage">Ask</button></div></div>`;
 PAGES.customer = (id) => {
   const c=CUST[id]; if(!c) return '<div class="empty">Customer not found.</div>';
   const r=rng('c360:'+id); const vehs=[];
@@ -1437,7 +1437,7 @@ PAGES.customer = (id) => {
   const ch=v=>v==='in'?badge('success','In'):v==='out'?badge('danger','Out'):badge('','Unknown');
   return heading(esc(c.first+' '+c.last), `${esc(c.id)} · lives in ${esc(c.city)}, ${c.state} · home store ${esc(S[c.home].name)}`, c.draft?`<button class="btn primary" data-go="draft:${c.draft.id}">Open draft</button>`:'') + `
   <div class="facts"><div class="fact"><div class="k">Stores known at</div><div class="v">${c.stores.map(x=>esc(S[x].name)).join(', ')}</div></div><div class="fact"><div class="k">Lifetime gross</div><div class="v">${money(c.lifetime)}</div></div><div class="fact"><div class="k">Defection score</div><div class="v">${c.defection} ${c.defection>70?badge('danger','High'):''}</div></div></div>
-  <div class="section grid"><div class="panel c6"><div class="panel-head"><h2>Why BrainOS Chat flagged ${esc(c.first)}</h2></div>${c.triggers.length?c.triggers.map(t=>`<div class="list-row" style="cursor:default"><div><div class="lr-title">${TRIG[t.k].label}</div><div class="lr-sub">${esc(t.reason)}</div></div><div class="lr-val">${money(t.v)}</div></div>`).join(''):'<div class="empty">No open triggers.</div>'}
+  <div class="section grid"><div class="panel c6"><div class="panel-head"><h2>Why brainOS Chat flagged ${esc(c.first)}</h2></div>${c.triggers.length?c.triggers.map(t=>`<div class="list-row" style="cursor:default"><div><div class="lr-title">${TRIG[t.k].label}</div><div class="lr-sub">${esc(t.reason)}</div></div><div class="lr-val">${money(t.v)}</div></div>`).join(''):'<div class="empty">No open triggers.</div>'}
     ${c.top?`<div class="note"><b>Next best action:</b> ${TRIG[c.top.k].act}${c.story==='mover'?' from '+esc(SN('moverNear'))+', the closest group store':''}.</div>`:''}</div>
   <div class="panel c6"><div class="panel-head"><h2>Consent</h2></div><div class="facts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="fact"><div class="k">SMS</div><div class="v">${ch(c.sms)}</div></div><div class="fact"><div class="k">Email</div><div class="v">${ch(c.email)}</div></div><div class="fact"><div class="k">Phone</div><div class="v">${ch(c.phone)}</div></div></div>
     <div class="panel-head" style="margin-top:16px"><h2>Vehicles</h2></div>${vehs.map(v=>`<div class="list-row" style="cursor:default"><div><div class="lr-title">${esc(v.veh)}</div><div class="lr-sub">${num(v.miles)} miles · market ${money(v.value)} · payoff ${money(v.payoff)}</div></div><div class="lr-val ${v.value-v.payoff>0?'up':''}">${money(v.value-v.payoff)} equity</div></div>`).join('')}</div></div>
@@ -1450,9 +1450,9 @@ PAGES.outreach = () => {
   const byStatus = k => ds.filter(d=>draftStatus(d)===k).sort((a,b)=>CUST[b.custId].value-CUST[a.custId].value).sort((a,b)=>(CUST[b.custId].story?1:0)-(CUST[a.custId].story?1:0)); // stories first
   const logRows = Object.entries(mem.decisions).filter(([id])=>ds.some(d=>d.id===id)).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
   const tabsHtml = `<div class="tabs" role="tablist"><button role="tab" aria-selected="${tab==='board'}" class="${tab==='board'?'on':''}" data-tab="out|board">Drafts <span class="npill">${num(ds.length)}</span></button><button role="tab" aria-selected="${tab==='log'}" class="${tab==='log'?'on':''}" data-tab="out|log">Decision log <span class="npill">${num(logRows.length)}</span></button></div>`;
-  if(tab==='log') return heading('Outreach', 'Every decision on a BrainOS Chat draft, with who made it and what changed.') + scopeBar() + tabsHtml + (logRows.length ? table('olog', logRows.map(([id,d])=>({id,d,c:CUST[DRAFTS.find(x=>x.id===id).custId]})), [{h:'Time',k:'t',v:r=>esc(r.d.at)},{h:'Decided by',k:'p',v:r=>esc(r.d.by)},{h:'Customer',k:'c',v:r=>esc(r.c.first+' '+r.c.last),ent:1},{h:'Action',k:'a',v:r=>r.d.status==='rejected'?badge('danger','Rejected'):r.d.body?badge('success','Edited and approved'):badge('success','Approved')},{h:'Reason or change',k:'r',v:r=>esc(r.d.status==='rejected'?(r.d.reason||''):r.d.body?'Message edited before approval':'Approved as drafted')}], {go:r=>'draft:'+r.id, label:'Decision log'}) : emptyState('No decisions yet','Approve, edit or reject a draft and it shows up here.','<button class="btn sm" data-tab="out|board">Open drafts</button>'));
-  return heading('Outreach', 'BrainOS Chat drafts the message, checks consent and timing, and waits. Nothing is ever sent from this demo.') + scopeBar() + tabsHtml + `
-  ${about('Open a draft to read it, check consent and timing, then approve, edit or reject it. Hover a name for why BrainOS Chat drafted it.')}${about('Bulk approve is off by design. Every message gets a human decision.')}
+  if(tab==='log') return heading('Outreach', 'Every decision on a brainOS Chat draft, with who made it and what changed.') + scopeBar() + tabsHtml + (logRows.length ? table('olog', logRows.map(([id,d])=>({id,d,c:CUST[DRAFTS.find(x=>x.id===id).custId]})), [{h:'Time',k:'t',v:r=>esc(r.d.at)},{h:'Decided by',k:'p',v:r=>esc(r.d.by)},{h:'Customer',k:'c',v:r=>esc(r.c.first+' '+r.c.last),ent:1},{h:'Action',k:'a',v:r=>r.d.status==='rejected'?badge('danger','Rejected'):r.d.body?badge('success','Edited and approved'):badge('success','Approved')},{h:'Reason or change',k:'r',v:r=>esc(r.d.status==='rejected'?(r.d.reason||''):r.d.body?'Message edited before approval':'Approved as drafted')}], {go:r=>'draft:'+r.id, label:'Decision log'}) : emptyState('No decisions yet','Approve, edit or reject a draft and it shows up here.','<button class="btn sm" data-tab="out|board">Open drafts</button>'));
+  return heading('Outreach', 'brainOS Chat drafts the message, checks consent and timing, and waits. Nothing is ever sent from this demo.') + scopeBar() + tabsHtml + `
+  ${about('Open a draft to read it, check consent and timing, then approve, edit or reject it. Hover a name for why brainOS Chat drafted it.')}${about('Bulk approve is off by design. Every message gets a human decision.')}
   ${board('out', [['ready','Ready','No drafts ready in this scope.'],['blocked','Blocked','Nothing blocked.'],['approved','Approved','Approve a draft and it lands here.'],['rejected','Rejected','Rejected drafts land here.']].map(([id,label,empty])=>({id,label,empty,items:byStatus(id)})),
     d=>{ const c=CUST[d.custId]; return bcard({go:'draft:'+d.id, t:esc(c.first+' '+c.last), tip:c.top.reason, v:money(c.value), r:esc(TRIG[c.top.k].label), m:`${esc(S[d.store].name)} · ${d.channel||'No allowed channel'}`}); }, {label:'Outreach drafts', per:8})}`;
 };
@@ -1467,7 +1467,7 @@ PAGES.draft = (id) => {
   <div class="panel c8"><div class="panel-head"><h2>${d.channel||'Message'} from ${esc(S[d.store].name)}</h2><span class="panel-sub">${esc(d.subject)}</span></div>
     <textarea class="input" id="draftBody" ${status!=='ready'?'disabled':''}>${esc(body)}</textarea>
     ${status==='ready'?`<div class="toolbar" style="margin-top:12px"><button class="btn primary" data-act="decide" data-id="${d.id}" data-v="approve">Approve</button><button class="btn" data-act="decide" data-id="${d.id}" data-v="edit">Edit and approve</button><input class="input" id="rejReason" placeholder="Reason to reject" style="min-width:180px"><button class="btn" data-act="decide" data-id="${d.id}" data-v="reject">Reject</button></div>`:
-    dec?`<div class="note">${dec.status==='approved'?'Queued for your team (demo).':'Rejected'+(dec.reason?': '+esc(dec.reason):'')+'.'} Decided by ${esc(dec.by)} at ${esc(dec.at)}. <a data-act="undo" data-id="${d.id}">Undo</a></div>`:`<div class="note">Blocked: no consented channel. BrainOS Chat suggests an advisor call instead.</div>`}
+    dec?`<div class="note">${dec.status==='approved'?'Queued for your team (demo).':'Rejected'+(dec.reason?': '+esc(dec.reason):'')+'.'} Decided by ${esc(dec.by)} at ${esc(dec.at)}. <a data-act="undo" data-id="${d.id}">Undo</a></div>`:`<div class="note">Blocked: no consented channel. brainOS Chat suggests an advisor call instead.</div>`}
   </div></div>`;
 };
 PAGES.unit = (stock) => {
@@ -1475,13 +1475,13 @@ PAGES.unit = (stock) => {
   const s=S[u.store]; const t=TRANSFERS.find(x=>x.unit===u); const sunk=holdDay(u)*u.days;
   const fastest = STORES.filter(x=>x.tier!=='X' && (u.seg!=='lux'||x.lux)).map(x=>({x,d:SEGDAYS[x.slug][u.seg]})).sort((a,b)=>a.d-b.d).slice(0,8);
   const dec = t && mem.transfers[t.id];
-  return heading(`${u.year} ${esc(u.model)}`, `Stock ${esc(u.stock)} · VIN ${esc(u.vin)} · <a data-go="store:${s.slug}">${esc(s.name)}</a>`, `<button class="btn" data-act="finnunit" data-stock="${u.stock}">${ic('spark',16)} BrainOS Chat about this car</button>`, 'Inventory record') + `
+  return heading(`${u.year} ${esc(u.model)}`, `Stock ${esc(u.stock)} · VIN ${esc(u.vin)} · <a data-go="store:${s.slug}">${esc(s.name)}</a>`, `<button class="btn" data-act="finnunit" data-stock="${u.stock}">${ic('spark',16)} brainOS Chat about this car</button>`, 'Inventory record') + `
   <div class="kpis">${kpi('Days in stock',num(u.days)+(u.days>90?' '+badge('danger','Over 90'):u.days>60?' '+badge('warning','Over 60'):''))}${kpi('Cost / price',money(u.cost),`Priced ${money(u.price)} · ${num(u.miles)} miles`)}${kpi('Holding cost per day',money(holdDay(u)),'Floorplan interest plus depreciation')}${kpi('Holding cost to date',money(sunk),'Since the unit arrived')}</div>
-  <div class="section grid"><div class="panel c6"><div class="panel-head"><h2>BrainOS Chat's recommendation</h2></div>
+  <div class="section grid"><div class="panel c6"><div class="panel-head"><h2>brainOS Chat's recommendation</h2></div>
     ${t?`<div class="flow" style="margin-bottom:12px"><span class="node">${esc(s.name)}</span>${ic('arrow',14)}<span class="node">${esc(S[t.to].name)}</span></div><div class="desc" style="margin:0 0 16px">${SEG_PLURAL[u.seg]} sell in about ${Math.round(t.tgtDays)} days at ${esc(S[t.to].name)} vs ${Math.round(t.curDays)} more days expected here. Net saving ${money(t.save)} after ${money(t.freight)} freight.</div>
       ${dec?`<div class="split">${badge(dec==='approved'?'success':'',dec==='approved'?'Move approved':'Kept here')}<a data-act="untr" data-id="${t.id}">Undo</a></div>`:`<div class="split"><button class="btn primary" data-act="tr" data-id="${t.id}" data-v="approved">Approve move</button><button class="btn" data-act="tr" data-id="${t.id}" data-v="rejected">Keep here</button></div>`}`
       :`<div class="desc" style="margin:0">${esc(s.name)} is already the best home for this ${SEG_LABEL[u.seg].toLowerCase()}. No transfer recommended.</div>`}</div>
-  <div class="panel c6"><div class="panel-head"><h2>Where ${segLow(u.seg)} sell fastest</h2><span class="panel-sub">Expected days to sell · dark bar is BrainOS Chat's pick, net of freight</span></div>${barList(fastest.map(f=>({label:f.x.name,v:f.d,text:Math.round(f.d)+' days',go:'store:'+f.x.slug,muted:f.x.slug!==(t&&t.to)})),{})}</div></div>`;
+  <div class="panel c6"><div class="panel-head"><h2>Where ${segLow(u.seg)} sell fastest</h2><span class="panel-sub">Expected days to sell · dark bar is brainOS Chat's pick, net of freight</span></div>${barList(fastest.map(f=>({label:f.x.name,v:f.d,text:Math.round(f.d)+' days',go:'store:'+f.x.slug,muted:f.x.slug!==(t&&t.to)})),{})}</div></div>`;
 };
 PAGES.oem = () => {
   const sc=scoped(); const near=sc.filter(s=>s.oem.next&&s.tier!=='X').sort((a,b)=>a.oem.gap-b.oem.gap);
@@ -1511,10 +1511,10 @@ PAGES.people = () => {
   <div class="section">${table('ppl', sc, [{h:'Store',k:'n',v:s=>esc(s.name),sv:s=>s.name,ent:1},{h:'Headcount',k:'h',v:s=>num(s.headcount),sv:s=>s.headcount,num:1},{h:'Sales turnover',k:'st',v:s=>pct(turn(s,'Sales'),0),sv:s=>turn(s,'Sales'),num:1},{h:'Tech turnover',k:'tt',v:s=>pct(turn(s,'Technicians'),0),sv:s=>turn(s,'Technicians'),num:1},{h:'Open reqs',k:'r',v:s=>num(s.openReqs),sv:s=>s.openReqs,num:1},{h:'Avg days open',k:'d',v:s=>s.openReqs?s.reqDays:'',sv:s=>s.reqDays,num:1},{h:'Certified techs',k:'c',v:s=>pct(s.certTechs,0),sv:s=>s.certTechs,num:1},{h:'Units per salesperson / mo',k:'u',v:s=>(s.units/12/Math.max(1,s.roles[0].hc)).toFixed(1),sv:s=>s.units/s.roles[0].hc,num:1}], {go:s=>'store:'+s.slug, def:{k:'st',d:-1}, label:'People by store'})}</div>`;
 };
 PAGES.systems = () => {
-  const r=rng('sys'); return heading('Connected systems', 'BrainOS Chat sits on top of the systems the group already runs. Nothing is replaced; everything is connected.') + `
+  const r=rng('sys'); return heading('Connected systems', 'brainOS Chat sits on top of the systems the group already runs. Nothing is replaced; everything is connected.') + `
   <div class="panel hero-sys"><div><div class="eyebrow">System of record</div><h2 style="font-size:22px">CDK DMS</h2>${about('In this demo, 15 of 15 stores are connected. Sales, service, parts, accounting and payroll modules sync nightly, with live lookups when an answer has to be exact.')}
     <div class="facts" style="margin-top:16px"><div class="fact"><div class="k">Stores</div><div class="v">15 of 15</div></div><div class="fact"><div class="k">Last full sync</div><div class="v">2:10 am</div></div><div class="fact"><div class="k">Records synced last night</div><div class="v">1,284,610</div></div></div></div>
-    <div class="flow" style="justify-content:center"><span class="node">15 DMS instances</span>${ic('arrow',14)}<span class="node">+22 apps</span>${ic('arrow',14)}<span class="node">One data model</span>${ic('arrow',14)}<span class="node"><b>BrainOS Chat</b></span></div></div>
+    <div class="flow" style="justify-content:center"><span class="node">15 DMS instances</span>${ic('arrow',14)}<span class="node">+22 apps</span>${ic('arrow',14)}<span class="node">One data model</span>${ic('arrow',14)}<span class="node"><b>brainOS Chat</b></span></div></div>
   <div class="section"><div class="panel-head"><h2>Connected apps</h2><span class="panel-sub">${num(SYSTEMS.length)} categories</span></div>${about('Vendor names are hidden in this demo.')}${about('Gaps show as gaps. A store without a connected feed shows a blank, never a zero.')}
     ${table('systems', SYSTEMS.map(sy=>({sy, m:Math.ceil(btw(r,2,40))})), [{h:'Category',k:'c',v:x=>esc(x.sy[0]),sv:x=>x.sy[0],ent:1},{h:'Covers',k:'d',v:x=>esc(x.sy[1])},{h:'Stores',k:'n',v:x=>x.sy[2]===15?dotw('success','15 of 15'):dotw('warning',`${x.sy[2]} of 15`),sv:x=>x.sy[2]},{h:'Gap',k:'g',v:x=>esc(x.sy[3]||''),sv:x=>x.sy[3]||''},{h:'Last sync',k:'m',v:x=>`${x.m} min ago`,sv:x=>x.m,num:1}], {label:'Connected apps'})}</div>`;
 };
@@ -1535,23 +1535,23 @@ function auditRows(){
   Object.entries(mem.pay).forEach(([id,at])=>live.push({t:Date.now()-2, at, u:who, role:role().label, a:'Queued pay correction', o:id, src:'This browser'}));
   const SEATS={'Owner / President':'Pat M.','CFO':'Dana K.','CIO':'Morgan H.','Regional VP, Nevada':'Casey B.','Group Used Car Director':'Riley T.'};
   const cities=[...new Set(STORES.map(s=>`${s.city}, ${s.state}`))];
-  const r=rng('audit'); const people=[['CFO','Viewed store P&L'],['Regional VP, Nevada','Exported aging report'],['Group Used Car Director','Approved vehicle transfer'],['GM','Viewed customer record'],['BrainOS Chat (AI)','Read store metrics via get_store'],['BrainOS Chat (AI)','Ran analysis: aged inventory'],['F&I manager','Viewed credit comeback status'],['Controller','Closed October schedule'],['BrainOS Chat (AI)','Drafted outreach message (not sent)'],['CIO','Reviewed access for 4 users'],['Owner / President','Asked BrainOS Chat: stores to visit'],['Service director','Viewed declined-work list']];
+  const r=rng('audit'); const people=[['CFO','Viewed store P&L'],['Regional VP, Nevada','Exported aging report'],['Group Used Car Director','Approved vehicle transfer'],['GM','Viewed customer record'],['brainOS Chat (AI)','Read store metrics via get_store'],['brainOS Chat (AI)','Ran analysis: aged inventory'],['F&I manager','Viewed credit comeback status'],['Controller','Closed October schedule'],['brainOS Chat (AI)','Drafted outreach message (not sent)'],['CIO','Reviewed access for 4 users'],['Owner / President','Asked brainOS Chat: stores to visit'],['Service director','Viewed declined-work list']];
   const sample = Array.from({length:22},(_,i)=>{ const p=pick(r,people); const mins=8+i*37+Math.floor(r()*30); const d=new Date(TODAY); d.setMinutes(d.getMinutes()-mins);
-    return {t:d.getTime(), at:d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}), u:p[0]==='BrainOS Chat (AI)'?'BrainOS Chat':(n=>SEATS[p[0]]||n)(pick(r,FIRST)+' '+pick(r,LAST)[0]+'.'), role:p[0], a:p[1], o:p[1].includes('transfer')?'T-'+pick(r,UNITS).stock:p[1].includes('customer')||p[1].includes('credit')?pick(r,CUSTOMERS).id:pick(r,STORES).name, src:p[0]==='BrainOS Chat (AI)'?'Tool call, scoped to the asking role':pick(r,cities)}; });
+    return {t:d.getTime(), at:d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}), u:p[0]==='brainOS Chat (AI)'?'brainOS Chat':(n=>SEATS[p[0]]||n)(pick(r,FIRST)+' '+pick(r,LAST)[0]+'.'), role:p[0], a:p[1], o:p[1].includes('transfer')?'T-'+pick(r,UNITS).stock:p[1].includes('customer')||p[1].includes('credit')?pick(r,CUSTOMERS).id:pick(r,STORES).name, src:p[0]==='brainOS Chat (AI)'?'Tool call, scoped to the asking role':pick(r,cities)}; });
   return dealerAudit().concat(live,sample);
 }
 PAGES.security = () => {
   const rk = Object.keys(ROLES); const cell = v => v ? `<span class="badge ${v==='Manage'?'info':v==='Status only'||v==='Own deals'||v==='Own store'||v.endsWith('only')?'':'success'}">${esc(v)}</span>` : '<span class="muted small">No access</span>';
   const audit = auditRows();
-  return heading('Security & data', 'Who can see what, how BrainOS Chat touches your data, and a log of every action. Illustrative configuration for the demo; the real controls are set with your IT team.') + `
-  <div class="kpis">${kpi('CDK access','Read-only','DMS data is never written back')}${kpi('Roles',num(rk.length),'Scope applied on every screen and every BrainOS Chat answer')}${kpi('Actions logged, last 24h',num(audit.length+1840),'People and BrainOS Chat, nothing deleted')}${kpi('Sign-in','SSO + MFA','Your identity provider; access reviewed quarterly')}</div>
+  return heading('Security & data', 'Who can see what, how brainOS Chat touches your data, and a log of every action. Illustrative configuration for the demo; the real controls are set with your IT team.') + `
+  <div class="kpis">${kpi('CDK access','Read-only','DMS data is never written back')}${kpi('Roles',num(rk.length),'Scope applied on every screen and every brainOS Chat answer')}${kpi('Actions logged, last 24h',num(audit.length+1840),'People and brainOS Chat, nothing deleted')}${kpi('Sign-in','SSO + MFA','Your identity provider; access reviewed quarterly')}</div>
   <div class="section"><div class="panel-head"><h2>Who sees what</h2><span class="panel-sub">Every role, every data area</span></div>
     ${table('access', rk, [{h:'Role',k:'r',v:k=>esc(ROLES[k].label)+(k===st.role?' <span class="muted small">(you)</span>':''),ent:1}].concat(ACCESS_AREAS.map(a=>({h:a[0],k:a[1],v:k=>cell(accessFor(k,a[1]))}))), {label:'Access by role'})}</div>
   <div class="section grid">
-    <div class="panel c6"><div class="panel-head"><h2>How BrainOS Chat connects</h2></div>
-      ${[['CDK DMS at 15 stores','Read-only access, set up with your IT team. BrainOS Chat never posts deals, repair orders or accounting entries.'],['22 connected apps','Read scopes only (OAuth or API keys held in a secrets vault). A feed that is down shows as a gap, never a zero.'],['Credit bureau','Prescreen only, and only for customers who opted in at the credit application. No hard pulls.'],['Anything that changes the world','Messages, transfers and pay fixes are drafted, then wait for a person to approve. Nothing sends from this demo.']].map(x=>`<div class="list-row" style="cursor:default"><span class="wchip">${ic('check',14)}</span><div><div class="lr-title">${x[0]}</div><div class="lr-sub">${x[1]}</div></div></div>`).join('')}</div>
+    <div class="panel c6"><div class="panel-head"><h2>How brainOS Chat connects</h2></div>
+      ${[['CDK DMS at 15 stores','Read-only access, set up with your IT team. brainOS Chat never posts deals, repair orders or accounting entries.'],['22 connected apps','Read scopes only (OAuth or API keys held in a secrets vault). A feed that is down shows as a gap, never a zero.'],['Credit bureau','Prescreen only, and only for customers who opted in at the credit application. No hard pulls.'],['Anything that changes the world','Messages, transfers and pay fixes are drafted, then wait for a person to approve. Nothing sends from this demo.']].map(x=>`<div class="list-row" style="cursor:default"><span class="wchip">${ic('check',14)}</span><div><div class="lr-title">${x[0]}</div><div class="lr-sub">${x[1]}</div></div></div>`).join('')}</div>
     <div class="panel c6"><div class="panel-head"><h2>AI guardrails</h2></div>
-      ${[['Fixed, logged tools','BrainOS Chat reads data through 8 named tools, each logged with who asked and what came back.'],['Same scope as the person asking','A GM asking BrainOS Chat sees one store. A salesperson sees their own deals. BrainOS Chat cannot widen it.'],['Every number checked','Answers cite their source. If a number is not in the data, BrainOS Chat says so or falls back to built-in answers.'],['Your data stays yours','Not used to train any model. Prompts and answers are retained per your policy.']].map(x=>`<div class="list-row" style="cursor:default"><span class="wchip">${ic('shield',14)}</span><div><div class="lr-title">${x[0]}</div><div class="lr-sub">${x[1]}</div></div></div>`).join('')}</div>
+      ${[['Fixed, logged tools','brainOS Chat reads data through 8 named tools, each logged with who asked and what came back.'],['Same scope as the person asking','A GM asking brainOS Chat sees one store. A salesperson sees their own deals. brainOS Chat cannot widen it.'],['Every number checked','Answers cite their source. If a number is not in the data, brainOS Chat says so or falls back to built-in answers.'],['Your data stays yours','Not used to train any model. Prompts and answers are retained per your policy.']].map(x=>`<div class="list-row" style="cursor:default"><span class="wchip">${ic('shield',14)}</span><div><div class="lr-title">${x[0]}</div><div class="lr-sub">${x[1]}</div></div></div>`).join('')}</div>
   </div>
   <div class="section panel"><div class="panel-head"><h2>Data handling</h2><span class="panel-sub">Proposed controls, mapped to the FTC Safeguards Rule with your team</span></div>
     <div class="facts">${[['Encryption','In transit (TLS 1.2+) and at rest (AES-256)'],['Where it lives','US-only cloud region'],['Customer data','Kept as long as your retention policy says; deleted on request'],['Credit data','Score and tier only, refreshed monthly with consent'],['Audit log','Kept 1 year, exportable to your SIEM'],['Access reviews','Quarterly, with removals logged']].map(x=>`<div class="fact"><div class="k">${x[0]}</div><div class="v" style="font-size:15px">${x[1]}</div></div>`).join('')}</div></div>
@@ -1560,7 +1560,7 @@ PAGES.security = () => {
 };
 /* ============ AI visibility (AEO), Phase II preview ============ */
 const ENGINES = [['chatgpt','ChatGPT',.46],['aio','Google AI Overviews',.58],['gemini','Gemini',.5],['perplexity','Perplexity',.4],['claude','Claude',.36]];
-const AEO_SOURCES = [['Google reviews and Business Profile',28,'Ask happy service customers for reviews that mention the specific thing they bought'],['DealerRater',16,'Claim the profile and answer every review in the last 90 days'],['Cars.com',14,'Make sure live inventory and store hours sync from BrainOS Chat'],['Edmunds',10,'Keep dealer reviews and pricing current'],['Reddit',9,'Have a real person answer local threads, clearly as the dealer'],['OEM dealer locator',8,'Correct the store listing with the OEM'],['Store website',7,'Add structured data and answer the question on the page'],['YouTube',5,'Short walkaround videos of popular in-stock models'],['Yelp',3,'Claim and correct the listing']];
+const AEO_SOURCES = [['Google reviews and Business Profile',28,'Ask happy service customers for reviews that mention the specific thing they bought'],['DealerRater',16,'Claim the profile and answer every review in the last 90 days'],['Cars.com',14,'Make sure live inventory and store hours sync from brainOS Chat'],['Edmunds',10,'Keep dealer reviews and pricing current'],['Reddit',9,'Have a real person answer local threads, clearly as the dealer'],['OEM dealer locator',8,'Correct the store listing with the OEM'],['Store website',7,'Add structured data and answer the question on the page'],['YouTube',5,'Short walkaround videos of popular in-stock models'],['Yelp',3,'Claim and correct the listing']];
 const AEO = (()=>{
   const out = { qs:[], facts:[], fixes:[] }; const cityDone = new Set();
   const sf = s => { const r=rng('aeo-store:'+s.slug); return .45 + r()*1.0 + (s.slug===STORY.thin ? -.3 : 0); };
@@ -1590,7 +1590,7 @@ const AEO = (()=>{
     if(r()<.55){ const e=ENGINES[Math.floor(r()*ENGINES.length)];
       const f = pick(r, [
         ['Service closes at 5 pm on Saturdays','Open until 6 pm on Saturdays','Store hours in structured data and the Business Profile'],
-        [`Sells ${s.brand} only, no used vehicles`,`${s.brand} plus ${num(s.usedUnits)} used vehicles a year`,'Used inventory page with live counts from BrainOS Chat'],
+        [`Sells ${s.brand} only, no used vehicles`,`${s.brand} plus ${num(s.usedUnits)} used vehicles a year`,'Used inventory page with live counts from brainOS Chat'],
         ['No certified pre-owned program','OEM-certified pre-owned with an active program','CPO page with the certification details'],
         ['Phone number from the previous owner','Current main line','Business Profile and OEM dealer locator'],
         ['Does not offer express service','Express service lane, no appointment','Service page and Business Profile attributes']]);
@@ -1600,10 +1600,10 @@ const AEO = (()=>{
   const byStore = STORES.map(s=>{ const q=out.qs.filter(x=>x.home===s.slug); return { s, sov: sum(q,x=>x.hits)/(q.length*ENGINES.length), q }; }).sort((a,b)=>a.sov-b.sov);
   byStore.slice(0,14).forEach(({s,sov,q},i)=>{ const r=rng('aeo-fix:'+s.slug);
     const t = pick(r, [
-      ['Answer "certified pre-owned" with a live CPO page', `Publish a page for ${s.name} listing today's certified pre-owned units, fed from BrainOS Chat, with the certification terms`, 'cpo'],
+      ['Answer "certified pre-owned" with a live CPO page', `Publish a page for ${s.name} listing today's certified pre-owned units, fed from brainOS Chat, with the certification terms`, 'cpo'],
       ['Put Saturday service hours where AI reads them', `Add service hours and Saturday availability to the store page's structured data and the Business Profile`, 'svc'],
-      ['Monthly lease specials page that stays current', `Publish this month's lease specials from the OEM program data BrainOS Chat already holds, refreshed automatically`, 'lease'],
-      ['Review request after every service visit', `Ask satisfied service customers for a review that names what they came in for; BrainOS Chat drafts, the manager approves`, 'best']]);
+      ['Monthly lease specials page that stays current', `Publish this month's lease specials from the OEM program data brainOS Chat already holds, refreshed automatically`, 'lease'],
+      ['Review request after every service visit', `Ask satisfied service customers for a review that names what they came in for; brainOS Chat drafts, the manager approves`, 'best']]);
     out.fixes.push({ id:'x:'+s.slug, store:s.slug, title:t[0], body:t[1], q:q.filter(x=>x.id.endsWith(':'+t[2])).concat(q.filter(x=>x.hits<3)).filter((v,j,a)=>a.indexOf(v)===j).length, lift:Math.round(4+r()*9), sov }); });
   out.fixes.push({ id:'x:llms', store:null, title:'Publish an AI-readable summary of the group', body:`One validated /llms.txt for the group site listing every store, brand, address and phone, with no claim that lacks a number behind it`, q:Math.round(out.qs.length*.2), lift:3, sov:0 });
   return out;
@@ -1650,7 +1650,7 @@ PAGES.aeo = () => {
   </div>
   <div class="section"><div class="panel-head"><h2>What the AI gets wrong</h2><span class="panel-sub">Sample findings</span></div>${about('What the AI gets wrong lists sample findings. They are not checked against your stores.')}
     ${sc.facts.length?table('aeofacts', sc.facts, [{h:'Store',k:'s',v:f=>esc(S[f.store].name),sv:f=>S[f.store].name,ent:1},{h:'Engine',k:'e',v:f=>esc(f.engine),sv:f=>f.engine},{h:'AI says',k:'w',v:f=>`<s>${esc(f.says)}</s>`},{h:'Actually',k:'t',v:f=>esc(f.truth)},{h:'Fix',k:'f',v:f=>esc(f.fix)}], {per:6, label:'What the AI gets wrong', go:f=>'store:'+f.store}):emptyState('No wrong facts','Every engine has this scope right.','')}</div>
-  <div class="section"><div class="panel-head"><h2>Fix queue</h2></div>${about('BrainOS Chat drafts each fix, a person approves it, and your web team publishes it. Hover a fix for what it changes.')}${about(`Phase II preview. Every answer, score and fix here is synthetic. In Phase II, BrainOS Chat asks the real engines nightly, records what they say and cite, and checks every claim against ${esc(ORG().short)}'s own data. Nothing is published without approval.`)}
+  <div class="section"><div class="panel-head"><h2>Fix queue</h2></div>${about('brainOS Chat drafts each fix, a person approves it, and your web team publishes it. Hover a fix for what it changes.')}${about(`Phase II preview. Every answer, score and fix here is synthetic. In Phase II, brainOS Chat asks the real engines nightly, records what they say and cite, and checks every claim against ${esc(ORG().short)}'s own data. Nothing is published without approval.`)}
     ${board('aeofix', [{id:'open', label:'To approve', items:fixes.filter(f=>!mem.aeo[f.id]), empty:'Every fix is approved.'},{id:'done', label:'Approved', items:fixes.filter(f=>mem.aeo[f.id]), empty:'Approve a fix and it lands here.'}],
       (f,col)=>bcard({t:esc(f.title), tip:f.body, v:`+${f.lift} pts`, r:f.store?`${esc(S[f.store].name)} · ${pct(f.sov,0)} visible`:'Group website', m:`Affects ${num(f.q)} questions`,
         a: col==='open' ? `<button class="btn primary sm" data-act="aeofix" data-id="${f.id}" data-v="1">Approve</button>` : `<button class="btn quiet sm" data-act="aeofix" data-id="${f.id}" data-v="">Undo</button>`}), {label:'Fix queue'})}</div>`;
@@ -1661,7 +1661,7 @@ function aeoCards(qid, animate){
     const list = a.names.map((n,i)=>`<li class="${n===a.us?'us':''}">${n===a.us?`<mark>${esc(n)}</mark>`:esc(n)}</li>`).join('');
     return `<div class="aeo-card ${ok?'hit':'miss'}" data-eng="${k}"><div class="aeo-eng"><span class="aeo-dot"></span>${esc(l)}<span class="aeo-verdict">${ok?badge('success','Named #'+(a.names.indexOf(a.us)+1)):badge('danger','Not named')}</span></div>
       <div class="aeo-body"><div class="small">${esc(a.intro)}</div><ol>${list}</ol><div class="aeo-src">${q.ans[k].sources.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>`; }).join('') +
-    `<div class="aeo-sum">${badge(q.hits>=3?'success':q.hits?'warning':'danger', `Named by ${q.hits} of ${ENGINES.length}`)} <span class="small muted">${q.hits===ENGINES.length?`Every engine recommends ${ORG().short} for this question.`:q.hits?'BrainOS Chat found why the others skip us: see the fix queue below.':`No engine names a ${ORG().short} store. This is a ready-made Phase II target.`}</span></div>`;
+    `<div class="aeo-sum">${badge(q.hits>=3?'success':q.hits?'warning':'danger', `Named by ${q.hits} of ${ENGINES.length}`)} <span class="small muted">${q.hits===ENGINES.length?`Every engine recommends ${ORG().short} for this question.`:q.hits?'brainOS Chat found why the others skip us: see the fix queue below.':`No engine names a ${ORG().short} store. This is a ready-made Phase II target.`}</span></div>`;
 }
 function aeoRun(){
   const sel=document.getElementById('aeoQ'); if(!sel) return; ui.aeoQ=sel.value;
@@ -1686,10 +1686,10 @@ PAGES.settings = () => { const theme = LS.get('suncrest-demo:theme','dark');
     </div>
   <div class="panel c6"><h2>Reset demo</h2><div class="desc" style="margin:0 0 16px">Clears your approvals, transfers and pay corrections and restores every draft to its starting state.</div><button class="btn" data-act="askreset">Reset demo</button>
     <h2 style="margin-top:32px">About this demo</h2><div class="desc">All data is synthetic and generated in your browser: 15 stores, ${num(UNITS.length)} used units, ${num(CUSTOMERS.length)} customers, ${num(DRAFTS.length)} outreach drafts. Nothing is sent to anyone.</div>
-    <details class="help"><summary>How BrainOS Chat works</summary><div>BrainOS Chat uses built-in answers based on the fictional records in this browser. Your questions stay on this device.</div></details></div>
+    <details class="help"><summary>How brainOS Chat works</summary><div>brainOS Chat uses built-in answers based on the fictional records in this browser. Your questions stay on this device.</div></details></div>
   </div>`; };
 
-/* ============ BrainOS Chat ============ */
+/* ============ brainOS Chat ============ */
 const QUESTIONS = [
   'Which three stores should I visit next week and why?',
   'What is aged used inventory costing us?',
@@ -1735,10 +1735,10 @@ function answer(i){
   if(i===12){ const a=aeoScope(); const qs=a.qs; const miss=qs.filter(q=>q.hits===0).sort((x,y)=>y.w-x.w); const eng=ENGINES.map(([k,l])=>({l,v:sovEngine(qs,k)})).sort((x,y)=>x.v-y.v);
     const low=scoped().map(s=>({s,v:sovOf(qs.filter(q=>q.home===s.slug))})).sort((x,y)=>x.v-y.v);
     html = `<p>AI assistants name a ${esc(ORG().short)} store in <b>${pct(sovOf(qs),0)}</b> of answers to ${num(qs.length)} shopper questions in ${esc(scopePhrase())} ${c('AI visibility','aeo')}. We're weakest on <b>${esc(eng[0].l)}</b> (${pct(eng[0].v,0)}) and strongest on ${esc(eng[eng.length-1].l)} (${pct(eng[eng.length-1].v,0)}).</p>${miss.length?`<p>${num(miss.length)} questions name only rivals. The highest-intent ones:</p><ul>${miss.slice(0,4).map(q=>`<li>"${esc(q.text)}": rivals named, mostly from ${esc(q.ans.aio.sources[0])}</li>`).join('')}</ul>`:''}${low.length>1?`<p>Least visible stores: ${low.slice(0,3).map(x=>`<b>${esc(x.s.name)}</b> (${pct(x.v,0)})`).join(', ')}. The fix queue has drafts for each ${c('Fix queue','aeo')}.</p>`:''}<p class="small muted">Phase II preview on synthetic answers. In Phase II I ask the real engines nightly.</p>`; }
-  if(i===13){ html=`<p>Access follows the role. A GM sees one store, a salesperson sees only their own deals, and most roles see credit as status only ${c('Who sees what','security')}.</p><p>BrainOS Chat reads data through 8 named tools with the same scope as the person asking, and every action is logged ${c('Audit log','security')}. CDK access is read-only: BrainOS Chat never posts deals, repair orders or accounting entries.</p><p class="small muted">The controls in this demo are illustrative. The real ones are set with your IT team.</p>`; }
-  return html ? {html, cites, tools: i===13?['Security & data settings']: i===12?['AI engine monitor (preview)','Store facts in BrainOS Chat']: i===11?['Credit prescreen, consented','Customer identity graph']:undefined} : null;
+  if(i===13){ html=`<p>Access follows the role. A GM sees one store, a salesperson sees only their own deals, and most roles see credit as status only ${c('Who sees what','security')}.</p><p>brainOS Chat reads data through 8 named tools with the same scope as the person asking, and every action is logged ${c('Audit log','security')}. CDK access is read-only: brainOS Chat never posts deals, repair orders or accounting entries.</p><p class="small muted">The controls in this demo are illustrative. The real ones are set with your IT team.</p>`; }
+  return html ? {html, cites, tools: i===13?['Security & data settings']: i===12?['AI engine monitor (preview)','Store facts in brainOS Chat']: i===11?['Credit prescreen, consented','Customer identity graph']:undefined} : null;
 }
-/* ---------- BrainOS Chat language layer: entities, intents, follow-ups ---------- */
+/* ---------- brainOS Chat language layer: entities, intents, follow-ups ---------- */
 const METRICS = {
   revenue:{l:'revenue', f:s=>s.revenue, fmt:big, keys:['revenue','sales dollars','top line','biggest','largest']},
   net:{l:'net margin', f:s=>s.netPct, fmt:v=>pct(v), keys:['net','profit','margin','bottom line','profitable','making money']},
@@ -1812,7 +1812,7 @@ function storeAnswer(s){
 }
 function metricAnswer(s, mk){
   const {list,c}=cites(); const m=METRICS[mk]; const v=m.f(s); const pool=STORES; const avg=groupAvg(mk,pool); const r=rankOf(s,mk,pool);
-  if(v==null) return {html:`<p>${esc(s.name)} has no data for ${m.l}: that feed isn't connected yet ${c('Connected Systems','systems')}. BrainOS Chat shows a gap as a blank, never a zero.</p>`, cites:list, tools:['Connected systems status']};
+  if(v==null) return {html:`<p>${esc(s.name)} has no data for ${m.l}: that feed isn't connected yet ${c('Connected Systems','systems')}. brainOS Chat shows a gap as a blank, never a zero.</p>`, cites:list, tools:['Connected systems status']};
   const better = m.low ? v<=avg : v>=avg;
   return {html:`<p>${esc(s.name)}: <b>${m.fmt(v)}</b> ${m.l} ${c(s.name,'store:'+s.slug)}. Group average is ${m.fmt(avg)}, so it ranks <b>#${r.rank} of ${r.of}</b>, ${better?'better than':'worse than'} average.</p>${!better?`<p>${storeIssues(s).slice(0,2).map(x=>x[0].toUpperCase()+x.slice(1)).join('. ')}${storeIssues(s).length?'.':''}</p>`:''}`, cites:list, tools:['CDK DMS']};
 }
@@ -1833,11 +1833,11 @@ function compareAnswer(items, mk){
 function stateVal(k, mk){ const ss=STORES.filter(s=>s.state===k); const a=agg(ss); const m={revenue:a.revenue, net:a.netPct, units:a.units, absorption:a.absorption, fi:a.fiPRU, aged:a.aged90/a.inv, gross:a.gross, vsc:a.vsc, usedgross:a.frontUsed, newgross:a.frontNew}; if(mk in m) return m[mk]; const g=groupAvg(mk,ss); return g; }
 function customerAnswer(cu){
   const {list,c}=cites(); const d=cu.draft;
-  return {html:`<p><b>${esc(cu.first+' '+cu.last)}</b>, home store ${esc(S[cu.home].name)}, lives in ${esc(cu.city)}, ${cu.state} ${c(cu.first+' '+cu.last,'customer:'+cu.id)}. Lifetime gross ${money(cu.lifetime)}, defection score ${cu.defection}.</p>${cu.triggers.length?`<ul>${cu.triggers.map(t=>`<li>${TRIG[t.k].label}: ${esc(t.reason)}</li>`).join('')}</ul>`:'<p>No open triggers.</p>'}${d?`<p>BrainOS Chat drafted a ${d.channel||'message'} from ${esc(S[d.store].name)}; status ${draftStatus(d)} ${c('Draft','draft:'+d.id)}.</p>`:''}`, cites:list, tools:['Customer identity graph','CDK service history','Consent registry']};
+  return {html:`<p><b>${esc(cu.first+' '+cu.last)}</b>, home store ${esc(S[cu.home].name)}, lives in ${esc(cu.city)}, ${cu.state} ${c(cu.first+' '+cu.last,'customer:'+cu.id)}. Lifetime gross ${money(cu.lifetime)}, defection score ${cu.defection}.</p>${cu.triggers.length?`<ul>${cu.triggers.map(t=>`<li>${TRIG[t.k].label}: ${esc(t.reason)}</li>`).join('')}</ul>`:'<p>No open triggers.</p>'}${d?`<p>brainOS Chat drafted a ${d.channel||'message'} from ${esc(S[d.store].name)}; status ${draftStatus(d)} ${c('Draft','draft:'+d.id)}.</p>`:''}`, cites:list, tools:['Customer identity graph','CDK service history','Consent registry']};
 }
 function unitAnswer(u){
   const {list,c}=cites(); const t=TRANSFERS.find(x=>x.unit===u);
-  return {html:`<p>${esc(u.stock)} is a ${u.year} ${esc(u.model)} at ${esc(S[u.store].name)}, ${num(u.days)} days in stock, cost ${money(u.cost)}, priced ${money(u.price)} ${c(S[u.store].name,'store:'+u.store)}. Holding cost is about ${money(holdDay(u))} a day.</p>${t?`<p>BrainOS Chat recommends moving it to <b>${esc(S[t.to].name)}</b>, where ${segLow(u.seg)} sell in about ${Math.round(t.tgtDays)} days. Net saving ${money(t.save)} after ${money(t.freight)} freight ${c('Transfer queue','inventory')}.</p>`:'<p>No transfer recommended; this store is the best home for it.</p>'}`, cites:list, tools:['Inventory pricing','Floorplan lender']};
+  return {html:`<p>${esc(u.stock)} is a ${u.year} ${esc(u.model)} at ${esc(S[u.store].name)}, ${num(u.days)} days in stock, cost ${money(u.cost)}, priced ${money(u.price)} ${c(S[u.store].name,'store:'+u.store)}. Holding cost is about ${money(holdDay(u))} a day.</p>${t?`<p>brainOS Chat recommends moving it to <b>${esc(S[t.to].name)}</b>, where ${segLow(u.seg)} sell in about ${Math.round(t.tgtDays)} days. Net saving ${money(t.save)} after ${money(t.freight)} freight ${c('Transfer queue','inventory')}.</p>`:'<p>No transfer recommended; this store is the best home for it.</p>'}`, cites:list, tools:['Inventory pricing','Floorplan lender']};
 }
 function helpAnswer(){ return {html:`<p>Ask me about any store, state, customer, stock number or payout. For example:</p><ul><li>How is ${esc(STORES[0].name)} doing?</li><li>Compare Nevada and Arizona</li><li>Which stores have the worst absorption?</li><li>What's the F&I PRU at ${esc(SN('fiLow'))}?</li><li>Tell me about Marcus Bell</li></ul>`, cites:[], tools:[]}; }
 function think(q){
@@ -1876,7 +1876,7 @@ function think(q){
 }
 let finnLog=[];
 function renderFinn(){
-  const html = `<div class="small muted" style="margin-bottom:12px">Scope: ${esc(scopeLabel())}. BrainOS Chat answers from the demo data and cites every number.</div>` +
+  const html = `<div class="small muted" style="margin-bottom:12px">Scope: ${esc(scopeLabel())}. brainOS Chat answers from the demo data and cites every number.</div>` +
     finnLog.map(m=> m.q ? `<div class="q">${esc(m.q)}</div>` : m.thinking ? `<div class="a small muted">${m.thinking}<div class="shimmer"></div></div>` : `<div class="a">${m.tools&&m.tools.length?`<div class="small muted" style="margin-bottom:6px">${ic('check',12)} Checked: ${m.tools.map(esc).join(' · ')}</div>`:''}${m.shown}${m.done&&m.cites&&m.cites.length?`<div class="cites">${m.cites.map((x,i)=>`<div><span class="muted">[${i+1}]</span> <a data-go="${x.go}">${esc(x.label)}</a></div>`).join('')}</div>`:''}${m.done&&m.live?`<span class="badge info" style="margin-top:8px">Live answer · Claude</span>`:''}</div>`).join('') +
     `<div style="margin-top:16px"><div class="small muted" style="margin-bottom:8px">Try asking</div><div class="chips">${QUESTIONS.map((q,i)=>`<button class="chip" data-act="finnq" data-q="${i}">${esc(q)}</button>`).join('')}</div></div>`;
   ['finnBody','brainBody'].forEach(id=>{ const b=document.getElementById(id); if(b){ b.innerHTML=html; b.scrollTop=b.scrollHeight; } });
@@ -1884,7 +1884,7 @@ function renderFinn(){
 /* ---------- Live Brain: Claude via /api/brain, tools run here against the page's data ---------- */
 const BRAIN = { endpoint: null, state: 'off', history: [] };
 const TOPICS = { ai_visibility:12, credit_comeback:11, stores_to_visit:0, aged_inventory:1, pay_leak:2, thin_used_gross:3, customers_at_risk:4, lease_equity:5, lead_response:6, absorption:7, oem_stair_steps:8, turnover:9, month_end_close:10 };
-const TOOL_LABEL = { get_overview:'Group metric layer', get_store:'CDK sales and service', get_store_metric:'Group metric layer', rank_stores:'Group metric layer', compare:'Group metric layer', run_analysis:'BrainOS Chat analyses', get_customer:'Customer identity graph', get_vehicle:'Inventory pricing' };
+const TOOL_LABEL = { get_overview:'Group metric layer', get_store:'CDK sales and service', get_store_metric:'Group metric layer', rank_stores:'Group metric layer', compare:'Group metric layer', run_analysis:'brainOS Chat analyses', get_customer:'Customer identity graph', get_vehicle:'Inventory pricing' };
 function toText(html){
   return html.replace(/<li>/g,'\n- ').replace(/<\/(p|div|ul|ol|tr)>/g,'\n').replace(/<td[^>]*>/g,' | ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
 }
@@ -1981,7 +1981,7 @@ const DEMO_NOTES = () => [
   ['Nothing leaves the demo', 'Messages, vehicle transfers, pay corrections and website fixes are drafted and approved here. None are sent, dispatched or published.'],
   ['Saved in this browser', 'Your approvals and settings stay in this browser only. Reset demo in Settings clears them.']
 ];
-// BrainOS Chat's observations that used to sit as notes under charts. Each links to its page.
+// brainOS Chat's observations that used to sit as notes under charts. Each links to its page.
 function insights(){
   const sc=scoped(); const a=agg(sc); const tabs=role().tabs; const out=[];
   if(tabs.includes('financials')) out.push({id:'ad-cost', go:'financials', t:'Ad cost per retail sale', b:`Averages ${money(a.exp*EXP_MIX.find(x=>x[0]==='Advertising')[1]/a.units)} in ${esc(scopePhrase())}.`});
@@ -1998,7 +1998,7 @@ function renderNotes(){
   const pageNotes=[ui.pageAbout,...ui.pageNotes].filter(Boolean); const ins=insights(); const seen=seenNotes(); const label=(TABS[st.route]||{}).label;
   document.getElementById('notesBody').innerHTML =
     (pageNotes.length&&label?`<section class="ntf-sec" aria-label="About this page"><h3>About ${esc(label)}</h3>${pageNotes.map(x=>ntf('info',x)).join('')}</section>`:'') +
-    (ins.length?`<section class="ntf-sec" aria-label="BrainOS Chat noticed"><h3>BrainOS Chat noticed</h3>${ins.map(x=>ntf('spark',x.b,{t:esc(x.t),go:x.go,unread:!seen.has(x.id)})).join('')}</section>`:'') +
+    (ins.length?`<section class="ntf-sec" aria-label="brainOS Chat noticed"><h3>brainOS Chat noticed</h3>${ins.map(x=>ntf('spark',x.b,{t:esc(x.t),go:x.go,unread:!seen.has(x.id)})).join('')}</section>`:'') +
     `<section class="ntf-sec" aria-label="About this demo"><h3>About this demo</h3>${DEMO_NOTES().map(([t,b])=>ntf('info',esc(b),{t:esc(t)})).join('')}<button class="btn sm" data-act="tour" style="margin-top:12px">${ic('spark',14)} Take the 2-minute tour</button></section>`;
 }
 function openNotes(){ closeFinn(); renderNotes(); document.getElementById('notes').classList.add('open'); document.getElementById('notesBg').style.display='block';
@@ -2043,14 +2043,14 @@ function renderCmdk(q){
 
 /* ============ guided tour ============ */
 const TOUR = [
-  {go:'home', sel:'.brief', t:'Every morning, one briefing', b:`Overnight, BrainOS Chat reads CDK and 22 other systems across all 15 stores and writes each person a briefing. This is the owner's.`},
+  {go:'home', sel:'.brief', t:'Every morning, one briefing', b:`Overnight, brainOS Chat reads CDK and 22 other systems across all 15 stores and writes each person a briefing. This is the owner's.`},
   {go:'command', sel:'.hlist', t:'Every store on one screen', b:'Five states, 15 stores, one health dot each. Click a state to filter everything to it, then a store for its department P&L.'},
-  {go:'inventory', sel:'.board', t:'The whole group is one lot', b:`BrainOS Chat matches each aged used car to the store that sells that model fastest, net of freight. Try "Approve".`},
-  {go:'pay', sel:'.tablewrap', t:'Every payout checked before payroll', b:'Chargebacks not clawed back, minis paid twice, wrong tiers. BrainOS Chat recalculates every commission line from the pay plan.'},
-  {go:'customer:C-10001', sel:'.facts', t:'One customer, every store', b:`Marcus leased in {CITY}, moved, and started servicing elsewhere. No single store's system can see that. BrainOS Chat can, and drafts the right message from the closest store.`},
-  {go:'command', finn:'How is Texas doing?', t:'Ask anything', b:'BrainOS Chat about any store, state, customer or metric. Every number links to its source.'},
-  {go:'home', role:'gm', sel:'#acctBtn', t:'Everyone sees their own BrainOS Chat', b:'Your profile at the bottom left switches views. A GM sees one store; a salesperson sees only their own pay. Same brain, the right slice for each person.'},
-  {go:'home', role:'owner', t:'That was BrainOS Chat', b:`Built by Endurance Labs on top of the systems a dealer group already runs. Keep exploring, or talk to us about your group.`, last:true}
+  {go:'inventory', sel:'.board', t:'The whole group is one lot', b:`brainOS Chat matches each aged used car to the store that sells that model fastest, net of freight. Try "Approve".`},
+  {go:'pay', sel:'.tablewrap', t:'Every payout checked before payroll', b:'Chargebacks not clawed back, minis paid twice, wrong tiers. brainOS Chat recalculates every commission line from the pay plan.'},
+  {go:'customer:C-10001', sel:'.facts', t:'One customer, every store', b:`Marcus leased in {CITY}, moved, and started servicing elsewhere. No single store's system can see that. brainOS Chat can, and drafts the right message from the closest store.`},
+  {go:'command', finn:'How is Texas doing?', t:'Ask anything', b:'brainOS Chat about any store, state, customer or metric. Every number links to its source.'},
+  {go:'home', role:'gm', sel:'#acctBtn', t:'Everyone sees their own brainOS Chat', b:'Your profile at the bottom left switches views. A GM sees one store; a salesperson sees only their own pay. Same brain, the right slice for each person.'},
+  {go:'home', role:'owner', t:'That was brainOS Chat', b:`Built by Endurance Labs on top of the systems a dealer group already runs. Keep exploring, or talk to us about your group.`, last:true}
 ];
 let tourI = -1;
 function tourShow(i){
@@ -2109,8 +2109,8 @@ function acctBlock(cur, inline){
 }
 function brandMarkup(){
   const o=ORG();
-  if(o.logo) return `<a class="brand has-logo" data-go="home" href="#home" title="${esc(o.name)} · BrainOS Chat"><img class="brand-logo" src="${o.logo}" alt="${esc(o.logoAlt||o.name)}"><span class="brand-powered"><span class="mono">S</span><span>BrainOS</span></span></a>`;
-  return `<a class="brand" data-go="home" href="#home" title="BrainOS Chat"><span class="mono">SM</span><span class="brand-copy"><span class="brand-name">Suncrest BrainOS</span><span class="brand-sub">Your workspace</span></span></a>`;
+  if(o.logo) return `<a class="brand has-logo" data-go="home" href="#home" title="${esc(o.name)} · brainOS Chat"><img class="brand-logo" src="${o.logo}" alt="${esc(o.logoAlt||o.name)}"><span class="brand-powered"><span class="mono">S</span><span>brainOS</span></span></a>`;
+  return `<a class="brand" data-go="home" href="#home" title="brainOS Chat"><span class="mono">SM</span><span class="brand-copy"><span class="brand-name">Suncrest brainOS</span><span class="brand-sub">Your workspace</span></span></a>`;
 }
 function renderShell(){
   const cur = ROUTE_TAB[st.route] || st.route; const rail=document.documentElement.classList.contains('rail');
@@ -2136,7 +2136,7 @@ function renderShell(){
 }
 function renderMnav(){
   const cur = ROUTE_TAB[st.route] || st.route;
-  document.getElementById('mnav').innerHTML = `<div class="modal-head"><h2 id="mnavTitle" style="letter-spacing:-.4px">BrainOS Chat</h2><button class="iconbtn sm" data-act="closemnav" aria-label="Close navigation">${ic('x',18)}</button></div>
+  document.getElementById('mnav').innerHTML = `<div class="modal-head"><h2 id="mnavTitle" style="letter-spacing:-.4px">brainOS Chat</h2><button class="iconbtn sm" data-act="closemnav" aria-label="Close navigation">${ic('x',18)}</button></div>
     <button class="nav-item" data-act="cmdk">${ic('search',18)}<span class="lbl">Search</span></button>
     <a class="nav-item" aria-label="App Store" title="App Store" data-demo-store="Auto dealerships" href="/demos/freight.html#app-store?industry=Auto%20dealerships"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">App Store</span></a>
     ${navMarkup(cur)}
@@ -2394,7 +2394,7 @@ document.addEventListener('focusin', e=>{ const el=e.target.closest('[data-tip]'
 <script>
 /* ============ boot ============ */
 paintIcons();
-function offerTour(){ setTimeout(()=>{ if(orgKey==='public' && !store.get('toured',false) && (!location.hash||location.hash==='#'+toHash(role().tabs[0]))) { const el=document.getElementById('tour'); el.innerHTML=`<div class="t-step">New here?</div><h3>See BrainOS Chat in 2 minutes</h3><p>A quick guided tour of a 15-store dealer group running on one Brain OS. All data is synthetic.</p><div class="t-bar"><span style="margin-right:auto"></span><button class="btn sm quiet" data-act="tourend">No thanks</button><button class="btn sm primary" data-act="tour">Start the tour</button></div>`; el.style.display='block'; store.set('toured',true); } }, 900); }
+function offerTour(){ setTimeout(()=>{ if(orgKey==='public' && !store.get('toured',false) && (!location.hash||location.hash==='#'+toHash(role().tabs[0]))) { const el=document.getElementById('tour'); el.innerHTML=`<div class="t-step">New here?</div><h3>See brainOS Chat in 2 minutes</h3><p>A quick guided tour of a 15-store dealer group running on one brainOS. All data is synthetic.</p><div class="t-bar"><span style="margin-right:auto"></span><button class="btn sm quiet" data-act="tourend">No thanks</button><button class="btn sm primary" data-act="tour">Start the tour</button></div>`; el.style.display='block'; store.set('toured',true); } }, 900); }
 funLayer(curStyle()==='fun'); turboLayer(curStyle()==='turbo');
 (function(){ const raw=(location.hash||'').slice(1); const h=fromHash(raw); const [r]=h.split(':');
   nav(PAGES[r]?h:role().tabs[0], false); offerTour(); })();

@@ -23,7 +23,7 @@ export const directories = {
   },
   "/integrations": {
     label: "Integrations", icon: Plug,
-    title: "Brain OS freight integrations",
+    title: "brainOS freight integrations",
     intro: "At one brokerage, dispatch worked in Teams, checked orders in McLeod and posted loads to Truckstop. Explore five connections documented in September 2026. Each new deployment needs its own access review.",
     note: "Which accounting software was connected?",
     action: "The broker had no QuickBooks connection in September 2026. You can see DAT, Samsara and QuickBooks in the demo. None was connected to the brokerage on September 22, 2026. DAT was in development.",
@@ -59,8 +59,8 @@ export function ResourceDirectory({ group }: { group: Directory }) {
         <p className="eyebrow">Endurance AI Labs · Freight brokerage</p>
         <h1>{info.title}</h1>
         <p className="lead">{info.intro}</p>
+        {group === "/compare" && <p>brainOS answers questions with sources. TMS writes require a separately scoped workflow. Ask for a custom quote covering access, workflow apps and onboarding. <a className="inline" href="/products">Check plan coverage</a></p>}
         {group === "/integrations" && <p><a className="inline" href="/compatibility">Check software compatibility across industries</a></p>}
-        {group === "/compare" && <p>Brain answers questions with sources. TMS writes require a separately scoped Brain OS workflow. Ask for a custom quote covering access, workflow apps and onboarding. <a className="inline" href="/products">Check plan coverage</a></p>}
         <nav className={styles.switcher} aria-label="Freight resources">
           {Object.entries(directories).map(([path, { label, icon: Icon }]) =>
             <a key={path} href={path} aria-current={group === path ? "page" : undefined}><Icon size={17} aria-hidden="true"/>{label}</a>)}

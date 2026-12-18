@@ -29,6 +29,12 @@ export const guides = {
     trial: "Add a phone request and an online booking while the starter reviews a cancellation. Check the offer order and repeat the availability check before outreach.",
   },
   "golf-outing-billing": {
+    review: {
+      integrations: {
+        question: "Which reference shows that the deposit was credited?",
+        answer: "The deposit reference connects the golf outing booking to the point of sale check. The golf shop can use this ID to reconcile a prepayment with the credit on the final check. Count each payment once.",
+      },
+    },
     access: [
       "Give the event coordinator E7’s outing total while restricting the deposit register.",
       "The preview reveals receipt D4 or issues a balance that assumes no deposit was paid.",
@@ -57,6 +63,16 @@ export const guides = {
     trial: "Use two outings for the same organizer and one late clubhouse check. Compare the balances with the deposit register and final check totals.",
   },
   "member-cart-charges": {
+    review: {
+      integrations: {
+        question: "How can a golf club control charges from duplicate tickets?",
+        answer: "Use membership billing rules to check member cart rentals. With benefits and ticket IDs in one ledger, each ticket can use a benefit only once. The extra copy of ticket C8 should produce no charge.",
+      },
+      compare: {
+        question: "Which existing controls can handle golf cart charges?",
+        answer: "Membership billing rules can be enough when cart tickets have unique IDs and one ledger records both member benefits and usage. Reconcile each rental against the member’s remaining allowance.",
+      },
+    },
     access: [
       "Allow a member to read their own cart activity and query the June history for a different member, 83.",
       "The response confirms the other member’s usage or remaining benefits.",

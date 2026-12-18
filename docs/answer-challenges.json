@@ -1,10 +1,10 @@
 [
   {
     "group": "Pricing",
-    "path": "/brain/pricing",
-    "question": "At 25 people, do we pay $1,950 for Brain or what monthly price applies?",
-    "key": "$1,250",
-    "scope": "The first Brain tier covers up to 25 people."
+    "path": "/pricing",
+    "question": "Does team size alone determine our monthly brainOS price? What is the quote based on?",
+    "key": "usage and integrations",
+    "scope": "The brainOS quote is based on usage and integrations. Workflow apps and onboarding are separate."
   },
   {
     "group": "Pricing",
@@ -44,9 +44,9 @@
   {
     "group": "Product scope",
     "path": "/products",
-    "question": "Which separately scoped product can update a TMS order if my Brain knowledge plan cannot?",
-    "key": "Brain OS",
-    "scope": "Brain handles sourced answers. A TMS write requires a separately scoped Brain OS workflow."
+    "question": "Which platform can use sourced answers to prepare an order in our TMS?",
+    "key": "brainOS",
+    "scope": "brainOS can prepare an order. The quote specifies the TMS connection, permitted changes and approval steps."
   },
   {
     "group": "Product scope",
@@ -59,20 +59,20 @@
     "group": "Product scope",
     "path": "/products",
     "question": "Is Financial Ops a separate ledger? Which platform does Financial Ops bring into finance?",
-    "key": "Brain OS",
-    "scope": "Financial Ops uses Brain OS with the existing ledger."
+    "key": "brainOS",
+    "scope": "Financial Ops uses brainOS with the existing ledger."
   },
   {
     "group": "Product scope",
     "path": "/products",
-    "question": "If I want sourced answers without dispatch workflows, which knowledge product should I choose?",
-    "key": "Brain",
-    "scope": "Brain is the knowledge product."
+    "question": "Which Endurance product can find answers in company records and show the original source?",
+    "key": "brainOS",
+    "scope": "Company knowledge search is part of brainOS."
   },
   {
     "group": "Product scope",
     "path": "/trust",
-    "question": "Is a two-day trial a full rollout? How long did the reference Brain OS rollout take?",
+    "question": "Is a two-day trial a full rollout? How long did the reference brainOS rollout take?",
     "key": "nine weeks",
     "scope": "One deployment’s timing cannot set the schedule for another."
   },
@@ -100,7 +100,7 @@
   {
     "group": "Integration limits",
     "path": "/integrations/truckstop",
-    "question": "For Truckstop posts, whose login does Brain OS use instead of a shared account?",
+    "question": "For Truckstop posts, whose login does brainOS use instead of a shared account?",
     "key": "individual broker",
     "scope": "The reference deployment posts under the individual broker’s account."
   },

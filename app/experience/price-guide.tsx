@@ -101,25 +101,21 @@ function RateChart({ bands, selected }: { bands: Band[]; selected: number }) {
 }
 
 export function RateTable({
-  product,
   bands,
   title,
 }: {
-  product: "Brain" | "Margins";
   bands: Band[];
   title: string;
 }) {
-  const unit = product === "Brain" ? "People" : "Payees";
-  const rateId = (range: string) => product.toLowerCase() + "-" + range.toLowerCase().replaceAll(" ", "-");
-  const basis = product === "Brain" ? "people with access" : "weekly payees";
-  const note = product === "Brain" ? "The band is set at signature for twelve months." :
-    "List price effective " + PRICE.effective + ". Implementation and credits are separate. Check the written quote.";
+  const unit = "Payees";
+  const rateId = (range: string) => "margins-" + range.toLowerCase().replaceAll(" ", "-");
+  const note = "List price effective " + PRICE.effective + ". Implementation and credits are separate. Check the written quote.";
   return (
     <section
-      className={"rate-table price-panel rates-" + product.toLowerCase()}
+      className="rate-table price-panel rates-margins"
       id="price"
       data-switcher=""
-      aria-label={product + " subscription rates"}
+      aria-label="Margins subscription rates"
     >
       <div className="rate-display" aria-live="polite" aria-atomic="true">
         {bands.map(({ range, monthly, annual }, i) => (
@@ -143,8 +139,8 @@ export function RateTable({
               </>
             )}
             <RateChart bands={bands} selected={i} />
-            <Citation anchor={rateId(range)} label={product + " rates for " + range + " " + basis}
-              text={product + " pricing · " + range + " " + basis + " · " +
+            <Citation anchor={rateId(range)} label={"Margins rates for " + range + " weekly payees"}
+              text={"Margins pricing · " + range + " weekly payees · " +
                 (monthly === "Quoted" ? "Custom quote." : monthly + " per month, " + annual + " per year.") + " " + note}/>
           </div>
         ))}

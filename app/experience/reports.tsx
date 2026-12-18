@@ -1,10 +1,7 @@
-import { PriceGuide, PricingFAQ, RateTable } from "./price-guide";
-import { StoryIntro, StoryClose } from "./product-story";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArticleByline } from "@/app/structured-data";
 import { Frame, EndSection } from "./frame";
 import { CHAPTERS, LEDGER, PROOF_CLOSE } from "@/components/margins/proof-content";
-import { BRAIN_BANDS, BRAIN_FAQ, BRAIN_LEDGER, BRAIN_LINE_BLOCK, BRAIN_PRICING_HERO, BRAIN_PRICE_BLOCK } from "@/components/landing/brain-pricing-content";
 
 function Ledger({data}:{data:typeof LEDGER}){
   return <section className="wrap chapter ledger" id="ledger">
@@ -51,31 +48,4 @@ export function MarginsReport({ headline }: { headline: string }){
       <p className="wrap report-closer"><GuideLink className="inline" href="/guides/freight-commission-audit">Audit a broker’s split and check for duplicate loads</GuideLink></p>
       <EndSection title={PROOF_CLOSE.title}/>
     </main></Frame>;
-}
-
-export function KnowledgePricing(){
-  return <Frame current="/pricing"><main id="main">
-    <div className="directory-intro wrap"><p className="eyebrow">Knowledge base</p><h1>Endurance Brain pricing</h1>
-      <p className="lead">{`The monthly charge for Brain is ${BRAIN_BANDS[0].monthly} for ${BRAIN_BANDS[0].range.toLowerCase()} people. A 26-person team starts in the next tier at ${BRAIN_BANDS[1].monthly} per month.`} {BRAIN_PRICING_HERO.lede}</p>
-    </div>
-    <PriceGuide>
-      <RateTable product="Brain" bands={BRAIN_BANDS} title={BRAIN_PRICE_BLOCK.title}/>
-      <div className="story-wrap sales-row">
-        <p>{BRAIN_PRICE_BLOCK.title}</p>
-        <a className="story-link" href="/brain-os/use-cases#calculator">Estimate the value of time saved in operations</a>
-      </div>
-      <section className="story-wrap story-section deployment" id="ledger">
-        <StoryIntro title={BRAIN_LEDGER.title}>
-          <p>{BRAIN_LEDGER.lede}</p>
-          <a className="story-link" href="/brain/console">{BRAIN_PRICING_HERO.fillLabel}</a>
-        </StoryIntro>
-        <dl className="deployment-metrics">{BRAIN_LEDGER.rows.map(row=><div key={row.label}>
-          <dt>{row.label}{row.qualifier && <small>{row.qualifier}</small>}</dt><dd>{row.figure}</dd>
-        </div>)}</dl>
-        <p className="price-source">{BRAIN_LEDGER.colophon}</p>
-      </section>
-      <PricingFAQ name="brain-faq" fit={BRAIN_LINE_BLOCK} items={BRAIN_FAQ.items}/>
-      <StoryClose title="Start with one workflow."/>
-    </PriceGuide>
-  </main></Frame>;
 }

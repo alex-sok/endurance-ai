@@ -63,9 +63,6 @@ def reader(folder):
 
 
 def contains(key, excerpt):
-    # Brain OS is a different product. A shared prefix does not count.
-    if key == "Brain":
-        return excerpt.strip().rstrip(".") == key
     return bool(re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", excerpt, re.I))
 
 
@@ -87,12 +84,12 @@ def main():
         if len(industries) != 12 or len(rows) != 36 or len({row["question"] for row in rows}) != 36 or (
                 pairs != {(s, g) for s in industries for g in ("Fact", "Record", "Product")}):
             parser.error("Expected 36 unique questions covering three checks in each of 12 industries")
-        if any(re.search(r"\b(Endurance|Brain|Margins)\b", r["question"], re.I) for r in rows):
+        if any(re.search(r"\b(Endurance|Brain(?:OS)?|Margins)\b", r["question"], re.I) for r in rows):
             parser.error("Discovery prompts should omit Endurance and product names")
     rank, ask = retrieve(docs), reader(args.model_folder)
     for row in rows:
         page, q, key = row["path"], row["question"], row["key"]
-        if not contains(key, docs[page][1]) and key != "Brain":
+        if not contains(key, docs[page][1]):
             raise ValueError(f"Missing evidence on {page} for {key}")
         results = rank(q)
         top = results[0]

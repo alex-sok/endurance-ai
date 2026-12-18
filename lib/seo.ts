@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
 import { financePages } from "./finance-guides.ts";
 import { toolPages } from "./operations-tools.ts";
-import { industryPages } from "./industry-pages.ts";
+import { featuredIndustries, industryPages } from "./industry-pages.ts";
 import { walkthroughPages } from "./walkthroughs.ts";
 import { releaseDates } from "./release-history.ts";
 import { pilotPages } from "./pilots.ts";
@@ -35,37 +35,37 @@ type Page = {
 // use the same paths, independent of the deployment URL or tracking parameters.
 export const publicPages = {
   "/": {
-    title: "Brain OS by Endurance | AI Workflow Automation",
-    description: "Brain OS connects the tools your operations team already uses. Find answers in company records, check invoices and prepare orders for review.",
+    title: "brainOS by Endurance | AI Operating System for Industrial Groups",
+    description: "brainOS is a lightweight, nimble AI operating system for industrial groups. Find answers in company records, check invoices and prepare orders for review.",
   },
   "/use-cases": {
-    title: "AI Workflow Examples by Industry | Brain OS",
-    description: "Try Brain OS workflows for twelve industries, from freight billing to construction job costing. Review integration plans and compare ways to handle the work.",
+    title: "AI Workflow Examples by Industry | brainOS",
+    description: "Try brainOS workflows for eight industries, from freight billing to construction job costing. Review integration plans and compare ways to handle the work.",
   },
   "/use-cases/freight-brokerage": {
-    title: "AI for Freight Brokers | Dispatch and Billing with Brain OS",
-    description: "Use Brain OS with your TMS to draft orders, find unbilled loads and match delivery paperwork. Try a freight billing example and see one brokerage’s results.",
+    title: "AI for Freight Brokers | Dispatch and Billing with brainOS",
+    description: "Use brainOS with your TMS to draft orders, find unbilled loads and match delivery paperwork. Try a freight billing example and see one brokerage’s results.",
   },
   "/compatibility": {
-    title: "Brain OS Software Compatibility and Integration Directory",
+    title: "brainOS Software Compatibility and Integration Directory",
     description: "Check the permissions used at a freight brokerage, distinguish demo software from documented connections and find a read-only pilot for your industry.",
   },
   "/demos": {
-    title: "Interactive Brain OS Demos | Endurance AI Labs",
-    description: "Try Brain OS with sample freight, construction, real estate and dealership records. Trace a shipment or check job costs without creating an account.",
+    title: "Interactive brainOS Demos | Endurance AI Labs",
+    description: "Try brainOS with sample freight, construction, real estate and dealership records. Trace a shipment or check job costs without creating an account.",
   },
   "/brain-os": {
-    title: "Brain OS Industry Console | Endurance AI Labs",
-    description: "Switch between industries in the Brain OS console. Explore sample orders, invoices and operating reports to see what each team can review.",
+    title: "brainOS | Company Knowledge and Industry Console | Endurance",
+    description: "Explore the brainOS industry console. Check a contract clause against the original document, track a shipment or review a budget with sample records.",
   },
   "/brain-os/technical": {
-    title: "Brain OS Architecture, Integrations and Access Controls",
-    description: "Follow a request from Microsoft Teams to a freight system of record. See how Brain OS uses company knowledge, checks access and previews changes.",
+    title: "brainOS Architecture, Integrations and Access Controls",
+    description: "Follow a request from Microsoft Teams to a freight system of record. See how brainOS uses company knowledge, checks access and previews changes.",
     type: "article",
   },
   "/case-studies": {
     title: "Freight Brokerage Case Studies | Endurance AI Labs",
-    description: "See how dispatchers created orders with Brain OS and how a brokerage used Margins to trace commissions across 20 weekly pay runs.",
+    description: "See how dispatchers created orders with brainOS and how a brokerage used Margins to trace commissions across 20 weekly pay runs.",
   },
   "/guides": {
     title: "Freight Brokerage Guides | Endurance AI Labs",
@@ -77,7 +77,7 @@ export const publicPages = {
     type: "article",
   },
   "/guides/mcleod-order-entry": {
-    title: "McLeod Order Entry from Microsoft Teams with Brain OS",
+    title: "McLeod Order Entry from Microsoft Teams with brainOS",
     description: "Follow one brokerage’s dispatch process from a load sheet in Microsoft Teams to a saved McLeod order. Check appointment changes, permissions and approvals.",
     type: "article",
   },
@@ -87,25 +87,17 @@ export const publicPages = {
     type: "article",
   },
   "/brain-os/use-cases": {
-    title: "Freight Dispatch Automation Case Study | Brain OS",
+    title: "Freight Dispatch Automation Case Study | brainOS",
     description: "Follow one brokerage through a week of load planning, order entry and billing. See what dispatchers approved and estimate time savings for your team.",
     type: "article",
   },
   "/pricing": {
-    title: "Brain OS Pricing and Plans | Endurance AI Labs",
-    description: "Compare Brain OS quotes with Brain knowledge base and Margins commission pricing. See how team size, weekly payees and integrations affect cost.",
-  },
-  "/brain": {
-    title: "Brain | AI Knowledge Base with Source Citations",
-    description: "Ask questions across company documents, messages, meetings and code. Brain links answers to the original records so your team can check the details.",
-  },
-  "/brain/pricing": {
-    title: "Brain Knowledge Base Pricing | Endurance AI Labs",
-    description: "Compare monthly and annual Brain pricing by team size. See what’s included in your company knowledge base and how access affects your quote.",
+    title: "brainOS Pricing and Plans | Endurance AI Labs",
+    description: "Compare brainOS, Financial Ops and Margins pricing. See how workflows, integrations and weekly payees affect your quote.",
   },
   "/financial-ops": {
     title: "AI Invoice Matching and Reconciliation | Financial Ops",
-    description: "See how Brain OS matches invoices, checks deposits against the ledger and prepares payment reminders for your finance team.",
+    description: "See how brainOS matches invoices, checks deposits against the ledger and prepares payment reminders for your finance team.",
     image: {
       url: "/assets/financial-ops.webp",
       width: 1920,
@@ -130,16 +122,16 @@ export const publicPages = {
     image: margins,
   },
   "/about": {
-    title: "About Endurance AI Labs | The Team Behind Brain OS",
-    description: "Meet the San Francisco research and engineering team behind Brain OS. Learn how Endurance works with operators to connect their systems and automate tasks.",
+    title: "About Endurance AI Labs | The Team Behind brainOS",
+    description: "Meet the San Francisco research and engineering team behind brainOS. Learn how Endurance works with operators to connect their systems and automate tasks.",
   },
   "/values": {
     title: "Our Values | Endurance AI Labs",
-    description: "How the Endurance team learns from operators, supports the people who use Brain OS and follows a workflow from the first conversation into daily use.",
+    description: "Be less dumb. Be of service. Get the job done. Read the three core values that guide our team at Endurance AI Labs.",
   },
   "/book": {
-    title: "Book a 30-Minute Brain OS Demo | Endurance AI Labs",
-    description: "Book a live Brain OS demo with an Endurance co-founder. Walk through one task, the tools you use and which steps your team needs to approve.",
+    title: "Book a 30-Minute brainOS Demo | Endurance AI Labs",
+    description: "Book a live brainOS demo with an Endurance co-founder. Walk through one task, the tools you use and which steps your team needs to approve.",
   },
   ...buyerPages,
   ...industryPages,
@@ -149,7 +141,7 @@ export const publicPages = {
     type: "article",
   },
   "/trust": {
-    title: "Buyer trust center | Brain OS and Margins | Endurance",
+    title: "Buyer trust center | brainOS and Margins | Endurance",
     description: "Review Endurance access controls, approvals, data handling questions and implementation evidence. Prepare a pilot and download a buyer checklist.",
   },
   "/tools": {
@@ -158,13 +150,13 @@ export const publicPages = {
   },
   ...financePages,
   "/products": {
-    title: "Brain, Brain OS, Financial Ops and Margins | Endurance",
+    title: "brainOS, Financial Ops and Margins | Endurance",
     description: "Compare Endurance products by task, source records, approval steps and pricing. See what to include when requesting a quote or planning a pilot.",
   },
   ...toolPages,
   ...walkthroughPages,
   "/pilots": {
-    title: "12 industry pilot kits | Brain OS",
+    title: `${featuredIndustries.length} industry pilot kits | brainOS`,
     description: "Try a read-only workflow with fictional records, a separate answer key and an implementation checklist. Download a free pilot kit for your industry.",
   },
   ...pilotPages,

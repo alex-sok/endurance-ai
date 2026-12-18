@@ -63,7 +63,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   const reference = referenceFor(path);
   const tool = toolForPage[path];
   const margins = path.includes("/margins-") || path.endsWith("/commission-reconciliation");
-  const product = margins ? "Margins" : "Brain OS";
+  const product = margins ? "Margins" : "brainOS";
   const technical = entry.kind === "integration";
   const compare = entry.kind === "comparison";
   const sources = [...entry.sources];

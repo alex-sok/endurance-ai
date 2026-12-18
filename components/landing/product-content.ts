@@ -17,12 +17,12 @@ export type ProductContent = {
 };
 
 export const BRAIN: ProductContent = {
-  kicker: "Product · Brain",
+  kicker: "brainOS · Company knowledge",
   title: "Institutional memory",
   italic: "that cites its sources.",
-  lede: "Your company’s knowledge is spread across documents, messages, meetings, and code. Brain brings it into a living knowledge base, with source links your team can follow.",
+  lede: "Your company’s knowledge is spread across documents, messages, meetings, and code. brainOS brings it into a living knowledge base, with source links your team can follow.",
   frameSrc: "/landing/brain.png",
-  frameAlt: "Ask Brain console",
+  frameAlt: "Ask brainOS console",
   steps: [
     {
       n: "01",
@@ -52,7 +52,7 @@ export const BRAIN: ProductContent = {
   },
 };
 
-// Brain's own answers, typeset for the page. Real rows from the console.
+// Sample brainOS answers, typeset for the page. Real rows from the console.
 export const BRAIN_ANSWERS = [
   {
     label: "Help me find the leakage in our invoicing.",

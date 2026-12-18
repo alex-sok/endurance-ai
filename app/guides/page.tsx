@@ -53,11 +53,11 @@ export default function Guides() {
           <div className="ledger-text">
             <article>
               <h3>Find a rule</h3>
-              <p><a className="inline" href="/brain">Brain</a> looks up the customer’s written instructions and links to the source so the team can check the wording.</p>
+              <p><a className="inline" href="/brain-os#answers">brainOS</a> looks up the customer’s written instructions and links to the source so the team can check the wording.</p>
             </article>
             <article>
               <h3>Work with a live order</h3>
-              <p><GuideLink className="inline" href="/use-cases/freight-brokerage">Brain OS by Endurance AI Labs</GuideLink> connects those instructions with the brokerage’s TMS. Dispatch can review an order and billing can find missing documents.</p>
+              <p><GuideLink className="inline" href="/use-cases/freight-brokerage">brainOS by Endurance AI Labs</GuideLink> connects those instructions with the brokerage’s TMS. Dispatch can review an order and billing can find missing documents.</p>
             </article>
             <article>
               <h3>Calculate a payout</h3>

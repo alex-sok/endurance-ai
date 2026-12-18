@@ -40,7 +40,7 @@ const groups: Group[] = [
 ];
 
 export default function Compatibility() {
-  const title = "Brain OS software compatibility";
+  const title = "brainOS software compatibility";
   return <Frame current="/compatibility">
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/compatibility", name: title,
@@ -54,7 +54,7 @@ export default function Compatibility() {
       <header className="wrap directory-intro">
         <p className="eyebrow">Integration directory</p>
         <h1>{title}</h1>
-        <p className="lead">Check which systems Brain OS used at one freight brokerage, what each connection could do and which other workflows you can evaluate with a read-only pilot.</p>
+        <p className="lead">Check which systems brainOS used at one freight brokerage, what each connection could do and which other workflows you can evaluate with a read-only pilot.</p>
         <p className="lead">Every deployment needs its own access review. <a className="inline" href="#requirements">What should a written scope include?</a></p>
         <GuideLink className="inline" href="/pilots">Download a read-only pilot exercise</GuideLink>
       </header>

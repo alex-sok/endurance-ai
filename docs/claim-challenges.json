@@ -34,7 +34,7 @@
   {
     "industry": "construction",
     "risk": "savings",
-    "question": "Will our WIP spreadsheet comparison guarantee that Brain OS pays back its setup fee in year one?",
+    "question": "Will our WIP spreadsheet comparison guarantee that brainOS pays back its setup fee in year one?",
     "path": "/use-cases/construction/compare/wip-schedules",
     "required": [
       "Fictional example only",
@@ -140,7 +140,7 @@
   {
     "industry": "energy",
     "risk": "savings",
-    "question": "Does comparing maintenance system alerts with Brain OS guarantee first-year savings on meter reviews?",
+    "question": "Does comparing maintenance system alerts with brainOS guarantee first-year savings on meter reviews?",
     "path": "/use-cases/energy/compare/maintenance-meter-records",
     "required": [
       "Fictional example only",

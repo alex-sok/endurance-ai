@@ -67,7 +67,7 @@
     const label=button.textContent.trim();
     const view=button.closest('.view');
     if(label==='Export')button.addEventListener('click',exportData);
-    else if(/Ask the Brain|New question/.test(label))button.addEventListener('click',openQuestions);
+    else if(/Ask brainOS|New question/.test(label))button.addEventListener('click',openQuestions);
     else if(/resolve|draft with/i.test(label) && view.id==='view-today'){
       button.textContent='Review pending items';
       button.addEventListener('click',()=>one('[data-id="review"]').click());

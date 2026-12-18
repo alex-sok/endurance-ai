@@ -11,7 +11,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
     <Frame current="/book">
       <main id="main" className="wrap el-book">
         <section>
-          <h1>{app ? "Try a Brain OS workflow" : "Book a Brain OS demo"}</h1>
+          <h1>{app ? "Try a brainOS workflow" : "Book a brainOS demo"}</h1>
           <p>
             In 30 minutes, we’ll walk through one task, the tools you use and what your team needs to approve.
           </p>

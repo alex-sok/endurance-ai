@@ -87,7 +87,7 @@ const examples = [
 const details = [
   [
     "Connected systems",
-    "Brain OS connects to your ERP or accounting system through a connector. Your team chooses which ledgers, payment feeds, and inboxes to include.",
+    "brainOS connects to your ERP or accounting system through a connector. Your team chooses which ledgers, payment feeds, and inboxes to include.",
   ],
   [
     "Invoice matching",
@@ -115,7 +115,7 @@ const details = [
   ],
   [
     "Approvals",
-    "Brain OS can prepare a draft bill, invoice, or customer message. Your team sets the review rules and decides when to post or send it.",
+    "brainOS can prepare a draft bill, invoice, or customer message. Your team sets the review rules and decides when to post or send it.",
   ],
 ];
 
@@ -124,7 +124,7 @@ function Examples() {
     <section className="fo-cases fo-wrap" aria-labelledby="fo-cases-title">
       <div className="fo-inset">
         <p className="fo-label">Use cases</p>
-        <h2 id="fo-cases-title">How finance teams use Brain OS</h2>
+        <h2 id="fo-cases-title">How finance teams use brainOS</h2>
       </div>
       <div className="fo-questions">
         {examples.map(({ name, icon: Icon, app, question }) => (
@@ -213,7 +213,7 @@ export default function FinancialOps() {
             Faster reconciliation.
           </h1>
           <p>
-            Brain OS matches invoices, receipts, and deposits to your ledger and flags the differences for review.
+            brainOS matches invoices, receipts, and deposits to your ledger and flags the differences for review.
           </p>
         </section>
 
@@ -221,7 +221,7 @@ export default function FinancialOps() {
           <div className="fo-intro">
             <h2 id="fo-trace">Trace any amount to its source</h2>
             <p>
-              <strong>Start with a number in your ERP.</strong> Brain OS finds the records behind it. Check a
+              <strong>Start with a number in your ERP.</strong> brainOS finds the records behind it. Check a
               carrier’s invoice against the agreed rate or see when a customer promised to pay an outstanding
               balance.
             </p>
@@ -290,7 +290,7 @@ export default function FinancialOps() {
         <section className="fo-specs fo-wrap" aria-labelledby="fo-specs-title">
           <div>
             <h2 id="fo-specs-title">Tech specs</h2>
-            <p>What Brain OS checks and who can act.</p>
+            <p>What brainOS checks and who can act.</p>
           </div>
           <div>
             {details.map(([label, text]) => (
@@ -314,7 +314,7 @@ export default function FinancialOps() {
         </section>
         <section className="fo-contact fo-wrap">
           <div>
-            <h2>Bring Brain OS to finance</h2>
+            <h2>Bring brainOS to finance</h2>
             <p>Start with one workflow in the ERP you already use.</p>
           </div>
           <div className="actions">

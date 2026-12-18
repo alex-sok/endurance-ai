@@ -51,9 +51,10 @@ const legacyPages = {
   "freight-study": "/brain-os/use-cases",
   "margins-study": "/margins/proof",
   "margins-plans": "/margins/pricing",
-  "brain-plans": "/brain/pricing",
+  "brain-plans": "/pricing",
+  brain: "/brain-os",
   ...Object.fromEntries([
-    "about", "brain", "case-studies", "demos", "financial-ops", "margins",
+    "about", "case-studies", "demos", "financial-ops", "margins",
     "pricing", "system", "use-cases", "values",
   ].map(page => [page, "/" + page])),
 };
@@ -227,6 +228,13 @@ const nextConfig: NextConfig = {
   // under a subpath proxy. Lowercase variants included for typed URLs.
   async redirects() {
     return [
+      // Preserve saved links to the old offers, including trailing-slash URLs.
+      // The independent demo documents under /brain/ remain accessible.
+      ...Object.entries({
+        "/brain": "/brain-os", "/brain/pricing": "/pricing",
+      }).flatMap(([path, destination]) => [path, path + "/"].map(source => ({
+        source, destination, permanent: true,
+      }))),
       // Only normalize the marketing routes. Proxied apps rely on directory
       // URLs for their relative assets, especially /logistics/new/ and /remi/.
       ...Object.keys(publicPages).filter(path => path !== "/").map(path => ({

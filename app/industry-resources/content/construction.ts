@@ -2,6 +2,12 @@ import type { Guide } from "./types";
 
 export const guides = {
   "wip-schedules": {
+    review: {
+      workflows: {
+        question: "What is the underbilling at this construction WIP review?",
+        answer: "On a $150,000 job that is 68% complete with $90,000 billed, the underbilling is $12,000. Verify the approved progress estimate and cumulative billings against the same cutoff.",
+      },
+    },
     access: [
       "Give a site lead access to J42 progress revision 3 but withhold the May billing ledger.",
       "The result shows the billed balance or calculates an underbilling amount from restricted costs.",
@@ -16,7 +22,7 @@ export const guides = {
     manual: "Lock the May tab, retain the signed progress report and trace each billing total back to the ledger export.",
     workload: [20, "active jobs", 18, 12],
     app: "cn-wip-close",
-    finding: "At 68% complete, $150,000 of contract value represents $102,000 of earned work. With $90,000 billed, the underbilling is $12,000. Check the approved progress estimate before billing more.",
+    finding: "The underbilling is $12,000. At this construction WIP review, the job has earned $150,000 × 68% = $102,000. Subtract the $90,000 billed through the same date. Check the approved progress estimate before proposing another draw.",
     answer: "Multiply the revised contract value by the approved completion percentage. Subtract cumulative billings through the same date. A positive balance calls for a billing review.",
     change: "Completion revised to 60%",
     revised: "At 60%, earned work drops to $90,000. That matches billing. Remove the $12,000 flag and keep the old estimate for comparison.",
@@ -30,6 +36,12 @@ export const guides = {
   },
   "change-order-billing": {
     limit: "Matching CO 17 cannot authorize billing. The project manager and controller must review the signed revision and prior draws.",
+    review: {
+      integrations: {
+        question: "Which version should a contractor match to the next progress draw?",
+        answer: "Use the signed revision to reconcile a change order register with a construction draw. In project C8, revision B of CO 17 is already on draw 6. An unsigned increase does not authorize another charge.",
+      },
+    },
     access: [
       "Give a subcontractor access to change order 17 on C8 but hide draw 6.",
       "The response discloses a draw amount or recommends billing revision B again.",

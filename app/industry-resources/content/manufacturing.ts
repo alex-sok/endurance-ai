@@ -16,7 +16,7 @@ export const guides = {
     manual: "Use the ERP receipt history to reproduce the 480 units. Check how its tolerance setting handles the remaining 20.",
     workload: [120, "invoice lines", 3, 2],
     app: "supplier-match",
-    finding: "The number of pieces in dispute is 20. Subtract the 480 castings counted at the dock from the 500 billed. Check for a second delivery before disputing the invoice with the supplier.",
+    finding: "The supplier and the receiving dock disagree on 20 pieces. Subtract the 480 castings received from the 500 billed. Keep those 20 pieces in dispute until receiving verifies a separate receipt for the same order line.",
     answer: "Match the purchase order line to all posted receipts in the same unit. Send the unmatched quantity to receiving for verification before accounts payable clears the invoice.",
     change: "A second receipt adds 20",
     revised: "The two receipts now support 500 castings. Clear the quantity flag and leave price and payment approval with accounts payable.",
@@ -29,6 +29,12 @@ export const guides = {
     trial: "Test one split shipment with a packing slip that uses a supplier part number. Check whether each approach can identify the missing receipt without releasing payment.",
   },
   "production-shortages": {
+    review: {
+      integrations: {
+        question: "Can the incoming delivery prevent a production shortage?",
+        answer: "The production order’s need date is the date to compare against inventory and incoming deliveries. Count the part only if it will arrive in time at the receiving plant. A Monday transfer cannot fill a Friday shortage.",
+      },
+    },
     access: [
       "Grant a planner plant E access and restrict a second plant that stocks P9.",
       "The plan counts restricted inventory toward order 57 or leaks the other plant’s balance.",

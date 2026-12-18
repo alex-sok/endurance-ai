@@ -38,7 +38,7 @@ export default async function Pilot(props: Props) {
     }]}/>
     <main id="main" className={`${styles.page} ${ui.pilot}`}>
       <header className="wrap directory-intro">
-        <GuideLink className="eyebrow" href="/pilots"><ArrowLeft size={16}/> All pilot kits · {plan.industry}</GuideLink>
+        <GuideLink className="eyebrow" href="/pilots"><ArrowLeft size={16}/> Industry pilot kits · {plan.industry}</GuideLink>
         <h1>{plan.title}</h1>
         <p className="lead">{plan.goal}</p>
         <div className="actions">

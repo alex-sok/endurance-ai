@@ -9,7 +9,7 @@ import { COMP_DOTS, LOAD_LANES, LOAD_HUBS } from "./bpos-panels";
 import { BPOS_TABS } from "./bpos-tabs";
 
 /**
- * Brain OS, shown rather than described.
+ * brainOS, shown rather than described.
  *
  * Industry chips swap the whole product; the module bar swaps the page inside
  * it. Two things had to be true for this to read as seven real products
@@ -117,7 +117,7 @@ export function BrainOSConsole({ variant = "embedded" }: { variant?: "embedded" 
         <div className="bpos-bar">
           <span className="bpos-brand">
             <span className="bpos-sq">B</span>
-            <b>Brain OS</b>
+            <b>brainOS</b>
             <span className="bpos-plat">{d.name}</span>
           </span>
           <nav className="bpos-mods" aria-label="Modules">

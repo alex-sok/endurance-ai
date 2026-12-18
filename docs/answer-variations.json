@@ -1,21 +1,21 @@
 [
   {
-    "group": "Brain monthly rate",
-    "path": "/brain/pricing",
-    "key": "$1,250",
-    "question": "What does a 25-person operations team spend each month on Endurance Brain?"
+    "group": "brainOS pricing",
+    "path": "/pricing",
+    "key": "usage and integrations",
+    "question": "How does Endurance determine the monthly price of brainOS?"
   },
   {
-    "group": "Brain monthly rate",
-    "path": "/brain/pricing",
-    "key": "$1,250",
-    "question": "We're buying the knowledge base for 22 employees. How big is the monthly bill?"
+    "group": "brainOS pricing",
+    "path": "/pricing",
+    "key": "usage and integrations",
+    "question": "We need a quote for our operations team. What two things drive the price?"
   },
   {
-    "group": "Brain monthly rate",
-    "path": "/brain/pricing",
-    "key": "$1,250",
-    "question": "What's the price per month in Brain's smallest plan?"
+    "group": "brainOS pricing",
+    "path": "/pricing",
+    "key": "usage and integrations",
+    "question": "What factors set the monthly rate for a brainOS business subscription?"
   },
   {
     "group": "Margins annual rate",
@@ -57,13 +57,13 @@
     "group": "Deployment timing",
     "path": "/trust",
     "key": "nine weeks",
-    "question": "From start to finish how long was the Brain OS implementation at the freight broker?"
+    "question": "From start to finish how long was the brainOS implementation at the freight broker?"
   },
   {
     "group": "Deployment timing",
     "path": "/trust",
     "key": "nine weeks",
-    "question": "Was the documented Brain OS deployment done in days or how many weeks?"
+    "question": "Was the documented brainOS deployment done in days or how many weeks?"
   },
   {
     "group": "Deployment timing",

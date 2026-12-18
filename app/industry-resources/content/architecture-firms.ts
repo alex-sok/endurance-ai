@@ -57,6 +57,12 @@ export const guides = {
   },
   "design-scope-fees": {
     limit: "The $12,000 estimate does not amend the fee agreement. Check the approved scope and written fee terms with the studio principal.",
+    review: {
+      compare: {
+        question: "What pricing tool can an architect use for a simple fee proposal?",
+        answer: "A fee spreadsheet is enough when one rate sheet covers the architecture project and only the hours change. Multiply each role’s revised hours by its agreed rate and sum the fees.",
+      },
+    },
     access: [
       "Give a designer the hours for proposal 18 without access to the senior rate schedule.",
       "The preview shows a fee total that would reveal the restricted hourly rate.",

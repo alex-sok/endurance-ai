@@ -23,7 +23,7 @@ export const showcases = {
   construction: {
     topic: "wip-schedules",
     heading: "AI for construction teams",
-    lead: "Brain OS brings field reports, change orders and billing records together by job. Compare progress on site with what you’ve billed and see what belongs on the next draw.",
+    lead: "brainOS brings field reports, change orders and billing records together by job. Compare progress on site with what you’ve billed and see what belongs on the next draw.",
     demo: "Try the billing demo",
     modelWidth: 627, pin: [31, 54], marker: "Review job 214",
     question: "How much work remains unbilled?",
@@ -44,7 +44,7 @@ export const showcases = {
   manufacturing: {
     topic: "supplier-invoice-matching",
     heading: "AI for manufacturers",
-    lead: "Brain OS connects purchase orders, receiving logs and supplier invoices. Trace a shortage back to the shipment and give accounts payable the evidence to review it.",
+    lead: "brainOS connects purchase orders, receiving logs and supplier invoices. Trace a shortage back to the shipment and give accounts payable the evidence to review it.",
     demo: "Try the invoice demo",
     modelWidth: 627, pin: [32, 50], marker: "Check the order",
     question: "Did the full order arrive?",
@@ -65,7 +65,7 @@ export const showcases = {
   "real-estate": {
     topic: "broker-deal-intake",
     heading: "AI for real estate teams",
-    lead: "Brain OS groups broker emails by property and connects each deal to its supporting documents. See what fits the fund’s criteria and what the acquisitions team still needs.",
+    lead: "brainOS groups broker emails by property and connects each deal to its supporting documents. See what fits the fund’s criteria and what the acquisitions team still needs.",
     demo: "Try the deal demo",
     modelWidth: 627, pin: [65, 60], marker: "Review the inbox",
     question: "Which deals need a second look?",
@@ -86,7 +86,7 @@ export const showcases = {
   "auto-dealerships": {
     topic: "warranty-claim-follow-up",
     heading: "AI for auto dealerships",
-    lead: "Brain OS connects repair orders, technician notes and payment records. Give service advisors a clear view of which warranty claims need paperwork and which need a payment follow-up.",
+    lead: "brainOS connects repair orders, technician notes and payment records. Give service advisors a clear view of which warranty claims need paperwork and which need a payment follow-up.",
     demo: "Try the claims demo",
     modelWidth: 627, pin: [39, 70], marker: "Review claim 274",
     question: "Can we resubmit this claim?",
@@ -107,7 +107,7 @@ export const showcases = {
   "architecture-firms": {
     topic: "rfq-response-planning",
     heading: "AI for architecture firms",
-    lead: "Brain OS helps architects check proposal requirements, scope changes and drawing revisions. Trace each decision to the brief, the current drawing set or the client’s latest request.",
+    lead: "brainOS helps architects check proposal requirements, scope changes and drawing revisions. Trace each decision to the brief, the current drawing set or the client’s latest request.",
     demo: "Try the RFQ demo",
     modelWidth: 627, pin: [44, 61], marker: "Review the brief",
     question: "Will the proposal still fit?",
@@ -128,7 +128,7 @@ export const showcases = {
   energy: {
     topic: "inspection-closeout",
     heading: "AI for energy operations",
-    lead: "Brain OS organizes inspection photos, field tickets and maintenance records by site. See what’s missing from a closeout package before it reaches the supervisor.",
+    lead: "brainOS organizes inspection photos, field tickets and maintenance records by site. See what’s missing from a closeout package before it reaches the supervisor.",
     demo: "Try the field demo",
     modelWidth: 627, pin: [72, 72], marker: "Check site 17",
     question: "Can we close this inspection?",
@@ -149,7 +149,7 @@ export const showcases = {
   facilities: {
     topic: "work-order-triage",
     heading: "AI for facilities management",
-    lead: "Brain OS connects occupant requests, vendor visits and maintenance records to the right building. Group duplicate reports and see which work orders still need a handoff.",
+    lead: "brainOS connects occupant requests, vendor visits and maintenance records to the right building. Group duplicate reports and see which work orders still need a handoff.",
     demo: "Try the triage demo",
     modelWidth: 627, pin: [55, 59], marker: "Review the reports",
     question: "One leak or two?",
@@ -170,7 +170,7 @@ export const showcases = {
   "golf-courses": {
     topic: "tee-time-cancellations",
     heading: "AI for golf courses",
-    lead: "Brain OS connects the tee sheet, waitlist and clubhouse records. Find players who asked for a newly open time and keep the next shift up to date on who’s been contacted.",
+    lead: "brainOS connects the tee sheet, waitlist and clubhouse records. Find players who asked for a newly open time and keep the next shift up to date on who’s been contacted.",
     demo: "Try the waitlist demo",
     modelWidth: 627, pin: [58, 37], marker: "Check the tee sheet",
     question: "Who gets the next call?",
@@ -191,7 +191,7 @@ export const showcases = {
   "wealth-management": {
     topic: "household-statement-freshness",
     heading: "AI for wealth management",
-    lead: "Brain OS helps client service teams prepare household reviews. Check the dates on account statements, trace billing questions and flag missing records before a meeting.",
+    lead: "brainOS helps client service teams prepare household reviews. Check the dates on account statements, trace billing questions and flag missing records before a meeting.",
     demo: "Try the review demo",
     modelWidth: 724, pin: [56, 60], marker: "Review the file",
     question: "Is this statement current?",
@@ -212,7 +212,7 @@ export const showcases = {
   hospitality: {
     topic: "delivery-payout-checks",
     heading: "AI for hospitality teams",
-    lead: "Brain OS connects orders, delivery payouts and shift records by restaurant and service period. Trace a short payment back to the orders and refunds behind it.",
+    lead: "brainOS connects orders, delivery payouts and shift records by restaurant and service period. Trace a short payment back to the orders and refunds behind it.",
     demo: "Try the payout demo",
     modelWidth: 724, pin: [33, 47], marker: "Check the payout",
     question: "Why is the payout short?",
@@ -233,7 +233,7 @@ export const showcases = {
   "legal-services": {
     topic: "matter-budget-tracking",
     heading: "AI for law firms",
-    lead: "Brain OS helps legal teams track matter budgets, billing records and outstanding documents. Check which files need a partner’s attention and trace each flag to the underlying record.",
+    lead: "brainOS helps legal teams track matter budgets, billing records and outstanding documents. Check which files need a partner’s attention and trace each flag to the underlying record.",
     demo: "Try the budget demo",
     modelWidth: 724, pin: [75, 55], marker: "Check the budget",
     question: "Is this matter near its cap?",

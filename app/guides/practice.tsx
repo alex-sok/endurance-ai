@@ -6,7 +6,7 @@ import styles from "./guides.module.css";
 const examples = {
   "/guides/mcleod-order-entry": {
     title: "Who can change an order from Teams?",
-    intro: "Dispatch, billing and leadership could all request draft order changes at the brokerage Endurance studied in September 2026. Brain OS used each sender’s role to decide which records and tools they could access.",
+    intro: "Dispatch, billing and leadership could all request draft order changes at the brokerage Endurance studied in September 2026. brainOS used each sender’s role to decide which records and tools they could access.",
     columns: ["Role", "What the person can do", "What to check"],
     rows: [
       ["Dispatch", "Look up a load in McLeod and request a draft change in Teams.", "Check stops, local times and rates against the load sheet. Dispatch has no billing tools."],

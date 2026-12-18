@@ -4,7 +4,7 @@ export const demos = {
   construction: {name:'Canyon Ridge Construction', topic:'Construction', url:'/demos/construction/index.html'},
   realEstate: {name:'Blackwater Partners', topic:'Real estate', url:'/demos/real-estate.html'},
   dealer: {name:'Suncrest Motor Group', topic:'Dealerships', url:'/demos/dealership.html'},
-  freight: {name:'Logistics Brokerage Brain OS', topic:'Freight brokerage', url:'/demos/freight.html'}
+  freight: {name:'Logistics Brokerage brainOS', topic:'Freight brokerage', url:'/demos/freight.html'}
 };
 const modal = document.querySelector('#modal');
 const content = document.querySelector('#modal-content');

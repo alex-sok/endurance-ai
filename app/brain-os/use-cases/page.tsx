@@ -13,7 +13,7 @@ import {
 } from './content';
 
 export const metadata = pageMetadata("/brain-os/use-cases");
-const headline = "Freight dispatch with Brain OS";
+const headline = "Freight dispatch with brainOS";
 
 export default function UseCasesPage() {
   const weekdayRows = ADOPTION.weekdays.labels.map((d, i) => [d, ADOPTION.weekdays.lastWeek[i], ADOPTION.weekdays.thisWeek[i]]);
@@ -45,7 +45,7 @@ export default function UseCasesPage() {
         <section id="product" className="bp-section" aria-labelledby="product-title">
           <div className="wrap bp-product-story">
             <div className="bp-product-copy">
-              <Heading kicker="A LOOK INSIDE BRAIN OS" title={['From dispatch to billing.', 'One load at a time.']} lede="Loads, invoices, and exceptions in one working view. Explore how Brain OS could bring the pieces of a logistics business together." id="product-title" />
+              <Heading kicker="A LOOK INSIDE brainOS" title={['From dispatch to billing.', 'One load at a time.']} lede="Loads, invoices, and exceptions in one working view. Explore how brainOS could bring the pieces of a logistics business together." id="product-title" />
               <ol className="bp-image-notes">
                 <li><span>01</span><div><h3>See the day at a glance.</h3><p>An operating picture of the work in flight, from loads to billing.</p></div></li>
                 <li><span>02</span><div><h3>Keep the details in reach.</h3><p>Each load carries its lane, carrier, costs, and current status.</p></div></li>
@@ -76,7 +76,7 @@ export default function UseCasesPage() {
                     <p className="bp-ba-meta">{row.beforeMeta.map(m => <span key={m}>{m}</span>)}</p>
                   </div>
                   <div className="bp-after">
-                    <p className="bp-ba-tag">WITH BRAIN OS</p>
+                    <p className="bp-ba-tag">WITH brainOS</p>
                     <p>{row.after}</p>
                     <StepsStrip steps={row.afterSteps} unit="asks" />
                     <p className="bp-ba-meta">{row.afterMeta.map(m => <span key={m}>{m}</span>)}</p>
@@ -102,7 +102,7 @@ export default function UseCasesPage() {
                 columns={['Week to', 'People']}
                 rows={ADOPTION.people.points.map(p => [p.label, p.value])}
               >
-                <ColumnChart points={ADOPTION.people.points} unit="people" label="People who asked Brain OS something each week, rising from 12 to 35 over six weeks" />
+                <ColumnChart points={ADOPTION.people.points} unit="people" label="People who asked brainOS something each week, rising from 12 to 35 over six weeks" />
               </ChartCard>
               <ChartCard
                 title={ADOPTION.weekdays.title}
@@ -181,7 +181,7 @@ export default function UseCasesPage() {
             </div>
             <div className="bp-callout" id="order-counts">
               <h3 className="small-label">Why does the chart show 13 voids?</h3>
-              <p>The team voided 13 orders during the reporting window, regardless of when they were created. Of the 94 new orders, the team later voided nine through Brain OS. The records shown here don’t establish the reasons for those voids or an error rate.</p>
+              <p>The team voided 13 orders during the reporting window, regardless of when they were created. Of the 94 new orders, the team later voided nine through brainOS. The records shown here don’t establish the reasons for those voids or an error rate.</p>
               <p><a href="/research/freight-operations#dispatch" className="bp-quiet-link">Check the order counts and download the figures</a></p>
               <a href="/brain-os/technical#limits" className="bp-quiet-link">Read the documented limits of order entry</a>
             </div>
@@ -207,7 +207,7 @@ export default function UseCasesPage() {
           <div className="wrap">
             <Heading kicker={CALC.kicker} title={CALC.title} lede={CALC.lede} id="calc-title" />
             <div id="impact-tool"><ImpactCalculator /></div>
-            <p className="bp-calc-foot">{CALC.foot} <a className="bp-quiet-link" href="/pricing">Compare Brain OS plans</a></p>
+            <p className="bp-calc-foot">{CALC.foot} <a className="bp-quiet-link" href="/pricing">Compare brainOS plans</a></p>
           </div>
         </section>
 
@@ -250,7 +250,7 @@ export default function UseCasesPage() {
               <ContextImage src="depot" />
             </div>
             <table className="bp-spec">
-              <thead><tr><th scope="col">Industry</th><th scope="col">Where the answers live</th><th scope="col">Brain OS</th></tr></thead>
+              <thead><tr><th scope="col">Industry</th><th scope="col">Where the answers live</th><th scope="col">brainOS</th></tr></thead>
               <tbody>
                 {FIT.systems.rows.map(r => (
                   <tr key={r.industry}><th scope="row">{r.industry}</th><td>{r.systems}</td><td>{r.status}</td></tr>

@@ -49,7 +49,7 @@ export default function SystemPage() {
           <p>The delivery is signed. The $200 unloading fee still needs a receipt.</p><button className="quiet" data-app="billing">Review the record</button></div>
       </section>
       <section className="wrap chapter ledger" id="recipes"><div><h2>Layouts</h2></div>
-        <div className="faq"><details open><summary>Technical guide</summary><p>Keep the section links in view. Give the reader a worked example before the architecture diagram.</p><a className="inline" href="/brain-os/technical">Inside Brain OS</a></details>
+        <div className="faq"><details open><summary>Technical guide</summary><p>Keep the section links in view. Give the reader a worked example before the architecture diagram.</p><a className="inline" href="/brain-os/technical">Inside brainOS</a></details>
           <details><summary>Case study</summary><p>Place the measurement dates and limitations next to the results.</p><a className="inline" href="/brain-os/use-cases">A week in freight</a></details>
         </div>
       </section>
