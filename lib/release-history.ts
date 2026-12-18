@@ -55,6 +55,7 @@ const decemberRelease = new Set([
   "/research/freight-operations",
   "/tools",
   "/tools/accessorial-revenue",
+  "/tools/ai-agent-roi",
   "/tools/capital-call",
   "/tools/capital-draw",
   "/tools/construction-wip",

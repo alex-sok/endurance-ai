@@ -40,6 +40,7 @@ test("release history preserves publication dates and never dates a new staging 
   assert.equal(releaseDates("/brain-os/use-cases").published, "2026-09-26");
   assert.equal(releaseDates("/brain-os/technical").published, "2026-09-26");
   assert.equal(releaseDates("/tools/construction-wip").published, "2026-12-17");
+  assert.equal(releaseDates("/tools/ai-agent-roi").published, "2026-12-17");
   for (const path of ["/pilots", ...industries.map(slug => "/pilots/" + slug)]) {
     assert.deepEqual(releaseDates(path), { published: "2026-12-17", modified: "2026-12-17" });
   }
