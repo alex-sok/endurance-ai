@@ -117,6 +117,6 @@ export function calculate(tool: Tool, raw: string[]) {
   const i = direction > 0 ? 0 : direction === 0 ? 1 : 2;
   const overpaid = tool === "capital-draw" && detail < 0;
   return { detail: detail / 100, signed: signed / 100,
-    label: overpaid ? "Prior payments exceed certification" : sheet.labels[i],
-    advice: overpaid ? "The negative balance includes prior payments above the net certified value. Review both the earlier payments and the full request." : sheet.advice[i] };
+    label: overpaid ? "Request plus prior excess" : sheet.labels[i],
+    advice: overpaid ? "Earlier payments already exceed the net certified value. This figure combines the prior excess and the entire new request. Review both before releasing funds." : sheet.advice[i] };
 }

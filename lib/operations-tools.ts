@@ -39,6 +39,4 @@ export const toolPages = Object.fromEntries(toolNames.map(name => {
 export const toolForPage: Partial<Record<string, Tool>> = Object.fromEntries(
   toolNames.map(tool => [toolIndex[tool].guide, tool]),
 );
-toolForPage["/guides/unbilled-loads"] = "accessorial-revenue";
 toolForPage["/workflows/carrier-invoice-audit"] = "accessorial-revenue";
-toolForPage["/use-cases/freight-brokerage"] = "accessorial-revenue";

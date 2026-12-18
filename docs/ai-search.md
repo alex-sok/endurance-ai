@@ -11,7 +11,7 @@ node --test --test-force-exit scripts/search-referral.test.mjs scripts/website-l
 python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-live
 ```
 
-The staging crawl requires a noindex header and production canonical URLs. It checks the XML response, internal routes to all sitemap entries, both freight downloads, share images, page fragments, crawler rules, article sources and the optional reading list at `/llms.txt`. The `--compare-live` option also reads the public robots file and sitemap and reports URLs that would disappear on release. Review any intentional removals and their redirects before launch. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers eligibility and content quality.
+The staging crawl requires a noindex header and production canonical URLs. It checks the XML response, internal routes to all sitemap entries, the freight files, study CSV, operations workbook and buyer checklist, share images, page fragments, crawler rules, article sources and the optional reading list at `/llms.txt`. The `--compare-live` option also reads the public robots file and sitemap and reports URLs that would disappear on release. Review any intentional removals and their redirects before launch. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers eligibility and content quality.
 
 For a Google fetch warning, run `python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only` against the current public version. This checks direct access to both files, the sitemap address in robots.txt, crawler permissions, XML format and production URLs. It works while staging has additional pages. No check submits URLs to a search engine. Confirm processing separately in the [Sitemaps report](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F).
 
@@ -59,6 +59,14 @@ python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-l
 The crawl checks the main page text for evidence phrases, compares repeated amounts and access levels, verifies the sample invoice arithmetic and checks the article links. A pass establishes that the page contains the chosen evidence. A person still needs to judge whether an engine used it correctly. Filter the tracker by industry to review a question group and its observations. CSV exports include all industries.
 
 Open the generated HTML locally. Use **Copy question** and record each answer separately. Check the actual recommendation, product, dates, monetary thresholds and whether a citation supports the claim. Keep sample amounts separate from customer measurements. Record other vendors and disputed details in the supplied fields. The tracker excludes unavailable responses from the answer counts. Export observations as CSV before changing browsers or moving the HTML file. Compare like-for-like engines, question groups and dates. Weekly visibility measures should use unbranded questions only.
+
+## Checking citations and research
+
+Use `app/evidence/references.ts` for outside sources. Confirm the passage supports the specific workflow or term in the accompanying note. The fictional inputs, pilot proposals and product claims need their own labels or first-party evidence. The build checks visible links against article citations. Review external pages separately for changes, especially when a publisher restricts automated requests.
+
+Keep the freight analysis in `app/research/freight-operations/analysis.ts` aligned with the two published summaries. Keep the time windows and denominators separate. The research page and its downloadable table share the same calculations. Any change to the operations formulas requires a matching revision to the Excel file and the browser tests. The crawl checks the five example cells. Also change the inputs in a spreadsheet editor and check zero, blank, excess-payment and partial-payment cases.
+
+For a private answer test, capture only the main text of Endurance pages. Rank pages for unbranded questions before giving the first result to a reading model. Record the intended page's rank, competing pages, answer span, expected phrase and the output when given the intended page directly. Keep initial and revised scenarios separate. A rerun after editing measures the same questions. Use new questions for an independent sample. Measure public citations separately after release.
 
 ## Evidence and updates
 
