@@ -106,10 +106,31 @@ The report never updates [the reviewed baseline](citation-baseline.json). After 
 
 The 13 practical examples live in `app/evidence/practical-check.tsx`. The compatibility page uses the technical guide’s documented permissions and links to all 55 proposed tests. Keep internal use and illustrations distinct from customer deployments. When a fictional workspace changes, replay both steps from `lib/walkthroughs.ts`, capture the updated sample screens at 1440 × 930 and check the text and captions against the record. The HTML guide and downloadable text share those steps. The separate interactive demo files keep their indexing restrictions.
 
+### Pilot exercises and links
+
+Use `lib/industry-reading.ts` to connect each industry to a calculator, a finance guide and an optional illustrated walkthrough. Keep the equivalent practice records in `app/pilots/examples.ts`. Use fictional values with a matching case, differences in both directions and one missing input. Check each amount independently against the worksheet. Run `python3 scripts/pilot-kits.py --write` after an edit and commit the updated ZIPs. The staging workflow verifies the archives and the calculator results. The full crawl also compares the downloaded bytes to the tracked files.
+
+### Private visibility report
+
+Keep aggregate snapshots, model files and the finished dashboard outside the website checkout. The dashboard runs locally without analytics or remote requests. Select a single host and window for each traffic report. Treat all test-host data as QA. Never combine it with buyer activity.
+
+1. Save the output of `scripts/ai-search-report.mjs` above in a private folder. Set `D` to that folder and `MODEL` to an existing SQuAD DistilBERT folder with `tokenizer.json` and `model_quantized.onnx`. The optional reader uses Python with numpy, onnxruntime and tokenizers. It makes no requests.
+2. Read the verified public property's Search Console and Bing AI Performance reports. Save `reports.json` in the private folder. It takes `checked`, `google` (query processing status), `sitemap` (observed status) and `bing` with `start`, `end`, `citations` and `avgPages`. Enter only totals shown by Bing. Keep the original period attached. Use null for unavailable counts.
+3. Run the checks for the deployed staging revision. For comparisons, pass `--before` with an earlier run of these same 24 questions. Use `--daily` only for a matching first request snapshot with daily `date_pacific` and `google_referred_html_requests` columns.
+
+```sh
+python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --corpus "$D/pages.json"
+python3 scripts/answer-challenges.py "$D/pages.json" "$MODEL" "$D/answers.json"
+python3 scripts/build-visibility.py --requests "$D/public.json" "$D/staging.json" \
+  --reports "$D/reports.json" --answers "$D/answers.json" --output "$D/visibility.html"
+```
+
+Open the private report locally. **Update data** accepts fresh JSON snapshots, the Search Console query CSV and Bing's grounding query and cited page tables. Select the export window and save a new private copy. Query and page samples can omit activity. Compare reported citations separately from crawler requests and referrals. Review the excerpts and source links for each missed question. A phrase match alone cannot establish whether an assistant gave sound advice.
+
 ## Evidence and updates
 
 - The [technical guide and freight study deployment](https://github.com/alex-sok/endurance-ai/commit/8bdb2aa) succeeded on September 26, 2026, Pacific time. The [Margins study deployment](https://github.com/alex-sok/endurance-ai/commit/b24b862) succeeded on September 3, 2026. GitHub production deployment IDs were `6680485569` and `6257161085`. Article dates describe the page. Dates in the study describe the underlying records.
-- On the first successful public release of the guides and buyer resources, record their confirmed publication dates in `app/structured-data.tsx`. Only change an article’s update date after a substantive edit. Credit Endurance AI Labs as the author unless an individual byline has been verified. An illustration of a connector is insufficient evidence of production availability.
+- The [December 17, 2026 release](https://github.com/alex-sok/endurance-ai/commit/7c46c34) confirmed the new guide inventory. Maintain the frozen public dates in `lib/release-history.ts`. After a confirmed release, add new paths and update only substantively changed pages. Preserve first publication dates. The byline, Open Graph, Article schema and sitemap share the same source. Leave the external marketplace undated. Keep unreleased paths such as pilot kits undated until a release is confirmed. Credit Endurance AI Labs as the author unless an individual byline has been verified. An illustration of a connector is insufficient evidence of production availability.
 - The signed agreement determines how the implementation and mispayment credits interact. Keep the two triggers separate and check the actual written quote before combining amounts.
 - To add a workflow, integration or comparison, edit the page inventory in `lib/buyer-pages.ts`, the corresponding resource in `app/buyer-resources` and the matching source check. Include direct links to the documented workflow and a scoped example. Preview on mobile with the shared navigation and confirm the booking path.
 

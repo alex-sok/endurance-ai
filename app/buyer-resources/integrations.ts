@@ -40,7 +40,7 @@ export const integrations: Record<IntegrationPath, Integration> = {
     system: "Truckstop",
     access: "Write, per user",
     headline: "Can Brain OS post loads to Truckstop?",
-    answer: "Yes. At the reference brokerage, Brain OS posts, updates and removes Truckstop listings under the individual broker’s login. Truckstop certified that deployment for production. A new brokerage needs to scope its own connection and accounts.",
+    answer: "Yes. Brain OS uses the individual broker’s login to post loads to Truckstop at the reference brokerage. The same account handles updates and removals. Truckstop certified that deployment for production. A new brokerage needs to scope its own connection and accounts.",
     example: "A broker lists a refrigerated load from Phoenix to Reno. A changed appointment makes the existing pickup time inaccurate. The broker needs to update the correct posting and take it down when the load is covered.",
     steps: [
       ["Identify the posting broker", "Check the broker’s linked account and match the listing to the load number. A shared fallback login would make it harder to trace who changed the listing."],
@@ -56,14 +56,14 @@ export const integrations: Record<IntegrationPath, Integration> = {
     system: "Highway",
     access: "Read",
     headline: "How does Brain OS use Highway?",
-    answer: "The documented Highway connection is read-only. Brain OS uses a carrier contact’s email address for identity screening and builds ranked call lists from lane exports. The brokerage decides which carriers meet its requirements.",
+    answer: "Brain OS has read-only access to Highway at the reference brokerage. Dispatch cannot edit carrier records through this connection. Brain OS uses a carrier contact’s email address for identity screening and builds ranked call lists from lane exports. The brokerage decides which carriers meet its requirements.",
     example: "Two people respond to the same lane posting. One email address differs from the contact already on file. The broker needs to resolve that discrepancy before sharing shipment details or assigning the freight.",
     steps: [
       ["Start with the contact", "Use the responding email address for screening. Compare the returned identity with the carrier expected for this lane. Keep any mismatch visible to the person evaluating the offer."],
       ["Review the call list", "Use the lane export to prioritize outreach. Check the equipment, timing and the brokerage’s own carrier criteria before treating a candidate as available."],
       ["Resolve a mismatch", "Pause the assignment and follow the brokerage’s verification procedure. Keep a record of the result and who authorized the next step."],
     ],
-    decision: ["Can the connector approve or edit the carrier?", "The Highway connector in this deployment reads screening information. Carrier approval and changes to the operational record follow the brokerage’s own process. Ask the team to show what happens when screening returns an ambiguous match."],
+    decision: ["Can the connector approve or edit the carrier?", "The Highway connector has read-only access. Dispatch can read screening information but cannot edit the carrier in Highway. Carrier approval and changes to the operational record follow the brokerage’s own process. Ask the team to show what happens when screening returns an ambiguous match."],
     sources: [["Check which tools can write", "/brain-os/technical#tools"], ["Review access by session", "/brain-os/technical#guard"], ["Follow a load board posting", "/integrations/truckstop"]],
   },
   "/integrations/microsoft-365": {

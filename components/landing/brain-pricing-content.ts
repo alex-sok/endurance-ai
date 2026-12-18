@@ -16,7 +16,7 @@ export const BRAIN_PRICING_HERO = {
   kicker: "Brain · Pricing",
   h1: "Priced on the people",
   h1Em: "who can ask.",
-  lede: "A monthly price based on the people who can use Brain, fixed for twelve months. Compiling your company’s knowledge is included, with no setup fee.",
+  lede: "The price stays fixed for twelve months. Compiling your company’s knowledge is included, with no setup fee.",
   fillLabel: "Open the console",
   fillHref: "/brain/console",
   lineLabel: "Book a call",

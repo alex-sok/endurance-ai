@@ -1,0 +1,170 @@
+[
+  {
+    "group": "Pricing",
+    "path": "/brain/pricing",
+    "question": "At 25 people, do we pay $1,950 for Brain or what monthly price applies?",
+    "key": "$1,250",
+    "scope": "The first Brain tier covers up to 25 people."
+  },
+  {
+    "group": "Pricing",
+    "path": "/margins/pricing",
+    "question": "Is $1,950 the annual fee for 25 to 40 Margins payees? What is the yearly amount?",
+    "key": "$23,400",
+    "scope": "The monthly charge is $1,950 for this range."
+  },
+  {
+    "group": "Pricing",
+    "path": "/margins/pricing",
+    "question": "Do 41 payees still get the 40-payee Margins price? What is the monthly rate?",
+    "key": "$2,750",
+    "scope": "The 41–70 payee tier starts at 41."
+  },
+  {
+    "group": "Pricing",
+    "path": "/margins/pricing",
+    "question": "Does the Margins implementation credit start at signature or when which run closes?",
+    "key": "third live run",
+    "scope": "Credits start in the month the third live run closes."
+  },
+  {
+    "group": "Pricing",
+    "path": "/margins/pricing",
+    "question": "Is $9,500 the cutoff for the mispayment credit? Below what amount must caught mispayments fall?",
+    "key": "$12,000",
+    "scope": "The credit is $9,500 if identified mispayments are below $12,000 in the first twelve months."
+  },
+  {
+    "group": "Pricing",
+    "path": "/margins/pricing",
+    "question": "Can I automatically count both $9,500 credits? What document confirms whether they can be combined?",
+    "key": "written quote",
+    "scope": "Keep the credits separate and confirm how they interact in the written quote."
+  },
+  {
+    "group": "Product scope",
+    "path": "/products",
+    "question": "Which separately scoped product can update a TMS order if my Brain knowledge plan cannot?",
+    "key": "Brain OS",
+    "scope": "Brain handles sourced answers. A TMS write requires a separately scoped Brain OS workflow."
+  },
+  {
+    "group": "Product scope",
+    "path": "/products",
+    "question": "Should I use the company knowledge base to calculate freight broker commissions? Which product handles them?",
+    "key": "Margins",
+    "scope": "Margins is the freight commission product."
+  },
+  {
+    "group": "Product scope",
+    "path": "/products",
+    "question": "Is Financial Ops a separate ledger? Which platform does Financial Ops bring into finance?",
+    "key": "Brain OS",
+    "scope": "Financial Ops uses Brain OS with the existing ledger."
+  },
+  {
+    "group": "Product scope",
+    "path": "/products",
+    "question": "If I want sourced answers without dispatch workflows, which knowledge product should I choose?",
+    "key": "Brain",
+    "scope": "Brain is the knowledge product."
+  },
+  {
+    "group": "Product scope",
+    "path": "/trust",
+    "question": "Is a two-day trial a full rollout? How long did the reference Brain OS rollout take?",
+    "key": "nine weeks",
+    "scope": "One deployment’s timing cannot set the schedule for another."
+  },
+  {
+    "group": "Product scope",
+    "path": "/trust",
+    "question": "Is the nine-week rollout the Margins pilot? How long does the pay run comparison take?",
+    "key": "two to three days",
+    "scope": "The Margins comparison has a different scope."
+  },
+  {
+    "group": "Integration limits",
+    "path": "/integrations/microsoft-365",
+    "question": "Can every manager see personal mail or who can read a connected personal mailbox?",
+    "key": "owner",
+    "scope": "Personal mail requires consent and remains owner-only in this deployment."
+  },
+  {
+    "group": "Integration limits",
+    "path": "/integrations/highway",
+    "question": "Can dispatch edit carrier information in Highway? What kind of access does the connector have?",
+    "key": "read-only",
+    "scope": "Highway was read-only at the reference brokerage."
+  },
+  {
+    "group": "Integration limits",
+    "path": "/integrations/truckstop",
+    "question": "For Truckstop posts, whose login does Brain OS use instead of a shared account?",
+    "key": "individual broker",
+    "scope": "The reference deployment posts under the individual broker’s account."
+  },
+  {
+    "group": "Integration limits",
+    "path": "/compatibility",
+    "question": "Did the freight team post to DAT? Which system handled live load board posts?",
+    "key": "Truckstop",
+    "scope": "DAT was in development at the time of the reference deployment."
+  },
+  {
+    "group": "Integration limits",
+    "path": "/integrations/mcleod",
+    "question": "Can a preview alone change an order? What does the McLeod connector require to save it?",
+    "key": "confirmation call",
+    "scope": "A separate confirmation call is required and cannot independently verify a person’s approval."
+  },
+  {
+    "group": "Integration limits",
+    "path": "/compatibility",
+    "question": "Was QuickBooks connected at the September brokerage or was its appearance illustrative?",
+    "key": "no QuickBooks connection",
+    "scope": "The freight illustration is not evidence of a live QuickBooks connection."
+  },
+  {
+    "group": "Evidence",
+    "path": "/research/freight-operations",
+    "question": "Were all 375 changes new orders? How many orders were created?",
+    "key": "94",
+    "scope": "94 new orders out of 375 recorded changes."
+  },
+  {
+    "group": "Evidence",
+    "path": "/research/freight-operations",
+    "question": "Were all 13 voids for newly created orders? How many later voids tied to those 94 orders?",
+    "key": "nine",
+    "scope": "Only nine later voids related to those 94 orders."
+  },
+  {
+    "group": "Evidence",
+    "path": "/research/freight-operations",
+    "question": "Are 38,015 audit lines the denominator for duplicate loads? How many loads were priced?",
+    "key": "24,299",
+    "scope": "The denominator is priced loads, with a separate count of audit lines."
+  },
+  {
+    "group": "Evidence",
+    "path": "/research/freight-operations",
+    "question": "Was $5,491 a monthly saving? Across how many closed weekly runs were the duplicates measured?",
+    "key": "20",
+    "scope": "One brokerage, 20 closed weekly runs. No monthly guarantee."
+  },
+  {
+    "group": "Evidence",
+    "path": "/research/freight-operations",
+    "question": "Does 8.23 mean a percentage? Per how many priced loads were duplicate loads measured?",
+    "key": "10,000",
+    "scope": "8.23 duplicates per 10,000 loads priced."
+  },
+  {
+    "group": "Evidence",
+    "path": "/research/freight-operations",
+    "question": "Is $274.55 the entire amount at risk? How much was flagged across all 20 duplicate loads?",
+    "key": "$5,491",
+    "scope": "$274.55 per duplicate and about $5,491 across the sample."
+  }
+]

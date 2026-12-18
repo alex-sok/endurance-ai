@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { StructuredData } from "@/app/structured-data";
@@ -24,6 +25,7 @@ export default function Tools() {
         <h1>{title}</h1>
         <p className="lead">Try a fictional record or enter your own numbers. Each calculator runs in your browser. Download one Excel workbook with all twelve industry worksheets for batch review.</p>
         <a className={ui.source} href={workbook} download><Download size={18}/>Download 12 Excel worksheets</a>
+        <GuideLink className={ui.source} href="/pilots">Test a workflow with a pilot kit<ArrowUpRight size={18}/></GuideLink>
       </header>
       <nav className={`wrap ${styles.directory}`} aria-label="Calculators">
         {toolNames.map(tool => <a key={tool} href={toolPath(tool)}>

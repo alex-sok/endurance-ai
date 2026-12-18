@@ -21,7 +21,7 @@ export const PRICING_HERO = {
   kicker: "Margins · Pricing",
   h1: "One number a month,",
   h1Em: "fixed for twelve months.",
-  lede: "Set once from your own pay runs, fixed for the year, and priced on the people your run pays.",
+  lede: `Margins costs ${BANDS[0].monthly} per month (${BANDS[0].annual} per year) for ${BANDS[0].range} weekly payees. For ${BANDS[1].range} payees, the monthly price is ${BANDS[1].monthly}. Closed runs determine the band at signature. That price holds for twelve months.`,
   fillLabel: "Open the live demo",
   fillHref: "/margins/app/commissions",
   lineLabel: "Book a call",
@@ -37,7 +37,7 @@ export const PRICE_BLOCK = {
 export const YEAR_BLOCK = {
   kicker: "02 · What a year costs",
   title: "How the implementation credit works",
-  note: `Implementation costs ${PRICE.implementation} at signature. Subscription credits begin in the month your third live run closes and continue for twelve months. That works out to about ${PRICE.implementationCredit} per month. Your written quote sets the exact installments and rounding.`,
+  note: `Implementation costs ${PRICE.implementation} at signature. The implementation credit starts in the month your third live run closes. It reduces your subscription bill for twelve months. That works out to about ${PRICE.implementationCredit} per month. Your written quote sets the exact installments and rounding.`,
 };
 
 export const BUYS_BLOCK = {
@@ -66,11 +66,11 @@ export const TRUST_BLOCK = {
     },
     {
       label: "A credit tied to mispayments caught",
-      body: `If Margins catches less than ${PRICE.warrantyBar} in mispayments during your first twelve months, the stated credit is ${PRICE.implementation}. The published threshold concerns mispayments caught before payment.`,
+      body: `The mispayment threshold is ${PRICE.warrantyBar}. If Margins catches less than ${PRICE.warrantyBar} in mispayments before payment during your first twelve months, the stated credit is ${PRICE.implementation}.`,
     },
     {
       label: "How do the two credits interact?",
-      body: "The monthly credit depends on when a live run closes. The mispayment credit depends on the amount caught. Use your written quote to confirm eligibility, timing and whether the credits can be combined before calculating your total cost.",
+      body: "The implementation credit starts when your third live run closes. The mispayment credit depends on the amount caught. Use your written quote to confirm eligibility, timing and whether the credits can be combined before calculating your total cost.",
     },
   ],
 };

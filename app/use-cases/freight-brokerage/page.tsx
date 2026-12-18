@@ -2,6 +2,7 @@ import { ArrowDown } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "@/app/industry-resources/industry-main";
+import { IndustryReading } from "@/app/industry-resources/reading";
 import { dispatchChanges, dispatchTotal, studyPath } from "@/app/research/freight-operations/analysis";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
@@ -163,7 +164,6 @@ export default function FreightBrokeragePage() {
                 team prepares by hand.
               </p>
               <GuideLink className="inline" href="/guides/unbilled-loads">Build an unbilled loads report</GuideLink>
-              <GuideLink className="inline" href="/tools/accessorial-revenue">Check unbilled accessorials</GuideLink>
             </article>
             <article>
               <h3>Can we also calculate broker commissions?</h3>
@@ -176,6 +176,7 @@ export default function FreightBrokeragePage() {
           </div>
         </section>
 
+        <IndustryReading industry="freight-brokerage"/>
         <section className="wrap contact" id="contact">
           <div>
             <h2>Supercharge your logistics ops</h2>
