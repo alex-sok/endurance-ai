@@ -225,6 +225,7 @@ export function CommissionPricing() {
           <aside className="story-wrap rate-notes">
             <p>{PRICE_BLOCK.note}</p>
             <p className="price-source">{PRICE_BLOCK.colophon}</p>
+            <p>At one brokerage, Margins stopped 20 duplicate loads before payment across 20 weekly runs, preventing about $5,491 in duplicate commissions. <a className="inline" href="/margins/proof#counting">See how the brokerage counted them</a>.</p>
           </aside>
           <section className="story-wrap story-section" id="year">
             <StoryIntro title={YEAR_BLOCK.title}>

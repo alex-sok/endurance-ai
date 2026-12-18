@@ -39,7 +39,7 @@ export const guides = {
   },
   "rain-check-review": {
     app: "weather",
-    finding: "Eight groups meet this club’s sample rain check rules. Before issuing a credit, distinguish earlier credits from newly eligible bookings.",
+    finding: "Of the 12 groups affected by the noon closure, eight qualify for rain checks under the sample policy. Before issuing a credit, distinguish earlier credits from newly eligible bookings.",
     answer: "Match the closure window to the affected tee times and the club’s written eligibility rules. Separate affected groups from eligible groups and check for credits already issued.",
     change: "Two eligible groups were credited",
     revised: "Of eight eligible groups, six still need review for a new credit. Leave the two earlier credits linked to their bookings.",

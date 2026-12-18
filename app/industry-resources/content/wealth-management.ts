@@ -42,7 +42,7 @@ export const guides = {
   },
   "capital-call-records": {
     app: "capital-reserves",
-    finding: "Use the amended notice to confirm the due date. Record the prior version without counting both calls in the same forecast.",
+    finding: "When a capital call moves outside the forecast window, verify the amended notice and its due date. Record the prior version without counting both calls in the same forecast.",
     answer: "Pair the forecast version with the dated cash record and list the calls included in the review period. Ask the operations lead to explain any shortfall against the desk’s sample threshold.",
     change: "A call date moves beyond the period",
     revised: "Mark the previous coverage figure as needing a refresh. Ask the owner to confirm the amended notice and recompute the period before clearing the flag.",

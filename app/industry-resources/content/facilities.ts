@@ -15,7 +15,7 @@ export const guides = {
   },
   "vendor-visit-verification": {
     app: "vendor-match",
-    finding: "Building logs support two vendor visits. Ask the site team for the third visit record before accepting all three charges.",
+    finding: "The site logs support two visits from the maintenance vendor. Ask the site team for the third visit record before accepting all three charges.",
     answer: "Reconcile each billed visit to a completed work order or signed site log. Ask the vendor for evidence of unmatched visits before approving the disputed portion.",
     change: "A third visit log arrives",
     revised: "Verify the site, date and service reference. If all three are distinct, remove the visit-count exception and pass the rate check to accounts payable.",

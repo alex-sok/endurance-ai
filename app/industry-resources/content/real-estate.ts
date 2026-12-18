@@ -3,7 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "broker-deal-intake": {
     app: "re-deal-screen-underwrite-ic",
-    finding: "The inbox contains twelve separate deals. A new document for an existing offering can change its screening status without increasing the deal count.",
+    finding: "After combining repeat messages in the broker inbox, twelve distinct property opportunities remain. A new document for an existing offering can change its screening status without increasing the deal count.",
     answer: "Group submissions by property and offering, keep the newest package with its source and separate incomplete files from those reviewed against the team’s mandate.",
     change: "One held package is completed",
     revised: "Return the twelfth deal to the acquisitions lead for screening. Seven still meet the sample criteria until the new material is reviewed.",

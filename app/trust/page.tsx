@@ -21,13 +21,13 @@ const sections = [
   },
   {
     id: "audit", title: "How do operators stop and trace an action?",
-    evidence: "At the reference brokerage, requested actions were logged against the requester. The pause control covers system writes, driver texts and load board posts, including scheduled work. Leadership or a maintainer releases the pause. A financial warning on outbound answers alerts the user but does not block delivery.",
+    evidence: "At the reference brokerage, requested actions were logged against the requester. The pause control covers system writes, driver texts and load board posts, including scheduled work. Leadership or a maintainer releases the pause. An outbound financial warning does not block delivery of a message. It alerts the user so they can check the answer.",
     verify: "Demonstrate the stop control on the proposed integration and verify that a queued write stays stopped. Inspect a sample audit entry. Name the person responsible for investigating and correcting a completed action in the source system.",
     links: [["Approval, audit and pause behavior", "/brain-os/technical#guard"], ["Dispatcher activity records", "/brain-os/use-cases#actions"]],
   },
   {
     id: "data", title: "Where does data go, and what security terms apply?",
-    evidence: "This page makes no certification claim. Request security reports for your proposed environment and check what each report covers. Data location, model access, retention and deletion are deployment decisions. The public technical guide documents one configuration. A buyer needs written terms for the proposed environment, including any model provider’s handling of prompts and files.",
+    evidence: "Endurance makes no certification claim in this guide. Request security reports for your proposed environment and check what each report covers. Data location, model access, retention and deletion are deployment decisions. The public technical guide documents one configuration. A buyer needs written terms for the proposed environment, including any model provider’s handling of prompts and files.",
     verify: "Ask for the data flow from source to model, logs and backups. Confirm hosting region, providers, training terms, retention periods, deletion owner and incident contact.",
     links: [["Architecture review questions", "/brain-os/technical#runs"], ["Documented limits", "/brain-os/technical#limits"]],
   },

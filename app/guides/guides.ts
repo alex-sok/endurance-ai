@@ -60,7 +60,7 @@ export const guides: Guide[] = [
     desk: "Billing",
     illustration: "depot",
     headline: "How do you find delivered but unbilled loads?",
-    answer: "Filter your transportation management system (TMS) for delivered loads with no bill date. Check each load against the invoice register, the customer’s terms and the signed proof of delivery. Assign someone to follow up on each missing document.",
+    answer: "Filter your transportation management system (TMS) for delivered loads with no bill date. Check each load against the invoice register, the customer’s terms and the signed proof of delivery. For each missing document, assign an owner. Brain OS can flag a missing proof of delivery or a charge that needs a separate receipt.",
     sample: {
       title: "Load 608",
       rows: [

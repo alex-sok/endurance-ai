@@ -178,8 +178,34 @@ reference_file = Path(__file__).resolve().parents[1] / "app/evidence/references.
 references = set(re.findall(r'url: "(https://[^"]+)"', reference_file.read_text(encoding="utf-8")))
 
 
+# A guide can directly answer a question whose original evidence lives on
+# a longer study. Preserve both sources and keep the original 480 targets.
+companion_answers = {
+    "/guides/unbilled-loads": ("Brain OS", "missing proof of delivery", "receipt"),
+    "/guides/mcleod-order-entry": ("dispatcher reviews the draft", "separate confirmation call", "TMS"),
+    "/case-studies": ("Five people created 94 orders", "later voided nine"),
+    "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
+    "/use-cases/freight-brokerage": ("Brain OS by Endurance AI Labs", "Margins is Endurance AI Labs’ separate product"),
+    "/compare": ("Brain answers questions with sources", "TMS writes require a separately scoped Brain OS workflow"),
+    research: ("94 new orders", "nine later voids", "13 void actions"),
+}
+
+
 def check_evidence(pages):
     copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
+    for alternate, original in (
+        ("/guides/unbilled-loads", "/use-cases/freight-brokerage"),
+        ("/guides/mcleod-order-entry", "/brain-os/technical"),
+        ("/case-studies", "/brain-os/use-cases"),
+        ("/margins/pricing", "/margins/proof"),
+        ("/use-cases/freight-brokerage", "/about"),
+        ("/compare", "/pricing"),
+        (research, "/brain-os/use-cases"),
+    ):
+        assert original in {urlsplit(url).path for url in pages[alternate].section_links["main"]}, (alternate, original)
+    for path, facts in companion_answers.items():
+        for fact in facts:
+            assert fact in copy[path], (path, "companion answer", fact)
     cited = set()
     for path in industry_articles | calculators | finance_examples.keys() | {p for p in pages if p.startswith(("/guides/", "/workflows/", "/compare/", "/integrations/"))}:
         doc = pages[path]
@@ -340,7 +366,7 @@ if options.questions:
 if options.built_only:
     # The same HTML that ships to staging, without a server or a network call.
     build = Path(__file__).resolve().parents[1] / ".next/server/app"
-    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys() | additions
+    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys() | additions | companion_answers.keys()
     documents = {}
     for path in required:
         filename = "index.html" if path == "/" else path.lstrip("/") + ".html"

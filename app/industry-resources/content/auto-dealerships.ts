@@ -3,7 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "warranty-claim-follow-up": {
     app: "ad-warranty",
-    finding: "Obtain a written technician narrative for claim 274. The $80 shortfall belongs to another claim and needs its own follow-up.",
+    finding: "Claim 274 needs a technician narrative before the service department resubmits it. The $80 shortfall belongs to another claim and needs its own follow-up.",
     answer: "Check each repair order against the claim record. Route missing technician notes to service and reconcile the requested amount to remittance on each paid claim.",
     change: "The narrative arrives for 274",
     revised: "Attach the notes to claim 274 for resubmission review. The separate $80 difference still belongs on the payment follow-up list.",

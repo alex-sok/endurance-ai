@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight, CirclePlay, Layers, ReceiptText, Truck } from "lucide-react";
+import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "@/app/industry-resources/industry-main";
 import { recordFor } from "@/app/industry-resources/records";
@@ -101,7 +102,7 @@ export default function UseCases() {
           <button type="button" data-catalog="" aria-haspopup="dialog">
             <Layers aria-hidden="true"/>Browse the App Store<ArrowUpRight aria-hidden="true"/>
           </button>
-          <a href="/financial-ops"><ReceiptText aria-hidden="true"/>Invoice matching in Financial Ops<ArrowUpRight aria-hidden="true"/></a>
+          <GuideLink href="/financial-ops"><ReceiptText aria-hidden="true"/>Invoice matching in Financial Ops<ArrowUpRight aria-hidden="true"/></GuideLink>
           <a href="/logistics/new/"><Truck aria-hidden="true"/>Freight marketplace for shippers and carriers<ArrowUpRight aria-hidden="true"/></a>
         </div>
       </section>

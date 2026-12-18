@@ -12,7 +12,7 @@ export const choices = [
     proof: "/brain/pricing", link: "Review Brain plans by number of people",
   },
   {
-    name: "Brain OS", path: "/", task: "Use those instructions to draft an order in McLeod or find delivery paperwork before billing.",
+    name: "Brain OS", path: "/", task: "Draft an order in McLeod or find delivery paperwork before billing.",
     price: "Custom quote", terms: "Based on usage and integrations. Workflow apps and onboarding are separate.", pricing: "/book",
     buyer: "Operations teams coordinating work across systems", question: "Can dispatch change the pickup time?",
     start: "Pick a closed order, establish read access and name the dispatcher who can approve a change. Compare the proposed update with the saved record. Confirm supported actions on the specific system.",

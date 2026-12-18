@@ -43,7 +43,7 @@ export const worksheets: Record<Tool, Worksheet> = {
     tab: "Receipts",
     fields: [["Units invoiced", "units", 500], ["Units received", "units", 480], ["Invoiced unit price", "USD", 12]],
     question: "What is the value of the quantity discrepancy?",
-    answer: "Match a single invoice line to distinct posted receipts for the same order line. The invoiced unit price determines the value of the quantity difference.",
+    answer: "Match a single invoice line to distinct posted receipts for the same order line. Use the invoiced unit price to value the quantity discrepancy.",
     method: "Subtract received units from invoiced units, then multiply by the invoice price per unit. Use whole units and exclude any quantities already applied to other bills.",
     verify: "Check the unit of measure, returns and duplicate receipt IDs. Confirm price and tax separately. A matching quantity alone cannot authorize payment.",
     detail: "Invoiced less received", detailUnit: "units",

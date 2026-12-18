@@ -23,7 +23,7 @@ export const references = {
   close: {
     label: "Microsoft Learn · Financial period close",
     url: "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace",
-    note: "The close workspace tracks owners, task dependencies and completion status. Identify which unfinished task actually blocks the next review.",
+    note: "The close workspace tracks owners, task dependencies and completion status. Identify the prerequisite for the next review.",
   },
   wip: {
     label: "CMAA · Work in progress schedules",

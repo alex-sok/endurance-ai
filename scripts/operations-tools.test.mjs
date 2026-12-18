@@ -53,3 +53,20 @@ test("invalid adjustments, uncertified percentages and fractional units are flag
   assert.ok(calculate("supplier-invoice", ["2.4", "2", "12"]).error);
   assert.ok(calculate("supplier-invoice", ["1000000", "0", "999999999"]).error);
 });
+
+test("industry reviews use the right cutoff, direction and precision", () => {
+  assert.equal(calculate("design-fee", ["1.25", "10.02", "0"]).signed, 12.53);
+  assert.equal(calculate("design-fee", ["64", "150", "0"]).signed, 9600);
+  assert.equal(calculate("field-ticket", ["8", "145", "0", "0"]).signed, 1160);
+  assert.equal(calculate("field-ticket", ["6.5", "120", "80", "900"]).signed, -40);
+  assert.ok(calculate("vendor-visits", ["3", "2.5", "175"]).error);
+  assert.equal(calculate("vendor-visits", ["3", "3", "175"]).signed, 0);
+  assert.equal(calculate("golf-outing", ["6300", "2500", "0"]).signed, 3800);
+  assert.equal(calculate("golf-outing", ["500", "510", "0"]).signed, -10);
+  assert.equal(calculate("capital-call", ["100000", "1.5", "160000"]).signed, -10000);
+  assert.ok(calculate("capital-call", ["100000", "101", "0"]).error);
+  assert.equal(calculate("delivery-payout", ["1200", "0", "1140"]).signed, 60);
+  assert.ok(calculate("delivery-payout", ["10", "11", "0"]).error);
+  assert.equal(calculate("fee-realization", ["10000", "92", "9200"]).signed, 0);
+  assert.ok(calculate("fee-realization", ["100", "100.01", "0"]).error);
+});

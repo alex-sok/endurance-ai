@@ -76,7 +76,7 @@ export const checks: Record<FinanceGuide, Review> = {
     reference: "payout", next: "month-end-close",
   },
   "month-end-close": {
-    answer: "A difference blocks close when an unfinished review prevents the controller from signing off under the team’s close policy. Reconcile the records at one cutoff and assign an owner to each unresolved item.",
+    answer: "A missing approval or unresolved reconciliation can delay the controller’s sign-off under the team’s close policy. Reconcile the records at one cutoff and assign an owner to each unresolved item.",
     record: "Controller’s review queue",
     amounts: [["Assigned checks", "12"], ["Completed checks", "9"], ["Awaiting review", "3"]],
     conclusion: "Three checks remain. Review each dependency separately. Adding a disputed bill, an open receivable and a bank difference together would obscure which balance needs correction.",

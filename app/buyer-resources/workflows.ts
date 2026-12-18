@@ -7,7 +7,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     headline: "How do you audit a carrier invoice with AI?",
     answer: "Use Brain OS to compare the carrier’s bill with the signed rate confirmation, delivery record and receipts. Give the reviewer a list of differences with the document behind each amount. Leave the payment decision with accounts payable.",
     record: "Invoice CF-8121",
-    example: "The carrier bills $3,310 on load MF-1059. The signed rate supports $3,180. A $130 unloading fee needs a receipt under this agreement. Ask the carrier for the unloading receipt and confirm the load ID on it.",
+    example: "The carrier bills $3,310 on load MF-1059. The signed rate supports $3,180. The carrier must supply an unloading receipt for the extra $130 under this agreement. Check the load ID before releasing that charge.",
     steps: [
       ["Match the bill to the load", "Start with the invoice number, load ID and carrier. Search earlier bills and credits for the same shipment. If the carrier already received payment, send the new bill to reconciliation."],
       ["Read the signed terms", "Find the latest signed revision and separate linehaul from extra charges. A delivery signature shows that freight arrived. It cannot establish the price of unloading."],

@@ -60,7 +60,7 @@ export default function FreightBrokeragePage() {
             </nav>
             <h1>AI for freight brokers</h1>
             <p className="lead">
-              Brain OS by Endurance AI Labs connects your transportation management system (TMS) with dispatch messages
+              Brain OS by <GuideLink className="inline" href="/about">Endurance AI Labs</GuideLink> connects your transportation management system (TMS) with dispatch messages
               and delivery paperwork. Draft orders, find unbilled loads and see which charges
               still need a receipt.
             </p>
@@ -108,7 +108,6 @@ export default function FreightBrokeragePage() {
                 In one brokerage’s Microsoft Teams workflow, a dispatcher shares a load sheet.
                 Brain OS checks the previous trip in McLeod and applies the customer’s rules.
                 The dispatcher reviews the draft in Teams before confirming the order.
-                A separate confirmation call saves it. The connector checks the call but cannot independently verify human approval.
               </p>
               <GuideLink className="inline" href="/guides/mcleod-order-entry">See order approval in McLeod</GuideLink>
             </article>
@@ -152,7 +151,7 @@ export default function FreightBrokeragePage() {
           <div className="ledger-text">
             <article>
               <h3>What stops a draft from changing McLeod?</h3>
-              <p>The first request produces a preview. Brain OS is instructed to wait for the dispatcher’s approval. McLeod changes require a separate confirmation request. The tool checks for that request and cannot independently verify the human reply.</p>
+              <p>The first request produces a preview. Brain OS is instructed to wait for the dispatcher’s approval. McLeod changes require a separate confirmation call. The tool checks for that call and cannot independently verify the human reply.</p>
               <a className="inline" href="/brain-os/technical#guard">Check permissions by role</a>
             </article>
             <article>
@@ -169,7 +168,7 @@ export default function FreightBrokeragePage() {
             <article>
               <h3>Can we also calculate broker commissions?</h3>
               <p>
-                Margins is a separate product for calculating splits, reviewing exceptions and
+                Margins is Endurance AI Labs’ separate product for calculating splits, reviewing exceptions and
                 tracing a payout back to the original load.
               </p>
               <a className="inline" href="/margins">Explore freight broker commission software</a>

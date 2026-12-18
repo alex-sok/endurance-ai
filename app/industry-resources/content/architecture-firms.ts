@@ -3,7 +3,7 @@ import type { Guide } from "./types";
 export const guides = {
   "rfq-response-planning": {
     app: "rfp",
-    finding: "Include two staff résumés alongside the three civic projects. A shorter page limit changes the layout without reducing those requirements.",
+    finding: "The civic library bid requires two staff profiles and three civic project examples. A shorter page limit changes the layout without reducing those requirements.",
     answer: "Extract the required project types, staff credentials and page limit from the solicitation. Pair each requirement with approved material and reserve space for mandatory forms.",
     change: "The client cuts the limit to ten pages",
     revised: "Keep the three civic examples and two résumés. Rework the layout to ten pages and flag any required material that no longer fits.",

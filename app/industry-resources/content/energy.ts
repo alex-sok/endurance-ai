@@ -51,7 +51,7 @@ export const guides = {
   },
   "outage-documentation": {
     app: "outage",
-    finding: "Two job cards still await approved drawings. File names alone cannot establish whether the pending items are ready for review.",
+    finding: "Of the 18 July outage job cards, two still need approved drawings. File names alone cannot establish whether the pending items are ready for review.",
     answer: "Compare each card’s document references against the approved revision register. List missing or superseded files for document control and keep work authorization separate.",
     change: "One drawing is approved",
     revised: "After verifying its card reference, one of the 18 cards still lacks an approved drawing. Document control can follow up on the remaining reference.",
