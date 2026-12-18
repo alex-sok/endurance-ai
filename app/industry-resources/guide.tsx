@@ -45,7 +45,7 @@ function Pilot({ guide, sector }: { guide: RecordData; sector: Sector }) {
   </div>;
 }
 
-function FieldMapping({ guide, topic }: { guide: RecordData; topic: Topic }) {
+function FieldMapping({ guide, topic, sector }: { guide: RecordData; topic: Topic; sector: Sector }) {
   const [source, related, expected] = guide.mapping;
   const [scenario, failure, response] = guide.access;
   return <section className="wrap chapter ledger" id="example">
@@ -59,6 +59,7 @@ function FieldMapping({ guide, topic }: { guide: RecordData; topic: Topic }) {
         <div><dt>Related fields</dt><dd>{related}</dd></div>
         <div><dt>Expected result</dt><dd>{expected}</dd></div>
       </dl>
+      <h3>How should the {sector.name.toLowerCase()} team test for a bad match?</h3>
       <p><strong>Exception test</strong> · {guide.test}</p>
       <div id="permissions">
         <h3>{topic.title} pilot permissions</h3>
@@ -181,7 +182,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
               <p className={ui.follow}>Before closing the review, check {guide.keys}.</p>
             </div>
           </section>
-        ) : comparison ? <Comparison guide={guide} topic={topic} sector={sector}/> : <FieldMapping guide={guide} topic={topic}/>}
+        ) : comparison ? <Comparison guide={guide} topic={topic} sector={sector}/> : <FieldMapping guide={guide} topic={topic} sector={sector}/>}
         <section className="wrap chapter ledger" id="scope">
           <div><p className="eyebrow">Scope and evidence</p><h2>What to confirm</h2></div>
           <div className="ledger-text">

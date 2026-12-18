@@ -39,8 +39,8 @@ const sections = [
     links: [["Software compatibility", "/compatibility"], ["Five freight connections", "/integrations"], ["Other implementation contexts", "/brain-os/technical#travels"]],
   },
   {
-    id: "pilot", title: "What should a pilot cover?",
-    evidence: "The reference Brain OS rollout took nine weeks from initial read access to company access. The separate Margins pilot compares a pay run over two to three days. These are different scopes. Confirm the schedule and cost for your own deployment.",
+    id: "pilot", title: "How long did the freight brokerage take to roll out Brain OS?",
+    evidence: "From initial read access to company access, the implementation took nine weeks. The separate Margins pilot compares a pay run over two to three days. These are different scopes. Confirm the schedule and cost for your own deployment.",
     verify: "Choose one workflow, an owner and a closed example with a known correction. Agree on the expected result and failure conditions. Ask for a written quote covering usage, integrations, workflow apps and onboarding. Keep any implementation credit separate from any mispayment credit until the quote explains their interaction.",
     links: [["Brain OS rollout timeline", "/brain-os/use-cases#rollout"], ["Margins pilot", "/margins#pilot"], ["Margins pricing terms", "/margins/pricing"], ["Compare product pricing", "/pricing#compare"]],
   },

@@ -279,7 +279,7 @@ def check_evidence(pages):
     for path, facts in {
         "/margins/pricing": ("$1,950 per month ($23,400 per year)", "41 to 70 payees", "monthly price is $2,750",
                              "less than $12,000", "first twelve months", "whether the credits can be combined", "written quote"),
-        "/brain/pricing": ("up to 25 people", "$1,250", "26 to 45 people"),
+        "/brain/pricing": ("up to 25 people", "$1,250", "26 to 45 people", "A 26-person team", "until renewal"),
         "/integrations/highway": ("read-only access", "cannot edit"),
         "/integrations/truckstop": ("individual broker’s login", "reference brokerage"),
         "/products": ("Financial Ops uses Brain OS", "Margins handles freight broker commissions"),

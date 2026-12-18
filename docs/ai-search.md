@@ -133,7 +133,7 @@ python3 scripts/build-visibility.py --requests "$D/public.json" "$D/staging.json
   --reports "$D/reports.json" --answers "$D/answers.json" --output "$D/visibility.html"
 ```
 
-To include the 18 alternate phrasings from `docs/answer-variations.json`, run the reader again with `--variations` and a separate output file. Pass this file to `build-visibility.py --variations` and optionally provide `--variations-before` for comparison. Use a fresh question set for future independent checks after these results have been seen.
+To include the 18 alternate phrasings from `docs/answer-variations.json`, run the reader again with `--variations` and a separate output file. Pass the retest to `build-visibility.py --variations` and the first independent check to `--variations-before` for comparison. Use a fresh question set for future independent checks after these results have been seen.
 
 Open the private report locally. **Update data** accepts fresh JSON snapshots, the Search Console query CSV and Bing's grounding query and cited page tables. Select the export window and save a new private copy. Query and page samples can omit activity. Compare reported citations separately from crawler requests and referrals. Review the excerpts and source links for each missed question. A phrase match alone cannot establish whether an assistant gave sound advice.
 

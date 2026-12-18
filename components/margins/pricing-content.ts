@@ -100,7 +100,11 @@ export const FAQ = {
     {
       q: "Our TMS already reports commissions.",
       related: { href: "/compare/margins-vs-tms" as const, label: "Check whether your TMS can handle commissions" },
-      a: "Compare how it handles effective dates, approvals, duplicate loads, and locked statements. Margins connects those controls to the pay run; in the published case study, that helped identify roughly $39,400 assigned to the wrong broker before payment.",
+      a: "Compare how it handles effective dates, approvals, duplicate loads, and locked statements. Ask your team to trace a split from the load to the final statement before deciding whether to change systems.",
+    },
+    {
+      q: "How much should a brokerage budget for its first year?",
+      a: `The first band covers ${BANDS[0].range} weekly payees. The annual subscription costs ${BANDS[0].annual}. Add implementation and consult the written quote before applying any credit.`,
     },
     {
       q: "Can it handle our comp plan?",
