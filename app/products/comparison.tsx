@@ -5,7 +5,7 @@ import { GuideLink } from "@/app/guides/guide-link";
 export const choices = [
   {
     name: "Brain", path: "/brain", task: "Find a customer’s written instructions and open the source document.",
-    price: BRAIN_BANDS[0].monthly + " a month", terms: BRAIN_BANDS[0].range + " people. No setup fee.", pricing: "/brain/pricing",
+    price: BRAIN_BANDS[0].monthly + " a month", terms: BRAIN_BANDS[0].range + " people. No setup fee. Headcount at signature sets the rate for twelve months.", pricing: "/brain/pricing",
     buyer: "Teams looking up company knowledge", question: "What did the customer agree to?",
     start: "Choose a folder and a team. Check a signed agreement against a later amendment. Require the answer to point to the right version and test a user who should have no access.",
     limit: "A company knowledge subscription cannot write dispatch orders. Updating a TMS order requires a separately scoped Brain OS workflow.",
@@ -29,7 +29,7 @@ export const choices = [
   },
   {
     name: "Margins", path: "/margins", task: "Calculate broker commissions, catch duplicate loads and trace each payout back to the original load.",
-    price: BANDS[0].monthly + " a month", terms: BANDS[0].range + " weekly payees. See the " + PRICE.implementation + " implementation fee and credit terms.", pricing: "/margins/pricing",
+    price: BANDS[0].monthly + " a month", terms: BANDS[0].range + " weekly payees. Add the " + PRICE.implementation + " implementation fee. Confirm each credit in the written quote.", pricing: "/margins/pricing",
     buyer: "Freight brokerages running commissions", question: "Was the same load paid twice?",
     start: "Compare one closed week with the original statements, TMS records and pay rules. The free pilot uses a parallel pay run over two to three days. Verify corrections with the payroll owner.",
     limit: "A split between two earners can be valid. Check the load, earner and rule against earlier runs before counting a duplicate. Keep payment authorization in your existing process.",

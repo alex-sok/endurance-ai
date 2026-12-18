@@ -89,7 +89,7 @@ export const BRAIN = {
 export const TOOLS = {
   kicker: "03 · THE TOOLS",
   title: ["One tool per action.", "Reads live. Writes draft first."],
-  lede: "In the logistics deployment, transactional records are read from the live system of record when a question arrives. Write tools first return a preview; a second confirmation call makes the change. Email follows a draft-first instruction rather than the same code-level gate.",
+  lede: "In the logistics deployment, transactional records are read from the live system of record when a question arrives. For a dispatcher’s order edit, McLeod returns a preview. Saving the change requires a separate confirmation call. The connector cannot verify human approval. Email follows a draft-first instruction.",
   body: [
     "Each system of record gets its own Model Context Protocol server. It is a small program that exposes that system’s reads and writes as named tools, with the request and response shapes fixed in code. The model does not compose queries. It picks a tool, and the tool does one thing.",
     "The reference deployment’s server for the transportation management system reuses the client logic already proven in the operation’s own portal software. The integration was tested by payroll before it was trusted by chat.",
@@ -127,11 +127,11 @@ export const GUARD = {
   path: [
     { n: "01", title: "Ask", body: "A person asks for a change in plain language, in the chat they already use." },
     { n: "02", title: "Draft", body: "The first tool call returns a preview only: old and new values, the exact times, the margin, whatever the change touches." },
-    { n: "03", title: "Yes", body: "The person reviews the draft and approves it. The model is instructed to wait for that approval; the tool checks for a confirmation call. Specialist desks return drafts and cannot confirm them." },
+    { n: "03", title: "Yes", body: "The person reviews the draft and approves it. The model is instructed to wait for that approval; the tool checks for a confirmation call. The tool cannot verify who approved the draft. Specialist desks return drafts and cannot confirm them." },
     { n: "04", title: "Write", body: "A second, explicit confirm call writes to the live system. The tool refuses to write without it.", write: true },
     { n: "05", title: "Audit", body: "One line per action in the audit log, credited to the person who asked. Scheduled writes stamp a comment on the record." },
   ],
-  brake: "Anyone can say “pause writes”. Every write to the system of record, every driver text and every load board post stops, scheduled jobs included. Only leadership or a maintainer releases it. If the switch cannot be read, writes are refused rather than assumed allowed. It exists because an operator once needed a brake, and it has been used deliberately.",
+  brake: "Anyone can say “pause writes”. This stops changes to the system of record, driver texts and load board posts, including scheduled actions. The pause switch does not cover email. Only leadership or a maintainer releases it. If the switch cannot be read, writes are refused rather than assumed allowed. It exists because an operator once needed a brake, and it has been used deliberately.",
   refusals: [
     { ask: "“Cover it with X at $Y.”", rule: "Refuses a buy above the sell, and shows the margin in the draft." },
     { ask: "“Void this order.”", rule: "Refuses on delivered or billed orders." },
@@ -200,7 +200,7 @@ export const RUNS = {
   spec: [
     { part: "Reasoning", what: "Anthropic’s Claude, run through the Claude Code agent runtime, with the session started inside the brain so the schema and the tools are discovered on every message.", note: "Spending cap per message" },
     { part: "Knowledge", what: "Markdown pages in a private git repository: raw sources, synthesis pages, and the schema. Every change is a commit, so the brain has a history.", note: "Git, plain files" },
-    { part: "Tools", what: "One Model Context Protocol server per system of record, exposing named reads and writes with fixed shapes. Draft and confirm built into every write tool.", note: "TypeScript" },
+    { part: "Tools", what: "One Model Context Protocol server per system of record, exposing named reads and writes with fixed shapes. McLeod edits require a confirmation call. Email uses a draft-first instruction.", note: "TypeScript" },
     { part: "Interface", what: "Microsoft Teams through the Bot Framework, or Slack. A mailbox and a registered text number of its own. Web screens behind Microsoft Entra sign in.", note: "No new login" },
     { part: "Queue and store", what: "A Redis backed job queue for messages and scheduled work. A small database for sessions, messages and the audit log.", note: "Per deployment" },
     { part: "Sync", what: "Scheduled jobs on the server, each under a lock, are the only writers to the raw layer.", note: "cron" },
@@ -221,7 +221,7 @@ export const RUNS = {
       nodes: [
         { title: "The runtime", body: "One session per message, started inside the brain, under a spending cap." },
         { title: "The brain", body: "A private git repository: raw sources, synthesis pages, the schema." },
-        { title: "Tool servers", body: "One per system of record. Draft and confirm built into every write." },
+        { title: "Tool servers", body: "One per system of record. Preview and confirm for McLeod edits." },
         { title: "Queue, store, audit log", body: "Jobs, sessions, messages, and one line per action." },
         { title: "Scheduled jobs", body: "Sync, digests, check calls, each under a lock and the pause." },
       ],

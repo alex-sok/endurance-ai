@@ -126,7 +126,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
         <section className="wrap contact" id="contact">
           <div>
             <h2>{margins ? "Compare one closed week." : "Walk through a sample load."}</h2>
-            <p className="lead">{margins ? "Bring a split rule and an anonymized statement." : "Choose a task and the systems your team uses to finish it."}</p>
+            <p className="lead">{margins ? "Bring a split rule and an anonymized statement." : technical ? "Choose a task and the systems your team uses to finish it." : "Bring a sample record and the decision your team needs to make."}</p>
           </div>
           <div className="actions">
             <a className="btn" href="/book" data-workflow={entry.label}>Book a walkthrough</a>

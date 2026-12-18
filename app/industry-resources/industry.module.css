@@ -78,6 +78,29 @@ p.follow { margin-top: 1.5rem }
   margin-top: 1rem; color: var(--ink); text-decoration: underline; text-underline-offset: .22rem;
 }
 .estimate:disabled { color: var(--muted); cursor: default; text-decoration: none }
+.cost a { display: inline-block; margin-top: .75rem }
+.returns { scroll-margin-top: 5rem; font-variant-numeric: tabular-nums }
+.returns p:not(:global(.eyebrow)) { color: #c3c6cc; line-height: 1.6; max-width: 48rem }
+.assumptions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-block: 1rem 2rem }
+.assumptions label { display: flex; gap: .9rem; align-items: center }
+.assumptions select { background: #1b1d21; color: var(--ink); border: 1px solid var(--line); border-radius: .55rem; font: inherit; min-height: 44px; padding: .45rem .75rem }
+.empty { padding: 1rem 0 }
+.projections { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.5rem,4vw,4rem) }
+.projections > div { min-width: 0; padding-block: 1.4rem; border-top: 1px solid var(--line); overflow-wrap: anywhere }
+.returns .projections h3 { font-size: 1.3rem; font-weight: 520; margin: 0 }
+.returns .projections p { font-size: .93rem; margin: .25rem 0 }
+.projections strong { display: block; margin-top: 1.5rem; font-size: clamp(1.7rem,2.5vw,2.4rem); font-weight: 510; letter-spacing: -.04em }
+.projections dl { margin-top: 1.5rem }
+.projections dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .7rem; border-top: 1px solid var(--line); padding: .8rem 0; line-height: 1.4; font-size: .92rem }
+.projections dt { color: #b6bac1 }
+.projections dd { margin: 0; max-width: 100% }
+.returns .explain, .returns details p { margin: .7rem 0; font-size: .97rem }
+.returns details { margin-top: 1.2rem; border-top: 1px solid var(--line) }
+.returns summary { padding-block: 1.2rem; cursor: pointer }
+@media (max-width: 890px) {
+  .projections { grid-template-columns: minmax(0,1fr); gap: .25rem }
+  .projections strong { margin-top: 1rem }
+}
 .industry article dl.mapping { margin-bottom: 1.5rem }
 .industry article dl.mapping > div { display: block; padding: 1rem 0; border-bottom: 1px solid var(--line); line-height: 1.55 }
 .mapping dt { color: var(--muted); font-size: .92rem; margin-bottom: .25rem }

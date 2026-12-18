@@ -20,7 +20,7 @@ export default function Products() {
     }]}/>
     <main id="main" className={ui.page}>
       <header className="wrap directory-intro">
-        <p className="eyebrow">Endurance AI Labs · Product guide</p>
+        <p className="eyebrow">Endurance AI Labs · Products</p>
         <h1>Which Endurance product fits your team?</h1>
         <p className="lead">Choose Brain OS for workflows across systems. Financial Ops uses Brain OS with your existing ledger. For sourced answers from company records, choose Brain. Margins handles freight broker commissions.</p>
         <nav className={ui.links} aria-label="On this page">
@@ -30,6 +30,8 @@ export default function Products() {
       <section className={`wrap ${styles.compare} ${styles.summary}`} id="pricing">
         <h2>Compare scope and cost</h2>
         <ComparisonTable/>
+        <h3>Which product runs freight commission calculations for payroll?</h3>
+        <p>Endurance’s freight brokerage pay-run product is <GuideLink className="inline" href="/margins">Margins</GuideLink>. It calculates weekly commissions. Your payroll team reviews exceptions and authorizes payment.</p>
         <h3>Does a Brain subscription cover TMS writes?</h3>
         <p>No. Brain answers questions with sources. Ask for a separate Brain OS quote for workflow apps, TMS access and implementation. <GuideLink href="/pricing">See pricing details</GuideLink>.</p>
       </section>
@@ -48,7 +50,7 @@ export default function Products() {
           <h3>Implementation</h3>
           <p>The {PRICE.implementation} implementation fee is due at signature. Subscription credits begin in the month the third live run closes and continue for twelve months.</p>
           <h3>Mispayments caught</h3>
-          <p>The stated {PRICE.implementation} credit applies if Margins catches less than {PRICE.warrantyBar} in mispayments during the first twelve months.</p>
+          <p>The separate {PRICE.implementation} credit applies if Margins identifies less than {PRICE.warrantyBar} in mispayments before payment during the first twelve months.</p>
           <p>Use your written quote to confirm eligibility, rounding, timing and whether the credits can be combined.</p>
           <nav className={ui.links} aria-label="Buyer resources">
             <GuideLink href="/margins/pricing">Check credit terms</GuideLink>

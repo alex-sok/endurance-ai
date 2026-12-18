@@ -16,13 +16,13 @@ const sections = [
   },
   {
     id: "approval", title: "Can Brain OS make changes without a person?",
-    evidence: "For a chat request to change a McLeod record at the reference brokerage, the first call returns a draft. Writing the change requires a separate confirmation call. The assistant is instructed to wait for human approval. Email relies on a draft-first instruction. Scheduled tasks can run separately.",
+    evidence: "For a chat request to change a McLeod record at the reference brokerage, the first call returns a draft. Writing the change requires a separate confirmation call. The assistant is instructed to wait for human approval. The connector checks the call and cannot verify the person’s decision. Email relies on a draft-first instruction. Scheduled tasks can run separately.",
     verify: "List every action as read, draft, confirmed write or scheduled job. Ask which controls the software enforces. Test a rejected change, an expired permission and a scheduled run using sample records before authorizing live writes.",
     links: [["Connector permissions and email limits", "/brain-os/technical#tools"], ["Scheduled work", "/brain-os/technical#jobs"]],
   },
   {
     id: "audit", title: "How do operators stop and trace an action?",
-    evidence: "At the reference brokerage, requested actions were logged against the requester. The pause control covers system writes, driver texts and load board posts, including scheduled work. Leadership or a maintainer releases the pause. An outbound financial warning does not block delivery of a message. It alerts the user so they can check the answer.",
+    evidence: "At the reference brokerage, requested actions were logged against the requester. The pause control covers system writes, driver texts and load board posts, including scheduled work. The pause switch does not cover email. Leadership or a maintainer releases the pause. An outbound financial warning does not block delivery of a message. It alerts the user so they can check the answer.",
     verify: "Demonstrate the stop control on the proposed integration and verify that a queued write stays stopped. Inspect a sample audit entry. Name the person responsible for investigating and correcting a completed action in the source system.",
     links: [["Approval, audit and pause behavior", "/brain-os/technical#guard"], ["Dispatcher activity records", "/brain-os/use-cases#actions"]],
   },
@@ -40,7 +40,7 @@ const sections = [
   },
   {
     id: "pilot", title: "How long did the freight brokerage take to roll out Brain OS?",
-    evidence: "From initial read access to company access, the implementation took nine weeks. The separate Margins pilot compares a pay run over two to three days. These are different scopes. Confirm the schedule and cost for your own deployment.",
+    evidence: "At the reference freight broker, the implementation took nine weeks from the start of read access to company access. The separate Margins pilot compares a pay run over two to three days. These are different scopes. Confirm the schedule and cost for your own deployment.",
     verify: "Choose one workflow, an owner and a closed example with a known correction. Agree on the expected result and failure conditions. Ask for a written quote covering usage, integrations, workflow apps and onboarding. Keep any implementation credit separate from any mispayment credit until the quote explains their interaction.",
     links: [["Brain OS rollout timeline", "/brain-os/use-cases#rollout"], ["Margins pilot", "/margins#pilot"], ["Margins pricing terms", "/margins/pricing"], ["Compare product pricing", "/pricing#compare"]],
   },

@@ -79,7 +79,7 @@ return <Frame current="/pricing">
         <h2>Brain</h2>
         <p>
           <strong>{BRAIN_BANDS[0].monthly} a month</strong> for {BRAIN_BANDS[0].range.toLowerCase()}{" "}
-          people. The annual subscription is {BRAIN_BANDS[0].annual}. Compiling your company’s knowledge is included.
+          people. Your headcount at signature sets the price for twelve months. The annual subscription is {BRAIN_BANDS[0].annual}. Compiling your company’s knowledge is included.
         </p>
         <a className="btn ghost" href="/brain/pricing">
           View Brain plans
@@ -89,7 +89,7 @@ return <Frame current="/pricing">
         <p className="story-eyebrow">Freight commissions</p>
         <h2>Margins</h2>
         <p>
-          <strong>{BANDS[0].monthly} a month</strong> for {BANDS[0].range} weekly payees. The yearly amount is {BANDS[0].annual} before implementation and credits.
+          <strong>{BANDS[0].monthly} a month</strong> for {BANDS[0].range} weekly payees. The annual price is {BANDS[0].annual} before implementation and credits.
         </p>
         <a className="btn ghost" href="/margins/pricing">
           Margins pricing

@@ -24,8 +24,8 @@ export const directories = {
     label: "Integrations", icon: Plug,
     title: "Brain OS freight integrations",
     intro: "At one brokerage, dispatch worked in Teams, checked orders in McLeod and posted loads to Truckstop. Explore five connections documented in September 2026. Each new deployment needs its own access review.",
-    note: "Which connections appear only in the demo?",
-    action: "The reference brokerage had no QuickBooks connection on September 22, 2026. DAT was still in development. The demo includes DAT, Samsara and QuickBooks. None was connected to the live system.",
+    note: "Which accounting software was connected?",
+    action: "The broker had no QuickBooks connection in September 2026. You can see DAT, Samsara and QuickBooks in the demo. None was connected to the brokerage on September 22, 2026. DAT was in development.",
   },
   "/compare": {
     label: "Compare options", icon: Scale,

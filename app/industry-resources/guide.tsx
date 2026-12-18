@@ -59,7 +59,8 @@ function FieldMapping({ guide, topic, sector }: { guide: RecordData; topic: Topi
         <div><dt>Related fields</dt><dd>{related}</dd></div>
         <div><dt>Expected result</dt><dd>{expected}</dd></div>
       </dl>
-      <h3>How should the {sector.name.toLowerCase()} team test for a bad match?</h3>
+      <h3>How should the {sector.name.toLowerCase()} team test for incorrect matches and outdated records?</h3>
+      <p><strong>{topic.system} integration</strong> · Use read-only access to check {guide.keys}.</p>
       <p><strong>Exception test</strong> · {guide.test}</p>
       <div id="permissions">
         <h3>{topic.title} pilot permissions</h3>
@@ -135,38 +136,43 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
   const hub = hubPath(sector);
   const title = headline(section, topic);
   const lead = workflow ? guide.answer : comparison
-    ? "Your current process may be enough when " + guide.sufficient[0].toLowerCase() + guide.sufficient.slice(1)
-    : "Use read-only access to check " + guide.keys + ". Confirm the connection with Endurance before using live data.";
+    ? "Your existing " + topic.alternative.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()) + " may be enough when " + guide.sufficient[0].toLowerCase() + guide.sufficient.slice(1)
+    : guide.matchRule + " Confirm the connection with Endurance before using live data.";
   const sources = [
     ["How Endurance scopes integrations", "/brain-os/technical#travels"],
     ["Permissions and approval controls", "/brain-os/technical#guard"],
     ["Brain OS pricing and scope", "/pricing"],
   ];
 
+  const intro = <div>
+    <nav className="eyebrow" aria-label="Breadcrumb">
+      <a href={hub}><ArrowLeft size={16} aria-hidden="true"/>{sector.name}</a> / <a href={hub + "#" + section}>{labels[section]}</a>
+    </nav>
+    <h1>{title}</h1>
+    <p className={ui.question}>{workflow ? topic.question : topic.title}</p>
+    <p className="lead">{lead}</p>
+    {comparison && <p className={ui.hint}>Consider a Brain OS pilot when {guide.pilotWhen}.</p>}
+    <ArticleByline path={path}/>
+    <div className="actions">
+      <a className="btn" href={comparison ? "#evaluation" : "#example"}>
+        {workflow ? "See the steps" : comparison ? "Compare options" : "Test the connection"}
+      </a>
+      <a className="inline" href="/pricing">Brain OS pricing</a>
+    </div>
+  </div>;
+
   return <Frame current="/use-cases">
     <ArticleData path={path} headline={title} product="/" industry={{ name: sector.name, path: hub }} sources={[reference.url, ...sources.map(([, href]) => href)]}/>
     <IndustryMain>
       <article className={styles.resources}>
-        <header className={`wrap guide-intro ${styles.hero}`}>
-          <div>
-            <nav className="eyebrow" aria-label="Breadcrumb">
-              <a href={hub}><ArrowLeft size={16} aria-hidden="true"/>{sector.name}</a> / <a href={hub + "#" + section}>{labels[section]}</a>
-            </nav>
-            <h1>{title}</h1>
-            <p className={ui.question}>{workflow ? topic.question : topic.title}</p>
-            <p className="lead">{lead}</p>
-            <ArticleByline path={path}/>
-            <div className="actions">
-              <a className="btn" href={comparison ? "#evaluation" : "#example"}>
-                {workflow ? "See the steps" : comparison ? "Compare options" : "Test the connection"}
-              </a>
-              <a className="inline" href="/pricing">Brain OS pricing</a>
-            </div>
-          </div>
-          {workflow ? <Scenario guide={guide} sector={sector}/> : comparison ?
-            <Cost alternative={topic.alternative} sample={staffCosts(guide.workload)}><Scene sector={sector}/></Cost> :
-            <Pilot guide={guide} sector={sector}/>}
-        </header>
+        {comparison ? (
+          <Cost intro={intro} alternative={topic.alternative} sample={staffCosts(guide.workload)}><Scene sector={sector}/></Cost>
+        ) : (
+          <header className={`wrap guide-intro ${styles.hero}`}>
+            {intro}
+            {workflow ? <Scenario guide={guide} sector={sector}/> : <Pilot guide={guide} sector={sector}/>}
+          </header>
+        )}
         {workflow && <PracticalCheck subject={topic.slug}/>}
         {workflow ? (
           <section className="wrap chapter ledger" id="example">
