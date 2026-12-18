@@ -40,3 +40,9 @@
  .output div { flex-wrap: wrap }
  .calculator input { width: 46% }
 }
+
+.figure { margin: 2rem 0 2.4rem; scroll-margin-top: 6rem }
+.figure > a, .figure img { display: block; width: 100%; height: auto }
+.figure figcaption { margin-top: 1.25rem }
+.figure figcaption strong { color: var(--ink) }
+.figure figcaption .links { margin-top: 1rem }

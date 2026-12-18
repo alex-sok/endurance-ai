@@ -113,7 +113,7 @@ export function Growth() {
             onClick={openCalculator}>
             <Calculator aria-hidden="true"/>Estimate time savings
           </button>
-          <GuideLink className="inline" href="/tools/ai-agent-roi">Calculate AI agent ROI <ArrowRight aria-hidden="true"/></GuideLink>
+          <GuideLink className="inline" href="/tools/ai-agent-roi">Free AI agent ROI calculator <ArrowRight aria-hidden="true"/></GuideLink>
         </div>
         <figure className="pm-weekly">
           <button type="button" className="pm-clock" aria-haspopup="dialog" aria-controls="savings-dialog"

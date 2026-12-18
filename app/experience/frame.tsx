@@ -13,7 +13,7 @@ import { CALENDLY_URL } from "@/lib/conversation-flows";
 
 const products = [
   ["brainOS", "/brain-os"], ["Financial Ops", "/financial-ops"], ["Margins", "/margins"],
-  ["App Store", "/#apps"],
+  ["AI-native CRM", "/crm"], ["Looking Glass", "/looking-glass"], ["App Store", "/#apps"],
 ];
 const primary = [["Use cases", "/use-cases"], ["Pricing", "/pricing"]];
 const resources = [
@@ -56,6 +56,8 @@ const pageStyles: Record<string, string[]> = {
   "/": ["product-modules"],
   "/brain-os": ["industry-console", "product-story"],
   "/margins": ["product-story"],
+  "/crm": ["product-story"],
+  "/looking-glass": ["product-story"],
   "/pricing": ["product-story", "price-guide"],
   "/financial-ops": ["financial-ops"],
 };
@@ -96,14 +98,15 @@ export function Frame({ current, children }: { current: string; children: ReactN
           </nav>
           <nav aria-label="Resources"><h3>Resources</h3>
             <NavLinks links={resources} current={current}/>
+            <a href="/workflows">Workflows</a>
+            <a href="/compare">Compare options</a>
             <a href="/compatibility">Software compatibility</a>
+            <a href="/integrations">Integrations</a>
             <a href="/tools">Calculators and worksheets</a>
             <a href="/pilots">Industry pilot kits</a>
             <details className="industry-links">
               <summary>Freight resources</summary>
               <GuideLink href="/guides">Freight guides</GuideLink>
-              <a href="/workflows">Freight workflows</a><a href="/integrations">Integrations</a>
-              <a href="/compare">Compare options</a>
               <a href="/research/freight-operations">Freight research</a>
               <a href="/brain-os/use-cases">Freight study</a>
             </details>

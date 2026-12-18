@@ -1,5 +1,5 @@
 .finder { max-width: 76rem }
-.finder section { margin: clamp(3rem,6vw,6rem) auto; scroll-margin-top: 7rem }
+.finder :is(section, aside) { margin: clamp(3rem,6vw,6rem) auto; scroll-margin-top: 7rem }
 .finder h2 { font-size: clamp(1.65rem,3.2vw,2.8rem); letter-spacing: -.045em; font-weight: 470; line-height: 1.12 }
 .finder p,.finder small,.finder span { color: #b8bfc7; line-height: 1.55; text-wrap: pretty }
 .finder p { margin: .6rem 0 1.6rem }

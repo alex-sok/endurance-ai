@@ -9,11 +9,11 @@ export type Group = {
   rows: { name: string; detail: string; access: string; href: string }[];
 };
 
-export function Finder({ groups }: { groups: Group[] }) {
+export function Finder({ industries, examples }: { industries: Group[]; examples: Group }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState("");
   const terms = query.trim().toLowerCase().split(/\s+/);
-  const matches = groups.filter(group => !selected || selected === group.id).map(group => ({
+  const matches = [...industries, examples].filter(group => !selected || selected === group.id).map(group => ({
     ...group, rows: group.rows.filter(row => {
       const text = [group.title, group.scope, row.name, row.detail, row.access].join(" ").toLowerCase();
       return terms.every(term => text.includes(term));
@@ -23,19 +23,22 @@ export function Finder({ groups }: { groups: Group[] }) {
   return <div className={`wrap ${styles.finder}`}>
     <div className={styles.filters} role="search" aria-label="Compatibility">
       <label><Search size={18} aria-hidden="true"/><input type="search" aria-label="Find software or a task" placeholder="Find software or a task" value={query} onChange={e => setQuery(e.target.value)}/></label>
-      <select aria-label="Filter by deployment or industry" value={selected} onChange={e => setSelected(e.target.value)}>
-        <option value="">All deployments and industries</option>
-        {groups.map(g => <option value={g.id} key={g.id}>{g.title}</option>)}
+      <select aria-label="Filter by industry" value={selected} onChange={e => setSelected(e.target.value)}>
+        <option value="">All industries</option>
+        {industries.map(g => <option value={g.id} key={g.id}>{g.title}</option>)}
       </select>
       <button type="button" className="inline" onClick={() => { setSelected(""); setQuery(""); }}>Clear filters</button>
     </div>
     <p role="status">{count === 0 ? "No match. Try a record type or ask us to check the software and edition." : count + (count === 1 ? " entry" : " entries")}</p>
-    {matches.map(group => <section key={group.id} id={group.id}>
-      <h2>{group.title}</h2><p>{group.scope}</p>
-      <ul>{group.rows.map(row => <li key={row.name}><a href={row.href}>
-        <strong>{row.name}<small>{row.access}</small></strong>
-        <span>{row.detail}</span><ArrowUpRight size={18} aria-hidden="true"/>
-      </a></li>)}</ul>
-    </section>)}
+    {matches.map(group => {
+      const Tag = group.id === examples.id ? "aside" : "section";
+      return <Tag key={group.id} id={group.id} aria-labelledby={group.id + "-title"}>
+        <h2 id={group.id + "-title"}>{group.title}</h2><p>{group.scope}</p>
+        <ul>{group.rows.map(row => <li key={row.name}><a href={row.href}>
+          <strong>{row.name}<small>{row.access}</small></strong>
+          <span>{row.detail}</span><ArrowUpRight size={18} aria-hidden="true"/>
+        </a></li>)}</ul>
+      </Tag>;
+    })}
   </div>;
 }

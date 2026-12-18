@@ -43,7 +43,7 @@ export default function BrainOSPage() {
             </p>
             <p className="source-line">
               The reference freight brokerage had no QuickBooks connection in September 2026. The demo also shows DAT and Samsara.
-              The brokerage did not connect them. <GuideLink className="story-link" href="/integrations">See documented connections</GuideLink>
+              The brokerage did not connect them. <GuideLink className="story-link" href="/integrations#freight">See documented connections</GuideLink>
             </p>
           </StoryIntro>
           <div className="industry-console" id="console-tool">

@@ -7,6 +7,8 @@ import { ProductFilm } from "./product-film";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 
 const products = {
+  crm: { href: "/crm", name: "CRM", scene: "customer call" },
+  "looking-glass": { href: "/looking-glass", name: "Looking Glass", scene: "pull request review" },
   margins: { href: "/margins", name: "Margins", scene: "commission split" },
   industry: { href: "/brain-os", name: "brainOS", scene: "freight routes" },
 };
@@ -61,7 +63,11 @@ export function StoryIntro({ title, children }: { title: string; children: React
   );
 }
 
-export function StoryClose({ title, children }: { title: string; children?: ReactNode }) {
+export function StoryClose({ title, children, compare = false }: {
+  title: string;
+  children?: ReactNode;
+  compare?: boolean;
+}) {
   return (
     <section className="story-wrap story-close" id="contact">
       <div>
@@ -69,8 +75,8 @@ export function StoryClose({ title, children }: { title: string; children?: Reac
         {children}
       </div>
       <div className="actions">
-        <a className="btn" href="/demos">
-          Explore demos
+        <a className="btn" href={compare ? "/products" : "/demos"}>
+          {compare ? "Compare products" : "Explore demos"}
         </a>
         <a className="btn ghost" href={CALENDLY_URL}>
           Book a walkthrough

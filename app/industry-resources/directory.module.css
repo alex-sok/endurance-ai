@@ -1,0 +1,42 @@
+.industries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2.25rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem);
+  max-width: 76rem;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.industries h2 {
+  font-size: clamp(1.18rem, 1.6vw, 1.43rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+.industries h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: .65rem .95rem;
+}
+.industries svg { flex: none; color: var(--muted) }
+.industries ul { margin: .65rem 0 0; padding: 0; list-style: none }
+.industries li a {
+  display: block;
+  padding: .5rem 0;
+  line-height: 1.4;
+  font-size: 1rem;
+  color: #b8bac1;
+  text-wrap: pretty;
+}
+.industries h2 a:hover svg { color: white }
+.industries li a:hover { color: white; text-decoration: underline; text-underline-offset: .22em }
+.industries a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px }
+@media (max-width: 1000px) {
+  .industries { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .industries li a { padding-block: .65rem }
+}
+@media (max-width: 560px) {
+  .industries { grid-template-columns: 1fr; row-gap: 1.75rem }
+  .industries h2 { font-size: 1.34rem }
+}

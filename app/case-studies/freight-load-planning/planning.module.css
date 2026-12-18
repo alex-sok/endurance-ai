@@ -1,0 +1,28 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.intro :global(.eyebrow) a { display: inline-flex; align-items: center; gap: .5rem }
+.intro :global(.eyebrow) a:hover { text-decoration: underline }
+.figure {
+  background: linear-gradient(145deg, #1d1f22, #121315);
+  color: var(--ink);
+  border-radius: 1.35rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  font-variant-numeric: tabular-nums;
+}
+.figure figcaption, .figure dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: .55rem; flex-wrap: wrap }
+.figure figcaption { padding-bottom: 1.3rem; border-bottom: 1px solid var(--line); font-size: 1.25rem; letter-spacing: -.03em }
+.figure figcaption span, .figure p { font-size: .93rem; color: var(--soft); line-height: 1.55; letter-spacing: normal }
+.figure dl { margin: 0 0 1.6rem }
+.figure dl > div { padding-top: 1.3rem }
+.figure dd { font-size: 1.55rem; line-height: 1.1; font-weight: 550 }
+.figure .units { display: flex; flex-basis: 100%; gap: clamp(3px, .3vw, 6px) }
+.units span { flex: 1; height: 1.85rem; border-radius: 3px; background: #dddfe3 }
+.units .extra { background: var(--orange) }
+.units .empty { background: #ffffff12 }
+@media (max-width: 850px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 2rem }
+}

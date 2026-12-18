@@ -1,8 +1,8 @@
 // Lightweight inventory shared by metadata, sitemap generation and referral validation.
 export const buyerPages = {
   "/workflows": {
-    title: "Freight Brokerage Workflows and Demos | Endurance AI Labs",
-    description: "Try five freight workflows with sample records. Review carrier invoices, calculate detention, collect proof of delivery, check rates and reconcile commissions.",
+    title: "AI Workflows by Industry | Endurance AI Labs",
+    description: "Try sample workflows across eight industries. Audit a freight invoice, trace a production shortage, review a change order or check an inspection record.",
   },
   "/workflows/carrier-invoice-audit": {
     title: "AI Carrier Invoice Audit for Freight Brokers | brainOS",
@@ -15,8 +15,8 @@ export const buyerPages = {
     type: "article",
   },
   "/workflows/proof-of-delivery": {
-    title: "Proof of Delivery Collection for Freight Brokers | brainOS",
-    description: "Find delivered loads missing signed proof of delivery. Check a returned document against the shipment and decide who needs to follow up.",
+    title: "AI Proof of Delivery Checks for Freight Brokers | brainOS",
+    description: "Find delivered loads missing a signed POD before invoicing. See how one brokerage follows up with carriers and test four sample loads with a free CSV.",
     type: "article",
   },
   "/workflows/rate-confirmation": {
@@ -30,8 +30,8 @@ export const buyerPages = {
     type: "article",
   },
   "/integrations": {
-    title: "brainOS Integrations for Freight Brokerages | Endurance",
-    description: "See which systems one freight deployment connected, what each connector could read or change and which connections appear only in sample screens.",
+    title: "brainOS Software Integrations by Industry | Endurance",
+    description: "Explore integration plans for eight industries, find API and MCP documentation for your software and see how one brokerage connected brainOS to its tools.",
   },
   "/integrations/mcleod": {
     title: "McLeod TMS Integration for Freight Dispatch | brainOS",
@@ -59,8 +59,8 @@ export const buyerPages = {
     type: "article",
   },
   "/compare": {
-    title: "Compare Freight Automation and Commission Tools | Endurance",
-    description: "Compare brainOS with rules, internal builds and AI assistants. Evaluate Margins alongside spreadsheets and TMS commission reports using sample work.",
+    title: "Compare Software Options by Industry | Endurance AI Labs",
+    description: "Compare brainOS with existing tools across eight industries. Evaluate the costs of a pilot and compare Margins with spreadsheets and TMS commission reports.",
   },
   "/compare/brain-os-vs-workflow-automation": {
     title: "brainOS vs. Rules-Based Workflow Automation | Endurance",

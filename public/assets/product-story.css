@@ -19,6 +19,15 @@
 .product-story :is(h1,h2,h3) {text-wrap:balance}
 .story-hero {text-align:center}
 .story-film {height:50vh;height:50svh;position:relative}
+/* Leave room for the call note on tall phones. */
+@media (max-width:720px) {
+  .story-crm .story-film {max-height:98vw}
+  .story-crm .story-film :is(video,img) {object-position:48% center}
+}
+/* The mobile films focus on one pane. Keep both visible on portrait tablets. */
+@media (min-width:721px) {
+  :is(.story-crm,.story-looking-glass) .story-film {max-height:55vw}
+}
 .story-film button {
   position:absolute;bottom:1.25rem;right:clamp(1.25rem,3.2vw,3.5rem);
   display:grid;place-items:center;width:2.5rem;height:2.5rem;

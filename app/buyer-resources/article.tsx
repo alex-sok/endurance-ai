@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, ArrowRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { referenceFor } from "@/app/evidence/references";
 import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
@@ -41,6 +41,23 @@ function Connection({ entry }: { entry: Integration }) {
     </dl>
     <a href="/brain-os/technical#tools">See the system record<ArrowUpRight size={17}/></a>
   </aside>;
+}
+
+function DeliveryCheck() {
+  return <section className={`wrap chapter ledger ${styles.deliveryCheck}`} id="pilot-check">
+    <div>
+      <p className="eyebrow">Four fictional loads</p>
+      <h2>Can a tool spot a missing signature when a file is already on record?</h2>
+      <a href="/resources/unbilled-loads-practice.csv" download><Download size={17} aria-hidden="true"/>Download the four loads (CSV)</a>
+    </div>
+    <div className="ledger-text">
+      <p>To test a freight AI tool before invoicing, give it only the first nine columns of the sample. Keep the last two as your answer key. Ask which carriers need a request for signed proof of delivery. Keep email sending off.</p>
+      <h3>Only load 611 needs a POD request</h3>
+      <p>All four loads show a blank bill date. Load 611 has a delivery document, but the signature page is missing. Loads 608 and 610 have signed PODs and need help with unloading receipts. Load 609 already has an invoice in the ledger.</p>
+      <h3>What should you measure in a pilot?</h3>
+      <p>Compare the tool’s list with a billing clerk’s review of the same loads. Count missing signatures it overlooked and requests it drafted for documents already on file. Record how long staff spent checking and correcting the list. Include those hours in the <GuideLink href="/tools/ai-agent-roi">cost per verified task</GuideLink>.</p>
+    </div>
+  </section>;
 }
 
 function ComparisonTable({ entry, product }: { entry: Comparison; product: string }) {
@@ -109,6 +126,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             </ol>}
           </div>
         </section>
+        {path === "/workflows/proof-of-delivery" && <DeliveryCheck/>}
         <section className="wrap chapter ledger" id="evidence">
           <div><h2>{entry.decision[0]}</h2></div>
           <div className="ledger-text">

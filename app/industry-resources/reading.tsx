@@ -7,8 +7,17 @@ import { pilotPath, pilotTitle } from "@/lib/pilots";
 import { walkthroughs, walkthroughPath } from "@/lib/walkthroughs";
 import ui from "../evidence/pages.module.css";
 
+// Keep related guides reachable without expanding the featured industry directories.
+const relatedGuides: Partial<Record<Industry, { industry: Industry; topic: string }>> = {
+  construction: { industry: "facilities", topic: "Work orders and vendor visits" },
+  "real-estate": { industry: "wealth-management", topic: "Capital calls and portfolio allocations" },
+  "architecture-firms": { industry: "legal-services", topic: "How law firms track unbilled time and fees" },
+  "golf-courses": { industry: "hospitality", topic: "Restaurant food costs and menu margins" },
+};
+
 export function IndustryReading({ industry }: { industry: Industry }) {
   const { tool, finance, walkthrough } = reading[industry];
+  const related = relatedGuides[industry];
   return <section className="wrap chapter ledger" id="related-tools">
     <div><p className="eyebrow">Tools and guides</p><h2>Check the numbers</h2></div>
     <nav aria-label="Tools and guides">
@@ -17,6 +26,7 @@ export function IndustryReading({ industry }: { industry: Industry }) {
         <li><GuideLink href={pilotPath(industry)}>{pilotTitle(industry)}<ArrowUpRight size={18}/></GuideLink></li>
         <li><GuideLink href={financePath(finance)}>{financeIndex[finance].title}<ArrowUpRight size={18}/></GuideLink></li>
         {walkthrough && <li><GuideLink href={walkthroughPath(walkthrough)}>Walkthrough · {walkthroughs[walkthrough].title}<ArrowUpRight size={18}/></GuideLink></li>}
+        {related && <li><a href={`/use-cases/${related.industry}#workflows`}>{related.topic}<ArrowUpRight size={18}/></a></li>}
       </ul>
     </nav>
   </section>;

@@ -90,6 +90,7 @@ export default function UseCasesPage() {
         <p className="wrap bp-source">
           <GuideLink href="/guides/unbilled-loads">Build the morning list of unbilled loads</GuideLink>
           {" · "}<GuideLink href="/guides/mcleod-order-entry">Review a draft order in McLeod</GuideLink>
+          {" · "}<GuideLink href="/case-studies/freight-load-planning">Compare a truckload plan with a planner’s count</GuideLink>
         </p>
         <section id="adoption" className="bp-section" aria-labelledby="adoption-title">
           <div className="wrap">
@@ -200,6 +201,9 @@ export default function UseCasesPage() {
           <div className="wrap">
             <Heading kicker={ROLES.kicker} title={ROLES.title} lede={ROLES.lede} id="roles-title" />
             <div id="role-tool"><RoleTabs /></div>
+            <GuideLink className="bp-quiet-link" href="/workflows/proof-of-delivery">
+              Back office exercise · Check four delivered loads for missing proof of delivery
+            </GuideLink>
           </div>
         </section>
 

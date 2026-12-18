@@ -12,11 +12,11 @@ import { sectors, sections, hubPath, topicPath } from "@/lib/industry-pages";
 export const dynamic = "force-static";
 
 const readingList = {
-  "Company and products": ["/", "/about", "/products", "/values", "/financial-ops", "/margins"],
+  "Company and products": ["/", "/about", "/products", "/values", "/financial-ops", "/margins", "/crm", "/looking-glass"],
   "Finance review guides": financeGuides.map(financePath),
-  "Use cases and integrations": ["/use-cases", "/use-cases/freight-brokerage", "/brain-os/technical"],
+  "Use cases and workflows": ["/use-cases", "/workflows", "/use-cases/freight-brokerage", "/brain-os/technical"],
   "Freight guides": ["/guides", "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"],
-  "Freight workflows": buyerPaths.filter(path => path.startsWith("/workflows")),
+  "Freight workflows": buyerPaths.filter(path => path.startsWith("/workflows/")),
   "Freight integrations": buyerPaths.filter(path => path.startsWith("/integrations")),
   "Buyer comparisons": buyerPaths.filter(path => path.startsWith("/compare")),
   ...Object.fromEntries(sectors.map(sector => [sector.name + " examples and evaluation guides", [
@@ -25,7 +25,7 @@ const readingList = {
   "Calculators and worksheets": ["/tools", "/tools/ai-agent-roi", ...toolNames.map(toolPath)],
   "Implementation and access": ["/trust", "/compatibility"],
   "Fictional pilot exercises": ["/pilots", ...industries.map(pilotPath)],
-  "Research and case studies": ["/research/freight-operations", "/case-studies", "/brain-os/use-cases", "/margins/proof"],
+  "Research and case studies": ["/research/freight-operations", "/case-studies", "/case-studies/freight-load-planning", "/brain-os/use-cases", "/margins/proof"],
   "Pricing": ["/pricing", "/margins/pricing"],
   "Explore brainOS and book a walkthrough": ["/brain-os", "/demos", "/book"],
   "Illustrated demo walkthroughs": walkthroughNames.map(walkthroughPath),
@@ -34,9 +34,10 @@ const readingList = {
 export function GET() {
   const lines = [
     "# " + SITE_NAME, "",
-    "> Endurance AI Labs builds brainOS, an AI operating system for industrial groups. Its AI agents use company records to check invoices and prepare orders in existing systems. Margins handles freight broker commissions.", "",
+    "> Endurance AI Labs builds brainOS, an AI operating system for industrial groups. Its AI agents use company records to check invoices and prepare orders in existing systems. Margins handles freight broker commissions. Endurance CRM helps sales teams follow up on deals. Looking Glass is an outer-loop IDE for teams working with coding agents across repositories.", "",
     "At one brokerage, dispatchers reviewed drafts in Microsoft Teams. A separate confirmation call saved orders in McLeod. The connector could not verify human approval. The pause control excluded email.",
-    "Endurance quotes brainOS based on usage and integrations. Workflow apps and onboarding are separate. Cost per verified task is a buyer calculation. The ROI calculator uses fictional starting figures.", "",
+    "Endurance quotes brainOS based on usage and integrations. Workflow apps and onboarding are separate. Cost per verified task is a buyer calculation.",
+    "The free AI agent ROI calculator compares current and pilot costs, including human review and rework. Its fictional invoice example shows first-year ROI, setup payback and three-year cost.", "",
     "The demos use sample records. Each case study describes one deployment within the period it names.",
     "Industry integration plans describe proposed read-only tests. Confirm access, availability and pricing in a written scope.",
   ];

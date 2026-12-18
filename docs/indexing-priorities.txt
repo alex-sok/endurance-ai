@@ -15,6 +15,7 @@ https://endurancelabs.ai/financial-ops/collections
 https://endurancelabs.ai/financial-ops/bank-reconciliation
 https://endurancelabs.ai/financial-ops/month-end-close
 https://endurancelabs.ai/research/freight-operations
+https://endurancelabs.ai/case-studies/freight-load-planning
 https://endurancelabs.ai/trust
 https://endurancelabs.ai/tools
 https://endurancelabs.ai/tools/accessorial-revenue

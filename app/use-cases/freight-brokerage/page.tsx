@@ -76,7 +76,7 @@ export default function FreightBrokeragePage() {
           </a>
         </section>
 
-        <section className={`wrap chapter ${styles.split}`} aria-labelledby="billing-title">
+        <section className={`wrap chapter ${styles.split}`} id="workflows" aria-labelledby="billing-title">
           <div className="ledger-text">
             <h2 id="billing-title">What can we bill today?</h2>
             <p>
@@ -95,7 +95,7 @@ export default function FreightBrokeragePage() {
           <BillingExample />
         </section>
 
-        <section className="wrap chapter ledger">
+        <section className="wrap chapter ledger" id="integrations">
           <div>
             <h2>Where dispatch uses AI</h2>
             <a className="inline" href="/brain-os/technical#tools">See the TMS integrations and controls</a>
@@ -142,12 +142,13 @@ export default function FreightBrokeragePage() {
           <DispatchChart />
         </section>
 
-        <section className="wrap chapter ledger">
+        <section className="wrap chapter ledger" id="compare">
           <div>
             <h2>Planning a pilot</h2>
             <GuideLink className="inline" href="/guides">Explore the freight guides</GuideLink>
-            <p><GuideLink className="inline" href="/workflows">Try five freight workflows</GuideLink></p>
+            <p><GuideLink className="inline" href="/workflows#freight-brokerage">Try five freight workflows</GuideLink></p>
             <p><GuideLink className="inline" href="/integrations">Check your systems</GuideLink></p>
+            <p><GuideLink className="inline" href="/compare#freight-brokerage">Compare freight software</GuideLink></p>
           </div>
           <div className="ledger-text">
             <article>
@@ -164,6 +165,16 @@ export default function FreightBrokeragePage() {
                 team prepares by hand.
               </p>
               <GuideLink className="inline" href="/guides/unbilled-loads">Build an unbilled loads report</GuideLink>
+            </article>
+            <article>
+              <h3>How many trucks does a packing list need?</h3>
+              <p>In one test, the first brainOS draft proposed 16 trucks. A planner counted 14. A repeat test matched the planner’s count. The planner still had to check which pieces fit on each trailer.</p>
+              <GuideLink className="inline" href="/case-studies/freight-load-planning">See the truck counts and test method</GuideLink>
+            </article>
+            <article>
+              <h3>Which carriers need a request for proof of delivery?</h3>
+              <p>Check the signature page before requesting another copy. In a four-load example, all four bill dates are blank and only one carrier needs to send a signed page.</p>
+              <GuideLink className="inline" href="/workflows/proof-of-delivery">Test the missing POD check</GuideLink>
             </article>
             <article>
               <h3>Can we also calculate broker commissions?</h3>

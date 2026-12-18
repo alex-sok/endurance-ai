@@ -119,6 +119,7 @@ export const guides: Guide[] = [
       ["Pay runs and source figures", "/margins/proof#ledger"],
       ["How to count a shared load", "/margins/proof#counting"],
       ["Duplicate loads and exceptions", "/margins/proof#catches"],
+      ["How 20 duplicate loads translate to 8.23 per 10,000", "/research/freight-operations#payroll"],
       ["How the Margins pilot works", "/margins#pilot"],
     ],
     pilot: "Reconcile a closed week",

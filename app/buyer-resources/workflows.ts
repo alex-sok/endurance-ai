@@ -34,17 +34,17 @@ export const workflows: Record<WorkflowPath, Workflow> = {
   "/workflows/proof-of-delivery": {
     kind: "workflow",
     label: "Proof of delivery collection",
-    headline: "Which loads still need proof of delivery?",
-    answer: "Match delivered loads in the transportation management system (TMS) to signed delivery documents. At one brokerage, brainOS prepared a morning list of missing paperwork and the carriers to contact. Billing checks each reply against the shipment and the customer’s terms.",
+    headline: "How can AI find missing proof of delivery?",
+    answer: "At one freight brokerage, brainOS by Endurance AI Labs flags loads delivered more than three days ago that still lack proof of delivery (POD). The morning report lists each load and the carrier to contact. On request, brainOS drafts an email, sends it after approval and files the reply against the load.",
     record: "Load 611 · Delivered",
     example: "The customer requires a signed proof of delivery (POD). A driver sent the first page of the delivery record, but the signature is on page two. The right follow-up is a request for that page, with the load number and delivery date.",
     steps: [
-      ["Build the follow-up list", "Start with delivered loads. Look for paperwork in the approved inbox and document store before requesting a new copy. Assign one contact per load to avoid duplicate reminders."],
+      ["Build the follow-up list", "Match delivered loads in the transportation management system (TMS) to the approved inbox and document store. Choose a follow-up deadline that fits your customer’s terms. Assign one contact per load to avoid duplicate reminders."],
       ["Ask for the exact missing record", "Draft a request naming the shipment, receiving location and missing page. Confirm the recipient and the channel before sending. Keep the request with the load so the next shift can see it."],
       ["Check the returned copy", "Match the reference, delivery date and signature. Route shortages or damage notes to the person handling exceptions. Close the paperwork task when the evidence is complete."],
     ],
     decision: ["Does a signed POD mean a load can be billed?", "A signature can clear the delivery requirement. Billing still needs to check for an existing invoice, a matching rate and any separate receipts. For load 608 in the billing guide, the base freight and unloading fee have different evidence requirements."],
-    sources: [["Read the brokerage’s morning workflow", "/brain-os/use-cases#before-after"], ["Try four delivered loads", "/guides/unbilled-loads"], ["Review how a shared mailbox works", "/integrations/microsoft-365"]],
+    sources: [["Read the brokerage’s morning workflow", "/brain-os/use-cases#before-after"], ["See the three-day rule and email steps under Back office", "/brain-os/use-cases#roles"], ["Check the four billing decisions", "/guides/unbilled-loads"], ["Review how a shared mailbox works", "/integrations/microsoft-365"]],
   },
   "/workflows/rate-confirmation": {
     kind: "workflow",

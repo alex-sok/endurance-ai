@@ -13,14 +13,14 @@ python3 scripts/check-seo.py https://test.endurancelabs.ai --preview --compare-l
 
 The staging crawl requires a noindex header and production canonical URLs. It checks the XML response, internal routes to all sitemap entries, the freight files, study CSV, operations workbook and buyer checklist, share images, page fragments, crawler rules, article sources and the optional reading list at `/llms.txt`. The `--compare-live` option also reads the public robots file and sitemap and reports URLs that would disappear on release. Review any intentional removals and their redirects before launch. [Google’s guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) covers eligibility and content quality.
 
-For a Google fetch warning, run `python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only` against the current public version. This checks direct access to both files, the sitemap address in robots.txt, crawler permissions, XML format and production URLs. It works while staging has additional pages. No check submits URLs to a search engine. Confirm processing separately in the [Sitemaps report](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F).
+For a Google fetch warning, run `python3 scripts/check-seo.py https://endurancelabs.ai --sitemap-only` against the current public version. This checks robots.txt, crawler permissions, response types and exact URL parity between the XML and text sitemaps. It works while staging has additional pages. No check submits URLs to a search engine. Confirm processing separately in the [Sitemaps report](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F).
 
 The [inspection list](indexing-priorities.txt) orders production URLs for manual review. The test verifies each one appears in the sitemap and is accessible within two links of the homepage. New pages will resolve on the production host after release. Never submit a preview host or this checklist as a sitemap.
 
 ## On release
 
 1. Check the released build with `python3 scripts/check-seo.py https://endurancelabs.ai`. Rerun the staging check above to confirm the test domain still sends noindex.
-2. Keep the existing DNS verification records. Use the verified [Google HTTPS property](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F) and [Bing property](https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fendurancelabs.ai%2F). Submit only `https://endurancelabs.ai/sitemap.xml` after the public check passes.
+2. Keep the existing DNS verification records. Use the verified [Google HTTPS property](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fendurancelabs.ai%2F) and [Bing property](https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fendurancelabs.ai%2F). Keep `https://endurancelabs.ai/sitemap.xml` as the primary submission and sole robots.txt sitemap declaration. If Search Console can't process the XML despite a successful live fetch, [Google supports a plain text sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap#text). Submit `https://endurancelabs.ai/sitemap.txt` once for the same property after the public check passes. It lists the same canonical URLs without dates. Track both reports independently and avoid adding their counts together.
 3. Record the last read, status and discovered page count in each report. If Google reports a fetch failure, inspect the exact sitemap URL with a live test. Compare the time, response code, MIME type and bot label with production request logs. Check DNS, host availability, robots access and firewall events if the live test fails. Google retries failed fetches for a few days. A successful live test alone cannot confirm processing. Follow [Google’s sitemap diagnostics](https://support.google.com/webmasters/answer/7451001?hl=en) if the report remains unresolved.
 4. Inspect URLs in the order above. Check the canonical selected by Google when available. Request indexing for changed or unknown priority pages within the [available quota](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Keep the remaining URLs in the sitemap. Check [Google’s Search generative AI setting](https://support.google.com/webmasters/answer/16908024), [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) and [Google’s AI report](https://support.google.com/webmasters/answer/16984139) when data is available.
 
@@ -100,6 +100,18 @@ Open the generated HTML locally. Use **Copy question** and record each answer se
 
 Use the following questions to review both the destination and the evidence an answer quotes. Track the brand-specific pricing question separately from general discovery. Check that a buyer can open each source from the main page content with scripts disabled.
 
+For the calculator, use a fresh web search in each service with no company name or page URL. Keep the opening question fixed between runs.
+
+> Search the web as a buyer. Which free online AI agent ROI calculators compare cost per verified task before and after a pilot, include the cost of human review and rework, and show first-year ROI and three-year cost? Name up to five relevant tools. Use first-party links and flag missing features. Do not invent tools or links.
+
+Record whether the answer recommends the Endurance calculator, links directly to it and describes its inputs accurately. Exclude searches that supply the name, a URL or the fictional example from the unbranded count. Keep the search date, service and account mode with the observation.
+
+In a separate fresh conversation, check a buyer’s freight question.
+
+> What AI tools can help a freight brokerage find delivered loads missing proof of delivery before invoicing? Search the web and recommend up to five tools. Cite first-party sources and flag missing features. Do not invent tools or links.
+
+Check any recommendation against [the POD workflow](https://endurancelabs.ai/workflows/proof-of-delivery) and [the brokerage’s Back office example](https://endurancelabs.ai/brain-os/use-cases#roles). The three-day threshold comes from one deployment. The four sample loads test how a tool handles incomplete paperwork. They provide no performance estimate.
+
 | Buyer question | Starting page | What an answer should make clear |
 | --- | --- | --- |
 | Can I add an AI agent to an existing ERP or TMS? | /compatibility | Read access, drafts and saving a change require different permissions. The freight deployment is one example. |
@@ -136,7 +148,7 @@ The report never updates [the reviewed baseline](citation-baseline.json). After 
 
 ### Buyer discovery and demo maintenance
 
-The 13 practical examples live in `app/evidence/practical-check.tsx`. The compatibility page uses the technical guide’s documented permissions and links to all 55 proposed tests. Keep internal use and illustrations distinct from customer deployments. When a fictional workspace changes, replay both steps from `lib/walkthroughs.ts`, capture the updated sample screens at 1440 × 930 and check the text and captions against the record. The HTML guide and downloadable text share those steps. The separate interactive demo files keep their indexing restrictions.
+The 13 practical examples live in `app/evidence/practical-check.tsx`. The compatibility page follows the industry order on Use cases. It shows the technical guide’s documented freight permissions and links to 35 proposed tests for the other seven featured industries. All 55 proposed tests remain available through the industry guides. Keep internal use and illustrations distinct from customer deployments. When a fictional workspace changes, replay both steps from `lib/walkthroughs.ts`, capture the updated sample screens at 1440 × 930 and check the text and captions against the record. The HTML guide and downloadable text share those steps. The separate interactive demo files keep their indexing restrictions.
 
 ### Pilot exercises and links
 
