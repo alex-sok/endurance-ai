@@ -1,6 +1,6 @@
 import { ArrowRight, FileCheck2, Paperclip, ReceiptText } from "lucide-react";
 import { SampleRecord } from "../sample-record";
-import styles from "../sample-record.module.css";
+import { Panorama } from "@/app/industry-resources/scene";
 
 export function BillingExample() {
   return (
@@ -23,7 +23,7 @@ export function BillingExample() {
         action: "Match $200 receipt",
       }}
     >
-      <div className={styles.sierra} />
+      <Panorama slug="freight-brokerage" lazy />
     </SampleRecord>
   );
 }

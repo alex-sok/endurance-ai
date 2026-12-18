@@ -1,11 +1,11 @@
 import { ArrowLeft, ArrowUpRight, FileText, Plug, Plus } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
+import { IndustryMain } from "./industry-main";
 import { referenceFor } from "@/app/evidence/references";
 import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
 import { Context } from "@/app/evidence/context";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { headline, hubPath, sections, topicPath, type Sector, type Topic, type Section, type TopicPath } from "@/lib/industry-pages";
-import { industryStyle } from "./artwork";
 import { Scene } from "./scene";
 import { Cost } from "./cost";
 import { labels } from "./navigation";
@@ -91,7 +91,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
 
   return <Frame current="/use-cases">
     <ArticleData path={path} headline={title} product="/" industry={{ name: sector.name, path: hub }} sources={[reference.url, ...sources.map(([, href]) => href)]}/>
-    <main id="main" style={industryStyle(sector.slug)} className={ui.industry}>
+    <IndustryMain>
       <article className={styles.resources}>
         <header className={`wrap guide-intro ${styles.hero}`}>
           <div>
@@ -159,6 +159,6 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
           <a className="btn" href="/book" data-workflow={sector.name + " · " + topic.title}>Book a walkthrough</a>
         </section>
       </article>
-    </main>
+    </IndustryMain>
   </Frame>;
 }

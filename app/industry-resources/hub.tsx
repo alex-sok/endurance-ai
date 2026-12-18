@@ -4,10 +4,11 @@ import {
   Paperclip, PenLine, ReceiptText, RefreshCw, Ruler, ScrollText, UserRound, Wrench, type LucideIcon,
 } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
+import { IndustryMain } from "./industry-main";
 import { GuideLink } from "@/app/guides/guide-link";
 import { StructuredData } from "@/app/structured-data";
 import { SampleRecord } from "@/app/use-cases/sample-record";
-import { IndustryModel, industryStyle, modelPin } from "./artwork";
+import { IndustryModel, modelPin } from "./artwork";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { headline, hubPath, sections, topicPath, type Sector } from "@/lib/industry-pages";
 import { labels } from "./navigation";
@@ -56,7 +57,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
   };
   return <Frame current="/use-cases">
     <StructuredData graph={[collection]}/>
-    <main id="main" style={industryStyle(sector.slug)} className={ui.industry}>
+    <IndustryMain>
       <header className="wrap guide-intro">
         <div>
           <nav className="eyebrow" aria-label="Breadcrumb">
@@ -117,6 +118,6 @@ export function IndustryHub({ sector }: { sector: Sector }) {
           <a className="btn ghost" href="/pricing#compare">Compare products</a>
         </div>
       </section>
-    </main>
+    </IndustryMain>
   </Frame>;
 }

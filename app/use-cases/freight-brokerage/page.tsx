@@ -1,6 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
+import { IndustryMain } from "@/app/industry-resources/industry-main";
 import { dispatchChanges, dispatchTotal, studyPath } from "@/app/research/freight-operations/analysis";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
@@ -50,7 +51,7 @@ export default function FreightBrokeragePage() {
   return (
     <Frame current="/use-cases">
       <StructuredData graph={[productPage(path, "/"), breadcrumbs]} />
-      <main id="main">
+      <IndustryMain>
         <section className="wrap guide-intro">
           <div>
             <nav className="eyebrow" aria-label="Breadcrumb">
@@ -185,7 +186,7 @@ export default function FreightBrokeragePage() {
             <a className="btn ghost" href="/pricing#compare">Compare products</a>
           </div>
         </section>
-      </main>
+      </IndustryMain>
     </Frame>
   );
 }

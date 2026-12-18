@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight, CirclePlay, Layers, ReceiptText, Truck } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
-import { IndustryModel, industryStyle } from "@/app/industry-resources/artwork";
+import { IndustryMain } from "@/app/industry-resources/industry-main";
+import { IndustryModel } from "@/app/industry-resources/artwork";
 import { recordFor } from "@/app/industry-resources/records";
 import { Panorama } from "@/app/industry-resources/scene";
 import { showcases } from "@/app/industry-resources/showcases";
@@ -60,7 +61,7 @@ const collection = {
 export default function UseCases() {
   return <Frame current={path}>
     <StructuredData graph={[collection]}/>
-    <main id="main" className={styles.cases}>
+    <IndustryMain>
       <header className={`wrap ${styles.hero}`}>
         <div>
           <h1>Brain OS use cases</h1>
@@ -76,7 +77,7 @@ export default function UseCases() {
 
       <IndustryDirectory>
         {industries.map(({ slug, id, name, href, app, workflow, fallback }) => (
-          <li key={slug} id={id} className={styles.entry} style={industryStyle(slug)}>
+          <li key={slug} id={id} className={styles.entry}>
             <a href={href} className={styles.guide} aria-label={name + " use cases"}>
               <div className={styles.landscape}><Panorama slug={slug} lazy/></div>
               <div className={styles.model}><IndustryModel slug={slug}/></div>
@@ -115,6 +116,6 @@ export default function UseCases() {
           <a className="btn ghost" href="/demos">Explore demos</a>
         </div>
       </section>
-    </main>
+    </IndustryMain>
   </Frame>;
 }

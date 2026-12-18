@@ -29,7 +29,7 @@
 .illustration::before {
   height: calc(83% - var(--pin-y, 58%));
   width: 1px;
-  background: linear-gradient(var(--industry-accent, #fff1d9), #ffffff68);
+  background: linear-gradient(#ffffffca, #ffffff4d);
 }
 
 .illustration::after {
@@ -38,7 +38,7 @@
   margin-top: -3px;
   background: white;
   border-radius: 50%;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--industry-accent, #ffe8cf) 25%, transparent), 0 0 14px var(--industry-accent, #ffac66);
+  box-shadow: 0 0 0 4px #ffffff25, 0 0 0 1px #0004;
 }
 
 .tag {
@@ -47,8 +47,8 @@
   align-items: center;
   gap: .65rem;
   padding: .58rem .9rem;
-  border-radius: .65rem;
-  background: #191a1def;
+  border-radius: .5rem;
+  background: #17181af5;
   box-shadow: inset 0 0 0 1px #ffffff24, 0 5px 15px #0006;
   color: var(--ink);
   font-size: .88rem;
@@ -57,7 +57,7 @@
 
 .illustration:is(:hover,:focus-visible) .tag { background: #2c2d31 }
 .illustration:focus-visible { outline-color: var(--soft) }
-.tag svg { color: var(--orange) }
+.tag svg { color: var(--muted) }
 
 section.split {
   display: grid;

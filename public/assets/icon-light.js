@@ -159,7 +159,7 @@ export function observeIconGlimmers(root) {
       if (!scope.contains(icon)) release(icon);
     }
     for (const icon of scope.querySelectorAll(selector)) {
-      if (watched.has(icon)) continue;
+      if (watched.has(icon) || icon.closest('[data-static-icons]')) continue;
       icon.setAttribute('data-icon-light', '');
       watched.add(icon);
       // Branding and small controls respond only to direct hover.
