@@ -3,7 +3,7 @@ import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArticleByline, ArticleData, StructuredData } from "@/app/structured-data";
 import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
-import { display, observations, download, studyPath as path } from "./analysis";
+import { display, result, observations, download, studyPath as path } from "./analysis";
 import ui from "../../evidence/pages.module.css";
 
 export const metadata = pageMetadata(path);
@@ -12,6 +12,8 @@ const fmt = (value: number) => value.toLocaleString("en-US");
 
 export default function FreightResearch() {
   const url = SITE_URL + path;
+  const [creations, voids] = observations[0].measures;
+  const [frequency, exposure] = observations[1].measures;
   return <Frame current="/case-studies">
     <ArticleData path={path} product="/" alsoAbout="/margins" headline={title} sources={observations.map(item => item.source)}/>
     <StructuredData graph={[{
@@ -26,7 +28,7 @@ export default function FreightResearch() {
         <header className="wrap directory-intro">
           <p className="eyebrow">Endurance research · Freight brokerage</p>
           <h1>{title}</h1>
-          <p className="lead">Order creation accounted for {display(observations[0].measures[0])} of recorded changes in one dispatch study. In a separate payroll analysis, Margins stopped {display(observations[1].measures[0])} duplicate loads per 10,000 priced.</p>
+          <p className="lead">The dispatch log shows {fmt(creations[1])} new orders among {fmt(creations[2])} recorded changes. A separate payroll review found {display(frequency)} duplicate loads per 10,000 priced. Each study covers one freight operation.</p>
           <ArticleByline path={path}/>
           <nav className={ui.links} aria-label="Study sections">
             <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
@@ -38,6 +40,8 @@ export default function FreightResearch() {
             <h2>{item.title}</h2><p className="source-line">{item.window}</p>
           </div>
           <div className="ledger-text">
+            {item.anchor === "dispatch" ? <p>In this dispatch study, <strong>{display(voids)}</strong> of the {fmt(voids[2])} new orders were later voided through Brain OS. Order creation accounted for {display(creations)} of all {fmt(creations[2])} recorded changes.</p>
+              : <p>Estimated exposure per duplicate load was <strong>{"$" + result(exposure)}</strong>. Margins flagged roughly {"$" + fmt(exposure[1])} in potential double payments across {fmt(exposure[2])} duplicate loads.</p>}
             <p>{item.method}</p>
             <dl className={ui.stats}>{item.measures.map(metric =>
               <div key={metric[0]}>

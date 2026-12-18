@@ -15,7 +15,7 @@ const sections = [
   },
   {
     id: "approval", title: "Can Brain OS make changes without a person?",
-    evidence: "For a chat request to change a McLeod record at the reference brokerage, the first call returns a draft. The tool requires a separate confirmation call to write. The assistant is instructed to wait for human approval. Email relies on a draft-first instruction. Scheduled tasks can run separately.",
+    evidence: "For a chat request to change a McLeod record at the reference brokerage, the first call returns a draft. Writing the change requires a separate confirmation call. The assistant is instructed to wait for human approval. Email relies on a draft-first instruction. Scheduled tasks can run separately.",
     verify: "List every action as read, draft, confirmed write or scheduled job. Ask which controls the software enforces. Test a rejected change, an expired permission and a scheduled run using sample records before authorizing live writes.",
     links: [["Connector permissions and email limits", "/brain-os/technical#tools"], ["Scheduled work", "/brain-os/technical#jobs"]],
   },
@@ -26,9 +26,9 @@ const sections = [
     links: [["Approval, audit and pause behavior", "/brain-os/technical#guard"], ["Dispatcher activity records", "/brain-os/use-cases#actions"]],
   },
   {
-    id: "data", title: "Where does the data go?",
-    evidence: "Data location, model access, retention and deletion are deployment decisions. The public technical guide documents one configuration. A buyer needs written terms for the proposed environment, including any model provider’s handling of prompts and files.",
-    verify: "Ask for the data flow from source to model, logs and backups. Confirm hosting region, providers, training terms, retention periods, deletion owner and incident contact. Request applicable security reports and their scope directly. This page makes no certification claim.",
+    id: "data", title: "What data and security terms can I verify?",
+    evidence: "Endurance makes no certification claim here. Data location, model access, retention and deletion are deployment decisions. The public technical guide documents one configuration. A buyer needs written terms for the proposed environment, including any model provider’s handling of prompts and files.",
+    verify: "Ask for the data flow from source to model, logs and backups. Confirm hosting region, providers, training terms, retention periods, deletion owner and incident contact. Request applicable security reports and their scope directly.",
     links: [["Architecture review questions", "/brain-os/technical#runs"], ["Documented limits", "/brain-os/technical#limits"]],
   },
   {

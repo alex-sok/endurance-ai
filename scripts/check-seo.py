@@ -174,7 +174,7 @@ def check_evidence(pages):
         assert external and external <= doc.section_links["main"], (path, "missing visible industry reference")
         cited.update(external)
     assert cited == references, ("unused references", references - cited)
-    for phrase in ["25.1%", "9.6%", "8.23", "$274.55", "1.56", "partial day", "605 exceptions", "38,015 audit lines"]:
+    for phrase in ["25.1% of all 375 recorded changes", "9.6% of the 94 new orders", "8.23", "exposure per duplicate load was $274.55", "1.56", "partial day", "605 exceptions", "38,015 audit lines"]:
         assert phrase in copy[research], (research, phrase)
     assert "38,015 audit lines" in copy["/margins/proof"] and "605 exceptions" in copy["/margins/proof"]
     assert "nine of those orders" in copy["/brain-os/use-cases"] and "375 changes" in copy["/brain-os/use-cases"]

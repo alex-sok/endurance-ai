@@ -52,7 +52,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     headline: "Does the signed rate match the TMS?",
     answer: "Compare the signed carrier rate confirmation with the current load record before dispatch. Brain OS can help surface changes in the route, rate and extra charges. A dispatcher checks the controlling document before any rate change reaches the TMS.",
     record: "Load 742 · Revision B",
-    example: "The original carrier rate in the TMS was $2,410. A new rate confirmation adds a stop and raises carrier pay to $2,560. The $150 difference is easy to spot. Dispatch still needs to establish whether the revised terms were signed and match this load.",
+    example: "Before the extra stop, the TMS showed a carrier rate of $2,410. The revised rate confirmation raises carrier pay to $2,560. The additional stop accounts for the $150 increase. Dispatch still needs to establish whether the revised terms were signed and match this load.",
     steps: [
       ["Check the parties and the lane", "Match the carrier, load number, stops and appointment dates. A familiar lane is insufficient to identify the right trip."],
       ["Read the revision history", "Compare each version with the signed copy on file. Check whether the added stop is included in linehaul or priced separately so the fee appears only once."],
@@ -67,7 +67,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     headline: "Why did a broker’s commission change?",
     answer: "Reconcile the load’s revenue and carrier cost with the split in force when the broker earned the commission. Margins compares the result with prior runs, blocks exact duplicates and flags changed amounts for review before payroll closes.",
     record: "Load 804 · Correction",
-    example: "A load earned $4,100 in revenue against $3,180 in carrier cost. At a 20% split, the original commission was $184. A corrected carrier bill adds $130 of cost. The revised commission is $158, a $26 decrease. Review the revised commission of $158 against the payment already made before applying the difference.",
+    example: "The revised broker commission is $158, a $26 decrease from $184. The original load earned $4,100 against $3,180 in carrier cost. A $130 increase in cost leaves $790 of margin. At a 20% split, check the corrected commission against the amount paid before applying the difference.",
     steps: [
       ["Find the original statement", "Match the brokerage, load, earner and closed week. Keep the amount already paid in view. A load shared by two brokers can legitimately produce two lines."],
       ["Rebuild the corrected margin", "Identify the cost that changed and attach the approved bill. Use the split that applied to the original load. A later change to the broker’s plan may have a different effective date."],
