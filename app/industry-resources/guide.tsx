@@ -130,6 +130,7 @@ type Props = { sector: Sector; topic: Topic; section: Section; path: TopicPath }
 
 export function IndustryGuide({ sector, topic, section, path }: Props) {
   const guide = recordFor(topic);
+  const review = guide.review?.[section];
   const reference = referenceFor(topic.slug);
   const tool = toolForPage[topicPath(sector, "workflows", topic)];
   const workflow = section === "workflows", comparison = section === "compare";
@@ -190,8 +191,12 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
           </section>
         ) : comparison ? <Comparison guide={guide} topic={topic} sector={sector}/> : <FieldMapping guide={guide} topic={topic} sector={sector}/>}
         <section className="wrap chapter ledger" id="scope">
-          <div><p className="eyebrow">Scope and evidence</p><h2>What to confirm</h2></div>
+          <div>
+            <p className="eyebrow">Scope and evidence</p>
+            <h2>{review?.question ?? "What to confirm"}</h2>
+          </div>
           <div className="ledger-text">
+            {review && <p>{review.answer}</p>}
             <Context source={reference}/>
             <p>{scopeFor(sector)}</p>
             <p>brainOS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>

@@ -30,6 +30,12 @@ export const guides = {
     example: "The team has recorded $46,000 against a $50,000 cap. At 92% used, the matter crosses the example 90% review threshold.",
   },
   "billing-lockup-review": {
+    review: {
+      integrations: {
+        question: "Which receipt identifier should a law firm keep?",
+        answer: "The receipt reference identifies the incoming payment in the billing ledger. Match it to the correct matter and invoice, then check the posting date against the reporting cutoff.",
+      },
+    },
     access: [
       "Give a collections user invoice I3 but restrict the receipt register for matter M8.",
       "The aging report exposes receipt R2 or creates a demand for the full invoice on incomplete data.",

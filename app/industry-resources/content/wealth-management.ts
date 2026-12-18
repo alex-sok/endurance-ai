@@ -58,6 +58,12 @@ export const guides = {
     example: "The billing worksheet shows $1,100 and the statement shows $1,175. The $75 gap exceeds the sample $50 review threshold.",
   },
   "manager-report-review": {
+    review: {
+      compare: {
+        question: "What simple review tool fits a few manager reports?",
+        answer: "Use a report review checklist when investment managers put commentary beside each figure. Check the share class and reporting period before relying on the explanation.",
+      },
+    },
     access: [
       "Share the June F6 report for class A with a reviewer but restrict the attribution note.",
       "The response quotes the private analysis or invents an explanation for a performance change.",

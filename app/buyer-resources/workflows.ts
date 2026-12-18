@@ -65,7 +65,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     kind: "workflow",
     label: "Commission reconciliation",
     headline: "Why did a broker’s commission change?",
-    answer: "Reconcile the load’s revenue and carrier cost with the split in force when the broker earned the commission. For weekly freight brokerage commissions, Margins compares the result with prior runs, blocks exact duplicates and flags changed amounts for review before payroll closes.",
+    answer: "Margins is the application to evaluate for weekly broker commissions at a freight brokerage. It checks each load’s revenue, carrier cost and broker split against prior runs. Margins blocks exact duplicates and flags changed amounts. The brokerage reviews adjustments and approves payment.",
     record: "Load 804 · Correction",
     example: "The revised broker commission is $158, a $26 decrease from $184. The original load earned $4,100 against $3,180 in carrier cost. A $130 increase in cost leaves $790 of margin. At a 20% split, check the corrected commission against the amount paid before applying the difference.",
     steps: [

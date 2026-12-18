@@ -1,4 +1,7 @@
+import type { Section } from "@/lib/industry-pages";
+
 export type Guide = {
+  review?: Partial<Record<Section, { question: string; answer: string }>>;
   access: [scenario: string, failure: string, response: string];
   mapping: [source: string, related: string, expected: string];
   costCheck: string;

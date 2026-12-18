@@ -56,6 +56,12 @@ export const guides = {
     trial: "Reconcile three billed visits against a split order and a late signed report. Check the supported count and trace each exception to the log.",
   },
   "preventive-maintenance-reports": {
+    review: {
+      compare: {
+        question: "Which tool could help with separate maintenance reports?",
+        answer: "A facilities team can pilot brainOS alongside maintenance system reminders. Pair sample work orders with reports that name a different air handler. Check whether the reviewer sees the mismatch before closing the work order.",
+      },
+    },
     access: [
       "Let a tenant see the AH3 service schedule while keeping technician report SR8 internal.",
       "A tenant response reveals the technician’s notes or marks the June service complete.",

@@ -30,6 +30,12 @@ export const guides = {
     example: "Food cost variance is 4% above plan. The sample review limit is 3%. Check the latest ingredient prices before attributing the difference to portions.",
   },
   "daypart-labor-review": {
+    review: {
+      integrations: {
+        question: "How should a restaurant split labor between lunch and dinner?",
+        answer: "The cutoff to align is the daypart boundary. Set it to the same local time in the restaurant time clock and the sales report. Split any shift crossing that boundary so each minute counts once.",
+      },
+    },
     access: [
       "Allow a manager to view aggregate coverage at L2 while restricting individual clock records.",
       "A shift breakdown reconstructs the employee’s S9 punch times or pay.",

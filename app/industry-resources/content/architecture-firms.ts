@@ -56,6 +56,12 @@ export const guides = {
     trial: "Provide two submissions and a response referring only to the first. Compare the revision and consultant named in each proposed reply.",
   },
   "design-scope-fees": {
+    review: {
+      compare: {
+        question: "Which fee tool fits a single rate sheet?",
+        answer: "Use a fee spreadsheet for an architecture project if the only scope changes are revised hours. Check each role’s hours against its agreed rate before adding the fees.",
+      },
+    },
     access: [
       "Give a designer the hours for proposal 18 without access to the senior rate schedule.",
       "The preview shows a fee total that would reveal the restricted hourly rate.",

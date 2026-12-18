@@ -16,7 +16,7 @@ export const guides = {
     manual: "Sort by claim within each repair order. Separate requests for documentation from short payments before assigning follow-up.",
     workload: [60, "claims", 8, 5],
     app: "ad-warranty",
-    finding: "The missing warranty document for claim 274 is the technician narrative. Ask the technician to describe the repair before resubmitting. The $80 shortfall belongs to another claim and needs its own follow-up.",
+    finding: "The missing document for dealership warranty claim 274 is the technician narrative. Ask the technician to describe the repair before resubmitting the claim. The $80 shortfall belongs to the other claim and needs separate follow-up.",
     answer: "Check each repair order against the claim record. Route missing technician notes to service and reconcile the requested amount to remittance on each paid claim.",
     change: "The narrative arrives for 274",
     revised: "Attach the notes to claim 274 for resubmission review. The separate $80 difference still belongs on the payment follow-up list.",
@@ -29,6 +29,12 @@ export const guides = {
     trial: "Try one incomplete claim and one partially paid claim on the same day. Verify that the right task goes to service and the right one to the warranty desk.",
   },
   "special-parts-arrivals": {
+    review: {
+      integrations: {
+        question: "How does the parts desk verify a reservation?",
+        answer: "Match the store, special order and part number to the repair line. Check the vehicle on the open repair order before telling the customer that the part is ready.",
+      },
+    },
     access: [
       "Allow a parts clerk to see special order S14 but block repair order R8.",
       "The arrival list exposes the repair customer or recommends a pickup message.",
@@ -47,7 +53,7 @@ export const guides = {
     answer: "Match received parts to open repair lines and check the appointment book. Ask service to arrange a visit only after the parts lead verifies the match.",
     change: "A return visit is booked",
     revised: "Both customers now have appointments. Link the new booking to its repair line and remove the duplicate outreach task.",
-    matchRule: "When a special part arrives at a dealership, match the store, the order and the part number to the repair line. The same part may be reserved for another vehicle.",
+    matchRule: "In this example, a special part arrived at store 4 under special order S14. The dealership needs to match the part and reservation to the repair line before calling the customer.",
     keys: "store, special order, part number and repair line",
     test: "Receive two mirrors for different vehicles under one shipment. Require a separate repair match for each before suggesting outreach.",
     reviewer: "Parts lead",
@@ -56,6 +62,12 @@ export const guides = {
     trial: "Mix a rescheduled visit and an unbooked repair on one delivery. Compare the proposed call list with the service calendar.",
   },
   "reconditioning-delays": {
+    review: {
+      compare: {
+        question: "What could a used car store test alongside the aging dashboard?",
+        answer: "Try brainOS in a pilot with sample reconditioning approvals. Match each approval email to the version of the estimate in the service queue. A revised estimate should go back to the approver.",
+      },
+    },
     access: [
       "Give a vendor access to stock 71’s paint estimate without the internal service order.",
       "A vendor summary discloses shop notes or names a technician as the cause of a delay.",
