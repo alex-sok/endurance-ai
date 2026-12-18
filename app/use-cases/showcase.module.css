@@ -1,5 +1,5 @@
-/* The marker lines up with the orange trailer in the depot illustration. */
-.warehouse {
+/* The default pin marks the trailer in the freight depot. */
+.illustration {
   display: block;
   position: relative;
   width: min(100%, 33rem);
@@ -7,30 +7,33 @@
   border-radius: 1rem;
 }
 
-.warehouse > span:first-child {
+.illustration:has(img) { width: min(100%, 27rem) }
+.illustration img { display: block; width: 100%; height: auto; filter: contrast(1.06); mix-blend-mode: screen }
+
+.illustration > span:first-child {
   width: 100%;
   aspect-ratio: 1.24;
 }
 
-.warehouse::before, .warehouse::after, .tag {
+.illustration::before, .illustration::after, .tag {
   position: absolute;
-  left: 52%;
+  left: var(--pin-x, 52%);
   transform: translateX(-50%);
 }
 
-.warehouse::before, .warehouse::after {
+.illustration::before, .illustration::after {
   content: "";
-  top: 58%;
+  top: var(--pin-y, 58%);
   z-index: 1;
 }
 
-.warehouse::before {
-  height: 25%;
+.illustration::before {
+  height: calc(83% - var(--pin-y, 58%));
   width: 1px;
   background: linear-gradient(#fff1d9, #ffffff68);
 }
 
-.warehouse::after {
+.illustration::after {
   width: 7px;
   height: 7px;
   margin-top: -3px;
@@ -53,7 +56,8 @@
   white-space: nowrap;
 }
 
-.warehouse:is(:hover,:focus-visible) .tag { background: #2c2d31 }
+.illustration:is(:hover,:focus-visible) .tag { background: #2c2d31 }
+.illustration:focus-visible { outline-color: var(--soft) }
 .tag svg { color: var(--orange) }
 
 section.split {
@@ -69,6 +73,8 @@ section.split {
 .split a { display: block; width: fit-content; margin-top: 1.1rem }
 
 @media (max-width: 760px) {
-  .warehouse { width: min(100%, 24rem) }
+  .illustration { width: min(100%, 24rem) }
+  .illustration:has(img) { width: min(100%, 18rem) }
+  .illustration:has(img) .tag { left: clamp(5.5rem, var(--pin-x), 100% - 5.5rem) }
   section.split { grid-template-columns: minmax(0, 1fr); gap: 2rem }
 }

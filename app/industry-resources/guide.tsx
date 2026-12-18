@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight, FileText, Plug, Plus } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { headline, hubPath, sections, topicPath, type Sector, type Topic, type Section, type TopicPath } from "@/lib/industry-pages";
+import { Scene } from "./scene";
 import { Cost } from "./cost";
 import { labels } from "./navigation";
 import { recordFor } from "./records";
@@ -10,9 +11,10 @@ import ui from "./industry.module.css";
 
 type RecordData = ReturnType<typeof recordFor>;
 
-function Scenario({ guide }: { guide: RecordData }) {
+function Scenario({ guide, sector }: { guide: RecordData; sector: Sector }) {
   return <div className={`${styles.exercise} ${ui.sample}`}>
     <header><div><FileText size={18}/>Fictional record</div></header>
+    <Scene sector={sector}/>
     <p>{guide.example}</p>
     <details data-scenario="">
       <summary><span>Change the record<strong>{guide.change}</strong></span><Plus size={19} aria-hidden="true"/></summary>
@@ -24,9 +26,10 @@ function Scenario({ guide }: { guide: RecordData }) {
   </div>;
 }
 
-function Pilot({ guide }: { guide: RecordData }) {
+function Pilot({ guide, sector }: { guide: RecordData; sector: Sector }) {
   return <div className={`${styles.exercise} ${ui.sample}`}>
     <header><div><Plug size={18}/>Proposed pilot · Read only</div></header>
+    <Scene sector={sector}/>
     <dl>
       <div><dt>Source records</dt><dd>{guide.demo.systems}</dd></div>
       <div><dt>Match fields</dt><dd>{guide.keys}</dd></div>
@@ -100,7 +103,9 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
               <a className="inline" href="/pricing">Brain OS pricing</a>
             </div>
           </div>
-          {workflow ? <Scenario guide={guide}/> : comparison ? <Cost alternative={topic.alternative}/> : <Pilot guide={guide}/>}
+          {workflow ? <Scenario guide={guide} sector={sector}/> : comparison ?
+            <Cost alternative={topic.alternative}><Scene sector={sector}/></Cost> :
+            <Pilot guide={guide} sector={sector}/>}
         </header>
         {comparison && <Comparison guide={guide} topic={topic}/>}
         <section className="wrap chapter ledger" id="example">

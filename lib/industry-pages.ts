@@ -1,5 +1,3 @@
-import { industries } from "../app/landing/industries.ts";
-
 // Only the route index is shared with referral tracking. Keep examples,
 // pilot plans and the App Store catalog in the server components.
 export const sectors = [
@@ -384,18 +382,29 @@ function describe(section: Section, topic: Topic) {
   }
 }
 
-function preview(sector: Sector) {
-  const art = industries.find(item => item.id === sector.slug);
-  if (!art) return { url: "/modern-city-poster.webp", width: 960, height: 540, alt: "Endurance city skyline" };
-  const panoramic = ["auto-dealerships", "architecture-firms", "golf-courses"].includes(art.id);
-  return { url: art.imageSrc, width: 1536, height: panoramic ? 512 : 1024, alt: art.imageLabel };
+const scenes = {
+  construction: "Excavator at a construction site with tower cranes",
+  manufacturing: "Robotic arms on a manufacturing line",
+  "real-estate": "Street view of a glass office building",
+  "auto-dealerships": "Orange sedan in a dealership showroom",
+  "architecture-firms": "Architectural model of a civic building on a drawing table",
+  energy: "Field truck beside solar panels and wind turbines",
+  facilities: "Reception desk in an office tower lobby",
+  "golf-courses": "Flag on a putting green beside a golf cart",
+  "wealth-management": "Portfolio and pen on a desk overlooking the city",
+  hospitality: "Restaurant at evening service under an orange awning",
+  "legal-services": "Case folder and balance scales in a law office",
+} satisfies Record<Sector["slug"], string>;
+
+export function panorama(slug: Sector["slug"]) {
+  return { url: "/assets/industry/" + slug + ".webp", width: 1200, height: 400, alt: scenes[slug] };
 }
 
-type Entry = { title: string; description: string; image: ReturnType<typeof preview> };
+type Entry = { title: string; description: string; image: ReturnType<typeof panorama> };
 const hubs = {} as Record<HubPath, Entry>;
 const articles = {} as Record<TopicPath, Entry & { type: "article" }>;
 for (const sector of sectors) {
-  const image = preview(sector);
+  const image = panorama(sector.slug);
   hubs[hubPath(sector)] = {
     title: sector.name + " AI workflows and integrations | Brain OS",
     description: sector.intro, image,

@@ -4,7 +4,7 @@ import { Frame } from "@/app/experience/frame";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { BillingExample } from "./billing-example";
-import styles from "./freight.module.css";
+import styles from "../showcase.module.css";
 
 const path = "/use-cases/freight-brokerage";
 export const metadata = pageMetadata(path);
@@ -39,7 +39,7 @@ export default function FreightBrokeragePage() {
               <a className="inline" href="/book">Book a walkthrough</a>
             </div>
           </div>
-          <a className={styles.warehouse} href="#load-608">
+          <a className={styles.illustration} href="#load-608">
             <span className="model depot" aria-hidden="true" />
             <span className={styles.tag}>Review load 608 <ArrowDown size={15} aria-hidden="true" /></span>
           </a>

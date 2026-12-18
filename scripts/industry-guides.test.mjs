@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import sharp from "sharp";
+import { showcases } from "../app/industry-resources/showcases.ts";
 import { sectors, sections, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
 import { apps } from "../public/assets/catalog.js";
 import { policies } from "../public/assets/workflow-review-policies.js";
@@ -23,6 +25,22 @@ test("industry directories list every guide under one public URL", () => {
   assert.deepEqual(Object.keys(industryPages).sort(), expected.sort());
   for (const field of ["title", "description"]) {
     assert.equal(new Set(Object.values(industryPages).map(page => page[field])).size, expected.length, field);
+  }
+});
+
+test("each industry features a working example from its own guides and distinct artwork", async () => {
+  const images = new Set();
+  for (const sector of sectors) {
+    const { topic, sample } = showcases[sector.slug];
+    assert.ok(sector.topics.some(item => item.slug === topic), topic);
+    assert.notEqual(sample.original.result, sample.revised.result, topic);
+    const { image } = industryPages[hubPath(sector)];
+    assert.ok(!images.has(image.url), sector.slug);
+    images.add(image.url);
+    const scene = await sharp("public" + image.url).metadata();
+    assert.deepEqual([scene.width, scene.height], [image.width, image.height], sector.slug);
+    const model = await sharp("public/assets/industry/" + sector.slug + "-model.webp").metadata();
+    assert.equal(model.width, model.height, sector.slug);
   }
 });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Calculator, RotateCcw } from "lucide-react";
 import styles from "../buyer-resources/resources.module.css";
 import ui from "./industry.module.css";
@@ -9,7 +9,7 @@ const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD
 const costs = ["Setup", "Monthly fees", "Staff cost / month"];
 const empty = ["", "", "", "", "", ""];
 
-export function Cost({ alternative }: { alternative: string }) {
+export function Cost({ alternative, children }: { alternative: string; children: ReactNode }) {
   const [values, setValues] = useState(empty);
   const choices = [alternative, "Brain OS"];
   function annual(start: number) {
@@ -22,6 +22,7 @@ export function Cost({ alternative }: { alternative: string }) {
     <header><div><Calculator size={18}/>First-year cost · USD</div>
       <button type="button" aria-label="Reset costs" onClick={() => setValues(empty)}><RotateCcw size={17}/></button>
     </header>
+    {children}
     <div className={ui.matrix}>
       <span/>{choices.map(name => <strong key={name}>{name}</strong>)}
       {costs.map((cost, row) => <div key={cost} className={ui.row}>
