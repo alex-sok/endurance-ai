@@ -166,6 +166,11 @@ export default function FreightBrokeragePage() {
               <GuideLink className="inline" href="/guides/unbilled-loads">Build an unbilled loads report</GuideLink>
             </article>
             <article>
+              <h3>Which carriers need a request for proof of delivery?</h3>
+              <p>Check the signature page before requesting another copy. In a four-load example, all four bill dates are blank and only one carrier needs to send a signed page.</p>
+              <GuideLink className="inline" href="/workflows/proof-of-delivery">Test the missing POD check</GuideLink>
+            </article>
+            <article>
               <h3>Can we also calculate broker commissions?</h3>
               <p>
                 Margins is Endurance AI Labs’ separate product for calculating splits, reviewing exceptions and

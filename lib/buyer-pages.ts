@@ -15,8 +15,8 @@ export const buyerPages = {
     type: "article",
   },
   "/workflows/proof-of-delivery": {
-    title: "Proof of Delivery Collection for Freight Brokers | brainOS",
-    description: "Find delivered loads missing signed proof of delivery. Check a returned document against the shipment and decide who needs to follow up.",
+    title: "AI Proof of Delivery Checks for Freight Brokers | brainOS",
+    description: "Find delivered loads missing a signed POD before invoicing. See how one brokerage follows up with carriers and test four sample loads with a free CSV.",
     type: "article",
   },
   "/workflows/rate-confirmation": {

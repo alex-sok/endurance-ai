@@ -12,6 +12,10 @@
 .resources :global(.source-line) time { white-space: nowrap }
 .resources .hero h1 { margin-block: 0 1.2rem; font-size: clamp(2.35rem, 3.95vw, 3.85rem); line-height: 1.07; letter-spacing: -.05em }
 .resources .hero > div { min-width: 0 }
+.resources .deliveryCheck p + h3 { margin-top: 1.65rem }
+.deliveryCheck a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em }
+.deliveryCheck a[download] { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.3rem; font-size: .95rem; min-height: 2.75rem }
+.deliveryCheck a:hover { text-decoration-thickness: 2px }
 .switcher { margin: 2rem 0 0 }
 .switcher a {
   border-radius: 3rem;

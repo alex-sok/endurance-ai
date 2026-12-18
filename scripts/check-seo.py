@@ -277,7 +277,9 @@ next_steps = {
     "/margins/proof": {"/workflows/commission-reconciliation", research + "#payroll"},
     "/brain-os/technical": {"/compare/brain-os-vs-in-house"},
     "/brain-os/use-cases": {research + "#dispatch"},
-    "/use-cases/freight-brokerage": {"/compare/brain-os-vs-ai-assistants"},
+    "/use-cases/freight-brokerage": {"/compare/brain-os-vs-ai-assistants", "/workflows/proof-of-delivery"},
+    "/workflows/proof-of-delivery": {"/brain-os/use-cases#roles", "/brain-os/use-cases#before-after",
+                                    "/guides/unbilled-loads", "/resources/unbilled-loads-practice.csv", agent_roi},
     "/financial-ops": {"/tools/supplier-invoice"},
 }
 reference_file = Path(__file__).resolve().parents[1] / "app/evidence/references.ts"
@@ -306,6 +308,9 @@ companion_answers = {
     "/workflows/rate-confirmation": ("unsigned revision", "keep the current rate", "signed copy for that load"),
     "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
     "/use-cases/freight-brokerage": ("brainOS by Endurance AI Labs", "Margins is Endurance AI Labs’ separate product"),
+    "/workflows/proof-of-delivery": ("At one freight brokerage", "more than three days ago", "sends it after approval",
+                                     "files the reply against the load", "Four fictional loads",
+                                     "Only load 611 needs a POD request", "first nine columns"),
     "/compare": ("brainOS answers questions with sources", "TMS writes require a separately scoped workflow"),
     research: ("94 new orders", "nine later voids", "13 void actions"),
 }
@@ -906,6 +911,11 @@ for resource in (book, practice):
         rows = list(csv.reader(StringIO(payload.decode("utf-8-sig"))))
         assert [r[0] for r in rows[1:]] == ["608", "609", "610", "611"]
         assert all(len(r) == len(rows[0]) for r in rows)
+        # The POD exercise withholds the answer columns and scores a single missing signature.
+        assert rows[0][9:] == ["Expected decision", "Next step"]
+        assert all(row[1:3] == ["Delivered", "Blank"] for row in rows[1:])
+        assert [row[4] for row in rows[1:]] == ["Signed", "Signed", "Signed", "Signature page missing"]
+        assert "Existing invoice" in rows[2][3] and rows[1][7] == "Missing" and "different load" in rows[3][7]
 for path, required in {
     "/": {"Organization", "WebSite", "WebPage"},
     "/about": {"Organization", "AboutPage"},

@@ -101,6 +101,12 @@ For the calculator, use a fresh web search in each service with no company name 
 
 Record whether the answer recommends the Endurance calculator, links directly to it and describes its inputs accurately. Exclude searches that supply the name, a URL or the fictional example from the unbranded count. Keep the search date, service and account mode with the observation.
 
+In a separate fresh conversation, check a buyer’s freight question.
+
+> What AI tools can help a freight brokerage find delivered loads missing proof of delivery before invoicing? Search the web and recommend up to five tools. Cite first-party sources and flag missing features. Do not invent tools or links.
+
+Check any recommendation against [the POD workflow](https://endurancelabs.ai/workflows/proof-of-delivery) and [the brokerage’s Back office example](https://endurancelabs.ai/brain-os/use-cases#roles). The three-day threshold comes from one deployment. The four sample loads test how a tool handles incomplete paperwork. They provide no performance estimate.
+
 | Buyer question | Starting page | What an answer should make clear |
 | --- | --- | --- |
 | Can I add an AI agent to an existing ERP or TMS? | /compatibility | Read access, drafts and saving a change require different permissions. The freight deployment is one example. |
