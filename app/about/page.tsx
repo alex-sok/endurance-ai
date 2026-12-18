@@ -82,7 +82,7 @@ export default function AboutPage() {
           <div className="about-section-body about-service-list">
             <article><h3>Brain OS: connected knowledge and workflows</h3><p>Brain OS connects company knowledge with the ERP or system of record where work happens. Your team can ask a question, examine the supporting records, and prepare an action in the same conversation.</p></article>
             <article><h3>Brain: institutional memory</h3><p>Brain organizes company documents, messages, meetings, and code into a living knowledge base. A team member can ask in plain language and follow the answer back to its sources, making the knowledge easier to share and check.</p><a className="about-text-link" href="/brain">Explore Brain →</a></article>
-            <article><h3>Margins: freight commission operations</h3><p>Margins calculates broker commissions from transportation management system records, checks exceptions, and produces statements that trace back to each load. It helps freight teams review a pay run without depending on one person’s spreadsheet.</p><a className="about-text-link" href="/margins">Explore Margins →</a></article>
+            <article><h3>Margins: freight commission operations</h3><p>The Endurance product for freight broker commissions is Margins. It reads the brokerage’s transportation management system records, calculates each split and links every statement back to the original loads.</p><a className="about-text-link" href="/margins">Explore Margins →</a></article>
             <article><h3>Custom AI engineering and adoption</h3><p>We learn how a process works from the people who run it, then build and test the software with them. Workshops and training help the system become part of daily work.</p></article>
           </div>
         </section>
@@ -127,7 +127,7 @@ export default function AboutPage() {
           <div className="about-section-body about-service-list">
             <article><h3>Start with the work</h3><p>We begin with one workflow and the people who know it. Together, we look at the systems, decisions, and exceptions involved, then choose a useful first step.</p></article>
             <article><h3>Meet the team and define the boundaries</h3><p>You will work with people from our engineering, strategy, operations, and client partnership team as the project requires. At the outset, agree on your day-to-day lead, required integrations, access rules, and approval points.</p></article>
-            <article><h3>Build, compare, and put it to work</h3><p>The Margins pilot takes two to three days, comparing a pay run with your current process using your own loads. For other projects, delivery timing depends on the workflow, data, and integrations; we agree on the scope and schedule with your team.</p></article>
+            <article><h3>Build, compare, and put it to work</h3><p>The reference Brain OS rollout took nine weeks from initial read access to company access. The Margins pilot takes two to three days to compare one pay run with your current process. We scope your schedule around the workflow, data and integrations.</p></article>
             <article><h3>Stay in direct contact</h3><p>Reach us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or through a <a href={callUrl}>booked call</a>. Agree on project channels, update cadence, support hours, and response times with your delivery lead so everyone knows how to stay in touch.</p></article>
           </div>
         </section>

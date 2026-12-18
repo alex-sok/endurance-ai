@@ -25,7 +25,7 @@ export const directories = {
     title: "Brain OS freight integrations",
     intro: "At one brokerage, dispatch worked in Teams, checked orders in McLeod and posted loads to Truckstop. Explore five connections documented in September 2026. Each new deployment needs its own access review.",
     note: "Which connections appear only in the demo?",
-    action: "DAT, Samsara and QuickBooks appear in illustrative screens. None was connected at the reference brokerage on September 22, 2026. DAT was in development there. Confirm availability and permissions for your systems before planning a rollout.",
+    action: "The reference brokerage had no QuickBooks connection on September 22, 2026. DAT was still in development. The demo includes DAT, Samsara and QuickBooks. None was connected to the live system.",
   },
   "/compare": {
     label: "Compare options", icon: Scale,

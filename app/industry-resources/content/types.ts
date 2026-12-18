@@ -1,4 +1,5 @@
 export type Guide = {
+  access: [scenario: string, failure: string, response: string];
   mapping: [source: string, related: string, expected: string];
   costCheck: string;
   manual: string;

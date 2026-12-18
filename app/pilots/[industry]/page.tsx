@@ -42,7 +42,7 @@ export default async function Pilot(props: Props) {
         <h1>{plan.title}</h1>
         <p className="lead">{plan.goal}</p>
         <div className="actions">
-          <a className="btn" href={kitPath(slug)} download><Download size={17}/>Download pilot kit</a>
+          <a className="btn" href={kitPath(slug)} data-pilot-kit="" download><Download size={17}/>Download pilot kit</a>
           <a className="inline" href="#checklist">Run the six checks</a>
         </div>
         <p className="source-line">ZIP · Four fictional records, a separate CSV answer key and an implementation checklist</p>

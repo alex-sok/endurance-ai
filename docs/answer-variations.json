@@ -1,0 +1,110 @@
+[
+  {
+    "group": "Brain monthly rate",
+    "path": "/brain/pricing",
+    "key": "$1,250",
+    "question": "What does a 25-person operations team spend each month on Endurance Brain?"
+  },
+  {
+    "group": "Brain monthly rate",
+    "path": "/brain/pricing",
+    "key": "$1,250",
+    "question": "We're buying the knowledge base for 22 employees. How big is the monthly bill?"
+  },
+  {
+    "group": "Brain monthly rate",
+    "path": "/brain/pricing",
+    "key": "$1,250",
+    "question": "What's the price per month in Brain's smallest plan?"
+  },
+  {
+    "group": "Margins annual rate",
+    "path": "/margins/pricing",
+    "key": "$23,400",
+    "question": "What is the 12-month subscription cost for Margins if we pay 30 brokers?"
+  },
+  {
+    "group": "Margins annual rate",
+    "path": "/margins/pricing",
+    "key": "$23,400",
+    "question": "Our weekly pay run covers 40 people. What yearly list price does Margins quote for that tier?"
+  },
+  {
+    "group": "Margins annual rate",
+    "path": "/margins/pricing",
+    "key": "$23,400",
+    "question": "What does one full year cost for the first Margins payee band, before credits?"
+  },
+  {
+    "group": "Commission product",
+    "path": "/products",
+    "key": "Margins",
+    "question": "Which Endurance product runs the freight commission calculation for payroll?"
+  },
+  {
+    "group": "Commission product",
+    "path": "/products",
+    "key": "Margins",
+    "question": "I need to calculate split commissions on brokered loads. Which software is that?"
+  },
+  {
+    "group": "Commission product",
+    "path": "/products",
+    "key": "Margins",
+    "question": "What's the name of Endurance's freight brokerage pay-run product?"
+  },
+  {
+    "group": "Deployment timing",
+    "path": "/trust",
+    "key": "nine weeks",
+    "question": "From start to finish how long was the Brain OS implementation at the freight broker?"
+  },
+  {
+    "group": "Deployment timing",
+    "path": "/trust",
+    "key": "nine weeks",
+    "question": "Was the documented Brain OS deployment done in days or how many weeks?"
+  },
+  {
+    "group": "Deployment timing",
+    "path": "/trust",
+    "key": "nine weeks",
+    "question": "How long did it take to roll out the system at that first brokerage?"
+  },
+  {
+    "group": "McLeod save",
+    "path": "/integrations/mcleod",
+    "key": "confirmation call",
+    "question": "After seeing the draft, what additional step writes a McLeod order?"
+  },
+  {
+    "group": "McLeod save",
+    "path": "/integrations/mcleod",
+    "key": "confirmation call",
+    "question": "What has to happen for a proposed load change to be saved to McLeod?"
+  },
+  {
+    "group": "McLeod save",
+    "path": "/integrations/mcleod",
+    "key": "confirmation call",
+    "question": "What does the McLeod write tool check for once a dispatcher has reviewed the draft?"
+  },
+  {
+    "group": "QuickBooks scope",
+    "path": "/compatibility",
+    "key": "no QuickBooks connection",
+    "question": "Did the reference freight company actually have a QuickBooks connection?"
+  },
+  {
+    "group": "QuickBooks scope",
+    "path": "/compatibility",
+    "key": "no QuickBooks connection",
+    "question": "What was QuickBooks' live integration status at the brokerage in September 2026?"
+  },
+  {
+    "group": "QuickBooks scope",
+    "path": "/compatibility",
+    "key": "no QuickBooks connection",
+    "question": "Was the accounting software QuickBooks running at that broker or just part of the example?"
+  }
+]

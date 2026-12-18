@@ -33,7 +33,7 @@ select,input{color:var(--ink)}
 th,td{padding:10px 8px;border-bottom:1px solid var(--rule);font-weight:400;text-align:right;vertical-align:top;white-space:nowrap}
 th{color:var(--muted);font-size:13px}td:first-child,th:first-child{text-align:left;padding-left:0;white-space:normal;min-width:110px;overflow-wrap:anywhere}
 tr:last-child td{border:0}.tag{font-size:12px;font-weight:550;display:inline-block;color:var(--good);background:#ebf4ef;border-radius:5px;padding:4px 8px;white-space:nowrap}
-.warn{color:var(--warm);background:#fff1e8}.row{display:grid;grid-template-columns:110px 1fr 42px;gap:10px;align-items:center;margin-top:13px}
+.warn{color:var(--warm);background:#fff1e8}#trafficData>.tag{white-space:normal;max-width:100%}.row{display:grid;grid-template-columns:110px 1fr 42px;gap:10px;align-items:center;margin-top:13px}
 .row span{font-size:14px}.row b{text-align:right}.track{height:8px;border-radius:5px;background:var(--gray)}.bar{background:var(--accent);height:100%;border-radius:inherit}
 .chart{height:123px;display:flex;gap:1%;align-items:flex-end;border-bottom:1px solid var(--rule);margin:28px 0 8px}
 .chart div{width:100%;background:#46545b;position:relative;border-radius:4px 4px 0 0}.chart span{position:absolute;top:-21px;display:block;text-align:center;font-size:12px;width:100%}
@@ -63,12 +63,13 @@ footer{border-top:1px solid var(--rule);margin-top:36px;padding:22px 0 30px}
 <section id="answers" hidden>
 <h2>Buyer questions on staging</h2>
 <p class="gap">A local DistilBERT reader selects a passage from rendered page text. The first test supplies the intended page. The second uses BM25 to choose a page from the site. Each score counts extracts that contain the expected phrase. A match can still lack context. A miss may be a valid paraphrase.</p>
+<label class="gap" id="collection">Question set<select id="bank"><option value="main">Original 24 buyer questions</option><option value="extra">18 new phrasings of the six difficult questions</option></select></label>
 <div id="scores"></div>
 <div class="head"><label>Which results<select id="method"><option value="first_match">Find a page and read it</option><option value="match">Read the intended page</option></select></label>
 <label>Topic<select id="topic"><option value="">All topics</option></select></label>
 <label>Filter<select id="filter"><option value="miss">Needs review</option><option value="hit">Phrase found</option><option value="all">All questions</option></select></label></div>
 <div class="panel"><h3 id="found"></h3><div id="answersList"></div></div>
-<p>These are repeat tests on the same questions after editing the pages. They measure local extraction and retrieval. They cannot predict what ChatGPT, Gemini or Copilot will say or cite.</p>
+<p>These tests measure local extraction and retrieval. The original set guided editing. The alternate phrasings were reserved for a separate check. Neither predicts what ChatGPT, Gemini or Copilot will say or cite.</p>
 </section>
 <section id="refresh" hidden>
 <h2>Update this copy</h2>
@@ -133,12 +134,20 @@ function traffic(){
  const qa=r.host.startsWith("test."), bots=Object.entries(r.botRequestsByHttpStatus).sort((a,b)=>val(b[1])-val(a[1]))
  const total=bots.reduce((n,[,stats])=>n+val(stats),0),ok=bots.reduce((n,[,stats])=>n+(stats["200"]||0),0)
  const keys=["calculator","worksheet","demo-open","demo-use","booking-start","booking-confirmed"]
- const actions=[]
+ const actions=[],pilots=[]
+ const pilotEnabled=r.actionKeys?.includes("pilot-download")
+ let pilotActions=0
  for(const [kind,sources] of Object.entries(r.engagement||{})){
-  for(const [source,counts] of Object.entries(sources))actions.push([source+" · "+kind,...keys.map(k=>counts[k]||0)])
+  for(const [source,counts] of Object.entries(sources)){
+   const name=source+" · "+kind
+   const [downloads,completions,starts,confirmed]=["pilot-download","pilot-complete","pilot-booking-start","pilot-booking-confirmed"].map(k=>counts[k]||0)
+   if(downloads||completions||starts||confirmed)pilots.push([name,downloads,completions,starts,confirmed])
+   pilotActions+=downloads+completions
+   actions.push([name,...keys.map(k=>(counts[k]||0)+(k==="booking-start"?starts:k==="booking-confirmed"?confirmed:0))])
+  }
  }
  const confirmed=actions.reduce((n,row)=>n+row.at(-1),0)
- const count=actions.reduce((n,row)=>n+val(row.slice(1)),0)
+ const count=actions.reduce((n,row)=>n+val(row.slice(1)),pilotActions)
  el("period").textContent=r.host+" · "+fmt(r.from)+" to "+fmt(r.untilExclusive)+" Pacific · End exclusive"
  root.replaceChildren()
  root.append(make("span",qa?"QA only · Exclude these requests and actions from buyer reporting":"Public site · Read-only snapshot",qa?"tag warn":"tag"))
@@ -155,6 +164,11 @@ function traffic(){
  else engagement.append(note(r.engagement?"No opted-in actions recorded for this window.":"This snapshot predates action tracking. Counts are unavailable."))
  engagement.append(note("Actions count once per page load and action for opted-in browsers. A booking confirmation needs reconciliation with the CRM."))
  root.append(engagement)
+ const pilot=panel("Pilot kits and subsequent bookings")
+ if(pilots.length)pilot.append(table(["Source","Kit requests","Checklists completed","Booking starts","Confirmed"],pilots))
+ else pilot.append(note(pilotEnabled?"No pilot activity recorded in this window.":"Pilot tracking was unavailable in this snapshot."))
+ pilot.append(note("A request is a click on a download link. Completion includes any combination of pass and hold across all six answers. No answers are collected. Subsequent bookings follow either action in the same referral window of up to 30 minutes and are included once in the booking totals above."))
+ root.append(pilot)
  if(r.daily?.length){
   const day=panel("Google referrals by day"),chart=make("div",null,"chart"),max=Math.max(1,...r.daily.map(d=>d[1]))
   for(const [date,n] of r.daily){
@@ -183,11 +197,19 @@ function search(){
   root.append(section)
  }
 }
+function selectBank(){
+ const topics=el("bank").value==="extra"?data.variations:data.current
+ el("topic").replaceChildren(new Option("All topics",""))
+ for(const topic of new Set(topics.map(r=>r.group)))option("topic",topic,topic)
+ el("filter").value="all"
+ answers()
+}
 function answers(){
- const rows=data.current,old=data.previous
+ const extra=el("bank").value==="extra"
+ const rows=extra?data.variations:data.current,old=extra?data.priorVariations:data.previous
  const score=(key)=>rows.filter(x=>x[key]).length
  const prior=key=>old.length?"Before edits · "+old.filter(x=>x[key]).length+" of "+old.length:"No earlier run"
- el("scores").replaceChildren(kpis([["Read chosen page",score("match")+" / "+rows.length,prior("match")],["Find and read",score("first_match")+" / "+rows.length,prior("first_match")],["Needs review",rows.length-score("first_match"),"Find and read misses"],["Topics",new Set(rows.map(r=>r.group)).size,"Pricing, scope, access, evidence"]]))
+ el("scores").replaceChildren(kpis([["Read chosen page",score("match")+" / "+rows.length,prior("match")],["Find and read",score("first_match")+" / "+rows.length,prior("first_match")],["Needs review",rows.length-score("first_match"),"Find and read misses"],["Topics",new Set(rows.map(r=>r.group)).size,extra?"Three phrasings per topic":"Pricing, scope, access, evidence"]]))
  const method=el("method").value,topic=el("topic").value,filter=el("filter").value
  const list=el("answersList");list.replaceChildren()
  const stage=(path)=>link(path,"https://test.endurancelabs.ai"+path)
@@ -290,12 +312,13 @@ function show(){
  window.scrollTo(0,0)
 }
 el("stamp").textContent="Webmaster reports checked "+data.reports.checked+". Traffic windows are shown separately."
-for(const topic of new Set(data.current.map(r=>r.group)))option("topic",topic,topic)
+el("collection").style.display=data.variations?.length?"flex":"none"
+el("bank").onchange=selectBank
 for(const id of ["topic","filter","method"])el(id).onchange=answers
 el("snap").onchange=traffic
 el("kind").onchange=hint
 window.addEventListener("hashchange",show)
-data.requests.forEach(validate);snapshots(0);search();answers();hint();show()
+data.requests.forEach(validate);snapshots(0);search();selectBank();hint();show()
 </script>
 </body>
 </html>

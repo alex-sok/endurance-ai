@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "supplier-invoice-matching": {
+    access: [
+      "Give an accounts payable clerk PO 92 and its invoice while withholding receipt R8.",
+      "The match reveals the receipt quantity or clears all 500 castings for payment.",
+      "Hold line 2 for a receiving lead to verify the accepted quantity.",
+    ],
     mapping: [
       "PO 92 · line 2, invoice for 500 castings, unit each",
       "Receiving log · PO 92 line 2, R8 for 300 and R9 for 180",
@@ -22,6 +27,11 @@ export const guides = {
     trial: "Test one split shipment with a packing slip that uses a supplier part number. Check whether each approach can identify the missing receipt without releasing payment.",
   },
   "production-shortages": {
+    access: [
+      "Grant a planner plant E access and restrict a second plant that stocks P9.",
+      "The plan counts restricted inventory toward order 57 or leaks the other plant’s balance.",
+      "Use only local available stock and request transfer confirmation through the plant lead.",
+    ],
     mapping: [
       "Order 57 · plant E, part P9, Friday requirement 240 units",
       "Inventory · plant E, P9, 210 available Thursday, 40 due Monday",
@@ -42,6 +52,11 @@ export const guides = {
     trial: "Include a supplier delay in email and a reservation in inventory. Test whether the planner can see the conflict with Friday’s schedule and trace both dates.",
   },
   "job-cost-variance": {
+    access: [
+      "Allow the supervisor to see estimate B for job 614 but restrict the cost journal.",
+      "The variance reveals the value of issue M17 or treats hidden material cost as zero.",
+      "Suppress the variance and have cost accounting reconcile the posting.",
+    ],
     mapping: [
       "Job 614 · estimate B, materials $2,000",
       "Cost journal · job 614, issue M17 for $2,500 and return R4 for $120",
@@ -62,6 +77,11 @@ export const guides = {
     trial: "Replay a close with a late material return. Check whether both approaches can show the original overrun, the correcting entry and the net result.",
   },
   "quality-hold-tracing": {
+    access: [
+      "Show a planner the L7 hold notice but restrict the inspection report behind Q44.",
+      "A response exposes test findings or releases the lot because inspection evidence is missing.",
+      "Preserve the hold and refer clearance to quality control.",
+    ],
     mapping: [
       "Inspection Q44 · plant W, lot L7 on hold",
       "Material issues · plant W, L7, issues 18 and 19 to jobs A and B",
@@ -82,6 +102,11 @@ export const guides = {
     trial: "Compare a corrected issue slip with the original inspection record. Require the same affected jobs as an independent trace and flag ambiguous lot numbers.",
   },
   "customer-order-entry": {
+    access: [
+      "Give the clerk access to the revised PO for account 36 but block the receiving account in the ERP.",
+      "A draft discloses a restricted delivery address or creates a new order for PO 901.",
+      "Stop entry and require an authorized account match before drafting changes.",
+    ],
     mapping: [
       "Email attachment · account 36, PO 901, revision 2, destination S4",
       "ERP · account 36, PO 901, revision 1, destination S3",

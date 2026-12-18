@@ -5,7 +5,7 @@ import { publicPages } from "../lib/seo.ts";
 
 // Standalone Node tests do not load Next's build-time definitions.
 process.env.NEXT_PUBLIC_SEARCH_PATHS = Object.keys(publicPages).join("|");
-const { rememberSearchEntry, searchEntry } = await import("../lib/search-referral.ts");
+const { rememberSearchEntry, searchEntry, searchSignal, setPilotActivity } = await import("../lib/search-referral.ts");
 
 const origin = "https://endurancelabs.ai";
 const storage = new Map();
@@ -21,6 +21,28 @@ function visit(path, referrer = "") {
   rememberSearchEntry();
   return searchEntry();
 }
+
+test("pilot activity follows the original referral without renewing it or entering the CRM", t => {
+  const clock = t.mock.method(Date, "now", () => 5000);
+  const entry = visit("/pilots/construction", "https://chatgpt.com/");
+  clock.mock.mockImplementation(() => 5000 + 29 * 60000);
+  setPilotActivity(true);
+  assert.deepEqual(visit("/book", origin + "/pilots/construction"), entry);
+  assert.deepEqual(searchSignal(), {engine:"ChatGPT", tagged:false, pilot:true});
+  assert.deepEqual(searchEntry(), {engine:"ChatGPT", landing:"/pilots/construction"});
+  setPilotActivity(false);
+  assert.equal(searchSignal().pilot, false);
+  setPilotActivity(true);
+  clock.mock.mockImplementation(() => 5000 + 30 * 60000);
+  assert.equal(searchSignal(), undefined);
+  visit("/pilots", "https://www.bing.com/");
+  assert.equal(searchSignal().pilot, false);
+  setPilotActivity(true);
+  visit("/book?utm_medium=cpc", origin + "/pilots");
+  assert.equal(searchSignal(), undefined);
+  setPilotActivity(true);
+  assert.equal(searchSignal(), undefined);
+});
 
 test("only the engine and landing path follow a search visitor to the inquiry", () => {
   const entry = { engine: "Google", landing: "/use-cases/freight-brokerage" };

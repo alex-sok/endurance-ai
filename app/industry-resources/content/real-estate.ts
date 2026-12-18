@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "broker-deal-intake": {
+    access: [
+      "Allow intake to read the OM-9 email without access to a private CRM pipeline.",
+      "The result names the deal owner or copies terms from a restricted opportunity at 8 Lake Street.",
+      "Ask the pipeline owner to check for a duplicate without revealing the private record.",
+    ],
     mapping: [
       "Broker email · 8 Lake St, offering OM-9, May 2, broker B",
       "CRM · 8 Lake Street, OM-9, broker B, April 26 package",
@@ -22,6 +27,11 @@ export const guides = {
     trial: "Supply the original fourteen emails in a different order. Check that revisions are linked to the same twelve deals and that missing information stays visible.",
   },
   "property-diligence": {
+    access: [
+      "Open R5’s request list to a reviewer while restricting the tax folder.",
+      "The tracker shows a hidden assessment filename or treats the 2026 request as satisfied.",
+      "Leave the assessment unverified pending data room review.",
+    ],
     mapping: [
       "Deal R5 · tax folder, request for the 2026 assessment",
       "Data room · R5, tax assessment uploaded in 2026, document period 2025",
@@ -42,6 +52,11 @@ export const guides = {
     trial: "Shuffle filenames and include a prior-year assessment. Have an independent reviewer compare the open requests with the contents of the room.",
   },
   "property-budget-variance": {
+    access: [
+      "Give the property manager access to the Y3 repair plan but restrict July journal entries.",
+      "A variance discloses a private adjustment or treats account 520 as unspent.",
+      "Route the account to the controller before reporting any variance.",
+    ],
     mapping: [
       "Property Y3 · July repairs, account 520, approved plan B at $9,000",
       "Property ledger · Y3, July, account 520, expense $10,400",
@@ -62,6 +77,11 @@ export const guides = {
     trial: "Include a manager note that disagrees with the insurance entry. Require a reconciliation to the posted amount and identify the unsupported portion.",
   },
   "lease-rollover-tracking": {
+    access: [
+      "Allow the leasing team to see L9’s original term but withhold the signed amendment.",
+      "The rollover report reveals an amended date or sends a notice based on the original term.",
+      "Mark suite 204 for lease administration review and suppress the notice.",
+    ],
     mapping: [
       "Lease L9 · property R1, suite 204, expires September 30",
       "Signed amendment · R1, L9, effective July 1, extends expiry to December 31",
@@ -82,6 +102,11 @@ export const guides = {
     trial: "Compare a signed extension with an unsigned proposal. Check which date drives the reminder and whether the source agreement is easy to inspect.",
   },
   "capital-draw-review": {
+    access: [
+      "Allow the inspector to see D8’s work report for draw 4 and restrict the lender payment ledger.",
+      "The draft reveals payment P6 or treats previously paid work as outstanding.",
+      "Hold the proposed draw balance for a lender-authorized payment check.",
+    ],
     mapping: [
       "Draw 4 · project D8, inspection June 18, approved net work $270,000",
       "Payment ledger · D8, payment P6 for $230,000 through draw 3",

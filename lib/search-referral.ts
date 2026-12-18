@@ -77,8 +77,23 @@ export function searchSignal() {
   if (!entry) return;
   try {
     const stored = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (typeof stored?.tagged === "boolean") return { engine: entry.engine, tagged: stored.tagged };
+    if (typeof stored?.tagged === "boolean") return { engine: entry.engine, tagged: stored.tagged, pilot: stored.pilot === true };
   } catch {
     return undefined;
+  }
+}
+
+// One flag on the original 30-minute referral. Never store a kit name,
+// answers or a new timestamp. searchEntry() still returns only engine and landing.
+export function setPilotActivity(active: boolean) {
+  try {
+    if (active && !searchSignal()) return;
+    const stored = JSON.parse(sessionStorage.getItem(key) || "null");
+    if (!stored || (stored.pilot === true) === active) return;
+    if (active) stored.pilot = true;
+    else delete stored.pilot;
+    sessionStorage.setItem(key, JSON.stringify(stored));
+  } catch {
+    // Quota limits or disabled storage must never affect a booking.
   }
 }

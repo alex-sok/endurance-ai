@@ -16,6 +16,7 @@ import {
 } from "@/components/margins/pricing-content";
 import { GraceChat } from "../artfield/grace-chat";
 import { PricePlan } from "@/components/margins/PricePlan";
+import { Citation } from "@/app/evidence/citation";
 
 export { Commissions } from "./commissions";
 
@@ -230,6 +231,8 @@ export function CommissionPricing() {
           <section className="story-wrap story-section" id="year">
             <StoryIntro title={YEAR_BLOCK.title}>
               <p>{YEAR_BLOCK.note}</p>
+              <Citation anchor="year" label="Margins implementation credit"
+                text={"Margins implementation · " + YEAR_BLOCK.note + " Check the written quote before combining credits."}/>
             </StoryIntro>
             <PricePlan />
           </section>
@@ -253,9 +256,10 @@ export function CommissionPricing() {
           <section className="story-wrap story-section price-trust" id="trust">
             <StoryIntro title={TRUST_BLOCK.title}>
               {TRUST_BLOCK.points.map((p) => (
-                <article key={p.label}>
+                <article key={p.label} id={p.id}>
                   <h3>{p.label}</h3>
                   <p>{p.body}</p>
+                  <Citation anchor={p.id} label={p.label} text={"Margins · " + p.body + (p.id === "credit-terms" ? "" : " Check the written quote for eligibility and how credits interact.")}/>
                 </article>
               ))}
               <a className="story-link" href="/margins#pilot">

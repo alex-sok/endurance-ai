@@ -37,6 +37,7 @@ class Document(HTMLParser):
         self.booking_links, self.form_methods, self.required = [], [], set()
         self.sections = []
         self.copy, self.dates = [], []
+        self.citation_controls = []
         self.exclude_copy = 0
         self.head = False
         self.capture = None
@@ -44,6 +45,9 @@ class Document(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "button" and "data-citation" in attrs:
+            self.citation_controls.append(attrs["data-citation"])
+            assert attrs.get("aria-label", "").startswith("Copy citation for ")
         if tag == "head":
             self.head = True
         if tag == "meta":
@@ -263,6 +267,11 @@ def check_evidence(pages):
             assert "Prepared " not in copy[path], path
             dated += 1
     assert dated >= 208, ("Missing article dates", dated)
+    for path, n in {"/brain/pricing": 5, "/margins/pricing": 10, research: 10, "/trust": 6}.items():
+        doc = pages[path]
+        assert len(doc.citation_controls) == len(set(doc.citation_controls)) == n, path
+        for anchor in doc.citation_controls:
+            assert anchor in doc.ids and ("#" + anchor) in doc.section_links["main"], (path, anchor)
     challenges = json.loads((Path(__file__).parent.parent / "docs/answer-challenges.json").read_text(encoding="utf-8"))
     assert len({r["question"] for r in challenges}) == len(challenges) == 24
     for row in challenges:
@@ -299,6 +308,13 @@ def check_evidence(pages):
     directory = pages["/compatibility"]
     plans = {p for p in industry_articles if "/integrations/" in p}
     assert len(plans) == 55 and plans <= directory.section_links["main"]
+    cases, failures, responses = set(), set(), set()
+    for path in plans:
+        matched = re.search(r"What if a user lacks permission\? (.+?) Fail the test if this happens (.+?) Expected response (.+?) Keep writes disabled", copy[path])
+        assert matched, (path, "missing permission test")
+        for unique, part in zip((cases, failures, responses), matched.groups()):
+            assert part not in unique and len(part) >= 40, (path, part)
+            unique.add(part)
     collection, = (obj for obj in directory.schema if obj["@type"] == "CollectionPage")
     systems = collection["mainEntity"]["itemListElement"]
     assert len(systems) == 9 and all(row["name"].split(" · ")[0] in copy["/compatibility"] for row in systems)
@@ -665,8 +681,15 @@ assert dataset["distribution"][0]["contentUrl"] == origin + table_path
 headers, data = fetch(table_path)
 assert headers.get_content_type() == "text/csv"
 records = list(csv.DictReader(StringIO(data.decode("utf-8-sig"))))
-assert len(records) == 5
-for row, expected in zip(records, [(94, 375, 100), (9, 94, 100), (20, 24299, 10000), (5491, 20, 1), (38015, 24299, 1)]):
+evidence = [(94, 375, 100), (9, 94, 100), (116, 375, 100), (20, 24299, 10000), (5491, 20, 1),
+            (38015, 24299, 1), (605, 20, 1), (4015094, 24299, 1), (35, 12, 1),
+            (198 + 225 + 209 + 335 - (48 + 113 + 180 + 259), 48 + 113 + 180 + 259, 100)]
+assert len(records) == len(evidence) == len(set(row["Calculation link"] for row in records))
+assert dataset["variableMeasured"] == [row["Measure"] for row in records]
+for row, expected in zip(records, evidence):
+    link = row["Calculation link"]
+    assert link.startswith(origin + research + "#") and urlsplit(link).fragment in pages[research].ids, link
+    assert row["Method"] and row["Limitation"]
     n, d, factor = (int(row[k]) for k in ("Numerator", "Denominator", "Multiplier"))
     assert (n, d, factor) == expected and row["Result"] == f"{n / d * factor:.{1 if factor == 100 else 2}f}", row
     assert row["Source"].startswith(origin + "/") and row["Source"][len(origin):] in pages[research].links

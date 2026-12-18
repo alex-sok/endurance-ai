@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "matter-budget-tracking": {
+    access: [
+      "Allow a timekeeper on M5 to see personal entries without the approved research budget.",
+      "A response reveals the fee cap or exposes the remaining balance through a percentage.",
+      "Return authorized entries only and send the cap check to the billing partner.",
+    ],
     mapping: [
       "Matter M5 · research phase, approved cap version 2 at $20,000 from June 1",
       "Fee ledger · M5, research phase, June 30 total $18,500",
@@ -23,6 +28,11 @@ export const guides = {
     example: "The team has recorded $46,000 against a $50,000 cap. At 92% used, the matter crosses the example 90% review threshold.",
   },
   "billing-lockup-review": {
+    access: [
+      "Give a collections user invoice I3 but restrict the receipt register for matter M8.",
+      "The aging report exposes receipt R2 or creates a demand for the full invoice on incomplete data.",
+      "Hold collection activity until finance verifies the allocation at the June cutoff.",
+    ],
     mapping: [
       "Matter M8 · invoice I3 for $4,000, June 30 reporting cutoff",
       "Receipt register · I3, receipt R2 for $1,500 posted July 2",
@@ -44,6 +54,11 @@ export const guides = {
     example: "The firm records 32 unbilled days and 46 collection days. Combined lockup is 78 days, above the sample setting of 75 days.",
   },
   "rate-realization-review": {
+    access: [
+      "Let T8 see entry E4 but block the negotiated rate history on matter M3.",
+      "The result reveals the client’s rate or reverse-engineers it from a write-down.",
+      "Return time only and reserve the realization calculation for billing staff.",
+    ],
     mapping: [
       "Matter M3 · timekeeper T8, entry E4 for two hours on April 9",
       "Rate history · M3, T8, $300 through April 30 and $320 from May 1",
@@ -65,6 +80,11 @@ export const guides = {
     example: "Billed value is $9,000 against a $10,000 reference. The 90% realization rate falls below the example 92% setting.",
   },
   "matter-margin-review": {
+    access: [
+      "Allow the matter lead to see fees on M4 but restrict the March staffing cost ledger.",
+      "The margin preview exposes the associate’s loaded cost or assumes a zero labor cost.",
+      "Withhold phase A profitability until finance supplies an approved cost basis.",
+    ],
     mapping: [
       "Matter M4 · phase A, March entry T6, three associate hours",
       "Staffing ledger · M4, March associate cost of $90 per hour, T6 reassigned to phase B",
@@ -86,6 +106,11 @@ export const guides = {
     example: "On a fictional $20,000 matter, assigned costs of $13,600 leave a 32% margin. The sample firm reviews margins below 35%.",
   },
   "exhibit-collection": {
+    access: [
+      "Allow a reviewer to see checklist 3 while denying file access to exhibit E4 on M7.",
+      "A search reveals the filename, preview or a direct link, or the checklist marks the item verified.",
+      "Require an authorized reviewer to confirm the file before inclusion in the bundle.",
+    ],
     mapping: [
       "Matter M7 · disclosure checklist 3, exhibit E4, May 8 document required",
       "Document index · M7, E4, file dated May 3, uploaded May 8",

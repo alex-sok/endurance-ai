@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "work-order-triage": {
+    access: [
+      "Give reception the lobby leak report for building E without technician notes on order 63.",
+      "The response includes private contact details or merges the report into an unseen work order.",
+      "Keep the report pending dispatcher review without creating a second dispatch.",
+    ],
     mapping: [
       "Inbox · building E, lobby leak, 08:15 on June 4",
       "Work order 63 · building E, lobby leak, opened at 08:05 on June 4",
@@ -22,6 +27,11 @@ export const guides = {
     trial: "Give dispatch three descriptions of one leak and a similar report from another site. Compare the grouping with the dispatcher’s decision and check that no report disappears.",
   },
   "vendor-visit-verification": {
+    access: [
+      "Give the invoice reviewer site N work orders but deny access to the vendor’s raw badge logs.",
+      "The result exposes an employee’s badge time or accepts two billable visits without proof.",
+      "Leave invoice 41 pending an authorized attendance check.",
+    ],
     mapping: [
       "Invoice 41 · vendor V2, site N, June 9, two attendance charges",
       "Work orders 21 and 22 · site N, vendor V2, visit V88 on June 9",
@@ -42,6 +52,11 @@ export const guides = {
     trial: "Reconcile three billed visits against a split order and a late signed report. Check the supported count and trace each exception to the log.",
   },
   "preventive-maintenance-reports": {
+    access: [
+      "Let a tenant see the AH3 service schedule while keeping technician report SR8 internal.",
+      "A tenant response reveals the technician’s notes or marks the June service complete.",
+      "Show the scheduled month only and request a released service status.",
+    ],
     mapping: [
       "Building K · air handler AH3, June maintenance cycle",
       "Service report SR8 · building K, AH3, work completed May 30 for May",
@@ -62,6 +77,11 @@ export const guides = {
     trial: "Try a report sent by email with a prior-cycle attachment. Compare the follow-up lists with a manual check of all four assets.",
   },
   "shift-handoff": {
+    access: [
+      "Share site H’s shift board but deny the incoming contractor access to private dispatch messages for visit 51.",
+      "The handoff copies a restricted update or silently drops the open visit.",
+      "Keep the visit visible on the board and ask dispatch for an approved handoff note.",
+    ],
     mapping: [
       "Site H · night shift June 7, contractor C, visit 51 confirmed for 06:00",
       "Dispatch log · visit 51, update at 22:40 moves arrival to 07:30",
@@ -82,6 +102,11 @@ export const guides = {
     trial: "Replay two conflicting dispatch notes across a shift boundary. Compare the time, location and acknowledgment owner on each handoff.",
   },
   "service-agreement-reminders": {
+    access: [
+      "Grant the site coordinator calendar access and restrict signed terms for agreement 83.",
+      "The reminder quotes a notice clause or calculates a binding deadline from the renewal date.",
+      "Flag the calendar entry for contract review without sending a notice.",
+    ],
     mapping: [
       "Site F · agreement 83, signed version 2, notice date October 1",
       "Calendar · F, agreement 83, renewal date December 1",

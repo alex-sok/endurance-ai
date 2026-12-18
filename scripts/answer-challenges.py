@@ -74,9 +74,10 @@ def main():
     parser.add_argument("corpus", type=Path)
     parser.add_argument("model_folder", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--variations", action="store_true", help="Use the 18 alternate phrasings for the six original misses")
     args = parser.parse_args()
     docs = json.loads(args.corpus.read_text(encoding="utf-8"))
-    prompts = Path(__file__).resolve().parents[1] / "docs/answer-challenges.json"
+    prompts = Path(__file__).resolve().parents[1] / "docs" / ("answer-variations.json" if args.variations else "answer-challenges.json")
     rows = json.loads(prompts.read_text(encoding="utf-8"))
     rank, ask = retrieve(docs), reader(args.model_folder)
     for row in rows:

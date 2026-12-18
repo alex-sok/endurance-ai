@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackDiscovery } from "@/app/experience/discovery";
 import ui from "./pilots.module.css";
 
 export function Checklist({ checks, rule }: { checks: string[][]; rule: string }) {
@@ -13,7 +14,9 @@ export function Checklist({ checks, rule }: { checks: string[][]; rule: string }
       <span><strong>{title}</strong>{body}</span>
       <select aria-label={title} value={answers[i]} onChange={event => {
         const value = event.target.value;
-        setAnswers(current => current.map((answer, n) => i === n ? value : answer));
+        const next = answers.map((answer, n) => i === n ? value : answer);
+        setAnswers(next);
+        if (event.isTrusted && next.every(Boolean)) trackDiscovery("pilot-complete");
       }}>
         <option value="">Untested</option>
         <option value="pass">Pass</option>
@@ -29,6 +32,6 @@ export function Checklist({ checks, rule }: { checks: string[][]; rule: string }
       <button type="button" className="btn ghost" onClick={() => window.print()}>Print review</button>
       <button type="button" className="inline" onClick={() => setAnswers(checks.map(() => ""))}>Reset checks</button>
     </div>
-    <small>These choices stay in this tab. Print your results before leaving.</small>
+    <small>Your answers stay in this tab. With optional analytics on, we count completion only. Print your results before leaving.</small>
   </div>;
 }
