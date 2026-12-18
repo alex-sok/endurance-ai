@@ -1,15 +1,31 @@
-import { searchEngines } from "./search-referral.ts";
+import { activities, searchEngines, type Activity } from "./search-referral.ts";
 
-export const actions = [
-  "calculator", "worksheet", "demo-open", "demo-use", "booking-start", "booking-confirmed",
-  "pilot-download", "pilot-complete", "pilot-booking-start", "pilot-booking-confirmed",
+const interactions = [
+  "calculator", "worksheet", "demo-open", "demo-use", "pilot-download", "pilot-complete",
+  "comparison-complete", "scenario-change", "citation-copy",
 ] as const;
-export type DiscoveryAction = typeof actions[number];
+const bookings = ["booking-start", "booking-confirmed"] as const;
+export type DiscoveryAction = typeof interactions[number] | typeof bookings[number];
+export const activityFor: Partial<Record<DiscoveryAction, Activity>> = {
+  "pilot-download": "pilot", "pilot-complete": "pilot", "comparison-complete": "roi",
+  "scenario-change": "scenario", "citation-copy": "citation",
+};
+
+// One route per booking even when several activities precede it. Generate
+// only the finite set of permitted combinations in a fixed order.
+const prefixes = activities.reduce<string[]>((all, name) =>
+  [...all, ...all.map(prefix => prefix + name + "-")], [""]);
+export const actions = [...interactions, ...prefixes.flatMap(prefix => bookings.map(action => prefix + action))];
+
+export function attributedAction(action: DiscoveryAction, prior: Activity[]) {
+  if (action !== "booking-start" && action !== "booking-confirmed") return action;
+  return [...activities.filter(name => prior.includes(name)), action].join("-");
+}
 
 export const eventPrefix = "/api/site/discovery/";
 export const sources = new Map(searchEngines.map(name => [name.toLowerCase(), name]));
 // Source-only URL tags are weaker evidence than a referring host.
-export function eventPath(engine: string, action: DiscoveryAction, tagged = false) {
+export function eventPath(engine: string, action: string, tagged = false) {
   const source = engine.toLowerCase();
   if (!sources.has(source) || !actions.includes(action)) return;
   return eventPrefix + (tagged ? "tag-" : "") + source + "/" + action;
@@ -21,7 +37,7 @@ export function parseEvent(path: string) {
   const tagged = source.startsWith("tag-");
   const engine = sources.get(tagged ? source.slice(4) : source);
   if (engine && extra === undefined && actions.some(a => a === action)) {
-    return { engine, tagged, action: action as DiscoveryAction };
+    return { engine, tagged, action };
   }
 }
 

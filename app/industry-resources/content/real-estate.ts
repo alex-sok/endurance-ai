@@ -101,7 +101,8 @@ export const guides = {
     answer: "Match active suites to signed lease dates and the current rent roll. Show each suite’s share of leased area and keep downtime estimates separate from recorded rent.",
     change: "The tenant signs an extension",
     revised: "Verify the amendment and move the reminder to the revised expiry. Keep the earlier date in the history and label the old downtime estimate as superseded.",
-    matchRule: "Use the effective amendment for this lease and suite before scheduling a reminder. Keep superseded dates visible in the history.",
+    matchQuestion: "Can a lease rollover test sync a rent roll to a CRM or calendar?",
+    matchRule: "The proposed test reads lease abstracts and compares dates without syncing changes. Use the effective amendment for this lease and suite before scheduling a reminder. Keep superseded dates visible in the history.",
     keys: "property, suite, lease ID and effective amendment date",
     test: "Create two leases for the same suite in different periods. Only the active agreement should drive the upcoming reminder.",
     reviewer: "Leasing lead",
@@ -110,6 +111,7 @@ export const guides = {
     trial: "Compare a signed extension with an unsigned proposal. Check which date drives the reminder and whether the source agreement is easy to inspect.",
   },
   "capital-draw-review": {
+    limit: "The 10% retainage is a sample assumption. Verify the rate in the signed project agreement before using the draw calculation.",
     access: [
       "Allow the inspector to see D8’s work report for draw 4 and restrict the lender payment ledger.",
       "The draft reveals payment P6 or treats previously paid work as outstanding.",

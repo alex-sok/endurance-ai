@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
-import { actions, eventPath, parseEvent, sources } from "../lib/discovery-events.ts";
+import { actions, attributedAction, eventPath, parseEvent, sources } from "../lib/discovery-events.ts";
 
 registerHooks({
   resolve(specifier, context, next) {
@@ -30,6 +30,22 @@ test("discovery counts use known actions and separate source tags", async () => 
   assert.deepEqual(parseEvent(eventPath("Claude","demo-use",true)), {engine:"Claude",action:"demo-use",tagged:true});
   assert.equal(eventPath("example.org","demo-open"), undefined);
   assert.equal(eventPath("Bing","unknown"), undefined);
+});
+
+test("overlapping activities yield exactly one allowlisted route per booking step", async () => {
+  assert.equal(new Set(actions).size, actions.length);
+  for (const step of ["booking-start", "booking-confirmed"]) {
+    const combined = attributedAction(step, ["scenario", "citation", "pilot", "roi", "roi"]);
+    assert.equal(combined, "pilot-roi-scenario-citation-" + step);
+    assert.equal(await status(eventPath("Claude", combined, true)), 204);
+    assert.equal(attributedAction(step, []), step);
+    assert.equal(eventPath("Claude", "roi-pilot-" + step), undefined);
+    assert.equal(eventPath("Claude", "roi-900-" + step), undefined);
+  }
+  for (const action of ["comparison-complete", "scenario-change", "citation-copy"]) {
+    assert.equal(attributedAction(action, ["pilot"]), action);
+    assert.equal(await status(eventPath("Bing", action), {}, "1"), 400);
+  }
 });
 
 test("discovery rejects opt-out, cross-origin, query, free text and data-bearing requests", async () => {

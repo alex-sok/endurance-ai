@@ -76,6 +76,7 @@ export const guides = {
     answer: "Compare the drawdown figure reported for the period with the team’s example review limit. If it crosses that limit, look for the manager’s explanation for the same period.",
     change: "The manager supplies an explanation",
     revised: "Attach the matching attribution note to the flagged figure. Keep the review open until the committee analyst has checked the period and explanation.",
+    choice: ["When is a manager report review checklist enough?", "Use a report review checklist if investment managers put commentary next to each figure and there are only a few reports. Record any missing explanation against the correct share class."],
     matchRule: "Match the fund, share class and measurement period before attaching commentary. Cite the version of the report that the explanation addresses.",
     keys: "manager ID, fund, measurement period and report version",
     test: "Attach an attribution note for a different share class. Flag the mismatch and keep the request for the correct note open. For a second pilot test, remove a user’s permission to see the manager report. Check that the user cannot retrieve the drawdown through the review notes.",
@@ -86,6 +87,7 @@ export const guides = {
     example: "A manager reports a 14% peak drawdown. This sample desk requests an attribution note when the figure exceeds 12%.",
   },
   "capital-call-records": {
+    limit: "The coverage calculation cannot release funds. The operations lead reviews any shortfall separately from payment authorization.",
     access: [
       "Allow a forecaster to see E6’s cash plan while restricting the amendment to notice N4.",
       "The forecast reveals confidential instructions or treats the original due date as confirmed.",

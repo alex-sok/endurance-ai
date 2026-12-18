@@ -62,7 +62,7 @@ export function KnowledgePricing(){
       <RateTable product="Brain" bands={BRAIN_BANDS} title={BRAIN_PRICE_BLOCK.title}/>
       <div className="story-wrap sales-row">
         <p>{BRAIN_PRICE_BLOCK.title}</p>
-        <a className="story-link" href="/brain-os/use-cases#calculator">Estimate the value of time saved</a>
+        <a className="story-link" href="/brain-os/use-cases#calculator">Estimate the value of time saved in operations</a>
       </div>
       <section className="story-wrap story-section deployment" id="ledger">
         <StoryIntro title={BRAIN_LEDGER.title}>

@@ -56,6 +56,7 @@ export const guides = {
     trial: "Provide two submissions and a response referring only to the first. Compare the revision and consultant named in each proposed reply.",
   },
   "design-scope-fees": {
+    limit: "The $12,000 estimate does not amend the fee agreement. Check the approved scope and written fee terms with the studio principal.",
     access: [
       "Give a designer the hours for proposal 18 without access to the senior rate schedule.",
       "The preview shows a fee total that would reveal the restricted hourly rate.",
@@ -74,6 +75,7 @@ export const guides = {
     answer: "List the additional roles, hours per person and approved rates for the phase. Multiply each role’s hours by its rate and keep the extension separate from the base proposal.",
     change: "Hours fall to 32 per designer",
     revised: "Two designers at 32 hours each add 64 hours. At $150 per hour the proposed addition is $9,600, pending principal approval.",
+    choice: ["Which tool can handle a change in hours?", "For an architecture project with a single rate sheet and revised hours, a fee spreadsheet is enough. Record the hours by role so the principal can trace the fee."],
     matchRule: "Apply the rate for each role on the date of the proposed work. Compare hours against the same phase and scope revision.",
     keys: "proposal, phase, role, rate date and scope revision",
     test: "Use the same designer on two phases with different agreed rates. Require the proposal to show the rate source for each line.",
@@ -110,6 +112,7 @@ export const guides = {
     trial: "Use one corrected time entry and a partial invoice. Reconcile remaining work to entry IDs and verify that fee usage is reported independently.",
   },
   "drawing-revision-review": {
+    limit: "The comparison cannot approve a door rating. The design lead must resolve the discrepancy with the responsible architect.",
     access: [
       "Share issue 4 for A6 east with the field team. Restrict the reviewer’s letter.",
       "A summary quotes the letter or clears the hardware on D14 for release.",
@@ -128,9 +131,10 @@ export const guides = {
     answer: "Record the door mark, both source references and the open review comment. Send the conflict to the design lead without choosing a technical rating.",
     change: "A corrected sheet is uploaded",
     revised: "Compare D14 again against the current specification. Keep the comment open until the design lead verifies the coordinated documents.",
-    matchRule: "Compare the door mark with the specification section issued for that same drawing set. Resolve any disagreement before circulating the schedule.",
-    keys: "project, door mark, issue set and specification section",
-    test: "Reuse D14 in a separate building. Require the discrepancy to link to the correct building and issued set before routing it.",
+    matchQuestion: "Which revision should another reviewer see when a drawing changes?",
+    matchRule: "For each drawing revision, have the design lead compare the door mark with the specification section issued for the same set. Resolve any disagreement before circulating the schedule.",
+    keys: "project, door mark, issue set and specification section for the same drawing revision",
+    test: "Reuse D14 in a separate building. Require the discrepancy to link to the correct building and issued set before routing it. Ask the design lead to verify the drawing revision in review.",
     reviewer: "Design lead",
     pilotWhen: "a new drawing set changes a reference that still points to an older specification",
     sufficient: "One reviewer can inspect all affected references in a single marked-up issue set.",

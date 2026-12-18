@@ -3,6 +3,7 @@ import { LedgerArt } from "./commissions";
 import { PriceGuide, PricingFAQ, RateTable } from "./price-guide";
 import { Frame } from "./frame";
 import { ProductStory, StoryClose, StoryIntro } from "./product-story";
+import { BRAIN_BANDS } from "@/components/landing/brain-pricing-content";
 import { BRAIN, BRAIN_ANSWERS } from "@/components/landing/product-content";
 import {
   BANDS,
@@ -269,6 +270,11 @@ export function CommissionPricing() {
             </StoryIntro>
           </section>
           <PricingFAQ name="margins-faq" fit={LINE_BLOCK} items={FAQ.items} />
+          <section className="story-wrap story-section">
+            <StoryIntro title="Looking for knowledge base pricing?">
+              <p><a className="inline" href="/brain/pricing#brain-up-to-25">Brain</a> costs {BRAIN_BANDS[0].monthly} per month for {BRAIN_BANDS[0].range.toLowerCase()} people with no setup fee. The rate depends on headcount at signature for the first twelve months. Margins prices commission processing by weekly payees.</p>
+            </StoryIntro>
+          </section>
           <StoryClose title="Start with one workflow." />
         </PriceGuide>
       </main>

@@ -143,7 +143,7 @@ export const PILOT = {
   slug: "pilot",
   kicker: "07 · The pilot",
   title: "One pay run, next to your sheet.",
-  lede: "For two to three days, we calculate pay from your own loads alongside your existing process. Compare the results and examine the rules behind any difference.",
+  lede: "The Margins pilot is free. For two to three days, compare one weekly commission run with your own calculations. Trace each adjustment to the split and the load that caused it. Payment goes out through your existing process.",
   outcomes: [
     {
       title: "They match.",
@@ -174,6 +174,6 @@ export const BAND = {
     { value: "94", label: "earners on the roster, about 63 paid in a typical week" },
     { value: "20", label: "closed weekly runs, March 29 to August 16, 2026" },
   ] as MarginsFigure[],
-  note: "Every figure on this page is drawn from the production system of the brokerage where Margins was built, queried August 24, 2026. One brokerage, twenty closed weekly runs.",
+  note: "Every figure on this page is drawn from the production system of the brokerage where Margins was built, queried August 24, 2026. Across twenty closed weekly runs, the brokerage priced 24,299 loads. The 38,015 audit lines count one line per earner on a load, so a split produces multiple lines.",
   cta: { label: "Twenty weeks, line by line", href: PROOF_HREF },
 };

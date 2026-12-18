@@ -36,7 +36,7 @@ const links = { workflows: "Workflows", integrations: "Integrations", compare: "
 const instructions = {
   workflows: "Try a sample record. Change one detail and check what the reviewer should do next.",
   integrations: "Plan a read-only test with your own systems. Confirm connector availability with Endurance before starting a pilot.",
-  compare: "Try the same case with your current process and a proposed Brain OS pilot. Estimate the cost of each with your own numbers.",
+  compare: "Compare your current costs with a proposed Brain OS pilot. Fictional example only. Prices require a written quote. Savings are not guaranteed.",
 };
 
 export function IndustryHub({ sector }: { sector: Sector }) {
@@ -107,7 +107,9 @@ export function IndustryHub({ sector }: { sector: Sector }) {
           {items.filter(item => item.section === section).map(({ guide, name, href, topic }) =>
             <a key={href} href={href}>
               <div><h3>{name}</h3>
-                <p>{section === "workflows" ? topic.question : section === "integrations" ? guide.demo.systems : topic.title}</p></div>
+                <p>{section === "workflows" ? topic.question : section === "integrations" ? guide.demo.systems : topic.title}</p>
+                {section === "workflows" && ["warranty-claim-follow-up", "work-order-triage", "delivery-payout-checks", "tee-time-cancellations", "billing-lockup-review"].includes(topic.slug) &&
+                  <p>{guide.answer}</p>}</div>
               <ArrowUpRight size={20} aria-hidden="true"/>
             </a>)}
         </nav>

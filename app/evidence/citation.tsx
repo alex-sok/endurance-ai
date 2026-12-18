@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
+import { analyticsEnabled, trackDiscovery } from "@/app/experience/discovery";
 import { Check, Copy, Link2 } from "lucide-react";
 import styles from "./citation.module.css";
 
@@ -15,13 +16,15 @@ type Props = {
 export function Citation({ anchor, label, text, source }: Props) {
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState("");
-  async function copy() {
+  async function copy(event: MouseEvent<HTMLButtonElement>) {
+    const optedIn = event.isTrusted && analyticsEnabled();
     const url = location.origin + location.pathname + "#" + anchor;
     const today = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
     const citation = "Endurance AI Labs · " + text + "\nAccessed " + today + " · " + url +
       (source ? "\nSource · " + location.origin + source : "");
     try {
       await navigator.clipboard.writeText(citation);
+      if (optedIn) trackDiscovery("citation-copy");
       setManual("");
       setCopied(true);
       setTimeout(() => setCopied(false), 2600);

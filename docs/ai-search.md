@@ -56,12 +56,17 @@ The `engagement` section groups successful, same-origin POSTs by source and acti
 | demo-use | Interacted with a sample workspace in a dialog or its catalog. Standalone full-screen actions stay outside the parent page. |
 | pilot-download | Requested a pilot kit. Saving the file can still be canceled. |
 | pilot-complete | Set all six checks to pass or hold. Neither answers nor the kit name are sent. |
+| comparison-complete | Finished entering six valid costs by leaving the field, pressing Enter or applying fictional staff costs. |
+| scenario-change | Changed the range while a valid projection was visible. Resetting the calculator does not count. |
+| citation-copy | Successfully copied a citation using its button. Manual selection and denied clipboard requests are excluded. |
 | pilot-booking-start | Received a scheduling ticket following a kit request or completed checklist in this referral window. |
 | pilot-booking-confirmed | Received a confirmation following either pilot action in this referral window. |
 | booking-start | Received a scheduling ticket after submitting the contact form |
 | booking-confirmed | Received confirmation after choosing a slot. Reconcile totals with CRM records for cancellations and actual attendance. |
 
-The pilot flag is a boolean on the current opt-in referral. It never extends the original 30 minutes or goes to the inquiry or booking service. Removing consent clears the flag. The server accepts only the existing fixed source and action routes with no request body. Count each pilot booking once in the overall booking total. The pilot table reports the subset. A checklist with a hold still counts as completed. Earlier dashboard snapshots without pilot instrumentation display “unavailable.”
+The tab remembers four yes/no flags on the original opt-in referral. A booking action can carry any combination of `pilot-`, `roi-`, `scenario-` and `citation-` in that order. For example, `roi-citation-booking-confirmed` counts as one confirmation and appears in both activity rows. Sum the distinct routes once for overall bookings. Never add the activity rows to get a total. Attribution describes sequence only.
+
+The flags expire with the original 30-minute window and stay out of inquiries and scheduling. Removing consent clears them. Event requests permit only fixed source and action paths, with no body, query, financial inputs, results, scenario values or clipboard text. Earlier dashboard snapshots without these events display “unavailable.”
 
 For the staging test, use a fresh tab and an organic source. Confirm default-off, opt-in and opt-out. Use local fixtures for scheduling. Keep test bookings and inquiries out of the live CRM.
 

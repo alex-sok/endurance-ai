@@ -7,6 +7,7 @@ import { publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
 import type { Directory, Detail } from "@/lib/buyer-pages";
 import { workflows } from "./workflows";
 import { comparisons } from "./comparisons";
+import { BANDS } from "@/components/margins/pricing-content";
 import { integrations } from "./integrations";
 import type { Entry } from "./types";
 import styles from "./resources.module.css";
@@ -59,7 +60,7 @@ export function ResourceDirectory({ group }: { group: Directory }) {
         <h1>{info.title}</h1>
         <p className="lead">{info.intro}</p>
         {group === "/integrations" && <p><a className="inline" href="/compatibility">Check software compatibility across industries</a></p>}
-        {group === "/compare" && <p>Brain answers questions with sources. TMS writes require a separately scoped Brain OS workflow. <a className="inline" href="/products">Check plan coverage</a></p>}
+        {group === "/compare" && <p>Brain answers questions with sources. TMS writes require a separately scoped Brain OS workflow. Ask for a custom quote covering access, workflow apps and onboarding. <a className="inline" href="/products">Check plan coverage</a></p>}
         <nav className={styles.switcher} aria-label="Freight resources">
           {Object.entries(directories).map(([path, { label, icon: Icon }]) =>
             <a key={path} href={path} aria-current={group === path ? "page" : undefined}><Icon size={17} aria-hidden="true"/>{label}</a>)}
@@ -78,6 +79,12 @@ export function ResourceDirectory({ group }: { group: Directory }) {
         <h2>{info.note}</h2>
         <div className="ledger-text">
           <p>{info.action}</p>
+          {group === "/compare" && <>
+            <h3>Can your team maintain a dispatch integration?</h3>
+            <p>Budget twelve months of engineering, monitoring and incident response. Name an owner for each connector and test a failed write before you <GuideLink className="inline" href="/compare/brain-os-vs-in-house">decide to build in-house</GuideLink>.</p>
+            <h3>Is a spreadsheet still enough for payroll?</h3>
+            <p>Ask a second reviewer to reproduce a commission split without searching earlier files. If the history is missing, <GuideLink className="inline" href="/compare/margins-vs-spreadsheets">compare the same run in Margins</GuideLink>. For {BANDS[0].range} weekly payees the subscription costs {BANDS[0].monthly} a month, before implementation and credits.</p>
+          </>}
           <ul className={styles.links}>
             {group === "/integrations" && <li><a href="/brain-os/technical#tools">All nine documented connections<ArrowRight size={18}/></a></li>}
             <li><GuideLink href="/guides">Freight guides and worksheets<ArrowRight size={18}/></GuideLink></li>

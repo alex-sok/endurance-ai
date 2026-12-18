@@ -16,7 +16,7 @@ export const guides = {
     manual: "Lock the May tab, retain the signed progress report and trace each billing total back to the ledger export.",
     workload: [20, "active jobs", 18, 12],
     app: "cn-wip-close",
-    finding: "Underbilling on the construction WIP schedule is $12,000. Subtract $90,000 billed from $102,000 earned. A lower progress estimate can erase that gap without another invoice.",
+    finding: "At 68% complete, $150,000 of contract value represents $102,000 of earned work. With $90,000 billed, the underbilling is $12,000. Check the approved progress estimate before billing more.",
     answer: "Multiply the revised contract value by the approved completion percentage. Subtract cumulative billings through the same date. A positive balance calls for a billing review.",
     change: "Completion revised to 60%",
     revised: "At 60%, earned work drops to $90,000. That matches billing. Remove the $12,000 flag and keep the old estimate for comparison.",
@@ -29,6 +29,7 @@ export const guides = {
     trial: "Replay the month with both estimates and a late invoice. Require each variance to show its source period before the controller reviews it.",
   },
   "change-order-billing": {
+    limit: "Matching CO 17 cannot authorize billing. The project manager and controller must review the signed revision and prior draws.",
     access: [
       "Give a subcontractor access to change order 17 on C8 but hide draw 6.",
       "The response discloses a draw amount or recommends billing revision B again.",
@@ -47,7 +48,8 @@ export const guides = {
     answer: "Match each approved change to a schedule line and prior draws. Separate authorized work from pending requests before proposing an amount to bill.",
     change: "CO 17 was already billed",
     revised: "The prior draw accounts for all $8,400. Link that draw and remove the proposed addition to avoid billing twice.",
-    matchRule: "For a construction draw, use the signed revision in the change order register. Match the project ID and change number to the draw line. A higher unsigned amount stays outside the draw.",
+    matchQuestion: "Which change belongs in a draw?",
+    matchRule: "When reconciling a construction draw with the change order register, use the signed revision. Leave a later proposal out until the project manager confirms it.",
     keys: "project ID, change number, signed revision and draw line",
     test: "Submit an unsigned revision with a higher amount. Keep the signed amount visible and route the revision for confirmation.",
     reviewer: "Project manager and controller",

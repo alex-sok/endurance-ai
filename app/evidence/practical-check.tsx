@@ -61,7 +61,7 @@ const checks: Partial<Record<Subject, Check>> = {
   },
   "daypart-labor-review": {
     question: "Are we overstaffing our restaurants at lunch?",
-    method: "Compare scheduled hours, clocked hours, orders and sales for the same lunch period at each restaurant. Compare similar weekdays and split out prep time for dinner.",
+    method: "Compare scheduled hours, clocked hours, orders and sales for the same lunch period at each restaurant. The cutoff for splitting time clock records between lunch and dinner is the daypart boundary. Apply it to sales too.",
     decision: "A slow lunch can raise labor cost as a share of sales even when staffing stays flat. Before changing a shift, check whether extra hours coincided with long waits, catering orders or training. The numbers alone cannot establish overstaffing.",
   },
   "billing-lockup-review": {

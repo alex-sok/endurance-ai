@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Calculator, RotateCcw } from "lucide-react";
+import { trackDiscovery } from "@/app/experience/discovery";
 import { cents, compareCosts, maxCost, variations, type Variation } from "./cost-model";
 import styles from "../buyer-resources/resources.module.css";
 import ui from "./industry.module.css";
@@ -21,6 +22,12 @@ export function Cost({ alternative, intro, children, sample }: {
   const choices = [alternative, "Brain OS"];
   const result = compareCosts(values, variation);
   const invalid = values.map(v => v !== "" && cents(v) === null);
+  // A valid prefix of an unfinished amount should not count as a comparison.
+  const editing = useRef(false);
+  function finishEdit(trusted: boolean) {
+    if (trusted && editing.current && result) trackDiscovery("comparison-complete");
+    editing.current = false;
+  }
   const message = invalid.some(Boolean)
     ? "Enter amounts from $0 to $1 billion with up to two decimal places."
     : "Enter all six estimates. Use zero for included costs. Calculations stay in this tab.";
@@ -45,12 +52,21 @@ export function Cost({ alternative, intro, children, sample }: {
               return <input key={name} aria-label={name + " " + cost} type="number" step=".01"
                 inputMode="decimal" min="0" max={maxCost} value={values[index]} placeholder="USD"
                 aria-invalid={invalid[index]} aria-describedby={invalid[index] ? "cost-summary" : undefined}
-                onChange={event => setValues(values.map((value, i) => i === index ? event.target.value : value))}/>;
+                onChange={event => {
+                  editing.current = event.isTrusted;
+                  setValues(values.map((value, i) => i === index ? event.target.value : value));
+                }}
+                onBlur={event => finishEdit(event.isTrusted)}
+                onKeyDown={event => { if (event.key === "Enter") finishEdit(event.isTrusted); }}/>;
             })}
           </div>)}
         </div>
         <button className={ui.estimate} type="button" disabled={!!(values[2] || values[5])}
-          onClick={() => setValues(values.map((value, i) => i === 2 ? String(sample[0]) : i === 5 ? String(sample[1]) : value))}>
+          onClick={event => {
+            const next = values.map((value, i) => i === 2 ? String(sample[0]) : i === 5 ? String(sample[1]) : value);
+            setValues(next);
+            if (event.isTrusted && compareCosts(next, variation)) trackDiscovery("comparison-complete");
+          }}>
           Use fictional staff costs · {currency.format(sample[0])} / {currency.format(sample[1])}
         </button>
         <div id="cost-summary" className={styles.result} aria-live="polite">
@@ -70,7 +86,12 @@ export function Cost({ alternative, intro, children, sample }: {
       <div className={ui.assumptions}>
         <p>Compare Brain OS with your current method over twelve months. Only the monthly cost of staff time for Brain OS changes between scenarios. Setup, fees and workload stay fixed.</p>
         <label>Staff cost range
-          <select value={variation} onChange={event => setVariation(Number(event.target.value) as Variation)}>
+          <select value={variation} onChange={event => {
+            const next = variations.find(v => v === Number(event.target.value));
+            if (!next || next === variation) return;
+            setVariation(next);
+            if (event.isTrusted && result) trackDiscovery("scenario-change");
+          }}>
             {variations.map(v => <option key={v} value={v}>±{v}%</option>)}
           </select>
         </label>

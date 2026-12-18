@@ -89,7 +89,7 @@ export const BRAIN = {
 export const TOOLS = {
   kicker: "03 · THE TOOLS",
   title: ["One tool per action.", "Reads live. Writes draft first."],
-  lede: "In the logistics deployment, transactional records are read from the live system of record when a question arrives. For a dispatcher’s order edit, McLeod returns a preview. Saving the change requires a separate confirmation call. The connector cannot verify human approval. Email follows a draft-first instruction.",
+  lede: "In the logistics deployment, transactional records are read from the live system of record when a question arrives. After a dispatcher previews an order edit in chat, the McLeod connector requires a separate confirmation call to save the change. The connector cannot verify human approval. Email follows a draft-first instruction.",
   body: [
     "Each system of record gets its own Model Context Protocol server. It is a small program that exposes that system’s reads and writes as named tools, with the request and response shapes fixed in code. The model does not compose queries. It picks a tool, and the tool does one thing.",
     "The reference deployment’s server for the transportation management system reuses the client logic already proven in the operation’s own portal software. The integration was tested by payroll before it was trusted by chat.",
@@ -187,7 +187,7 @@ export const JOBS = {
     { icon: "eye", title: "Load watching", body: "The loads board and backhaul scan, late pickup checks, uncovered load alerts as pickup approaches, and carrier shortlists for new loads, posted into the right chat." },
     { icon: "clock", title: "Check calls", body: "A morning pulse: drivers texted at 7:30, dispatchers emailed at 8:00, escalations at 8:15. Then estimated arrival refreshes on a fifteen minute cadence, replies matched back to the right load." },
     { icon: "file", title: "Stops and paperwork", body: "When a dock system emails that a truck has arrived, it asks the dispatcher whether to clear the stop. Proof of delivery requests and forwarding. Carrier replies matched to loads." },
-    { icon: "inbox", title: "Order intake", body: "Orders that arrive by email become draft orders posted for approval. The dispatcher replies “build all”." },
+    { icon: "inbox", title: "Order intake", body: "Orders that arrive by email become draft orders posted for approval. For orders reviewed in chat, committing a change to McLeod requires a separate confirmation call." },
     { icon: "receipt", title: "Money and audit", body: "The carrier invoice audit, the unbilled and missing paperwork digests, and a weekly carrier compliance email." },
     { icon: "chart", title: "Leadership", body: "Monday, daily and monthly digests: quiet customers, dormant lanes, hot areas, margin by agent. The Friday usage report. Money only to leadership and billing channels." },
   ],
