@@ -18,7 +18,9 @@ function Scenario({ guide }: { guide: RecordData }) {
       <summary><span>Change the record<strong>{guide.change}</strong></span><Plus size={19} aria-hidden="true"/></summary>
       <p>{guide.revised}</p>
     </details>
-    <button className="quiet" type="button" data-app={guide.app}>Try {guide.demo.name} <ArrowUpRight size={16}/></button>
+    <a className="quiet" id="try-workflow" href="#try-workflow" aria-haspopup="dialog" data-app={guide.app}>
+      Try {guide.demo.name} <ArrowUpRight size={16}/>
+    </a>
   </div>;
 }
 

@@ -20,7 +20,7 @@ p.follow { margin-top: 1.5rem }
 .sample summary:hover strong { text-decoration: underline; text-underline-offset: .2em }
 .sample details[open] svg { transform: rotate(45deg) }
 .sample details p { margin: 0 0 1.2rem; color: #d4d6db }
-.sample button { display: inline-flex; text-align: left; align-items: center; gap: .55rem; line-height: 1.4; white-space: normal }
+.sample a { display: inline-flex; text-align: left; align-items: center; gap: .55rem; line-height: 1.4; white-space: normal }
 .sample.sample dl { display: flex; flex-direction: column; margin-bottom: 0 }
 .sample.sample dd { font-size: 1.08rem; line-height: 1.45; letter-spacing: -.01em }
 .matrix { display: grid; grid-template-columns: .95fr 1fr 1fr; align-items: center; gap: .7rem; margin-top: 1rem; font-size: .92rem; line-height: 1.4 }

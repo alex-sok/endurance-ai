@@ -51,6 +51,14 @@ catalog.addEventListener('click', event => {
   if (event.target === catalog || event.target.closest('[data-dismiss]')) catalog.close();
 });
 
+// A click before this module loads follows the workflow link's fragment.
+// Honor it once after the catalog listener is attached, including on slow links.
+const pendingWorkflow = document.querySelector('main #try-workflow[data-app]:target');
+if (pendingWorkflow) {
+  history.replaceState(history.state, '', location.pathname + location.search);
+  pendingWorkflow.click();
+}
+
 // Each selector operates on its own set of panels. Links can open a
 // particular industry directly, including closed details in the directory.
 for (const area of document.querySelectorAll('[data-switcher]')) {
