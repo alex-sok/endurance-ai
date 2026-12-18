@@ -3,6 +3,8 @@ import { financeGuides, financePath } from "@/lib/finance-guides";
 import { toolNames, toolPath } from "@/lib/operations-tools";
 import { buyerPaths } from "@/lib/buyer-pages";
 import { walkthroughNames, walkthroughPath } from "@/lib/walkthroughs";
+import { industries } from "@/lib/industry-reading";
+import { pilotPath } from "@/lib/pilots";
 import { sectors, sections, hubPath, topicPath } from "@/lib/industry-pages";
 
 // An optional reading list for clients that request Markdown. Only use the
@@ -22,6 +24,7 @@ const readingList = {
   ]])),
   "Calculators and worksheets": ["/tools", ...toolNames.map(toolPath)],
   "Implementation and access": ["/trust", "/compatibility"],
+  "Fictional pilot exercises": ["/pilots", ...industries.map(pilotPath)],
   "Research and case studies": ["/research/freight-operations", "/case-studies", "/brain-os/use-cases", "/margins/proof"],
   "Pricing": ["/pricing", "/brain/pricing", "/margins/pricing"],
   "Explore Brain OS and book a walkthrough": ["/brain-os", "/demos", "/book"],

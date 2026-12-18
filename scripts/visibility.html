@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Endurance · AI visibility</title>
+<style>
+:root{color-scheme:light;--ink:#1c2023;--muted:#555e63;--rule:#d9dcd9;--gray:#efefec;--warm:#a23d0a;--accent:#e96426;--good:#22634e}
+*{box-sizing:border-box}
+body{background:#f8f8f6;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1140px,91%);margin:auto}header,.head{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+header{padding:23px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+header strong{font-size:20px;color:var(--ink);letter-spacing:-.8px}header strong:before{display:inline-block;content:"";background:var(--accent);height:.65em;width:.65em;border-radius:100%;margin-right:.45em}
+header span,small,footer{color:var(--muted);font-size:13px}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:550;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(37px,4.5vw,55px);margin:34px 0 10px}h2{font-size:26px}h3{font-size:20px;margin-bottom:12px}p{color:var(--muted);max-width:82ch}
+nav{margin:27px 0 29px;display:flex;flex-wrap:wrap;gap:8px}
+nav a,button,input,select{font:inherit;font-size:14px;min-height:41px;border:1px solid #bfc4c3;border-radius:8px;padding:9px 13px;color:inherit;background:white;max-width:100%}
+nav a,button{cursor:pointer;text-decoration:none;font-weight:510}
+nav a[aria-current],button.primary{color:white;background:var(--ink);border-color:var(--ink)}
+a{color:inherit;text-underline-offset:3px}a:hover,summary:hover{color:var(--warm)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+select,input{color:var(--ink)}
+.head{margin:25px 0 13px}.head p{margin-top:5px}
+.grid,.kpis,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-block:18px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));background:#202529;color:white;border-radius:16px;gap:0;padding:23px 0}
+.kpis div{padding:0 23px;min-width:0}.kpis b{font-weight:480;letter-spacing:-.04em;font-size:clamp(28px,3vw,40px);display:block;margin:4px 0}
+.kpis small{color:#c9cecf;display:block;line-height:1.45}.panel{background:white;border:1px solid var(--rule);border-radius:15px;min-width:0;padding:clamp(17px,2vw,24px);margin:16px 0}
+.grid .panel{margin:0}.panel p+p{margin-top:12px}
+.flow{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--rule);font-weight:400;text-align:right;vertical-align:top;white-space:nowrap}
+th{color:var(--muted);font-size:13px}td:first-child,th:first-child{text-align:left;padding-left:0;white-space:normal;min-width:110px;overflow-wrap:anywhere}
+tr:last-child td{border:0}.tag{font-size:12px;font-weight:550;display:inline-block;color:var(--good);background:#ebf4ef;border-radius:5px;padding:4px 8px;white-space:nowrap}
+.warn{color:var(--warm);background:#fff1e8}.row{display:grid;grid-template-columns:110px 1fr 42px;gap:10px;align-items:center;margin-top:13px}
+.row span{font-size:14px}.row b{text-align:right}.track{height:8px;border-radius:5px;background:var(--gray)}.bar{background:var(--accent);height:100%;border-radius:inherit}
+.chart{height:123px;display:flex;gap:1%;align-items:flex-end;border-bottom:1px solid var(--rule);margin:28px 0 8px}
+.chart div{width:100%;background:#46545b;position:relative;border-radius:4px 4px 0 0}.chart span{position:absolute;top:-21px;display:block;text-align:center;font-size:12px;width:100%}
+details{border-top:1px solid var(--rule);padding:16px 0}summary{cursor:pointer;line-height:1.4}
+summary .tag{float:right;margin-left:10px}details p{margin-top:12px;overflow-wrap:anywhere}
+dt{color:var(--muted);font-size:13px;margin-top:14px}dd{overflow-wrap:anywhere}
+#feedback{margin-top:14px;color:var(--warm)}.gap{margin-top:14px}
+footer{border-top:1px solid var(--rule);margin-top:36px;padding:22px 0 30px}
+@media(max-width:760px){.grid,.fields{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr 1fr;row-gap:24px}.kpis div{padding:0 15px}nav a{flex:1 0 43%;text-align:center}.head label{width:100%}details .tag{float:none;display:table;margin:0 0 6px}header{gap:2px}header span{display:block;width:100%}}
+@media print{header,main,footer{width:100%}nav,button,form,select{display:none}.kpis,.kpis small{background:white;color:black}.panel{break-inside:avoid}.grid{display:block}.flow{overflow:visible}table,th{font-size:10px}}
+</style></head>
+<body>
+<header><strong>Endurance AI Labs</strong><span>Internal report · Private local copy</span></header>
+<main>
+<h1>AI visibility</h1>
+<p id="stamp"></p>
+<nav aria-label="Reports"><a href="#traffic">Traffic & actions</a><a href="#search">Search & citations</a><a href="#answers">Answer checks</a><a href="#refresh">Update data</a></nav>
+<section id="traffic">
+<div class="head"><div><h2>Requests & actions</h2><p id="period"></p></div><label>Host and reporting window<select id="snap"></select></label></div>
+<div id="trafficData"></div>
+</section>
+<section id="search" hidden>
+<div class="head"><h2>Google Search Console & Bing AI Performance</h2></div>
+<p>These reports cover the verified public site. Each source has its own reporting period.</p>
+<div id="searchData"></div>
+</section>
+<section id="answers" hidden>
+<h2>Buyer questions on staging</h2>
+<p class="gap">A local DistilBERT reader selects a passage from rendered page text. The first test supplies the intended page. The second uses BM25 to choose a page from the site. Each score counts extracts that contain the expected phrase. A match can still lack context. A miss may be a valid paraphrase.</p>
+<div id="scores"></div>
+<div class="head"><label>Which results<select id="method"><option value="first_match">Find a page and read it</option><option value="match">Read the intended page</option></select></label>
+<label>Topic<select id="topic"><option value="">All topics</option></select></label>
+<label>Filter<select id="filter"><option value="miss">Needs review</option><option value="hit">Phrase found</option><option value="all">All questions</option></select></label></div>
+<div class="panel"><h3 id="found"></h3><div id="answersList"></div></div>
+<p>These are repeat tests on the same questions after editing the pages. They measure local extraction and retrieval. They cannot predict what ChatGPT, Gemini or Copilot will say or cite.</p>
+</section>
+<section id="refresh" hidden>
+<h2>Update this copy</h2>
+<p class="gap">Files stay in this browser. Use aggregate exports with no customer or account details. Changes last until reload unless you save a new private HTML copy.</p>
+<form id="imports" class="panel">
+<h3>Import a report</h3>
+<div class="fields">
+<label>Source<select id="kind"><option value="requests">Request snapshot · JSON</option><option value="google">Google Search Console queries · CSV</option><option value="queries">Bing grounding queries · CSV</option><option value="pages">Bing cited pages · CSV</option></select></label>
+<label>Local file<input id="file" type="file" accept=".csv,.json,.tsv" required></label></div>
+<div class="fields" id="range" hidden><label>First reporting day<input type="date" id="from"></label><label>Last reporting day<input type="date" id="to"></label></div>
+<p id="hint"></p>
+<div class="head"><button type="submit" class="primary">Import report</button><button type="button" id="save">Save private copy</button></div>
+<p role="status" id="feedback"></p></form>
+<div class="panel"><h3>Read the numbers</h3>
+<p>Use the host-specific JSON from <code>scripts/ai-search-report.mjs</code>. Requests, bot visits and actions may overlap. A person may load several pages. Missing referrers and consent choices limit coverage. Only referral-linked actions appear under their source. A source tag alone stays separate.</p>
+<p>Use the query CSV from Search Console and the individual query or page tables from Bing. Each CSV replaces that table. Keep the source dates with each export. Bing’s sample can exclude activity, so it cannot replace the headline total. The original webmaster status is a dated snapshot.</p></div>
+</section>
+</main><footer>Endurance · Measurements for internal review only. Public figures and staging QA stay separate.</footer>
+<script type="application/json" id="payload"><!--SNAPSHOTS--></script>
+<script>
+"use strict"
+const el=id=>document.getElementById(id)
+const data=JSON.parse(el("payload").textContent)
+const make=(tag,text,cls="")=>{const n=document.createElement(tag);n.className=cls;if(text!=null)n.textContent=text;return n}
+const val=(obj)=>Object.values(obj).reduce((a,b)=>a+b,0)
+const number=n=>n==null?"Unavailable":n.toLocaleString("en-US")
+const note=text=>make("p",text,"gap")
+const link=(text,url)=>{let a=make("a",text);a.target="_blank";a.rel="noreferrer";a.href=url;return a}
+const option=(target,text,value)=>el(target).append(new Option(text,value))
+function panel(title){const p=make("div",null,"panel");p.append(make("h3",title));return p}
+function kpis(rows){
+ const k=make("div",null,"kpis")
+ for(const [name,n,detail] of rows){const d=make("div");d.append(make("small",name),make("b",n),make("small",detail));k.append(d)}
+ return k
+}
+function table(headers,rows){
+ const box=make("div",null,"flow"), t=make("table")
+ for(const [i,row] of [headers,...rows].entries()){
+  const tr=make("tr")
+  row.forEach(v=>tr.append(make(i?"td":"th",v)))
+  t.append(tr)
+ }
+ box.append(t);return box
+}
+function bars(source){
+ const max=Math.max(1,...Object.values(source)),p=panel("AI referrals")
+ for(const [key,n] of Object.entries(source).sort((a,b)=>b[1]-a[1])){
+  const row=make("div",null,"row"),track=make("div",null,"track"),bar=make("div",null,"bar")
+  bar.style.width=(n/max*100)+"%";track.append(bar);row.append(make("span",key),track,make("b",number(n)));p.append(row)
+ }
+ p.append(note("HTML requests with a known referring domain and a 200 response. Repeat visits can count more than once."));return p
+}
+const fmt=stamp=>new Date(stamp).toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})
+const label=r=>(r.host.startsWith("test.")?"Staging QA":"Public baseline")+" · "+fmt(r.from).split(",")[0]+" – "+fmt(new Date(Date.parse(r.untilExclusive)-1)).split(",")[0]
+function snapshots(index){
+ el("snap").replaceChildren()
+ data.requests.forEach((r,i)=>option("snap",label(r),i))
+ el("snap").selectedIndex=index;traffic()
+}
+function traffic(){
+ const root=el("trafficData"),r=data.requests[el("snap").value]
+ const qa=r.host.startsWith("test."), bots=Object.entries(r.botRequestsByHttpStatus).sort((a,b)=>val(b[1])-val(a[1]))
+ const total=bots.reduce((n,[,stats])=>n+val(stats),0),ok=bots.reduce((n,[,stats])=>n+(stats["200"]||0),0)
+ const keys=["calculator","worksheet","demo-open","demo-use","booking-start","booking-confirmed"]
+ const actions=[]
+ for(const [kind,sources] of Object.entries(r.engagement||{})){
+  for(const [source,counts] of Object.entries(sources))actions.push([source+" · "+kind,...keys.map(k=>counts[k]||0)])
+ }
+ const confirmed=actions.reduce((n,row)=>n+row.at(-1),0)
+ const count=actions.reduce((n,row)=>n+val(row.slice(1)),0)
+ el("period").textContent=r.host+" · "+fmt(r.from)+" to "+fmt(r.untilExclusive)+" Pacific · End exclusive"
+ root.replaceChildren()
+ root.append(make("span",qa?"QA only · Exclude these requests and actions from buyer reporting":"Public site · Read-only snapshot",qa?"tag warn":"tag"))
+ root.append(kpis([["AI referrals",number(val(r.aiReferralsHttp200)),"Successful HTML requests"],["Crawler requests",number(total),number(ok)+" returned HTTP 200"],["Tracked actions",r.engagement?number(count):"—",r.engagement?"All source categories":"Tracking unavailable"],["Booking confirmations",r.engagement?number(confirmed):"—",r.engagement?"Browser signals only":"Tracking unavailable"]]))
+ const grid=make("div",null,"grid"),crawler=panel("Crawlers by response")
+ if(bots.length){
+  const codes=[...new Set(bots.flatMap(([,statuses])=>Object.keys(statuses)))].sort()
+  crawler.append(table(["Agent",...codes,"Total"],bots.map(([agent,stats])=>[agent,...codes.map(k=>number(stats[k]||0)),number(val(stats))])))
+ }else crawler.append(note("No labeled crawler requests recorded in this window."))
+ crawler.append(note("Vercel bot labels include on-demand retrieval. Requests alone cannot establish indexing or citations."))
+ grid.append(bars(r.aiReferralsHttp200),crawler);root.append(grid)
+ const engagement=panel("Actions by source")
+ if(actions.length)engagement.append(table(["Source","Calculator","Worksheet","Demo opens","Demo use","Booking starts","Confirmed"],actions))
+ else engagement.append(note(r.engagement?"No opted-in actions recorded for this window.":"This snapshot predates action tracking. Counts are unavailable."))
+ engagement.append(note("Actions count once per page load and action for opted-in browsers. A booking confirmation needs reconciliation with the CRM."))
+ root.append(engagement)
+ if(r.daily?.length){
+  const day=panel("Google referrals by day"),chart=make("div",null,"chart"),max=Math.max(1,...r.daily.map(d=>d[1]))
+  for(const [date,n] of r.daily){
+   const item=make("div");item.style.height=(100*n/max)+"%";item.title=date+" · "+n
+   item.append(make("span",n||""));chart.append(item)
+  }
+  const keys=make("div",null,"head")
+  keys.append(make("small",r.daily[0][0]),make("small",r.daily.at(-1)[0]))
+  day.append(note(number(r.daily.reduce((s,d)=>s+d[1],0))+" HTML requests referred by Google. This measure is separate from Search Console clicks."),chart,keys)
+  const details=make("details");details.append(make("summary","Daily counts"),table(["Pacific date","Requests"],r.daily));day.append(details);root.append(day)
+ }
+}
+function search(){
+ const root=el("searchData"),r=data.reports,g=panel("Google Search Console"),b=panel("Bing AI Performance")
+ root.replaceChildren()
+ g.append(make("strong",r.google),note("Sitemap status at last check"),make("p",r.sitemap),note("The discovery count applies only to the submitted sitemap."),make("br"),link("View search queries","https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fendurancelabs.ai%2F"))
+ b.append(make("strong",r.bing.start+" to "+r.bing.end),note("Total citations · "+number(r.bing.citations)),note("Average cited pages · "+number(r.bing.avgPages)),note("Microsoft Copilots and partners. Grounding queries represent a sample."),make("br"),link("View AI Performance","https://www.bing.com/webmasters/aiperformance?siteUrl=https://endurancelabs.ai/"))
+ const both=make("div",null,"grid");both.append(g,b);root.append(both)
+ const kinds=[["google","Search Console queries"],["queries","Bing grounding queries"],["pages","Bing cited pages"]]
+ for(const [kind,title] of kinds){
+  const set=data.imports[kind],section=panel(title)
+  if(set){
+   section.append(note(set.from+" to "+set.to+" · "+set.rows.length+" rows · Sorted by "+set.headers.at(-1).toLowerCase()))
+   section.append(table(set.headers,set.rows))
+  }else section.append(note(kind==="google"?"No Google query export attached.":"No sample attached."),link("Import a table","#refresh"))
+  root.append(section)
+ }
+}
+function answers(){
+ const rows=data.current,old=data.previous
+ const score=(key)=>rows.filter(x=>x[key]).length
+ const prior=key=>old.length?"Before edits · "+old.filter(x=>x[key]).length+" of "+old.length:"No earlier run"
+ el("scores").replaceChildren(kpis([["Read chosen page",score("match")+" / "+rows.length,prior("match")],["Find and read",score("first_match")+" / "+rows.length,prior("first_match")],["Needs review",rows.length-score("first_match"),"Find and read misses"],["Topics",new Set(rows.map(r=>r.group)).size,"Pricing, scope, access, evidence"]]))
+ const method=el("method").value,topic=el("topic").value,filter=el("filter").value
+ const list=el("answersList");list.replaceChildren()
+ const stage=(path)=>link(path,"https://test.endurancelabs.ai"+path)
+ rows.forEach((r,i)=>{
+  if((topic&&topic!==r.group)||(filter!=="all"&&r[method]!== (filter==="hit")))return
+  const d=make("details"),s=make("summary")
+  s.append(make("span",r[method]?"Phrase found":"Needs review",r[method]?"tag":"tag warn"),String(i+1).padStart(2,"0")+" · "+r.question)
+  d.append(s);const dl=make("dl")
+  const line=(key,value,path)=>{const dd=make("dd",value);if(path)dd.append(" · ",stage(path));dl.append(make("dt",key),dd)}
+  line("Expected phrase · "+r.group,r.key,r.path)
+  line("How to interpret it",r.scope)
+  line("Reader given the intended page",r.excerpt)
+  line("Reader using the highest-ranked page",r.first,r.top)
+  if(old.length)line("Before edits · "+(method==="match"?"intended page":"highest-ranked page"),method==="match"?old[i].excerpt:old[i].first)
+  d.append(dl);list.append(d)
+ })
+ el("found").textContent=list.children.length+" of "+rows.length+" questions"
+}
+function parse(text){
+ const buf=text.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").trim()
+ const delimiter=buf.split("\n")[0].includes("\t")?"\t":","
+ const rows=[];let value="",row=[],quoted=false
+ for(let i=0;i<=buf.length;i++){
+  const c=buf[i]??"\n"
+  if(c==='"'){
+   if(quoted&&buf[i+1]==='"'){value+=c;i++}else quoted=!quoted
+  }else if(!quoted&&(c===delimiter||c==="\n")){
+   row.push(value.trim());value=""
+   if(c==="\n"){if(row.some(Boolean))rows.push(row);row=[]}
+  }else value+=c
+ }
+ if(quoted||!rows.length)throw Error("Please check the exported file and its delimiters.")
+ return rows
+}
+function queryData(kind,text,from,to){
+ if(!from||!to||from>to)throw Error("Select the first and last day of the export.")
+ const [headers,...body]=parse(text),names=headers.map(k=>k.toLowerCase())
+ const fields=kind==="google"?[["Top queries","Query","Queries"],["Clicks"],["Impressions"]]:[
+   kind==="queries"?["Grounding Query","Grounding Queries","Query"]:["Page","URL","Page URL","Cited Page","Cited URL","Cited Pages"],
+   ["Citations","Total Citations","Citation Count"]]
+ const columns=fields.map(group=>names.findIndex(h=>group.some(k=>k.toLowerCase()===h)))
+ if(columns.some(n=>n<0))throw Error("This table needs "+fields.map(f=>f[0]).join(", ")+".")
+ const rows=body.map(row=>columns.map((i,n)=>{
+  if(!row[i])throw Error("Missing label or count. Check the source rows.")
+  if(!n)return row[i]
+  const v=Number(row[i].replace(/,/g,""))
+  if(!(Number.isSafeInteger(v)&&v>=0))throw Error("Counts must be non-negative whole numbers.")
+  return v
+ }))
+ return {from,to,headers:fields.map(f=>f[0]),rows:rows.sort((a,b)=>b.at(-1)-a.at(-1))}
+}
+function validate(r){
+ const dict=o=>o&&typeof o==="object"&&!Array.isArray(o)
+ const counts=o=>dict(o)&&Object.values(o).every(v=>Number.isSafeInteger(v)&&v>=0)
+ if(!["test.endurancelabs.ai","endurancelabs.ai"].includes(r.host)||!(Date.parse(r.from)<Date.parse(r.untilExclusive))||
+    !counts(r.aiReferralsHttp200)||!dict(r.botRequestsByHttpStatus)||!Object.values(r.botRequestsByHttpStatus).every(counts)||
+    (r.engagement!=null&&!(dict(r.engagement)&&Object.values(r.engagement).every(s=>dict(s)&&Object.values(s).every(counts)))))
+   throw Error("Choose an aggregate JSON file from ai-search-report.mjs.")
+}
+function hint(){
+ const source=el("kind").value
+ el("hint").textContent=({requests:"Use one host and time range per JSON file. Identical windows replace the previous snapshot.",google:"Use Queries.csv with Top queries, Clicks and Impressions.",queries:"Include Grounding Query and Citations. Keep the sample separate from total citations.",pages:"Include a Page or URL column and Citations."})[source]
+ el("range").hidden=source==="requests"
+ el("range").style.display=source==="requests"?"none":"grid"
+ el("feedback").textContent=""
+}
+el("imports").onsubmit=async e=>{
+ e.preventDefault()
+ try{
+  const file=el("file").files[0],kind=el("kind").value
+  if(!file||file.size>5000000)throw Error("Choose a report smaller than 5 MB.")
+  const text=await file.text()
+  if(kind==="requests"){
+   const r=JSON.parse(text);validate(r)
+   const index=data.requests.findIndex(v=>v.host===r.host&&v.from===r.from&&v.untilExclusive===r.untilExclusive)
+   delete r.daily
+   if(index<0)data.requests.push(r)
+   else data.requests[index]={...r,daily:data.requests[index].daily}
+   snapshots(index<0?data.requests.length-1:index)
+  }else{
+   data.imports[kind]=queryData(kind,text,el("from").value,el("to").value);search()
+  }
+  el("file").value=""
+  el("feedback").textContent="Imported "+file.name+". "
+  el("feedback").append(link("Open report",kind==="requests"?"#traffic":"#search"))
+ }catch(e){el("feedback").textContent=e.message}
+}
+el("save").onclick=()=>{
+ const dom=document.documentElement.cloneNode(true)
+ dom.querySelector("#payload").textContent=JSON.stringify(data).replaceAll("<","\\u003c")
+ for(const id of ["trafficData","searchData","answersList","feedback","scores","snap"])dom.querySelector("#"+id).replaceChildren()
+ dom.querySelector("#topic").replaceChildren(new Option("All topics",""))
+ const blob=new Blob(["<!doctype html>\n"+dom.outerHTML],{type:"text/html;charset=utf-8"})
+ const a=make("a");a.href=URL.createObjectURL(blob);a.download="Endurance-visibility-private.html";a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function show(){
+ const links=[...document.querySelectorAll("nav a")],to=links.find(a=>a.hash===location.hash)||links[0]
+ for(const a of links){el(a.hash.slice(1)).hidden=a!==to;a===to?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")}
+ window.scrollTo(0,0)
+}
+el("stamp").textContent="Webmaster reports checked "+data.reports.checked+". Traffic windows are shown separately."
+for(const topic of new Set(data.current.map(r=>r.group)))option("topic",topic,topic)
+for(const id of ["topic","filter","method"])el(id).onchange=answers
+el("snap").onchange=traffic
+el("kind").onchange=hint
+window.addEventListener("hashchange",show)
+data.requests.forEach(validate);snapshots(0);search();answers();hint();show()
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "./industry-main";
+import { IndustryReading } from "./reading";
 import { GuideLink } from "@/app/guides/guide-link";
 import { StructuredData } from "@/app/structured-data";
 import { SampleRecord } from "@/app/use-cases/sample-record";
@@ -111,6 +112,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
             </a>)}
         </nav>
       </section>)}
+      <IndustryReading industry={sector.slug}/>
       <section className="wrap contact" id="contact">
         <div><h2>{feature.close}</h2><p className="lead">{feature.prompt}</p></div>
         <div className="actions">

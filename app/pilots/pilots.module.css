@@ -1,0 +1,42 @@
+.pilot header > a { display: inline-flex; align-items: center; gap: .4rem }
+.pilot header :global(.actions) { margin: 2rem 0 1rem; flex-wrap: wrap }
+.pilot header :global(.btn) svg { color: inherit }
+.pilot :global(.ledger-text) h3:first-child { margin-top: 0 }
+.pilot p,.review label { text-wrap: pretty }
+.intro,.records p,.review p,.review label,.review small { color: #b9c0c9; line-height: 1.55 }
+.intro { max-width: 34ch; margin-top: 1.5rem }
+.pilot :global(.ledger-text) > a { display: inline-flex; align-items: center; gap: .4rem }
+.pilot :global(.ledger-text) > a svg { flex-shrink: 0 }
+.pilot .records { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.15rem; align-items: start; padding-top: 0; border: none }
+.records article,.review [role=status] { background: #14171b; border-radius: 1.1rem; padding: clamp(1.15rem,2.45vw,2.1rem) }
+.records h3 { font-size: 1.55rem; font-weight: 510; letter-spacing: -.035em }
+.records dl { margin-block: 1.4rem 1rem }
+.records dl div,.records summary,.review label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-top: 1px solid #ffffff24; padding-block: .8rem }
+.records dt { color: #b9c0c9; font-size: .98rem }
+.records dd { font-variant-numeric: tabular-nums; margin: 0; text-align: right }
+.records summary { cursor: pointer; list-style: none; align-items: center }
+.records summary::-webkit-details-marker { display: none }
+.records [open] svg { transform: rotate(45deg) }
+.records p { margin: 0 }
+.review,.records { line-height: 1.5 }
+.review strong,.records strong { color: var(--ink); font-size: 1.1rem; font-weight: 530; display: block; margin-bottom: .4rem; letter-spacing: -.015em }
+.review p { margin: 0 0 1.5rem }
+.review label { padding-block: 1.5rem; gap: 1.6rem }
+.review select { font: inherit; font-size: 1rem; color: white; background: #202329; color-scheme: dark; border: 0; height: 3rem; min-width: 8rem; padding: 0 .7rem; border-radius: .5rem }
+.review :focus-visible,.records summary:focus-visible { outline: 2px solid white; outline-offset: 4px }
+.review [role=status] { padding: 1.5rem }
+.review small { display: block; margin-top: 1rem }
+@media (max-width: 740px) {
+  .pilot .records { grid-template-columns: 1fr }
+  .review label { align-items: stretch; flex-direction: column; gap: .7rem }
+  .intro { max-width: none }
+}
+@media print {
+  :global(body):has(.pilot),:global(.endurance-site):has(.pilot) { background: white !important }
+  :global(body):has(.pilot) :global(.masthead),:global(body):has(.pilot) :global(.foot),.pilot :global(.actions),.pilot :global(.contact),.pilot header > a,.review small,.pilot .records,.pilot :global(#test-records),.pilot :global(#checklist) ~ section { display: none !important }
+  .pilot,.pilot * { border-color: #aaa !important; background: white !important; color: black !important; opacity: 1 !important; transform: none !important; font-size: 10pt !important; line-height: 1.28 !important }
+  .pilot :is(h1,h2) { font-size: 16pt !important }
+  .pilot header,.pilot :global(#checklist) { width: 100%; display: block; padding: 5pt 0; margin: 0 }
+  .review label,.review [role=status] { flex-direction: row; align-items: center; padding: 6pt 0; break-inside: avoid }
+  .review select { appearance: none; height: auto; width: 65pt; min-width: 65pt }
+}

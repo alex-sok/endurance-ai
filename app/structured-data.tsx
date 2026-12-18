@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL } from "@/lib/conversation-flows";
 import { publicPages, shareImage, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { releaseDates } from "@/lib/release-history";
 
 export const companyLinkedIn = "https://www.linkedin.com/company/endurance-ai-labs";
 export const alexLinkedIn = "https://www.linkedin.com/in/alexsok";
@@ -9,23 +10,14 @@ type ArticlePath = {
   [P in PublicPath]: (typeof publicPages)[P] extends { type: "article" } ? P : never
 }[PublicPath];
 
-// First successful production deployments, in Pacific time. New articles have
-// a draft date only until their first public release is confirmed.
-const published: Partial<Record<ArticlePath, string>> = {
-  "/brain-os/technical": "2026-09-26",
-  "/brain-os/use-cases": "2026-09-26",
-  "/margins/proof": "2026-09-03",
-};
-const editorialUpdate = "2026-12-17";
-
 export function ArticleByline({ path }: { path: ArticlePath }) {
-  const first = published[path];
+  const dates = releaseDates(path);
   const stamp = (date: string) => <time dateTime={date}>{new Date(date).toLocaleDateString("en-US",
     { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}</time>;
   return <p className="source-line" data-byline="">
     By <a href="/about">{SITE_NAME}</a>
-    {first && <> · Published {stamp(first)}</>}
-    {" · "}{first ? "Updated" : "Prepared"} {stamp(editorialUpdate)}
+    {dates && <> · Published {stamp(dates.published)}</>}
+    {dates && dates.modified !== dates.published && <> · Updated {stamp(dates.modified)}</>}
   </p>;
 }
 
@@ -100,11 +92,11 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
     guides: "Freight guides", workflows: "Freight workflows", integrations: "Integrations", compare: "Comparisons",
     tools: "Calculators", "case-studies": "Case studies", "brain-os": "Brain OS", "financial-ops": "Financial Ops",
   };
+  const dates = releaseDates(path);
   const article = {
     "@type": "Article", "@id": url + "#article", url, headline,
     description: publicPages[path].description, author: { ...publisher, url: SITE_URL + "/about" }, publisher,
-    datePublished: published[path],
-    ...(published[path] ? { dateModified: editorialUpdate } : { dateCreated: editorialUpdate }),
+    datePublished: dates?.published, dateModified: dates?.modified,
     mainEntityOfPage: url, about: alsoAbout ? [brands[product], brands[alsoAbout]] : brands[product],
     image: SITE_URL + shareImage(path).url,
     citation: sources?.map(source => source.startsWith("https://") ? source : SITE_URL + source),

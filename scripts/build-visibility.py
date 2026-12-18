@@ -1,0 +1,42 @@
+"""Generate a private offline report from aggregate data. Never write it into the website."""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--requests", nargs="+", required=True, type=Path, help="ai-search-report.mjs JSON snapshots")
+parser.add_argument("--reports", required=True, type=Path, help="Search Console and Bing status snapshot")
+parser.add_argument("--daily", type=Path, help="Optional daily Google referrals CSV for first snapshot")
+parser.add_argument("--answers", type=Path, required=True, help="Offline answer-challenges.py result")
+parser.add_argument("--before", type=Path, help="Optional earlier result with identical questions")
+parser.add_argument("--output", type=Path, required=True)
+args = parser.parse_args()
+target = args.output.resolve()
+if target.suffix != ".html" or here.parent in target.parents:
+    parser.error("Choose an .html output outside the website checkout")
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+snapshots = [read(path) for path in args.requests]
+reviews = read(args.answers)
+previous = read(args.before) if args.before else []
+bank = read(here.parent / "docs/answer-challenges.json")
+for answers in [reviews, *([previous] if previous else [])]:
+    if len(bank) != len(answers) or any(r["question"] != q["question"] or r["key"] != q["key"]
+                                       for r, q in zip(answers, bank)):
+        parser.error("Mismatched answer runs")
+if args.daily:
+    with args.daily.open(encoding="utf-8-sig", newline="") as stream:
+        snapshots[0]["daily"] = [[r["date_pacific"], int(r["google_referred_html_requests"])]
+                                 for r in csv.DictReader(stream)]
+data = {"requests": snapshots, "reports": read(args.reports), "current": reviews, "previous": previous,
+        "imports": {}}
+template = (here / "visibility.html").read_text(encoding="utf-8")
+payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+target.write_text(template.replace("<!--SNAPSHOTS-->", payload), encoding="utf-8")
+print("Saved private dashboard to", target)

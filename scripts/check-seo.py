@@ -110,6 +110,7 @@ args.add_argument("--preview", action="store_true", help="Require a noindex resp
 args.add_argument("--sitemap-only", action="store_true", help="Check robots.txt and sitemap delivery without crawling pages")
 args.add_argument("--compare-live", action="store_true", help="Check that every current production URL survives the release")
 args.add_argument("--answer-report", type=Path, help="Save the question evidence checks as a CSV outside the public site")
+args.add_argument("--corpus", type=Path, help="Write the owned pages' headings and main text for offline answer tests")
 args.add_argument("--review", type=Path, help="Create a private offline HTML tracker for the tested sources")
 options = args.parse_args()
 if not __debug__:
@@ -129,6 +130,20 @@ def fetch(path, expected=200, *, base=options.base):
 
 
 agents = ("Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot")
+release_days = {}
+
+
+def read_dates(xml):
+    for row in xml:
+        path = urlsplit(row.findtext("{*}loc")).path
+        values = row.findall("{*}lastmod")
+        assert len(values) <= 1, path
+        if values:
+            stamp = values[0].text
+            assert date.fromisoformat(stamp) <= date.today(), (path, stamp)
+            assert path != "/logistics/new/", "Marketplace dates are maintained externally"
+            release_days[path] = stamp
+    assert len(release_days) >= 242, "Missing December release history"
 
 
 def read_sitemap(base, preview=False):
@@ -156,6 +171,8 @@ def read_sitemap(base, preview=False):
             assert rules.can_fetch(agent, url), (base, agent, "disallowed", url)
         urls.append(url)
     assert len(set(urls)) == len(urls), (base, "Duplicate sitemap entries")
+    if base == options.base and not options.sitemap_only:
+        read_dates(xml)
     return rules, urls
 
 
@@ -231,6 +248,51 @@ companion_answers = {
 
 def check_evidence(pages):
     copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
+    older = {"/brain-os/technical": "2026-09-26", "/brain-os/use-cases": "2026-09-26", "/margins/proof": "2026-09-03"}
+    dated = 0
+    for path, doc in pages.items():
+        for item in doc.schema:
+            if item["@type"] != "Article" or path not in release_days:
+                continue
+            published, updated = item["datePublished"], item["dateModified"]
+            assert published <= updated == release_days[path], path
+            assert published == older.get(path, published), path
+            assert {published, updated} <= set(doc.dates), path
+            assert doc.meta.get("article:published_time") == [published], path
+            assert doc.meta.get("article:modified_time") == [updated], path
+            assert "Prepared " not in copy[path], path
+            dated += 1
+    assert dated >= 208, ("Missing article dates", dated)
+    challenges = json.loads((Path(__file__).parent.parent / "docs/answer-challenges.json").read_text(encoding="utf-8"))
+    assert len({r["question"] for r in challenges}) == len(challenges) == 24
+    for row in challenges:
+        assert row["key"].casefold() in copy[row["path"]].casefold(), row
+    for path, facts in {
+        "/margins/pricing": ("$1,950 per month ($23,400 per year)", "41 to 70 payees", "monthly price is $2,750",
+                             "less than $12,000", "first twelve months", "whether the credits can be combined", "written quote"),
+        "/brain/pricing": ("up to 25 people", "$1,250", "26 to 45 people"),
+        "/integrations/highway": ("read-only access", "cannot edit"),
+        "/integrations/truckstop": ("individual broker’s login", "reference brokerage"),
+        "/products": ("Financial Ops uses Brain OS", "Margins handles freight broker commissions"),
+        research: ("20 closed weekly runs", "8.23 per 10,000 priced loads", "24,299 priced loads", "potential double payments"),
+    }.items():
+        for fact in facts:
+            assert fact in copy[path], (path, fact)
+    main = {p: doc.section_links["main"] for p, doc in pages.items()}
+    assert pilot_pages <= main["/pilots"]
+    for pilot in pilot_pages:
+        slug = pilot.split("/")[-1]
+        hub = "/use-cases/" + slug
+        tool, = main[pilot] & calculators
+        guide, = main[hub] & finance_examples.keys()
+        assert {pilot, tool} <= main[hub] and {pilot, guide} <= main[tool], hub
+        assert tool in main[guide], guide
+        assert {hub, "/pilots", f"/resources/pilots/{slug}.zip"} <= main[pilot], pilot
+        assert {"checklist", "test-records"} <= pages[pilot].ids, pilot
+        assert copy[pilot].count("Check answer") == 4 and "0 of 6 passed" in copy[pilot], pilot
+    for walk in walkthroughs:
+        assert any(walk in main[tool] for tool in calculators), walk
+        assert any(walk in main[hub] for hub in {*sector_paths, "/use-cases/freight-brokerage"}), walk
     for topic, phrase in practical_checks.items():
         path, = [p for p in pages if p.endswith("/workflows/" + topic)]
         assert "practical-check" in pages[path].ids and phrase in copy[path], (path, phrase)
@@ -424,6 +486,8 @@ for prefix, industry in industries.items():
     sector_paths[hub] = paths
 industry_articles = set.union(*sector_paths.values())
 industry_pages = industry_articles | sector_paths.keys()
+pilot_pages = {"/pilots/" + hub.split("/")[-1] for hub in (*sector_paths, "/use-cases/freight-brokerage")}
+additions.update({"/pilots", *pilot_pages})
 if options.questions:
     with options.questions.open(encoding="utf-8-sig", newline="") as stream:
         prompts = list(csv.DictReader(stream))
@@ -441,8 +505,10 @@ if options.questions:
 if options.built_only:
     # The same HTML that ships to staging, without a server or a network call.
     build = Path(__file__).resolve().parents[1] / ".next/server/app"
+    read_dates(ElementTree.parse(build / "sitemap.xml.body").getroot())
     required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys() | additions | companion_answers.keys() | next_steps.keys()
     documents = {}
+    required.update(release_days.keys() - {"/book"})
     for path in required:
         filename = "index.html" if path == "/" else path.lstrip("/") + ".html"
         assert ".." not in filename and not filename.startswith("/")
@@ -565,6 +631,10 @@ unreached = {url for url in priorities if distance[urlsplit(url).path] > 2}
 assert not unreached, ("Priority URLs more than two links from the homepage", unreached)
 
 check_evidence(pages)
+if options.corpus:
+    corpus = {p: [doc.h1[0], " ".join(" ".join(doc.copy).split())]
+              for p, doc in pages.items() if p != "/logistics/new/"}
+    options.corpus.write_text(json.dumps(corpus, ensure_ascii=False), encoding="utf-8")
 
 for path in industry_pages | additions:
     assert distance[path] <= 2, (path, "industry discovery")
@@ -601,6 +671,9 @@ for row, expected in zip(records, [(94, 375, 100), (9, 94, 100), (20, 24299, 100
     assert (n, d, factor) == expected and row["Result"] == f"{n / d * factor:.{1 if factor == 100 else 2}f}", row
     assert row["Source"].startswith(origin + "/") and row["Source"][len(origin):] in pages[research].links
 assert b"Pilot decision" in fetch(checklist)[1]
+for pilot in sorted(pilot_pages):
+    kit = "/resources" + pilot + ".zip"
+    assert fetch(kit)[1] == (Path(__file__).parent.parent / "public" / kit.lstrip("/")).read_bytes(), kit
 with ZipFile(BytesIO(fetch(worksheet)[1])) as workbook:
     tabs = ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")
     assert [tab.get("name") for tab in tabs] == ["Accessorials", "WIP", "Receipts", "Draws", "Warranty",
@@ -706,6 +779,6 @@ if options.review:
     data = json.dumps({"date": date.today().isoformat(), "questions": questions[:len(prompts)]}).replace("<", "\\u003c")
     options.review.write_text(template.replace("__QUESTIONS__", data), encoding="utf-8")
 print(f"Passed source checks for {len(questions)} buyer questions. AI citations require independent observation.")
-print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, five downloads, {len(references)} references, "
+print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, five downloads, 12 pilot kits, {len(references)} references, "
       f"{len(images)} share images, {len(agents)} crawler policies, "
       f"{len(reading_list)} reading list URLs, booking paths, internal fragments, schema, guide sources, exclusions and redirects.")

@@ -87,6 +87,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
             <a href="/compare">Compare options</a>
             <a href="/products">Compare products</a>
             <a href="/tools">Calculators and worksheets</a>
+            <a href="/pilots">Industry pilot kits</a>
             <a href="/research/freight-operations">Freight research</a>
             <a href="/trust">Buyer trust center</a>
             <details className="industry-links">

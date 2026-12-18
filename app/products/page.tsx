@@ -22,7 +22,7 @@ export default function Products() {
       <header className="wrap directory-intro">
         <p className="eyebrow">Endurance AI Labs · Product guide</p>
         <h1>Which Endurance product fits your team?</h1>
-        <p className="lead">Choose Brain for answers from company records and Brain OS for work across your systems. Financial Ops brings Brain OS into finance. Margins handles freight broker commissions.</p>
+        <p className="lead">Choose Brain OS for workflows across systems. Financial Ops uses Brain OS with your existing ledger. For sourced answers from company records, choose Brain. Margins handles freight broker commissions.</p>
         <nav className={ui.links} aria-label="On this page">
           <a href="#pricing">Pricing</a>{choices.map(c => <a key={c.name} href={"#" + (c.path.slice(1) || "brain-os")}>{c.name}</a>)}
         </nav>

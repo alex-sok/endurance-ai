@@ -28,7 +28,7 @@ export default function FreightResearch() {
         <header className="wrap directory-intro">
           <nav className="eyebrow" aria-label="Breadcrumb"><GuideLink href="/case-studies">Case studies</GuideLink> / <span aria-current="page">Freight research</span></nav>
           <h1>{title}</h1>
-          <p className="lead">The dispatch log shows {fmt(creations[1])} new orders among {fmt(creations[2])} recorded changes. A separate payroll review found {display(frequency)} duplicate loads per 10,000 priced. Each study covers one freight operation.</p>
+          <p className="lead">The dispatch log shows {fmt(creations[1])} new orders among {fmt(creations[2])} recorded changes. In a separate payroll study, the duplicate rate was {display(frequency)} per {fmt(frequency[3])} priced loads. The sample contained {fmt(frequency[2])} priced loads at one brokerage.</p>
           <ArticleByline path={path}/>
           <nav className={ui.links} aria-label="Study sections">
             <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
@@ -42,7 +42,7 @@ export default function FreightResearch() {
           </div>
           <div className="ledger-text">
             {item.anchor === "dispatch" ? <p>In this dispatch study, <strong>{display(voids)}</strong> of the {fmt(voids[2])} new orders were later voided through Brain OS. Order creation accounted for {display(creations)} of all {fmt(creations[2])} recorded changes.</p>
-              : <p>Estimated exposure per duplicate load was <strong>{"$" + result(exposure)}</strong>. Margins flagged roughly {"$" + fmt(exposure[1])} in potential double payments across {fmt(exposure[2])} duplicate loads.</p>}
+              : <p>Estimated exposure per duplicate load was <strong>{"$" + result(exposure)}</strong>. Across 20 closed weekly runs, Margins flagged roughly {"$" + fmt(exposure[1])} in potential double payments for {fmt(exposure[2])} duplicate loads.</p>}
             <p>{item.method}</p>
             <dl className={ui.stats}>{item.measures.map(metric =>
               <div key={metric[0]}>

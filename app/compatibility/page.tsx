@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { TOOLS } from "@/app/brain-os/technical/content";
 import { integrations } from "@/app/buyer-resources/integrations";
@@ -55,6 +56,7 @@ export default function Compatibility() {
         <h1>{title}</h1>
         <p className="lead">Check which systems Brain OS used at one freight brokerage, what each connection could do and which other workflows you can evaluate with a read-only pilot.</p>
         <p className="lead">Every deployment needs its own access review. <a className="inline" href="#requirements">What should a written scope include?</a></p>
+        <GuideLink className="inline" href="/pilots">Download a read-only pilot exercise</GuideLink>
       </header>
       <Finder groups={groups}/>
       <section className="wrap chapter ledger" id="requirements">

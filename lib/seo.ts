@@ -4,6 +4,8 @@ import { financePages } from "./finance-guides.ts";
 import { toolPages } from "./operations-tools.ts";
 import { industryPages } from "./industry-pages.ts";
 import { walkthroughPages } from "./walkthroughs.ts";
+import { releaseDates } from "./release-history.ts";
+import { pilotPages } from "./pilots.ts";
 
 export const SITE_URL = "https://endurancelabs.ai";
 export const SITE_NAME = "Endurance AI Labs";
@@ -161,6 +163,11 @@ export const publicPages = {
   },
   ...toolPages,
   ...walkthroughPages,
+  "/pilots": {
+    title: "12 industry pilot kits | Brain OS",
+    description: "Try a read-only workflow with fictional records, a separate answer key and an implementation checklist. Download a free pilot kit for your industry.",
+  },
+  ...pilotPages,
 } satisfies Record<string, Page>;
 
 export function shareImage(path: keyof typeof publicPages) {
@@ -173,11 +180,13 @@ export function pageMetadata(path: keyof typeof publicPages): Metadata {
   const image = shareImage(path);
   const url = SITE_URL + path;
   const images = [{ ...image, url: SITE_URL + image.url }];
+  const dates = type === "article" ? releaseDates(path) : undefined;
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type, siteName: SITE_NAME, locale: "en_US", images },
+    openGraph: { title, description, url, type, siteName: SITE_NAME, locale: "en_US", images,
+      ...(dates && { publishedTime: dates.published, modifiedTime: dates.modified }) },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }

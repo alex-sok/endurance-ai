@@ -4,6 +4,7 @@ import { Frame } from "@/app/experience/frame";
 import { referenceFor } from "@/app/evidence/references";
 import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
 import { GuideLink } from "@/app/guides/guide-link";
+import { WorkflowReading } from "@/app/industry-resources/reading";
 import { Context } from "@/app/evidence/context";
 import { PracticalCheck } from "@/app/evidence/practical-check";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
@@ -115,6 +116,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             <Context source={reference}/>
             {technical && <p className={styles.scope}>These capabilities describe one September 2026 deployment. Confirm access, permissions and availability for your own systems.</p>}
             <ul className={styles.links}>
+              <WorkflowReading path={path}/>
               {tool && <li><a href={toolPath(tool)}>{toolIndex[tool].title}<ArrowUpRight size={18}/></a></li>}
               <li><GuideLink href="/research/freight-operations">Freight research and calculations<ArrowUpRight size={18}/></GuideLink></li>
               {entry.sources.map(([text, href]) => <li key={href}><a href={href}>{text}<ArrowUpRight size={18} aria-hidden="true"/></a></li>)}

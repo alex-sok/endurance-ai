@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, FileText, Plus } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { GuideLink } from "@/app/guides/guide-link";
+import { FinanceReading } from "@/app/industry-resources/reading";
 import { Context } from "@/app/evidence/context";
 import { references } from "@/app/evidence/references";
 import { financeGuides, financeIndex, financePath } from "@/lib/finance-guides";
@@ -68,7 +69,7 @@ export default async function FinanceReview(props: Props) {
             <Context source={reference}/>
             <p>The reference describes a method. The examples here illustrate a proposed review. Confirm your own software edition and connection with Endurance.</p>
             <ul className={styles.links}>
-              {slug === "accounts-payable" && <li><GuideLink href="/tools/supplier-invoice">Calculate a receipt discrepancy<ArrowUpRight size={17}/></GuideLink></li>}
+              <FinanceReading guide={slug}/>
               <li><GuideLink href={financePath(check.next)}>{financeIndex[check.next].title}<ArrowUpRight size={17}/></GuideLink></li>
               <li><GuideLink href="/trust">Check permissions and approvals<ArrowUpRight size={17}/></GuideLink></li>
               <li><GuideLink href="/pricing">Review pricing and onboarding<ArrowUpRight size={17}/></GuideLink></li>

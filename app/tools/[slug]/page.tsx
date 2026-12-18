@@ -3,6 +3,10 @@ import { ArrowLeft, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { GuideLink } from "@/app/guides/guide-link";
+import { financeIndex, financePath } from "@/lib/finance-guides";
+import { pilotPath, pilotTitle } from "@/lib/pilots";
+import { industryFor, reading } from "@/lib/industry-reading";
+import { walkthroughPath, walkthroughs } from "@/lib/walkthroughs";
 import { Context } from "@/app/evidence/context";
 import { references } from "@/app/evidence/references";
 import { toolNames, toolIndex, toolPath } from "@/lib/operations-tools";
@@ -26,6 +30,7 @@ export async function generateMetadata(props: Props) {
 
 export default async function ToolPage(props: Props) {
   const tool = await find(props);
+  const { finance, walkthrough } = reading[industryFor(tool)];
   const meta = toolIndex[tool];
   const path = toolPath(tool), sheet = worksheets[tool], ref = references[meta.source];
   return <Frame current="/tools">
@@ -57,6 +62,9 @@ export default async function ToolPage(props: Props) {
             <Context source={ref}/>
             <nav className={ui.links} aria-label="Related guidance">
               <GuideLink href={meta.guide}>{meta.label}</GuideLink>
+              <GuideLink href={pilotPath(industryFor(tool))}>{pilotTitle(industryFor(tool))}</GuideLink>
+              {walkthrough && <GuideLink href={walkthroughPath(walkthrough)}>Walkthrough · {walkthroughs[walkthrough].title}</GuideLink>}
+              <GuideLink href={financePath(finance)}>{financeIndex[finance].label} guide</GuideLink>
               <GuideLink href="/trust">Review access and approvals</GuideLink>
             </nav>
           </div>

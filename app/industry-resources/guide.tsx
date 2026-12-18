@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, FileText, Plug, Plus } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "./industry-main";
+import { WorkflowReading } from "./reading";
 import { referenceFor } from "@/app/evidence/references";
 import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
 import { Context } from "@/app/evidence/context";
@@ -186,6 +187,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
                 <a href={topicPath(sector, "integrations", topic) + "#permissions"}>Check pilot permissions<ArrowUpRight size={18}/></a>
               </li>}
               {tool && <li><a href={toolPath(tool)}>{toolIndex[tool].title}<ArrowUpRight size={18}/></a></li>}
+              {workflow && <WorkflowReading path={path}/>}
               {sections.filter(other => other !== section).map(other =>
                 <li key={other}><a href={topicPath(sector, other, topic)}>{headline(other, topic)}<ArrowUpRight size={18}/></a></li>)}
               {sources.map(([label, href]) => <li key={href}><a href={href}>{label}<ArrowUpRight size={18}/></a></li>)}
