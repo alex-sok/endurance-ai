@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { coreValues } from "@/lib/core-values";
 import { Frame } from "@/app/experience/frame";
 import { ArrowUpRight } from 'lucide-react';
 import { callUrl } from "../landing/site-chrome";
@@ -10,10 +11,9 @@ export const metadata = pageMetadata("/values");
 
 const VALUES = [
   {
-    id: 'always-learning',
+    ...coreValues[0],
     n: '01',
-    name: 'Always learning.',
-    creed: 'Humility and curiosity, every day.',
+    creed: 'Start with curiosity.',
     body: [
       'A freight desk, a law firm, and a kitchen each have rules that are easy to miss from the outside. We begin by listening to the people who work there. Their explanations, and especially their corrections, tell us what the software needs to do.',
       'We want to leave each conversation understanding something we did not understand before. The systems we build should make that learning useful: a documented rule or a corrected answer can help the next person who encounters the same problem.',
@@ -25,10 +25,9 @@ const VALUES = [
     ],
   },
   {
-    id: 'be-of-service',
+    ...coreValues[1],
     n: '02',
-    name: 'Be of service.',
-    creed: 'Jump in. Make it happen.',
+    creed: 'Help each other.',
     body: [
       'Service begins with noticing what someone needs and taking responsibility for helping. Within the team, that means direct access to one another and a clear owner for the work.',
       'For a customer, it means knowing who is working on the problem, what happens next, and when they will hear from us. We aim to make those things clear, even while the answer is still taking shape.',
@@ -40,10 +39,9 @@ const VALUES = [
     ],
   },
   {
-    id: 'finish-the-job',
+    ...coreValues[2],
     n: '03',
-    name: 'Finish the job.',
-    creed: 'Shipped isn’t finished. Used is.',
+    creed: 'Keep your word.',
     body: [
       'A demo shows what is possible. Daily use reveals what still needs work: messy data, an exception nobody mentioned, a report that almost fits. We keep working toward a system the operator can run their morning on without us in the room.',
       'That means reconciling the numbers, handling the exceptions, and finding the cause of a recurring problem. Our name recalls the Endurance expedition and the effort to bring its crew home. It is a reminder to keep responsibility for the people who depend on the work.',
@@ -61,7 +59,7 @@ export default function ValuesPage() {
     <main id="main" className="about-page values-page">
       <section className="about-hero values-hero wrap" aria-labelledby="values-title">
         <div className="about-hero-copy">
-          <p className="eyebrow">OUR VALUES</p>
+          <p className="eyebrow">OUR CORE VALUES</p>
           <h1 id="values-title"><span>Three values,</span> <span>said plainly.</span></h1>
           <p className="about-intro">These values guide how we learn a business, work with its people, and see a project through to daily use.</p>
         </div>
@@ -78,7 +76,8 @@ export default function ValuesPage() {
               <p className="about-heading-note">{v.creed}</p>
             </div>
             <div className="about-section-body">
-              {v.body.map((b, i) => <p key={b.slice(0, 24)} className={i === 0 ? 'about-body-intro' : undefined}>{b}</p>)}
+              <p className="about-body-intro">{v.meaning}</p>
+              {v.body.map(b => <p key={b.slice(0, 24)}>{b}</p>)}
               <div className="about-origin values-practice">
                 <h3>In practice</h3>
                 <ul className="about-segments">{v.practice.map(x => <li key={x.slice(0, 24)}>{x}</li>)}</ul>

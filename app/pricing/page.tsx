@@ -4,7 +4,6 @@ import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
-import { BRAIN_BANDS } from "@/components/landing/brain-pricing-content";
 import { BANDS } from "@/components/margins/pricing-content";
 import styles from "./comparison.module.css";
 
@@ -15,7 +14,7 @@ return <Frame current="/pricing">
     <StructuredData graph={[productPage("/pricing", "/")]} />
 <main id="main" className="plans">
 <div className="plan-intro wrap">
-<h1>Brain OS pricing</h1>
+<h1>brainOS pricing</h1>
 <p>Try a demo for free. For a quote, bring one workflow and the systems your team uses.</p>
 </div>
 <PriceGuide>
@@ -25,7 +24,7 @@ return <Frame current="/pricing">
       <h2>Explore</h2>
       <strong>Free</strong>
       <small>Interactive demo</small>
-      <p>See how Brain OS works before connecting your systems.</p>
+      <p>See how brainOS works before connecting your systems.</p>
       <a className="btn ghost" href="/demos">
         Explore a workspace
       </a>
@@ -75,14 +74,11 @@ return <Frame current="/pricing">
     </div>
     <section className="story-pair product-rates" aria-label="Product pricing">
       <article>
-        <p className="story-eyebrow">Knowledge base</p>
-        <h2>Brain</h2>
-        <p>
-          <strong>{BRAIN_BANDS[0].monthly} a month</strong> for {BRAIN_BANDS[0].range.toLowerCase()}{" "}
-          people. Your headcount at signature sets the price for twelve months. The annual subscription is {BRAIN_BANDS[0].annual}. Compiling your company’s knowledge is included.
-        </p>
-        <a className="btn ghost" href="/brain/pricing">
-          View Brain plans
+        <p className="story-eyebrow">Company knowledge</p>
+        <h2>brainOS</h2>
+        <p>Find answers in your company’s documents and messages. Check the source before using an answer to draft an order.</p>
+        <a className="btn ghost" href="/brain-os#answers">
+          Try a contract question
         </a>
       </article>
       <article>
@@ -102,10 +98,10 @@ return <Frame current="/pricing">
   <p className="eyebrow">Compare products</p>
   <h2 id="compare-title">Which Endurance product do I need?</h2>
   <ComparisonTable/>
-  <h3>Does the Brain plan include TMS order writes?</h3>
-  <p>No. Brain answers questions with sources. Endurance quotes Brain OS workflows and the connection to your transportation management system separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
-  <p><GuideLink href="/products">Compare all four products and implementation steps</GuideLink></p>
-  <p><GuideLink href="/compare">Compare Brain OS and Margins with your current process</GuideLink></p>
+  <h3>Can brainOS update orders in my TMS?</h3>
+  <p>brainOS answers questions with sources. To update an order, you also need a workflow and a connection to your transportation management system (TMS). We quote these separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
+  <p><GuideLink href="/products">Compare products and implementation steps</GuideLink></p>
+  <p><GuideLink href="/compare">Compare brainOS and Margins with your current process</GuideLink></p>
   <p><GuideLink href="/trust">Check permissions, rollout steps and pilot terms</GuideLink></p>
 </section>
 </main>

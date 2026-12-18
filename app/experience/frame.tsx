@@ -2,7 +2,7 @@
  * document so native dialogs and ES modules bind to that page's controls. */
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
 import { GuideLink } from "@/app/guides/guide-link";
-import { sectors, hubPath } from "@/lib/industry-pages";
+import { featuredIndustries } from "@/lib/industry-pages";
 import { asset } from "@/lib/asset";
 import type { ReactNode } from "react";
 import Script from "next/script";
@@ -11,15 +11,19 @@ import { ContactDialog } from "./contact-form";
 import { AnalyticsChoice } from "./analytics-choice";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 
-const primary = [
-  ["Use cases", "/use-cases"], ["Case studies", "/case-studies"],
-  ["Technical", "/brain-os/technical"], ["Pricing", "/pricing"], ["About", "/about"],
-  ["Demos", "/demos"]
+const products = [
+  ["brainOS", "/brain-os"], ["Financial Ops", "/financial-ops"], ["Margins", "/margins"],
+  ["App Store", "/#apps"],
 ];
-const product = [
-  ["Brain OS", "/#brain"], ["Industry console", "/brain-os"], ["Brain", "/brain"], ["Margins", "/margins"], ["Financial Ops", "/financial-ops"], ["App Store", "/#apps"], ["Security and trust", "/#trust"],
-  ["Impact calculator", "/brain-os/use-cases#calculator"], ["Our mission", "/#belief"]
+const primary = [["Use cases", "/use-cases"], ["Pricing", "/pricing"]];
+const resources = [
+  ["Demos", "/demos"], ["Case studies", "/case-studies"], ["Technical guide", "/brain-os/technical"],
+  ["Impact calculator", "/brain-os/use-cases#calculator"], ["Security and trust", "/trust"],
 ];
+const company = [
+  ["About us", "/about"], ["Our mission", "/#belief"], ["Core values", "/values"],
+];
+
 function Brand() {
   return <a className="wordmark" href="/" aria-label="Endurance AI Labs home">
     <img src={asset("/assets/endurance-logo-white.png")} width="1370" height="238" alt="Endurance" />
@@ -29,14 +33,28 @@ function Brand() {
 function NavLinks({ links, current }: { links: string[][]; current: string }) {
   return links.map(([label, href]) =>
     <a href={href} key={href} data-catalog={href === "/#apps" ? "" : undefined}
-       className={label === "Demos" ? "view-demos" : undefined}
        aria-current={href === current ? "page" : undefined}>{label}</a>);
+}
+
+function MainLinks({ current, mobile = false }: { current: string; mobile?: boolean }) {
+  function group(label: string, links: string[][]) {
+    return <details className={mobile ? "nav-group" : "nav-dropdown"} name={mobile ? "mobile-nav" : "desktop-nav"}>
+      <summary>{label} <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></summary>
+      <div className={mobile ? "nav-group-links" : "nav-panel"}><NavLinks links={links} current={current}/></div>
+    </details>;
+  }
+
+  return <>
+    {group("Products", products)}
+    <NavLinks links={primary} current={current}/>
+    {group("Resources", resources)}
+    {group("Company", company)}
+  </>;
 }
 
 const pageStyles: Record<string, string[]> = {
   "/": ["product-modules"],
   "/brain-os": ["industry-console", "product-story"],
-  "/brain": ["product-story"],
   "/margins": ["product-story"],
   "/pricing": ["product-story", "price-guide"],
   "/financial-ops": ["financial-ops"],
@@ -55,18 +73,14 @@ export function Frame({ current, children }: { current: string; children: ReactN
       <div className="mast-inner">
         <Brand />
         <nav className="wide-nav" aria-label="Main">
-          <details className="nav-dropdown">
-            <summary>Product <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></summary>
-            <div className="nav-panel"><NavLinks links={product} current={current}/></div>
-          </details>
-          <NavLinks links={primary} current={current}/>
+          <MainLinks current={current}/>
         </nav>
         <a className="btn nav-cta" href={bookingLink}>
           {current === "/" ? "Book a walkthrough" : "Book a demo"}
         </a>
         <details className="compact-nav nav-dropdown">
           <summary aria-label="Navigation menu"><span/><span/></summary>
-          <nav className="nav-panel" aria-label="Mobile"><NavLinks links={[...primary,...product]} current={current}/></nav>
+          <nav className="nav-panel" aria-label="Mobile"><MainLinks current={current} mobile/></nav>
         </details>
       </div>
     </header>
@@ -75,32 +89,31 @@ export function Frame({ current, children }: { current: string; children: ReactN
       <div className="wrap">
         <div className="foot-top">
           <div><Brand/><p>Research and engineering<br/>in San Francisco, California.</p><a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a></div>
-          <nav aria-label="Product"><h3>Brain OS</h3>
-            <a href="/#brain">How it works</a><a href="/brain-os">Brain OS console</a>
-            <a href="/brain">Brain</a><a href="/margins">Margins</a><a href="/financial-ops">Financial Ops</a><a href="/#apps" data-catalog="">App Store</a>
-            <a href="/demos">Demos</a><a href="/use-cases">Use cases</a><a href="/pricing">Pricing</a>
+          <nav aria-label="Products"><h3>Products</h3>
+            <NavLinks links={products} current={current}/>
+            <NavLinks links={primary} current={current}/>
+            <a href="/products">Compare products</a>
           </nav>
           <nav aria-label="Resources"><h3>Resources</h3>
-            <GuideLink href="/guides">Freight guides</GuideLink>
-            <a href="/workflows">Freight workflows</a><a href="/integrations">Integrations</a>
+            <NavLinks links={resources} current={current}/>
             <a href="/compatibility">Software compatibility</a>
-            <a href="/compare">Compare options</a>
-            <a href="/products">Compare products</a>
             <a href="/tools">Calculators and worksheets</a>
             <a href="/pilots">Industry pilot kits</a>
-            <a href="/research/freight-operations">Freight research</a>
-            <a href="/trust">Buyer trust center</a>
+            <details className="industry-links">
+              <summary>Freight resources</summary>
+              <GuideLink href="/guides">Freight guides</GuideLink>
+              <a href="/workflows">Freight workflows</a><a href="/integrations">Integrations</a>
+              <a href="/compare">Compare options</a>
+              <a href="/research/freight-operations">Freight research</a>
+              <a href="/brain-os/use-cases">Freight study</a>
+            </details>
             <details className="industry-links">
               <summary>Industry guides</summary>
-              <a href="/use-cases/freight-brokerage">Freight brokerage</a>
-              {sectors.map(sector => <a key={sector.slug} href={hubPath(sector)}>{sector.name}</a>)}
+              {featuredIndustries.map(({ slug, href, name }) => <a key={slug} href={href}>{name}</a>)}
             </details>
-            <a href="/case-studies">Case studies</a><a href="/brain-os/use-cases">Freight study</a>
-            <a href="/brain-os/technical">Technical guide</a><a href="/brain-os/use-cases#calculator">Impact calculator</a>
-            <a href="/#trust">Security and trust</a><a href="/use-cases#golf-courses">Golf courses</a>
           </nav>
           <nav aria-label="Company"><h3>Company</h3>
-            <a href="/about">About us</a><a href="/values">Our values</a><a href="/#belief">Our mission</a>
+            <NavLinks links={company} current={current}/>
             <a href="https://www.linkedin.com/company/endurance-ai-labs" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href={bookingLink}>Book a meeting</a>
           </nav>
@@ -109,7 +122,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
       </div>
     </footer>
     <dialog id="catalog" aria-labelledby="catalog-title">
-      <div className="catalog-bar"><h2 id="catalog-title">Brain OS App Store</h2><button aria-label="Close App Store" className="close" data-dismiss=""><span data-icon="close"/></button></div>
+      <div className="catalog-bar"><h2 id="catalog-title">brainOS App Store</h2><button aria-label="Close App Store" className="close" data-dismiss=""><span data-icon="close"/></button></div>
       <div className="catalog-view"/>
     </dialog>
     <dialog id="modal" aria-labelledby="modal-title">

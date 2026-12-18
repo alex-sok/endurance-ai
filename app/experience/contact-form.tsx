@@ -7,12 +7,12 @@ import { discoveryOptions, rememberSearchEntry, searchEntry } from "@/lib/search
 import { watchDiscovery, trackDiscovery } from "./discovery";
 
 const modes = {
-  "brain-os-business": ["Brain OS", "Get early access", "Request access"],
-  "brain-os-enterprise": ["Brain OS · Enterprise", "Request pricing", "Request pricing"],
+  "brain-os-business": ["brainOS", "Get early access", "Request access"],
+  "brain-os-enterprise": ["brainOS · Enterprise", "Request pricing", "Request pricing"],
   "waitlist-page": ["Multiplayer Developer Tool", "Join the waitlist", "Join the waitlist"],
-  "app-store": ["Brain OS · App Store", "Try this workflow", "Request access"],
+  "app-store": ["brainOS · App Store", "Try this workflow", "Request access"],
   advisor: ["Meet Endurance", "Talk to the team", "Send request"],
-  meeting: ["Brain OS", "Book a live demo", "Choose a time"],
+  meeting: ["brainOS", "Book a live demo", "Choose a time"],
 } as const;
 // The booking page is server-rendered. Only enable submission once the
 // JSON handler can run, even on a slow connection.
@@ -21,11 +21,10 @@ const clientReady = () => true;
 const serverReady = () => false;
 
 const meetingTopics: Record<string, string> = {
-  "/brain-os/technical": "Brain OS integrations and access",
+  "/brain-os/technical": "brainOS integrations and access",
   "/brain-os/use-cases": "Freight dispatch",
-  "/pricing": "Brain OS pricing",
-  "/brain": "Brain knowledge base",
-  "/brain/pricing": "Brain knowledge base",
+  "/pricing": "brainOS pricing",
+  "/brain-os": "brainOS",
   "/margins": "Margins",
   "/margins/proof": "Margins",
   "/margins/pricing": "Margins",

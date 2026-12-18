@@ -31,8 +31,6 @@ https://endurancelabs.ai/guides/mcleod-order-entry
 https://endurancelabs.ai/guides/unbilled-loads
 https://endurancelabs.ai/guides/freight-commission-audit
 https://endurancelabs.ai/case-studies
-https://endurancelabs.ai/brain
-https://endurancelabs.ai/brain/pricing
 https://endurancelabs.ai/margins
 https://endurancelabs.ai/margins/pricing
 https://endurancelabs.ai/financial-ops

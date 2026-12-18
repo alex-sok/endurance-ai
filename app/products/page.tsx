@@ -22,9 +22,9 @@ export default function Products() {
       <header className="wrap directory-intro">
         <p className="eyebrow">Endurance AI Labs · Products</p>
         <h1>Which Endurance product fits your team?</h1>
-        <p className="lead">Choose Brain OS for workflows across systems. Financial Ops uses Brain OS with your existing ledger. For sourced answers from company records, choose Brain. Margins handles freight broker commissions.</p>
+        <p className="lead">Use brainOS to find answers in company records and act on them across your systems. Financial Ops uses brainOS with your existing ledger. Margins handles freight broker commissions.</p>
         <nav className={ui.links} aria-label="On this page">
-          <a href="#pricing">Pricing</a>{choices.map(c => <a key={c.name} href={"#" + (c.path.slice(1) || "brain-os")}>{c.name}</a>)}
+          <a href="#pricing">Pricing</a>{choices.map(c => <a key={c.name} href={"#" + c.path.slice(1)}>{c.name}</a>)}
         </nav>
       </header>
       <section className={`wrap ${styles.compare} ${styles.summary}`} id="pricing">
@@ -32,10 +32,10 @@ export default function Products() {
         <ComparisonTable/>
         <h3>Which product runs freight commission calculations for payroll?</h3>
         <p>Endurance’s freight brokerage pay-run product is <GuideLink className="inline" href="/margins">Margins</GuideLink>. It calculates weekly commissions. Your payroll team reviews exceptions and authorizes payment.</p>
-        <h3>Does a Brain subscription cover TMS writes?</h3>
-        <p>No. Brain answers questions with sources. Ask for a separate Brain OS quote for workflow apps, TMS access and implementation. <GuideLink href="/pricing">See pricing details</GuideLink>.</p>
+        <h3>Can brainOS update an order in our TMS?</h3>
+        <p>brainOS can prepare an order for review. The quote specifies the TMS connection, permitted changes and approval steps for your workflow. <GuideLink href="/pricing">See pricing details</GuideLink>.</p>
       </section>
-      {choices.map(item => <section key={item.name} id={item.path.slice(1) || "brain-os"} className="wrap chapter ledger">
+      {choices.map(item => <section key={item.name} id={item.path.slice(1)} className="wrap chapter ledger">
         <div><p className="eyebrow">{item.buyer}</p><h2>{item.name}</h2>
           <GuideLink className={ui.source} href={item.path}>Explore {item.name} ↗</GuideLink>
         </div>

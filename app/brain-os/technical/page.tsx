@@ -13,7 +13,7 @@ import { Architecture, DeployDiagram, PageAnatomy, TierMatrix, WritePath } from 
 import { BRAIN, CLOSE, DESKS, GUARD, HERO, JOBS, NOT, RUNS, SHAPE, TOOLS, TRAVELS } from './content';
 
 export const metadata = pageMetadata("/brain-os/technical");
-const headline = "Brain OS architecture";
+const headline = "brainOS architecture";
 
 const jobIcons = { eye: Eye, clock: Clock, file: FileText, inbox: Inbox, receipt: Receipt, chart: ChartColumn } as const;
 
@@ -75,7 +75,7 @@ export default function TechnicalPage() {
             </div>
             <figure className="bp-chart is-wide bp-split-gap">
               <figcaption className="bp-chart-head"><div><p className="bp-chart-title">{BRAIN.cadence.title}</p><p className="bp-chart-note">{BRAIN.cadence.note}</p></div></figcaption>
-              <CadenceChart rows={BRAIN.cadence.rows} label="One week of writers to the brain: mail every two minutes, ids hourly, rollups daily and weekly, and rules taught in chat as they happen" />
+              <CadenceChart rows={BRAIN.cadence.rows} label="One week of writers to the knowledge base: mail every two minutes, ids hourly, rollups daily and weekly, and rules taught in chat as they happen" />
               <p className="bp-source">{BRAIN.cadence.source}</p>
             </figure>
           </div>
@@ -86,11 +86,11 @@ export default function TechnicalPage() {
             <Heading kicker={TOOLS.kicker} title={TOOLS.title} lede={TOOLS.lede} id="tools-title" />
             {TOOLS.body.map(p => <p className="bp-prose" key={p}>{p}</p>)}
             <figure className="bp-chart is-wide bp-split-gap">
-              <figcaption className="bp-chart-head"><div><p className="bp-chart-title">Every system Brain OS touches, and which way the data moves</p><p className="bp-chart-note">Tools read live records and preview changes before a confirmation call. Email uses a draft-first instruction; its limits are described below.</p></div></figcaption>
-              <IntegrationMap spokes={TOOLS.spokes} label="Brain OS at the centre with nine systems on spokes: the TMS, Teams, mail and Twilio read and write; Truckstop writes; Highway, the federal carrier register and OpenStreetMap read; Entra signs in" />
+              <figcaption className="bp-chart-head"><div><p className="bp-chart-title">Every system brainOS touches, and which way the data moves</p><p className="bp-chart-note">Tools read live records and preview changes before a confirmation call. Email uses a draft-first instruction; its limits are described below.</p></div></figcaption>
+              <IntegrationMap spokes={TOOLS.spokes} label="brainOS at the centre with nine systems on spokes: the TMS, Teams, mail and Twilio read and write; Truckstop writes; Highway, the federal carrier register and OpenStreetMap read; Entra signs in" />
             </figure>
             <table className="bp-spec">
-              <thead><tr><th scope="col">System</th><th scope="col">What Brain OS does with it</th><th scope="col">Access</th></tr></thead>
+              <thead><tr><th scope="col">System</th><th scope="col">What brainOS does with it</th><th scope="col">Access</th></tr></thead>
               <tbody>
                 {TOOLS.integrations.map(i => (
                   <tr key={i.system}><th scope="row">{i.system}</th><td>{i.what}</td><td>{i.access}</td></tr>
@@ -101,7 +101,7 @@ export default function TechnicalPage() {
             <p><GuideLink className="inline" href="/integrations">Explore freight integrations and their access limits</GuideLink></p>
             <div className="bp-callout" id="teams-mcleod">
               <h3 className="small-label">How does Microsoft Teams connect to McLeod?</h3>
-              <p>In the September 2026 deployment, Teams carries the request and the reply. Brain OS checks the sender’s role, then its McLeod connector retrieves the live order. A change starts with a preview. The connector writes only after a separate confirmation request.</p>
+              <p>In the September 2026 deployment, Teams carries the request and the reply. brainOS checks the sender’s role, then its McLeod connector retrieves the live order. A change starts with a preview. The connector writes only after a separate confirmation request.</p>
               <GuideLink className="bp-quiet-link" href="/guides/mcleod-order-entry">Check a dispatcher’s access and approval steps</GuideLink>
             </div>
             <div id="product-review" className="bp-product-detail">
@@ -172,14 +172,14 @@ export default function TechnicalPage() {
           <div className="wrap">
             <Heading kicker={RUNS.kicker} title={RUNS.title} lede={RUNS.lede} id="runs-title" />
             <DeployDiagram columns={RUNS.deploy} />
-            <p className="bp-diagram-cap">Credentials are kept on the server, outside the knowledge base. Brain OS does not train models on customer data; provider handling and retention are part of the architecture review.</p>
+            <p className="bp-diagram-cap">Credentials are kept on the server, outside the knowledge base. brainOS does not train models on customer data; provider handling and retention are part of the architecture review.</p>
             <table className="bp-spec">
               <thead><tr><th scope="col">Part</th><th scope="col">What it is</th><th scope="col">Note</th></tr></thead>
               <tbody>
                 {RUNS.spec.map(s => <tr key={s.part}><th scope="row">{s.part}</th><td>{s.what}</td><td>{s.note}</td></tr>)}
               </tbody>
             </table>
-            <p><GuideLink className="bp-quiet-link" href="/compare/brain-os-vs-in-house">Compare building freight AI in-house with Brain OS</GuideLink></p>
+            <p><GuideLink className="bp-quiet-link" href="/compare/brain-os-vs-in-house">Compare building freight AI in-house with brainOS</GuideLink></p>
             <div className="bp-split is-gap">
               <div>
                 <p className="eyebrow">{RUNS.conversation.title.toUpperCase()}</p>

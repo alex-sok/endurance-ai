@@ -83,7 +83,7 @@ export const conversationFlows: Record<string, ChatNode> = {
     captureKey: "mission",
     nextNodeId: "mission-obstacle",
     promptChips: [
-      { id: "ms-1", label: "See if Brain fits our firm" },
+      { id: "ms-1", label: "See if brainOS fits our firm" },
       { id: "ms-2", label: "A vertical system for our operation" },
       { id: "ms-3", label: "Freight / logistics software" },
       { id: "ms-4", label: "Something custom we cannot buy" },
@@ -242,7 +242,7 @@ export const conversationFlows: Record<string, ChatNode> = {
     route: "what_we_do",
     title: "Capabilities",
     message:
-      "Three disciplines: research, engineering, and vertical software. Products include Endurance Brain (institutional memory that cites its sources) and Endurance Logistics (freight, tender to cash). We also build custom systems for construction, capital markets, legal, and commissions-heavy businesses.",
+      "Three disciplines: research, engineering, and vertical software. Products include brainOS (company knowledge and workflows connected to your existing systems) and Endurance Logistics (freight, tender to cash). We also build custom systems for construction, capital markets, legal, and commissions-heavy businesses.",
     promptChips: [
       { id: "cap-1", label: "How are you different?", nextNodeId: "difference" },
       { id: "cap-2", label: "How do you work?", nextNodeId: "how-we-work" },
@@ -297,7 +297,7 @@ export const conversationFlows: Record<string, ChatNode> = {
     route: "who_we_help",
     title: "Who We Help",
     message:
-      "We ship Brain, Logistics, and custom vertical systems. The industries we know from the floor: construction, freight, capital markets, legal, multi-unit operations, and commissions-heavy businesses.",
+      "We ship brainOS, Logistics, and custom vertical systems. The industries we know from the floor: construction, freight, capital markets, legal, multi-unit operations, and commissions-heavy businesses.",
     promptChips: [
       { id: "wwh-1", label: "Do you work with firms like mine?", nextNodeId: "client-segments" },
       { id: "wwh-2", label: "What are you not a fit for?", nextNodeId: "not-fit" },

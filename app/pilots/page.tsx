@@ -22,7 +22,7 @@ export default function Pilots() {
     }]}/>
     <main id="main" className={ui.page}>
       <header className="wrap directory-intro">
-        <p className="eyebrow">Brain OS · Read-only exercises</p>
+        <p className="eyebrow">brainOS · Read-only exercises</p>
         <h1>{title}</h1>
         <p className="lead">Test a workflow against four fictional records. Each kit includes a CSV, an answer key and six checks to run before you consider connecting real data.</p>
         <a className="inline" href="/compatibility">Check software compatibility</a>

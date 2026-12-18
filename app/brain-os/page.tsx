@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { CarFront, DraftingCompass, Flag } from "lucide-react";
 import { BrainOSConsole } from "@/components/landing/BrainOSConsole";
 import { ProductStory, StoryClose, StoryIntro } from "../experience/product-story";
+import { Knowledge } from "../experience/products";
 import { industries } from "@/app/landing/industries";
 
 const industryExamples = industries.filter(
@@ -19,11 +20,14 @@ export default function BrainOSPage() {
       <ProductStory
         product="industry"
         title={["Seven industries.", "One console."]}
-        description="Track a shipment, check a project budget, or review a client portfolio. All records are fictional."
+        description="Find an answer in your company records, check the source and use it to review a shipment or a project budget. All records are fictional."
         actions={
           <>
             <a className="btn" href="#workspace">
               Explore the console
+            </a>
+            <a className="story-link" href="#answers">
+              Try a contract question
             </a>
             <a className="story-link" href="#workflows">
               View workflows
@@ -64,13 +68,14 @@ export default function BrainOSPage() {
               );
             })}
           </div>
-          <nav className="actions" aria-label="Brain OS resources">
+          <nav className="actions" aria-label="brainOS resources">
             <GuideLink className="story-link" href="/use-cases#industries">All industries</GuideLink>
             <GuideLink className="story-link" href="/use-cases/freight-brokerage">AI for freight brokers</GuideLink>
             <a className="story-link" href="/brain-os/use-cases">Freight dispatch case study</a>
-            <a className="story-link" href="/brain-os/technical">Brain OS technical guide</a>
+            <a className="story-link" href="/brain-os/technical">brainOS technical guide</a>
           </nav>
         </section>
+        <Knowledge />
         <StoryClose title="Start with one workflow." />
       </ProductStory>
     </>

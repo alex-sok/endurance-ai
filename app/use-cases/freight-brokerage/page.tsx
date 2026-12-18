@@ -61,7 +61,7 @@ export default function FreightBrokeragePage() {
             </nav>
             <h1>AI for freight brokers</h1>
             <p className="lead">
-              Brain OS by <GuideLink className="inline" href="/about">Endurance AI Labs</GuideLink> connects your transportation management system (TMS) with dispatch messages
+              brainOS by <GuideLink className="inline" href="/about">Endurance AI Labs</GuideLink> connects your transportation management system (TMS) with dispatch messages
               and delivery paperwork. Draft orders, find unbilled loads and see which charges
               still need a receipt.
             </p>
@@ -80,7 +80,7 @@ export default function FreightBrokeragePage() {
           <div className="ledger-text">
             <h2 id="billing-title">What can we bill today?</h2>
             <p>
-              At one brokerage, Brain OS prepares a morning list of delivered loads that still
+              At one brokerage, brainOS prepares a morning list of delivered loads that still
               need billing, flags missing proof of delivery and identifies which carrier to contact.
             </p>
             <p>
@@ -106,7 +106,7 @@ export default function FreightBrokeragePage() {
               <h3>Draft an order from a load sheet</h3>
               <p>
                 In one brokerage’s Microsoft Teams workflow, a dispatcher shares a load sheet.
-                Brain OS checks the previous trip in McLeod and applies the customer’s rules.
+                brainOS checks the previous trip in McLeod and applies the customer’s rules.
                 The dispatcher reviews the draft in Teams before confirming the order.
               </p>
               <GuideLink className="inline" href="/guides/mcleod-order-entry">See order approval in McLeod</GuideLink>
@@ -134,7 +134,7 @@ export default function FreightBrokeragePage() {
             <h2 id="study-title">What one brokerage measured</h2>
             <p>
               From September 21 through 11:09 a.m. Eastern on September 25, 2026, five people
-              created 94 orders with Brain OS. The team later voided nine of those orders.
+              created 94 orders with brainOS. The team later voided nine of those orders.
             </p>
             <a className="inline" href="/brain-os/use-cases">Read the dispatch case study</a>
             <a className="inline" href="/brain-os/use-cases#calculator">Estimate time savings for your team</a>
@@ -152,13 +152,13 @@ export default function FreightBrokeragePage() {
           <div className="ledger-text">
             <article>
               <h3>What stops a draft from changing McLeod?</h3>
-              <p>The first request produces a preview. Brain OS is instructed to wait for the dispatcher’s approval. McLeod changes require a separate confirmation call. The tool checks for that call and cannot independently verify the human reply.</p>
+              <p>The first request produces a preview. brainOS is instructed to wait for the dispatcher’s approval. McLeod changes require a separate confirmation call. The tool checks for that call and cannot independently verify the human reply.</p>
               <a className="inline" href="/brain-os/technical#guard">Check permissions by role</a>
             </article>
             <article>
               <h3>Do we need to change our TMS?</h3>
               <p>
-                Brain OS connects to the system you already use. Start by checking which records
+                brainOS connects to the system you already use. Start by checking which records
                 your TMS makes available, who can read them and which changes need approval.
                 One way to test the fit is to compare a read-only billing list with the one your
                 team prepares by hand.
@@ -183,7 +183,7 @@ export default function FreightBrokeragePage() {
             <p className="lead">Bring your TMS name and the step that holds up billing.</p>
           </div>
           <div className="actions">
-            <a className="btn" href="/book">Book a Brain OS demo</a>
+            <a className="btn" href="/book">Book a brainOS demo</a>
             <a className="btn ghost" href="/pricing#compare">Compare products</a>
           </div>
         </section>

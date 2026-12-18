@@ -357,6 +357,6 @@ export const BOOK_SECTIONS: BookSection[] = [
       ["Quarterly investor letter", "Q2 2026", "Drafted from this book", "Jul 8"],
       ["Site visit report", "Jun 4", "Asset management", "Jun 6"],
     ],
-    note: "The book cites these; the answers in Ask Brain point back at them. One set of documents, no copies.",
+    note: "The book cites these; the answers in Ask brainOS point back at them. One set of documents, no copies.",
   },
 ];

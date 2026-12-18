@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Endurance Brain — Reel</title>
+<title>Endurance brainOS — Reel</title>
 
 
 
@@ -181,7 +181,7 @@
   <img class="wm" id="wm" src="/assets/endurance-logo-white.png" alt="Endurance AI Labs" />
 
   <div class="layer" id="intro">
-    <span class="eyebrow fade" id="iEye">Endurance Brain</span>
+    <span class="eyebrow fade" id="iEye">Endurance brainOS</span>
     <h1 class="l1 fade" id="iL1">Institutional memory,</h1>
     <h1 class="l2 fade" id="iL2"><span class="i">finally autonomous.</span></h1>
   </div>
@@ -212,7 +212,7 @@
   </div>
 
   <div class="layer" id="toc">
-    <span class="eyebrow fade" id="tocEye">What your brain does</span>
+    <span class="eyebrow fade" id="tocEye">What brainOS does</span>
     <div class="toc-list">
       <div class="toc-item fade" id="toc1"><span class="n">1</span><b>Ask</b><em>Any answer — instantly, cited</em></div>
       <div class="toc-item fade" id="toc2"><span class="n">2</span><b>Request</b><em>Direct it — it does the work</em></div>
@@ -233,11 +233,11 @@
       <div class="portalwrap fade" id="portalWrap">
         <div class="portal">
           <aside class="p-side">
-            <div class="p-brand"><div class="p-orb"></div>Endurance Brain</div>
+            <div class="p-brand"><div class="p-orb"></div>Endurance brainOS</div>
             <button class="p-new">+ New query</button>
             <nav class="p-nav">
               <a class="nav-item"><i>▦</i> Dashboard</a>
-              <a class="nav-item active"><i>✦</i> Ask Brain</a>
+              <a class="nav-item active"><i>✦</i> Ask brainOS</a>
               <a class="nav-item"><i>◇</i> <span id="navPrimary">Deals</span></a>
               <a class="nav-item"><i>▤</i> Documents</a>
               <a class="nav-item"><i>◷</i> Activity</a>
@@ -267,7 +267,7 @@
   <div class="layer" id="cta">
     <img class="logo fade" id="ctaLogo" src="/assets/endurance-logo-white.png" alt="Endurance AI Labs" />
     <h1 class="fade" id="ctaH">Institutional memory —<br><span class="i">finally autonomous.</span></h1>
-    <p class="url fade" id="ctaU"><span class="pip"></span>endurancelabs.ai/brain</p>
+    <p class="url fade" id="ctaU"><span class="pip"></span>endurancelabs.ai/brain-os</p>
   </div>
 </div>
 
@@ -333,7 +333,7 @@ var AUTO=[
  {trig:"On new lease",act:"Model updated · IC notified · memo refreshed",st:"done"},
  {trig:"Weekly",act:"Distributions reconciled — 2 variances flagged",st:"warn"},
  {trig:"Rate cap T-90d",act:"Extension quote drafted for your review",st:"done"},
- {trig:"Continuous",act:"Every email, doc &amp; meeting ingested into the brain",st:"run"}
+ {trig:"Continuous",act:"Emails, documents &amp; meetings added to the knowledge base",st:"run"}
 ];
 var HOOKQS=['"What were the JV terms?"','"Are we hitting our NOI?"','"Who are our LPs?"','"What’s our runway?"','"When does the contract renew?"','"Where’s the bottleneck?"'];
 var SRCS=['Email','Slack','Teams','Google Drive','SharePoint','Confluence','Notion','Jira','Zoom','GitHub','Salesforce','DocuSign','ERP','CRM'];
@@ -382,7 +382,7 @@ function tocScene(){
   K(function(){off($('toc'));});W(40);
 }
 function reqSegment(act){
-  K(function(){on($('seg'));resetSegInner();setSeg('⚡','Endurance Brain','REQUEST',act.nav);show($('segHead'));$('pUser').textContent=act.cmd;$('pTitle').innerHTML='<span class="pin">⚡</span> Working on it';$('pRows').innerHTML=act.steps.map(taskhtml).join('');show($('portalWrap'));aW();show($('pUser'));show($('pTitle'));});W(440);
+  K(function(){on($('seg'));resetSegInner();setSeg('⚡','Endurance brainOS','REQUEST',act.nav);show($('segHead'));$('pUser').textContent=act.cmd;$('pTitle').innerHTML='<span class="pin">⚡</span> Working on it';$('pRows').innerHTML=act.steps.map(taskhtml).join('');show($('portalWrap'));aW();show($('pUser'));show($('pTitle'));});W(440);
   for(var i=0;i<act.steps.length;i++){(function(i){K(function(){var t=child('pRows',i);if(t){t.classList.add('show');aT(900,0.12);}});W(150);})(i);}
   W(220);
   for(var j=0;j<act.steps.length;j++){(function(j){K(function(){var t=child('pRows',j);if(t){t.classList.add('done');aT(1300,0.14);}});W(240);})(j);}
@@ -391,7 +391,7 @@ function reqSegment(act){
   K(function(){off($('seg'));});W(40);
 }
 function autoSegment(){
-  K(function(){on($('seg'));resetSegInner();setSeg('∞','Endurance Brain','AUTOMATIONS · 24/7','Automations');show($('segHead'));$('pUser').textContent='Show me what you’re running automatically.';$('pTitle').innerHTML='<span class="pin">∞</span> Active automations · running 24/7';$('pRows').innerHTML=AUTO.map(autohtml).join('');show($('portalWrap'));aW();show($('pUser'));show($('pTitle'));});W(480);
+  K(function(){on($('seg'));resetSegInner();setSeg('∞','Endurance brainOS','AUTOMATIONS · 24/7','Automations');show($('segHead'));$('pUser').textContent='Show me what you’re running automatically.';$('pTitle').innerHTML='<span class="pin">∞</span> Active automations · running 24/7';$('pRows').innerHTML=AUTO.map(autohtml).join('');show($('portalWrap'));aW();show($('pUser'));show($('pTitle'));});W(480);
   for(var i=0;i<AUTO.length;i++){(function(i){K(function(){var r=child('pRows',i);if(r){r.classList.add('show');aT(820,0.12);}});W(220);})(i);}
   K(function(){$('pFoot').className='ans-foot fade show';$('pFoot').innerHTML='✓ runs 24/7 · 40+ workflows automated · ~30 hrs/week saved';aC([523,659,784,1047]);});W(1900);
   K(function(){out($('segHead'));out($('portalWrap'));});W(400);

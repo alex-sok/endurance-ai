@@ -7,10 +7,10 @@ const marginCost = BANDS[0].monthly + " a month for 25 to 40 weekly payees, plus
 export const comparisons: Record<ComparisonPath, Comparison> = {
   "/compare/brain-os-vs-workflow-automation": {
     kind: "comparison",
-    label: "Brain OS vs. workflow automation",
+    label: "brainOS vs. workflow automation",
     alternative: "Rules-based automation",
     headline: "When are fixed rules enough for freight billing?",
-    answer: "Use a rules-based workflow when the fields are reliable and the next action is predictable. Consider Brain OS when the person handling an exception needs to compare an invoice with changing customer instructions, emails and shipment records.",
+    answer: "Use a rules-based workflow when the fields are reliable and the next action is predictable. Consider brainOS when the person handling an exception needs to compare an invoice with changing customer instructions, emails and shipment records.",
     example: "Take ten delivered loads. Include one missing a signature, one with a receipt on a different shipment and one already billed in the ledger. Give each approach the same records. Count incorrect releases, missed invoices and minutes spent resolving each exception.",
     rows: [
       ["Trigger", "Run a saved query when a delivery status changes or on a schedule.", "Ask for the evidence behind a specific hold, or review a scheduled missing-paperwork digest."],
@@ -18,15 +18,15 @@ export const comparisons: Record<ComparisonPath, Comparison> = {
       ["Changes", "Update and retest the affected rule when customer terms change.", "Update the source instructions and retest the answer against known exceptions. Keep hard payment limits in code."],
       ["Cost", "Count software fees, execution volume and the time to maintain branches.", "Request a quote for usage, workflow apps, integrations and onboarding. Include staff review time."],
     ],
-    decision: ["Can the team keep its existing automation?", "Yes. A reliable delivered-load filter can still produce the queue. Trial Brain OS on the cases that need a person to find evidence across documents. Keep the existing process if it resolves those cases accurately at lower cost."],
+    decision: ["Can the team keep its existing automation?", "Yes. A reliable delivered-load filter can still produce the queue. Trial brainOS on the cases that need a person to find evidence across documents. Keep the existing process if it resolves those cases accurately at lower cost."],
     sources: [["Work a billing queue", "/guides/unbilled-loads"], ["See the scheduled jobs", "/brain-os/technical#jobs"], ["Review invoice differences", "/workflows/carrier-invoice-audit"]],
   },
   "/compare/brain-os-vs-in-house": {
     kind: "comparison",
-    label: "Brain OS vs. an internal build",
+    label: "brainOS vs. an internal build",
     alternative: "Build in-house",
     headline: "Should you build freight AI in-house?",
-    answer: "An internal build makes sense when the brokerage has engineers who can own the connector, access controls, testing and support for the life of the workflow. Evaluate Brain OS when you want an implementation partner and can define a first task with a clear approval step.",
+    answer: "An internal build makes sense when the brokerage has engineers who can own the connector, access controls, testing and support for the life of the workflow. Evaluate brainOS when you want an implementation partner and can define a first task with a clear approval step.",
     example: "Start with a dispatcher changing one pickup appointment. Ask both teams to show the current order, preview a changed time, reject an unauthorized request and recover from a failed save. Assign a person to investigate each failure.",
     rows: [
       ["Ownership", "Your team owns the code, release process, monitoring and incident response.", "Agree in writing on who owns the connector, support, changes and data exports."],
@@ -39,16 +39,16 @@ export const comparisons: Record<ComparisonPath, Comparison> = {
   },
   "/compare/brain-os-vs-ai-assistants": {
     kind: "comparison",
-    label: "Brain OS vs. general AI assistants",
+    label: "brainOS vs. general AI assistants",
     alternative: "General AI assistant",
     headline: "When does dispatch need more than a chat assistant?",
-    answer: "A general AI assistant may be enough to summarize a load sheet or draft a message from supplied facts. Compare Brain OS when the request depends on the latest shipment record, role-specific access and a reviewed change to a connected system.",
+    answer: "A general AI assistant may be enough to summarize a load sheet or draft a message from supplied facts. Compare brainOS when the request depends on the latest shipment record, role-specific access and a reviewed change to a connected system.",
     example: "Ask both tools to explain a late load using a morning email and a newer stop update. Then ask for a customer reply with carrier pay omitted. Score whether the answer identifies the newer source and keeps restricted information out of the draft.",
     rows: [
-      ["Sources", "Check which files, inboxes and live connectors your plan can access. Verify the time of the newest record.", "In the documented deployment, Brain OS checks McLeod for transactional data and uses company instructions for context."],
+      ["Sources", "Check which files, inboxes and live connectors your plan can access. Verify the time of the newest record.", "In the documented deployment, brainOS checks McLeod for transactional data and uses company instructions for context."],
       ["Setup", "Select approved sources, configure available connectors and test sharing settings.", "Map dispatch roles to tools, connect the TMS and test both direct and shared Teams conversations."],
       ["Actions", "Ask for a demonstration of preview, authorization and recovery in the configuration you would buy.", "The documented McLeod tool requires a confirmation call. Waiting for a human reply also depends on model instructions."],
-      ["Cost", "Check existing seats, usage limits, connector fees and any custom development.", "Scope a Brain OS quote for your workflows, usage, integrations and onboarding. Brain knowledge base pricing covers a different product."],
+      ["Cost", "Check existing seats, usage limits, connector fees and any custom development.", "Scope a brainOS quote for your workflows, usage, integrations and onboarding. Include the sources your team needs to search."],
     ],
     decision: ["What if the current assistant passes the test?", "Keep it for that job. A separate workflow is worth testing when the team still switches systems to verify a source, enforce a permission or complete an approved change. Repeat the test with a restricted user."],
     sources: [["Inspect the confirmation boundary", "/brain-os/technical#guard"], ["Follow a Teams request", "/integrations/microsoft-teams"], ["Compare Endurance subscriptions", "/pricing#compare"]],

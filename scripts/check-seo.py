@@ -32,7 +32,8 @@ class Document(HTMLParser):
         super().__init__()
         self.titles, self.h1, self.canonicals, self.schema = [], [], [], []
         self.links, self.ids, self.meta = set(), set(), {}
-        self.section_links = {"main": set(), "footer": set()}
+        self.section_links = {"main": set(), "footer": set(), "header": set()}
+        self.footer_guides = []
         self.demos, self.walkthroughs = set(), set()
         self.booking_links, self.form_methods, self.required = [], [], set()
         self.sections = []
@@ -63,6 +64,8 @@ class Document(HTMLParser):
             self.dates.append(attrs["datetime"])
         if tag == "a" and attrs.get("href"):
             self.links.add(attrs["href"])
+            if "footer" in self.sections and attrs["href"].startswith("/use-cases/"):
+                self.footer_guides.append(attrs["href"])
             if "main" in self.sections:
                 if attrs.get("data-app"):
                     self.demos.add(attrs["data-app"])
@@ -240,7 +243,7 @@ references = set(re.findall(r'url: "(https://[^"]+)"', reference_file.read_text(
 # A guide can directly answer a question whose original evidence lives on
 # a longer study. Preserve both sources and keep the original 480 targets.
 companion_answers = {
-    "/guides/unbilled-loads": ("Brain OS", "missing proof of delivery", "receipt"),
+    "/guides/unbilled-loads": ("brainOS", "missing proof of delivery", "receipt"),
     "/guides/mcleod-order-entry": ("dispatcher reviews the draft", "separate confirmation call", "TMS"),
     "/case-studies": ("Five people created 94 orders", "later voided nine", "13 void actions", "earlier orders"),
     "/brain-os/technical": ("The pause switch does not cover email", "cannot verify human approval",
@@ -249,8 +252,8 @@ companion_answers = {
     "/integrations": ("no QuickBooks connection", "September 22, 2026"),
     "/workflows/rate-confirmation": ("unsigned revision", "keep the current rate", "signed copy for that load"),
     "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
-    "/use-cases/freight-brokerage": ("Brain OS by Endurance AI Labs", "Margins is Endurance AI Labs’ separate product"),
-    "/compare": ("Brain answers questions with sources", "TMS writes require a separately scoped Brain OS workflow"),
+    "/use-cases/freight-brokerage": ("brainOS by Endurance AI Labs", "Margins is Endurance AI Labs’ separate product"),
+    "/compare": ("brainOS answers questions with sources", "TMS writes require a separately scoped workflow"),
     research: ("94 new orders", "nine later voids", "13 void actions"),
 }
 
@@ -272,7 +275,7 @@ def check_evidence(pages):
             assert "Prepared " not in copy[path], path
             dated += 1
     assert dated >= 208, ("Missing article dates", dated)
-    for path, n in {"/brain/pricing": 5, "/margins/pricing": 10, research: 10, "/trust": 6}.items():
+    for path, n in {"/margins/pricing": 10, research: 10, "/trust": 6}.items():
         doc = pages[path]
         assert len(doc.citation_controls) == len(set(doc.citation_controls)) == n, path
         for anchor in doc.citation_controls:
@@ -284,10 +287,10 @@ def check_evidence(pages):
     for path, facts in {
         "/margins/pricing": ("$1,950 per month ($23,400 per year)", "41 to 70 payees", "monthly price is $2,750",
                              "less than $12,000", "first twelve months", "whether the credits can be combined", "written quote"),
-        "/brain/pricing": ("up to 25 people", "$1,250", "26 to 45 people", "A 26-person team", "until renewal"),
+        "/pricing": ("Custom quote", "usage and integrations", "Onboarding is quoted separately"),
         "/integrations/highway": ("read-only access", "cannot edit"),
         "/integrations/truckstop": ("individual broker’s login", "reference brokerage"),
-        "/products": ("Financial Ops uses Brain OS", "Margins handles freight broker commissions"),
+        "/products": ("Financial Ops uses brainOS", "Margins handles freight broker commissions"),
         research: ("20 closed weekly runs", "8.23 per 10,000 priced loads", "24,299 priced loads", "potential double payments"),
     }.items():
         for fact in facts:
@@ -344,7 +347,7 @@ def check_evidence(pages):
             assert fact in copy[path], (path, "companion answer", fact)
     assert "stops every write" not in copy["/brain-os/technical"].casefold()
     for path in ("/pricing", "/products"):
-        assert "at signature sets the" in copy[path] and "twelve months" in copy[path]
+        assert "Based on usage and integrations" in copy[path] and "Workflow apps and onboarding are separate" in copy[path]
         assert "each credit in the written quote" in copy[path]
     for path, targets in next_steps.items():
         missing = targets - pages[path].section_links["main"]
@@ -355,7 +358,7 @@ def check_evidence(pages):
         key = " ".join(heading.casefold().split())
         assert key and key not in headings, (path, "empty or repeated main heading", headings.get(key))
         headings[key] = path
-    assert "Explore all industries" in copy["/"] and "Brain OS by Endurance AI Labs" in copy["/"]
+    assert "Explore all industries" in copy["/"] and "brainOS by Endurance AI Labs" in copy["/"]
     assert {"dispatch", "payroll", "cite"} <= pages[research].ids
     for guide, values in {
         "unbilled-loads": ("Excel preview", "G12", "$2,600", "Review full draft"),
@@ -389,21 +392,38 @@ def check_evidence(pages):
         for fact in (*facts, "Fictional example", "Separate scenario", "Review owner", "read-only"):
             assert fact in copy[target], (target, fact)
     product_list, = (o for o in pages["/products"].schema if o["@type"] == "CollectionPage")
-    expected_urls = {origin + url for url in ("/brain", "/", "/margins", "/financial-ops")}
+    expected_urls = {origin + url for url in ("/brain-os", "/margins", "/financial-ops")}
     assert {o["url"] for o in product_list["mainEntity"]["itemListElement"]} == expected_urls
+    assert len(product_list["mainEntity"]["itemListElement"]) == len(expected_urls)
+    assert {"workspace", "answers", "knowledge", "workflows"} <= pages["/brain-os"].ids
+    assert "Service agreement.pdf" in copy["/brain-os"]
+    for path in ("/", "/brain-os", "/about", "/pricing", "/products", "/demos"):
+        assert not re.search(r"\bBrain\b", copy[path], re.I), (path, "legacy Brain branding")
+    for path in ("/about", "/values"):
+        for value in ("Be less dumb", "Be of service", "Get the job done", "first principles", "heart of a servant", "never give up"):
+            assert value in copy[path], (path, value)
     for target in ("/products", "/pricing"):
-        for fact in ("Financial Ops", "Brain OS", "Margins", "$1,250", "$1,950", "TMS", "quote"):
+        assert "$1,250" not in copy[target]
+        for fact in ("Financial Ops", "brainOS", "Margins", "$1,950", "TMS", "quote"):
             assert fact in copy[target], (target, fact)
     for fact in ("third live run", "$9,500", "$12,000", "written quote", "whether the credits can be combined"):
         assert fact in copy["/products"], fact
     directory = pages["/use-cases"]
-    hubs = {*sector_paths, "/use-cases/freight-brokerage"}
-    assert hubs <= directory.section_links["main"], "Missing industry guide"
-    assert {"industries", "logistics", *(hub.split("/")[-1] for hub in sector_paths)} <= directory.ids, "Industry bookmarks"
+    featured = ("freight-brokerage", "manufacturing", "construction", "energy",
+                "architecture-firms", "real-estate", "golf-courses", "auto-dealerships")
+    hubs = ["/use-cases/" + slug for slug in featured]
+    for path, doc in pages.items():
+        if path != "/logistics/new/":
+            assert doc.footer_guides == hubs, (path, "Industry guides footer", doc.footer_guides)
+    assert directory.section_links["main"] & {*sector_paths, "/use-cases/freight-brokerage"} == set(hubs), "Featured industry guides"
+    assert {"industries", "logistics", *featured[1:]} <= directory.ids, "Industry bookmarks"
+    assert f"Explore {len(hubs)} industries" in copy["/use-cases"], "Industry count"
     assert len(directory.demos) == len(hubs) <= len(directory.walkthroughs), "Industry demo and booking links"
     collection, = (item for item in directory.schema if item["@type"] == "CollectionPage")
     items = collection["mainEntity"]["itemListElement"]
-    assert len(items) == len(hubs) and {item["url"] for item in items} == {origin + hub for hub in hubs}, "Industry list"
+    assert [(item["position"], item["url"]) for item in items] == [
+        (position, origin + hub) for position, hub in enumerate(hubs, 1)
+    ], "Industry list"
     for hub, paths in sector_paths.items():
         collection, = (item for item in pages[hub].schema if item["@type"] == "CollectionPage")
         items = collection["mainEntity"]["itemListElement"]
@@ -415,7 +435,7 @@ def check_evidence(pages):
             related = {f"{hub}/{section}/{topic}" for section in industry_sections} - {path}
             assert related | {hub, "/pricing", "/book"} <= doc.section_links["main"], (path, "related links")
             assert "Workflow apps and onboarding are separate" in copy[path], (path, "quote scope")
-            assert "By Endurance AI Labs" in copy[path] and "Brain OS" in copy[path], (path, "attribution")
+            assert "By Endurance AI Labs" in copy[path] and "brainOS" in copy[path], (path, "attribution")
             assert "fictional" in copy[path].lower(), (path, "label the example")
             assert any("dateCreated" in a or "datePublished" in a for a in doc.schema if a["@type"] == "Article"), path
             if group == "workflows":
@@ -429,7 +449,7 @@ def check_evidence(pages):
                 assert f"{hub}/workflows/{topic}#scenario" in doc.section_links["main"], path
                 assert "Setup plus 12 months of fees and staff time" in copy[path], path
                 assert "Fictional cost example" in copy[path] and "Staff time and cost" in copy[path] and "costs" in doc.ids, path
-                assert "payback" in doc.ids and "Consider a Brain OS pilot when" in copy[path], path
+                assert "payback" in doc.ids and "Consider a brainOS pilot when" in copy[path], path
                 for term in ("Break-even fee", "Setup payback", "First-year ROI", "Staff cost range", "conservative", "optimistic"):
                     assert term in copy[path], (path, term)
     assert "Workflow apps and onboarding are separate" in copy["/pricing"]
@@ -459,13 +479,9 @@ def check_evidence(pages):
         return tuple(int(amount.replace(",", "")) for amount in match.groups())
 
 
-    for path, band, expected in [
-        ("/brain/pricing", "Up to 25", 1250),
-        ("/margins/pricing", "25 to 40", 1950),
-    ]:
-        monthly, annual = claim_amounts(path, band + r" \$([\d,]+) \$([\d,]+)")
-        assert monthly == expected and monthly * 12 == annual, (path, monthly, annual)
-        assert f"${monthly:,} a month {band}" in copy["/pricing"]
+    monthly, annual = claim_amounts("/margins/pricing", r"25 to 40 \$([\d,]+) \$([\d,]+)")
+    assert monthly == 1950 and monthly * 12 == annual, (monthly, annual)
+    assert f"${monthly:,} a month 25 to 40" in copy["/pricing"]
     for path in ("/compare/margins-vs-spreadsheets", "/compare/margins-vs-tms"):
         terms = claim_amounts(path, r"\$([\d,]+) a month for 25 to 40 weekly payees, plus \$([\d,]+) implementation")
         assert terms == (1950, 9500), (path, terms)
@@ -523,6 +539,10 @@ if options.questions:
     # The original freight-only bank is still usable. Run every evidence check
     # even when building a tracker for that subset.
     assert len(prompts) in (40, len(questions))
+    # The original question bank points to the retired standalone pricing page.
+    for row in prompts:
+        if row["id"] == "32" and row["path"] == "/brain/pricing":
+            row["path"] = "/pricing"
     assert [(r["id"], r["path"]) for r in prompts] == [(r["id"], r["path"]) for r in questions[:len(prompts)]]
     assert len({row["question"] for row in prompts}) == len(prompts)
     for row, prompt in zip(questions, prompts):
@@ -535,7 +555,7 @@ if options.built_only:
     # The same HTML that ships to staging, without a server or a network call.
     build = Path(__file__).resolve().parents[1] / ".next/server/app"
     read_dates(ElementTree.parse(build / "sitemap.xml.body").getroot())
-    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys() | additions | companion_answers.keys() | next_steps.keys()
+    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing", "/values"} | sector_paths.keys() | additions | companion_answers.keys() | next_steps.keys()
     documents = {}
     required.update(release_days.keys() - {"/book"})
     for path in required:
@@ -546,12 +566,16 @@ if options.built_only:
     print(f"Verified {len(questions)} answer sources and cross-page claims in the static build.")
     raise SystemExit(0)
 
+consolidated = {"/brain": "/brain-os", "/brain/pricing": "/pricing"}
 rules, urls = read_sitemap(options.base, options.preview)
 if options.compare_live:
     _, live_urls = read_sitemap(origin)
     missing = set(live_urls) - set(urls)
-    assert not missing, ("Live URLs missing from the release sitemap", sorted(missing))
-    print(f"Retained all {len(live_urls)} live URLs and found {len(urls) - len(live_urls)} additions.")
+    assert missing <= {origin + old for old in consolidated}, ("Live URLs missing from the release sitemap", sorted(missing))
+    for old, new in consolidated.items():
+        if origin + old in missing:
+            assert urljoin(options.base, fetch(old, 308)[0]["Location"]) == urljoin(options.base, new)
+    print(f"Retained {len(live_urls) - len(missing)} live URLs, redirected {len(missing)} and added {len(set(urls) - set(live_urls))}.")
 if options.sitemap_only:
     print(f"Passed sitemap delivery and crawl rules for {len(urls)} URLs at {options.base}.")
     raise SystemExit(0)
@@ -566,7 +590,8 @@ paths = {urlsplit(url).path for url in urls}
 guides = {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/guides/freight-commission-audit"}
 assert guides | {"/guides"} <= paths
 brain_os = {"/brain-os", "/brain-os/technical", "/brain-os/use-cases"}
-assert brain_os | {"/", "/about", "/values", "/brain", "/brain/pricing", "/margins",
+assert not paths.intersection(consolidated)
+assert brain_os | {"/", "/about", "/values", "/margins",
                    "/margins/pricing", "/margins/proof", "/logistics/new/",
                    "/use-cases/freight-brokerage", "/demos", "/pricing", "/book"} <= paths
 assert not paths.intersection({"/logistics", "/investments", "/system", "/admin", "/mission"})
@@ -610,6 +635,9 @@ for url, path, headers, doc in documents:
     if path == "/logistics/new/":
         continue
     assert doc.canonicals == [canonical], (path, doc.canonicals)
+    assert not doc.links.intersection(consolidated), (path, "retired product link")
+    for section in ("header", "footer"):
+        assert {"/brain-os", "/margins", "/financial-ops", "/use-cases", "/pricing", "/#belief", "/values"} <= doc.section_links[section], (path, section)
     # A footer link alone can mask a missing or misdirected primary CTA.
     booking = "#booking" if path == "/book" else "/book"
     assert doc.booking_links == [booking], (path, "booking CTA", doc.booking_links)
@@ -635,14 +663,14 @@ for path, doc in pages.items():
             assert target.fragment in pages[target.path].ids, (path, href)
 
 # A fragment link to an industry or a hidden menu alone must not replace
-# the direct links from the indexed pages and between the Brain OS pages.
+# the direct links from the indexed pages and between the brainOS pages.
 for path in brain_os | {"/", "/values"}:
     missing = brain_os - {path} - pages[path].links
-    assert not missing, (path, "missing direct Brain OS links", missing)
+    assert not missing, (path, "missing direct brainOS links", missing)
 for path in ("/", "/values"):
     assert "/brain-os" in pages[path].section_links["footer"], path
 console = pages["/brain-os"]
-assert "Brain OS" in console.h1[0], console.h1
+assert "brainOS" in console.h1[0], console.h1
 assert brain_os - {"/brain-os"} <= console.section_links["main"], "Missing console resources"
 
 # Start at the homepage and follow real links in the HTML. The sitemap alone
@@ -656,17 +684,26 @@ for page in queue:
             distance[link.path] = distance[page] + 1
             queue.append(link.path)
 assert not paths - distance.keys(), ("Check internal links for sitemap pages", paths - distance.keys())
-unreached = {url for url in priorities if distance[urlsplit(url).path] > 2}
-assert not unreached, ("Priority URLs more than two links from the homepage", unreached)
-
 check_evidence(pages)
 if options.corpus:
     corpus = {p: [doc.h1[0], " ".join(" ".join(doc.copy).split())]
               for p, doc in pages.items() if p != "/logistics/new/"}
     options.corpus.write_text(json.dumps(corpus, ensure_ascii=False), encoding="utf-8")
 
+# Guides outside the footer are reached through the resource directories.
+# Integration articles still have a direct link from /compatibility.
+via_directory = {article for hub, articles in sector_paths.items() if hub not in pages["/"].footer_guides
+                 for article in articles if "/integrations/" not in article}
+
+
+def within_reach(path):
+    return distance[path] <= (3 if path in via_directory else 2)
+
+
+unreached = {url for url in priorities if not within_reach(urlsplit(url).path)}
+assert not unreached, ("Priority URLs beyond expected link depth", unreached)
 for path in industry_pages | additions:
-    assert distance[path] <= 2, (path, "industry discovery")
+    assert within_reach(path), (path, "industry discovery")
 for hub in sector_paths:
     for section in industry_sections:
         assert hub + "#" + section in pages["/" + section].section_links["main"], (hub, section)
@@ -767,9 +804,9 @@ for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "
     if path in finance_examples:
         assert article["about"]["name"] == "Financial Ops"
     elif path == research:
-        assert [brand["name"] for brand in article["about"]] == ["Brain OS", "Margins"]
+        assert [brand["name"] for brand in article["about"]] == ["brainOS", "Margins"]
     else:
-        assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "Brain OS")
+        assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "brainOS")
     assert article["author"]["name"] == "Endurance AI Labs" and "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split())
     stamps = [article[key] for key in ("datePublished", "dateCreated", "dateModified") if key in article]
     assert stamps and stamps == sorted(stamps) and all(day in doc.dates for day in stamps), (path, stamps)
@@ -784,7 +821,7 @@ for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "
                 continue
             assert source.startswith(origin + "/") and source[len(origin):] in doc.links, (path, source)
             assert urlsplit(source).path in pages, source
-for path, brand in {"/": "Brain OS", "/brain": "Brain", "/margins": "Margins",
+for path, brand in {"/": "brainOS", "/brain-os": "brainOS", "/margins": "Margins",
                     "/financial-ops": "Financial Ops"}.items():
     for target in (path, (path.rstrip("/") + "/pricing")):
         if target not in pages:
@@ -804,6 +841,8 @@ for path in ("/demos/freight.html", "/demos/dealership.html", "/demos/constructi
              "/demos/real-estate.html", "/brain/demo", "/brain/reel", "/brain/console"):
     assert "noindex" in fetch(path)[0]["X-Robots-Tag"], path
 for old, new in {
+    **consolidated, **{old + "/": new for old, new in consolidated.items()},
+    "/brain.html": "/brain-os", "/brain-plans.html": "/pricing",
     "/index.html": "/", "/technical.html": "/brain-os/technical",
     "/technical": "/brain-os/technical", "/brain-os/case-studies": "/case-studies",
     "/logistics/new?source=check": "/logistics/new/?source=check",

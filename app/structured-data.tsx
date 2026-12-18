@@ -31,8 +31,7 @@ function brand(name: string, path: PublicPath) {
 }
 
 const brands = {
-  "/": brand("Brain OS", "/"),
-  "/brain": brand("Brain", "/brain"),
+  "/": brand("brainOS", "/"),
   "/margins": brand("Margins", "/margins"),
   "/financial-ops": brand("Financial Ops", "/financial-ops"),
 };
@@ -46,7 +45,7 @@ export const organization = {
   alternateName: "Endurance",
   url: SITE_URL + "/",
   logo: SITE_URL + "/favicon/icon-512.png",
-  description: "Endurance AI Labs builds Brain OS to connect company knowledge with the systems operations teams use every day.",
+  description: "Endurance AI Labs builds brainOS to connect company knowledge with the systems operations teams use every day.",
   foundingDate: "2025",
   founder: [
     { "@type": "Person", name: "Alex Sok", jobTitle: "Co-founder & CEO", sameAs: alexLinkedIn },
@@ -90,7 +89,7 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
   const labels: Record<string, string> = {
     demos: "Demos",
     guides: "Freight guides", workflows: "Freight workflows", integrations: "Integrations", compare: "Comparisons",
-    tools: "Calculators", "case-studies": "Case studies", "brain-os": "Brain OS", "financial-ops": "Financial Ops",
+    tools: "Calculators", "case-studies": "Case studies", "brain-os": "brainOS", "financial-ops": "Financial Ops",
   };
   const dates = releaseDates(path);
   const article = {

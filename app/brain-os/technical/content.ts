@@ -9,9 +9,9 @@ import { CALENDLY_URL } from "@/lib/conversation-flows";
 // page, so this page is dated and says so.
 
 export const HERO = {
-  eyebrow: "BRAIN OS / TECHNICAL",
+  eyebrow: "brainOS / TECHNICAL",
   h1: ["Four parts.", "One working system."],
-  lede: "Brain OS combines a knowledge base, tools that connect to live systems, a familiar chat interface, and access controls. Each has a distinct job. Here is how they work together in one logistics deployment, on that business’s own system of record, including the controls and their limits. Any ERP or system of record connects through its own connector. The other three parts carry over.",
+  lede: "brainOS combines a knowledge base, tools that connect to live systems, a familiar chat interface, and access controls. Each has a distinct job. Here is how they work together in one logistics deployment, on that business’s own system of record, including the controls and their limits. Any ERP or system of record connects through its own connector. The other three parts carry over.",
   primary: { label: "Talk architecture with us", href: CALENDLY_URL },
   secondary: { label: "See the use cases", href: "/brain-os/use-cases" },
 };
@@ -19,12 +19,12 @@ export const HERO = {
 export const SHAPE = {
   kicker: "01 · THE SHAPE",
   title: ["Four parts.", "One loop per message."],
-  lede: "When a message arrives, Brain OS identifies the user’s access tier, reads the relevant knowledge, and calls the tools available to that session. The tools handle live records. Changes follow draft and confirmation steps, with the scope of each control described below.",
+  lede: "When a message arrives, brainOS identifies the user’s access tier, reads the relevant knowledge, and calls the tools available to that session. The tools handle live records. Changes follow draft and confirmation steps, with the scope of each control described below.",
   caption: "Access is restricted through the tools and pages made available to a session. Some controls are enforced in code; others, including checking for a person’s approval, also depend on model instructions. The limits section explains the distinction.",
 };
 
 export const BRAIN = {
-  kicker: "02 · THE BRAIN",
+  kicker: "02 · COMPANY KNOWLEDGE",
   title: ["A knowledge base", "people can inspect."],
   lede: "The knowledge base consists of plain files in a Git repository, organized into three layers. Original sources are preserved. The model compiles pages from them using a schema that people define, giving each answer a path back to the material behind it.",
   layers: [
@@ -46,8 +46,8 @@ export const BRAIN = {
       code: "CLAUDE.md",
       owner: "PEOPLE AND THE MODEL, TOGETHER.",
       title: "The schema",
-      body: "What each directory is, the page types, the citation rule, the authority order, and how to ingest and answer. The session starts inside the brain, so the model discovers it on every message.",
-      points: ["Authority order: system of record, then derived calculations, then process docs, then meeting notes, then narrative", "People pages carry the book, the role and the access tier", "The schema co-evolves with the brain, in the same commits"],
+      body: "What each directory is, the page types, the citation rule, the authority order, and how to ingest and answer. The session starts inside the knowledge base, so the model discovers it on every message.",
+      points: ["Authority order: system of record, then derived calculations, then process docs, then meeting notes, then narrative", "People pages carry the book, the role and the access tier", "The schema co-evolves with the knowledge base, in the same commits"],
     },
   ],
   pageCaption: "An illustrative entity page, with invented names. The frontmatter is what the runtime reads: who this is, whether the page is current, and what the asker may see. The body is the compiled knowledge, each claim carrying the link it came from.",
@@ -61,20 +61,20 @@ export const BRAIN = {
       { what: "System of record rollups", every: "weekly", note: "Monday morning, one rollup" },
       { what: "Rules taught in chat", every: "event", note: "71 in the week of 21 September, drawn evenly across working hours", count: 71 },
     ] as { what: string; every: "minutes" | "hourly" | "daily" | "weekly" | "event"; note: string; count?: number }[],
-    source: "Sync cadence from the reference deployment’s scheduler, 22 September 2026; rule count from the brain’s commit history, 25 September 2026.",
+    source: "Sync cadence from the reference deployment’s scheduler, 22 September 2026; rule count from the knowledge base’s commit history, 25 September 2026.",
   },
   taught: {
-    title: "Rules taught in chat, kept in the brain",
-    note: "When an operator corrects Brain OS, the rule is committed to the brain in the same reply and applies to everyone from the next question. Wrong captures are visible and removed by a person.",
+    title: "Rules taught in chat, kept in the knowledge base",
+    note: "When an operator corrects brainOS, the rule is committed to the knowledge base in the same reply and applies to everyone from the next question. Wrong captures are visible and removed by a person.",
     rows: [
       { label: "Rules kept, 24 July to 21 September", value: 153 },
       { label: "Kept in the week of 21 September alone", value: 71 },
       { label: "Kept in the two weeks before that", value: 21 },
     ],
-    source: "Counted from the brain’s commit history, 21 and 25 September 2026.",
+    source: "Counted from the knowledge base’s commit history, 21 and 25 September 2026.",
   },
   pages: {
-    title: "The brain, by page kind",
+    title: "Knowledge base by page type",
     note: "One deployment’s knowledge base on 22 September 2026, after fifteen weeks in production.",
     rows: [
       { label: "People", value: 66, sub: "one per staff member and payee, with tier and book" },
@@ -93,12 +93,12 @@ export const TOOLS = {
   body: [
     "Each system of record gets its own Model Context Protocol server. It is a small program that exposes that system’s reads and writes as named tools, with the request and response shapes fixed in code. The model does not compose queries. It picks a tool, and the tool does one thing.",
     "The reference deployment’s server for the transportation management system reuses the client logic already proven in the operation’s own portal software. The integration was tested by payroll before it was trusted by chat.",
-    "The connector is the only part of Brain OS that is specific to the system of record. An ERP, a job costing ledger, a maintenance system or a transportation management system each gets its own. The brain, the guard and the chat interface carry over unchanged. Where a system has no interface at all, the brain reads a synced copy and states its age with every figure, as at the construction deployment below.",
+    "The connector is the only part of brainOS that is specific to the system of record. An ERP, a job costing ledger, a maintenance system or a transportation management system each gets its own. The knowledge base, the guard and the chat interface carry over unchanged. Where a system has no interface at all, brainOS reads a synced copy and states its age with every figure, as at the construction deployment below.",
   ],
   integrations: [
     { system: "McLeod, the transportation management system", what: "Orders, movements, stops, carriers, customers, lane history, credit and receivables, driver texts. Creates and updates orders, stops, rates, carriers and drivers.", access: "Read and write" },
     { system: "Microsoft Teams", what: "The interface: direct messages, group chats, proactive posts and mentions.", access: "Read and write" },
-    { system: "Microsoft 365 mail", what: "Brain OS’s own mailbox, synced every two minutes and sent from. Personal mailboxes synced with consent, readable only by their owner.", access: "Read and write" },
+    { system: "Microsoft 365 mail", what: "brainOS’s own mailbox, synced every two minutes and sent from. Personal mailboxes synced with consent, readable only by their owner.", access: "Read and write" },
     { system: "Twilio", what: "A registered text number: outbound driver texts, inbound replies, photos of signed paperwork.", access: "Read and write" },
     { system: "Truckstop", what: "Load board posting, updates and removal, each under the broker’s own login. Certified by Truckstop for production.", access: "Write, per user" },
     { system: "Highway", what: "Carrier identity screening from an email address, and ranked call lists from lane exports.", access: "Read" },
@@ -123,7 +123,7 @@ export const TOOLS = {
 export const GUARD = {
   kicker: "04 · THE GUARD",
   title: ["Access controls", "at the tool boundary."],
-  lede: "Commission, payroll, and customer margins need defined access. Actions need defined authority. Brain OS uses session permissions, tool checks, confirmation steps, and a pause control, each with a specific scope.",
+  lede: "Commission, payroll, and customer margins need defined access. Actions need defined authority. brainOS uses session permissions, tool checks, confirmation steps, and a pause control, each with a specific scope.",
   path: [
     { n: "01", title: "Ask", body: "A person asks for a change in plain language, in the chat they already use." },
     { n: "02", title: "Draft", body: "The first tool call returns a preview only: old and new values, the exact times, the margin, whatever the change touches." },
@@ -141,7 +141,7 @@ export const GUARD = {
     { ask: "“Post it at $2,400.”", rule: "Shipper contact details stripped; stop notes flagged for review before the post." },
   ],
   tiers: {
-    lede: "Every message is resolved to a person and a tier. Being allowed to talk to Brain OS is not a tier; everyone lands at dispatch unless their page says otherwise. The web screens enforce the same tiers.",
+    lede: "Every message is resolved to a person and a tier. Being allowed to talk to brainOS is not a tier; everyone lands at dispatch unless their page says otherwise. The web screens enforce the same tiers.",
     columns: ["Dispatch", "Billing", "Leadership"],
     rows: [
       { what: "Loads, carriers, lanes and customers, read live", cells: ["yes", "yes", "yes"] },
@@ -164,9 +164,9 @@ export const GUARD = {
 export const DESKS = {
   kicker: "05 · SPECIALIST DESKS",
   title: ["Specialists that advise.", "Authority earned through testing."],
-  lede: "Since 21 September 2026 the reference deployment delegates to three read only specialists: a finance desk, a load manager and a carrier desk. Each returns a sourced brief with at most one drafted action. Brain OS answers from the brief. The confirm step stays with Brain OS.",
+  lede: "Since 21 September 2026 the reference deployment delegates to three read only specialists: a finance desk, a load manager and a carrier desk. Each returns a sourced brief with at most one drafted action. brainOS answers from the brief. The confirm step stays with brainOS.",
   ladder: [
-    { n: "LEVEL 1", title: "Advise", body: "Read only. Returns a sourced brief and at most one drafted action for Brain OS to confirm with the operator.", status: "All three desks, today", now: true },
+    { n: "LEVEL 1", title: "Advise", body: "Read only. Returns a sourced brief and at most one drafted action for brainOS to confirm with the operator.", status: "All three desks, today", now: true },
     { n: "LEVEL 2", title: "Act with confirmation", body: "Holds specific write tools and runs draft and confirm itself, each write behind its switch and the pause.", status: "Two of six gates done" },
     { n: "LEVEL 3", title: "Own a task end to end", body: "Runs a bounded task, a book, a lane, a night shift, within a scope a person set. Every action logged, pausable and reversible.", status: "Planned; no release date" },
   ],
@@ -196,10 +196,10 @@ export const JOBS = {
 export const RUNS = {
   kicker: "07 · WHERE IT RUNS",
   title: ["Your tenant.", "A dedicated server."],
-  lede: "The bot is registered in the customer’s own Microsoft tenant. Credentials are held only on the server, never in the knowledge base. The reasoning model is Anthropic’s Claude, run with a spending cap on every message, and Brain OS does not train models on customer data.",
+  lede: "The bot is registered in the customer’s own Microsoft tenant. Credentials are held only on the server, never in the knowledge base. The reasoning model is Anthropic’s Claude, run with a spending cap on every message, and brainOS does not train models on customer data.",
   spec: [
-    { part: "Reasoning", what: "Anthropic’s Claude, run through the Claude Code agent runtime, with the session started inside the brain so the schema and the tools are discovered on every message.", note: "Spending cap per message" },
-    { part: "Knowledge", what: "Markdown pages in a private git repository: raw sources, synthesis pages, and the schema. Every change is a commit, so the brain has a history.", note: "Git, plain files" },
+    { part: "Reasoning", what: "Anthropic’s Claude, run through the Claude Code agent runtime, with the session started inside the knowledge base so the schema and the tools are discovered on every message.", note: "Spending cap per message" },
+    { part: "Knowledge", what: "Markdown pages in a private git repository: raw sources, synthesis pages, and the schema. Every change is a commit, so the knowledge base has a history.", note: "Git, plain files" },
     { part: "Tools", what: "One Model Context Protocol server per system of record, exposing named reads and writes with fixed shapes. McLeod edits require a confirmation call. Email uses a draft-first instruction.", note: "TypeScript" },
     { part: "Interface", what: "Microsoft Teams through the Bot Framework, or Slack. A mailbox and a registered text number of its own. Web screens behind Microsoft Entra sign in.", note: "No new login" },
     { part: "Queue and store", what: "A Redis backed job queue for messages and scheduled work. A small database for sessions, messages and the audit log.", note: "Per deployment" },
@@ -211,7 +211,7 @@ export const RUNS = {
       label: "YOUR MICROSOFT TENANT",
       nodes: [
         { title: "Teams", body: "The bot, registered in your tenant. Direct messages and group chats." },
-        { title: "Mailboxes", body: "Brain OS’s own mailbox. Personal mailboxes only with consent, readable only by their owner." },
+        { title: "Mailboxes", body: "brainOS’s own mailbox. Personal mailboxes only with consent, readable only by their owner." },
         { title: "Entra sign in", body: "The web screens, limited to your company domain." },
       ],
     },
@@ -219,8 +219,8 @@ export const RUNS = {
       label: "THE DEDICATED SERVER",
       core: true,
       nodes: [
-        { title: "The runtime", body: "One session per message, started inside the brain, under a spending cap." },
-        { title: "The brain", body: "A private git repository: raw sources, synthesis pages, the schema." },
+        { title: "The runtime", body: "One session per message, started inside the knowledge base, under a spending cap." },
+        { title: "The knowledge base", body: "A private git repository: raw sources, synthesis pages, the schema." },
         { title: "Tool servers", body: "One per system of record. Preview and confirm for McLeod edits." },
         { title: "Queue, store, audit log", body: "Jobs, sessions, messages, and one line per action." },
         { title: "Scheduled jobs", body: "Sync, digests, check calls, each under a lock and the pause." },
@@ -259,19 +259,19 @@ export const TRAVELS = {
       name: "A freight brokerage and its asset carrier",
       status: "In production since June 2026",
       body: "Microsoft Teams, a transportation management system read and written live, a mailbox, a text number, the load board and carrier vetting. Thirty three people in one week, about forty scheduled jobs, three specialist desks.",
-      facts: [["Interface", "Teams, mail, text, web"], ["System of record", "McLeod"], ["Brain", "157 pages"]],
+      facts: [["Interface", "Teams, mail, text, web"], ["System of record", "McLeod"], ["Knowledge base", "157 pages"]],
     },
     {
       name: "Our own lab",
       status: "Running since spring 2026",
-      body: "The same pattern on Slack, for an engineering team. It plans features, files the tickets, implements the change on a branch and answers review comments. Its brain ingests Slack, the issue tracker, GitHub, Notion, Google Docs, meeting transcripts and the sales system.",
+      body: "The same pattern on Slack, for an engineering team. It plans features, files the tickets, implements the change on a branch and answers review comments. Its knowledge base ingests Slack, the issue tracker, GitHub, Notion, Google Docs, meeting transcripts and the sales system.",
       facts: [["Interface", "Slack"], ["Systems", "GitHub, Linear, Notion"], ["Work", "Plan, ticket, build, review"]],
     },
     {
       name: "A construction company",
       status: "In build, autumn 2026",
-      body: "Microsoft Teams, a field service platform, and an on premise accounting ledger with no cloud interface. The brain reads a synced copy of the ledger and states its age with every figure. The date lets a reader judge whether the figure is current enough for the decision.",
-      facts: [["Interface", "Teams"], ["Systems", "Field service, accounting"], ["Brain", "27 pages at kickoff"]],
+      body: "Microsoft Teams, a field service platform, and an on premise accounting ledger with no cloud interface. brainOS reads a synced copy of the ledger and states its age with every figure. The date lets a reader judge whether the figure is current enough for the decision.",
+      facts: [["Interface", "Teams"], ["Systems", "Field service, accounting"], ["Knowledge base", "27 pages at kickoff"]],
     },
   ],
 };
@@ -279,14 +279,14 @@ export const TRAVELS = {
 export const NOT = {
   kicker: "09 · WHAT IT IS NOT",
   title: ["Honest limits.", "Dated, on purpose."],
-  lede: "The controls and capabilities below describe this deployment as of 22 September 2026, with later findings dated in the relevant entries. During use, Brain OS checks capability status on the server. This page records what was verified at the stated dates.",
+  lede: "The controls and capabilities below describe this deployment as of 22 September 2026, with later findings dated in the relevant entries. During use, brainOS checks capability status on the server. This page records what was verified at the stated dates.",
   rows: [
     { assume: "“The yes is checked by code.”", truth: "The write tools refuse to write without a second, explicit confirm call. The tool cannot itself prove a person typed yes. The model makes that call under a standing rule. For email, draft first is a standing rule rather than a code gate." },
     { assume: "“The pause covers everything.”", truth: "It covers the system of record, driver texts, load board posts and the scheduled jobs. It does not cover email." },
     { assume: "“Every action needs a yes.”", truth: "Every action a person asks for does. A few scheduled jobs write on a standing authorization for a book, each behind its own switch and the pause." },
     { assume: "“It covers loads.”", truth: "It drafts the carrier and buy rate and refuses a buy above the sell. The write step was repaired on 24 September 2026 and had not been proven on a live load when this page was written." },
     { assume: "“It posts to every load board.”", truth: "Truckstop only. A DAT connection is in development and has not shipped." },
-    { assume: "“It sends rate confirmations.”", truth: "No. The system of record still sends them, and Brain OS refuses to email anything titled a rate confirmation." },
+    { assume: "“It sends rate confirmations.”", truth: "No. The system of record still sends them, and brainOS refuses to email anything titled a rate confirmation." },
     { assume: "“It tracks drivers.”", truth: "No. It reads electronic logging device pings already in the system of record, and a driver can share one location fix per tap." },
     { assume: "“It clears carriers to haul.”", truth: "Never. It screens identity and history. Authority and insurance are checked in the vetting tool." },
     { assume: "“It reads any file.”", truth: "PDFs, images, text and short video in a direct message. Not Word or Excel files, yet." },
@@ -304,7 +304,7 @@ export const CLOSE = {
   links: [
     { label: "See the use cases and impact", href: "/brain-os/use-cases" },
     { label: "Security and trust", href: "/#trust" },
-    { label: "Brain OS pricing", href: "/pricing" },
+    { label: "brainOS pricing", href: "/pricing" },
   ],
   colophon:
     "Counts on this page come from the reference deployment’s knowledge base and code on 22 September 2026 and its session logs to 25 September 2026. The operation is not named at their request. Capability status is read from the live server at the time of a question, never from a page. Confirm current capabilities and controls when planning your deployment.",

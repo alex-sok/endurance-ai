@@ -36,7 +36,7 @@ const links = { workflows: "Workflows", integrations: "Integrations", compare: "
 const instructions = {
   workflows: "Try a sample record. Change one detail and check what the reviewer should do next.",
   integrations: "Plan a read-only test with your own systems. Confirm connector availability with Endurance before starting a pilot.",
-  compare: "Try the same case with your current process and a proposed Brain OS pilot. Estimate the cost of each with your own numbers.",
+  compare: "Try the same case with your current process and a proposed brainOS pilot. Estimate the cost of each with your own numbers.",
 };
 
 export function IndustryHub({ sector }: { sector: Sector }) {
@@ -116,7 +116,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
       <section className="wrap contact" id="contact">
         <div><h2>{feature.close}</h2><p className="lead">{feature.prompt}</p></div>
         <div className="actions">
-          <a className="btn" href="/book" data-workflow={sector.name}>Book a Brain OS demo</a>
+          <a className="btn" href="/book" data-workflow={sector.name}>Book a brainOS demo</a>
           <a className="btn ghost" href="/pricing#compare">Compare products</a>
         </div>
       </section>

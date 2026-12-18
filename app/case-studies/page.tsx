@@ -17,8 +17,8 @@ return <Frame current="/case-studies">
   <nav className="wrap study-pair" aria-label="Case studies">
     <a href="/brain-os/use-cases">
       <div className="model truck" aria-hidden="true"/>
-      <div><p className="eyebrow ribbon-label">Brain OS · Dispatch</p>
-        <h2>Freight dispatch with Brain OS</h2>
+      <div><p className="eyebrow ribbon-label">brainOS · Dispatch</p>
+        <h2>Freight dispatch with brainOS</h2>
         <p>Five people created 94 orders at one brokerage in September 2026. The team later voided nine of those orders. Follow the record from Teams to McLeod.</p>
         <span>Read the study ↗</span></div>
     </a>
@@ -33,7 +33,7 @@ return <Frame current="/case-studies">
   <section className="section wrap case-numbers">
     <p className="eyebrow">Logistics, September 2026</p>
     <h2>From questions <span>to orders.</span></h2>
-    <p className="lead">The team keeps operating rules in Brain OS. A dispatcher preparing an order can check those rules against the load record and see what paperwork still needs attention.</p>
+    <p className="lead">The team keeps operating rules in brainOS. A dispatcher preparing an order can check those rules against the load record and see what paperwork still needs attention.</p>
     <dl className="metrics">
       <div><dt>People who asked questions</dt><dd>35</dd><dd>7 days ending September 24</dd></div>
       <div><dt>Orders created</dt><dd>94</dd><dd>September 21–25*</dd></div>

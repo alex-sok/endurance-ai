@@ -95,7 +95,7 @@ function Manifest({ matched, step, select, toggle }: {
     case 0: return (
       <div className="pm-answer">
         <p className="pm-ask">Can we bill load 608?</p>
-        <div className="pm-answer-name"><span className="pm-orbit"/>Brain OS</div>
+        <div className="pm-answer-name"><span className="pm-orbit"/>brainOS</div>
         <h3>{matched ? "All $2,600 is ready to bill." : "Bill the freight. Hold the $200 fee."}</h3>
         <p>The customer signed for delivery. {matched ? "The driver’s receipt matches the unloading fee on this load." : "Match the driver’s receipt to load 608 before adding the unloading fee."}</p>
         <div className="pm-sources">

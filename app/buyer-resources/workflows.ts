@@ -5,7 +5,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     kind: "workflow",
     label: "Carrier invoice audit",
     headline: "How do you audit a carrier invoice with AI?",
-    answer: "Use Brain OS to compare the carrier’s bill with the signed rate confirmation, delivery record and receipts. Give the reviewer a list of differences with the document behind each amount. Leave the payment decision with accounts payable.",
+    answer: "Use brainOS to compare the carrier’s bill with the signed rate confirmation, delivery record and receipts. Give the reviewer a list of differences with the document behind each amount. Leave the payment decision with accounts payable.",
     record: "Invoice CF-8121",
     example: "The carrier bills $3,310 on load MF-1059. The signed rate supports $3,180. The carrier must supply an unloading receipt for the extra $130 under this agreement. Check the load ID before releasing that charge.",
     steps: [
@@ -20,7 +20,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     kind: "workflow",
     label: "Detention recovery",
     headline: "How much detention can a broker claim?",
-    answer: "Subtract contractual free time from the eligible wait. Multiply the remaining hours by the agreed rate, then apply the cap. For a freight detention claim, Brain OS can help a reviewer compare the timestamps with the load terms before preparing a request.",
+    answer: "Subtract contractual free time from the eligible wait. Multiply the remaining hours by the agreed rate, then apply the cap. For a freight detention claim, brainOS can help a reviewer compare the timestamps with the load terms before preparing a request.",
     record: "Stop 02 · Reno",
     example: "A driver checks in at 8:00 a.m. and leaves at 11:15 a.m. local time. After 120 free minutes, 75 minutes remain. At $75 per hour, the proposed charge is $93.75. This example prorates by the minute and caps the charge at $300.",
     steps: [
@@ -35,7 +35,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     kind: "workflow",
     label: "Proof of delivery collection",
     headline: "Which loads still need proof of delivery?",
-    answer: "Match delivered loads in the transportation management system (TMS) to signed delivery documents. At one brokerage, Brain OS prepared a morning list of missing paperwork and the carriers to contact. Billing checks each reply against the shipment and the customer’s terms.",
+    answer: "Match delivered loads in the transportation management system (TMS) to signed delivery documents. At one brokerage, brainOS prepared a morning list of missing paperwork and the carriers to contact. Billing checks each reply against the shipment and the customer’s terms.",
     record: "Load 611 · Delivered",
     example: "The customer requires a signed proof of delivery (POD). A driver sent the first page of the delivery record, but the signature is on page two. The right follow-up is a request for that page, with the load number and delivery date.",
     steps: [
@@ -50,7 +50,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     kind: "workflow",
     label: "Rate confirmation review",
     headline: "Does the signed rate match the TMS?",
-    answer: "Compare the signed carrier rate confirmation with the current load record before dispatch. If an unsigned revision arrives, keep the current rate and request a signed copy for that load. Brain OS can flag route or price changes for the freight desk. A dispatcher checks the controlling document before updating the TMS.",
+    answer: "Compare the signed carrier rate confirmation with the current load record before dispatch. If an unsigned revision arrives, keep the current rate and request a signed copy for that load. brainOS can flag route or price changes for the freight desk. A dispatcher checks the controlling document before updating the TMS.",
     record: "Load 742 · Revision B",
     example: "Before the extra stop, the TMS showed a carrier rate of $2,410. The revised rate confirmation raises carrier pay to $2,560. The additional stop accounts for the $150 increase. Dispatch still needs to establish whether the revised terms were signed and match this load.",
     steps: [
@@ -58,7 +58,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
       ["Read the revision history", "Compare each version with the signed copy on file. Check whether the added stop is included in linehaul or priced separately so the fee appears only once."],
       ["Verify the saved change", "Show the previous amount, the proposed amount and the supporting file to the dispatcher. After confirmation, reopen the load and check the saved rate before handing the record to billing."],
     ],
-    decision: ["Who sends the rate confirmation?", "In the documented brokerage deployment, McLeod sends the rate confirmation. Brain OS refuses to email a message titled as a rate confirmation. In this example, keep the current amount until dispatch has a signed revision for the correct load."],
+    decision: ["Who sends the rate confirmation?", "In the documented brokerage deployment, McLeod sends the rate confirmation. brainOS refuses to email a message titled as a rate confirmation. In this example, keep the current amount until dispatch has a signed revision for the correct load."],
     sources: [["Check a McLeod draft by role", "/guides/mcleod-order-entry#permissions"], ["Trace the confirmation step", "/brain-os/technical#guard"], ["Compare the final carrier bill", "/workflows/carrier-invoice-audit"]],
   },
   "/workflows/commission-reconciliation": {

@@ -52,7 +52,7 @@ export const walkthroughImage = (slug: Walkthrough, step: number) => `/walkthrou
 export const walkthroughPages = Object.fromEntries(walkthroughNames.map(slug => {
   const guide = walkthroughs[slug];
   return [walkthroughPath(slug), {
-    type: "article", title: guide.title + " | Brain OS demo", description: guide.lead,
+    type: "article", title: guide.title + " | brainOS demo", description: guide.lead,
     image: { url: walkthroughImage(slug, 2), width: 1440, height: 930, alt: guide.steps[1][2] },
   }];
 })) as Record<ReturnType<typeof walkthroughPath>, {

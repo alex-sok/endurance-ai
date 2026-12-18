@@ -2,7 +2,7 @@ import { MessagesSquare, FileSearch, Layers, ShieldCheck } from 'lucide-react';
 
 const steps = [
   { icon: MessagesSquare, label: 'Identify the sender', title: 'A dispatcher asks in Teams', text: '“Add a note to load 608 that the receiver signed for delivery.”', rows: [['Channel','Direct message'],['Role','Dispatcher'],['Scope','Assigned loads']] },
-  { icon: FileSearch, label: 'Find the record', title: 'Check the live order', text: 'Brain OS looks up the load through a named tool. The live record takes priority over a summary in the knowledge base.', rows: [['Source','McLeod'],['Order','608'],['Operation','Read']] },
+  { icon: FileSearch, label: 'Find the record', title: 'Check the live order', text: 'brainOS looks up the load through a named tool. The live record takes priority over a summary in the knowledge base.', rows: [['Source','McLeod'],['Order','608'],['Operation','Read']] },
   { icon: Layers, label: 'Prepare a draft', title: 'Preview the exact change', text: 'The dispatcher sees the proposed stop comment and can correct it before confirming.', rows: [['Field','Stop comment'],['Proposed note','Receiver signed for delivery'],['Order changed','No']] },
   { icon: ShieldCheck, label: 'Confirm the action', title: 'A separate call writes the note', text: 'After confirmation, the tool checks its write controls. A disabled action or a global pause can still stop the change.', rows: [['Confirmation','Received'],['Action','Add stop comment'],['Result','Comment recorded']] }
 ] as const;

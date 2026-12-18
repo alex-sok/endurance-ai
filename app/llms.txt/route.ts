@@ -12,7 +12,7 @@ import { sectors, sections, hubPath, topicPath } from "@/lib/industry-pages";
 export const dynamic = "force-static";
 
 const readingList = {
-  "Company and products": ["/", "/about", "/products", "/brain", "/financial-ops", "/margins"],
+  "Company and products": ["/", "/about", "/products", "/values", "/financial-ops", "/margins"],
   "Finance review guides": financeGuides.map(financePath),
   "Use cases and integrations": ["/use-cases", "/use-cases/freight-brokerage", "/brain-os/technical"],
   "Freight guides": ["/guides", "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"],
@@ -26,15 +26,15 @@ const readingList = {
   "Implementation and access": ["/trust", "/compatibility"],
   "Fictional pilot exercises": ["/pilots", ...industries.map(pilotPath)],
   "Research and case studies": ["/research/freight-operations", "/case-studies", "/brain-os/use-cases", "/margins/proof"],
-  "Pricing": ["/pricing", "/brain/pricing", "/margins/pricing"],
-  "Explore Brain OS and book a walkthrough": ["/brain-os", "/demos", "/book"],
+  "Pricing": ["/pricing", "/margins/pricing"],
+  "Explore brainOS and book a walkthrough": ["/brain-os", "/demos", "/book"],
   "Illustrated demo walkthroughs": walkthroughNames.map(walkthroughPath),
 } satisfies Record<string, Array<keyof typeof publicPages>>;
 
 export function GET() {
   const lines = [
     "# " + SITE_NAME, "",
-    "> Endurance AI Labs builds Brain OS for operations teams. Brain provides answers with sources. Margins handles freight broker commissions.", "",
+    "> Endurance AI Labs builds brainOS, a lightweight, nimble AI operating system for industrial groups. It finds answers in company records, cites sources and prepares work for review. Margins handles freight broker commissions.", "",
     "The demos use sample records. Each case study describes one deployment within the period it names.",
     "Industry integration plans describe proposed read-only tests. Confirm access, availability and pricing in a written scope.",
   ];

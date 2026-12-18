@@ -125,9 +125,9 @@ export function Harbor() {
   return (
     <section className="hero" aria-labelledby="headline">
       <div className="hero-caption wrap">
-        <h1 id="headline">Brain OS</h1>
-        <p className="tagline">The AI operating system for the physical world.</p>
-        <p>Brain OS by Endurance AI Labs connects your operations software to check invoices, flag missing paperwork and draft orders for review.</p>
+        <h1 id="headline">brainOS</h1>
+        <p className="tagline">A lightweight, nimble AI operating system for industrial groups.</p>
+        <p>brainOS by Endurance AI Labs connects your operations software to check invoices, flag missing paperwork and draft orders for review.</p>
         <div className="hero-demo">
           <a className="btn" href="/demos">Try a demo <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
           <small>No account needed</small>

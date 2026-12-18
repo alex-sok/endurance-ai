@@ -91,7 +91,7 @@ export function IndustryDemos() {
   return (
     <section className="pm-demos" id="demos" aria-labelledby="demos-title">
       <div className="pm-width">
-        <h2 id="demos-title">See Brain OS in your industry.</h2>
+        <h2 id="demos-title">See brainOS in your industry.</h2>
         {examples.map(([id, page, label]) =>
           <button type="button" data-demo={id} data-page={page} key={id}>
             {label}<ArrowUpRight aria-hidden="true"/>
@@ -128,12 +128,12 @@ export function LastMile() {
 
 // Each highlight sits on the lit edge of its icon in Lucide's 24 × 24 viewBox.
 const capabilities = [
-  [MessagesSquare, [14, 2], "Multiplayer AI", "Work with Brain OS in a shared conversation. Teammates can add context and ask follow-up questions."],
+  [MessagesSquare, [14, 2], "Multiplayer AI", "Work with brainOS in a shared conversation. Teammates can add context and ask follow-up questions."],
   [UserRoundCheck, [14, 5], "Handoffs", "Pass a task to the next person with its history, supporting records and open decisions."],
   [FileSearch, [17.5, 4.5], "Cited sources", "Trace an answer to the exact invoice, contract or delivery record it draws on."],
   [Database, [19, 3], "Data governance", "Decide where your data lives, how long to keep it and which models can use it."],
   [KeyRound, [19, 3], "Role-based access control", "Give dispatch access to shipments, let billing prepare invoices and reserve approval for a manager."],
-  [ShieldCheck, [18, 5], "Enterprise security", "Set limits on what Brain OS can change in connected systems and require human review for sensitive actions."],
+  [ShieldCheck, [18, 5], "Enterprise security", "Set limits on what brainOS can change in connected systems and require human review for sensitive actions."],
 ] as const;
 
 export function Enterprise() {
@@ -143,8 +143,8 @@ export function Enterprise() {
         <h2 id="trust-title">Built for enterprise.<span>Available to every size business.</span></h2>
         <div className="pm-specs">
           <div className="pm-spec-nav">
-            <h3>How does Brain OS help operations teams?</h3>
-            <p>Brain OS by Endurance AI Labs connects company knowledge to the software your operations team uses. It finds the source, prepares the next action and lets your team review changes.</p>
+            <h3>How does brainOS help operations teams?</h3>
+            <p>brainOS by Endurance AI Labs connects company knowledge to the software your operations team uses. It finds the source, prepares the next action and lets your team review changes.</p>
             <a className="inline" href="/brain-os/technical">Technical overview</a>
             <a className="inline" href="/products">Compare products</a>
           </div>

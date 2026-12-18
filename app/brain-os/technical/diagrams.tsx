@@ -6,7 +6,7 @@ import { BookOpen, Check, Database, Layers, MessageSquare, Minus, Pause, ShieldC
 
 export function Architecture() {
   return (
-    <figure className="bp-arch-figure" aria-label="How Brain OS is put together">
+    <figure className="bp-arch-figure" aria-label="How brainOS is put together">
       <div className="bp-arch">
         <div className="bp-arch-col">
           <p className="bp-arch-label">KNOWLEDGE, COMPILED</p>
@@ -21,12 +21,12 @@ export function Architecture() {
           </div>
         </div>
         <div className="bp-core">
-          <div className="bp-core-head"><Layers size={26} aria-hidden="true" /><span>Brain OS</span></div>
+          <div className="bp-core-head"><Layers size={26} aria-hidden="true" /><span>brainOS</span></div>
           <p>For every message, inside the asker’s access tier:</p>
           <ol className="bp-loop">
             <li><span><b>Who is asking?</b> The sender resolves to a person page: book, role, tier.</span></li>
             <li><span><b>What may they see?</b> The session is assembled with only the tools and pages that tier allows.</span></li>
-            <li><span><b>Read, call, reason.</b> The brain first, the live tools for anything transactional.</span></li>
+            <li><span><b>Read, call, reason.</b> The knowledge base first, the live tools for anything transactional.</span></li>
             <li><span><b>Answer with sources.</b> Each figure says whether it came from a live read, a rollup or a page.</span></li>
             <li><span><b>Or draft the action.</b> A preview, a yes, a write, an audit line.</span></li>
           </ol>
@@ -100,7 +100,7 @@ export function PageAnatomy() {
     <>  <C>[[weekly-2026-37]]</C>  <C>(the system of record wins)</C></>,
   ];
   return (
-    <pre className="bp-code" aria-label="An illustrative page from the brain">
+    <pre className="bp-code" aria-label="An illustrative page from the knowledge base">
       {lines.map((line, i) => <Fragment key={i}>{line}{'\n'}</Fragment>)}
     </pre>
   );
@@ -131,7 +131,7 @@ export function TierMatrix({ columns, rows, note }: { columns: string[]; rows: {
 
 export function DeployDiagram({ columns }: { columns: { label: string; core?: boolean; nodes: { title: string; body: string }[] }[] }) {
   return (
-    <figure className="bp-deploy" aria-label="Where Brain OS runs">
+    <figure className="bp-deploy" aria-label="Where brainOS runs">
       {columns.map(col => (
         <div className={`bp-arch-col${col.core ? ' is-core' : ''}`} key={col.label}>
           <p className="bp-arch-label">{col.label}</p>

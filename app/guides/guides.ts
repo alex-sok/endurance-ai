@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     desk: "Dispatch",
     illustration: "truck",
     headline: "McLeod order entry from Microsoft Teams",
-    answer: "At one brokerage, a dispatcher sends a load sheet to Brain OS in Microsoft Teams. Brain OS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. After approval, the McLeod write tool checks for a separate confirmation call before it saves the order.",
+    answer: "At one brokerage, a dispatcher sends a load sheet to brainOS in Microsoft Teams. brainOS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. After approval, the McLeod write tool checks for a separate confirmation call before it saves the order.",
     sample: {
       title: "Pickup appointment",
       rows: [
@@ -44,8 +44,8 @@ export const guides: Guide[] = [
       ["Verify the saved order", "After approval, open the new order in McLeod. Check its number, stops and times against the draft. If a connection drops during confirmation, look for the saved record before trying again."],
     ],
     question: "Can a draft change the TMS by itself?",
-    explanation: "No. In this deployment, the first request produces a preview. Brain OS is instructed to wait for approval. To save the order, the McLeod connector requires a separate confirmation call. The tool can verify the call. It cannot independently verify who approved the change.",
-    evidence: "At one brokerage, five people created 94 orders with Brain OS between September 21 and 11:09 a.m. Eastern on September 25, 2026. The team later voided nine. The published counts alone cannot tell us why those orders were voided.",
+    explanation: "No. In this deployment, the first request produces a preview. brainOS is instructed to wait for approval. To save the order, the McLeod connector requires a separate confirmation call. The tool can verify the call. It cannot independently verify who approved the change.",
+    evidence: "At one brokerage, five people created 94 orders with brainOS between September 21 and 11:09 a.m. Eastern on September 25, 2026. The team later voided nine. The published counts alone cannot tell us why those orders were voided.",
     sources: [
       ["McLeod integration and permissions", "/brain-os/technical#tools"],
       ["How confirmation works", "/brain-os/technical#guard"],
@@ -61,7 +61,7 @@ export const guides: Guide[] = [
     desk: "Billing",
     illustration: "depot",
     headline: "Delivered but unbilled loads checklist",
-    answer: "Filter your transportation management system (TMS) for delivered loads with no bill date. Check each load against the invoice register, the customer’s terms and the signed proof of delivery. For each missing document, assign an owner. Brain OS can flag a missing proof of delivery or a charge that needs a separate receipt.",
+    answer: "Filter your transportation management system (TMS) for delivered loads with no bill date. Check each load against the invoice register, the customer’s terms and the signed proof of delivery. For each missing document, assign an owner. brainOS can flag a missing proof of delivery or a charge that needs a separate receipt.",
     sample: {
       title: "Load 608",
       rows: [
@@ -81,7 +81,7 @@ export const guides: Guide[] = [
     ],
     question: "Can the freight charge go out before the receipt arrives?",
     explanation: "It depends on the customer’s billing rules. In the sample, a signed POD clears the $2,400 base charge. If the receipt belongs to a different load, keep the $200 fee on hold. Once the reference and amount match, billing can review a $2,600 draft. A customer that requires a single complete invoice would wait for both documents.",
-    evidence: "At one brokerage, Brain OS prepares a morning list of delivered loads with no bill date, flags missing proof of delivery and identifies the carrier to contact. Load 608 illustrates the document check with sample amounts.",
+    evidence: "At one brokerage, brainOS prepares a morning list of delivered loads with no bill date, flags missing proof of delivery and identifies the carrier to contact. Load 608 illustrates the document check with sample amounts.",
     sources: [
       ["Morning billing workflow at one brokerage", "/brain-os/use-cases#before-after"],
       ["Try the receipt check on load 608", "/use-cases/freight-brokerage"],

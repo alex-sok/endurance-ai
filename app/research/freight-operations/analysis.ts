@@ -34,13 +34,13 @@ export const studySources = [dispatchSource, payrollSource, "/margins/proof#ledg
 
 export const observations = [
   {
-    anchor: "dispatch", product: "Brain OS", title: "One in four changes created an order",
+    anchor: "dispatch", product: "brainOS", title: "One in four changes created an order",
     source: dispatchSource, sourceLabel: "Dispatch session log summary",
     window: "September 21 to September 25, 2026, through 11:09 a.m. Eastern",
     method: "At one freight operation, nine people requested changes to the system of record. We summed the nine action categories in the session log summary. Each successful entry counted once. Scheduled jobs, load board actions and email were excluded.",
     measures: [
       ["Order creations as a share of changes", created, dispatchTotal, 100, "%", 1, "order-share"],
-      ["Created orders later voided through Brain OS", laterVoids, created, 100, "%", 1, "order-voids"],
+      ["Created orders later voided through brainOS", laterVoids, created, 100, "%", 1, "order-voids"],
       ["Stop comments as a share of recorded changes", comments, dispatchTotal, 100, "%", 1, "stop-comments"],
     ],
     interpretation: "The log also lists 13 void actions during the window. That count can include orders created earlier. To measure what happened to the 94 orders created by five people in this group, count only the nine later voids tied to those orders.",
@@ -75,10 +75,10 @@ export const observations = [
     check: "Select closed runs only. Count the exceptions worked, sum the commissions settled and count priced loads once each. Reconcile those totals to the ledger before calculating either average.",
   },
   {
-    anchor: "adoption", product: "Brain OS", title: "How did weekly participation change?",
+    anchor: "adoption", product: "brainOS", title: "How did weekly participation change?",
     source: "/brain-os/use-cases#adoption", sourceLabel: "Weekly participation records",
     window: "Seven days ending August 21 and seven days ending September 24, 2026",
-    method: `At one brokerage, ${first} people asked Brain OS a question in the first window and ${last} in the second. The difference was ${last - first} people. We divided the second count by the first.`,
+    method: `At one brokerage, ${first} people asked brainOS a question in the first window and ${last} in the second. The difference was ${last - first} people. We divided the second count by the first.`,
     measures: [
       ["Weekly question askers relative to the first window", last, first, 1, "times", 2, "weekly-participation"],
     ],
@@ -87,7 +87,7 @@ export const observations = [
     check: "Count distinct people who asked a question during each seven-day window. Use the same account exclusions and team boundary in both periods.",
   },
   {
-    anchor: "usage", product: "Brain OS", title: "What changed over four full weekdays?",
+    anchor: "usage", product: "brainOS", title: "What changed over four full weekdays?",
     source: "/brain-os/use-cases#adoption", sourceLabel: "Daily question counts",
     window: "September 14–17 and September 21–24, 2026 · Monday through Thursday",
     method: `At the same brokerage, staff sent ${earlier} questions in the earlier period and ${recent} in the later one, an increase of ${recent - earlier}. We excluded both Fridays because the second Friday’s log ended at 11:09 a.m. Eastern.`,

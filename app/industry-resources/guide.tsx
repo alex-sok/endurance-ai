@@ -101,9 +101,9 @@ function Comparison({ guide, topic, sector }: { guide: RecordData; topic: Topic;
     <h2>What would it cost to review {count} {unit} a month?</h2>
     <p className={ui.hint}>Both estimates use {dollars(hourlyRate)} per staff hour, including overhead. Replace the sample times with your own.</p>
     <table>
-      <thead><tr><th scope="col">Decision</th><th scope="col">{topic.alternative}</th><th scope="col">Brain OS pilot</th></tr></thead>
+      <thead><tr><th scope="col">Decision</th><th scope="col">{topic.alternative}</th><th scope="col">brainOS pilot</th></tr></thead>
       <tbody>{rows.map(([key, current, proposed]) => <tr key={key}><th scope="row">{key}</th>
-        <td><span>{topic.alternative}</span>{current}</td><td><span>Brain OS pilot</span>{proposed}</td></tr>)}</tbody>
+        <td><span>{topic.alternative}</span>{current}</td><td><span>brainOS pilot</span>{proposed}</td></tr>)}</tbody>
     </table>
     <p className={ui.hint}>{delta > 0
       ? `At ${count} ${unit} a month, the estimated time saved covers up to ${dollars(delta)} in additional first-year fees and setup.`
@@ -141,7 +141,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
   const sources = [
     ["How Endurance scopes integrations", "/brain-os/technical#travels"],
     ["Permissions and approval controls", "/brain-os/technical#guard"],
-    ["Brain OS pricing and scope", "/pricing"],
+    ["brainOS pricing and scope", "/pricing"],
   ];
 
   const intro = <div>
@@ -151,13 +151,13 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
     <h1>{title}</h1>
     <p className={ui.question}>{workflow ? topic.question : topic.title}</p>
     <p className="lead">{lead}</p>
-    {comparison && <p className={ui.hint}>Consider a Brain OS pilot when {guide.pilotWhen}.</p>}
+    {comparison && <p className={ui.hint}>Consider a brainOS pilot when {guide.pilotWhen}.</p>}
     <ArticleByline path={path}/>
     <div className="actions">
       <a className="btn" href={comparison ? "#evaluation" : "#example"}>
         {workflow ? "See the steps" : comparison ? "Compare options" : "Test the connection"}
       </a>
-      <a className="inline" href="/pricing">Brain OS pricing</a>
+      <a className="inline" href="/pricing">brainOS pricing</a>
     </div>
   </div>;
 
@@ -194,7 +194,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
           <div className="ledger-text">
             <Context source={reference}/>
             <p>{scopeFor(sector)}</p>
-            <p>Brain OS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>
+            <p>brainOS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>
             <ul className={styles.links}>
               {(workflow || comparison) && <li>
                 <a href={topicPath(sector, "integrations", topic) + "#permissions"}>Check pilot permissions<ArrowUpRight size={18}/></a>
