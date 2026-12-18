@@ -31,8 +31,8 @@ export const guides = {
   "production-shortages": {
     review: {
       integrations: {
-        question: "Can the part arrive in time?",
-        answer: "For a production shortage, the date to check against inventory is the need date. Use the date on the production order for the receiving plant. Count only stock and confirmed transfers available by that deadline.",
+        question: "Can the incoming delivery prevent a production shortage?",
+        answer: "The production order’s need date is the date to compare against inventory and incoming deliveries. Count the part only if it will arrive in time at the receiving plant. A Monday transfer cannot fill a Friday shortage.",
       },
     },
     access: [

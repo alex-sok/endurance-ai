@@ -32,8 +32,8 @@ export const guides = {
   "daypart-labor-review": {
     review: {
       integrations: {
-        question: "How should a restaurant split labor between lunch and dinner?",
-        answer: "The cutoff to align is the daypart boundary. Set it to the same local time in the restaurant time clock and the sales report. Split any shift crossing that boundary so each minute counts once.",
+        question: "How does a restaurant split a shift across lunch and dinner?",
+        answer: "The cutoff to align is the daypart boundary. Use the same time in the restaurant sales and labor reports. Check the time clock split so each minute is counted once.",
       },
     },
     access: [

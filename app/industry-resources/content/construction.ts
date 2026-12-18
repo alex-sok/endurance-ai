@@ -37,8 +37,8 @@ export const guides = {
   "change-order-billing": {
     review: {
       integrations: {
-        question: "Which version should the draw match?",
-        answer: "Use the signed revision to reconcile the change order register with the construction draw. In project C8, revision B of CO 17 is already on draw 6. An unsigned increase does not authorize another charge.",
+        question: "Which version should a contractor match to the next progress draw?",
+        answer: "Use the signed revision to reconcile a change order register with a construction draw. In project C8, revision B of CO 17 is already on draw 6. An unsigned increase does not authorize another charge.",
       },
     },
     access: [

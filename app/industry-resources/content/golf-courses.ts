@@ -32,7 +32,7 @@ export const guides = {
     review: {
       integrations: {
         question: "Which reference shows that the deposit was credited?",
-        answer: "The deposit reference connects the golf outing booking to the point of sale check. Compare the reference and the credited amount across split checks. Count the payment once.",
+        answer: "The deposit reference connects the golf outing booking to the point of sale check. The golf shop can use this ID to reconcile a prepayment with the credit on the final check. Count each payment once.",
       },
     },
     access: [

@@ -16,7 +16,7 @@ export const guides = {
     manual: "Sort by claim within each repair order. Separate requests for documentation from short payments before assigning follow-up.",
     workload: [60, "claims", 8, 5],
     app: "ad-warranty",
-    finding: "The missing document for dealership warranty claim 274 is the technician narrative. Ask the technician to describe the repair before resubmitting the claim. The $80 shortfall belongs to the other claim and needs separate follow-up.",
+    finding: "The missing document for dealership warranty claim 274 is the technician narrative. The dealership should attach it before resubmitting the repair claim. The $80 shortfall belongs to a different claim.",
     answer: "Check each repair order against the claim record. Route missing technician notes to service and reconcile the requested amount to remittance on each paid claim.",
     change: "The narrative arrives for 274",
     revised: "Attach the notes to claim 274 for resubmission review. The separate $80 difference still belongs on the payment follow-up list.",

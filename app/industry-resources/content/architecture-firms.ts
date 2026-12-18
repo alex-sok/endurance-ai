@@ -58,8 +58,8 @@ export const guides = {
   "design-scope-fees": {
     review: {
       compare: {
-        question: "Which fee tool fits a single rate sheet?",
-        answer: "Use a fee spreadsheet for an architecture project if the only scope changes are revised hours. Check each role’s hours against its agreed rate before adding the fees.",
+        question: "What pricing tool can an architect use for a simple fee proposal?",
+        answer: "A fee spreadsheet is enough when one rate sheet covers the architecture project and only the hours change. Multiply each role’s revised hours by its agreed rate and sum the fees.",
       },
     },
     access: [
