@@ -98,6 +98,30 @@ test("sign-out requires an exact origin and revokes the server session before re
   }
 });
 
+test("signed notifications are bound to the raw body, path, time and event ID, with no client data relayed",async()=>{
+  const { POST: notify } = await import("../app/api/webhooks/portal-created/route.ts");
+  const path = "/api/webhooks/portal-created";
+  const body = {record:{is_published:true,client_name:"private",password_hint:"secret"}};
+  const id = randomUUID();
+  function headers(time=Math.floor(Date.now()/1000)){
+    const tag = createHmac("sha256",process.env.WEBSITE_WEBHOOK_SIGNING_KEY)
+      .update([path,time,id,JSON.stringify(body)].join("\n")).digest("hex");
+    return {"x-webhook-id":id,"x-webhook-signature":tag,"x-webhook-timestamp":String(time)};
+  }
+  const calls = [];
+  globalThis.fetch = async (_,init)=>{calls.push(init.body);return new Response("ok");};
+  try {
+    assert.equal((await notify(post(body,{},path))).status,401);
+    assert.equal((await notify(post(body,headers(Math.floor(Date.now()/1000)-600),path))).status,401);
+    assert.equal((await notify(post(body,headers(),"/other"))).status,401);
+    assert.equal((await notify(post({...body,test:true},headers(),path))).status,401);
+    assert.equal((await notify(post(body,headers(),path))).status,200);
+    assert.equal((await notify(post(body,headers(),path))).status,401);
+    assert.equal(calls.length,1);
+    assert.doesNotMatch(calls[0],/private|secret|password/);
+  } finally {globalThis.fetch=offline;}
+});
+
 test("advisor validates messages, hides upstream failures and propagates cancellation",async()=>{
   const messages = [{role:"user",content:"Hello"}];
   for (const rows of [[],[{role:"system",content:"no"}],[{role:"assistant",content:"end"}],
@@ -150,6 +174,9 @@ test("a hosted preview with missing staging bindings cannot use production crede
     const {hasPortalStore}=await import("@/lib/supabase/server");
     const {consume}=await import("@/lib/security-store");
     const {gateKey}=await import("@/lib/gates");
+    const {portalEvent}=await import("@/lib/webhook");
+    process.env.SUPABASE_WEBHOOK_SECRET="fixture";
+    assert.equal(await portalEvent(new Request("https://example.invalid/",{headers:{"x-sync-secret":"fixture"}}),"x-sync-secret"),null);
     const {advisorResponse}=await import("@/lib/advisor");
     assert.equal(hasPortalStore(),false);
     assert.equal(gateKey("logistics"),undefined);
@@ -392,5 +419,32 @@ test("private demo cookies keep their previous scope and are never forwarded", a
   } finally {
     globalThis.fetch = offline;
     jar.clear();
+  }
+});
+
+test("the current portal sender can announce publication without relaying portal fields", async () => {
+  const { POST: notify } = await import("../app/api/webhooks/portal-created/route.ts");
+  const key = randomUUID();
+  process.env.SUPABASE_WEBHOOK_SECRET = key;
+  const headers = {"x-webhook-secret":key};
+  const record = {client_name:"private",password_hint:"secret",slug:"example",is_published:true};
+  const calls = [];
+  globalThis.fetch = async (target,options) => {
+    assert.equal(target,process.env.SLACK_WEBHOOK_URL);
+    assert.equal(options.redirect,"error");
+    calls.push(options.body);
+    return new Response("ok");
+  };
+  try {
+    assert.equal((await notify(post({record},{"x-webhook-secret":randomUUID()}))).status,401);
+    assert.equal((await notify(post({record},{...headers,"x-webhook-signature":"bad"}))).status,401);
+    assert.equal((await notify(post({record:{...record,is_published:false}},headers))).status,200);
+    assert.equal(calls.length,0);
+    assert.equal((await notify(post({record},headers))).status,200);
+    assert.equal(calls.length,1);
+    assert.doesNotMatch(calls[0],/private|secret|password|example/);
+  } finally {
+    globalThis.fetch=offline;
+    delete process.env.SUPABASE_WEBHOOK_SECRET;
   }
 });

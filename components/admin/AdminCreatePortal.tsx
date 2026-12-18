@@ -170,9 +170,10 @@ export default function AdminCreatePortal() {
         <UnderlineField
           type="password"
           autoComplete="new-password"
+          minLength={12}
           maxLength={72}
           label="Password"
-          hint="Use a unique password for this client."
+          hint="Use a unique password of at least 12 characters."
           value={form.password}
           onChange={(e) => set("password", e.target.value)}
           required

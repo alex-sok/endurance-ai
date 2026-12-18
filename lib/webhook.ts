@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { readRaw } from "@/lib/http-security";
+import { readJson, readRaw } from "@/lib/http-security";
 import { equal, claim, nonProduction } from "@/lib/security-store";
 
 // Sign the exact UTF-8 body, including its destination, timestamp and event ID.
@@ -21,6 +21,18 @@ export async function signedEvent(request: Request) {
     if (!data || typeof data !== "object" || Array.isArray(data) || !await claim("hook:"+path+":"+id, 86400_000)) return null;
     return data;
   } catch { return null; }
+}
+
+// The current production sender uses a different header on each route.
+// Retire this compatibility path when the sender switches to signed events.
+// Signed requests always require full validation, even with both credentials.
+export async function portalEvent(request: Request, header: "x-webhook-secret" | "x-sync-secret") {
+  const signed = ["x-webhook-id", "x-webhook-timestamp", "x-webhook-signature"].some(name => request.headers.has(name));
+  if (nonProduction || signed) return signedEvent(request);
+  const secret = process.env.SUPABASE_WEBHOOK_SECRET;
+  if (!secret || !equal(request.headers.get(header) ?? "", secret)) return null;
+  if (header === "x-sync-secret") return {};
+  return readJson(request, 65_536).catch(() => null);
 }
 
 // Webhook credentials are never accepted from the incoming request.
