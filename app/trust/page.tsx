@@ -1,3 +1,4 @@
+import { Citation } from "@/app/evidence/citation";
 import { ArrowUpRight, Download, ShieldCheck } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -62,6 +63,8 @@ export default function TrustCenter() {
         <div><p className="eyebrow">0{i + 1} / Buyer review</p><h2>{section.title}</h2></div>
         <div className="ledger-text">
           <p>{section.evidence}</p>
+          <Citation anchor={section.id} label={section.title}
+            text={"Buyer trust center · " + section.evidence} source={section.links[0][1]}/>
           <h3><ShieldCheck size={19} aria-hidden="true"/> What to verify</h3><p>{section.verify}</p>
           <ul className={ui.reading}>{section.links.map(([name, href]) => <li key={href}>
             <a href={href}>{name}<ArrowUpRight size={17}/></a>

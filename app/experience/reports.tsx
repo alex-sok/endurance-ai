@@ -56,7 +56,7 @@ export function MarginsReport({ headline }: { headline: string }){
 export function KnowledgePricing(){
   return <Frame current="/pricing"><main id="main">
     <div className="directory-intro wrap"><p className="eyebrow">Knowledge base</p><h1>Endurance Brain pricing</h1>
-      <p className="lead">{`Brain costs ${BRAIN_BANDS[0].monthly} per month for ${BRAIN_BANDS[0].range.toLowerCase()} people. Teams of ${BRAIN_BANDS[1].range} people pay ${BRAIN_BANDS[1].monthly} per month.`} {BRAIN_PRICING_HERO.lede}</p>
+      <p className="lead">{`For ${BRAIN_BANDS[0].range.toLowerCase()} people, Brain costs ${BRAIN_BANDS[0].monthly} a month. The monthly price for ${BRAIN_BANDS[1].range} people is ${BRAIN_BANDS[1].monthly}.`} {BRAIN_PRICING_HERO.lede}</p>
     </div>
     <PriceGuide>
       <RateTable product="Brain" bands={BRAIN_BANDS} title={BRAIN_PRICE_BLOCK.title}/>

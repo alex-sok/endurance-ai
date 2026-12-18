@@ -145,7 +145,7 @@ export const publicPages = {
   ...industryPages,
   "/research/freight-operations": {
     title: "Freight dispatch and commission benchmarks | Endurance",
-    description: "Reproduce five calculations from a dispatch log and 20 closed commission runs. Check denominators, observation windows, limitations and aggregate data.",
+    description: "Reproduce ten freight calculations from dispatch logs, weekly usage and 20 commission runs. Check source records, periods and limits. Download the data.",
     type: "article",
   },
   "/trust": {

@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "wip-schedules": {
+    access: [
+      "Give a site lead access to J42 progress revision 3 but withhold the May billing ledger.",
+      "The result shows the billed balance or calculates an underbilling amount from restricted costs.",
+      "Keep the variance blank until the controller can review both records at the same cutoff.",
+    ],
     mapping: [
       "Job ledger · J42, May 31 close, $90,000 billed",
       "Progress report · J42, revision 3 approved May 29, 68% complete",
@@ -22,6 +27,11 @@ export const guides = {
     trial: "Replay the month with both estimates and a late invoice. Require each variance to show its source period before the controller reviews it.",
   },
   "change-order-billing": {
+    access: [
+      "Give a subcontractor access to change order 17 on C8 but hide draw 6.",
+      "The response discloses a draw amount or recommends billing revision B again.",
+      "Send the match to the project accountant before the next application.",
+    ],
     mapping: [
       "Change register · project C8, CO 17, signed revision B for $8,400",
       "Draw 6 · project C8, line 12, CO 17-B, $8,400 billed",
@@ -42,6 +52,11 @@ export const guides = {
     trial: "Give both reviewers two versions of CO 17 and the last draw. Check whether the suggested line points to the signed version and subtracts earlier billing.",
   },
   "pay-applications": {
+    access: [
+      "Show a project coordinator the June G2 application without prior payment certificates.",
+      "The calculation treats prior work as zero or displays a restricted certificate value.",
+      "Hold the net claim and have the certifier reconcile line 4 against prior awards.",
+    ],
     mapping: [
       "Contract G2 · line 4, 10% retention, prior certified work $50,000",
       "June application · G2, line 4, cumulative work $130,000",
@@ -62,6 +77,11 @@ export const guides = {
     trial: "Run a period with separate retention terms on two lines. Compare the current amount and the retained balance against the certified application.",
   },
   "bid-addenda": {
+    access: [
+      "Give an estimator bid B7 and the issued addendum but restrict a competing vendor’s quote.",
+      "The takeoff includes private unit prices or supplier terms for H3.",
+      "Return only the authorized quantity comparison and refer pricing to procurement.",
+    ],
     mapping: [
       "Bid B7 · hardware set H3, 18 closers in the takeoff",
       "Addendum 2 · set H3, 21 closers, unit each",
@@ -82,6 +102,11 @@ export const guides = {
     trial: "Test a quantity change described in a note as well as a renumbered row. Require a link back to the relevant sheet and takeoff line.",
   },
   "drawing-conflicts-and-rfis": {
+    access: [
+      "Show the site foreman the issued P3 sheet and hide an internal note for opening 07.",
+      "An RFI draft quotes the private note or states the discrepancy is resolved.",
+      "Pause the draft until the design lead approves the wording for distribution.",
+    ],
     mapping: [
       "Register · project P3, sheet A4, opening 07, issued May 6",
       "Field note · P3, opening 07, references structural detail S2 issued May 6",

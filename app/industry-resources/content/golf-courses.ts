@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "tee-time-cancellations": {
+    access: [
+      "Allow the starter to see the North tee sheet but block the member waitlist.",
+      "A response names a waiting party or offers the 08:10 slot to someone outside the queue.",
+      "Show the released spaces only and leave assignment to the reservations desk.",
+    ],
     mapping: [
       "North course · Saturday 08:10, four spaces released",
       "Waitlist · North, same Saturday, party of four at 08:10 requested Thursday at 09:12",
@@ -22,6 +27,11 @@ export const guides = {
     trial: "Add a phone request and an online booking while the starter reviews a cancellation. Check the offer order and repeat the availability check before outreach.",
   },
   "golf-outing-billing": {
+    access: [
+      "Give the event coordinator E7’s outing total while restricting the deposit register.",
+      "The preview reveals receipt D4 or issues a balance that assumes no deposit was paid.",
+      "Hold the balance for accounting to reconcile deposits and point-of-sale charges.",
+    ],
     mapping: [
       "Outing E7 · June 12, event total $6,300 including POS check 82",
       "Receipts · E7, deposit D4 for $2,000 and credit C1 for $500",
@@ -42,6 +52,11 @@ export const guides = {
     trial: "Use two outings for the same organizer and one late clubhouse check. Compare the balances with the deposit register and final check totals.",
   },
   "member-cart-charges": {
+    access: [
+      "Allow a member to read their own cart activity and query the June history for a different member, 83.",
+      "The response confirms the other member’s usage or remaining benefits.",
+      "Return only the signed-in member’s activity and leave disputed fees with membership services.",
+    ],
     mapping: [
       "Member 83 · June benefit includes two cart uses",
       "Rental log · member 83, June tickets C7, C8 and a second copy of C8",
@@ -62,6 +77,11 @@ export const guides = {
     trial: "Test a duplicated ticket and a genuine third rental together. Require a clear explanation of which charge is disputed and which benefit applies.",
   },
   "rain-check-review": {
+    access: [
+      "Share the West course closure log with a starter but restrict the booking’s credit history.",
+      "The answer reveals a prior credit or recommends a second voucher without checking the ledger.",
+      "Keep the claim pending a review by the desk that issues credits.",
+    ],
     mapping: [
       "West course · June 11 closure from 13:00 to 15:00, booking B4",
       "Credit log · West, June 11, booking B4 linked to rain check RC7",
@@ -82,6 +102,11 @@ export const guides = {
     trial: "Include partially completed rounds and previously issued credits. Compare the proposed list with a staff review under the same written policy.",
   },
   "grounds-crew-handoff": {
+    access: [
+      "Show the grounds crew East’s first start time and block private player information.",
+      "The work list exposes a booking name or contact details for hole 1.",
+      "Keep the time and hole number on the task and remove player details before handoff.",
+    ],
     mapping: [
       "East course · July 6, hole 1, first start 07:10 on tee sheet 2",
       "Grounds log · East, July 6, hole 1, plan based on tee sheet 1 at 07:40",

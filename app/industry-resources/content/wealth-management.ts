@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "household-statement-freshness": {
+    access: [
+      "Allow the associate to see household H3 but restrict one account, A8.",
+      "The household summary reveals A8’s balance or marks every statement current.",
+      "Limit the report to authorized accounts and withhold any completeness claim.",
+    ],
     mapping: [
       "Review list · household H3, account A8, balance cutoff June 30",
       "Custody statement · H3, A8, May 31 balance, file downloaded July 2",
@@ -23,6 +28,11 @@ export const guides = {
     example: "A balance is 42 days old at the meeting cutoff. The sample desk flags balances older than 30 days and requests an updated record.",
   },
   "advisory-fee-exceptions": {
+    access: [
+      "Give client service access to the A7 billing entry but restrict fee schedule 2.",
+      "The result discloses negotiated breakpoints or labels a difference an overcharge without the schedule.",
+      "Defer the exception to the fee reviewer before communicating a correction.",
+    ],
     mapping: [
       "Billing record · account A7, second quarter, schedule 2, exclusion X",
       "Schedule register · A7, schedule 2 through June 30, exclusion X effective July 1",
@@ -44,6 +54,11 @@ export const guides = {
     example: "The billing worksheet shows $1,100 and the statement shows $1,175. The $75 gap exceeds the sample $50 review threshold.",
   },
   "manager-report-review": {
+    access: [
+      "Share the June F6 report for class A with a reviewer but restrict the attribution note.",
+      "The response quotes the private analysis or invents an explanation for a performance change.",
+      "Report the permitted figures alone and refer the narrative to the research lead.",
+    ],
     mapping: [
       "Manager M4 · fund F6, class A, June report version 2",
       "Attribution note · M4, F6, June version 2, class B",
@@ -65,6 +80,11 @@ export const guides = {
     example: "A manager reports a 14% peak drawdown. This sample desk requests an attribution note when the figure exceeds 12%.",
   },
   "capital-call-records": {
+    access: [
+      "Allow a forecaster to see E6’s cash plan while restricting the amendment to notice N4.",
+      "The forecast reveals confidential instructions or treats the original due date as confirmed.",
+      "Leave the call unconfirmed and require an authorized notice check before action.",
+    ],
     mapping: [
       "Entity E6 · notice N4, originally due May 29, amendment confirmed June 3 as the new due date",
       "Forecast · E6, version 7, N4 listed in May",
@@ -86,6 +106,11 @@ export const guides = {
     example: "A forecast lists $140,000 of available cash against $100,000 of calls. Coverage is 1.4×, below the fictional desk setting of 1.5×.",
   },
   "allocation-drift-records": {
+    access: [
+      "Share the June G4 holdings with a reporting user and restrict the current M2 policy revision.",
+      "The result exposes the restricted tolerance or recommends a trade from an older policy.",
+      "Withhold the drift decision until an authorized adviser checks the effective policy.",
+    ],
     mapping: [
       "Group G4 · model M2, holdings snapshot June 30",
       "Policy register · G4, M2 revision A through June 30, revision B from July 1",

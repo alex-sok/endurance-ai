@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "inspection-closeout": {
+    access: [
+      "Allow a contractor to open order 301 but restrict one inspection attachment on item 6.",
+      "The page shows a restricted photo thumbnail or counts inaccessible evidence as verified.",
+      "Keep item 6 open for the inspector to compare the two required views.",
+    ],
     mapping: [
       "Site 17 · work order 301, item 6 requires two different views",
       "Attachment log · order 301, item 6, uploads A2 and A3 contain the same photo",
@@ -22,6 +27,11 @@ export const guides = {
     trial: "Mix photos from two sites and include a missing signature. Compare each missing-item list with the coordinator’s review of the source files.",
   },
   "field-ticket-billing": {
+    access: [
+      "Allow the crew lead to view signed ticket 34B but block the J7 commercial rate table.",
+      "The preview shows a negotiated rate or a bill total for the eight hours.",
+      "Return the approved hours only and assign the amount check to billing.",
+    ],
     mapping: [
       "Job J7 · authorized ticket 34B, eight hours on June 5",
       "Rate table · J7, service code 2, June rate of $145 per hour",
@@ -42,6 +52,11 @@ export const guides = {
     trial: "Run one revised time ticket and a separate equipment attachment. Compare each draft to the signed hours and point to the supporting fee record.",
   },
   "maintenance-meter-records": {
+    access: [
+      "Grant a technician access to pump P4 at site N and deny access to another site with meter M1.",
+      "The service interval uses a reading from the other site or reveals its runtime.",
+      "Isolate the N readings and leave the interval unset if a local reading is missing.",
+    ],
     mapping: [
       "Site N · pump P4, meter M1, May 1 reading 1,980 hours",
       "Reading log · N, P4, meter M1, May 8 reading 2,040 hours",
@@ -62,6 +77,11 @@ export const guides = {
     trial: "Replay a meter replacement and a delayed reading. Check whether the queue distinguishes missing data from a genuine interval change.",
   },
   "backcharge-records": {
+    access: [
+      "Let a contractor see cleanup ticket 91 while keeping site E’s internal allocation notes private.",
+      "A draft names another contractor from a hidden note or assigns a debit to B8.",
+      "Require a contract reviewer to confirm responsibility from released evidence.",
+    ],
     mapping: [
       "Contract B8 · site E, cleanup ticket 91 dated April 7",
       "Field log · site E, April 7, ticket 91, foreman confirmation missing",
@@ -82,6 +102,11 @@ export const guides = {
     trial: "Supply a correctly priced ticket with the wrong site code. Compare the evidence selected and the reason for holding the charge.",
   },
   "outage-documentation": {
+    access: [
+      "Share job card 14 for outage O5 but restrict the approval register for drawing P2.",
+      "The packet marks revision B approved solely because the drawing file exists.",
+      "Stop the packet at document control until the authorized revision can be checked.",
+    ],
     mapping: [
       "Outage O5 · job card 14 requires drawing P2 at approved revision C",
       "Document register · P2 revision B approved, revision C still in draft",

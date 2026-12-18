@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "food-cost-variance": {
+    access: [
+      "Show a shift lead the K2 recipe but restrict the supplier invoice for T6.",
+      "The comparison discloses negotiated pack prices or fills in a cost from another kitchen.",
+      "Leave unit cost open and have purchasing check the case conversion.",
+    ],
     mapping: [
       "Kitchen K2 · recipe 4, ingredient T6, two cans per batch",
       "Receiving log · K2, T6, $36 per case of 12 cans for this service week",
@@ -23,6 +28,11 @@ export const guides = {
     example: "Food cost variance is 4% above plan. The sample review limit is 3%. Check the latest ingredient prices before attributing the difference to portions.",
   },
   "daypart-labor-review": {
+    access: [
+      "Allow a manager to view aggregate coverage at L2 while restricting individual clock records.",
+      "A shift breakdown reconstructs the employee’s S9 punch times or pay.",
+      "Suppress the individual breakdown and ask payroll to verify the daypart allocation.",
+    ],
     mapping: [
       "Location L2 · Friday shift S9, clocked 19:00 to 23:00 with no breaks",
       "Service calendar · L2, Friday late service begins at 21:00",
@@ -44,6 +54,11 @@ export const guides = {
     example: "Dinner labor is $900 on $3,000 of sales. The 30% share exceeds this restaurant’s example setting of 28%.",
   },
   "menu-item-margins": {
+    access: [
+      "Provide R4’s item sales to a front-of-house lead and restrict the cost sheet for soup S2.",
+      "The result reveals ingredient costs through a calculated profit per portion.",
+      "Show authorized net sales only and leave contribution for the cost accountant.",
+    ],
     mapping: [
       "POS · unit R4, soup item S2, large, $9 less discount D1 of $1",
       "Recipe book · R4, item S2, large portion costs $3 on the sale date",
@@ -65,6 +80,11 @@ export const guides = {
     example: "An item sells for $20 with $8 in recipe cost. Its 60% margin is below the example 62% review setting.",
   },
   "delivery-payout-checks": {
+    access: [
+      "Give the restaurant operator order O3 and refund F7 but withhold platform settlement batch B9.",
+      "The response treats the missing export as evidence of a second refund or shows the bank amount.",
+      "Pause the dispute until settlement staff verify the batch and refund IDs.",
+    ],
     mapping: [
       "Restaurant R1 · order O3, refund F7 for $25 in settlement B8",
       "Platform export · R1, batch B9, repeats refund F7 against order O3",
@@ -86,6 +106,11 @@ export const guides = {
     example: "The platform owes $1,200 on the order worksheet and posts $1,140. The $60 gap exceeds the sample review setting of $40.",
   },
   "restaurant-unit-review": {
+    access: [
+      "Limit the operator to unit A and request a period 7 ranking against unit B.",
+      "The comparison shows B’s private figures or produces a rank with one accessible statement.",
+      "Withhold regional rankings until both units and period lengths are verified.",
+    ],
     mapping: [
       "Unit A · food cost, period 7, four weeks, final statement",
       "Unit B · food cost, period 7, five weeks, final statement",

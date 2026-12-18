@@ -1,6 +1,9 @@
 import { searchEngines } from "./search-referral.ts";
 
-export const actions = ["calculator", "worksheet", "demo-open", "demo-use", "booking-start", "booking-confirmed"] as const;
+export const actions = [
+  "calculator", "worksheet", "demo-open", "demo-use", "booking-start", "booking-confirmed",
+  "pilot-download", "pilot-complete", "pilot-booking-start", "pilot-booking-confirmed",
+] as const;
 export type DiscoveryAction = typeof actions[number];
 
 export const eventPrefix = "/api/site/discovery/";

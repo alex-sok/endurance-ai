@@ -71,8 +71,8 @@ export const BRAIN_FAQ = {
       a: "No.",
     },
     {
-      q: "What happens if we add people?",
-      a: "Nothing until renewal. The band is set at signature and holds for twelve months.",
+      q: "Do we pay more if we add people?",
+      a: `A team of 25 signing up for Brain will pay ${BRAIN_BANDS[0].monthly} per month. A new team of 26 will pay ${BRAIN_BANDS[1].monthly} per month. Your headcount at signature sets the price for twelve months. Adding people during that term does not change the price until renewal.`,
     },
   ],
 };

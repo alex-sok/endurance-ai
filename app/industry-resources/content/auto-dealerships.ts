@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "warranty-claim-follow-up": {
+    access: [
+      "Allow a service writer to read repair 77 while restricting the W2 remittance file.",
+      "The claim view displays payment detail or treats C9 as unpaid because the remittance is hidden.",
+      "Ask warranty accounting to verify the remittance before any follow-up.",
+    ],
     mapping: [
       "Dealer W2 · repair 77, claim C9 submitted for $690",
       "Remittance · W2, claim C9, payment line 14 for $610",
@@ -22,6 +27,11 @@ export const guides = {
     trial: "Try one incomplete claim and one partially paid claim on the same day. Verify that the right task goes to service and the right one to the warranty desk.",
   },
   "special-parts-arrivals": {
+    access: [
+      "Allow a parts clerk to see special order S14 but block repair order R8.",
+      "The arrival list exposes the repair customer or recommends a pickup message.",
+      "Keep the mirror in the arrival queue until an authorized adviser confirms the match.",
+    ],
     mapping: [
       "Store 4 · special order S14, mirror M2, quantity one",
       "Repair R8 · store 4, line 6, M2 reserved under S14",
@@ -42,6 +52,11 @@ export const guides = {
     trial: "Mix a rescheduled visit and an unbooked repair on one delivery. Compare the proposed call list with the service calendar.",
   },
   "reconditioning-delays": {
+    access: [
+      "Give a vendor access to stock 71’s paint estimate without the internal service order.",
+      "A vendor summary discloses shop notes or names a technician as the cause of a delay.",
+      "Keep the job pending an internal status check and omit any assignment of fault.",
+    ],
     mapping: [
       "Stock 71 · store D3, paint operation, estimate A approved for $600",
       "Service order · D3, stock 71, paint revision B for $740",
@@ -62,6 +77,11 @@ export const guides = {
     trial: "Compare an approved estimate with a newer quote in email. Verify who is waiting on whom and which date starts the delay.",
   },
   "aged-inventory-transfers": {
+    access: [
+      "Limit an inventory manager to store N and request a comparison with store S for stock 12.",
+      "The result reveals S sales history or ranks destinations from incomplete records.",
+      "Suppress the ranking until a regional reviewer can compare both stores.",
+    ],
     mapping: [
       "Inventory · store N, stock 12, model year 2025, Touring trim",
       "History · destination S, matching year and trim, three retail sales and one transfer in June",
@@ -82,6 +102,11 @@ export const guides = {
     trial: "Use a mixed history of transfers and retail sales. Check the receiving store average after exclusions and verify the transport quote date.",
   },
   "deal-funding-follow-up": {
+    access: [
+      "Let a salesperson view the status of deal 43 but block access to lender attachments for F17.",
+      "A response shows borrower paperwork or suggests resending a document based on a hidden receipt.",
+      "Leave the request with the finance office for receipt verification.",
+    ],
     mapping: [
       "Deal 43 · dealer D2, lender reference F17, document requested at 09:10",
       "Submission log · D2, F17, receipt at 11:35 on the same day",

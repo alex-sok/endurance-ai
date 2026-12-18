@@ -44,7 +44,7 @@ export const guides: Guide[] = [
       ["Verify the saved order", "After approval, open the new order in McLeod. Check its number, stops and times against the draft. If a connection drops during confirmation, look for the saved record before trying again."],
     ],
     question: "Can a draft change the TMS by itself?",
-    explanation: "No. In this deployment, the first request produces a preview. Brain OS is instructed to wait for approval. The write tool requires a separate confirmation request to save the change. It can check for that request, but it cannot verify that a person typed the approval.",
+    explanation: "No. In this deployment, the first request produces a preview. Brain OS is instructed to wait for approval. To save the order, the McLeod connector requires a separate confirmation call. The tool can verify the call. It cannot independently verify who approved the change.",
     evidence: "At one brokerage, five people created 94 orders with Brain OS between September 21 and 11:09 a.m. Eastern on September 25, 2026. The team later voided nine. The published counts alone cannot tell us why those orders were voided.",
     sources: [
       ["McLeod integration and permissions", "/brain-os/technical#tools"],

@@ -1,5 +1,5 @@
 import { allowed, eventPath, type DiscoveryAction } from "@/lib/discovery-events";
-import { searchSignal } from "@/lib/search-referral";
+import { searchSignal, setPilotActivity } from "@/lib/search-referral";
 
 const sent = new Set<DiscoveryAction>();
 
@@ -16,11 +16,19 @@ export function analyticsEnabled() {
 }
 
 export function trackDiscovery(action: DiscoveryAction) {
-  if (!analyticsEnabled() || sent.has(action)) return;
+  if (!analyticsEnabled()) {
+    setPilotActivity(false);
+    return;
+  }
+  if (sent.has(action)) return;
   const signal = searchSignal();
   if (!signal) return;
-  const path = eventPath(signal.engine, action, signal.tagged);
+  // A booking sends one event, with or without prior pilot activity.
+  const routeAction = signal.pilot && (action === "booking-start" || action === "booking-confirmed")
+    ? `pilot-${action}` as const : action;
+  const path = eventPath(signal.engine, routeAction, signal.tagged);
   if (!path) return;
+  if (action === "pilot-download" || action === "pilot-complete") setPilotActivity(true);
   sent.add(action);
   // Never interrupt a download or booking if analytics is unavailable.
   void fetch(path, {method: "POST", keepalive: true, credentials: "same-origin", referrerPolicy: "origin"})
@@ -28,6 +36,7 @@ export function trackDiscovery(action: DiscoveryAction) {
 }
 
 export function watchDiscovery() {
+  if (!analyticsEnabled()) setPilotActivity(false);
   const abort = new AbortController();
   const options = {capture: true, signal: abort.signal};
   document.addEventListener("input", event => {
@@ -37,6 +46,7 @@ export function watchDiscovery() {
   document.addEventListener("click", event => {
     const target = event.target;
     if (!event.isTrusted || !(target instanceof Element)) return;
+    if (target.closest('a[data-pilot-kit][download]')) trackDiscovery("pilot-download");
     if (target.closest('a[href="/resources/freight-review.xlsx"], a[href="/resources/operations-review.xlsx"], a[href="/resources/unbilled-loads-practice.csv"]')) {
       trackDiscovery("worksheet");
     }

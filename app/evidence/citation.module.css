@@ -1,0 +1,37 @@
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  margin-top: .45rem;
+  font-size: .87rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: #b8bec6;
+}
+.tools :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .35rem .52rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  gap: .38rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .89rem;
+  font-weight: 450;
+  letter-spacing: normal;
+  line-height: 1.35;
+  border: none;
+  border-radius: .4rem;
+}
+.tools :is(button, a):hover { background: #ffffff12; color: white }
+.tools :is(button, a, textarea):focus-visible { outline: 2px solid white; outline-offset: 2px }
+.tools svg { color: inherit }
+.manual { display: block; flex: 0 0 100%; font-size: .92rem; white-space: normal; min-width: 0 }
+.manual textarea { display: block; width: 100%; font: inherit; font-size: 1rem; color: white; background: #14171b; padding: .65rem; border-radius: .5rem; margin-top: .3rem }
+:global(main) [id]:has(> .tools), :global(main) [id]:has(> dt > .tools) { scroll-margin-top: 6.5rem }
+@media print { .tools { display: none } }

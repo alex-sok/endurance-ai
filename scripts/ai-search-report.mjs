@@ -50,18 +50,20 @@ for (let first = start; first < end; first += 7 * day) {
     const status = row.http_status;
     statuses[status] = (statuses[status] ?? 0) + row.vercel_request_count_sum;
   }
-  // Split by source group so high-volume windows fit the 50-group limit.
+  // Limit each query to four sources (40 possible action paths).
   for (const [name, engines] of Object.entries(engagement)) {
-    const sources = name === "Source tag only" ? ["tag-"] :
+    const sources = name === "Source tag only" ? [...new Set(Object.values(aiHosts))].map(engine => "tag-" + engine.toLowerCase() + "/") :
       searchEngines.filter(engine => referralLabel(engine) === name).map(engine => engine.toLowerCase() + "/");
-    const filter = sources.map(s => `startswith(request_path, '${eventPrefix}${s}')`).join(" or ");
-    for (const row of totals(first, last, post + " and (" + filter + ")", "request_path")) {
-      const event = parseEvent(row.request_path);
-      if (!event || (event.tagged ? "Source tag only" : referralLabel(event.engine)) !== name) {
-        throw new Error("Unexpected discovery event path");
+    for (let start = 0; start < sources.length; start += 4) {
+      const filter = sources.slice(start, start + 4).map(s => `startswith(request_path, '${eventPrefix}${s}')`).join(" or ");
+      for (const row of totals(first, last, post + " and (" + filter + ")", "request_path")) {
+        const event = parseEvent(row.request_path);
+        if (!event || (event.tagged ? "Source tag only" : referralLabel(event.engine)) !== name) {
+          throw new Error("Unexpected discovery event path");
+        }
+        const counts = engines[event.engine] ??= Object.fromEntries(actions.map(a => [a, 0]));
+        counts[event.action] += row.vercel_request_count_sum;
       }
-      const counts = engines[event.engine] ??= Object.fromEntries(actions.map(a => [a, 0]));
-      counts[event.action] += row.vercel_request_count_sum;
     }
   }
 }
@@ -69,7 +71,8 @@ console.log(JSON.stringify({
   host, from: iso(start), untilExclusive: iso(end),
   measure: "HTML GET requests. Counts may include repeats or automation. Missing referrers are invisible.",
   aiReferralsHttp200: referrals,
-  conversionMeasure: "Opted-in actions, once per page load per action. Worksheet requests and booking confirmations are browser signals. Reconcile bookings in the CRM.",
+  actionKeys: actions,
+  conversionMeasure: "Opted-in actions once per page load. Pilot and ordinary booking counts are disjoint. A completed checklist can include holds. Verify bookings in the CRM.",
   engagement,
   botRequestsByHttpStatus: crawlers,
 }, null, 2));

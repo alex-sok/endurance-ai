@@ -2,6 +2,11 @@ import type { Guide } from "./types";
 
 export const guides = {
   "rfq-response-planning": {
+    access: [
+      "Give a proposal writer access to RFQ 31 but withhold the L7 archive.",
+      "The draft includes library project details or an unapproved staff profile.",
+      "Remove the draft from review and ask the proposal lead for an approved reference.",
+    ],
     mapping: [
       "RFQ 31 · May 4 amendment, civic projects, two staff profiles",
       "Archive · library project L7, approved description, principal résumé dated April 9",
@@ -22,6 +27,11 @@ export const guides = {
     trial: "Give both options a revised page limit and a library of mixed project types. Check the contents against the RFQ and verify every résumé version.",
   },
   "submittal-coordination": {
+    access: [
+      "Allow the trade coordinator to see submittal 081 but hide the consultant’s reply on A5.",
+      "A suggested response quotes a private comment or marks revision C approved.",
+      "Keep the review open until the consultant releases a response for that revision.",
+    ],
     mapping: [
       "Project A5 · submittal 081, revision C, door detail 7",
       "Consultant log · A5, 081, response on revision B, detail 7",
@@ -42,6 +52,11 @@ export const guides = {
     trial: "Provide two submissions and a response referring only to the first. Compare the revision and consultant named in each proposed reply.",
   },
   "design-scope-fees": {
+    access: [
+      "Give a designer the hours for proposal 18 without access to the senior rate schedule.",
+      "The preview shows a fee total that would reveal the restricted hourly rate.",
+      "Show the hours alone and route pricing to the proposal principal.",
+    ],
     mapping: [
       "Proposal 18 · scope B, design phase, senior designer, 32 hours",
       "Rate schedule · proposal 18, design, senior designer at $150 per hour from May 1",
@@ -62,6 +77,11 @@ export const guides = {
     trial: "Give each approach a client email changing hours on one phase. Compare which lines change and whether the original proposal stays intact.",
   },
   "unbilled-design-work": {
+    access: [
+      "Let the project lead see A3 time entry T82 but restrict billing detail on invoice 27.",
+      "A result labels the time unbilled or exposes the value of line 6.",
+      "Leave billing status unresolved for the project accountant.",
+    ],
     mapping: [
       "Project A3 · design development, time entry T82 for five hours",
       "Invoice 27 · A3, line 6, includes three hours from T82",
@@ -82,6 +102,11 @@ export const guides = {
     trial: "Use one corrected time entry and a partial invoice. Reconcile remaining work to entry IDs and verify that fee usage is reported independently.",
   },
   "drawing-revision-review": {
+    access: [
+      "Share issue 4 for A6 east with the field team. Restrict the reviewer’s letter.",
+      "A summary quotes the letter or clears the hardware on D14 for release.",
+      "Refer the opening to the design reviewer and keep the drawing status unchanged.",
+    ],
     mapping: [
       "Project A6 · east building, door D14, issue 4, hardware section 08 71 00",
       "Reviewer letter · A6 east, D14, issue 4, revised closer specified",

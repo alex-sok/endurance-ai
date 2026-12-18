@@ -78,6 +78,16 @@ for (const area of document.querySelectorAll('[data-switcher]')) {
     });
   });
   panels.forEach((p,i) => p.querySelector('[data-advance]')?.addEventListener('click',()=>choose((i+1)%triggers.length,true)));
+  if (area.matches('.rate-table')) {
+    const selectLinkedRate = () => {
+      const index = triggers.findIndex(button => button.closest('tr')?.id === location.hash.slice(1));
+      if (index < 0) return;
+      choose(index);
+      area.scrollIntoView({block:'start',behavior:'instant'});
+    };
+    window.addEventListener('hashchange', selectLinkedRate);
+    selectLinkedRate();
+  }
 }
 function openLinkedIndustry(){
   const target=document.getElementById(location.hash.slice(1));

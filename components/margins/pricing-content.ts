@@ -61,15 +61,15 @@ export const TRUST_BLOCK = {
   title: "The pilot and mispayment credit",
   points: [
     {
-      label: "The pilot is free",
+      id: "free-pilot", label: "The pilot is free",
       body: "Two to three days on your own loads. If it finds less than a year of Margins costs, we say so and we do not sell you the year.",
     },
     {
-      label: "A credit tied to mispayments caught",
-      body: `The mispayment threshold is ${PRICE.warrantyBar}. If Margins catches less than ${PRICE.warrantyBar} in mispayments before payment during your first twelve months, the stated credit is ${PRICE.implementation}.`,
+      id: "mispayment-credit", label: "A credit tied to mispayments caught",
+      body: `If Margins identifies less than ${PRICE.warrantyBar} in mispayments before payment in the first twelve months, the stated credit is ${PRICE.implementation}.`,
     },
     {
-      label: "How do the two credits interact?",
+      id: "credit-terms", label: "How do the two credits interact?",
       body: "The implementation credit starts when your third live run closes. The mispayment credit depends on the amount caught. Use your written quote to confirm eligibility, timing and whether the credits can be combined before calculating your total cost.",
     },
   ],

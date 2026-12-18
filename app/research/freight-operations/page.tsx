@@ -3,7 +3,8 @@ import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArticleByline, ArticleData, StructuredData } from "@/app/structured-data";
 import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
-import { display, result, observations, download, studyPath as path } from "./analysis";
+import { Citation } from "@/app/evidence/citation";
+import { display, result, observations, download, studySources, studyPath as path } from "./analysis";
 import ui from "../../evidence/pages.module.css";
 
 export const metadata = pageMetadata(path);
@@ -15,12 +16,12 @@ export default function FreightResearch() {
   const [creations, voids] = observations[0].measures;
   const [frequency, exposure] = observations[1].measures;
   return <Frame current="/case-studies">
-    <ArticleData path={path} product="/" alsoAbout="/margins" headline={title} sources={observations.map(item => item.source)}/>
+    <ArticleData path={path} product="/" alsoAbout="/margins" headline={title} sources={studySources}/>
     <StructuredData graph={[{
       "@type": "Dataset", "@id": url + "#observations", name: title, url,
       description: publicPages[path].description, creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
       variableMeasured: observations.flatMap(item => item.measures.map(m => m[0])),
-      isBasedOn: observations.map(item => SITE_URL + item.source),
+      isBasedOn: studySources.map(source => SITE_URL + source),
       distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE_URL + download }],
     }]}/>
     <main id="main" className={ui.page}>
@@ -32,6 +33,7 @@ export default function FreightResearch() {
           <ArticleByline path={path}/>
           <nav className={ui.links} aria-label="Study sections">
             <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
+            <a href="#workload">Review workload</a><a href="#adoption">Participation</a><a href="#usage">Questions</a>
             <a href="#cite">Cite the findings</a>
             <a href={download} download><Download size={17}/>Download the data · CSV</a>
           </nav>
@@ -42,11 +44,14 @@ export default function FreightResearch() {
           </div>
           <div className="ledger-text">
             {item.anchor === "dispatch" ? <p>In this dispatch study, <strong>{display(voids)}</strong> of the {fmt(voids[2])} new orders were later voided through Brain OS. Order creation accounted for {display(creations)} of all {fmt(creations[2])} recorded changes.</p>
-              : <p>Estimated exposure per duplicate load was <strong>{"$" + result(exposure)}</strong>. Across 20 closed weekly runs, Margins flagged roughly {"$" + fmt(exposure[1])} in potential double payments for {fmt(exposure[2])} duplicate loads.</p>}
+              : item.anchor === "payroll" ? <p>Estimated exposure per duplicate load was <strong>{"$" + result(exposure)}</strong>. Across 20 closed weekly runs, Margins flagged roughly {"$" + fmt(exposure[1])} in potential double payments for {fmt(exposure[2])} duplicate loads.</p> : null}
             <p>{item.method}</p>
             <dl className={ui.stats}>{item.measures.map(metric =>
-              <div key={metric[0]}>
-                <dt>{metric[0]}<small>{metric[4] === "USD" && "≈ $"}{fmt(metric[1])} ÷ {fmt(metric[2])}{metric[3] !== 1 && " × " + fmt(metric[3])}</small></dt>
+              <div key={metric[0]} id={metric[6]}>
+                <dt>{metric[0]}<small>{metric[4] === "USD" && "≈ $"}{fmt(metric[1])} ÷ {fmt(metric[2])}{metric[3] !== 1 && " × " + fmt(metric[3])}</small>
+                  <Citation anchor={metric[6]} label={metric[0]} source={item.source}
+                    text={`${item.product} at one freight brokerage · ${item.window}. ${metric[0]} · ${display(metric)}${metric[4] === "per 10,000" ? " per 10,000 loads" : ""} (${fmt(metric[1])} ÷ ${fmt(metric[2])}${metric[3] !== 1 ? " × " + fmt(metric[3]) : ""}). ${item.limit}`}/>
+                </dt>
                 <dd>{display(metric)}</dd>
               </div>)}</dl>
             <p>{item.interpretation}</p>
@@ -62,6 +67,7 @@ export default function FreightResearch() {
             <p>Endurance AI Labs recorded {fmt(creations[1])} new orders among {fmt(creations[2])} changes at one freight brokerage from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided {fmt(voids[1])} of those orders through Brain OS.</p>
             <h3><a className="inline" href="#payroll">Duplicate commission payments</a></h3>
             <p>In a separate study of 20 closed weekly pay runs from March 29 through August 16, 2026, Endurance AI Labs found {fmt(frequency[1])} duplicate loads among {fmt(frequency[2])} loads priced at one brokerage. Potential duplicate payouts totaled approximately {"$" + fmt(exposure[1])}.</p>
+            <p>Use the copy button beside any result to include its calculation, observation window, limits and source link.</p>
             <p>Source · Endurance AI Labs, <cite>{title}</cite> (2026). Include the observation window and link to the relevant calculation when quoting a figure.</p>
           </div>
         </section>
@@ -69,7 +75,7 @@ export default function FreightResearch() {
           <div><h2>How to use these figures</h2></div>
           <div className="ledger-text">
             <p>These are new calculations from two Endurance case studies. Each study covers a single operation and a different observation window. Compare each result with your own records using the same definitions. Do not combine the samples or extrapolate to the freight industry.</p>
-            <p>The download contains aggregate figures and the five calculations. Multiply each numerator by its multiplier and divide by its denominator before rounding. The original commission exposure was approximate.</p>
+            <p>The download contains aggregate figures and all ten calculations. Multiply each numerator by its multiplier and divide by its denominator before rounding. The original commission exposure was approximate.</p>
             <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
           </div>
         </section>

@@ -45,8 +45,9 @@ function Pilot({ guide, sector }: { guide: RecordData; sector: Sector }) {
   </div>;
 }
 
-function FieldMapping({ guide, topic, sector }: { guide: RecordData; topic: Topic; sector: Sector }) {
+function FieldMapping({ guide, topic }: { guide: RecordData; topic: Topic }) {
   const [source, related, expected] = guide.mapping;
+  const [scenario, failure, response] = guide.access;
   return <section className="wrap chapter ledger" id="example">
     <div>
       <p className="eyebrow">Fictional field mapping</p>
@@ -61,8 +62,13 @@ function FieldMapping({ guide, topic, sector }: { guide: RecordData; topic: Topi
       <p><strong>Exception test</strong> · {guide.test}</p>
       <div id="permissions">
         <h3>{topic.title} pilot permissions</h3>
-        <p><strong>Who should review the records?</strong> {guide.reviewer}. In this {sector.name.toLowerCase()} pilot, verify the match fields against the source records before accepting a result.</p>
-        <p><strong>What if a user lacks permission?</strong> Run the same pilot lookup as a user without access. Verify that neither the record nor a summary appears. Keep writes disabled and show the reviewer the time of the last successful read.</p>
+        <p><strong>Who should review the records?</strong> {guide.reviewer}. Check the match above with an authorized test account and record the last successful read.</p>
+        <p><strong>What if a user lacks permission?</strong> {scenario}</p>
+        <dl className={ui.mapping} data-access-test="">
+          <div><dt>Fail the test if this happens</dt><dd>{failure}</dd></div>
+          <div><dt>Expected response</dt><dd>{response}</dd></div>
+        </dl>
+        <p>Keep writes disabled. For restricted information, verify that neither the record nor a summary appears in results, previews or exports.</p>
       </div>
       <p><strong>Measure</strong> · Track {topic.metric}.</p>
     </div>
@@ -175,7 +181,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
               <p className={ui.follow}>Before closing the review, check {guide.keys}.</p>
             </div>
           </section>
-        ) : comparison ? <Comparison guide={guide} topic={topic} sector={sector}/> : <FieldMapping guide={guide} topic={topic} sector={sector}/>}
+        ) : comparison ? <Comparison guide={guide} topic={topic} sector={sector}/> : <FieldMapping guide={guide} topic={topic}/>}
         <section className="wrap chapter ledger" id="scope">
           <div><p className="eyebrow">Scope and evidence</p><h2>What to confirm</h2></div>
           <div className="ledger-text">

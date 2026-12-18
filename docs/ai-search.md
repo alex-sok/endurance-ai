@@ -54,8 +54,14 @@ The `engagement` section groups successful, same-origin POSTs by source and acti
 | worksheet | Requested an Excel worksheet or practice CSV. The browser may cancel the save. |
 | demo-open | Selected an embedded demo, full-screen demo or workflow |
 | demo-use | Interacted with a sample workspace in a dialog or its catalog. Standalone full-screen actions stay outside the parent page. |
+| pilot-download | Requested a pilot kit. Saving the file can still be canceled. |
+| pilot-complete | Set all six checks to pass or hold. Neither answers nor the kit name are sent. |
+| pilot-booking-start | Received a scheduling ticket following a kit request or completed checklist in this referral window. |
+| pilot-booking-confirmed | Received a confirmation following either pilot action in this referral window. |
 | booking-start | Received a scheduling ticket after submitting the contact form |
 | booking-confirmed | Received confirmation after choosing a slot. Reconcile totals with CRM records for cancellations and actual attendance. |
+
+The pilot flag is a boolean on the current opt-in referral. It never extends the original 30 minutes or goes to the inquiry or booking service. Removing consent clears the flag. The server accepts only the existing fixed source and action routes with no request body. Count each pilot booking once in the overall booking total. The pilot table reports the subset. A checklist with a hold still counts as completed. Earlier dashboard snapshots without pilot instrumentation display “unavailable.”
 
 For the staging test, use a fresh tab and an organic source. Confirm default-off, opt-in and opt-out. Use local fixtures for scheduling. Keep test bookings and inquiries out of the live CRM.
 
@@ -88,6 +94,8 @@ Use `app/evidence/references.ts` for outside sources. Confirm the passage suppor
 Keep the freight analysis in `app/research/freight-operations/analysis.ts` aligned with the two published summaries. Keep the time windows and denominators separate. The research page and its downloadable table share the same calculations. Any change to the operations formulas requires a matching revision to the Excel file and the browser tests. The crawl checks the twelve example cells. It also checks the Financial Ops examples and all four product entries against their shared pricing terms. Also change the inputs in a spreadsheet editor and check zero, blank, excess-payment and partial-payment cases.
 
 For a private answer test, capture only the main text of Endurance pages. Rank pages for unbranded questions before giving the first result to a reading model. Record the intended page's rank, competing pages, answer span, expected phrase and the output when given the intended page directly. Keep initial and revised scenarios separate. A rerun after editing measures the same questions. Use new questions for an independent sample. Measure public citations separately after release.
+
+The research page includes ten aggregate measures. Use the same source totals, time windows and calculation IDs in the downloadable CSV, citations and page. Compare the two full Monday–Thursday periods for message volume. The later Friday is incomplete. Weekly participant counts cover distinct people within each window, so the counts alone cannot establish retention. For pricing links, test that opening a tier fragment selects the correct row. Cite each credit separately and refer buyers to their written quote.
 
 ### Publisher monitoring
 
@@ -124,6 +132,8 @@ python3 scripts/answer-challenges.py "$D/pages.json" "$MODEL" "$D/answers.json"
 python3 scripts/build-visibility.py --requests "$D/public.json" "$D/staging.json" \
   --reports "$D/reports.json" --answers "$D/answers.json" --output "$D/visibility.html"
 ```
+
+To include the 18 alternate phrasings from `docs/answer-variations.json`, run the reader again with `--variations` and a separate output file. Pass this file to `build-visibility.py --variations` and optionally provide `--variations-before` for comparison. Use a fresh question set for future independent checks after these results have been seen.
 
 Open the private report locally. **Update data** accepts fresh JSON snapshots, the Search Console query CSV and Bing's grounding query and cited page tables. Select the export window and save a new private copy. Query and page samples can omit activity. Compare reported citations separately from crawler requests and referrals. Review the excerpts and source links for each missed question. A phrase match alone cannot establish whether an assistant gave sound advice.
 

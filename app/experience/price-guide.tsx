@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { GuideLink } from "@/app/guides/guide-link";
 import type { publicPages } from "@/lib/seo";
 import { Plus } from "lucide-react";
+import { Citation } from "@/app/evidence/citation";
+import { PRICE } from "@/components/margins/pricing-content";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 
 export function PriceGuide({ children }: { children: ReactNode }) {
@@ -108,6 +110,10 @@ export function RateTable({
   title: string;
 }) {
   const unit = product === "Brain" ? "People" : "Payees";
+  const rateId = (range: string) => product.toLowerCase() + "-" + range.toLowerCase().replaceAll(" ", "-");
+  const basis = product === "Brain" ? "people with access" : "weekly payees";
+  const note = product === "Brain" ? "The band is set at signature for twelve months." :
+    "List price effective " + PRICE.effective + ". Implementation and credits are separate. Check the written quote.";
   return (
     <section
       className={"rate-table price-panel rates-" + product.toLowerCase()}
@@ -137,6 +143,9 @@ export function RateTable({
               </>
             )}
             <RateChart bands={bands} selected={i} />
+            <Citation anchor={rateId(range)} label={product + " rates for " + range + " " + basis}
+              text={product + " pricing · " + range + " " + basis + " · " +
+                (monthly === "Quoted" ? "Custom quote." : monthly + " per month, " + annual + " per year.") + " " + note}/>
           </div>
         ))}
       </div>
@@ -152,7 +161,7 @@ export function RateTable({
           </thead>
           <tbody>
             {bands.map(({ range, monthly, annual }, i) => (
-              <tr key={range}>
+              <tr key={range} id={rateId(range)}>
                 <th scope="row">
                   <button
                     type="button"
