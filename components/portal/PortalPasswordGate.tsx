@@ -13,8 +13,6 @@ export function PortalPasswordGate({ slug }: Props) {
   const [name,     setName]     = useState("");
   const [email,    setEmail]    = useState("");
   const [password, setPassword] = useState("");
-  const [setup,setSetup] = useState(false);
-  const [replacement,setReplacement] = useState("");
   const [error,    setError]    = useState<string | null>(null);
   const [loading,  setLoading]  = useState(false);
 
@@ -27,22 +25,11 @@ export function PortalPasswordGate({ slug }: Props) {
       const res = await fetch(`/api/portal/${slug}/auth`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), password, replacement:setup ? replacement : undefined }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), password }),
       });
       if (res.ok) {
         window.location.reload();
-      } else if (res.status === 428) {
-        setSetup(true);
-      } else if (res.status === 422) {
-        setError("Use a different password of at least 12 characters and at most 72 bytes.");
-      } else if (res.status === 409 || res.status === 410) {
-        setSetup(false);
-        setPassword("");
-        setReplacement("");
-        setError("The setup code has expired or was already used. Sign in or request a fresh code.");
       } else if (res.status === 401) {
-        setSetup(false);
-        setReplacement("");
         setError("Incorrect access code. Try again.");
         setPassword("");
       } else {
@@ -60,9 +47,7 @@ export function PortalPasswordGate({ slug }: Props) {
       <section className="w-full max-w-sm">
         <Image unoptimized width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="mb-8 h-5 w-auto" />
         <h1 className="text-4xl font-medium tracking-tight">Private briefing</h1>
-        <p className="mb-8 mt-2 text-base text-muted-ash">
-          {setup ? "Choose a password for future visits. Save it in your password manager." : "Enter your email and password or one-time setup code."}
-        </p>
+        <p className="mb-8 mt-2 text-base text-muted-ash">Enter your email and the access code you received.</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <UnderlineField
             label="Name (optional)"
@@ -79,40 +64,22 @@ export function PortalPasswordGate({ slug }: Props) {
             onChange={(e) => { setEmail(e.target.value); setError(null); }}
             required
           />
-          {setup ? (
-            <UnderlineField
-              key="new-password"
-              label="New password"
-              type="password"
-              autoComplete="new-password"
-              value={replacement}
-              onChange={(e) => { setReplacement(e.target.value); setError(null); }}
-              required
-              minLength={12}
-              maxLength={72}
-              autoFocus
-              hint="Use at least 12 characters and at most 72 bytes."
-              error={error ?? undefined}
-            />
-          ) : (
-            <UnderlineField
-              key="current-password"
-              label="Password or setup code"
-              autoComplete="current-password"
-              type="password"
-              value={password}
-              onChange={(e) => { setPassword(e.target.value); setError(null); }}
-              required
-              error={error ?? undefined}
-            />
-          )}
+          <UnderlineField
+            label="Access code"
+            autoComplete="current-password"
+            type="password"
+            value={password}
+            onChange={(e) => { setPassword(e.target.value); setError(null); }}
+            required
+            error={error ?? undefined}
+          />
 
           <Btn
             type="submit"
-            disabled={!email.trim() || !password.trim() || (setup && !replacement) || loading}
+            disabled={!email.trim() || !password.trim() || loading}
             className="w-full py-2.5"
           >
-            {loading ? "Verifying…" : setup ? "Set password and enter" : "Open briefing"}
+            {loading ? "Verifying…" : "Open briefing"}
           </Btn>
         </form>
         <p className="mt-6 text-sm text-muted-ash">

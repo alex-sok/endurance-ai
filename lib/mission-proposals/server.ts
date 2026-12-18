@@ -1,6 +1,5 @@
 import "server-only";
-import { nonProduction } from "@/lib/security-store";
-import { verifySession } from "@/lib/sessions";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import postgres from "postgres";
 import { proposalSchema, type Proposal } from "./model";
@@ -17,7 +16,7 @@ let connection: ReturnType<typeof postgres> | undefined;
 function publicationDb() {
   // Preview must never fall back to the production reader credential.
   const url = (
-    nonProduction
+    process.env.VERCEL_ENV === "preview"
       ? process.env.PREVIEW_PROPOSAL_DATABASE_URL
       : process.env.PROPOSAL_DATABASE_URL
   )?.trim();
@@ -50,7 +49,16 @@ export async function readPublishedPdf(
   >`select pdf from mission_published_proposals where id=${p.id} and revision=${p.revision} and password_hash=${p.password_hash} limit 1`;
   return row?.pdf ?? null;
 }
+export function proposalToken(slug: string, passwordHash: string) {
+  const secret = process.env.PORTAL_SESSION_SECRET;
+  if (!secret) throw new Error("Portal session secret is not configured.");
+  return createHmac("sha256", secret)
+    .update(`proposal:${slug}:${passwordHash}`)
+    .digest("hex");
+}
 export async function canReadProposal(p: PublishedProposal) {
-  const id = (await cookies()).get('proposal_auth_' + p.slug)?.value;
-  return Boolean(await verifySession(id, 'proposal:' + p.slug, p.password_hash));
+  const offered = (await cookies()).get(`proposal_auth_${p.slug}`)?.value ?? "";
+  const a = Buffer.from(offered),
+    b = Buffer.from(proposalToken(p.slug, p.password_hash));
+  return a.length === b.length && timingSafeEqual(a, b);
 }

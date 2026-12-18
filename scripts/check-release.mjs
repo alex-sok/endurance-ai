@@ -1,7 +1,7 @@
 // Authenticated GETs only. Never request decryption or log API responses.
 import {execFileSync} from "node:child_process";
 const website = ["WEBSITE_DATABASE_URL","WEBSITE_SESSION_SECRET","WEBSITE_ROUTING_SECRET","ENDURANCE_CRM_KEY"];
-const portal = ["WEBSITE_ADMIN_EMAILS","WEBSITE_WEBHOOK_SIGNING_KEY","NEXT_PUBLIC_SUPABASE_URL",
+const portal = ["ADMIN_SECRET","PORTAL_SESSION_SECRET","SUPABASE_WEBHOOK_SECRET","NEXT_PUBLIC_SUPABASE_URL",
   "NEXT_PUBLIC_SUPABASE_ANON_KEY","SUPABASE_SERVICE_ROLE_KEY"];
 const project = "/projects/endurance-ai";
 const read = path => JSON.parse(execFileSync("vercel",["api",path,"--method","GET","--scope","endurance-ai-labs-17c7b906"],
@@ -33,7 +33,7 @@ try {
   }
   if (!prod.some(r=>r.key==="INVESTMENTS_PASSWORD"))
     console.log("Optional investments access stays disabled unless configured separately.");
-  console.log("Metadata checks only. Verify actual credentials, migrations, MFA and sender signatures separately.");
+  console.log("Metadata checks only. Verify sign-in and integration behavior independently.");
   issues.forEach(issue=>console.error(issue));
   if (issues.length) process.exitCode=1;
   else console.log("Required bindings and environment scopes present.");

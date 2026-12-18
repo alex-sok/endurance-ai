@@ -21,8 +21,8 @@ export async function POST(request: Request) {
   if (!await allowInquiry(lead)) return new Response(null,{status:429});
   try {
     const booking = await recordLead(lead);
-    if (lead.source !== "meeting" && hasPortalStore()) {
-      // Keep the existing waitlist for early access and pricing requests.
+    if (process.env.VERCEL_ENV !== "production" && lead.source !== "meeting" && hasPortalStore()) {
+      // Only isolated test environments have the optional waitlist mirror.
       // The CRM remains the confirmation boundary for public submissions.
       try {
         const { email, name, company, source } = lead;

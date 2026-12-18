@@ -1,47 +1,43 @@
+import { readJson, sameOrigin } from "@/lib/http-security";
+import { equal } from "@/lib/security-store";
 import { cookies } from "next/headers";
-import { z } from "zod";
-import { allowedAdmin } from "@/lib/admin-auth";
-import { createClient } from "@/lib/supabase/server";
+import { computeAdminToken } from "@/lib/admin-auth";
 import { rateLimit, getIP } from "@/lib/rate-limit";
-import { readJson, sameOrigin, privateHeaders } from "@/lib/http-security";
-import { issueSession, cookieOptions, revoke } from "@/lib/sessions";
 
-const credentials = z.object({
-  email: z.string().trim().email().max(254).toLowerCase(),
-  password: z.string().min(1).max(256),
-  code: z.string().regex(/^\d{6}$/),
-});
+export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  const denied = () => Response.json({ error: "Sign-in failed." }, { status: 401, headers: privateHeaders });
-  if (!sameOrigin(request)) return denied();
-  if (!await rateLimit("admin-auth:" + getIP(request),5,60_000)) {
-    return Response.json({ error: "Please try again later." },{ status:429 });
+  if (!sameOrigin(request)) return new Response(null, {status:403});
+  // ── Rate limiting — 5 attempts per minute per IP ──────────────────────────
+  const ip = getIP(request);
+  if (!await rateLimit("admin-auth:" + ip, 5, 60_000)) {
+    return Response.json({ error: "Too many attempts — try again later" }, { status: 429 });
   }
-  const input = credentials.safeParse(await readJson(request,2048).catch(() => null));
-  if (!input.success || !allowedAdmin(input.data.email)) return denied();
-  const { email, password, code } = input.data;
-  if (!await rateLimit("admin-account:" + email,8,900_000)) return denied();
+
   try {
-    const { auth } = await createClient();
-    const result = await auth.signInWithPassword({email,password});
-    if (result.error || !result.data.session) return denied();
-    try {
-      const user = result.data.user;
-      if (!user?.id || !user.email_confirmed_at || user.email?.toLowerCase() !== email) return denied();
-      const factors = await auth.mfa.listFactors();
-      const factor = factors.data?.totp.find(f => f.status === "verified");
-      if (!factor) return denied();
-      const check = await auth.mfa.challengeAndVerify({factorId:factor.id,code});
-      if (check.error || !check.data?.access_token || check.data.user?.id !== user.id ||
-          !check.data.user.email_confirmed_at || check.data.user.email?.toLowerCase() !== email) return denied();
-      // The auth client is scoped to this request and holds only the provider's session.
-      const assurance = await auth.mfa.getAuthenticatorAssuranceLevel();
-      if (assurance.error || assurance.data?.currentLevel !== "aal2") return denied();
-      const jar = await cookies();
-      await revoke(jar.get("admin_auth")?.value);
-      jar.set("admin_auth", await issueSession("admin","mfa-v1",3600,email),cookieOptions(3600));
-      return Response.json({ok:true},{headers: privateHeaders});
-    } finally { await auth.signOut({scope:"local"}).catch(() => {}); }
-  } catch { return denied(); }
+    const { password } = await readJson(request, 2048);
+    const adminSecret = process.env.ADMIN_SECRET;
+
+    if (!adminSecret) {
+      return Response.json({ error: "ADMIN_SECRET not configured" }, { status: 500 });
+    }
+
+    if (typeof password !== "string" || !equal(password, adminSecret)) {
+      return Response.json({ error: "Invalid password" }, { status: 401 });
+    }
+
+    const token = computeAdminToken();
+    const cookieStore = await cookies();
+    cookieStore.set("admin_auth", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: 60 * 60 * 8, // 8 hours
+      path: "/",
+    });
+
+    return Response.json({ ok: true });
+  } catch {
+    return Response.json({ error: "Invalid request" }, { status: 400 });
+  }
 }

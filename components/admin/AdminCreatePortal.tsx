@@ -117,7 +117,7 @@ export default function AdminCreatePortal() {
 
           <div className="space-y-3">
             <ResultRow label="Portal URL" value={result.portal_url} />
-            <p>Share the one-time setup code separately. It expires in 24 hours.</p>
+            <p>Share the client password separately.</p>
           </div>
 
           {result.sync && (
@@ -170,10 +170,9 @@ export default function AdminCreatePortal() {
         <UnderlineField
           type="password"
           autoComplete="new-password"
-          minLength={12}
           maxLength={72}
-          label="One-time setup code"
-          hint="Use a unique code of at least 12 characters. Valid for 24 hours."
+          label="Password"
+          hint="Use a unique password for this client."
           value={form.password}
           onChange={(e) => set("password", e.target.value)}
           required

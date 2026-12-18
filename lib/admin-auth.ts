@@ -1,10 +1,12 @@
-import { verifySession } from "@/lib/sessions";
-import { hasPortalStore } from "@/lib/supabase/server";
-export function allowedAdmin(email: string) {
-  const entries = process.env.WEBSITE_ADMIN_EMAILS?.split(",").map(x => x.trim().toLowerCase());
-  return !!email && entries?.includes(email) && hasPortalStore();
+import { equal } from "@/lib/security-store";
+import { createHmac } from "crypto";
+
+export function computeAdminToken(): string {
+  const secret = process.env.ADMIN_SECRET ?? "";
+  if (!secret) return "";
+  return createHmac("sha256", secret).update("endurance-admin-v1").digest("hex");
 }
-export async function adminAuthorized(token: string | undefined) {
-  const session = await verifySession(token,"admin","mfa-v1");
-  return Boolean(session && allowedAdmin(session.subject));
+
+export function adminAuthorized(token: string | undefined) {
+  return !!token && equal(token, computeAdminToken());
 }

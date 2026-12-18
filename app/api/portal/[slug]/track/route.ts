@@ -1,7 +1,7 @@
 import { sameOrigin } from "@/lib/http-security";
 import { cookies } from "next/headers";
 import { readEvent } from "@/lib/analytics";
-import { verifySession } from "@/lib/sessions";
+import { portalAuthorized } from "@/lib/portal-auth";
 import { createClient, hasPortalStore } from "@/lib/supabase/server";
 import { rateLimit, getIP } from "@/lib/rate-limit";
 
@@ -30,11 +30,11 @@ export async function POST(
 
   const supabase = await createClient(true);
 
-  const {data:portal} = await supabase.from("portals").select("id,credential_epoch").eq("slug",slug).eq("is_published",true).single();
-  if (!portal?.credential_epoch) return new Response(null,{status:404});
-  const id = (await cookies()).get("portal_auth_" + slug)?.value;
-  const authenticated = await verifySession(id,"portal:" + slug,portal.credential_epoch);
-  if (authenticated?.subject !== session_id) return new Response(null,{status:403});
+  const {data:portal} = await supabase.from("portals").select("id,password_hash").eq("slug",slug).eq("is_published",true).single();
+  if (!portal?.password_hash) return new Response(null,{status:404});
+  const jar = await cookies();
+  if (!portalAuthorized(slug, portal.password_hash, jar.get("portal_auth_" + slug)?.value)
+      || jar.get("portal_sid_" + slug)?.value !== session_id) return new Response(null,{status:403});
   const { data: session } = await supabase
     .from("portal_sessions")
     .select("id, portal_id")

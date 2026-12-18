@@ -38,3 +38,24 @@ Production at [endurancelabs.ai](https://endurancelabs.ai) tracks `main` separat
 ## Environment
 
 `PORTAL_PUBLISH_SECRET` — server-only bearer for `POST /api/internal/portals/sections`. Unset denies every request (fail closed). Must match CRM. No production default. Do not reuse `SUPABASE_WEBHOOK_SECRET`.
+
+## Public website release
+
+Production uses the existing Mission Control password, portal access codes, proposal sessions and private demo cookies. Portal notifications still use the existing shared webhook credential. The admin MFA, one-time portal enrollment and signed webhook changes on staging require a separate database and sender rollout. Keep these routes together at release time.
+
+The public forms save inquiries in Endurance CRM. Booking and company routing use the dedicated website database. Production does not require an additional waitlist table in the portal database.
+
+Run the release checks under Node 24 without production secrets loaded.
+
+```sh
+npm ci --ignore-scripts
+npm run check:secrets
+npm run check:release
+npm audit --include=dev --audit-level=low
+npm run lint -- --max-warnings=0
+node --test --test-force-exit scripts/*.test.mjs
+VERCEL_ENV=production VERCEL_TARGET_ENV=production npm run build
+python3 scripts/check-seo.py --built-only
+```
+
+The environment check reads Vercel binding names and scopes. The tests use synthetic credentials and local fixtures. For the deployed site, run `python3 scripts/check-seo.py https://endurancelabs.ai` and recheck anonymous access to the private pages.

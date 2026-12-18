@@ -6,7 +6,7 @@ import { hasPortalStore, createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { PortalShell } from "@/components/portal/PortalShell";
 import { PortalPasswordGate } from "@/components/portal/PortalPasswordGate";
-import { verifySession } from "@/lib/sessions";
+import { portalAuthorized } from "@/lib/portal-auth";
 import type { Portal, PortalSection } from "@/types/portal";
 
 export const dynamic = "force-dynamic";
@@ -29,15 +29,15 @@ export default async function MissionPage({ params }: Props) {
 
   const { data: portal, error } = await supabase
     .from("portals")
-    .select("id,slug,client_name,tagline,logo_url,hero_title,hero_body,accent_color,is_published,created_at,updated_at,credential_epoch")
+    .select("id,slug,client_name,tagline,logo_url,hero_title,hero_body,accent_color,is_published,created_at,updated_at,password_hash")
     .eq("slug", slug)
     .eq("is_published", true)
     .single();
 
-  if (error || !portal?.credential_epoch) notFound();
-  const { credential_epoch: epoch, ...display } = portal;
+  if (error || !portal?.password_hash) notFound();
+  const { password_hash: hash, ...display } = portal;
   const authCookie = (await cookies()).get(`portal_auth_${slug}`)?.value;
-  if (!await verifySession(authCookie, "portal:" + slug, epoch)) {
+  if (!portalAuthorized(slug, hash, authCookie)) {
     return <PortalPasswordGate slug={slug} />;
   }
 

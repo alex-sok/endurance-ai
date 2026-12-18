@@ -90,7 +90,7 @@ export async function POST(request: Request) {
   }
 
   // ── Hash password ─────────────────────────────────────────────────────────────
-  if (typeof password !== "string" || password.trim() !== password || password.length < 12 || Buffer.byteLength(password)>72) return Response.json({error:"Use 12 to 72 bytes for the access code."},{status:400});
+  if (typeof password !== "string" || password.trim() !== password || !password.length || Buffer.byteLength(password)>72) return Response.json({error:"Use an access code up to 72 bytes."},{status:400});
   const passwordHash = await bcrypt.hash(password, 12);
 
   const supabase = await createClient(true);
@@ -117,7 +117,6 @@ export async function POST(request: Request) {
       accent_color: accent_color?.trim() || "#7c3aed",
       is_published: true,
       password_hash: passwordHash,
-      enroll_until: new Date(Date.now()+86_400_000).toISOString(),
       config: { notion_pages: notionPageId ? [notionPageId] : [] },
     })
     .select("id")

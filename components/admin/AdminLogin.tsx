@@ -5,8 +5,6 @@ import { Btn } from "@/components/ui/Btn";
 import { UnderlineField } from "@/components/ui/UnderlineField";
 
 export default function AdminLogin() {
-  const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -20,7 +18,7 @@ export default function AdminLogin() {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, code }),
+        body: JSON.stringify({ password }),
         redirect: "error",
         signal: AbortSignal.timeout(20000),
       });
@@ -34,25 +32,21 @@ export default function AdminLogin() {
       setError("Couldn’t reach the sign-in service. Try again.");
     }
     setPassword("");
-    setCode("");
     setLoading(false);
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <UnderlineField label="Work email" type="email" value={email} autoComplete="username" autoFocus required onChange={e => setEmail(e.target.value)} />
       <UnderlineField
         label="Admin password"
         autoComplete="current-password"
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        required
         placeholder="Enter password"
         error={error}
       />
-      <UnderlineField label="Authenticator code" inputMode="numeric" autoComplete="one-time-code" value={code} required pattern="[0-9]{6}" onChange={e => setCode(e.target.value)} />
-      <Btn type="submit" disabled={loading || !password || !email || code.length !== 6} className="w-full py-2.5">
+      <Btn type="submit" disabled={loading || !password} className="w-full py-2.5">
         {loading ? "Authenticating…" : "Sign in"}
       </Btn>
     </form>

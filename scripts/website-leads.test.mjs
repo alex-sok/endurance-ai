@@ -319,3 +319,23 @@ test("a missing CRM key stops the lead before the first write", async () => {
     assert.equal(accounts.size,before);
   } finally { process.env.ENDURANCE_CRM_KEY = "fixture"; }
 });
+
+test("a production inquiry reaches the CRM without a second copy in the portal database", async () => {
+  const prior = process.env.VERCEL_ENV;
+  const input = lead("website-only.test", {source: "waitlist-page"});
+  const before = waitlist.length;
+  process.env.VERCEL_ENV = "production";
+  try {
+    const origin = "https://endurancelabs.ai";
+    const result = await submit(new Request(origin + "/api/waitlist", {
+      method: "POST",
+      headers: {origin, host: "endurancelabs.ai", "Content-Type": "application/json", "x-real-ip": randomUUID()},
+      body: JSON.stringify(input),
+    }));
+    assert.equal(result.status, 200);
+    assert.ok(contacts.has(input.email));
+    assert.equal(waitlist.length, before);
+  } finally {
+    process.env.VERCEL_ENV = prior;
+  }
+});
