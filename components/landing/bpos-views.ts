@@ -4,7 +4,7 @@
 //
 //   command — a dark operating band over a wide data grid. Real estate and
 //             wealth run this way: one source of truth, drill-downs a click
-//             away. Modelled on the Blackwater Executive Command Center.
+//             away.
 //   board   — a KPI strip over contract-style progress rows and a rollup.
 //             Construction, hospitality and brokerage read as a book of jobs,
 //             units or listings, each with a number that is tracking or not.
@@ -373,14 +373,14 @@ export const BPOS_VIEWS: Record<string, IndustryView> = {
       meta: "1,077 loads in flight \u00b7 positions updated every 15 minutes",
       cols: ["Load", "Lane", "Carrier", "Equip", "Miles", "Revenue", "Cost", "Margin", "Status"],
       rows: [
-        ["RJS-408122", "Huntsville, AL \u2192 Monroe, LA", "Bellmont Trucking", "Van", "412", "$1,184", "$960", "18.9%", "Delivered"],
-        ["RJS-408140", "Laredo, TX \u2192 Memphis, TN", "Cordova Freight", "Reefer", "918", "$2,742", "$2,410", "12.1%", "In transit"],
-        ["RJS-408155", "Joliet, IL \u2192 Columbus, OH", "Northway Carriers", "Van", "342", "$886", "$720", "18.7%", "In transit"],
-        ["RJS-408161", "Fontana, CA \u2192 Phoenix, AZ", "Sierra Line Haul", "Van", "358", "$942", "$838", "11.0%", "Detention"],
-        ["RJS-408177", "Savannah, GA \u2192 Charlotte, NC", "Ashcroft Logistics", "Flatbed", "266", "$1,020", "$860", "15.7%", "At shipper"],
-        ["RJS-408190", "Kansas City, MO \u2192 Denver, CO", "Bellmont Trucking", "Van", "604", "$1,588", "$1,412", "11.1%", "Rate variance"],
-        ["RJS-408204", "Fresno, CA \u2192 Salt Lake City, UT", "Cordova Freight", "Reefer", "742", "$2,264", "$1,910", "15.6%", "In transit"],
-        ["RJS-408218", "Allentown, PA \u2192 Boston, MA", "Northway Carriers", "Van", "312", "$1,104", "$998", "9.6%", "Margin flag"],
+        ["LOAD-0001", "Huntsville, AL \u2192 Monroe, LA", "Carrier A", "Van", "412", "$1,184", "$960", "18.9%", "Delivered"],
+        ["LOAD-0002", "Laredo, TX \u2192 Memphis, TN", "Carrier B", "Reefer", "918", "$2,742", "$2,410", "12.1%", "In transit"],
+        ["LOAD-0003", "Joliet, IL \u2192 Columbus, OH", "Carrier C", "Van", "342", "$886", "$720", "18.7%", "In transit"],
+        ["LOAD-0004", "Fontana, CA \u2192 Phoenix, AZ", "Carrier D", "Van", "358", "$942", "$838", "11.0%", "Detention"],
+        ["LOAD-0005", "Savannah, GA \u2192 Charlotte, NC", "Carrier E", "Flatbed", "266", "$1,020", "$860", "15.7%", "At shipper"],
+        ["LOAD-0006", "Kansas City, MO \u2192 Denver, CO", "Carrier A", "Van", "604", "$1,588", "$1,412", "11.1%", "Rate variance"],
+        ["LOAD-0007", "Fresno, CA \u2192 Salt Lake City, UT", "Carrier B", "Reefer", "742", "$2,264", "$1,910", "15.6%", "In transit"],
+        ["LOAD-0008", "Allentown, PA \u2192 Boston, MA", "Carrier C", "Van", "312", "$1,104", "$998", "9.6%", "Margin flag"],
       ],
     },
   },
@@ -693,9 +693,9 @@ export const BPOS_FEATURES: Record<string, Feature> = {
     title: "Rate variance check",
     meta: "Rate confirmation against the carrier invoice, line by line",
     inputs: [
-      ["Invoice", "Cordova Freight \u00b7 INV-88214 \u00b7 $2,610.00"],
+      ["Invoice", "Carrier B \u00b7 INV-0001 \u00b7 $2,610.00"],
       ["Rate confirmation", "$2,410.00 \u00b7 signed Jun 17"],
-      ["Accessorials claimed", "Detention 2.0 hr \u00b7 lumper $84"],
+      ["Accessorials claimed", "Detention $116 \u00b7 lumper $84"],
       ["Supported by", "Telematics dwell 1.4 hr \u00b7 receipt on file"],
       ["Contract terms", "Detention after 2 hr \u00b7 $60/hr"],
     ],

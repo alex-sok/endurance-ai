@@ -1,6 +1,4 @@
-// Generated from the approved BPOS console mockup. Seven industries,
-// five modules each. Module names and KPI labels come from the real portals:
-// Yates, Preferred, Whitmore Vance, RJS, 1100 Group, Circa, Rosemont.
+// Fictional records for the public Brain OS console.
 export type Stat = [dot: string, label: string, value: string, sub: string];
 export type Row = [code: string, issue: string, n: number, action: string, blocker: number];
 export interface Mod { nav: string; crumb: string; title: string; sub: string; cta: string;
