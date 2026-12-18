@@ -10,6 +10,7 @@ const decemberRelease = new Set([
   "/brain-os/use-cases",
   "/brain/pricing",
   "/case-studies",
+  "/case-studies/freight-load-planning",
   "/compare",
   "/compare/brain-os-vs-ai-assistants",
   "/compare/brain-os-vs-in-house",

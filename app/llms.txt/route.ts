@@ -25,7 +25,7 @@ const readingList = {
   "Calculators and worksheets": ["/tools", "/tools/ai-agent-roi", ...toolNames.map(toolPath)],
   "Implementation and access": ["/trust", "/compatibility"],
   "Fictional pilot exercises": ["/pilots", ...industries.map(pilotPath)],
-  "Research and case studies": ["/research/freight-operations", "/case-studies", "/brain-os/use-cases", "/margins/proof"],
+  "Research and case studies": ["/research/freight-operations", "/case-studies", "/case-studies/freight-load-planning", "/brain-os/use-cases", "/margins/proof"],
   "Pricing": ["/pricing", "/margins/pricing"],
   "Explore brainOS and book a walkthrough": ["/brain-os", "/demos", "/book"],
   "Illustrated demo walkthroughs": walkthroughNames.map(walkthroughPath),

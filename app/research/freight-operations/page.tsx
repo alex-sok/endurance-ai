@@ -34,7 +34,7 @@ export default function FreightResearch() {
           <nav className={ui.links} aria-label="Study sections">
             <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
             <a href="#workload">Review workload</a><a href="#adoption">Participation</a><a href="#usage">Questions</a>
-            <a href="#cite">Cite the findings</a>
+            <a href="#cite">Cite the findings</a><a href="#observations">Methods and disclosure</a>
             <a href={download} download><Download size={17}/>Download the data · CSV</a>
           </nav>
         </header>
@@ -74,8 +74,11 @@ export default function FreightResearch() {
         <section id="observations" className="wrap chapter ledger">
           <div><h2>How to use these figures</h2></div>
           <div className="ledger-text">
-            <p>These are new calculations from two Endurance case studies. Each study covers a single operation and a different observation window. Compare each result with your own records using the same definitions. Do not combine the samples or extrapolate to the freight industry.</p>
+            <p>Endurance AI Labs makes brainOS and Margins. We calculated these figures from our own case studies. The underlying dispatch logs and payroll records are private. Readers can check the arithmetic from the published totals. We have no independent audit of the records to report.</p>
+            <p>Each study covers a single operation and a different observation window. Compare each result with your own records using the same definitions. Do not combine the samples or extrapolate to the freight industry.</p>
             <p>The download contains aggregate figures and all ten calculations. Multiply each numerator by its multiplier and divide by its denominator before rounding. The original commission exposure was approximate.</p>
+            <h3>How did a draft compare with a human plan?</h3>
+            <p>In a separate December 2026 test, a freight planner counted 14 trucks for a shipment. The original brainOS draft called for 16 and a repeat test returned 14. The <GuideLink href="/case-studies/freight-load-planning" className="inline">packing list case study</GuideLink> includes the counts and explains what the comparison can establish.</p>
             <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
           </div>
         </section>

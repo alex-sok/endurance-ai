@@ -90,6 +90,7 @@ export default function UseCasesPage() {
         <p className="wrap bp-source">
           <GuideLink href="/guides/unbilled-loads">Build the morning list of unbilled loads</GuideLink>
           {" · "}<GuideLink href="/guides/mcleod-order-entry">Review a draft order in McLeod</GuideLink>
+          {" · "}<GuideLink href="/case-studies/freight-load-planning">Compare a truckload plan with a planner’s count</GuideLink>
         </p>
         <section id="adoption" className="bp-section" aria-labelledby="adoption-title">
           <div className="wrap">

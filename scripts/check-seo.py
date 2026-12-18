@@ -210,6 +210,8 @@ def read_sitemap(base, preview=False):
 
 
 research = "/research/freight-operations"
+planning = "/case-studies/freight-load-planning"
+planning_data = planning + "/results.csv"
 table_path = research + "/observations.csv"
 featured_workbook = "/resources/industry-worksheets.xlsx"
 full_workbook = "/resources/operations-review.xlsx"
@@ -282,8 +284,12 @@ next_steps = {
     "/margins/pricing": {"/compare/margins-vs-tms"},
     "/margins/proof": {"/workflows/commission-reconciliation", research + "#payroll"},
     "/brain-os/technical": {"/compare/brain-os-vs-in-house"},
-    "/brain-os/use-cases": {research + "#dispatch"},
-    "/use-cases/freight-brokerage": {"/compare/brain-os-vs-ai-assistants", "/workflows/proof-of-delivery"},
+    "/brain-os/use-cases": {research + "#dispatch", planning},
+    "/case-studies": {research, planning},
+    research: {planning, "#dispatch", "#payroll", "#observations"},
+    planning: {planning_data, "/case-studies", "/tools/ai-agent-roi", "/use-cases/freight-brokerage",
+               "/brain-os/use-cases#before-after", research + "#dispatch"},
+    "/use-cases/freight-brokerage": {"/compare/brain-os-vs-ai-assistants", "/workflows/proof-of-delivery", planning},
     "/workflows/proof-of-delivery": {"/brain-os/use-cases#roles", "/brain-os/use-cases#before-after",
                                     "/guides/unbilled-loads", "/resources/unbilled-loads-practice.csv", agent_roi},
     "/financial-ops": {"/tools/supplier-invoice"},
@@ -319,6 +325,10 @@ companion_answers = {
                                      "Only load 611 needs a POD request", "first nine columns"),
     "/compare": ("brainOS answers questions with sources", "TMS writes require a separately scoped workflow"),
     research: ("94 new orders", "nine later voids", "13 void actions"),
+    planning: ("one shipment", "planner counted 14 trucks", "first brainOS draft proposed 16",
+               "repeat test, brainOS proposed 14", "gap fell from 2 trucks to 0",
+               "answered 32 of 32 messages", "December 8 and 9, 2026", "first-party case study",
+               "We did not verify what the carrier dispatched or charged", "Messages can include retries"),
 }
 
 
@@ -361,7 +371,7 @@ def check_evidence(pages):
             assert "Prepared " not in copy[path], path
             dated += 1
     assert dated >= 208, ("Missing article dates", dated)
-    for path, n in {"/margins/pricing": 10, research: 10, "/trust": 7}.items():
+    for path, n in {"/margins/pricing": 10, research: 10, planning: 2, "/trust": 7}.items():
         doc = pages[path]
         assert len(doc.citation_controls) == len(set(doc.citation_controls)) == n, path
         for anchor in doc.citation_controls:
@@ -890,6 +900,20 @@ assert resources <= {row["path"] for row in questions}
 resources.update(industry_articles)
 resources.update(calculators)
 resources.update(finance_examples)
+planning_dataset, = (obj for obj in pages[planning].schema if obj["@type"] == "Dataset")
+assert planning_dataset["distribution"][0]["contentUrl"] == origin + planning_data
+assert planning_dataset["name"] == pages[planning].h1[0]
+headers, data = fetch(planning_data)
+assert headers.get_content_type() == "text/csv" and "attachment" in headers.get("Content-Disposition", "")
+records = list(csv.reader(StringIO(data.decode("utf-8-sig"))))
+assert len(records) == 6 and all(len(row) == 8 for row in records)
+assert [row[2] for row in records[1:]] == ["Planner’s count", "First AI draft", "Repeat AI draft", "Messages sent", "Messages answered"]
+assert [int(row[3]) for row in records[1:]] == [14, 16, 14, 32, 32]
+for row in records[1:]:
+    trucks = row[4] == "trucks"
+    assert row[4] in {"trucks", "messages"} and row[6]
+    assert row[5] == (str(abs(int(row[3]) - 14)) if trucks else "")
+    assert row[7] == origin + planning + ("#truck-count" if trucks else "#responses")
 assert table_path in pages[research].section_links["main"]
 dataset, = (item for item in pages[research].schema if item["@type"] == "Dataset")
 assert dataset["distribution"][0]["contentUrl"] == origin + table_path
@@ -967,7 +991,7 @@ for path, record in walkthroughs.items():
     assert "attachment" in headers.get("Content-Disposition", "") and "noindex" in headers.get("X-Robots-Tag", ""), path
     for step in (1, 2):
         assert fetch(f"{path}-{step}.webp")[0].get_content_type() == "image/webp", path
-for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof", research}:
+for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "/brain-os/technical", "/margins/proof", research, planning}:
     doc = pages[path]
     article, = (obj for obj in doc.schema if obj["@type"] == "Article")
     assert article["url"] == article["mainEntityOfPage"] == origin + path
@@ -986,7 +1010,7 @@ for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "
     breadcrumbs, = (obj["itemListElement"] for obj in doc.schema if obj["@type"] == "BreadcrumbList")
     assert breadcrumbs[-1]["item"] == article["url"] and breadcrumbs[-1]["name"] == article["headline"], path
     assert breadcrumbs[0]["item"].removeprefix(origin) in pages, (path, "missing breadcrumb destination")
-    if path in guides | resources | walkthroughs.keys() | {research}:
+    if path in guides | resources | walkthroughs.keys() | {research, planning}:
         assert len(article["citation"]) >= 2 and "/book" in doc.links, path
         for source in article["citation"]:
             if source in references:
@@ -1027,6 +1051,6 @@ if options.review:
     data = json.dumps({"date": date.today().isoformat(), "questions": questions[:len(prompts)]}).replace("<", "\\u003c")
     options.review.write_text(template.replace("__QUESTIONS__", data), encoding="utf-8")
 print(f"Passed source checks for {len(questions)} buyer questions. AI citations require independent observation.")
-print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, six downloads, 12 pilot kits, {len(references)} references, "
+print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, seven downloads, 12 pilot kits, {len(references)} references, "
       f"{len(images)} share images, {len(agents)} crawler policies, "
       f"{len(reading_list)} reading list URLs, booking paths, internal fragments, schema, guide sources, exclusions and redirects.")

@@ -11,8 +11,11 @@ return <Frame current="/case-studies">
 <main id="main">
   <div className="directory-intro wrap">
     <h1>Freight brokerage case studies</h1>
-    <p className="lead">What changed in dispatch and payroll, straight from the operating records.</p>
-    <GuideLink className="inline" href="/research/freight-operations">Explore ten freight measures and download the data ↗</GuideLink>
+    <p className="lead">Check a truckload plan against the planner’s count. Then follow the records behind dispatch orders and commission payments.</p>
+    <div className="actions">
+      <GuideLink className="btn" href="/case-studies/freight-load-planning">See the 14-truck planning test</GuideLink>
+      <GuideLink className="inline" href="/research/freight-operations">Explore ten freight measures and download the data ↗</GuideLink>
+    </div>
   </div>
   <nav className="wrap study-pair" aria-label="Case studies">
     <a href="/brain-os/use-cases">

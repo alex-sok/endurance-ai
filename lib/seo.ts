@@ -65,7 +65,12 @@ export const publicPages = {
   },
   "/case-studies": {
     title: "Freight Brokerage Case Studies | Endurance AI Labs",
-    description: "See how dispatchers created orders with brainOS and how a brokerage used Margins to trace commissions across 20 weekly pay runs.",
+    description: "Compare a truckload plan with a planner’s count, trace 94 dispatch orders and see how one brokerage caught duplicate commissions across 20 weekly pay runs.",
+  },
+  "/case-studies/freight-load-planning": {
+    title: "AI Truckload Planning from a Packing List | brainOS Case Study",
+    description: "A freight planner counted 14 trucks. The first AI plan proposed 16. A repeat test matched the planner’s 14. See the counts, review process and limits.",
+    type: "article",
   },
   "/guides": {
     title: "Freight Brokerage Guides | Endurance AI Labs",
