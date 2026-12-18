@@ -1,13 +1,21 @@
 .page :is(h1,h2) { text-wrap: balance }
-.page :global(.directory-intro) h1 { max-width: 22ch; margin-top: .6rem }
-.page :global(.directory-intro) :global(.lead) { max-width: 53rem; text-wrap: pretty }
+.page :global(.directory-intro) h1 { max-width: 24ch }
+.page :global(.directory-intro) :global(.lead) { max-width: 60ch; text-wrap: pretty }
 .page :global(.source-line) { letter-spacing: normal; line-height: 1.6 }
 .page :global(.ledger-text) h3 { display: flex; align-items: center; gap: .5rem; color: var(--ink); font-size: 1.13rem; margin: 1.75rem 0 .45rem; font-weight: 530 }
 .links, .links a, .source, .reading a { display: flex; align-items: center; gap: .6rem }
-.links { flex-wrap: wrap; margin-top: 1.7rem }
-.links a { background: #ffffff0e; padding: .68rem 1.05rem; font-size: .95rem; border-radius: 1.7rem; color: var(--ink); line-height: 1.4 }
-.links a:hover { background: #ffffff1b }
-.source { margin-top: 1.35rem; width: fit-content; color: var(--ink); font-size: 1rem }
+.links { flex-wrap: wrap; margin-top: var(--spacing-6); gap: var(--spacing-1) var(--spacing-5) }
+.links a {
+  min-height: var(--site-hit);
+  font-size: .9375rem;
+  color: var(--soft);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: var(--bp-border);
+  text-underline-offset: .375em;
+}
+.links a:is(:hover,:focus-visible) { color: var(--ink); text-decoration-color: currentColor }
+.source { margin-top: var(--spacing-4); min-height: var(--site-hit); width: fit-content; color: var(--ink); font-size: 1rem }
 .reading { list-style: none; padding: 0; margin: 1.5rem 0 0 }
 .reading a { justify-content: space-between; padding: .95rem 0; border-top: 1px solid var(--line); color: var(--soft); font-size: 1rem }
 .page svg { color: var(--orange); flex-shrink: 0 }
@@ -18,7 +26,7 @@
 .stats dt { font-size: 1.06rem; font-weight: 510; color: white; line-height: 1.45 }
 .stats small { display: block; margin-top: .5rem; color: var(--muted); font-weight: 410; font-size: .95rem }
 .stats dd { margin: 0; font-size: clamp(1.75rem,3vw,2.8rem); line-height: 1.15; color: white; font-weight: 490; white-space: nowrap; letter-spacing: -.05em }
-.calculator { background: linear-gradient(145deg,#1c1e22,#101114); padding: clamp(1.1rem,2.3vw,2rem); width: min(100%,31rem); min-width: 0; margin: 0 auto; border-radius: 1.35rem; font-variant-numeric: tabular-nums; box-shadow: 0 18px 48px #0004,inset 0 0 0 1px #ffffff0a }
+.calculator { background: var(--bp-surface); padding: clamp(1.1rem,2.3vw,2rem); width: min(100%,31rem); min-width: 0; margin: 0 auto; border-radius: var(--site-radius); font-variant-numeric: tabular-nums; border: thin solid var(--line) }
 .calculator header, .calculator header span, .calculator button, .calculator label, .output div { display: flex; align-items: center; justify-content: space-between; gap: .6rem }
 .calculator header { border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: .8rem; font-size: .95rem }
 .calculator button { font: inherit; cursor: pointer; color: var(--soft); font-size: .88rem; padding: .6rem .8rem; background: #ffffff0e; border-radius: 1.4rem }

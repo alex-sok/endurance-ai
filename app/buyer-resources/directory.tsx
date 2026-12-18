@@ -1,3 +1,4 @@
+import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import type { ReactNode } from "react";
 import { industryGroups, IndustryLinks } from "@/app/industry-resources/navigation";
@@ -74,10 +75,10 @@ export function ResourceDirectory({ group, children }: { group: Directory; child
   return <Frame current={group}>
     <StructuredData graph={[collection]}/>
     <main id="main" className={styles.resources}>
-      <header className={`wrap directory-intro ${styles.industryIntro}`}>
+      <DirectoryIntro path={group}>
         <h1>{info.title}</h1>
         <p className="lead">{info.intro}</p>
-      </header>
+      </DirectoryIntro>
       {children}
       {groups ? <IndustryLinks title={info.title} groups={groups}/> :
         <nav className={`wrap ${styles.directory}`} aria-label={info.label}>

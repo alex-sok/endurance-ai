@@ -38,16 +38,16 @@ export default function AdminLogin() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <UnderlineField
-        label="Admin Password"
+        label="Admin password"
+        autoComplete="current-password"
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         placeholder="Enter password"
         error={error}
-        autoFocus
       />
       <Btn type="submit" disabled={loading || !password} className="w-full py-2.5">
-        {loading ? "Authenticating…" : "Access Mission Control →"}
+        {loading ? "Authenticating…" : "Sign in"}
       </Btn>
     </form>
   );

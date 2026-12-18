@@ -69,7 +69,6 @@ export default function AboutPage() {
     <main id="main" className="about-page">
       <section className="about-hero wrap" aria-labelledby="about-title">
         <div className="about-hero-copy">
-          <p className="eyebrow">ABOUT ENDURANCE</p>
           <h1 id="about-title">We’re Endurance.</h1>
           <p className="about-intro">Endurance AI Labs is a research and engineering team in San Francisco. We build brainOS, a lightweight, nimble AI operating system for industrial groups. We also build Margins for freight commissions.</p>
           <a className="about-text-link" href="#team">Meet the team</a>

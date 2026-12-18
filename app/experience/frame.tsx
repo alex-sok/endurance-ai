@@ -1,12 +1,14 @@
 /* This shell also renders as portable HTML. Each navigation loads a fresh
  * document so native dialogs and ES modules bind to that page's controls. */
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
+import { X } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { featuredIndustries } from "@/lib/industry-pages";
 import { asset } from "@/lib/asset";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { PageMotion } from "./page-motion";
+import { SiteTheme } from "./site-theme";
 import { ContactDialog } from "./contact-form";
 import { AnalyticsChoice } from "./analytics-choice";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
@@ -19,6 +21,8 @@ const primary = [["Use cases", "/use-cases"], ["Pricing", "/pricing"]];
 const resources = [
   ["Demos", "/demos"], ["Case studies", "/case-studies"], ["Technical guide", "/brain-os/technical"],
   ["Impact calculator", "/brain-os/use-cases#calculator"], ["Security and trust", "/trust"],
+  ["Workflows", "/workflows"], ["Integrations", "/integrations"], ["Compare options", "/compare"],
+  ["Calculators and worksheets", "/tools"], ["Industry pilot kits", "/pilots"],
 ];
 const company = [
   ["About us", "/about"], ["Our mission", "/#belief"], ["Core values", "/values"],
@@ -37,8 +41,9 @@ function NavLinks({ links, current }: { links: string[][]; current: string }) {
 }
 
 function MainLinks({ current, mobile = false }: { current: string; mobile?: boolean }) {
-  function group(label: string, links: string[][]) {
-    return <details className={mobile ? "nav-group" : "nav-dropdown"} name={mobile ? "mobile-nav" : "desktop-nav"}>
+  function group(label: string, links: string[][], directory = false) {
+    return <details className={mobile ? "nav-group" : "nav-dropdown"} name={mobile ? "mobile-nav" : "desktop-nav"}
+        data-directory={directory || undefined}>
       <summary>{label} <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></summary>
       <div className={mobile ? "nav-group-links" : "nav-panel"}><NavLinks links={links} current={current}/></div>
     </details>;
@@ -47,7 +52,7 @@ function MainLinks({ current, mobile = false }: { current: string; mobile?: bool
   return <>
     {group("Products", products)}
     <NavLinks links={primary} current={current}/>
-    {group("Resources", resources)}
+    {group("Resources", resources, true)}
     {group("Company", company)}
   </>;
 }
@@ -64,7 +69,7 @@ const pageStyles: Record<string, string[]> = {
 
 export function Frame({ current, children }: { current: string; children: ReactNode }) {
   const bookingLink = current === "/book" ? "#booking" : CALENDLY_URL;
-  return <PageMotion>
+  return <SiteTheme><PageMotion>
     <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
     <link rel="preload" href="/assets/endurance-fonts/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2"
       as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -78,7 +83,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
           <MainLinks current={current}/>
         </nav>
         <a className="btn nav-cta" href={bookingLink}>
-          {current === "/" ? "Book a walkthrough" : "Book a demo"}
+          Book a walkthrough
         </a>
         <details className="compact-nav nav-dropdown">
           <summary aria-label="Navigation menu"><span/><span/></summary>
@@ -98,12 +103,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
           </nav>
           <nav aria-label="Resources"><h3>Resources</h3>
             <NavLinks links={resources} current={current}/>
-            <a href="/workflows">Workflows</a>
-            <a href="/compare">Compare options</a>
             <a href="/compatibility">Software compatibility</a>
-            <a href="/integrations">Integrations</a>
-            <a href="/tools">Calculators and worksheets</a>
-            <a href="/pilots">Industry pilot kits</a>
             <details className="industry-links">
               <summary>Freight resources</summary>
               <GuideLink href="/guides">Freight guides</GuideLink>
@@ -125,7 +125,10 @@ export function Frame({ current, children }: { current: string; children: ReactN
       </div>
     </footer>
     <dialog id="catalog" aria-labelledby="catalog-title">
-      <div className="catalog-bar"><h2 id="catalog-title">BrainOS App Store</h2><button aria-label="Close App Store" className="close" data-dismiss=""><span data-icon="close"/></button></div>
+      <header className="catalog-bar">
+        <h2 id="catalog-title">brainOS App Store</h2>
+        <button aria-label="Close App Store" className="close" data-dismiss=""><X aria-hidden="true" size={20}/></button>
+      </header>
       <div className="catalog-view"/>
     </dialog>
     <dialog id="modal" aria-labelledby="modal-title">
@@ -134,7 +137,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
     </dialog>
     <ContactDialog/>
     <Script src={asset("/assets/landing.js")} type="module" strategy="afterInteractive" />
-  </PageMotion>;
+  </PageMotion></SiteTheme>;
 }
 
 export function EndSection({title = "Start with one workflow.", signup = false}:{title?:string; signup?:boolean}) {

@@ -24,25 +24,21 @@
 .financial-ops strong {font-weight:510;color:var(--ink)}
 .financial-ops :is(p,dt) {color:var(--muted)}
 .financial-ops .fo-label {font-size:.9375rem;font-weight:510;line-height:1.5;letter-spacing:-.011em}
-.fo-motion {height:50vh;height:50svh;position:relative}
+.fo-motion {height:var(--site-film);position:relative}
 .fo-motion button {
-  position:absolute;bottom:1.25rem;right:clamp(1.25rem,3.2vw,3.5rem);
-  border:var(--rule);border-radius:50%;width:2.5rem;height:2.5rem;
-  background:#141518b8;display:grid;place-content:center;opacity:0;transition:opacity .2s;
+  position:absolute;
+  border:var(--rule);border-radius:50%;
+  background:#141518b8;display:grid;place-content:center;transition:background-color .2s,color .2s;
 }
-.fo-motion:hover button,.fo-motion button:focus-visible,.fo-motion button[aria-label^="Play"] {opacity:1}
 .fo-motion button[aria-label^="Play"] svg+svg,.fo-motion button[aria-label^="Pause"] svg:first-child {display:none}
 .fo-hero {text-align:center}
-.fo-hero .fo-label {line-height:1.5rem}
-.fo-hero h1 {font-size:4rem;line-height:1.06;font-weight:590;margin:1rem auto 0}
-.fo-hero p:last-child {max-width:min(28rem,100% - 3rem);margin:2rem auto 0;text-wrap:balance}
 
 /* Use the product guides' gutters and two-column introductions below the hero. */
 .financial-ops :is(.fo-wrap,.fo-question) {
   width:min(70rem,100% - 2 * var(--gutter));
   margin-inline:auto;
 }
-.fo-hero + .fo-wrap {margin-top:var(--gap)}
+.fo-hero + .fo-wrap {margin-top:var(--section-space)}
 .fo-question + .fo-wrap,.financial-ops .fo-cases {margin-top:calc(1.35 * var(--section-space))}
 .fo-intro,.fo-pair {
   display:grid;
@@ -237,7 +233,6 @@
   .fo-questions button {padding-inline:1.125rem}
 }
 @media (max-width: 960px) {
-  .fo-hero h1 {font-size:3rem;line-height:1}
   .fo-questions {grid-template-columns:1fr;gap:.85rem}
   .fo-questions button {min-height:0;padding:1.35rem var(--inset)}
   .fo-questions button>span+span {align-items:center}
@@ -271,10 +266,7 @@
   .fo-contact .actions {gap:.65rem;flex-wrap:wrap}
 }
 @media (max-width: 640px) {
-  .fo-hero .fo-label {font-size:.875rem;line-height:1.5}
-  .fo-hero h1,.fo-intro h2 {font-size:2rem;line-height:1.125}
-  .fo-hero h1 {font-size:min(2rem,9.35vw)}
-  .fo-hero p:last-child {margin-top:1rem}
+  .fo-intro h2 {font-size:2rem;line-height:1.125}
   .fo-pair,.fo-questions {margin-top:2.25rem}
   .fo-pair-bottom {padding-top:2.25rem}
   .fo-questions button {padding:1.3rem}
@@ -295,7 +287,6 @@
   .fo-evidence>div {flex-wrap:wrap}
 }
 @media (hover:none) {
-  .fo-motion button {width:2.15rem;height:2.15rem;opacity:.68}
 }
 
 .fo-guide {max-width:53rem}

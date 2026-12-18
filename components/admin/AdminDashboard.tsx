@@ -1,81 +1,30 @@
-"use client";
+import { ArrowRight } from "lucide-react";
+import { Btn } from "@/components/ui/Btn";
 
-import { MonoLabel } from "@/components/ui/MonoLabel";
+const tools = [
+  ["Client portals", "Edit existing portals", "/admin/portals"],
+  ["Analytics", "Sessions, time and sections viewed", "/admin/analytics"],
+  ["Operations", "System health, leads and activity", "/admin/ops"],
+  ["Services and pricing", "Offerings, tiers and fees", "/admin/pricing"],
+];
 
 export default function AdminDashboard() {
   return (
-    <div className="space-y-3">
-
-      <a
-        href="/admin/portals/new"
-        className="flex items-center justify-between px-5 py-3 transition-colors hover:bg-[#e6e5e0]/60"
-        style={{ border: "1px solid #262510", borderRadius: "4px", background: "#262510" }}
-      >
-        <div>
-          <p className="text-sm font-medium" style={{ letterSpacing: "-0.025em", color: "#f7f7f4" }}>
-            New Portal
-          </p>
-          <p className="text-xs mt-0.5" style={{ color: "#9a9991" }}>Create a new client portal</p>
-        </div>
-        <MonoLabel style={{ color: "#f7f7f4" }}>→</MonoLabel>
-      </a>
-
-      <a
-        href="/admin/portals"
-        className="flex items-center justify-between px-5 py-3 transition-colors hover:bg-surface/50"
-        style={{ border: "1px solid #e6e5e0", borderRadius: "4px" }}
-      >
-        <div>
-          <p className="text-sm font-medium text-ink" style={{ letterSpacing: "-0.025em" }}>
-            Client Portals
-          </p>
-          <p className="text-xs mt-0.5 text-muted-ash">Edit existing portals</p>
-        </div>
-        <MonoLabel>→</MonoLabel>
-      </a>
-
-      <a
-        href="/admin/analytics"
-        className="flex items-center justify-between px-5 py-3 transition-colors hover:bg-surface/50"
-        style={{ border: "1px solid #e6e5e0", borderRadius: "4px" }}
-      >
-        <div>
-          <p className="text-sm font-medium text-ink" style={{ letterSpacing: "-0.025em" }}>
-            Analytics
-          </p>
-          <p className="text-xs mt-0.5 text-muted-ash">Sessions, time, sections viewed</p>
-        </div>
-        <MonoLabel>→</MonoLabel>
-      </a>
-
-      <a
-        href="/admin/ops"
-        className="flex items-center justify-between px-5 py-3 transition-colors hover:bg-surface/50"
-        style={{ border: "1px solid #e6e5e0", borderRadius: "4px" }}
-      >
-        <div>
-          <p className="text-sm font-medium text-ink" style={{ letterSpacing: "-0.025em" }}>
-            Operations
-          </p>
-          <p className="text-xs mt-0.5 text-muted-ash">System health, leads, activity</p>
-        </div>
-        <MonoLabel>→</MonoLabel>
-      </a>
-
-      <a
-        href="/admin/pricing"
-        className="flex items-center justify-between px-5 py-3 transition-colors hover:bg-surface/50"
-        style={{ border: "1px solid #e6e5e0", borderRadius: "4px" }}
-      >
-        <div>
-          <p className="text-sm font-medium text-ink" style={{ letterSpacing: "-0.025em" }}>
-            Services & Pricing
-          </p>
-          <p className="text-xs mt-0.5 text-muted-ash">Offerings, tiers, descriptions</p>
-        </div>
-        <MonoLabel>→</MonoLabel>
-      </a>
-
-    </div>
+    <nav aria-label="Admin tools">
+      <Btn as="a" href="/admin/portals/new">New portal</Btn>
+      <ul className="mt-6 divide-y divide-surface border-y border-surface">
+        {tools.map(([name, description, href]) => (
+          <li key={href}>
+            <a href={href} className="flex items-center justify-between gap-4 py-4 hover:bg-surface/40">
+              <hgroup>
+                <h2 className="text-lg font-medium tracking-tight">{name}</h2>
+                <p className="mt-1 text-sm text-muted-ash">{description}</p>
+              </hgroup>
+              <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

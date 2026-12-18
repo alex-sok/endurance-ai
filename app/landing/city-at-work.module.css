@@ -14,7 +14,7 @@
   position: relative;
   z-index: 1;
   text-align: center;
-  padding-inline: var(--pm-gutter);
+  padding-inline: var(--gutter);
 }
 
 .heading h2 {
@@ -224,7 +224,7 @@
   align-content: center;
   justify-content: center;
   gap: .75rem;
-  padding-inline: var(--pm-gutter);
+  padding-inline: var(--gutter);
   .place { position: static; transform: none; }
   .place::before, .pointer { display: none; }
 }

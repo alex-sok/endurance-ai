@@ -215,6 +215,10 @@ export default function FinancialOps() {
           <p>
             brainOS matches invoices, receipts, and deposits to your ledger and flags the differences for review.
           </p>
+          <nav className="actions" aria-label="Financial Ops">
+            <a className="btn" href="#fo-trace">Check an invoice</a>
+            <a className="inline" href="#fo-connections">Connected systems</a>
+          </nav>
         </section>
 
         <section className="fo-wrap" aria-labelledby="fo-trace">

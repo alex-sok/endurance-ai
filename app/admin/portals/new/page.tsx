@@ -1,3 +1,4 @@
+import { AdminPageFrame } from "@/components/admin/AdminPageFrame";
 import { cookies } from "next/headers";
 import { adminAuthorized } from "@/lib/admin-auth";
 import { redirect } from "next/navigation";
@@ -15,27 +16,8 @@ export default async function AdminNewPortalPage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: "#f7f7f4", color: "#262510", fontFamily: "var(--font-figtree)" }}>
-      <div className="max-w-2xl mx-auto px-6 py-16">
-        <div className="mb-10">
-          <a
-            href="/admin"
-            className="text-xs hover:text-[#262510] transition-colors mb-6 block"
-            style={{ color: "#7a7974", fontFamily: "var(--font-jetbrains)" }}
-          >
-            ← Mission Control
-          </a>
-          <div
-            className="text-xs font-semibold tracking-[0.25em] uppercase mb-2"
-            style={{ color: "#7a7974", fontFamily: "var(--font-jetbrains)" }}
-          >
-            Endurance AI Labs
-          </div>
-          <h1 className="text-2xl font-semibold" style={{ letterSpacing: "-0.025em" }}>New Portal</h1>
-          <p className="text-sm mt-1" style={{ color: "#7a7974" }}>Create a client portal and optionally sync a Notion page</p>
-        </div>
-        <AdminCreatePortal />
-      </div>
-    </div>
+    <AdminPageFrame title="New portal" width="form" description="Create a client portal and optionally sync a Notion page.">
+      <AdminCreatePortal />
+    </AdminPageFrame>
   );
 }

@@ -7,8 +7,6 @@
 /* This sheet loads only for the harbor homepage. Keep the shared shell and
    the interactive examples on one grid, with the quay free to fill the screen. */
 :root {
-  --pm-gutter: clamp(1.25rem, 5vw, 5rem);
-  --pm-width: min(100% - 2 * var(--pm-gutter), 80rem);
   --pm-hairline: var(--line);
   --pm-base: #0e0f11;
   --pm-sheet: #18191c;
@@ -57,43 +55,13 @@
   --pm-clock-led: radial-gradient(circle at 42% 35%,#ffb278,#f98132 65%,#98421c);
   --pm-clock-led-rim: 0 0 0 .35em #0d0d0e,0 .42em .2em #fff5;
 }
-html, body {overflow-x:clip}
-html {color-scheme:dark; scrollbar-color:var(--pm-track) var(--page)}
-.endurance-site, .pm-home {
-  --font-family-body:var(--demo-font);
-  --font-family-heading:var(--demo-font);
-}
 .pm-home {font:400 1rem/1.52 var(--demo-font); color:var(--ink)}
-:where(.pm-home p,.pm-home small) {font:inherit; color:inherit}
-:where(.pm-home h1,.pm-home h2,.pm-home h3) {font-family:inherit; color:inherit}
-.pm-home :is(h1,h2,h3) {min-width:0; overflow-wrap:break-word; text-wrap:balance}
 .pm-home :is(a,button):focus-visible, .foot a:focus-visible {outline:2px solid var(--orange); outline-offset:.25rem}
 .pm-home :is(button,a):active {opacity:.82}
 .pm-home .btn:active {transform:translateY(1px)}
-.pm-width, .endurance-site .hero-caption, .mast-inner, .endurance-site .pm-home .wrap, .foot .wrap {
-  width:var(--pm-width); margin-inline:auto; max-width:none;
+.pm-width, .endurance-site .hero-caption, .endurance-site .pm-home .wrap {
+  width:var(--site-width); margin-inline:auto; max-width:none;
 }
-.mast-inner {gap:1.75rem}
-.masthead .wordmark {width:8.25rem}
-.masthead a.nav-cta {min-height:2.5rem; font-size:.875rem; padding-inline:1.125rem}
-.masthead .wide-nav {gap:1.75rem}
-.masthead :is(a,summary) {letter-spacing:0}
-.masthead .compact-nav>summary {width:2.75rem; height:2.75rem}
-@media (max-width: 1024px) {
-  .mast-inner, .masthead .wide-nav {gap:1rem}
-  .masthead .wordmark {width:7.25rem}
-}
-@media (max-width: 600px) {
-  .mast-inner {gap:.5rem}
-  .masthead .wordmark {width:min(7rem,29vw)}
-  .masthead a.nav-cta {min-height:2.375rem; font-size:.8125rem; padding-inline:.875rem}
-  .masthead .compact-nav {margin-right:-.75rem}
-  .masthead .compact-nav .nav-panel {right:.75rem; min-width:min(19rem,100dvi - var(--pm-gutter) * 2)}
-}
-@media (max-width: 360px) {
-  .masthead a.nav-cta {padding-inline:.625rem}
-}
-
 /* Keep the copy to port. The hit area, crane and rigging still move together. */
 .pm-home .hero {--dock:clamp(2.5rem,4vw,4rem)}
 .hero-caption h1 {width:fit-content}
@@ -140,7 +108,7 @@ html {color-scheme:dark; scrollbar-color:var(--pm-track) var(--page)}
 }
 .port-motion {
   display:grid; place-items:center; position:absolute;
-  bottom:var(--dock); right:calc((100% - var(--pm-width)) / 2);
+  bottom:var(--dock); right:calc((100% - var(--site-width)) / 2);
   width:2.75rem; height:2.75rem; border-radius:50%; border:1px solid var(--pm-rim);
   color:var(--pm-soft); background:var(--panel);
 }
@@ -510,25 +478,7 @@ html {color-scheme:dark; scrollbar-color:var(--pm-track) var(--page)}
 .pm-home .contact .btn {min-height:2.875rem}
 .pm-home .contact .grace-link {grid-column:1/-1; justify-self:center; min-height:2.75rem; color:var(--pm-secondary); transition:color var(--pm-fast)}
 .pm-home .contact .grace-link:hover {color:var(--ink)}
-.foot .foot-top {grid-template-columns:1.4fr 1fr 1.22fr .8fr}
-.foot .industry-links summary::after {content:"+"; padding-inline-start:.5rem}
-.foot .industry-links[open] summary::after {content:"−"}
-.foot .industry-links summary {display:flex; align-items:center}
-@media(max-width:960px) {
-  .foot .foot-top {grid-template-columns:1fr 1.4fr 1fr}
-  .foot .foot-top>div {grid-column:1/-1}
-}
-@media(max-width:620px) {
-  .foot .foot-top {grid-template-columns:.9fr 1.15fr; gap:2rem 1.25rem}
-  .foot .foot-top nav:nth-of-type(2) {grid-row:2/4; grid-column:2}
-  .foot .foot-top nav {gap:.25rem}
-  .foot .foot-top nav :is(a,summary) {min-height:2.25rem; display:flex; align-items:center}
-  .foot .foot-legal {gap:1rem; font-size:.875rem}
-  .foot .foot-legal>span {flex-basis:100%}
-}
 @media(max-width:440px) {
-  .foot .foot-top {grid-template-columns:1fr 1fr}
-  .foot .foot-top nav:nth-of-type(2) {grid-area:3/1/4/-1}
   .pm-home .contact .actions {grid-template-columns:1fr; width:100%; gap:.75rem}
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -546,7 +496,6 @@ html {color-scheme:dark; scrollbar-color:var(--pm-track) var(--page)}
   .pm-home * {transition:none!important}
 }
 @media (max-width:1100px) {
-  :root {--pm-gutter:clamp(1.25rem,4vw,2.75rem)}
   .pm-window {width:87%}
   .pm-art .pm-bar,.pm-conversation {padding:1rem}
   .pm-workspace {width:82%}
@@ -666,7 +615,6 @@ html {color-scheme:dark; scrollbar-color:var(--pm-track) var(--page)}
   .pm-explore .inline {font-size:.875rem}
 }
 @media(max-width:360px) {
-  :root {--pm-gutter:1rem}
   .pm-spec-nav .inline {font-size:.875rem}
 }
 @media(max-width:390px) {

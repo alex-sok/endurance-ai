@@ -51,11 +51,10 @@ export function AccessForm({ from, configError }: AccessFormProps) {
   }
 
   return (
-    <form className="inv-access__form" onSubmit={onSubmit} noValidate>
-      <label className="inv-access__field">
-        <span className="inv-mono inv-access__label">Access phrase</span>
+    <form onSubmit={onSubmit} noValidate>
+      <label>
+        Access phrase
         <input
-          className="inv-access__input"
           type="password"
           name="password"
           autoComplete="off"
@@ -71,16 +70,14 @@ export function AccessForm({ from, configError }: AccessFormProps) {
       </label>
       <button
         type="submit"
-        className="inv-cta inv-access__submit"
         disabled={submitting || password.length === 0}
       >
-        {submitting ? "Verifying…" : "Unlock →"}
+        {submitting ? "Verifying…" : "Open briefing"}
       </button>
       {error ? (
         <p
           id="inv-access-error"
           role="alert"
-          className="inv-mono inv-access__error"
         >
           {error}
         </p>

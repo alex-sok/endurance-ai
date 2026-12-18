@@ -4,7 +4,7 @@ section.compare {
   margin-top: var(--section-space);
   scroll-margin-top: 6rem;
 }
-section.compare.summary { margin-top: 3rem }
+section.compare.summary { margin-top: 0; max-width: var(--site-width) }
 .compare h2 {
   margin: .65rem 0 2.4rem;
   font-size: clamp(2rem,3.45vw,3.25rem);

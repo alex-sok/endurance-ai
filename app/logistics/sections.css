@@ -360,102 +360,12 @@
 }
 
 /* =========================================================== Access gate */
-.logistics-theme .logi-access {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(32px, 6vw, 96px);
-}
-
-.logistics-theme .logi-access__inner {
-  max-width: 480px;
-  width: 100%;
-}
-
-.logistics-theme .logi-access__title {
-  margin-top: 24px;
-  margin-bottom: 16px;
-  max-width: 18ch;
-}
-
-.logistics-theme .logi-access__accent {
-  color: var(--logi-signal);
-}
-
-.logistics-theme .logi-access__sub {
-  margin-bottom: 40px;
-  color: var(--logi-fg-muted);
-}
-
-.logistics-theme .logi-access__form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.logistics-theme .logi-access__field {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.logistics-theme .logi-access__label {
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--logi-fg-muted);
-}
-
-.logistics-theme .logi-access__input {
-  width: 100%;
-  background: var(--logi-bg-elev);
-  border: 1px solid var(--logi-divider);
-  color: var(--logi-fg-pure);
-  font-family: var(--logi-font-mono);
-  font-size: 16px;
-  padding: 16px 18px;
-  letter-spacing: 0.06em;
-  outline: 0;
-  transition: border-color 200ms var(--logi-ease);
-}
-
-.logistics-theme .logi-access__input:focus {
-  border-color: var(--logi-signal);
-}
-
-.logistics-theme .logi-access__submit {
-  align-self: flex-start;
-}
-
-.logistics-theme .logi-access__submit[disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.logistics-theme .logi-access__error {
-  color: var(--logi-signal);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-
-.logistics-theme .logi-access__foot {
-  margin-top: 48px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--logi-fg-muted);
-}
-
-.logistics-theme .logi-access__foot a {
-  color: var(--logi-fg);
-  text-decoration: none;
-  border-bottom: 1px solid var(--logi-divider);
-  padding-bottom: 2px;
-}
-
-.logistics-theme .logi-access__foot a:hover {
-  border-color: var(--logi-signal);
+.logistics-theme .briefing-access {
+  --access-paper: var(--logi-bg);
+  --access-field: var(--logi-bg-elev);
+  --access-ink: var(--logi-fg);
+  --access-secondary: var(--logi-fg-muted);
+  --access-focus: var(--logi-signal);
 }
 
 /* Screen-reader-only utility (Tailwind provides .sr-only, but we'll

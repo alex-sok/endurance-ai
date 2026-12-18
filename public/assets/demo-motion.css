@@ -1,5 +1,24 @@
 @import url("./icon-light.css");
 
+@media screen {
+  :is([data-desk], [data-brain]) :is(table, output, time, .time, .stat, .bbox, .bw-kpi, .metric) {
+    font-variant-numeric: tabular-nums;
+  }
+  [data-desk] :is(input, select, textarea, a, button, summary):focus-visible {
+    outline: .125rem solid currentColor;
+    outline-offset: -.1875rem;
+  }
+  :is([data-desk], [data-brain]) :is(.pagehead, .greet-block, .bw-title, .page-heading) p {
+    text-wrap: pretty;
+  }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  :is([data-desk], [data-brain]) :is(.workspace-home, .sidebar, .bar, .overlay, .controls, .side-nav) * {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+
 /* Keep tables, drag surfaces and navigation stationary. The demo player
    animates its own timeline, so only the framing controls change here. */
 @media screen and (prefers-reduced-motion:no-preference) {

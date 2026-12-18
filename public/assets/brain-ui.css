@@ -13,6 +13,7 @@
   -webkit-font-smoothing:antialiased
 }
 [data-brain] :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+[data-brain] .avatar.olive {color:var(--app-bg)}
 [data-brain] :is(.bar,.topbar) {background:#101114f2;border-bottom:1px solid var(--line)}
 [data-brain] .bar .prod {font-weight:480;color:var(--ink)}
 [data-brain] .bar .tabs button {font-weight:460;font-size:13px}
@@ -61,7 +62,7 @@
 }
 
 [data-brain] :is(.side-item,.brand) {text-decoration:none}
-[data-brain] .side-nav .side-label {color:var(--muted);letter-spacing:.09em;font-size:10px}
+[data-brain] .side-nav .side-label {color:var(--muted);font:500 .8125rem/1.45 var(--sans);letter-spacing:normal;text-transform:none}
 [data-brain] .hero-bar-fill {background:linear-gradient(90deg,#c58b64,#f4bf9c)}
 [data-brain] .side-item {font-weight:450;color:#aaacb5}
 [data-brain] .side-item.on {font-weight:530}
@@ -76,10 +77,40 @@
 [data-brain] .search {cursor:pointer;text-align:left;color:#abadb2}
 [data-brain] .answer-preview {padding:16px 0 5px;border-top:1px solid var(--line)}
 [data-brain=reel] .playbtn {padding:15px 32px;font-size:clamp(1.15rem,2.4vw,1.85rem);color:#101114;font-weight:510;letter-spacing:-.025em;background:#ebeced;box-shadow:none}
-[data-brain=reel] .ohint {font-family:var(--sans);letter-spacing:-.01em;text-transform:none;font-size:14px;max-width:32rem;line-height:1.5;padding:0 24px}
+[data-brain=reel] .ohint {font:400 .9375rem/1.5 var(--sans);letter-spacing:normal;text-transform:none;max-width:27rem;text-wrap:balance;padding-inline:1.25rem}
 [data-brain=reel] .handle {color:#d2d3d7}
 [data-brain=reel] .overlay {background:radial-gradient(ellipse at 50% 24%,#15161afc,#090a0bfd)}
-[data-brain=reel] .overlay::before {content:"Brain";font-weight:510;font:510 clamp(3.8rem,9vw,8rem)/1 var(--sans);letter-spacing:-.069em;color:#eeeff1;margin-bottom:2.2rem}
+[data-brain=reel] .overlay h1 {font:500 clamp(3.25rem,7vw,6rem)/1 var(--sans);letter-spacing:-.055em;color:var(--ink)}
+[data-brain=reel] .overlay .playbtn {margin-top:.5rem}
+[data-brain=reel] :is(body,button,input) {font-family:var(--sans)}
+[data-brain=reel] .stage :is(
+  .coords,.eyebrow,.phNum,.seg-head .num,.seg-head .deal,.ans-row .pill,
+  .ans-foot,.trig,.srcchip,.layers3 .ln,.url
+) {font-family:var(--mono)}
+[data-brain=reel] .controls fieldset {display:flex;gap:.5rem;border:none}
+[data-brain=reel] .handle:not(.show) {visibility:hidden}
+[data-brain=reel] .handle.show {font:500 .875rem/1.4 var(--sans);text-transform:none;letter-spacing:normal;min-height:2.75rem}
+[data-brain=reel] .controls button {font:500 .8125rem/1.25 var(--sans);min-height:2.5rem}
+[data-brain=reel] .controls :is(#pp,.asp.active) {color:var(--bg)}
+[data-brain=reel] .controls #seek {min-width:0}
+[data-brain=reel] .controls .time {font-size:.8125rem;letter-spacing:normal}
+[data-brain=reel] .controls .ch:focus-visible {outline-offset:-.25rem}
+@container (max-width: 25rem) {
+  [data-brain=reel] .stage .coords {display:none}
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-brain=reel] .stage :is(.fade, .wm, .coords) {transition:none;filter:none}
+  [data-brain=reel] .stage .flash {animation:none}
+}
+@media (max-width: 36rem), (max-height: 28rem) {
+  [data-brain=reel] .chapters {overflow:auto;justify-content:start;flex-wrap:nowrap}
+  [data-brain=reel] .chapters .ch {flex:none}
+  [data-brain=reel] .controls .crow {display:grid;grid-template-columns:auto 1fr auto}
+  [data-brain=reel] .controls fieldset {grid-column:1/-1}
+  [data-brain=reel] .controls .asp {flex:1}
+  [data-brain=reel] .controls #seek {width:100%}
+  [data-brain=reel] .controls {max-height:85svh;overflow:auto;bottom:.75rem}
+}
 [data-brain] .app [hidden] {display:none!important}
 @media(max-width:760px){
  [data-brain] .pagehead {flex-direction:column;gap:1.2rem}
@@ -89,7 +120,9 @@
  [data-brain] .side-nav {display:flex;align-items:center;gap:.3rem;flex-wrap:nowrap;padding:.45rem .75rem;overflow-x:auto}
  [data-brain] .side-group {display:contents}
  [data-brain] .sidebar :is(.side-label,.side-logo,.side-foot,.side-badge) {display:none}
- [data-brain] .side-item {flex:none;white-space:nowrap;font-size:13px}
+ [data-brain] .side-item {flex:none;white-space:nowrap;font-size:.875rem;min-height:2.75rem}
+ [data-brain] .side-item:focus-visible {outline-offset:-.25rem}
+ [data-brain] .side-nav {scroll-padding-inline:.75rem}
  [data-brain] .topbar {display:none}
  [data-brain] .main {width:100%;min-height:0}
  [data-brain] .main .card {max-width:calc(100vw - 30px)}

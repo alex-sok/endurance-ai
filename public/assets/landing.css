@@ -18,11 +18,11 @@
   --line:#ffffff19;
   --panel:#101113;
   --orange:#f49355;
-  --gutter:clamp(1.4rem,4.2vw,5.5rem);
+  --gutter:clamp(1.25rem,5vw,5rem);
   --space:clamp(4.75rem,9vw,9rem);
   --nav:4.5rem;
   --demo-font:Geist,Arial,sans-serif;
-  font:100%/1.5 Geist,Arial,sans-serif;
+  font:100%/1.5 var(--demo-font);
   background:var(--page);
   color:var(--ink);
   -webkit-font-smoothing:antialiased;
@@ -47,10 +47,10 @@ summary {list-style:none}
 summary::-webkit-details-marker {display:none}
 :focus-visible {outline:2px solid var(--orange);outline-offset:4px}
 ::selection {color:#fff;background:#7a4227}
-.wrap {width:min(100% - var(--gutter) * 2,84rem);margin-inline:auto}
+.wrap {width:var(--site-width);margin-inline:auto}
 .skip {position:fixed;top:-8rem;left:1rem;padding:.8rem 1.5rem;background:var(--panel);z-index:30}
 .skip:focus {top:1rem}
-h1,h2,h3 {font-weight:520;letter-spacing:-.045em;line-height:1.14;text-wrap:balance}
+h1,h2,h3 {min-width:0;overflow-wrap:break-word;font-weight:500;letter-spacing:-.045em;line-height:1.14;text-wrap:balance}
 h1 {font-size:clamp(2.65rem,4.1vw,4.125rem)}
 h2 {font-size:clamp(1.85rem,2.7vw,2.625rem);line-height:1.19;letter-spacing:-.039em}
 h3 {font-size:clamp(1.22rem,1.8vw,1.6rem);letter-spacing:-.032em}
@@ -79,15 +79,15 @@ h2 span {display:block}
   backdrop-filter:blur(18px);
   mask-image:linear-gradient(black var(--nav),transparent);
 }
-.mast-inner {display:flex;align-items:center;gap:1.32rem;height:var(--nav);width:min(93.6%,80rem);margin-inline:auto}
+.mast-inner {display:flex;align-items:center;gap:1.75rem;height:var(--nav);width:var(--site-width);margin-inline:auto}
 .wordmark {display:flex;min-width:0;width:7.6rem;margin-right:auto;align-items:center}
 .wordmark img {width:100%}
-.wide-nav {display:flex;align-items:center;gap:1.5rem}
-.masthead a,.masthead summary {font-size:.9rem;font-weight:440;letter-spacing:-.014em;color:#b1b2b7}
+.wide-nav {display:flex;align-items:center;gap:1.75rem}
+.masthead a,.masthead summary {font-size:.9rem;font-weight:440;letter-spacing:normal;color:var(--site-secondary)}
 .wide-nav :is(a,summary) {font-size:.9rem}
 .wide-nav>a,.wide-nav summary {padding-block:.78rem}
 .wide-nav>a:hover,.masthead [aria-current],.masthead summary:hover,.nav-dropdown[open]>summary {color:white}
-.masthead a.nav-cta {font-size:.83rem;min-height:2rem;padding:.38rem .9rem;color:#111214;font-weight:520;white-space:nowrap}
+.masthead a.nav-cta {font-size:.875rem;min-height:2.5rem;padding:.375rem 1.125rem;color:#111214;font-weight:520;white-space:nowrap}
 .nav-dropdown {position:relative}
 .nav-dropdown summary {display:flex;align-items:center;gap:.22rem}
 .nav-dropdown[open]>summary svg,.nav-group[open]>summary svg {transform:rotate(180deg)}
@@ -97,16 +97,14 @@ h2 span {display:block}
 .compact-nav {display:none}
 .wide-nav .nav-dropdown:last-child .nav-panel {left:auto;right:-1rem}
 @media(max-width:940px) {
-  :root {--gutter:clamp(1.3rem,5.5vw,2.25rem)}
   .wide-nav {display:none}
-  .mast-inner {gap:.92rem}
   .wordmark {width:min(7.2rem,34vw)}
   .compact-nav {display:block}
-  .compact-nav>summary {width:1.7rem;height:2.7rem;flex-direction:column;justify-content:center;gap:5px}
+  .compact-nav>summary {width:var(--site-hit);height:var(--site-hit);flex-direction:column;justify-content:center;gap:5px}
   .compact-nav summary span {background:currentColor;width:1.14rem;height:1.5px;transition:transform .2s}
   .compact-nav[open] summary span:first-child {transform:translateY(3.25px) rotate(45deg)}
   .compact-nav[open] summary span+span {transform:translateY(-3.25px) rotate(-45deg)}
-  .compact-nav .nav-panel {left:auto;right:0;min-width:min(19rem,100vw - 2 * var(--gutter));max-height:calc(100dvh - var(--nav) - .5rem);overflow:auto}
+  .compact-nav .nav-panel {left:auto;right:0;min-width:min(19rem,100dvi - 2 * var(--gutter));max-height:calc(100dvh - var(--nav) - .5rem);overflow:auto}
   .compact-nav .nav-panel :is(a,summary) {font-size:1rem}
   .compact-nav .nav-group summary {justify-content:space-between;padding:.65rem .84rem}
   .nav-group-links {display:grid;margin:0 .3rem .4rem;padding-left:.6rem}
@@ -114,14 +112,6 @@ h2 span {display:block}
 }
 @media(max-width:640px) {
   :root {--nav:4rem}
-  .mast-inner {width:calc(100% - 2.75rem)}
-}
-@media(max-width:380px) {
-  .mast-inner {gap:.65rem}
-}
-@media(max-width:355px) {
-  .mast-inner {width:calc(100% - 1.75rem);gap:.45rem}
-  .masthead a.nav-cta {font-size:.78rem;padding-inline:.62rem}
 }
 /* The link and the scene share a coordinate system so the entire cargo box is clickable. */
 .hero {position:relative;isolation:isolate;overflow:clip;margin-top:calc(-1 * var(--nav));display:flex;align-items:end;min-height:clamp(35rem,100svh,59vw);padding:var(--nav) 0 clamp(3.65rem,10.8svh,7.5rem)}
@@ -231,15 +221,16 @@ h2 span {display:block}
 .mission .actions {margin-top:1.65rem;justify-content:center;gap:1.65rem}
 .contact {border-top:1px solid var(--line);padding:clamp(3rem,6.5vw,6.75rem) 0}
 .foot {border-top:1px solid var(--line);font-size:.92rem}
-.foot-top {display:grid;grid-template-columns:1.65fr 1fr 1fr .88fr;gap:1.6rem;padding:4.6rem 0}
-.foot-top nav {display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+.foot-top {display:grid;grid-template-columns:1.4fr 1fr 1.22fr .8fr;gap:var(--spacing-8);padding:var(--section-space) 0}
+.foot-top nav {display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-1)}
+.foot-top nav :is(a,summary) {display:flex;align-items:center;min-height:var(--spacing-8)}
 .foot h3 {font-size:.97rem;font-weight:510;letter-spacing:-.01em;margin:.2rem 0 .6rem}
 .foot p {margin:1.1rem 0 .7rem}
 .foot-top a:not(.wordmark),.foot p {color:var(--muted)}
 .foot a:hover {color:white}
 .foot .industry-links summary {cursor:pointer;color:var(--muted)}
 .foot .industry-links summary:hover {color:white}
-.foot .industry-links a {display:block;margin:.7rem 0}
+.foot .industry-links a {display:flex;margin-top:var(--spacing-1)}
 .foot-legal {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;border-top:1px solid var(--line);padding:1.5rem 0 1.8rem;font-size:.865rem;color:var(--muted)}
 @media(max-width:940px) {
  .examples {grid-template-columns:minmax(14rem,34%) 1fr}

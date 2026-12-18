@@ -157,12 +157,12 @@ export function BrainOSConsole({ variant = "embedded" }: { variant?: "embedded" 
           {showBand ? (
             <div className="bpos-band">
               {view.ticker ? (
-                <div className="bpos-ticker" aria-label="Market inputs">
+                <aside className="bpos-ticker">
                   <span className="bpos-tick-kick">
                     <i className="bpos-pulse" />
                     Market
                   </span>
-                  <div className="bpos-tick-scroll">
+                  <section className="bpos-tick-scroll" aria-label="Market inputs" tabIndex={0}>
                     {view.ticker.map((t) => (
                       <span className="bpos-tick" key={t[0]}>
                         <em>{t[0]}</em>
@@ -170,8 +170,8 @@ export function BrainOSConsole({ variant = "embedded" }: { variant?: "embedded" 
                         {t[2] ? <i>{t[2]}</i> : null}
                       </span>
                     ))}
-                  </div>
-                </div>
+                  </section>
+                </aside>
               ) : null}
               <div className="bpos-band-in">
                 <div className="bpos-band-head">

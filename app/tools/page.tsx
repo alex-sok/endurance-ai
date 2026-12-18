@@ -1,3 +1,4 @@
+import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -24,13 +25,12 @@ export default function Tools() {
       ] },
     }]}/>
     <main id="main" className={ui.page}>
-      <header className="wrap directory-intro">
-        <p className="eyebrow">Free tools · Endurance AI Labs</p>
+      <DirectoryIntro path="/tools">
         <h1>{title}</h1>
         <p className="lead">Try a fictional record or enter your own numbers. Each calculator runs in your browser. The Excel workbook includes one worksheet for each featured industry.</p>
         <a className={ui.source} href={featuredWorkbook} download data-worksheet=""><Download size={18}/>Download {featuredTools.length} Excel worksheets</a>
         <GuideLink className={ui.source} href="/pilots">Test a workflow with a pilot kit<ArrowUpRight size={18}/></GuideLink>
-      </header>
+      </DirectoryIntro>
       <nav className={`wrap ${styles.directory}`} aria-label="Calculators">
         <GuideLink href="/tools/ai-agent-roi">
           <span>All industries</span>

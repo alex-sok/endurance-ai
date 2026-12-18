@@ -1,3 +1,4 @@
+import { GuideIndex } from "@/app/experience/guide-index";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft, ArrowRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -109,6 +110,13 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             technical ? <Connection entry={entry}/> :
             <div className={margins ? "model depot" : "model core"} aria-hidden="true"/>}
         </header>
+        <GuideIndex>
+          {compare && <a href="#comparison">Comparison</a>}
+          <a href="#example">{compare ? "Test both options" : technical ? "Example" : "Steps"}</a>
+          {path === "/workflows/proof-of-delivery" && <a href="#pilot-check">Pilot check</a>}
+          <a href="#evidence">Evidence</a>
+          <a href="#related">Related guides</a>
+        </GuideIndex>
         {path === "/workflows/commission-reconciliation" && <PracticalCheck subject="commission-reconciliation"/>}
         {compare && <ComparisonTable entry={entry} product={product}/>}
         <section className="wrap chapter ledger" id="example">
@@ -133,7 +141,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             <p>{entry.decision[1]}</p>
             <Context source={reference}/>
             {technical && <p className={styles.scope}>These capabilities describe one September 2026 deployment. Confirm access, permissions and availability for your own systems.</p>}
-            <ul className={styles.links}>
+            <ul className={styles.links} id="related">
               <WorkflowReading path={path}/>
               {tool && <li><a href={toolPath(tool)}>{toolIndex[tool].title}<ArrowUpRight size={18}/></a></li>}
               <li><GuideLink href="/research/freight-operations">Freight research and calculations<ArrowUpRight size={18}/></GuideLink></li>

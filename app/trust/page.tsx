@@ -1,3 +1,4 @@
+import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { Citation } from "@/app/evidence/citation";
 import { ArrowUpRight, Download, ShieldCheck } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -63,15 +64,15 @@ export default function TrustCenter() {
       })),
     }]}/>
     <main id="main" className={ui.page}>
-      <header className="wrap directory-intro">
-        <p className="eyebrow">Endurance AI Labs · December 17, 2026</p>
+      <DirectoryIntro path="/trust">
         <h1>Buyer trust center</h1>
+        <p className="source-line">Endurance AI Labs, <time dateTime="2026-12-17">December 17, 2026</time></p>
         <p className="lead">Evaluating enterprise AI agents? See how one freight team controlled access, approved orders and paused writes. Use the checklist to test those controls in your own workflow.</p>
         <a className={ui.source} href="/resources/buyer-review.txt" download><Download size={18}/>Download the buyer checklist</a>
         <nav className={ui.links} aria-label="Review topics">
           {sections.map(({ id, label }) => <a href={"#" + id} key={id}>{label}</a>)}
         </nav>
-      </header>
+      </DirectoryIntro>
       {sections.map((section, i) => <section className="wrap chapter ledger" key={section.id} id={section.id}>
         <div><p className="eyebrow">0{i + 1} / Buyer review</p><h2>{section.title}</h2></div>
         <div className="ledger-text">

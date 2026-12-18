@@ -1,3 +1,4 @@
+import { DirectoryIntro } from "@/app/experience/directory-intro";
 import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -30,7 +31,7 @@ export default function FreightResearch() {
     }]}/>
     <main id="main" className={ui.page}>
       <article>
-        <header className="wrap directory-intro">
+        <DirectoryIntro path="/research/freight-operations">
           <nav className="eyebrow" aria-label="Breadcrumb"><GuideLink href="/case-studies">Case studies</GuideLink> / <span aria-current="page">Freight research</span></nav>
           <h1>{title}</h1>
           <p className="lead">The dispatch log shows {fmt(creations[1])} new orders among {fmt(creations[2])} recorded changes. In a separate payroll study, the duplicate rate was {display(frequency)} per {fmt(frequency[3])} priced loads. The sample contained {fmt(frequency[2])} priced loads at one brokerage.</p>
@@ -42,7 +43,7 @@ export default function FreightResearch() {
             <a href="#observations">Methods and disclosure</a>
             <a href={download} download><Download size={17}/>Download the data · CSV</a>
           </nav>
-        </header>
+        </DirectoryIntro>
         {observations.map(item => <section key={item.anchor} id={item.anchor} className="wrap chapter ledger">
           <div><p className="eyebrow">{item.product} · One operation</p>
             <h2>{item.title}</h2><p className="source-line">{item.window}</p>

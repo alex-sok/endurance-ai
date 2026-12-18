@@ -133,7 +133,7 @@ section.practice > h2 { max-width: 28ch; margin: .7rem 0 1.25rem; text-wrap: bal
 .practice thead th { font-size: .9rem; color: var(--muted); padding-block: .8rem }
 .practice td:first-of-type { color: #bbbfc5 }
 .practice :global(.btn) svg { flex: none }
-.guide header :global(.inline), .practice > :global(.inline), .intro :global(.inline) {
+.guide header :global(.inline), .practice > :global(.inline), .download:global(.inline) {
   display: inline-block;
   margin-top: 1.35rem;
 }

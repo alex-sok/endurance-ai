@@ -1,3 +1,4 @@
+import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -26,11 +27,11 @@ export default function Guides() {
     <Frame current="/guides">
       <StructuredData graph={[collection]} />
       <main id="main">
-        <div className={`wrap directory-intro ${styles.intro}`}>
+        <DirectoryIntro path="/guides">
           <h1>Freight brokerage guides</h1>
           <p className="lead">Follow an order through dispatch, billing and payday. For delivered loads with no bill date, check the invoice register before preparing a new bill. Use the worksheets to trace missing proof and commission adjustments.</p>
-          <a className="inline" href="/resources/freight-review.xlsx" download>Download both worksheets (Excel)</a>
-        </div>
+          <a className={`inline ${styles.download}`} href="/resources/freight-review.xlsx" download>Download both worksheets (Excel)</a>
+        </DirectoryIntro>
         <nav className={`wrap ${styles.directory}`} aria-label="Freight brokerage guides">
           {guides.map(guide => (
             <a key={guide.path} href={guide.path}>

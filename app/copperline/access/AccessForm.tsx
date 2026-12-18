@@ -80,7 +80,7 @@ export function AccessForm({ from, configError }: AccessFormProps) {
         className="cl-access__submit"
         disabled={submitting || password.length === 0}
       >
-        {submitting ? "Verifying…" : "Open the demo →"}
+        {submitting ? "Verifying…" : "Open demo"}
       </button>
       {error ? (
         <p id="cl-access-error" role="alert" className="cl-access__error">

@@ -1,7 +1,6 @@
 import { Frame } from "@/app/experience/frame";
 import { GraceChat } from "../artfield/grace-chat";
 import { Harbor } from "./harbor";
-import { HomeMain } from "./home-main";
 import { LoadReview } from "./load-review";
 import { Growth } from "./growth";
 import { CityAtWork } from "./city-at-work";
@@ -10,7 +9,7 @@ import { Enterprise, IndustryDemos, LastMile } from "./product-modules";
 export default function Home() {
   return (
     <Frame current="/">
-      <HomeMain>
+      <main id="main" className="pm-home">
         <Harbor/>
         <IndustryDemos/>
         <LoadReview/>
@@ -51,7 +50,7 @@ export default function Home() {
             <GraceChat/>
           </div>
         </section>
-      </HomeMain>
+      </main>
     </Frame>
   );
 }

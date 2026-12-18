@@ -1,10 +1,11 @@
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 /**
  * UnderlineField — borderless input/textarea with a bottom rule only.
  * Used consistently in all forms (admin, portal password gate).
  *
- * Accepts an optional label (rendered as MonoLabel above) and hint.
+ * Accepts an optional label (associated with the input) and hint.
  * Pass `as="textarea"` for multiline. All other props forward to the element.
  *
  * Change the underline color, font size, or placeholder once here.
@@ -27,11 +28,20 @@ type TextareaProps = BaseProps & { as: "textarea" } & React.TextareaHTMLAttribut
 export function UnderlineField(props: InputProps | TextareaProps) {
   const { label, hint, error, className, as: Tag = "input", ...rest } = props;
 
+  const uniqueId = useId();
+  const id = rest.id ?? uniqueId;
+  const descriptions = [
+    rest["aria-describedby"],
+    hint && id + "-hint",
+    error && id + "-error",
+  ].filter(Boolean).join(" ") || undefined;
+  const attributes = { id, "aria-describedby": descriptions, "aria-invalid": error ? true : rest["aria-invalid"] };
+
   const baseClass = cn(
-    "w-full bg-transparent py-2.5 text-sm text-ink",
-    "placeholder:text-subtle",
-    "border-b border-subtle focus:border-ink",
-    "outline-none transition-colors duration-150",
+    "w-full min-h-11 bg-transparent py-2 text-base text-ink",
+    "placeholder:text-muted-ash",
+    "border-b border-muted-ash focus:border-ink",
+    "transition-colors duration-150",
     error && "border-b-destructive",
     className
   );
@@ -39,25 +49,27 @@ export function UnderlineField(props: InputProps | TextareaProps) {
   return (
     <div className="space-y-1">
       {label && (
-        <label className="block text-[10px] uppercase tracking-[0.25em] font-mono text-muted-ash">
+        <label htmlFor={id} className="block text-sm font-medium text-ink">
           {label}
         </label>
       )}
-      {hint && <p className="text-xs text-muted-ash/60">{hint}</p>}
+      {hint && <p id={id + "-hint"} className="text-sm text-muted-ash">{hint}</p>}
 
       {Tag === "textarea" ? (
         <textarea
           className={baseClass}
           {...(rest as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
+          {...attributes}
         />
       ) : (
         <input
           className={baseClass}
           {...(rest as React.InputHTMLAttributes<HTMLInputElement>)}
+          {...attributes}
         />
       )}
 
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p id={id + "-error"} role="alert" className="text-sm text-destructive">{error}</p>}
     </div>
   );
 }

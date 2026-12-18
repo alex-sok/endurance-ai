@@ -1,3 +1,4 @@
+import { GuideIndex } from "@/app/experience/guide-index";
 import { ArrowLeft, ArrowUpRight, FileText, Plug, Plus } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "./industry-main";
@@ -225,6 +226,21 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
             {workflow ? <Scenario guide={guide} sector={sector}/> : <Pilot guide={guide} sector={sector}/>}
           </header>
         )}
+        <GuideIndex>
+          {workflow ? <a href="#example">Workflow steps</a> : comparison ? (
+            <>
+              <a href="#evaluation">Compare costs</a>
+              <a href="#worked-return">Worked example</a>
+            </>
+          ) : (
+            <>
+              <a href="#example">Match fields</a>
+              <a href="#permissions">Permissions</a>
+            </>
+          )}
+          <a href="#scope">Evidence</a>
+          <a href="#related">Related guides</a>
+        </GuideIndex>
         {workflow && <PracticalCheck subject={topic.slug}/>}
         {workflow ? (
           <section className="wrap chapter ledger" id="example">
@@ -252,7 +268,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
             <Context source={reference}/>
             <p>{scopeFor(sector)}</p>
             <p>brainOS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>
-            <ul className={styles.links}>
+            <ul className={styles.links} id="related">
               {(workflow || comparison) && <li>
                 <a href={topicPath(sector, "integrations", topic) + "#permissions"}>Check pilot permissions<ArrowUpRight size={18}/></a>
               </li>}

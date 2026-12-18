@@ -193,17 +193,17 @@
 .industry-console .bpos-srcs { display: flex; gap: 6px; flex-wrap: wrap; }
 .industry-console .bpos-src {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; color: var(--lp-muted);
+  font-size: .8125rem; color: var(--lp-muted);
   border: 1px solid var(--lp-line); border-radius: 999px; padding: 3px 9px;
 }
 .industry-console .bpos-src b {
-  font-family: var(--lp-mono); font-size: 8.5px; letter-spacing: 0.1em;
+  font-family: var(--lp-mono); font-size: .6875rem; letter-spacing: .035em;
   text-transform: uppercase; color: var(--lp-paper);
   background: var(--lp-ink); border-radius: 3px; padding: 2px 4px; font-weight: 500;
 }
 .industry-console .bpos-src em {
-  font-style: normal; font-family: var(--lp-mono); font-size: 10px;
-  color: var(--lp-muted); opacity: 0.75;
+  font-style: normal; font-family: var(--lp-mono); font-size: .75rem;
+  color: var(--lp-muted);
 }
 .industry-console .bpos-band {
   background: var(--lp-night); color: var(--lp-snow);
@@ -306,6 +306,7 @@
   scrollbar-width: none;
 }
 .industry-console .bpos-tick-scroll::-webkit-scrollbar { display: none; }
+.industry-console .bpos-tick-scroll:focus-visible {outline:.125rem solid var(--site-focus);outline-offset:-.1875rem}
 .industry-console .bpos-tick {
   display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;
   font-family: var(--lp-mono); font-size: 10.5px; font-variant-numeric: tabular-nums;
