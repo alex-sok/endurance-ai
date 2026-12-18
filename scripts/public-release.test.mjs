@@ -98,6 +98,30 @@ test("sign-out requires an exact origin and revokes the server session before re
   }
 });
 
+test("signed notifications are bound to the raw body, path, time and event ID, with no client data relayed",async()=>{
+  const { POST: notify } = await import("../app/api/webhooks/portal-created/route.ts");
+  const path = "/api/webhooks/portal-created";
+  const body = {record:{is_published:true,client_name:"private",password_hint:"secret"}};
+  const id = randomUUID();
+  function headers(time=Math.floor(Date.now()/1000)){
+    const tag = createHmac("sha256",process.env.WEBSITE_WEBHOOK_SIGNING_KEY)
+      .update([path,time,id,JSON.stringify(body)].join("\n")).digest("hex");
+    return {"x-webhook-id":id,"x-webhook-signature":tag,"x-webhook-timestamp":String(time)};
+  }
+  const calls = [];
+  globalThis.fetch = async (_,init)=>{calls.push(init.body);return new Response("ok");};
+  try {
+    assert.equal((await notify(post(body,{},path))).status,401);
+    assert.equal((await notify(post(body,headers(Math.floor(Date.now()/1000)-600),path))).status,401);
+    assert.equal((await notify(post(body,headers(),"/other"))).status,401);
+    assert.equal((await notify(post({...body,test:true},headers(),path))).status,401);
+    assert.equal((await notify(post(body,headers(),path))).status,200);
+    assert.equal((await notify(post(body,headers(),path))).status,401);
+    assert.equal(calls.length,1);
+    assert.doesNotMatch(calls[0],/private|secret|password/);
+  } finally {globalThis.fetch=offline;}
+});
+
 test("advisor validates messages, hides upstream failures and propagates cancellation",async()=>{
   const messages = [{role:"user",content:"Hello"}];
   for (const rows of [[],[{role:"system",content:"no"}],[{role:"assistant",content:"end"}],
@@ -150,6 +174,9 @@ test("a hosted preview with missing staging bindings cannot use production crede
     const {hasPortalStore}=await import("@/lib/supabase/server");
     const {consume}=await import("@/lib/security-store");
     const {gateKey}=await import("@/lib/gates");
+    const {portalEvent}=await import("@/lib/webhook");
+    process.env.SUPABASE_WEBHOOK_SECRET="fixture";
+    assert.equal(await portalEvent(new Request("https://example.invalid/",{headers:{"x-sync-secret":"fixture"}}),"x-sync-secret"),null);
     const {advisorResponse}=await import("@/lib/advisor");
     assert.equal(hasPortalStore(),false);
     assert.equal(gateKey("logistics"),undefined);
@@ -217,24 +244,90 @@ test("the build seals local HTML and the adapter's actual deployable copies",asy
   }
 });
 
-test("the current admin sign-in and session remain compatible with production", async () => {
+test("neither the old shared password nor a pre-release admin cookie grants access", async () => {
   const { POST: login } = await import("../app/api/admin/auth/route.ts");
   const { adminAuthorized } = await import("@/lib/admin-auth");
   const password = randomUUID();
   process.env.ADMIN_SECRET = password;
+  process.env.WEBSITE_ADMIN_EMAILS = "alex@example.invalid,ramzy@example.invalid";
   try {
-    const prior = createHmac("sha256", password).update("endurance-admin-v1").digest("hex");
-    assert.ok(adminAuthorized(prior));
-    assert.equal(adminAuthorized(undefined), false);
-    assert.equal((await login(post({ password: randomUUID() }))).status, 401);
+    const legacy = createHmac("sha256", password).update("endurance-admin-v1").digest("hex");
+    assert.equal(await adminAuthorized(legacy), false);
+    assert.equal(await adminAuthorized(undefined), false);
+    const result = await login(post({ password }));
+    assert.equal(result.status, 401);
+    assert.match(result.headers.get("cache-control"), /no-store/);
     assert.equal(jar.has("admin_auth"), false);
-    assert.equal((await login(post({ password }))).status, 200);
-    assert.equal(jar.get("admin_auth"), prior);
-    delete process.env.ADMIN_SECRET;
-    assert.equal(adminAuthorized(prior), false);
   } finally {
     jar.clear();
     delete process.env.ADMIN_SECRET;
+    delete process.env.WEBSITE_ADMIN_EMAILS;
+  }
+});
+
+test("admin sign-in requires an allowed, confirmed identity and a verified TOTP session at AAL2",async()=>{
+  const {POST:login}=await import("../app/api/admin/auth/route.ts");
+  const {adminAuthorized}=await import("@/lib/admin-auth");
+  const admins=["alex@example.invalid","ramzy@example.invalid"];
+  process.env.WEBSITE_ADMIN_EMAILS=admins.join(",");
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY="fixture";
+  const encode=value=>Buffer.from(JSON.stringify(value)).toString("base64url");
+  const user={id:randomUUID(),email:admins[0],email_confirmed_at:new Date().toISOString(),
+    factors:[{id:randomUUID(),factor_type:"totp",status:"verified"}]};
+  const session=(aal,principal=user)=>({
+    user:principal,token_type:"bearer",expires_in:3600,refresh_token:randomUUID(),
+    access_token:[{alg:"HS256",typ:"JWT"},{sub:principal.id,aal,exp:Math.floor(Date.now()/1000)+3600},"fixture"].map(encode).join(".")
+  });
+  let step,attempts=0,logouts=0;
+  globalThis.fetch=async(input,init)=>{
+    const url=new URL(input.url||input);
+    assert.equal(url.origin,site);
+    const path=url.pathname.slice("/auth/v1".length);
+    if(path==="/token"){
+      attempts++;
+      user.email=JSON.parse(init.body).email;
+      if(step==="unconfirmed") return Response.json(session("aal1",{...user,email_confirmed_at:null}));
+      return Response.json(session("aal1"));
+    }
+    if(path==="/user") return Response.json(step==="unenrolled"?{...user,factors:[]}:user);
+    if(path==="/factors/"+user.factors[0].id+"/challenge") return Response.json({id:randomUUID()});
+    if(path==="/factors/"+user.factors[0].id+"/verify"){
+      if(step==="wrong-code") return Response.json({message:"Invalid code"},{status:400});
+      if(step==="other-user") return Response.json(session("aal2",{...user,id:randomUUID()}));
+      return Response.json(session(step==="low-assurance"?"aal1":"aal2"));
+    }
+    if(path==="/logout"){logouts++;return new Response(null,{status:204})}
+    return offline();
+  };
+  let ip=0;
+  const run=(email,code="123456")=>login(post({email,password:randomUUID(),code},{"x-real-ip":"192.0.2."+(++ip)}));
+  try{
+    assert.equal((await run("someone@example.invalid")).status,401);
+    assert.equal((await run(admins[0],"")).status,401);
+    assert.equal(attempts,0);
+    for(step of ["unconfirmed","unenrolled","wrong-code","other-user","low-assurance"]){
+      assert.equal((await run(admins[0])).status,401,step);
+      assert.equal(jar.has("admin_auth"),false,step);
+    }
+    step="verified";
+    for(const email of admins){
+      assert.equal((await run(email)).status,200);
+      const cookie=jar.get("admin_auth");
+      assert.equal(await adminAuthorized(cookie),true);
+      assert.deepEqual(await verifySession(cookie,"admin","mfa-v1"),{subject:email});
+      process.env.WEBSITE_ADMIN_EMAILS="";
+      assert.equal(await adminAuthorized(cookie),false);
+      process.env.WEBSITE_ADMIN_EMAILS=admins.join(",");
+      await revoke(cookie);
+      assert.equal(await adminAuthorized(cookie),false);
+      jar.clear();
+    }
+    assert.equal(logouts,7);
+  }finally{
+    globalThis.fetch=offline;
+    jar.clear();
+    delete process.env.WEBSITE_ADMIN_EMAILS;
+    delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   }
 });
 
@@ -326,5 +419,32 @@ test("private demo cookies keep their previous scope and are never forwarded", a
   } finally {
     globalThis.fetch = offline;
     jar.clear();
+  }
+});
+
+test("the current portal sender can announce publication without relaying portal fields", async () => {
+  const { POST: notify } = await import("../app/api/webhooks/portal-created/route.ts");
+  const key = randomUUID();
+  process.env.SUPABASE_WEBHOOK_SECRET = key;
+  const headers = {"x-webhook-secret":key};
+  const record = {client_name:"private",password_hint:"secret",slug:"example",is_published:true};
+  const calls = [];
+  globalThis.fetch = async (target,options) => {
+    assert.equal(target,process.env.SLACK_WEBHOOK_URL);
+    assert.equal(options.redirect,"error");
+    calls.push(options.body);
+    return new Response("ok");
+  };
+  try {
+    assert.equal((await notify(post({record},{"x-webhook-secret":randomUUID()}))).status,401);
+    assert.equal((await notify(post({record},{...headers,"x-webhook-signature":"bad"}))).status,401);
+    assert.equal((await notify(post({record:{...record,is_published:false}},headers))).status,200);
+    assert.equal(calls.length,0);
+    assert.equal((await notify(post({record},headers))).status,200);
+    assert.equal(calls.length,1);
+    assert.doesNotMatch(calls[0],/private|secret|password|example/);
+  } finally {
+    globalThis.fetch=offline;
+    delete process.env.SUPABASE_WEBHOOK_SECRET;
   }
 });

@@ -1,5 +1,5 @@
 import { readJson, sameOrigin, safeReferrer } from "@/lib/http-security";
-import { createHmac } from "crypto";
+import { fingerprint } from "@/lib/security-store";
 import bcrypt from "bcryptjs";
 import { createClient, hasPortalStore } from "@/lib/supabase/server";
 import { rateLimit, getIP } from "@/lib/rate-limit";
@@ -28,6 +28,7 @@ export async function POST(
     password = typeof body.password === "string" ? body.password.trim() : "";
     email    = typeof body.email    === "string" ? body.email.trim().toLowerCase() : "";
     name     = typeof body.name     === "string" ? body.name.trim() : "";
+    if (email.length > 254 || name.length > 120) return new Response(null, { status:400 });
     if (!password) return new Response("Password required", { status: 400 });
     if (!email)    return new Response("Email required",    { status: 400 });
   } catch {
@@ -47,12 +48,13 @@ export async function POST(
     return new Response("Unauthorized", { status: 401 });
   }
 
+  if (!await rateLimit("portal-auth:" + portal.id, 30, 900_000)) return new Response(null, { status:429 });
   if (!await bcrypt.compare(password, portal.password_hash)) {
     return new Response("Unauthorized", { status: 401 });
   }
 
   // ── Create analytics session ──────────────────────────────────────────────
-  const userAgent = request.headers.get("user-agent") ?? undefined;
+  const userAgent = request.headers.get("user-agent")?.slice(0,256);
   const { data: session } = await supabase
     .from("portal_sessions")
     .insert({
@@ -61,7 +63,7 @@ export async function POST(
       name:       name || null,
       referrer:   safeReferrer(request),
       user_agent: userAgent,
-      ip_hash:    ip ? createHmac("sha256", "ip-salt").update(ip).digest("hex").slice(0, 16) : null,
+      ip_hash:    ip ? fingerprint("ip:" + ip).slice(0,16) : null,
     })
     .select("id")
     .single();
