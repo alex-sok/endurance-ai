@@ -137,6 +137,36 @@ test("admin sign-in requires an allowed, confirmed identity and a verified TOTP 
   }
 });
 
+test("sign-out requires an exact origin and revokes the server session before responding", async () => {
+  const {POST:logout} = await import("../app/api/logout/route.ts");
+  const session = await issueSession("admin", "mfa-v1", 3600, "admin@example.invalid");
+  jar.set("admin_auth", session);
+  jar.set("preference", "dark");
+  jar.getAll = () => Array.from(jar, ([name, value]) => ({name, value}));
+  try {
+    const url = site + "/api/logout";
+    const submit = origin => logout(new Request(url, {
+      method: "POST", headers: { origin, accept: "application/json" },
+    }));
+    for (const origin of ["null", "https://other.invalid"]) {
+      assert.equal((await submit(origin)).status, 403);
+      assert.ok(await verifySession(session, "admin", "mfa-v1"));
+      assert.equal(jar.get("admin_auth"), session);
+    }
+    const response = await submit(site);
+    assert.equal(response.status, 204);
+    assert.match(response.headers.get("cache-control"), /no-store/);
+    assert.equal(jar.has("admin_auth"), false);
+    assert.equal(jar.get("preference"), "dark");
+    assert.equal(await verifySession(session, "admin", "mfa-v1"), null);
+    assert.equal((await submit(site)).status, 204);
+    assert.equal((await logout(post({}, {}, "/api/logout"))).status, 303);
+  } finally {
+    delete jar.getAll;
+    jar.clear();
+  }
+});
+
 test("signed notifications are bound to the raw body, path, time and event ID, with no client data relayed",async()=>{
   const path = "/api/webhooks/portal-created";
   const body = {record:{is_published:true,client_name:"private",password_hint:"secret"}};

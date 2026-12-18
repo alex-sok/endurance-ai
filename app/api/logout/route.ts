@@ -10,5 +10,8 @@ export async function POST(request: Request) {
     await revoke(value);
     jar.delete(name);
   }
+  if (request.headers.get("accept") === "application/json") {
+    return new Response(null, { status: 204, headers: { "Cache-Control": "private, no-store" } });
+  }
   return new Response(null,{status:303,headers:{Location:"/", "Cache-Control":"no-store"}});
 }
