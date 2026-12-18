@@ -20,3 +20,12 @@
   .matrix th:first-child { width: 37% }
   .matrix :is(th,td) input { padding-inline: .32rem }
 }
+.mode { display: flex; gap: .25rem; background: #0003; border-radius: 2rem; padding: .22rem; margin: .25rem 0 .65rem }
+.mode button { flex: 1; justify-content: center; padding: .58rem .2rem; font-size: clamp(.8rem, 2.75vw, .88rem); background: none }
+.mode button[aria-pressed="true"] { background: #ffffff18; color: var(--ink); font-weight: 540 }
+.hint { margin: .6rem 0; font-size: .85rem; color: var(--soft); line-height: 1.5 }
+.limits { margin: .65rem 0 0; font-size: .9rem }
+.limits div { align-items: baseline; margin: .35rem 0; flex-wrap: wrap; gap: .2rem .5rem }
+.limits dd { margin: 0; color: var(--ink); overflow-wrap: anywhere }
+.save { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; justify-content: space-between }
+.save button:disabled { cursor: default; opacity: .5 }

@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
-import { productPage, StructuredData } from "@/app/structured-data";
+import { organization, productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
 import { WorkflowCalculator } from "./calculator";
 import ui from "../../evidence/pages.module.css";
@@ -16,8 +16,12 @@ export default function AgentROI() {
     <StructuredData graph={[{
       ...productPage(path, "/"),
       mainEntity: {
-        "@type": "WebApplication", name: title, url: SITE_URL + path,
+        "@type": "WebApplication", "@id": SITE_URL + path + "#calculator", name: title, url: SITE_URL + path,
         applicationCategory: "BusinessApplication", operatingSystem: "Web browser",
+        provider: { "@id": organization["@id"], "@type": "Organization", name: organization.name, url: SITE_URL },
+        isAccessibleForFree: true,
+        featureList: ["Cost per verified task", "Human review and rework costs", "First-year ROI",
+          "Three-year cost", "Setup payback", "Break-even staff cost", "CSV export"],
         description: publicPages[path].description,
       },
     }, {
@@ -34,30 +38,43 @@ export default function AgentROI() {
               <GuideLink href="/tools"><ArrowLeft size={15}/>All calculators</GuideLink> / Workflow costs
             </nav>
             <h1>{title}</h1>
-            <p className="lead">What does it cost to get one invoice right? Compare your current workflow with an AI pilot, including the cost of human review and rework.</p>
+            <p className="lead">Compare cost per verified task before and after an AI pilot. Include human review and rework to see first-year ROI, setup payback and three-year cost.</p>
             <div className="actions">
               <a className="inline" href="#method">Check the math</a>
               <a className="inline" href="#scorecard">Measure a pilot</a>
             </div>
-            <p className="source-line">The starting figures are fictional. Use your own labor costs and a written <GuideLink href="/pricing">software quote</GuideLink>.</p>
+            <p className="source-line">Free from Endurance AI Labs. No sign-up required. Start with the fictional invoice example or enter your own costs and a written <GuideLink href="/pricing">software quote</GuideLink>.</p>
           </div>
           <WorkflowCalculator/>
         </header>
         <section className="wrap chapter ledger" id="method">
           <div><p className="eyebrow">01 · Method</p><h2>How do you calculate AI agent ROI?</h2></div>
           <div className="ledger-text">
-            <p>Subtract the full first-year cost of the AI workflow from the cost of doing the same work today. Divide those net savings by the extra first-year spending on setup and fees. Multiply by 100 for a percentage. If setup and fees don’t increase, compare total costs directly.</p>
+            <p>For the same number of verified tasks, subtract the AI pilot’s first-year cost from the current process’s first-year cost. Divide those savings by the extra setup and fees for year one, then multiply by 100. If setup and fees don’t increase, compare total costs directly.</p>
+            <h3>How do I include human review and rework?</h3>
+            <p>Choose <b>Hours and rates</b>. For each process, add up the time people spend doing the work, checking it and correcting mistakes. Enter each hour once. The calculator multiplies those monthly hours by the hourly cost of staff, including benefits. If you know the full monthly labor cost, use <b>Monthly totals</b> instead.</p>
             <h3>What goes into the total cost of ownership?</h3>
             <p>Count setup, integration and training once. Add monthly software, usage, support and staff costs for 12 months. Include time spent reviewing drafts, handling failures and maintaining the connection. The three-year total uses 36 months at the same rates and volume. Saved hours may free up staff time while payroll stays the same.</p>
             <h3>What is the cost per verified task?</h3>
             <p>Divide first-year cost by 12 months of verified completions. Count a corrected invoice once, even if the agent needed three tries. Include the cost of every attempt. Exclude unfinished invoices from the completion count.</p>
-            <h3>What if review takes longer?</h3>
-            <p>In the fictional example, 100 invoices a month cost $12,000 a year under the current process. The AI pilot costs $1,200 to set up plus $300 in fees and $500 in staff time each month. That’s $10,800 a year, or $9 per verified invoice compared with $10 today. The $1,200 savings on $4,800 of new spending give a 25% first-year ROI.</p>
-            <p>Try raising monthly staff cost from $500 to $650 for extra review. The same pilot now costs $600 more than the current process in year one.</p>
+            <p>For a freight invoice, a reviewer can check the signed delivery record and match the receipt to the load. <GuideLink href="/#how-it-works">Try the $200 receipt example</GuideLink> or <GuideLink href="/guides/unbilled-loads">use the unbilled loads checklist</GuideLink> to define the checks.</p>
+          </div>
+        </section>
+        <section className="wrap chapter ledger" id="example">
+          <div><p className="eyebrow">02 · Worked example</p><h2>When does extra review erase the savings?</h2></div>
+          <div className="ledger-text">
+            <p>Two extra hours a month erase the first-year savings in this fictional invoice pilot. Both teams verify 100 invoices a month at $50 per staff hour.</p>
+            <h3>What changes per invoice?</h3>
+            <p>The current process takes 20 hours a month. The pilot takes six hours of processing, three of review and one of rework. With $1,200 in setup, $300 in monthly fees and $500 in monthly staff time, first-year cost falls from $12,000 to $10,800. Cost per verified task falls from $10 to $9.</p>
+            <h3>How long does it take to recover setup costs?</h3>
+            <p>Monthly operating costs fall from $1,000 to $800. At $200 saved per month, the pilot recovers its $1,200 setup cost in month six. First-year savings are $1,200 on $4,800 of new spending, giving a 25% return. At the same volume, three-year cost falls from $36,000 to $30,000.</p>
+            <h3>What is the break-even staff cost?</h3>
+            <p>Subtract setup and a year of pilot fees from the current first-year cost. Divide the remaining budget by 12. Here that leaves $600 a month for staff, or 12 hours. Try raising monthly staff cost from $500 to $650. The same pilot now costs $600 more in year one.</p>
+            <p>Use <b>Save CSV</b> to take your inputs and results to a budget review. A blank result means the comparison isn’t available. Compare equal volumes and count only the tasks your team verified.</p>
           </div>
         </section>
         <section className="wrap chapter ledger" id="scorecard">
-          <div><p className="eyebrow">02 · Pilot scorecard</p><h2>How do you know the agent finished the work?</h2></div>
+          <div><p className="eyebrow">03 · Pilot scorecard</p><h2>How do you know the agent finished the work?</h2></div>
           <div className="ledger-text">
             <p>Agree on what counts as done before starting. For an invoice review, check that the approved amount or the reason for a hold appears on the right record. Give the current team and the pilot the same cases and deadline.</p>
             <h3>Measure completion and incorrect actions separately</h3>

@@ -149,8 +149,8 @@ export const publicPages = {
     description: `Estimate AI agent ROI or try ${featuredIndustries.length} industry calculators for billing, invoices and payments. Download the Excel workbook with sample industry records.`,
   },
   "/tools/ai-agent-roi": {
-    title: "AI Agent ROI Calculator and Cost per Task | Endurance",
-    description: "Compare your current workflow with an AI pilot. Estimate cost per verified task, first-year ROI and three-year costs including setup, human review and rework.",
+    title: "Free AI Agent ROI Calculator | Cost per Verified Task | Endurance",
+    description: "Compare human review and rework costs before and after an AI pilot. Calculate cost per verified task, first-year ROI, payback and three-year cost. Save a CSV.",
   },
   ...financePages,
   "/products": {

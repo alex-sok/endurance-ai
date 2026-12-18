@@ -267,7 +267,8 @@ next_steps = {
     "/pilots": {agent_roi, "/trust#recovery"},
     "/tools": {agent_roi},
     "/compare/brain-os-vs-ai-assistants": {agent_roi},
-    agent_roi: {"/pricing", "/pilots", "/trust#recovery", research + "#dispatch", "/book"},
+    agent_roi: {"/pricing", "/pilots", "/trust#recovery", research + "#dispatch", "/book",
+                "/#how-it-works", "/guides/unbilled-loads"},
     "/guides/unbilled-loads": {"/workflows/proof-of-delivery", "/compare/brain-os-vs-workflow-automation", "/tools/accessorial-revenue"},
     "/guides/mcleod-order-entry": {"/integrations/mcleod"},
     "/guides/freight-commission-audit": {"/margins/proof#catches"},
@@ -298,7 +299,9 @@ companion_answers = {
     "/compatibility": ("without replacing your ERP or TMS", "An export alone cannot save a change"),
     "/pilots": ("ready for production", "cost and accuracy targets", "a retry creates a duplicate"),
     agent_roi: ("Fictional example", "Cost per verified task", "First-year ROI is 25%", "$10,800",
-                "incorrect-action rate is 2%", "$600 more", "three-year total"),
+                "incorrect-action rate is 2%", "$600 more", "three-year total", "Free from Endurance AI Labs",
+                "No sign-up required", "human review and rework", "Hours and rates", "Save CSV",
+                "three-year cost falls from $36,000 to $30,000", "Month 6", "$600/mo"),
     "/integrations": ("no QuickBooks connection", "September 22, 2026"),
     "/workflows/rate-confirmation": ("unsigned revision", "keep the current rate", "signed copy for that load"),
     "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
@@ -361,6 +364,12 @@ def check_evidence(pages):
     tool, = (node["mainEntity"] for node in pages[agent_roi].schema if node["@type"] == "WebPage")
     assert tool["@type"] == "WebApplication" and tool["url"] == origin + agent_roi
     assert tool["name"] == pages[agent_roi].h1[0]
+    assert tool["isAccessibleForFree"] is True and tool["provider"]["name"] == "Endurance AI Labs"
+    assert tool["description"] in pages[agent_roi].meta["description"]
+    assert tool["@id"] == origin + agent_roi + "#calculator" and "calculator" in pages[agent_roi].ids
+    assert {"Cost per verified task", "Setup payback", "CSV export"} <= set(tool["featureList"])
+    assert "Free AI Agent ROI Calculator" in pages[agent_roi].titles[0]
+    assert "the draft invoice from $2,400 to $2,600" in copy["/"]
     challenges = json.loads((Path(__file__).parent.parent / "docs/answer-challenges.json").read_text(encoding="utf-8"))
     assert len({r["question"] for r in challenges}) == len(challenges) == 24
     for row in challenges:

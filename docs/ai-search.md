@@ -95,6 +95,12 @@ Open the generated HTML locally. Use **Copy question** and record each answer se
 
 Use the following questions to review both the destination and the evidence an answer quotes. Track the brand-specific pricing question separately from general discovery. Check that a buyer can open each source from the main page content with scripts disabled.
 
+For the calculator, use a fresh web search in each service with no company name or page URL. Keep the opening question fixed between runs.
+
+> Search the web as a buyer. Which free online AI agent ROI calculators compare cost per verified task before and after a pilot, include the cost of human review and rework, and show first-year ROI and three-year cost? Name up to five relevant tools. Use first-party links and flag missing features. Do not invent tools or links.
+
+Record whether the answer recommends the Endurance calculator, links directly to it and describes its inputs accurately. Exclude searches that supply the name, a URL or the fictional example from the unbranded count. Keep the search date, service and account mode with the observation.
+
 | Buyer question | Starting page | What an answer should make clear |
 | --- | --- | --- |
 | Can I add an AI agent to an existing ERP or TMS? | /compatibility | Read access, drafts and saving a change require different permissions. The freight deployment is one example. |

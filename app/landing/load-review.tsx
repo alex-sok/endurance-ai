@@ -183,7 +183,7 @@ export function LoadReview() {
       </section>
       <section className="pm-section" id="product" aria-labelledby="connections-title">
         <div className="pm-width">
-          <h2 id="connections-title">Can we bill load 608?<span>Follow the charge from the signed delivery record to the draft invoice.</span></h2>
+          <h2 id="connections-title">Can we bill load 608?<span>Match the $200 unloading receipt to bring the draft invoice from $2,400 to $2,600.</span></h2>
           <div className="pm-connect" id="how-it-works" tabIndex={-1}>
             <div className="pm-tabs" role="tablist" aria-label="Review load 608">
               {views.map(({title, copy, short}, i) =>

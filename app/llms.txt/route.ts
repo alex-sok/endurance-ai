@@ -36,7 +36,8 @@ export function GET() {
     "# " + SITE_NAME, "",
     "> Endurance AI Labs builds brainOS, an AI operating system for industrial groups. Its AI agents use company records to check invoices and prepare orders in existing systems. Margins handles freight broker commissions.", "",
     "At one brokerage, dispatchers reviewed drafts in Microsoft Teams. A separate confirmation call saved orders in McLeod. The connector could not verify human approval. The pause control excluded email.",
-    "Endurance quotes brainOS based on usage and integrations. Workflow apps and onboarding are separate. Cost per verified task is a buyer calculation. The ROI calculator uses fictional starting figures.", "",
+    "Endurance quotes brainOS based on usage and integrations. Workflow apps and onboarding are separate. Cost per verified task is a buyer calculation.",
+    "The free AI agent ROI calculator compares current and pilot costs, including human review and rework. Its fictional invoice example shows first-year ROI, setup payback and three-year cost.", "",
     "The demos use sample records. Each case study describes one deployment within the period it names.",
     "Industry integration plans describe proposed read-only tests. Confirm access, availability and pricing in a written scope.",
   ];

@@ -34,7 +34,7 @@ export default function Tools() {
       <nav className={`wrap ${styles.directory}`} aria-label="Calculators">
         <GuideLink href="/tools/ai-agent-roi">
           <span>All industries</span>
-          <div><h2>AI agent ROI calculator</h2><p>What does each completed task cost after setup, human review and corrections?</p></div>
+          <div><h2>AI agent ROI calculator</h2><p>Compare cost per verified task, first-year ROI and three-year cost after human review and rework.</p></div>
           <ArrowUpRight size={20}/>
         </GuideLink>
         {featuredTools.map(tool => <a key={tool} href={toolPath(tool)}>
