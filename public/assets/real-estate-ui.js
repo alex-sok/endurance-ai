@@ -5,11 +5,11 @@ export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g,c=>({
 const dollars = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 const compactDollars = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2});
 const integers = new Intl.NumberFormat('en-US');
-export const money = n => Number.isFinite(n) ? dollars.format(n) : '—';
-export const compact = n => Number.isFinite(n) ? compactDollars.format(n) : '—';
-export const number = n => Number.isFinite(n) ? integers.format(n) : '—';
-export const pct = n => Number.isFinite(n) ? n.toFixed(1)+'%' : '—';
-export const ratio = n => Number.isFinite(n) ? n.toFixed(2)+'×' : '—';
+export const money = n => Number.isFinite(n) ? dollars.format(n) : '–';
+export const compact = n => Number.isFinite(n) ? compactDollars.format(n) : '–';
+export const number = n => Number.isFinite(n) ? integers.format(n) : '–';
+export const pct = n => Number.isFinite(n) ? n.toFixed(1)+'%' : '–';
+export const ratio = n => Number.isFinite(n) ? n.toFixed(2)+'×' : '–';
 export const sumBy = (items,key) => items.reduce((total,row)=>total+(Number.isFinite(row[key]) ? row[key] : 0),0);
 
 export const safeCells = items => items.map(escapeHtml);

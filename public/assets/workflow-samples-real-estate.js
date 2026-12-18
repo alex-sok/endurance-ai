@@ -152,7 +152,7 @@ function dealScreen(v) {
     const lead=[packet.email+' · v'+packet.version+' · '+date,name,market+' · '+type];
     if(!statements[id]||![ask,dscr,occupied].every(Number.isFinite)) {
       incomplete++;
-      rows.push([...lead,'Hold · incomplete package','—','—','Missing data · '+next]);
+      rows.push([...lead,'Hold · incomplete package','–','–','Missing data · '+next]);
       continue;
     }
     const broker='$'+ask+'M · '+occupied+'% · '+ratio(dscr);
@@ -165,7 +165,7 @@ function dealScreen(v) {
     ].filter(Boolean);
     if(failures.length) {
       passes++;
-      rows.push([...lead,'Pass · '+failures.join(', '),broker,'—','Outside selected mandate']);
+      rows.push([...lead,'Pass · '+failures.join(', '),broker,'–','Outside selected mandate']);
       continue;
     }
     const result=underwrite(packet,v);
@@ -316,6 +316,18 @@ const peerScope=group('Comparable evidence',[
   numberField('minPeers','Target peer count',3,1,15)
 ]);
 export const realEstateSamples={
+  're-bov-generator':{
+    label:'Interactive sample', fields:[], book:true,
+    policy:'Use the connected demo records for Copper Ridge Commerce Center to generate a book you can review and download as a PDF.',
+    run:()=>import('./bov-sample.js').then(m=>m.openBook(true)),
+    open:page=>import('./bov-sample.js').then(m=>m.openBook(false,'bov',page))
+  },
+  're-ppm-builder':{
+    label:'Interactive sample', fields:[], book:true,
+    policy:'Use the demo deal model, sponsor track record and term sheet to draft a memorandum you can review and download as a PDF.',
+    run:()=>import('./bov-sample.js').then(m=>m.openBook(true,'ppm')),
+    open:page=>import('./bov-sample.js').then(m=>m.openBook(false,'ppm',page))
+  },
   're-deal-screen-underwrite-ic':sample(
     'Screen broker terms first. Recast eligible deals, flag debt limits and route return exceptions to a VP before committee review.',
     [

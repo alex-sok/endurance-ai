@@ -15,13 +15,13 @@ const total=sumBy(portfolio,'valuation');
 const boundaries=stateOutlines.filter(line=>line.some(([lon,lat])=>lon<-102&&lat>30&&lat<50)).map(line=>'<path d="M'+line.map(xy).join('L')+'Z"/>').join('');
 
 function exposure(region){
-  return '<svg class="re-map" viewBox="0 0 440 422" role="group" aria-label="Select a state to filter portfolio results"><g fill="#f2f4ef" stroke="#bdc7be">'+boundaries+'</g>'+
+  return '<svg class="re-map" viewBox="0 0 440 422" role="group" aria-label="Select a state to filter portfolio results"><g fill="var(--brand-selected)" stroke="var(--brand-muted)">'+boundaries+'</g>'+
     regions.map(key=>{
       const [x,y]=xy(centers[key]),rows=members(key);
       const share=sumBy(rows,'valuation')/total;
-      return '<a href="#portfolio-book/'+key+'" aria-label="'+key+' · '+rows.length+' assets" transform="translate('+x+' '+y+')">'+
-        '<title>'+key+' · '+pct(share*100)+' of value</title><circle r="'+(15+share*34)+'" fill="'+(region===key?'#173e2d':'#fff')+'" stroke="#335844"/>'+
-        '<text text-anchor="middle" y="4" font-size="13" font-weight="600" fill="'+(region===key?'#fff':'#193829')+'">'+key+'</text></a>';
+      return '<a href="#portfolio-book/'+key+'" aria-current="'+(region===key?'page':'false')+'" aria-label="'+key+' · '+rows.length+' assets" transform="translate('+x+' '+y+')">'+
+        '<title>'+key+' · '+pct(share*100)+' of value</title><circle r="'+(15+share*34)+'"/>'+
+        '<text text-anchor="middle" y="4" font-size="13" font-weight="600">'+key+'</text></a>';
     }).join('')+'</svg>';
 }
 function trend(rows){

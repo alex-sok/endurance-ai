@@ -84,12 +84,15 @@
     border-radius:8px;box-shadow:inset 0 0 0 1px var(--brand-rule);font-weight:550
   }
   :root[data-desk] :is(.sidebar,.ws-sidebar,.bw-sidebar) :is(.nav-item,.nav-link,.ws-nav-link,.bw-nav-link) {
-    color:var(--brand-muted);border-radius:7px;font-weight:450;min-height:36px;
+    color:var(--brand-muted);border-radius:7px;font-weight:450;font-size:12.5px;min-height:38px;margin-block:2px;
     padding-block:7px;transition:background .13s,color .13s
   }
   :root[data-desk] :is(.sidebar,.ws-sidebar,.bw-sidebar) :is(.nav-item,.nav-link,.ws-nav-link,.bw-nav-link):hover {color:var(--brand-ink);background:var(--brand-inset)}
   :root[data-desk] :is(.sidebar,.ws-sidebar,.bw-sidebar) :is(.nav-item,.nav-link,.ws-nav-link,.bw-nav-link):is([aria-current=page],.active,.is-active) {
     background:var(--brand-secondary);color:var(--brand-ink);font-weight:520
+  }
+  :root[data-desk] :is(.sidebar,.bw-sidebar,.ws-sidebar) :is(.nav-caption,.bw-nav-title,.ws-nav-heading,.ngroup) {
+    margin-block:24px 8px
   }
   :root[data-desk] :is(.ws-topbar,.bw-header,.topbar) {
     background:color-mix(in srgb,var(--brand-canvas) 96%,transparent);
@@ -109,8 +112,7 @@
   :root[data-desk] tbody tr:hover {background-color:var(--brand-inset)}
   :root[data-desk] :is(.bc-dialog,.bc-composer input,.bc-close,.bc-examples,.bw-search,.bw-table,.asset-rule,.quarter-letter) {background:var(--brand-paper);color:var(--brand-ink)}
   :root[data-desk] :is(.bw-toolbar,.cr-controls,#job-schedule .ws-tools) :is(input,select,textarea) {background:var(--brand-paper);color:var(--brand-ink)}
-  :root[data-desk] :is(.pipe-scopes .bw-button,.cr-task,.cr-choices button)[aria-pressed=true],
-  :root[data-desk] :is(.letter-masthead,.letter-masthead .letter-subject) {color:var(--on-action)}
+  :root[data-desk] :is(.pipe-scopes .bw-button,.cr-task,.cr-choices button)[aria-pressed=true] {color:var(--on-action)}
   :root[data-desk] .bw-card,:root[data-desk] .os-card {border-color:var(--brand-line)}
   @media(prefers-reduced-motion:reduce) {
     * {transition-duration:0s!important;scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important}

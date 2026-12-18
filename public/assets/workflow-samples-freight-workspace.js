@@ -85,7 +85,7 @@ export function createFreightWorkspaceSamples(snapshot) {
       const elapsed=195,minutes=Math.max(0,elapsed-v.free),uncapped=round(minutes/60*v.rate);
       return report('Detention recovery calculation','Compared recorded arrival and release with the free time, approved hourly rate, and contract cap.',
         ['Load','On-site minutes','Billable minutes','Uncapped','Draft net charge','Disposition'],
-        [['MF-1059',elapsed,minutes,money(uncapped),v.proof==='Missing'?'—':money(Math.min(v.cap,uncapped)),
+        [['MF-1059',elapsed,minutes,money(uncapped),v.proof==='Missing'?'–':money(Math.min(v.cap,uncapped)),
           v.proof==='Missing'?'Hold · signed timestamps missing':minutes>0&&v.cap>0?'Ready for supporting-document review':'No reimbursable charge']],
         ['This contract sample prorates by minute. Confirm appointment compliance and contract rounding rules before filing.'],'Disposition');
     }),

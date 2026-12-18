@@ -83,7 +83,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pdf-parse", "mammoth"],
   async headers() {
     const demos = ["brain-console", "brain-demo", "brain-reel", "freight", "dealership",
-      "real-estate", "construction/index"];
+      "real-estate", "construction/index", "bov", "ppm"];
     const policies = demos.flatMap(name => {
       const source = "/demos/" + name + ".html";
       const html = readFileSync("public" + source,"utf8");

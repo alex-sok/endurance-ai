@@ -25,8 +25,8 @@ const company = [
 ];
 
 function Brand() {
-  return <a className="wordmark" href="/" aria-label="Endurance AI Labs home">
-    <img src={asset("/assets/endurance-logo-white.png")} width="1370" height="238" alt="Endurance" />
+  return <a className="wordmark" href="/" aria-label="endurance home">
+    <img src={asset("/assets/endurance-logo-white.png")} width="1370" height="238" alt="endurance" />
     <span className="wordmark-sheen" aria-hidden="true" />
   </a>;
 }
@@ -125,7 +125,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
       </div>
     </footer>
     <dialog id="catalog" aria-labelledby="catalog-title">
-      <div className="catalog-bar"><h2 id="catalog-title">brainOS App Store</h2><button aria-label="Close App Store" className="close" data-dismiss=""><span data-icon="close"/></button></div>
+      <div className="catalog-bar"><h2 id="catalog-title">BrainOS App Store</h2><button aria-label="Close App Store" className="close" data-dismiss=""><span data-icon="close"/></button></div>
       <div className="catalog-view"/>
     </dialog>
     <dialog id="modal" aria-labelledby="modal-title">

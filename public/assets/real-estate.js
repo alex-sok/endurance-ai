@@ -187,6 +187,7 @@ function render() {
     if (item.hash==='#'+active) item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
   }
+  navigation.querySelector('[aria-current="page"]')?.scrollIntoView({block:'nearest',container:'nearest'});
   main.classList.toggle('bw-market',['app-store','connections'].includes(page));
   if (page==='app-store'||page==='connections') {
     main.replaceChildren(store.root);
@@ -318,9 +319,14 @@ const forms = {
   }
 };
 
+// Keep canonical page titles in the breadcrumb, workspace search and tooltips.
+const shortLabels = {
+  pipeline:'Pipeline', workbench:'Underwriting', diligence:'Diligence', committee:'Committee',
+  reports:'Documents', approvals:'Approvals'
+};
 navigation.innerHTML=groups.map(([heading,items])=>
   (heading?`<p class="bw-nav-title">${heading}</p>`:'')+items.map(([key,label,glyph])=>
-    `<a class="bw-nav-link" href="#${key}">${icon(glyph)}<span>${label}</span></a>`).join('')).join('');
+    `<a class="bw-nav-link" href="#${key}" title="${label}">${icon(glyph)}<span>${shortLabels[key]||label}</span></a>`).join('')).join('');
 for(const el of document.querySelectorAll('[data-ui-icon]')) {
   el.innerHTML=el.dataset.uiIcon==='search'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>':icon(el.dataset.uiIcon);
 }

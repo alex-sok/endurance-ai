@@ -1,6 +1,9 @@
+import { appIcon, storeSymbol } from './store-art.js';
+import { subtitle } from './store-subtitles.js';
+import { category, chartPosition, listing, monitorShelves, shelfObserver, slide, storefront, trialButton, trialPill } from './store-shelves.js';
+import { enlarge, fitScreens, screenObserver, screenshots } from './store-screens.js';
 import { canonicalWorkflowId } from './workflow-consolidation.js';
-import { apps, workflowSources } from './catalog.js';
-import { icon } from './icons.js';
+import { apps } from './catalog.js';
 import { connectors, connectorView, connectorDetails } from './connectors.js';
 import { rolePlaybooks } from './workflow-playbooks.js';
 import { workflowSamples } from './workflow-samples.js';
@@ -9,24 +12,6 @@ import { appliedCriteria, escapeText as safe, readParameters, resultMarkup, runF
 const industries = ['All apps','Real estate','Logistics','Construction','Auto dealerships','Cross-industry','Manufacturing',
   'Architecture firms','Energy','Facilities management','Golf courses','Wealth management','Hospitality','Legal services'];
 const menus = ['App Store','Role playbooks','Saved workflows','Runs'];
-const pageSize = 9;
-
-function symbol(app) {
-  const matches = [
-    [/prospect|onboard|relationship|recruit|contact|lead response/i,'users'],
-    [/quote|pricing|bid limit|benchmark|forecast|scorecard/i,'bars'],
-    [/rate activation|rate confirmation|evidence|documents|policy|compliance/i,'invoice'],
-    [/exception|coverage|verification|audit|inspection/i,'check'],
-    [/commission|pay plan|fee|covenant|margin|reconcil/i,'calc'], [/invoice|billing|contract|tender|proposal/i,'invoice'],
-    [/audit|check|verification|review/i,'check'], [/load|dispatch|shipment/i,'truck'], [/dealer|vehicle|floorplan|warranty/i,'car'],
-    [/calendar|schedule|deadline|detention/i,'calendar'], [/intake|collection|inbox/i,'inbox'], [/team|meeting|handoff|investor|payroll|staff/i,'users'],
-    [/pricing|forecast|analysis|comps|variance|report|performance|pipeline/i,'bars'],
-    [/lease|property|rent|asset|acquisition/i,'building'], [/budget|capital|payment|cost|funding/i,'calc']
-  ];
-  const sector={'Real estate':'building','Auto dealerships':'car',Construction:'crane',Logistics:'truck',
-    Manufacturing:'factory','Architecture firms':'building',Energy:'plug','Facilities management':'building','Golf courses':'calendar'};
-  return matches.find(([pattern])=>pattern.test(app.name))?.[1] || sector[app.industry] || 'invoice';
-}
 
 const routes = {
   billing:'/demos/freight.html#loads',commissions:'/demos/freight.html#commissions',
@@ -41,93 +26,119 @@ const industryDemo = {
   'Real estate':'/demos/real-estate.html',Logistics:'/demos/freight.html',Construction:'/demos/construction/index.html',
   'Auto dealerships':'/demos/dealership.html'
 };
-export function createStore({ workspaceSamples = {}, logisticsWorkspace = false, compactFilters = false } = {}) {
+export function createStore({ workspaceSamples = {}, logisticsWorkspace = false } = {}) {
   const root = document.createElement('section');
   root.id = 'store-root';
-  root.innerHTML = '<div class="os-shell os-workspace"><div class="os-main"></div></div>';
+  root.innerHTML = `<div class="os-shell os-workspace"><div class="os-main"></div></div>
+    <dialog class="os-sheet" aria-labelledby="os-title"></dialog>
+    <dialog class="os-viewer" aria-labelledby="os-shot-title"></dialog>
+    <div class="os-toast" role="status"></div>`;
   const main = root.querySelector('.os-main');
+  const sheet = root.querySelector('.os-sheet');
+  const viewer = root.querySelector('.os-viewer');
+  const toast = root.querySelector('.os-toast');
   const connected = new Set();
   const saved = new Set();
+  const trials = new Set();
   const runs = [];
-  let industry='Logistics', team='', view='App Store', query='', page=0, connectorQuery='';
-  let lastResult;
+  const shelves=shelfObserver(), shots=shelfObserver();
+  const thumbnails=screenObserver(), enlarged=screenObserver();
+  let industry='Logistics', team='', view='App Store', query='', showAll=false, listView=false, connectorQuery='';
+  let lastResult, activeApp, toastTimer;
   let playbookIndustry='Real estate';
   const findApp = id=>apps.find(app=>app.id===canonicalWorkflowId(id));
   const sampleFor=id=>workspaceSamples[id]||workflowSamples[id];
-  const runnable=app=>Boolean(sampleFor(app.id));
-
-  function card(app) {
-    const sample = sampleFor(app.id);
-    return `<button type="button" class="os-card" data-preview="${app.id}">
-      <span class="os-row">${icon(symbol(app))}<small>${saved.has(app.id)?'Saved':sample?.label||(sample?'Interactive sample':'Workflow preview')}</small></span>
-      <strong>${safe(app.name)}</strong><span>${safe(app.description)}</span>
-      <span class="os-row os-foot"><span>${safe(app.team||app.industry)}</span><b>View workflow ${icon('arrow')}</b></span>
-    </button>`;
-  }
+  const card=app=>listing(app,trials.has(app.id));
 
   function matchingApps() {
-    const terms=query.toLowerCase().trim().split(/\s+/);
+    const terms=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
     return apps.filter(app=>{
       if(industry!=='All apps'&&app.industry!==industry) return false;
       if(team&&!(app.teams||[app.team]).includes(team)) return false;
-      const text=[app.name,app.industry,...(app.teams||[app.team]),app.description,app.systems,app.trigger,app.output,...app.steps,...(sampleFor(app.id)?.fields||[]).map(f=>f.label),
-        ...(app.keywords||[])].join(' ').toLowerCase();
+      if(!terms.length) return true;
+      const text=[app.name,app.industry,...(app.teams||[app.team]),subtitle(app),app.description,app.systems,app.trigger,app.output,
+        ...app.steps,...(sampleFor(app.id)?.fields||[]).map(f=>f.label),...(app.keywords||[])].join(' ').toLowerCase();
       return terms.every(term=>text.includes(term));
     });
   }
+
   function filterResults() {
+    shelves.disconnect();
     const matches=matchingApps();
-    const start=page*pageSize, end=Math.min(matches.length,start+pageSize);
-    main.querySelector('.os-results').innerHTML=matches.length?`
-      <p class="os-count">${matches.length === 1 ? "1 workflow" : (start+1)+"–"+end+" of "+matches.length+" workflows"}</p><div class="os-cards">${matches.slice(start,end).map(card).join('')}</div>
-      ${matches.length>pageSize?`<div class="os-row os-pages"><span>Page ${page+1} of ${Math.ceil(matches.length/pageSize)}</span>
-      <div><button type="button" data-turn="-1" ${page===0?'disabled':''}>Previous</button>
-      <button type="button" data-turn="1" ${end===matches.length?'disabled':''}>Next</button></div></div>`:''}`
-      :'<p>No matching workflows. <button type="button" data-clear>Clear filters</button></p>';
-  }
-  function nav() {
-    return `<nav class="os-filters os-store-nav" aria-label="App Store views">
-      ${menus.map(label=>`<button type="button" data-view="${label}" aria-pressed="${view===label}">${label}</button>`).join('')}
-    </nav>`;
+    const results=main.querySelector('.os-results');
+    const filtering=Boolean(query.trim()||team);
+    const count=`${matches.length} ${matches.length===1?'app':'apps'}`;
+    main.querySelector('.os-count').textContent=count;
+    const grid=main.querySelector('[data-grid]');
+    const asList=showAll||filtering;
+    const label=asList?(listView?'Show grid':'Show list'):'Browse all matching apps';
+    grid.title=label;
+    grid.setAttribute('aria-label',label);
+    grid.innerHTML=storeSymbol(asList&&!listView?'list':'App Store');
+    if(!filtering && !showAll) {
+      results.innerHTML=storefront(industry,matches,trials);
+      monitorShelves(results,shelves);
+      return;
+    }
+    results.innerHTML=matches.length?`
+      <div class="os-shelf-title"><h4>${filtering?'Results':industry} <small>${count}</small></h4>
+        <button type="button" class="os-link" data-clear>${filtering?'Clear filters':'Back to featured'}</button></div>
+      <div class="os-cards${listView?' os-rows':''}">${matches.map(card).join('')}</div>`
+      :`<div class="os-blank">${storeSymbol('search')}<h4>No matching apps</h4>
+        <p>Try another search or change your filters.</p><button type="button" class="os-primary" data-clear>Clear filters</button></div>`;
   }
 
+  function nav() {
+    return `<nav class="os-store-nav" aria-label="App Store views">
+      ${menus.filter(label=>label!==view).map(label=>`<button type="button" data-view="${label}" aria-label="${label}" title="${label}">${storeSymbol(label)}<span>${label==='Saved workflows'?'Saved':label}</span></button>`).join('')}
+    </nav>`;
+  }
   function browse() {
     const teams=[...new Set(apps.filter(a=>a.team&&(industry==='All apps'||a.industry===industry)).flatMap(a=>a.teams||[a.team]))].sort();
-    const selector = compactFilters ? `<label class="os-sector-select">Industry
-      <select aria-label="Filter by industry" data-industry-filter>${industries.map(label=>
-        '<option'+(label===industry?' selected':'')+'>'+safe(label)+'</option>'
-      ).join('')}</select></label>` : '';
-    main.innerHTML=nav()+`<div class="os-row os-heading"><div><h3>App Store</h3>
-      <p>Choose a workflow your team wants to automate.</p></div>
-      <input type="search" aria-label="Search workflows" placeholder="Search workflows, systems or tasks"></div>
-      <div class="os-filters" role="group" aria-label="Filter by industry">
-      ${industries.map(label=>`<button data-sector="${label}" aria-pressed="${label===industry}">${label}</button>`).join('')}
-      </div><div class="os-toolbar">${selector}<label>Team <select data-team-filter aria-label="Filter by team">
-      <option value="">All teams</option>${teams.map(label=>`<option${team===label?' selected':''}>${safe(label)}</option>`).join('')}</select></label></div>
-      <div class="os-results" aria-live="polite"></div>`;
+    const options=list=>list.map(label=>`<option${label===industry?' selected':''}>${label}</option>`).join('');
+    const extraIndustry=industries.indexOf(industry)>4;
+    const shortcut=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
+    main.innerHTML=`
+      <div class="os-store-top">
+        <h3>App Store</h3>
+        <label class="os-app-search">${storeSymbol('search')}<input type="search" aria-label="Search apps" placeholder="Search apps" aria-keyshortcuts="Control+K Meta+K" autocomplete="off"><kbd>${shortcut}</kbd></label>
+        ${nav()}
+      </div>
+      <div class="os-store-filters">
+        <div class="os-industries" role="group" aria-label="Filter by industry">
+          ${industries.slice(0,5).map(label=>`<button type="button" data-sector="${label}" aria-pressed="${label===industry}">${label}</button>`).join('')}
+          <label class="os-select os-more${extraIndustry?' os-selected':''}">
+            <select aria-label="More industries" data-industry><option disabled value=""${extraIndustry?'':' selected'}>More</option>${options(industries.slice(5))}</select>${storeSymbol('more')}
+          </label>
+        </div>
+        <label class="os-select os-mobile-industry"><select aria-label="Industry" data-industry>${options(industries)}</select>${storeSymbol('more')}</label>
+        ${teams.length?`<label class="os-select os-team-select">${storeSymbol('teams')}<select aria-label="Filter by team" data-team>
+          <option value="">All teams</option>${teams.map(label=>`<option${team===label?' selected':''}>${safe(label)}</option>`).join('')}
+        </select>${storeSymbol('more')}</label>`:''}
+        <button class="os-grid-toggle" type="button" data-grid></button>
+      </div>
+      <div class="os-count" role="status"></div><div class="os-results"></div>`;
     const input=main.querySelector('input');
     input.value=query;
     input.addEventListener('input',()=>{
       query=input.value;
-      page=0;
       filterResults();
     });
-    main.querySelector('[data-industry-filter]')?.addEventListener('change', event=>{
-      selectIndustry(event.target.value);
-      main.querySelector('[data-industry-filter]').focus({preventScroll:true});
-    });
-    main.querySelector('[data-team-filter]').addEventListener('change',event=>{
+    main.querySelector('[data-team]')?.addEventListener('change',event=>{
       team=event.target.value;
-      page=0;
       filterResults();
     });
+    main.querySelectorAll('[data-industry]').forEach(select=>select.addEventListener('change',()=>{
+      const field=select.closest('.os-more')?'.os-more':'.os-mobile-industry';
+      selectIndustry(select.value);
+      main.querySelector(field+' select')?.focus({preventScroll:true});
+    }));
     filterResults();
   }
 
   function playbooks() {
     const relevant=apps.filter(a=>a.industry===playbookIndustry&&a.team);
     const teams=[...new Set(relevant.flatMap(app=>app.teams||[app.team]))];
-    const sources=workflowSources[playbookIndustry]||[];
     main.innerHTML=nav()+`<h3>Role playbooks</h3><p>See the work each role owns and the workflows that support it.</p>
       <div class="os-filters" role="group" aria-label="Playbook industry">
       ${Object.keys(rolePlaybooks).map(label=>`<button type="button" data-playbook="${label}" aria-pressed="${label===playbookIndustry}">${label}</button>`).join('')}</div>
@@ -135,10 +146,11 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false,
       <h4>Workflow index by team</h4>
       ${teams.map(name=>`<details class="os-index"><summary>${safe(name)} <small>${relevant.filter(a=>(a.teams||[a.team]).includes(name)).length} workflows</small></summary>
         <ul>${relevant.filter(a=>(a.teams||[a.team]).includes(name)).map(a=>`<li><button type="button" data-preview="${a.id}">${safe(a.name)}</button></li>`).join('')}</ul></details>`).join('')}
-      ${sources.length?`<details class="os-index"><summary>Employer research sources</summary><ul>${sources.map(source=>`
-        <li><a href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">${safe(source.name)}</a></li>`).join('')}</ul></details>`:''}`;
+      `;
   }
   function render() {
+    closeDetail();
+    shelves.disconnect();
     if(view==='Connectors') {
       main.innerHTML=nav()+'<h3>Connectors</h3><p>Try setup with fictional accounts. No credentials are required.</p>'+
         '<div class="os-heading"><input type="search" aria-label="Search connectors" placeholder="Search connectors"></div><div class="os-connector-results"></div>';
@@ -151,45 +163,178 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false,
     else if(view==='Role playbooks') playbooks();
     else if(view==='Runs') {
       main.innerHTML=nav()+'<h3>Runs</h3>'+ (runs.length?runs.map((run,index)=>`<button class="os-list" data-result="${index}">
-        <b>${safe(run.app.name)}</b><span>${safe(typeof run.output==='string'?run.output:run.output.summary)}</span>
-        <small>Sample run · ${safe(run.time)}</small></button>`).join(''):'<p>Run an interactive sample to see the result here.</p>');
+        ${appIcon(run.app.id)}<b>${safe(run.app.name)}</b><span>${safe(typeof run.output==='string'?run.output:run.output.summary)}</span>
+        <small>Sample run · ${safe(run.time)}</small></button>`).join(''):'<div class="os-blank">'+storeSymbol('Runs')+'<h4>No runs yet</h4><p>Run an interactive sample to see its results here.</p><button type="button" class="os-primary" data-view="App Store">Explore apps</button></div>');
     } else {
       main.innerHTML=nav()+'<h3>Saved workflows</h3>'+ (saved.size?`<div class="os-cards">${[...saved].map(id=>card(findApp(id))).join('')}</div>`:
-        '<p>Save a workflow from its detail page to keep it here.</p><button class="os-primary" data-view="App Store">Explore workflows</button>');
+        '<div class="os-blank">'+storeSymbol('Saved workflows')+'<h4>No saved workflows yet</h4><p>Choose Save workflow on an app to keep it here.</p><button class="os-primary" data-view="App Store">Explore apps</button></div>');
     }
   }
 
   function preview(app, run) {
     if(!app) return;
+    activeApp=app;
     lastResult=run;
     const sample=sampleFor(app.id);
-    const simulated=runnable(app);
     const route=routes[app.id]||industryDemo[app.industry];
     const linksToCurrent=route?.startsWith('/demos/freight.html#')&&logisticsWorkspace;
-    main.innerHTML=`<button class="os-back" data-view="${view}">Back to ${view}</button>
-      <header class="os-workflow-heading"><small>${safe(app.industry)}${app.team?' · '+safe(app.team):''}</small>
-        <h3 tabindex="-1">${safe(app.name)}</h3><p>${safe(app.description)}</p></header>
-      <dl class="os-workflow-meta">
-        <div><dt>Trigger</dt><dd>${safe(app.trigger||'When a record is ready for review')}</dd></div>
-        <div><dt>Systems used</dt><dd>${safe(Array.isArray(app.systems)?app.systems.join(', '):app.systems)}</dd></div>
-        <div><dt>Output</dt><dd>${safe(app.output||'Reviewable work item')}</dd></div>
-        <div><dt>Review</dt><dd>${safe(app.approval||'Reviewer confirms before acting on the result.')}</dd></div>
-      </dl>
-      <div class="os-detail${sample?' os-interactive-detail':''}"><div><h4>Workflow steps</h4><ol>${app.steps.map(step=>`<li>${safe(step)}</li>`).join('')}</ol>
-      <button class="os-back" data-view="Connectors">Browse connectors</button></div>
-      <div class="os-output"><b>${icon(symbol(app))} ${sample?.label||(simulated?'Interactive sample':'Illustrative example')}</b>
-      ${sample?'<p>Set decision thresholds and evidence requirements, then apply them to fictional records.</p>'+runForm(app,sample,run?.values):
-        `<p>${safe(app.example)}</p><p class="os-note">Workflow preview. An interactive run is unavailable for this item.</p>`}</div></div>
-      ${run?`<section class="os-run-report" aria-label="Sample run result"><b>Sample run</b>${resultMarkup(run.output)}${appliedCriteria(sample,run.values)}
+    const rank=chartPosition(app);
+    const trial=trials.has(app.id);
+    const info=[
+      ['Industry',app.industry],
+      ['Trigger',app.trigger||'When a record is ready for review'],
+      ['Systems used',Array.isArray(app.systems)?app.systems.join(', '):app.systems],
+      ['Review',app.approval||'Reviewer confirms before acting on the result.']
+    ];
+    sheet.innerHTML=`<div class="os-sheet-top">
+      <span>BrainOS App Store</span>
+      <button type="button" data-dismiss aria-label="Close app details" autofocus>${storeSymbol('close')}</button></div>
+      <div class="os-sheet-body">
+        <div class="os-app-header">${appIcon(app.id)}<div class="os-workflow-heading">
+          <h3 id="os-title">${safe(app.name)}</h3><p>${safe(subtitle(app))}</p>
+          <div class="os-actions">
+            ${trialButton(app,trial)}
+            <button type="button" data-sample>${storeSymbol('play')}${!sample?'View sample':sample.book?'Generate sample':'Try sample'}</button>
+            ${trialPill}
+          </div>
+        </div>
+        <button type="button" class="os-save" data-toggle="${app.id}" aria-pressed="${saved.has(app.id)}"
+          aria-label="${saved.has(app.id)?'Remove from saved workflows':'Save workflow'}" title="${saved.has(app.id)?'Remove from saved workflows':'Save workflow'}">${storeSymbol('Saved workflows')}</button></div>
+        <p class="os-trial-status" role="status">${trial?'Demo trial started. No signup or payment required.':''}</p>
+        <dl class="os-facts">
+          ${rank?`<div><dt>Top Apps</dt><dd>${storeSymbol('chart')} #${rank}</dd><small>${safe(app.industry)}</small></div>`:''}
+          <div><dt>Ratings</dt><dd>${storeSymbol('star')} No reviews yet</dd></div>
+          <div><dt>Category</dt><dd>${safe(category(app))}</dd></div>
+          <div><dt>Developer</dt><dd>endurance</dd></div>
+          <div><dt>Works with</dt><dd>BrainOS</dd></div>
+        </dl>
+        ${screenshots(app,sample)}
+        ${sample?.book?'<p class="os-book-summary"></p>':''}
+        <section class="os-text"><h4>Description</h4><p>${safe(app.description)}</p>
+          <h4>What it produces</h4><p>${safe(app.output||app.steps.at(-1))}</p>
+          ${sample?'':`<div class="os-example"><b>Illustrative example</b><p>${safe(app.example)}</p></div>`}
+        </section>
+        ${sample?`<section class="os-sample" tabindex="-1">
+          <h4>${safe(sample.label||'Interactive sample')}</h4>
+          ${sample.book?'':'<p>Apply your criteria to fictional records.</p>'}
+          ${runForm(app,sample,run?.values)}
+        </section>`:''}
+        ${run && sample.book?`<section class="os-run-report" aria-label="Sample run result"><b>Sample generated from demo data</b>
+        <p>${safe(run.output.summary)}</p><div class="os-actions"><button type="button" data-open-book>Open book</button>
+        <button data-view="Runs">View run history</button></div></section>`:
+      run?`<section class="os-run-report" aria-label="Sample run result"><b>Sample run</b>${resultMarkup(run.output)}${appliedCriteria(sample,run.values)}
         <div class="os-actions"><button data-download="audit">Download run and criteria</button>${typeof run.output!=='string'?'<button data-download="csv">Download result CSV</button>':''}
         ${run.output.calendar?.length?'<button data-download="calendar">Download calendar (.ics)</button>':''}
         <button data-view="Runs">View run history</button></div></section>`:''}
-      <div class="os-actions"><button data-toggle="${app.id}">${saved.has(app.id)?'Remove from saved workflows':'Save workflow'}</button>
-      <button data-signup="${app.id}">Request early access</button>
-      ${route?`<a class="os-action-link" href="${linksToCurrent?route.slice('/demos/freight.html'.length):route}">Open demo workspace</a>`:''}</div>
-      <p class="os-note">Sample records only. Changes clear on reload.</p>`;
-    main.querySelector('h3').focus({preventScroll:true});
+        <section class="os-text"><h4>Workflow steps</h4>
+          <ol>${app.steps.map(step=>`<li>${safe(step)}</li>`).join('')}</ol>
+          <h4>Information</h4><dl class="os-info">${info.map(([label,value])=>`<div><dt>${label}</dt><dd>${safe(value)}</dd></div>`).join('')}</dl>
+        </section>
+        <div class="os-actions">
+          <button type="button" data-signup="${app.id}">Request early access</button>
+          <button type="button" data-view="Connectors">Browse connectors</button>
+          ${route?`<a class="os-action-link" href="${linksToCurrent?route.slice('/demos/freight.html'.length):route}">Open demo workspace</a>`:''}
+        </div>
+        <p class="os-note">Sample records only. Changes clear on reload.</p>
+      </div>`;
+    if(!sheet.open) sheet.showModal();
+    sheet.scrollTop=0;
+    shots.disconnect();
+    monitorShelves(sheet,shots);
+    fitScreens(sheet,app,thumbnails);
+    if(run) {
+      const report=sheet.querySelector('.os-run-report');
+      report.tabIndex=-1;
+      report.focus({preventScroll:true});
+      report.scrollIntoView({block:'start'});
+    }
   }
+
+  function closeDetail() {
+    if(viewer.open) viewer.close();
+    if(sheet.open) sheet.close();
+  }
+  sheet.addEventListener('close',()=>{
+    if(sheet.open) return;
+    shots.disconnect();
+    thumbnails.disconnect();
+    sheet.replaceChildren();
+    activeApp=undefined;
+    if(view==='Saved workflows' && main.querySelectorAll('.os-listing').length!==saved.size) render();
+  });
+  viewer.addEventListener('close',()=>{
+    if(viewer.open) return;
+    enlarged.disconnect();
+    viewer.replaceChildren();
+  });
+  for(const dialog of [sheet,viewer]) {
+    dialog.addEventListener('click',event=>{
+      if(event.target===dialog) {
+        const bounds=dialog.getBoundingClientRect();
+        if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom) dialog.close();
+      }
+    });
+  }
+  function startTrial(id) {
+    const app=findApp(id);
+    trials.add(id);
+    root.querySelectorAll(`[data-trial="${id}"]`).forEach(button=>{
+      button.textContent='Trial started';
+      button.disabled=true;
+      button.setAttribute('aria-label','Trial started for '+app.name);
+    });
+    if(sheet.open) sheet.querySelector('.os-trial-status').textContent='Demo trial started. No signup or payment required.';
+    else {
+      toast.textContent=app.name+' · Demo trial started. No signup or payment required.';
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>{toast.textContent='';},4500);
+    }
+  }
+
+  function zoom(index) {
+    enlarge(viewer,activeApp,sampleFor(activeApp.id),index,enlarged);
+  }
+  root.addEventListener('keydown',event=>{
+    const {target,key}=event;
+    const direction=key==='ArrowRight'?1:key==='ArrowLeft'?-1:0;
+    if(direction && viewer.open) {
+      event.preventDefault();
+      zoom(Number(viewer.dataset.index)+direction);
+    } else if(target.matches('.os-app-search input')) {
+      if(key==='Escape'&&target.value) {
+        event.preventDefault();
+        target.value=query='';
+        filterResults();
+      } else if(key==='ArrowDown'||key==='Enter') {
+        event.preventDefault();
+        main.querySelector('.os-results [data-feature],.os-results [data-preview]')?.focus();
+      }
+    } else if(direction && target.matches('[data-sector]')) {
+      const filters=[...main.querySelectorAll('[data-sector],.os-more select')];
+      event.preventDefault();
+      filters[(filters.indexOf(target)+direction+filters.length)%filters.length].focus();
+    } else if(direction && target.closest('.os-track')) {
+      event.preventDefault();
+      const track=target.closest('.os-track');
+      const tile=target.closest('.os-listing,.os-tile');
+      const sibling=tile&&track.children[[...track.children].indexOf(tile)+direction*(track.closest('.os-chart')?3:1)];
+      if(sibling) sibling.querySelector('button').focus();
+      else slide(track,direction);
+    }
+  });
+  window.addEventListener('keydown',event=>{
+    if(!(event.ctrlKey||event.metaKey)||event.key.toLowerCase()!=='k'||!root.getClientRects().length) return;
+    if(document.querySelector('dialog[open]:not(.demo-market,#catalog)')) {
+      if(sheet.open) {event.preventDefault();event.stopPropagation();}
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    if(view!=='App Store') {view='App Store';render();}
+    const input=main.querySelector('.os-app-search input');
+    input.focus();
+    input.select();
+  },true);
 
   function selectIndustry(label) {
     view='App Store';
@@ -197,7 +342,7 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false,
     if(rolePlaybooks[label]) playbookIndustry=label;
     team='';
     query='';
-    page=0;
+    showAll=listView=false;
     render();
   }
 
@@ -206,7 +351,6 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false,
     const run={app,output,values,createdAt:created.toISOString(),time:created.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
     runs.unshift(run);
     preview(app,run);
-    main.querySelector('.os-run-report')?.scrollIntoView({block:'start'});
   }
 
   root.addEventListener('submit',event=>{
@@ -221,14 +365,52 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false,
       event.target.querySelector('.os-run-error').textContent=warning;
       return;
     }
-    recordRun(app,sample.run(settings),settings);
+    if(sample.book) {
+      const form=event.target;
+      const submit=form.querySelector('[type="submit"]');
+      if(submit.disabled) return;
+      submit.disabled=true;
+      sample.run().then(output=>{
+        if(output && form.isConnected) recordRun(app,output,settings);
+      }).catch(()=>{form.querySelector('.os-run-error').textContent='The book could not load. Please try again.';})
+        .finally(()=>{submit.disabled=false;});
+    } else recordRun(app,sample.run(settings),settings);
   });
 
   root.addEventListener('click',event=>{
     const button=event.target.closest('button');
-    if(!button) return;
+    if(!button) {
+      if(event.target.closest('.os-action-link')) closeDetail();
+      return;
+    }
     const action=button.dataset;
-    if(action.connector) {
+    if('dismiss' in action) {
+      button.closest('dialog').close();
+      return;
+    } else if('sample' in action) {
+      const form=sheet.querySelector('.os-run-form');
+      if(!form) zoom(2);
+      else if(sampleFor(activeApp.id).book) form.requestSubmit();
+      else {
+        sheet.querySelector('.os-sample').scrollIntoView({block:'start'});
+        form.querySelector('input,select,button')?.focus({preventScroll:true});
+      }
+      return;
+    } else if(action.slide) {
+      slide(button.closest('.os-shelf').querySelector('.os-track'),Number(action.slide));
+      return;
+    } else if(action.bookPage) {
+      sampleFor(activeApp.id).open(Number(action.bookPage));
+      return;
+    } else if('zoom' in action) {
+      zoom(Number(action.zoom));
+      return;
+    } else if('grid' in action) {
+      if(showAll||team||query.trim()) listView=!listView;
+      else {showAll=true;listView=false;}
+      filterResults();
+      return;
+    } else if(action.connector) {
       const connector=connectors.find(item=>item.id===action.connector);
       main.innerHTML=connectorDetails(connector,connected.has(connector.id));
       main.querySelector('h3').focus();
@@ -247,54 +429,68 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false,
       playbooks();
       main.querySelector('[data-playbook][aria-pressed="true"]')?.focus();
     } else if(action.sector||'clear' in action) {
-      selectIndustry(action.sector||'All apps');
-      main.querySelector('[data-sector][aria-pressed="true"]')?.focus({preventScroll:true});
-    } else if(action.turn) {
-      page+=Number(action.turn);
-      filterResults();
-    } else if(action.preview) preview(findApp(action.preview));
-    else if(action.result!==undefined) {
+      selectIndustry(action.sector||industry);
+      const active=main.querySelector('[data-sector][aria-pressed="true"],.os-selected select');
+      (active?.getClientRects().length?active:main.querySelector('.os-mobile-industry select')).focus({preventScroll:true});
+    } else if(action.preview||action.feature) {
+      preview(findApp(action.preview||action.feature));
+      return;
+    } else if(action.result!==undefined) {
       const run=runs[Number(action.result)];
-      if(run) {
-        preview(run.app,run);
-        main.querySelector('.os-run-report')?.scrollIntoView({block:'start'});
-        return;
-      }
+      if(run) preview(run.app,run);
+      return;
     } else if(action.defaults) {
       preview(findApp(action.defaults));
+      sheet.querySelector('.os-sample').scrollIntoView({block:'start'});
+      sheet.querySelector('[data-defaults]').focus({preventScroll:true});
+      return;
+    } else if('openBook' in action && lastResult) {
+      sampleFor(lastResult.app.id).open();
+      return;
     } else if(action.memoDownload&&lastResult) {
       saveMemo(lastResult.output,action.memoDownload);
+      return;
     } else if(action.download&&lastResult) {
       if(action.download==='csv') saveRunCsv(lastResult.app,lastResult.output);
       else if(action.download==='audit') saveRunAudit(lastResult,sampleFor(lastResult.app.id));
       else if(action.download==='calendar') saveCalendar(lastResult.output);
+      return;
+    } else if(action.trial) {
+      startTrial(action.trial);
+      return;
     } else if(action.toggle) {
       if(saved.has(action.toggle)) saved.delete(action.toggle);
       else saved.add(action.toggle);
-      button.textContent=saved.has(action.toggle)?'Remove from saved workflows':'Save workflow';
+      button.title=saved.has(action.toggle)?'Remove from saved workflows':'Save workflow';
+      button.setAttribute('aria-label',button.title);
+      button.setAttribute('aria-pressed',String(saved.has(action.toggle)));
       return;
     } else return;
-    if(compactFilters) {
-      root.parentElement.scrollTop = 0;
-    } else if(main.getBoundingClientRect().top<0) root.scrollIntoView({block:'start'});
+    // Dialogs scroll inside the store. Full workspaces scroll under a fixed header.
+    if(root.closest('.demo-market')) root.scrollTop=0;
+    else if(root.closest('#catalog')) root.parentElement.scrollTop=0;
+    else if(main.getBoundingClientRect().top<64) root.scrollIntoView({block:'start'});
   });
   return {
     root,
     openWorkflow(id) {
-      const app = findApp(id);
-      if (!app) return;
-      selectIndustry(app.industry);
-      preview(app);
+      const app=findApp(id);
+      selectIndustry(app?.industry||'All apps');
+      if(app) preview(app);
     },
     open(route,sector) {
+      root.scrollTop=0;
       if(sector&&industries.includes(sector)&&route!=='connections') selectIndustry(sector);
       else {
         view=route==='connections'?'Connectors':'App Store';
         render();
       }
     },
+    closeDetail,
     reset() {
+      closeDetail();
       saved.clear();
+      trials.clear();
       connected.clear();
       runs.length=0;
       lastResult=undefined;
@@ -302,7 +498,7 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false,
       industry='Logistics';
       team='';
       query='';
-      page=0;
+      showAll=listView=false;
     }
   };
 }

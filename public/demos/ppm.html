@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Placement Memorandum | Blackwater Partners</title>
+  <link rel="stylesheet" href="/assets/bov.css">
+  <link rel="stylesheet" href="/assets/ppm.css">
+  <link rel="preload" as="image" href="/assets/bov-cover.webp">
+  <script type="module" src="/assets/bov-viewer.js"></script>
+</head>
+<body data-book="ppm">
+  <header id="toolbar">
+    <div class="identity"><strong>Institutional PPM Builder</strong><span>Sample generated from demo data</span></div>
+    <div class="controls">
+      <button id="zoom" title="Switch between a full page and a larger view" hidden>Zoom in</button>
+      <button id="download" hidden>Download PDF</button>
+      <button id="close" aria-label="Close book" hidden>Close</button>
+    </div>
+  </header>
+  <section id="progress">
+    <div class="progress-card">
+      <div class="progress-photo"></div>
+      <div class="progress-copy">
+        <div class="eyebrow">Blackwater Partners</div>
+        <h1>Drafting the memorandum</h1>
+        <p id="source"></p>
+        <progress aria-label="Book progress" value="0"></progress>
+        <ol aria-live="polite"></ol>
+        <div id="error" role="alert"></div>
+      </div>
+    </div>
+  </section>
+  <main id="reader" hidden>
+    <nav id="sections" aria-label="Book sections"></nav>
+    <div id="stage" tabindex="0" aria-label="Book pages">
+      <div id="bounds"><div id="book"></div></div>
+    </div>
+    <div id="pager">
+      <button id="previous">Previous</button>
+      <div class="page-jump">
+        <select id="jump" aria-label="Go to page"></select>
+        <span id="counter" aria-live="polite"></span>
+      </div>
+      <button id="next">Next</button>
+    </div>
+  </main>
+</body>
+</html>

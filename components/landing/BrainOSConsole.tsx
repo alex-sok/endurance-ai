@@ -117,7 +117,7 @@ export function BrainOSConsole({ variant = "embedded" }: { variant?: "embedded" 
         <div className="bpos-bar">
           <span className="bpos-brand">
             <span className="bpos-sq">B</span>
-            <b>brainOS</b>
+            <b>BrainOS</b>
             <span className="bpos-plat">{d.name}</span>
           </span>
           <nav className="bpos-mods" aria-label="Modules">
@@ -176,7 +176,7 @@ export function BrainOSConsole({ variant = "embedded" }: { variant?: "embedded" 
               <div className="bpos-band-in">
                 <div className="bpos-band-head">
                   <div>
-                    <p className="bpos-band-kick">{d.name} — period operating report</p>
+                    <p className="bpos-band-kick">{d.name} · period operating report</p>
                     <h3>{view.bandTitle}</h3>
                   </div>
                   <span className="bpos-band-meta">{view.bandMeta}</span>

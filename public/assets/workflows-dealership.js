@@ -36,6 +36,102 @@ export const dealershipSources = [
 
 export const dealershipWorkflows = [
   {
+    "id": "ad-warranty-rate",
+    "name": "Warranty Retail Rate Filing",
+    "team": "Fixed Operations",
+    "description": "Calculate your retail labor rate and parts markup under your state's law and prepare the submission to your manufacturer.",
+    "trigger": "Annual review or a qualifying repair order sample is ready",
+    "systems": "DMS repair orders, parts sales and state statute rules",
+    "steps": [
+      "Select qualifying customer pay repair orders.",
+      "Calculate the retail labor rate and parts markup.",
+      "Prepare the manufacturer submission."
+    ],
+    "example": "The sample supports a $28 per hour warranty labor rate increase, worth about $96,000 a year.",
+    "output": "A warranty rate submission for the manufacturer",
+    "approval": "The fixed ops director approves the filing."
+  },
+  {
+    "id": "ad-warranty-audit",
+    "name": "Warranty Audit Defense",
+    "team": "Fixed Operations",
+    "description": "Score each warranty claim for audit risk before submission and assemble the defense file when the manufacturer's auditor arrives.",
+    "trigger": "A warranty claim is ready or an audit notice arrives",
+    "systems": "DMS repair orders, warranty claims and technician punch times",
+    "steps": [
+      "Score claims for documentation risk.",
+      "Fix missing story lines and punch times before submission.",
+      "Assemble the audit defense file."
+    ],
+    "example": "Eleven of 240 claims flag for missing cause lines. Fixing them protects about $8,400.",
+    "output": "An audit response package for the manufacturer",
+    "approval": "The warranty administrator reviews flagged claims."
+  },
+  {
+    "id": "ad-floorplan-audit",
+    "name": "Floorplan Audit Defense & Renewal",
+    "team": "Accounting",
+    "description": "Reconcile inventory to the floorplan on demand and produce the audit response and annual line renewal package for your floorplan lender.",
+    "trigger": "A floorplan audit or line renewal",
+    "systems": "DMS inventory, floorplan statements and lot check data",
+    "steps": [
+      "Reconcile units on the floorplan to inventory.",
+      "Flag sold-not-paid units and aging.",
+      "Assemble the audit response and renewal package."
+    ],
+    "example": "Two units sold more than 5 days ago remain unpaid. Payoff is $61,000.",
+    "output": "An audit-ready reconciliation and renewal package for the floorplan lender",
+    "approval": "The controller approves the package."
+  },
+  {
+    "id": "ad-loaner-reimbursement",
+    "name": "Loaner Fleet & OEM Reimbursement",
+    "team": "Service",
+    "description": "Claim manufacturer loaner and rental reimbursement for eligible warranty repairs and track the loaner fleet for the OEM program.",
+    "trigger": "A warranty repair with a loaner closes",
+    "systems": "DMS repair orders, loaner agreements and OEM program rules",
+    "steps": [
+      "Match each loaner agreement to an eligible warranty repair.",
+      "Calculate reimbursable days under program rules.",
+      "Prepare the reimbursement claim."
+    ],
+    "example": "Thirty-one loaner days are eligible this month, worth $1,395 in reimbursement.",
+    "output": "Reimbursement claims for the manufacturer",
+    "approval": "The service manager approves each claim."
+  },
+  {
+    "id": "ad-sale-package",
+    "name": "Dealership Sale Package",
+    "team": "Executive",
+    "description": "Build the buyer-ready book for prospective buyers and their advisors: adjusted EBITDA with add-backs, blue sky support, store trends, fixed ops profile and real estate summary.",
+    "trigger": "The dealer principal decides to explore a sale",
+    "systems": "Financial statements, DMS reports and real estate records",
+    "steps": [
+      "Normalize EBITDA and document add-backs.",
+      "Summarize store trends, fixed ops and real estate.",
+      "Assemble the confidential sale book."
+    ],
+    "example": "Adjusted EBITDA is $4.2M after $380,000 of documented add-backs.",
+    "output": "A confidential sale book for prospective buyers",
+    "approval": "The dealer principal approves release to each buyer."
+  },
+  {
+    "id": "ad-parts-return",
+    "name": "Parts Return Allowance",
+    "team": "Parts",
+    "description": "Use the manufacturer's parts return allowance before it expires by identifying eligible obsolete stock and preparing the return for the OEM.",
+    "trigger": "A return window opens",
+    "systems": "Parts inventory, sales history and OEM return rules",
+    "steps": [
+      "Identify eligible slow-moving parts.",
+      "Calculate the allowance and select parts to return.",
+      "Prepare the return list for the manufacturer."
+    ],
+    "example": "$22,300 of obsolete stock qualifies within this quarter's $25,000 allowance.",
+    "output": "A parts return submission for the manufacturer",
+    "approval": "The parts manager approves the return list."
+  },
+  {
     "id": "ad-appointments",
     "name": "Service Appointment Prep",
     "team": "Operations",

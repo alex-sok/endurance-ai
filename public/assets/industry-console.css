@@ -349,10 +349,9 @@
 .industry-console .bpos-out {
   padding: 11px 13px; border: 1px solid var(--lp-line); border-radius: 4px;
 }
-.industry-console .bpos-out.lead { background: var(--lp-night); border-color: var(--lp-night); }
-.industry-console .bpos-out.lead .bpos-lab { color: rgba(247, 246, 251, 0.6); }
-.industry-console .bpos-out.lead .bpos-big { color: var(--lp-snow); }
-.industry-console .bpos-out.lead .bpos-sm { color: rgba(247, 246, 251, 0.62); }
+.industry-console .bpos-out.lead { background: #25262d; border-color: var(--lp-line); color: var(--lp-ink); }
+.industry-console .bpos-out.lead .bpos-big { color: var(--lp-ink); }
+.industry-console .bpos-out.lead :is(.bpos-lab,.bpos-sm) { color: #b1b4bc; }
 .industry-console .bpos-calc-note {
   margin: 14px 0 0; padding-top: 11px; border-top: 1px solid var(--lp-line);
   font-size: 11.5px; color: var(--lp-muted);

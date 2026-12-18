@@ -1,0 +1,6234 @@
+{
+  "meta": {
+    "file": "bov-ppm-outputs.json",
+    "generatedFrom": "bov-ppm-logic.js computeAllOutputs()",
+    "demoDate": "2026-12-11",
+    "firm": "Blackwater Partners (fictional)",
+    "disclaimer": "Fictional demo data for illustration only. All names, properties, figures, and parties are invented. This is not an offer to sell or a solicitation of an offer to buy any security, and it is not investment, legal, or tax advice.",
+    "units": "Currency in USD; rates and percentages as decimal fractions (0.06 = 6%); areas in square feet"
+  },
+  "bov": {
+    "subject": {
+      "id": "SUBJECT",
+      "name": "Copper Ridge Commerce Center",
+      "address": "4455 E Copper Ridge Parkway, Mesa, AZ 85215",
+      "city": "Mesa",
+      "state": "AZ",
+      "market": "Phoenix Metro",
+      "submarket": "Southeast Valley",
+      "propertyType": "Industrial",
+      "subtype": "Multi-tenant industrial and flex",
+      "owner": "Blackwater Southwest Industrial Fund II, LP",
+      "yearBuilt": 2016,
+      "buildings": 2,
+      "rentableSf": 186000,
+      "siteAcres": 12.6,
+      "clearHeightFt": 28,
+      "dockDoors": 44,
+      "gradeDoors": 18,
+      "parkingSpaces": 410,
+      "sprinklers": "ESFR",
+      "power": "3,000 amps, 277/480V, 3-phase",
+      "construction": "Concrete tilt-up",
+      "zoning": "LI (Light Industrial)",
+      "x": 58,
+      "y": 52,
+      "stories": 1,
+      "aspect": 1.8,
+      "heightFt": 36,
+      "footprintSf": 186000,
+      "widthFt": 579,
+      "depthFt": 321,
+      "w": 9.6,
+      "d": 5.4,
+      "h": 2.4,
+      "siteCoverage": 0.3389,
+      "tenants": 6,
+      "occupiedSf": 173000,
+      "vacantSf": 13000,
+      "occupancy": 0.9301,
+      "inPlaceAnnualBaseRent": 2114800,
+      "avgInPlaceRentPsf": 12.22,
+      "t12": {
+        "period": "Dec 2025 to Nov 2026",
+        "basis": "Revenue is contract base rent (NNN). Recoveries are the leased pro rata share of recoverable opex. Whole dollars.",
+        "leasedShare": 0.930108,
+        "months": [
+          {
+            "month": "2025-12",
+            "label": "Dec 2025",
+            "revenue": 170645,
+            "recoveries": 40217,
+            "opex": 45564,
+            "noi": 165298,
+            "recoverableOpex": 43239,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 12516,
+              "utilities": 3904,
+              "managementFee": 5119,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-01",
+            "label": "Jan 2026",
+            "revenue": 171305,
+            "recoveries": 39740,
+            "opex": 45051,
+            "noi": 165994,
+            "recoverableOpex": 42726,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 12121,
+              "utilities": 3766,
+              "managementFee": 5139,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-02",
+            "label": "Feb 2026",
+            "revenue": 171868,
+            "recoveries": 39798,
+            "opex": 45114,
+            "noi": 166552,
+            "recoverableOpex": 42789,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 12121,
+              "utilities": 3812,
+              "managementFee": 5156,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-03",
+            "label": "Mar 2026",
+            "revenue": 173093,
+            "recoveries": 40659,
+            "opex": 46039,
+            "noi": 167713,
+            "recoverableOpex": 43714,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 12780,
+              "utilities": 4041,
+              "managementFee": 5193,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-04",
+            "label": "Apr 2026",
+            "revenue": 174230,
+            "recoveries": 41357,
+            "opex": 46790,
+            "noi": 168797,
+            "recoverableOpex": 44465,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 13175,
+              "utilities": 4363,
+              "managementFee": 5227,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-05",
+            "label": "May 2026",
+            "revenue": 174230,
+            "recoveries": 42280,
+            "opex": 47782,
+            "noi": 168728,
+            "recoverableOpex": 45457,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 13570,
+              "utilities": 4960,
+              "managementFee": 5227,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-06",
+            "label": "Jun 2026",
+            "revenue": 174230,
+            "recoveries": 43619,
+            "opex": 49222,
+            "noi": 168627,
+            "recoverableOpex": 46897,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 14229,
+              "utilities": 5741,
+              "managementFee": 5227,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-07",
+            "label": "Jul 2026",
+            "revenue": 175577,
+            "recoveries": 44201,
+            "opex": 49847,
+            "noi": 169931,
+            "recoverableOpex": 47522,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 14493,
+              "utilities": 6062,
+              "managementFee": 5267,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-08",
+            "label": "Aug 2026",
+            "revenue": 175577,
+            "recoveries": 43908,
+            "opex": 49532,
+            "noi": 169953,
+            "recoverableOpex": 47207,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 14361,
+              "utilities": 5879,
+              "managementFee": 5267,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-09",
+            "label": "Sep 2026",
+            "revenue": 175577,
+            "recoveries": 42281,
+            "opex": 47783,
+            "noi": 170075,
+            "recoverableOpex": 45458,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 13439,
+              "utilities": 5052,
+              "managementFee": 5267,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-10",
+            "label": "Oct 2026",
+            "revenue": 176233,
+            "recoveries": 41083,
+            "opex": 46495,
+            "noi": 170821,
+            "recoverableOpex": 44170,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 12912,
+              "utilities": 4271,
+              "managementFee": 5287,
+              "adminNonRecoverable": 2325
+            }
+          },
+          {
+            "month": "2026-11",
+            "label": "Nov 2026",
+            "revenue": 176233,
+            "recoveries": 40294,
+            "opex": 45647,
+            "noi": 170880,
+            "recoverableOpex": 43322,
+            "opexDetail": {
+              "realEstateTaxes": 15190,
+              "insurance": 6510,
+              "camRepairs": 12385,
+              "utilities": 3950,
+              "managementFee": 5287,
+              "adminNonRecoverable": 2325
+            }
+          }
+        ],
+        "totals": {
+          "revenue": 2088798,
+          "recoveries": 499437,
+          "opex": 564866,
+          "noi": 2023369,
+          "recoverableOpex": 536966,
+          "opexDetail": {
+            "realEstateTaxes": 182280,
+            "insurance": 78120,
+            "camRepairs": 158102,
+            "utilities": 55801,
+            "managementFee": 62663,
+            "adminNonRecoverable": 27900
+          }
+        }
+      },
+      "inPlaceNoi": 2023369,
+      "highlights": [
+        "93.0% leased to 6 tenants across 2 buildings; largest tenant is 23.5% of in-place rent",
+        "In-place base rent averages $12.22/SF NNN versus 2026 Phoenix Metro lease comps signed at $12.45 to $14.20/SF",
+        "28-foot clear height, ESFR sprinklers, 44 dock-high and 18 grade-level doors",
+        "Suite 700 (13,000 SF) is vacant and offers near-term lease-up upside",
+        "Built 2016 with concrete tilt-up construction on 12.6 acres"
+      ]
+    },
+    "rentRoll": [
+      {
+        "suite": "100",
+        "tenant": "Halverine Precision Components",
+        "industry": "Aerospace machining",
+        "sf": 42000,
+        "start": "2019-03-01",
+        "expiry": "2029-02-28",
+        "baseRentPsf": 11.85,
+        "escalationPct": 0.03,
+        "escalationTiming": "annual on Mar 1",
+        "options": "One 5-year renewal at 95% of fair market rent",
+        "status": "Occupied",
+        "annualRent": 497700,
+        "monthlyRent": 41475,
+        "escalations": "3.0% annual on Mar 1"
+      },
+      {
+        "suite": "200",
+        "tenant": "Dune Relay Logistics",
+        "industry": "Third-party logistics",
+        "sf": 38500,
+        "start": "2021-07-01",
+        "expiry": "2031-06-30",
+        "baseRentPsf": 12.4,
+        "escalationPct": 0.035,
+        "escalationTiming": "annual on Jul 1",
+        "options": "Two 5-year renewals at fair market rent",
+        "status": "Occupied",
+        "annualRent": 477400,
+        "monthlyRent": 39783.33,
+        "escalations": "3.5% annual on Jul 1"
+      },
+      {
+        "suite": "300",
+        "tenant": "Coppervale Cabinetry",
+        "industry": "Millwork and cabinetry",
+        "sf": 24000,
+        "start": "2018-01-01",
+        "expiry": "2027-12-31",
+        "baseRentPsf": 11.2,
+        "escalationPct": 0.03,
+        "escalationTiming": "annual on Jan 1",
+        "options": "One 3-year renewal at fair market rent (notice due Jun 30, 2027)",
+        "status": "Occupied",
+        "annualRent": 268800,
+        "monthlyRent": 22400,
+        "escalations": "3.0% annual on Jan 1"
+      },
+      {
+        "suite": "400",
+        "tenant": "Brightmesa Solar Supply",
+        "industry": "Solar equipment distribution",
+        "sf": 31000,
+        "start": "2022-04-01",
+        "expiry": "2030-03-31",
+        "baseRentPsf": 12.9,
+        "escalationPct": 0.035,
+        "escalationTiming": "annual on Apr 1",
+        "options": "One 5-year renewal at fair market rent; right of first offer on Suite 700",
+        "status": "Occupied",
+        "annualRent": 399900,
+        "monthlyRent": 33325,
+        "escalations": "3.5% annual on Apr 1"
+      },
+      {
+        "suite": "500",
+        "tenant": "Corridane Medical Distribution",
+        "industry": "Medical supply distribution",
+        "sf": 22500,
+        "start": "2020-10-01",
+        "expiry": "2028-09-30",
+        "baseRentPsf": 12.1,
+        "escalationPct": 0.03,
+        "escalationTiming": "annual on Oct 1",
+        "options": "One 5-year renewal at fair market rent",
+        "status": "Occupied",
+        "annualRent": 272250,
+        "monthlyRent": 22687.5,
+        "escalations": "3.0% annual on Oct 1"
+      },
+      {
+        "suite": "600",
+        "tenant": "Ironleaf Fabrication Works",
+        "industry": "Metal fabrication",
+        "sf": 15000,
+        "start": "2023-02-01",
+        "expiry": "2033-01-31",
+        "baseRentPsf": 13.25,
+        "escalationPct": 0.035,
+        "escalationTiming": "annual on Feb 1",
+        "options": "One 5-year renewal at fair market rent",
+        "status": "Occupied",
+        "annualRent": 198750,
+        "monthlyRent": 16562.5,
+        "escalations": "3.5% annual on Feb 1"
+      },
+      {
+        "suite": "700",
+        "tenant": "Vacant",
+        "industry": null,
+        "sf": 13000,
+        "start": null,
+        "expiry": null,
+        "baseRentPsf": 0,
+        "escalationPct": 0,
+        "escalationTiming": null,
+        "options": null,
+        "status": "Vacant",
+        "annualRent": 0,
+        "monthlyRent": 0,
+        "escalations": null
+      }
+    ],
+    "walt": {
+      "asOf": "2026-12-11",
+      "byRentYears": 3.116852036046729,
+      "bySfYears": 3.0560349432054217
+    },
+    "rolloverSchedule": {
+      "asOf": "2026-12-11",
+      "rows": [
+        {
+          "year": 2026,
+          "leasesExpiring": 0,
+          "tenants": [],
+          "sfExpiring": 0,
+          "pctOfLeasedSf": 0,
+          "pctOfRentableSf": 0,
+          "annualRentExpiring": 0,
+          "pctOfRent": 0,
+          "cumulativePctSf": 0,
+          "cumulativePctRent": 0
+        },
+        {
+          "year": 2027,
+          "leasesExpiring": 1,
+          "tenants": [
+            {
+              "suite": "300",
+              "tenant": "Coppervale Cabinetry",
+              "expiry": "2027-12-31"
+            }
+          ],
+          "sfExpiring": 24000,
+          "pctOfLeasedSf": 0.1387,
+          "pctOfRentableSf": 0.129,
+          "annualRentExpiring": 268800,
+          "pctOfRent": 0.1271,
+          "cumulativePctSf": 0.1387,
+          "cumulativePctRent": 0.1271
+        },
+        {
+          "year": 2028,
+          "leasesExpiring": 1,
+          "tenants": [
+            {
+              "suite": "500",
+              "tenant": "Corridane Medical Distribution",
+              "expiry": "2028-09-30"
+            }
+          ],
+          "sfExpiring": 22500,
+          "pctOfLeasedSf": 0.1301,
+          "pctOfRentableSf": 0.121,
+          "annualRentExpiring": 272250,
+          "pctOfRent": 0.1287,
+          "cumulativePctSf": 0.2688,
+          "cumulativePctRent": 0.2558
+        },
+        {
+          "year": 2029,
+          "leasesExpiring": 1,
+          "tenants": [
+            {
+              "suite": "100",
+              "tenant": "Halverine Precision Components",
+              "expiry": "2029-02-28"
+            }
+          ],
+          "sfExpiring": 42000,
+          "pctOfLeasedSf": 0.2428,
+          "pctOfRentableSf": 0.2258,
+          "annualRentExpiring": 497700,
+          "pctOfRent": 0.2353,
+          "cumulativePctSf": 0.5116,
+          "cumulativePctRent": 0.4912
+        },
+        {
+          "year": 2030,
+          "leasesExpiring": 1,
+          "tenants": [
+            {
+              "suite": "400",
+              "tenant": "Brightmesa Solar Supply",
+              "expiry": "2030-03-31"
+            }
+          ],
+          "sfExpiring": 31000,
+          "pctOfLeasedSf": 0.1792,
+          "pctOfRentableSf": 0.1667,
+          "annualRentExpiring": 399900,
+          "pctOfRent": 0.1891,
+          "cumulativePctSf": 0.6908,
+          "cumulativePctRent": 0.6803
+        },
+        {
+          "year": 2031,
+          "leasesExpiring": 1,
+          "tenants": [
+            {
+              "suite": "200",
+              "tenant": "Dune Relay Logistics",
+              "expiry": "2031-06-30"
+            }
+          ],
+          "sfExpiring": 38500,
+          "pctOfLeasedSf": 0.2225,
+          "pctOfRentableSf": 0.207,
+          "annualRentExpiring": 477400,
+          "pctOfRent": 0.2257,
+          "cumulativePctSf": 0.9133,
+          "cumulativePctRent": 0.906
+        },
+        {
+          "year": 2032,
+          "leasesExpiring": 0,
+          "tenants": [],
+          "sfExpiring": 0,
+          "pctOfLeasedSf": 0,
+          "pctOfRentableSf": 0,
+          "annualRentExpiring": 0,
+          "pctOfRent": 0,
+          "cumulativePctSf": 0.9133,
+          "cumulativePctRent": 0.906
+        },
+        {
+          "year": 2033,
+          "leasesExpiring": 1,
+          "tenants": [
+            {
+              "suite": "600",
+              "tenant": "Ironleaf Fabrication Works",
+              "expiry": "2033-01-31"
+            }
+          ],
+          "sfExpiring": 15000,
+          "pctOfLeasedSf": 0.0867,
+          "pctOfRentableSf": 0.0806,
+          "annualRentExpiring": 198750,
+          "pctOfRent": 0.094,
+          "cumulativePctSf": 1,
+          "cumulativePctRent": 1
+        }
+      ],
+      "vacant": {
+        "sf": 13000,
+        "pctOfRentableSf": 0.0699
+      },
+      "totals": {
+        "leasedSf": 173000,
+        "rentableSf": 186000,
+        "annualRent": 2114800
+      }
+    },
+    "salesComps": [
+      {
+        "id": 1,
+        "name": "Mesquite Hollow Commerce Center",
+        "address": "7120 E Mesquite Hollow Rd, Mesa, AZ 85212",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "propertyType": "Industrial",
+        "sf": 204000,
+        "yearBuilt": 2017,
+        "clearHeightFt": 30,
+        "salePrice": 38900000,
+        "capRate": 0.059,
+        "closeDate": null,
+        "contractDate": "2026-11-30",
+        "expectedCloseDate": "2027-01-15",
+        "underContract": true,
+        "buyer": "Corvane Industrial REIT",
+        "seller": "Marrowstone Realty Partners",
+        "source": "Broker confirmation",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.96,
+        "x": 66,
+        "y": 60,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 38,
+        "notes": "Contract price confirmed by listing broker; hard deposit posted; scheduled to close Jan 2027.",
+        "status": "Under contract",
+        "armsLength": true,
+        "pricePerSf": 190.69,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Contract price (not closed)",
+        "dataQuality": 4,
+        "footprintSf": 204000,
+        "widthFt": 639,
+        "depthFt": 319,
+        "w": 10.6,
+        "d": 5.3,
+        "h": 2.53
+      },
+      {
+        "id": 2,
+        "name": "Ocotillo Bend Business Park",
+        "address": "3350 S Ocotillo Bend Dr, Mesa, AZ 85206",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "propertyType": "Flex",
+        "sf": 168000,
+        "yearBuilt": 2015,
+        "clearHeightFt": 24,
+        "salePrice": 31500000,
+        "capRate": 0.0595,
+        "closeDate": "2026-11-14",
+        "underContract": false,
+        "buyer": "Granite Owl Capital Partners",
+        "seller": "Kettleby Investment Group",
+        "source": "Closing statement",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.92,
+        "x": 70,
+        "y": 46,
+        "stories": 1,
+        "aspect": 1.6,
+        "heightFt": 32,
+        "notes": "Multi-tenant flex, 9 tenants at sale.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 187.5,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 5,
+        "footprintSf": 168000,
+        "widthFt": 518,
+        "depthFt": 324,
+        "w": 8.6,
+        "d": 5.4,
+        "h": 2.13
+      },
+      {
+        "id": 3,
+        "name": "Maple Courtyard",
+        "address": "1840 Maple Courtyard Ln, Charlotte, NC 28205",
+        "city": "Charlotte",
+        "state": "NC",
+        "market": "Charlotte",
+        "submarket": "Charlotte Central",
+        "propertyType": "Multifamily",
+        "units": 152,
+        "sf": 143640,
+        "yearBuilt": 2019,
+        "clearHeightFt": null,
+        "salePrice": 25400000,
+        "capRate": 0.0538,
+        "closeDate": "2026-10-21",
+        "underContract": false,
+        "buyer": "Hollins Creek Residential",
+        "seller": "Pinewick Apartment Partners",
+        "source": "Recorded deed",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.95,
+        "x": 97,
+        "y": 74,
+        "stories": 4,
+        "aspect": 1.4,
+        "heightFt": 52,
+        "notes": "Seed comp. SF is estimated net rentable area (945 SF average unit).",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 176.83,
+        "pricePerUnit": 167105,
+        "seed": true,
+        "gridPlacement": "edge marker",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 35910,
+        "widthFt": 224,
+        "depthFt": 160,
+        "w": 3.7,
+        "d": 2.7,
+        "h": 3.47
+      },
+      {
+        "id": 4,
+        "name": "Silver Basin Commerce Center",
+        "address": "980 Silver Basin Way, Henderson, NV 89011",
+        "city": "Henderson",
+        "state": "NV",
+        "market": "Las Vegas",
+        "submarket": "Henderson",
+        "propertyType": "Industrial",
+        "sf": 174000,
+        "yearBuilt": 2018,
+        "clearHeightFt": 32,
+        "salePrice": 34800000,
+        "capRate": 0.056,
+        "closeDate": "2026-10-03",
+        "underContract": false,
+        "buyer": "Bellmoor Logistics Trust",
+        "seller": "Fennimore Industrial Holdings",
+        "source": "Recorded deed",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 1,
+        "x": 5,
+        "y": 95,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 40,
+        "notes": "Two-tenant distribution building.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 200,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "edge marker",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 174000,
+        "widthFt": 590,
+        "depthFt": 295,
+        "w": 9.8,
+        "d": 4.9,
+        "h": 2.67
+      },
+      {
+        "id": 5,
+        "name": "Millbrook Lofts",
+        "address": "615 Millbrook Commons Dr, Raleigh, NC 27604",
+        "city": "Raleigh",
+        "state": "NC",
+        "market": "Raleigh",
+        "submarket": "North Raleigh",
+        "propertyType": "Multifamily",
+        "units": 116,
+        "sf": 117160,
+        "yearBuilt": 2018,
+        "clearHeightFt": null,
+        "salePrice": 19800000,
+        "capRate": 0.0561,
+        "closeDate": "2026-09-18",
+        "underContract": false,
+        "buyer": "Lindqvist and Pryor Property Co.",
+        "seller": "Starling Cove Investments",
+        "source": "Broker confirmation",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.94,
+        "x": 97,
+        "y": 84,
+        "stories": 4,
+        "aspect": 1.4,
+        "heightFt": 52,
+        "notes": "Seed comp. SF is estimated net rentable area (1,010 SF average unit).",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 169,
+        "pricePerUnit": 170690,
+        "seed": true,
+        "gridPlacement": "edge marker",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 29290,
+        "widthFt": 202,
+        "depthFt": 145,
+        "w": 3.4,
+        "d": 2.4,
+        "h": 3.47
+      },
+      {
+        "id": 6,
+        "name": "Pine Needle Warehouse",
+        "address": "2615 S Pine Needle Rd, Mesa, AZ 85210",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "propertyType": "Industrial",
+        "sf": 126000,
+        "yearBuilt": 2014,
+        "clearHeightFt": 28,
+        "salePrice": 21700000,
+        "capRate": 0.0585,
+        "closeDate": "2026-09-03",
+        "underContract": false,
+        "buyer": "Thornbury 1031 Exchange, LLC",
+        "seller": "Aldergrove Capital",
+        "source": "Closing statement",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 1,
+        "x": 63,
+        "y": 49,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 36,
+        "notes": "Seed comp. Single-tenant warehouse, 6.5 years of term at sale.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 172.22,
+        "pricePerUnit": null,
+        "seed": true,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 5,
+        "footprintSf": 126000,
+        "widthFt": 502,
+        "depthFt": 251,
+        "w": 8.4,
+        "d": 4.2,
+        "h": 2.4
+      },
+      {
+        "id": 7,
+        "name": "Canyon Freight Center",
+        "address": "4400 W Canyon Freight Way, Chandler, AZ 85226",
+        "city": "Chandler",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "propertyType": "Industrial",
+        "sf": 112000,
+        "yearBuilt": 2012,
+        "clearHeightFt": 26,
+        "salePrice": 17650000,
+        "capRate": 0.0615,
+        "closeDate": "2026-08-22",
+        "underContract": false,
+        "buyer": "Wrenfield Advisors Fund IV",
+        "seller": "Quarrystone Pension Advisors",
+        "source": "Recorded deed",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.88,
+        "x": 49,
+        "y": 38,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 34,
+        "notes": "Seed comp. Older vintage, 26-foot clear.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 157.59,
+        "pricePerUnit": null,
+        "seed": true,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 112000,
+        "widthFt": 473,
+        "depthFt": 237,
+        "w": 7.9,
+        "d": 3.9,
+        "h": 2.27
+      },
+      {
+        "id": 8,
+        "name": "Paloverde Tech Center",
+        "address": "1575 E Paloverde Tech Pkwy, Gilbert, AZ 85297",
+        "city": "Gilbert",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "propertyType": "Flex",
+        "sf": 121000,
+        "yearBuilt": 2016,
+        "clearHeightFt": 24,
+        "salePrice": 24900000,
+        "capRate": 0.0545,
+        "closeDate": "2026-08-14",
+        "underContract": false,
+        "buyer": "Vantmoor Real Estate Fund II",
+        "seller": "Cobaltine Partners",
+        "source": "Buyer-side confirmation",
+        "capRateConfirmed": true,
+        "saleType": "Portfolio allocation",
+        "occupancyAtSale": 0.97,
+        "x": 57,
+        "y": 34,
+        "stories": 1,
+        "aspect": 1.6,
+        "heightFt": 32,
+        "notes": "Price is an allocation within a three-property portfolio sale.",
+        "status": "Closed",
+        "armsLength": false,
+        "pricePerSf": 205.79,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 3,
+        "footprintSf": 121000,
+        "widthFt": 440,
+        "depthFt": 275,
+        "w": 7.3,
+        "d": 4.6,
+        "h": 2.13
+      },
+      {
+        "id": 9,
+        "name": "Laurel Gates",
+        "address": "3200 Laurel Gates Blvd, Tampa, FL 33614",
+        "city": "Tampa",
+        "state": "FL",
+        "market": "Tampa",
+        "submarket": "Tampa North",
+        "propertyType": "Multifamily",
+        "units": 112,
+        "sf": 109760,
+        "yearBuilt": 2017,
+        "clearHeightFt": null,
+        "salePrice": 21800000,
+        "capRate": 0.058,
+        "closeDate": "2026-08-02",
+        "underContract": false,
+        "buyer": "Saltmeadow Harbor Living",
+        "seller": "Tallowmere Residential Fund I",
+        "source": "Recorded deed",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.93,
+        "x": 96,
+        "y": 10,
+        "stories": 4,
+        "aspect": 1.4,
+        "heightFt": 52,
+        "notes": "Seed comp. SF is estimated net rentable area (980 SF average unit).",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 198.62,
+        "pricePerUnit": 194643,
+        "seed": true,
+        "gridPlacement": "edge marker",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 27440,
+        "widthFt": 196,
+        "depthFt": 140,
+        "w": 3.3,
+        "d": 2.3,
+        "h": 3.47
+      },
+      {
+        "id": 10,
+        "name": "Brookstone Trade Court",
+        "address": "5150 Brookstone Trade Ct, Atlanta, GA 30336",
+        "city": "Atlanta",
+        "state": "GA",
+        "market": "Atlanta",
+        "submarket": "I-20 West",
+        "propertyType": "Industrial",
+        "sf": 141000,
+        "yearBuilt": 2015,
+        "clearHeightFt": 32,
+        "salePrice": 29300000,
+        "capRate": 0.0574,
+        "closeDate": "2026-07-27",
+        "underContract": false,
+        "buyer": "Corvane Industrial REIT",
+        "seller": "Briarcliff Point Owner, LLC",
+        "source": "Closing statement",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 1,
+        "x": 97,
+        "y": 62,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 40,
+        "notes": "Seed comp. Out-of-region benchmark.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 207.8,
+        "pricePerUnit": null,
+        "seed": true,
+        "gridPlacement": "edge marker",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 5,
+        "footprintSf": 141000,
+        "widthFt": 531,
+        "depthFt": 266,
+        "w": 8.9,
+        "d": 4.4,
+        "h": 2.67
+      },
+      {
+        "id": 11,
+        "name": "Sandstone Ridge Crossdock",
+        "address": "9800 W Sandstone Ridge Rd, Tolleson, AZ 85353",
+        "city": "Tolleson",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southwest Valley",
+        "propertyType": "Industrial",
+        "sf": 268000,
+        "yearBuilt": 2019,
+        "clearHeightFt": 36,
+        "salePrice": 43400000,
+        "capRate": 0.061,
+        "closeDate": "2026-07-09",
+        "underContract": false,
+        "buyer": "Bellmoor Logistics Trust",
+        "seller": "Ardent Yardworks Capital",
+        "source": "Recorded deed",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 1,
+        "x": 18,
+        "y": 49,
+        "stories": 1,
+        "aspect": 2.4,
+        "heightFt": 44,
+        "notes": "Cross-dock bulk distribution.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 161.94,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 268000,
+        "widthFt": 802,
+        "depthFt": 334,
+        "w": 13.4,
+        "d": 5.6,
+        "h": 2.93
+      },
+      {
+        "id": 12,
+        "name": "Quail Run Logistics",
+        "address": "2280 E Quail Run Logistics Dr, Gilbert, AZ 85296",
+        "city": "Gilbert",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "propertyType": "Industrial",
+        "sf": 232000,
+        "yearBuilt": 2018,
+        "clearHeightFt": 32,
+        "salePrice": 40600000,
+        "capRate": 0.0605,
+        "closeDate": "2026-06-12",
+        "underContract": false,
+        "buyer": "Pellham Ridge Family Office",
+        "seller": "Kettleby Investment Group",
+        "source": "Closing statement",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.94,
+        "x": 60,
+        "y": 37,
+        "stories": 1,
+        "aspect": 2.2,
+        "heightFt": 40,
+        "notes": "Three-tenant rear-load distribution.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 175,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 5,
+        "footprintSf": 232000,
+        "widthFt": 714,
+        "depthFt": 325,
+        "w": 11.9,
+        "d": 5.4,
+        "h": 2.67
+      },
+      {
+        "id": 13,
+        "name": "Ironwash Industrial Center",
+        "address": "6400 S Ironwash Rd, Tucson, AZ 85756",
+        "city": "Tucson",
+        "state": "AZ",
+        "market": "Tucson",
+        "submarket": "Tucson Airport",
+        "propertyType": "Industrial",
+        "sf": 132000,
+        "yearBuilt": 2011,
+        "clearHeightFt": 28,
+        "salePrice": 19100000,
+        "capRate": 0.0655,
+        "closeDate": "2026-05-14",
+        "underContract": false,
+        "buyer": "Duskwater Exchange Holdings, LLC",
+        "seller": "Marrowstone Realty Partners",
+        "source": "Recorded deed",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.9,
+        "x": 60,
+        "y": 3,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 36,
+        "notes": "Secondary-market pricing benchmark.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 144.7,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "edge marker",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 132000,
+        "widthFt": 514,
+        "depthFt": 257,
+        "w": 8.6,
+        "d": 4.3,
+        "h": 2.4
+      },
+      {
+        "id": 14,
+        "name": "Kestrel Yard Commerce",
+        "address": "15900 N Kestrel Yard Dr, Scottsdale, AZ 85260",
+        "city": "Scottsdale",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Scottsdale Airpark",
+        "propertyType": "Flex",
+        "sf": 76000,
+        "yearBuilt": 2017,
+        "clearHeightFt": 22,
+        "salePrice": 16800000,
+        "capRate": 0.0555,
+        "closeDate": "2026-05-22",
+        "underContract": false,
+        "buyer": "Starling Cove Investments",
+        "seller": "Aldergrove Capital",
+        "source": "Broker confirmation",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 1,
+        "x": 46,
+        "y": 72,
+        "stories": 1,
+        "aspect": 1.5,
+        "heightFt": 30,
+        "notes": "Small-bay flex with office build-out.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 221.05,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 76000,
+        "widthFt": 338,
+        "depthFt": 225,
+        "w": 5.6,
+        "d": 3.8,
+        "h": 2
+      },
+      {
+        "id": 15,
+        "name": "Bluff Spring Flex Center",
+        "address": "930 N Bluff Spring Ave, Chandler, AZ 85225",
+        "city": "Chandler",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "propertyType": "Flex",
+        "sf": 98500,
+        "yearBuilt": 2016,
+        "clearHeightFt": 24,
+        "salePrice": 19200000,
+        "capRate": 0.058,
+        "closeDate": "2026-04-08",
+        "underContract": false,
+        "buyer": "Tamsin Row Exchange, LLC",
+        "seller": "Fennimore Industrial Holdings",
+        "source": "Broker confirmation",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.95,
+        "x": 45,
+        "y": 33,
+        "stories": 1,
+        "aspect": 1.6,
+        "heightFt": 32,
+        "notes": "Multi-tenant flex; size near the low end of the screen band.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 194.92,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 98500,
+        "widthFt": 397,
+        "depthFt": 248,
+        "w": 6.6,
+        "d": 4.1,
+        "h": 2.13
+      },
+      {
+        "id": 16,
+        "name": "Saltgrass Rio Industrial",
+        "address": "1720 W Saltgrass Rio Dr, Tempe, AZ 85281",
+        "city": "Tempe",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Airport",
+        "propertyType": "Industrial",
+        "sf": 145000,
+        "yearBuilt": 2013,
+        "clearHeightFt": 28,
+        "salePrice": 28100000,
+        "capRate": 0.057,
+        "closeDate": "2026-03-19",
+        "underContract": false,
+        "buyer": "Wrenfield Advisors Fund IV",
+        "seller": "Cobaltine Partners",
+        "source": "Closing statement",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.98,
+        "x": 44,
+        "y": 50,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 36,
+        "notes": "Infill Tempe location with freeway frontage.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 193.79,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 5,
+        "footprintSf": 145000,
+        "widthFt": 539,
+        "depthFt": 269,
+        "w": 9,
+        "d": 4.5,
+        "h": 2.4
+      },
+      {
+        "id": 17,
+        "name": "Juniper Rail Distribution",
+        "address": "4100 Juniper Rail Rd SW, Albuquerque, NM 87121",
+        "city": "Albuquerque",
+        "state": "NM",
+        "market": "Albuquerque",
+        "submarket": "Albuquerque West",
+        "propertyType": "Industrial",
+        "sf": 118000,
+        "yearBuilt": 2010,
+        "clearHeightFt": 26,
+        "salePrice": 16000000,
+        "capRate": 0.0675,
+        "closeDate": "2026-03-05",
+        "underContract": false,
+        "buyer": "Aldergrove Capital",
+        "seller": "Quarrystone Pension Advisors",
+        "source": "Recorded deed",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.91,
+        "x": 93,
+        "y": 95,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 34,
+        "notes": "Rail-served distribution.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 135.59,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "edge marker",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 118000,
+        "widthFt": 486,
+        "depthFt": 243,
+        "w": 8.1,
+        "d": 4,
+        "h": 2.27
+      },
+      {
+        "id": 18,
+        "name": "Copperline Logistics Park Bldg B",
+        "address": "16800 W Copperline Pkwy, Goodyear, AZ 85338",
+        "city": "Goodyear",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southwest Valley",
+        "propertyType": "Industrial",
+        "sf": 412000,
+        "yearBuilt": 2021,
+        "clearHeightFt": 40,
+        "salePrice": 61800000,
+        "capRate": 0.062,
+        "closeDate": "2026-02-26",
+        "underContract": false,
+        "buyer": "Northgale Industrial Partners",
+        "seller": "Ardent Yardworks Capital",
+        "source": "Closing statement",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 1,
+        "x": 8,
+        "y": 47,
+        "stories": 1,
+        "aspect": 2.6,
+        "heightFt": 48,
+        "notes": "Bulk single-tenant distribution.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 150,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 5,
+        "footprintSf": 412000,
+        "widthFt": 1035,
+        "depthFt": 398,
+        "w": 17.2,
+        "d": 6.6,
+        "h": 3.2
+      },
+      {
+        "id": 19,
+        "name": "Dry Creek Industrial Flats",
+        "address": "8850 E Dry Creek Flats Rd, Mesa, AZ 85207",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "propertyType": "Industrial",
+        "sf": 109000,
+        "yearBuilt": 2009,
+        "clearHeightFt": 24,
+        "salePrice": 18300000,
+        "capRate": 0.06,
+        "closeDate": "2026-02-11",
+        "underContract": false,
+        "buyer": "Sorrelwood Capital",
+        "seller": "Private individual (name withheld)",
+        "source": "Buyer-side confirmation",
+        "capRateConfirmed": false,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.85,
+        "x": 72,
+        "y": 41,
+        "stories": 1,
+        "aspect": 1.8,
+        "heightFt": 32,
+        "notes": "Cap rate reported by buyer only; not independently confirmed.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 167.89,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 2,
+        "footprintSf": 109000,
+        "widthFt": 443,
+        "depthFt": 246,
+        "w": 7.4,
+        "d": 4.1,
+        "h": 2.13
+      },
+      {
+        "id": 20,
+        "name": "Larkhaven Loop Commerce",
+        "address": "7300 N Larkhaven Loop, Glendale, AZ 85307",
+        "city": "Glendale",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Northwest Valley",
+        "propertyType": "Industrial",
+        "sf": 156000,
+        "yearBuilt": 2014,
+        "clearHeightFt": 30,
+        "salePrice": 27000000,
+        "capRate": 0.06,
+        "closeDate": "2025-11-18",
+        "underContract": false,
+        "buyer": "Pellham Ridge Family Office",
+        "seller": "Sorrelwood Capital",
+        "source": "Recorded deed",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 0.96,
+        "x": 22,
+        "y": 66,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 38,
+        "notes": "West Valley benchmark.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 173.08,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 4,
+        "footprintSf": 156000,
+        "widthFt": 559,
+        "depthFt": 279,
+        "w": 9.3,
+        "d": 4.7,
+        "h": 2.53
+      },
+      {
+        "id": 21,
+        "name": "Tarmac View Distribution Annex",
+        "address": "4020 E Tarmac View Rd, Phoenix, AZ 85034",
+        "city": "Phoenix",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Airport",
+        "propertyType": "Industrial",
+        "sf": 188000,
+        "yearBuilt": 2012,
+        "clearHeightFt": 30,
+        "salePrice": 35200000,
+        "capRate": 0.0565,
+        "closeDate": "2025-10-02",
+        "underContract": false,
+        "buyer": "Northgale Industrial Partners",
+        "seller": "Briarcliff Point Owner, LLC",
+        "source": "Closing statement",
+        "capRateConfirmed": true,
+        "saleType": "Arm's-length",
+        "occupancyAtSale": 1,
+        "x": 35,
+        "y": 52,
+        "stories": 1,
+        "aspect": 2,
+        "heightFt": 38,
+        "notes": "Airport submarket, closed more than 12 months before the demo date.",
+        "status": "Closed",
+        "armsLength": true,
+        "pricePerSf": 187.23,
+        "pricePerUnit": null,
+        "seed": false,
+        "gridPlacement": "relative",
+        "priceBasis": "Recorded or confirmed closed price",
+        "dataQuality": 5,
+        "footprintSf": 188000,
+        "widthFt": 613,
+        "depthFt": 307,
+        "w": 10.2,
+        "d": 5.1,
+        "h": 2.53
+      }
+    ],
+    "screenComps": {
+      "asOf": "2026-12-11",
+      "criteria": {
+        "propertyTypes": [
+          "Industrial",
+          "Flex"
+        ],
+        "maxMonthsSinceClose": 12,
+        "includeUnderContract": true,
+        "sizeMinRatio": 0.5,
+        "sizeMaxRatio": 2,
+        "geography": "Same or adjacent submarket",
+        "requireArmsLength": true,
+        "minDataQuality": 3,
+        "maxSelected": 6,
+        "pinUnderContract": true,
+        "scoreWeights": {
+          "size": 40,
+          "recency": 25,
+          "location": 20,
+          "quality": 15
+        },
+        "adjacentLocationFactor": 0.6,
+        "cutoffDate": "2025-12-11",
+        "sizeBandSf": [
+          93000,
+          372000
+        ],
+        "adjacentSubmarkets": [
+          "Airport",
+          "Scottsdale Airpark",
+          "Pinal County"
+        ]
+      },
+      "subjectRef": {
+        "name": "Copper Ridge Commerce Center",
+        "rentableSf": 186000,
+        "submarket": "Southeast Valley"
+      },
+      "funnel": [
+        {
+          "step": 0,
+          "key": "universe",
+          "label": "Comp universe",
+          "rule": "All comps supplied",
+          "before": 21,
+          "excludedCount": 0,
+          "remaining": 21
+        },
+        {
+          "step": 1,
+          "key": "propertyType",
+          "label": "Property type",
+          "rule": "Type is Industrial or Flex",
+          "before": 21,
+          "excludedCount": 3,
+          "remaining": 18
+        },
+        {
+          "step": 2,
+          "key": "recency",
+          "label": "Recency",
+          "rule": "Closed on or after 2025-12-11 (within 12 months of 2026-12-11), or under contract",
+          "before": 18,
+          "excludedCount": 2,
+          "remaining": 16
+        },
+        {
+          "step": 3,
+          "key": "size",
+          "label": "Size band",
+          "rule": "93,000 to 372,000 SF (0.5x to 2x subject)",
+          "before": 16,
+          "excludedCount": 2,
+          "remaining": 14
+        },
+        {
+          "step": 4,
+          "key": "geography",
+          "label": "Geography",
+          "rule": "Southeast Valley or adjacent (Airport, Scottsdale Airpark, Pinal County)",
+          "before": 14,
+          "excludedCount": 5,
+          "remaining": 9
+        },
+        {
+          "step": 5,
+          "key": "armsLength",
+          "label": "Arm's-length",
+          "rule": "Arm's-length single-asset sale",
+          "before": 9,
+          "excludedCount": 1,
+          "remaining": 8
+        },
+        {
+          "step": 6,
+          "key": "dataQuality",
+          "label": "Data quality",
+          "rule": "Data quality score of at least 3 of 5",
+          "before": 8,
+          "excludedCount": 1,
+          "remaining": 7
+        },
+        {
+          "step": 7,
+          "key": "similarityRank",
+          "label": "Similarity rank",
+          "rule": "Top 6 by similarity score (weights size 40, recency 25, location 20, quality 15); under-contract comps pinned",
+          "before": 7,
+          "excludedCount": 1,
+          "remaining": 6
+        }
+      ],
+      "selected": [
+        {
+          "id": 2,
+          "name": "Ocotillo Bend Business Park",
+          "address": "3350 S Ocotillo Bend Dr, Mesa, AZ 85206",
+          "city": "Mesa",
+          "state": "AZ",
+          "market": "Phoenix Metro",
+          "submarket": "Southeast Valley",
+          "propertyType": "Flex",
+          "sf": 168000,
+          "yearBuilt": 2015,
+          "clearHeightFt": 24,
+          "salePrice": 31500000,
+          "capRate": 0.0595,
+          "closeDate": "2026-11-14",
+          "underContract": false,
+          "buyer": "Granite Owl Capital Partners",
+          "seller": "Kettleby Investment Group",
+          "source": "Closing statement",
+          "capRateConfirmed": true,
+          "saleType": "Arm's-length",
+          "occupancyAtSale": 0.92,
+          "x": 70,
+          "y": 46,
+          "stories": 1,
+          "aspect": 1.6,
+          "heightFt": 32,
+          "notes": "Multi-tenant flex, 9 tenants at sale.",
+          "status": "Closed",
+          "armsLength": true,
+          "pricePerSf": 187.5,
+          "pricePerUnit": null,
+          "seed": false,
+          "gridPlacement": "relative",
+          "priceBasis": "Recorded or confirmed closed price",
+          "dataQuality": 5,
+          "footprintSf": 168000,
+          "widthFt": 518,
+          "depthFt": 324,
+          "w": 8.6,
+          "d": 5.4,
+          "h": 2.13,
+          "rank": 1,
+          "similarityScore": 92.28,
+          "scoreBreakdown": {
+            "size": 34.13,
+            "recency": 23.15,
+            "location": 20,
+            "quality": 15
+          },
+          "monthsSinceClose": 0.89,
+          "indicatedValue": 34875000,
+          "flag": null
+        },
+        {
+          "id": 1,
+          "name": "Mesquite Hollow Commerce Center",
+          "address": "7120 E Mesquite Hollow Rd, Mesa, AZ 85212",
+          "city": "Mesa",
+          "state": "AZ",
+          "market": "Phoenix Metro",
+          "submarket": "Southeast Valley",
+          "propertyType": "Industrial",
+          "sf": 204000,
+          "yearBuilt": 2017,
+          "clearHeightFt": 30,
+          "salePrice": 38900000,
+          "capRate": 0.059,
+          "closeDate": null,
+          "contractDate": "2026-11-30",
+          "expectedCloseDate": "2027-01-15",
+          "underContract": true,
+          "buyer": "Corvane Industrial REIT",
+          "seller": "Marrowstone Realty Partners",
+          "source": "Broker confirmation",
+          "capRateConfirmed": true,
+          "saleType": "Arm's-length",
+          "occupancyAtSale": 0.96,
+          "x": 66,
+          "y": 60,
+          "stories": 1,
+          "aspect": 2,
+          "heightFt": 38,
+          "notes": "Contract price confirmed by listing broker; hard deposit posted; scheduled to close Jan 2027.",
+          "status": "Under contract",
+          "armsLength": true,
+          "pricePerSf": 190.69,
+          "pricePerUnit": null,
+          "seed": false,
+          "gridPlacement": "relative",
+          "priceBasis": "Contract price (not closed)",
+          "dataQuality": 4,
+          "footprintSf": 204000,
+          "widthFt": 639,
+          "depthFt": 319,
+          "w": 10.6,
+          "d": 5.3,
+          "h": 2.53,
+          "rank": 2,
+          "similarityScore": 91.67,
+          "scoreBreakdown": {
+            "size": 34.67,
+            "recency": 25,
+            "location": 20,
+            "quality": 12
+          },
+          "monthsSinceClose": 0,
+          "indicatedValue": 35468340,
+          "flag": "Under contract: contract price, not a closed sale"
+        },
+        {
+          "id": 12,
+          "name": "Quail Run Logistics",
+          "address": "2280 E Quail Run Logistics Dr, Gilbert, AZ 85296",
+          "city": "Gilbert",
+          "state": "AZ",
+          "market": "Phoenix Metro",
+          "submarket": "Southeast Valley",
+          "propertyType": "Industrial",
+          "sf": 232000,
+          "yearBuilt": 2018,
+          "clearHeightFt": 32,
+          "salePrice": 40600000,
+          "capRate": 0.0605,
+          "closeDate": "2026-06-12",
+          "underContract": false,
+          "buyer": "Pellham Ridge Family Office",
+          "seller": "Kettleby Investment Group",
+          "source": "Closing statement",
+          "capRateConfirmed": true,
+          "saleType": "Arm's-length",
+          "occupancyAtSale": 0.94,
+          "x": 60,
+          "y": 37,
+          "stories": 1,
+          "aspect": 2.2,
+          "heightFt": 40,
+          "notes": "Three-tenant rear-load distribution.",
+          "status": "Closed",
+          "armsLength": true,
+          "pricePerSf": 175,
+          "pricePerUnit": null,
+          "seed": false,
+          "gridPlacement": "relative",
+          "priceBasis": "Recorded or confirmed closed price",
+          "dataQuality": 5,
+          "footprintSf": 232000,
+          "widthFt": 714,
+          "depthFt": 325,
+          "w": 11.9,
+          "d": 5.4,
+          "h": 2.67,
+          "rank": 3,
+          "similarityScore": 74.79,
+          "scoreBreakdown": {
+            "size": 27.25,
+            "recency": 12.54,
+            "location": 20,
+            "quality": 15
+          },
+          "monthsSinceClose": 5.98,
+          "indicatedValue": 32550000,
+          "flag": null
+        },
+        {
+          "id": 6,
+          "name": "Pine Needle Warehouse",
+          "address": "2615 S Pine Needle Rd, Mesa, AZ 85210",
+          "city": "Mesa",
+          "state": "AZ",
+          "market": "Phoenix Metro",
+          "submarket": "Southeast Valley",
+          "propertyType": "Industrial",
+          "sf": 126000,
+          "yearBuilt": 2014,
+          "clearHeightFt": 28,
+          "salePrice": 21700000,
+          "capRate": 0.0585,
+          "closeDate": "2026-09-03",
+          "underContract": false,
+          "buyer": "Thornbury 1031 Exchange, LLC",
+          "seller": "Aldergrove Capital",
+          "source": "Closing statement",
+          "capRateConfirmed": true,
+          "saleType": "Arm's-length",
+          "occupancyAtSale": 1,
+          "x": 63,
+          "y": 49,
+          "stories": 1,
+          "aspect": 2,
+          "heightFt": 36,
+          "notes": "Seed comp. Single-tenant warehouse, 6.5 years of term at sale.",
+          "status": "Closed",
+          "armsLength": true,
+          "pricePerSf": 172.22,
+          "pricePerUnit": null,
+          "seed": true,
+          "gridPlacement": "relative",
+          "priceBasis": "Recorded or confirmed closed price",
+          "dataQuality": 5,
+          "footprintSf": 126000,
+          "widthFt": 502,
+          "depthFt": 251,
+          "w": 8.4,
+          "d": 4.2,
+          "h": 2.4,
+          "rank": 4,
+          "similarityScore": 70.74,
+          "scoreBreakdown": {
+            "size": 17.52,
+            "recency": 18.22,
+            "location": 20,
+            "quality": 15
+          },
+          "monthsSinceClose": 3.25,
+          "indicatedValue": 32032920,
+          "flag": null
+        },
+        {
+          "id": 7,
+          "name": "Canyon Freight Center",
+          "address": "4400 W Canyon Freight Way, Chandler, AZ 85226",
+          "city": "Chandler",
+          "state": "AZ",
+          "market": "Phoenix Metro",
+          "submarket": "Southeast Valley",
+          "propertyType": "Industrial",
+          "sf": 112000,
+          "yearBuilt": 2012,
+          "clearHeightFt": 26,
+          "salePrice": 17650000,
+          "capRate": 0.0615,
+          "closeDate": "2026-08-22",
+          "underContract": false,
+          "buyer": "Wrenfield Advisors Fund IV",
+          "seller": "Quarrystone Pension Advisors",
+          "source": "Recorded deed",
+          "capRateConfirmed": true,
+          "saleType": "Arm's-length",
+          "occupancyAtSale": 0.88,
+          "x": 49,
+          "y": 38,
+          "stories": 1,
+          "aspect": 2,
+          "heightFt": 34,
+          "notes": "Seed comp. Older vintage, 26-foot clear.",
+          "status": "Closed",
+          "armsLength": true,
+          "pricePerSf": 157.59,
+          "pricePerUnit": null,
+          "seed": true,
+          "gridPlacement": "relative",
+          "priceBasis": "Recorded or confirmed closed price",
+          "dataQuality": 4,
+          "footprintSf": 112000,
+          "widthFt": 473,
+          "depthFt": 237,
+          "w": 7.9,
+          "d": 3.9,
+          "h": 2.27,
+          "rank": 5,
+          "similarityScore": 60.13,
+          "scoreBreakdown": {
+            "size": 10.73,
+            "recency": 17.4,
+            "location": 20,
+            "quality": 12
+          },
+          "monthsSinceClose": 3.65,
+          "indicatedValue": 29311740,
+          "flag": null
+        },
+        {
+          "id": 16,
+          "name": "Saltgrass Rio Industrial",
+          "address": "1720 W Saltgrass Rio Dr, Tempe, AZ 85281",
+          "city": "Tempe",
+          "state": "AZ",
+          "market": "Phoenix Metro",
+          "submarket": "Airport",
+          "propertyType": "Industrial",
+          "sf": 145000,
+          "yearBuilt": 2013,
+          "clearHeightFt": 28,
+          "salePrice": 28100000,
+          "capRate": 0.057,
+          "closeDate": "2026-03-19",
+          "underContract": false,
+          "buyer": "Wrenfield Advisors Fund IV",
+          "seller": "Cobaltine Partners",
+          "source": "Closing statement",
+          "capRateConfirmed": true,
+          "saleType": "Arm's-length",
+          "occupancyAtSale": 0.98,
+          "x": 44,
+          "y": 50,
+          "stories": 1,
+          "aspect": 2,
+          "heightFt": 36,
+          "notes": "Infill Tempe location with freeway frontage.",
+          "status": "Closed",
+          "armsLength": true,
+          "pricePerSf": 193.79,
+          "pricePerUnit": null,
+          "seed": false,
+          "gridPlacement": "relative",
+          "priceBasis": "Recorded or confirmed closed price",
+          "dataQuality": 5,
+          "footprintSf": 145000,
+          "widthFt": 539,
+          "depthFt": 269,
+          "w": 9,
+          "d": 4.5,
+          "h": 2.4,
+          "rank": 6,
+          "similarityScore": 59.35,
+          "scoreBreakdown": {
+            "size": 25.63,
+            "recency": 6.72,
+            "location": 12,
+            "quality": 15
+          },
+          "monthsSinceClose": 8.77,
+          "indicatedValue": 36044940,
+          "flag": null
+        }
+      ],
+      "excluded": [
+        {
+          "comp": {
+            "id": 3,
+            "name": "Maple Courtyard",
+            "address": "1840 Maple Courtyard Ln, Charlotte, NC 28205",
+            "city": "Charlotte",
+            "state": "NC",
+            "market": "Charlotte",
+            "submarket": "Charlotte Central",
+            "propertyType": "Multifamily",
+            "units": 152,
+            "sf": 143640,
+            "yearBuilt": 2019,
+            "clearHeightFt": null,
+            "salePrice": 25400000,
+            "capRate": 0.0538,
+            "closeDate": "2026-10-21",
+            "underContract": false,
+            "buyer": "Hollins Creek Residential",
+            "seller": "Pinewick Apartment Partners",
+            "source": "Recorded deed",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 0.95,
+            "x": 97,
+            "y": 74,
+            "stories": 4,
+            "aspect": 1.4,
+            "heightFt": 52,
+            "notes": "Seed comp. SF is estimated net rentable area (945 SF average unit).",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 176.83,
+            "pricePerUnit": 167105,
+            "seed": true,
+            "gridPlacement": "edge marker",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 35910,
+            "widthFt": 224,
+            "depthFt": 160,
+            "w": 3.7,
+            "d": 2.7,
+            "h": 3.47
+          },
+          "step": 1,
+          "criterion": "Property type",
+          "reason": "Property type Multifamily is outside the Industrial or Flex screen"
+        },
+        {
+          "comp": {
+            "id": 5,
+            "name": "Millbrook Lofts",
+            "address": "615 Millbrook Commons Dr, Raleigh, NC 27604",
+            "city": "Raleigh",
+            "state": "NC",
+            "market": "Raleigh",
+            "submarket": "North Raleigh",
+            "propertyType": "Multifamily",
+            "units": 116,
+            "sf": 117160,
+            "yearBuilt": 2018,
+            "clearHeightFt": null,
+            "salePrice": 19800000,
+            "capRate": 0.0561,
+            "closeDate": "2026-09-18",
+            "underContract": false,
+            "buyer": "Lindqvist and Pryor Property Co.",
+            "seller": "Starling Cove Investments",
+            "source": "Broker confirmation",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 0.94,
+            "x": 97,
+            "y": 84,
+            "stories": 4,
+            "aspect": 1.4,
+            "heightFt": 52,
+            "notes": "Seed comp. SF is estimated net rentable area (1,010 SF average unit).",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 169,
+            "pricePerUnit": 170690,
+            "seed": true,
+            "gridPlacement": "edge marker",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 29290,
+            "widthFt": 202,
+            "depthFt": 145,
+            "w": 3.4,
+            "d": 2.4,
+            "h": 3.47
+          },
+          "step": 1,
+          "criterion": "Property type",
+          "reason": "Property type Multifamily is outside the Industrial or Flex screen"
+        },
+        {
+          "comp": {
+            "id": 9,
+            "name": "Laurel Gates",
+            "address": "3200 Laurel Gates Blvd, Tampa, FL 33614",
+            "city": "Tampa",
+            "state": "FL",
+            "market": "Tampa",
+            "submarket": "Tampa North",
+            "propertyType": "Multifamily",
+            "units": 112,
+            "sf": 109760,
+            "yearBuilt": 2017,
+            "clearHeightFt": null,
+            "salePrice": 21800000,
+            "capRate": 0.058,
+            "closeDate": "2026-08-02",
+            "underContract": false,
+            "buyer": "Saltmeadow Harbor Living",
+            "seller": "Tallowmere Residential Fund I",
+            "source": "Recorded deed",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 0.93,
+            "x": 96,
+            "y": 10,
+            "stories": 4,
+            "aspect": 1.4,
+            "heightFt": 52,
+            "notes": "Seed comp. SF is estimated net rentable area (980 SF average unit).",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 198.62,
+            "pricePerUnit": 194643,
+            "seed": true,
+            "gridPlacement": "edge marker",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 27440,
+            "widthFt": 196,
+            "depthFt": 140,
+            "w": 3.3,
+            "d": 2.3,
+            "h": 3.47
+          },
+          "step": 1,
+          "criterion": "Property type",
+          "reason": "Property type Multifamily is outside the Industrial or Flex screen"
+        },
+        {
+          "comp": {
+            "id": 20,
+            "name": "Larkhaven Loop Commerce",
+            "address": "7300 N Larkhaven Loop, Glendale, AZ 85307",
+            "city": "Glendale",
+            "state": "AZ",
+            "market": "Phoenix Metro",
+            "submarket": "Northwest Valley",
+            "propertyType": "Industrial",
+            "sf": 156000,
+            "yearBuilt": 2014,
+            "clearHeightFt": 30,
+            "salePrice": 27000000,
+            "capRate": 0.06,
+            "closeDate": "2025-11-18",
+            "underContract": false,
+            "buyer": "Pellham Ridge Family Office",
+            "seller": "Sorrelwood Capital",
+            "source": "Recorded deed",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 0.96,
+            "x": 22,
+            "y": 66,
+            "stories": 1,
+            "aspect": 2,
+            "heightFt": 38,
+            "notes": "West Valley benchmark.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 173.08,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "relative",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 156000,
+            "widthFt": 559,
+            "depthFt": 279,
+            "w": 9.3,
+            "d": 4.7,
+            "h": 2.53
+          },
+          "step": 2,
+          "criterion": "Recency",
+          "reason": "Closed 2025-11-18, more than 12 months before 2026-12-11"
+        },
+        {
+          "comp": {
+            "id": 21,
+            "name": "Tarmac View Distribution Annex",
+            "address": "4020 E Tarmac View Rd, Phoenix, AZ 85034",
+            "city": "Phoenix",
+            "state": "AZ",
+            "market": "Phoenix Metro",
+            "submarket": "Airport",
+            "propertyType": "Industrial",
+            "sf": 188000,
+            "yearBuilt": 2012,
+            "clearHeightFt": 30,
+            "salePrice": 35200000,
+            "capRate": 0.0565,
+            "closeDate": "2025-10-02",
+            "underContract": false,
+            "buyer": "Northgale Industrial Partners",
+            "seller": "Briarcliff Point Owner, LLC",
+            "source": "Closing statement",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 1,
+            "x": 35,
+            "y": 52,
+            "stories": 1,
+            "aspect": 2,
+            "heightFt": 38,
+            "notes": "Airport submarket, closed more than 12 months before the demo date.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 187.23,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "relative",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 5,
+            "footprintSf": 188000,
+            "widthFt": 613,
+            "depthFt": 307,
+            "w": 10.2,
+            "d": 5.1,
+            "h": 2.53
+          },
+          "step": 2,
+          "criterion": "Recency",
+          "reason": "Closed 2025-10-02, more than 12 months before 2026-12-11"
+        },
+        {
+          "comp": {
+            "id": 14,
+            "name": "Kestrel Yard Commerce",
+            "address": "15900 N Kestrel Yard Dr, Scottsdale, AZ 85260",
+            "city": "Scottsdale",
+            "state": "AZ",
+            "market": "Phoenix Metro",
+            "submarket": "Scottsdale Airpark",
+            "propertyType": "Flex",
+            "sf": 76000,
+            "yearBuilt": 2017,
+            "clearHeightFt": 22,
+            "salePrice": 16800000,
+            "capRate": 0.0555,
+            "closeDate": "2026-05-22",
+            "underContract": false,
+            "buyer": "Starling Cove Investments",
+            "seller": "Aldergrove Capital",
+            "source": "Broker confirmation",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 1,
+            "x": 46,
+            "y": 72,
+            "stories": 1,
+            "aspect": 1.5,
+            "heightFt": 30,
+            "notes": "Small-bay flex with office build-out.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 221.05,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "relative",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 76000,
+            "widthFt": 338,
+            "depthFt": 225,
+            "w": 5.6,
+            "d": 3.8,
+            "h": 2
+          },
+          "step": 3,
+          "criterion": "Size band",
+          "reason": "76,000 SF is below 0.5x subject (93,000 SF)"
+        },
+        {
+          "comp": {
+            "id": 18,
+            "name": "Copperline Logistics Park Bldg B",
+            "address": "16800 W Copperline Pkwy, Goodyear, AZ 85338",
+            "city": "Goodyear",
+            "state": "AZ",
+            "market": "Phoenix Metro",
+            "submarket": "Southwest Valley",
+            "propertyType": "Industrial",
+            "sf": 412000,
+            "yearBuilt": 2021,
+            "clearHeightFt": 40,
+            "salePrice": 61800000,
+            "capRate": 0.062,
+            "closeDate": "2026-02-26",
+            "underContract": false,
+            "buyer": "Northgale Industrial Partners",
+            "seller": "Ardent Yardworks Capital",
+            "source": "Closing statement",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 1,
+            "x": 8,
+            "y": 47,
+            "stories": 1,
+            "aspect": 2.6,
+            "heightFt": 48,
+            "notes": "Bulk single-tenant distribution.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 150,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "relative",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 5,
+            "footprintSf": 412000,
+            "widthFt": 1035,
+            "depthFt": 398,
+            "w": 17.2,
+            "d": 6.6,
+            "h": 3.2
+          },
+          "step": 3,
+          "criterion": "Size band",
+          "reason": "412,000 SF is above 2x subject (372,000 SF)"
+        },
+        {
+          "comp": {
+            "id": 4,
+            "name": "Silver Basin Commerce Center",
+            "address": "980 Silver Basin Way, Henderson, NV 89011",
+            "city": "Henderson",
+            "state": "NV",
+            "market": "Las Vegas",
+            "submarket": "Henderson",
+            "propertyType": "Industrial",
+            "sf": 174000,
+            "yearBuilt": 2018,
+            "clearHeightFt": 32,
+            "salePrice": 34800000,
+            "capRate": 0.056,
+            "closeDate": "2026-10-03",
+            "underContract": false,
+            "buyer": "Bellmoor Logistics Trust",
+            "seller": "Fennimore Industrial Holdings",
+            "source": "Recorded deed",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 1,
+            "x": 5,
+            "y": 95,
+            "stories": 1,
+            "aspect": 2,
+            "heightFt": 40,
+            "notes": "Two-tenant distribution building.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 200,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "edge marker",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 174000,
+            "widthFt": 590,
+            "depthFt": 295,
+            "w": 9.8,
+            "d": 4.9,
+            "h": 2.67
+          },
+          "step": 4,
+          "criterion": "Geography",
+          "reason": "Henderson (Henderson, NV) is not the same as or adjacent to Southeast Valley"
+        },
+        {
+          "comp": {
+            "id": 10,
+            "name": "Brookstone Trade Court",
+            "address": "5150 Brookstone Trade Ct, Atlanta, GA 30336",
+            "city": "Atlanta",
+            "state": "GA",
+            "market": "Atlanta",
+            "submarket": "I-20 West",
+            "propertyType": "Industrial",
+            "sf": 141000,
+            "yearBuilt": 2015,
+            "clearHeightFt": 32,
+            "salePrice": 29300000,
+            "capRate": 0.0574,
+            "closeDate": "2026-07-27",
+            "underContract": false,
+            "buyer": "Corvane Industrial REIT",
+            "seller": "Briarcliff Point Owner, LLC",
+            "source": "Closing statement",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 1,
+            "x": 97,
+            "y": 62,
+            "stories": 1,
+            "aspect": 2,
+            "heightFt": 40,
+            "notes": "Seed comp. Out-of-region benchmark.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 207.8,
+            "pricePerUnit": null,
+            "seed": true,
+            "gridPlacement": "edge marker",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 5,
+            "footprintSf": 141000,
+            "widthFt": 531,
+            "depthFt": 266,
+            "w": 8.9,
+            "d": 4.4,
+            "h": 2.67
+          },
+          "step": 4,
+          "criterion": "Geography",
+          "reason": "I-20 West (Atlanta, GA) is not the same as or adjacent to Southeast Valley"
+        },
+        {
+          "comp": {
+            "id": 11,
+            "name": "Sandstone Ridge Crossdock",
+            "address": "9800 W Sandstone Ridge Rd, Tolleson, AZ 85353",
+            "city": "Tolleson",
+            "state": "AZ",
+            "market": "Phoenix Metro",
+            "submarket": "Southwest Valley",
+            "propertyType": "Industrial",
+            "sf": 268000,
+            "yearBuilt": 2019,
+            "clearHeightFt": 36,
+            "salePrice": 43400000,
+            "capRate": 0.061,
+            "closeDate": "2026-07-09",
+            "underContract": false,
+            "buyer": "Bellmoor Logistics Trust",
+            "seller": "Ardent Yardworks Capital",
+            "source": "Recorded deed",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 1,
+            "x": 18,
+            "y": 49,
+            "stories": 1,
+            "aspect": 2.4,
+            "heightFt": 44,
+            "notes": "Cross-dock bulk distribution.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 161.94,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "relative",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 268000,
+            "widthFt": 802,
+            "depthFt": 334,
+            "w": 13.4,
+            "d": 5.6,
+            "h": 2.93
+          },
+          "step": 4,
+          "criterion": "Geography",
+          "reason": "Southwest Valley (Tolleson, AZ) is not the same as or adjacent to Southeast Valley"
+        },
+        {
+          "comp": {
+            "id": 13,
+            "name": "Ironwash Industrial Center",
+            "address": "6400 S Ironwash Rd, Tucson, AZ 85756",
+            "city": "Tucson",
+            "state": "AZ",
+            "market": "Tucson",
+            "submarket": "Tucson Airport",
+            "propertyType": "Industrial",
+            "sf": 132000,
+            "yearBuilt": 2011,
+            "clearHeightFt": 28,
+            "salePrice": 19100000,
+            "capRate": 0.0655,
+            "closeDate": "2026-05-14",
+            "underContract": false,
+            "buyer": "Duskwater Exchange Holdings, LLC",
+            "seller": "Marrowstone Realty Partners",
+            "source": "Recorded deed",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 0.9,
+            "x": 60,
+            "y": 3,
+            "stories": 1,
+            "aspect": 2,
+            "heightFt": 36,
+            "notes": "Secondary-market pricing benchmark.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 144.7,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "edge marker",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 132000,
+            "widthFt": 514,
+            "depthFt": 257,
+            "w": 8.6,
+            "d": 4.3,
+            "h": 2.4
+          },
+          "step": 4,
+          "criterion": "Geography",
+          "reason": "Tucson Airport (Tucson, AZ) is not the same as or adjacent to Southeast Valley"
+        },
+        {
+          "comp": {
+            "id": 17,
+            "name": "Juniper Rail Distribution",
+            "address": "4100 Juniper Rail Rd SW, Albuquerque, NM 87121",
+            "city": "Albuquerque",
+            "state": "NM",
+            "market": "Albuquerque",
+            "submarket": "Albuquerque West",
+            "propertyType": "Industrial",
+            "sf": 118000,
+            "yearBuilt": 2010,
+            "clearHeightFt": 26,
+            "salePrice": 16000000,
+            "capRate": 0.0675,
+            "closeDate": "2026-03-05",
+            "underContract": false,
+            "buyer": "Aldergrove Capital",
+            "seller": "Quarrystone Pension Advisors",
+            "source": "Recorded deed",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 0.91,
+            "x": 93,
+            "y": 95,
+            "stories": 1,
+            "aspect": 2,
+            "heightFt": 34,
+            "notes": "Rail-served distribution.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 135.59,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "edge marker",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 118000,
+            "widthFt": 486,
+            "depthFt": 243,
+            "w": 8.1,
+            "d": 4,
+            "h": 2.27
+          },
+          "step": 4,
+          "criterion": "Geography",
+          "reason": "Albuquerque West (Albuquerque, NM) is not the same as or adjacent to Southeast Valley"
+        },
+        {
+          "comp": {
+            "id": 8,
+            "name": "Paloverde Tech Center",
+            "address": "1575 E Paloverde Tech Pkwy, Gilbert, AZ 85297",
+            "city": "Gilbert",
+            "state": "AZ",
+            "market": "Phoenix Metro",
+            "submarket": "Southeast Valley",
+            "propertyType": "Flex",
+            "sf": 121000,
+            "yearBuilt": 2016,
+            "clearHeightFt": 24,
+            "salePrice": 24900000,
+            "capRate": 0.0545,
+            "closeDate": "2026-08-14",
+            "underContract": false,
+            "buyer": "Vantmoor Real Estate Fund II",
+            "seller": "Cobaltine Partners",
+            "source": "Buyer-side confirmation",
+            "capRateConfirmed": true,
+            "saleType": "Portfolio allocation",
+            "occupancyAtSale": 0.97,
+            "x": 57,
+            "y": 34,
+            "stories": 1,
+            "aspect": 1.6,
+            "heightFt": 32,
+            "notes": "Price is an allocation within a three-property portfolio sale.",
+            "status": "Closed",
+            "armsLength": false,
+            "pricePerSf": 205.79,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "relative",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 3,
+            "footprintSf": 121000,
+            "widthFt": 440,
+            "depthFt": 275,
+            "w": 7.3,
+            "d": 4.6,
+            "h": 2.13
+          },
+          "step": 5,
+          "criterion": "Arm's-length",
+          "reason": "Not an arm's-length single-asset price (Portfolio allocation)"
+        },
+        {
+          "comp": {
+            "id": 19,
+            "name": "Dry Creek Industrial Flats",
+            "address": "8850 E Dry Creek Flats Rd, Mesa, AZ 85207",
+            "city": "Mesa",
+            "state": "AZ",
+            "market": "Phoenix Metro",
+            "submarket": "Southeast Valley",
+            "propertyType": "Industrial",
+            "sf": 109000,
+            "yearBuilt": 2009,
+            "clearHeightFt": 24,
+            "salePrice": 18300000,
+            "capRate": 0.06,
+            "closeDate": "2026-02-11",
+            "underContract": false,
+            "buyer": "Sorrelwood Capital",
+            "seller": "Private individual (name withheld)",
+            "source": "Buyer-side confirmation",
+            "capRateConfirmed": false,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 0.85,
+            "x": 72,
+            "y": 41,
+            "stories": 1,
+            "aspect": 1.8,
+            "heightFt": 32,
+            "notes": "Cap rate reported by buyer only; not independently confirmed.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 167.89,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "relative",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 2,
+            "footprintSf": 109000,
+            "widthFt": 443,
+            "depthFt": 246,
+            "w": 7.4,
+            "d": 4.1,
+            "h": 2.13
+          },
+          "step": 6,
+          "criterion": "Data quality",
+          "reason": "Data quality 2 of 5 is below the minimum of 3 (Buyer-side confirmation, cap rate unconfirmed)"
+        },
+        {
+          "comp": {
+            "id": 15,
+            "name": "Bluff Spring Flex Center",
+            "address": "930 N Bluff Spring Ave, Chandler, AZ 85225",
+            "city": "Chandler",
+            "state": "AZ",
+            "market": "Phoenix Metro",
+            "submarket": "Southeast Valley",
+            "propertyType": "Flex",
+            "sf": 98500,
+            "yearBuilt": 2016,
+            "clearHeightFt": 24,
+            "salePrice": 19200000,
+            "capRate": 0.058,
+            "closeDate": "2026-04-08",
+            "underContract": false,
+            "buyer": "Tamsin Row Exchange, LLC",
+            "seller": "Fennimore Industrial Holdings",
+            "source": "Broker confirmation",
+            "capRateConfirmed": true,
+            "saleType": "Arm's-length",
+            "occupancyAtSale": 0.95,
+            "x": 45,
+            "y": 33,
+            "stories": 1,
+            "aspect": 1.6,
+            "heightFt": 32,
+            "notes": "Multi-tenant flex; size near the low end of the screen band.",
+            "status": "Closed",
+            "armsLength": true,
+            "pricePerSf": 194.92,
+            "pricePerUnit": null,
+            "seed": false,
+            "gridPlacement": "relative",
+            "priceBasis": "Recorded or confirmed closed price",
+            "dataQuality": 4,
+            "footprintSf": 98500,
+            "widthFt": 397,
+            "depthFt": 248,
+            "w": 6.6,
+            "d": 4.1,
+            "h": 2.13
+          },
+          "step": 7,
+          "criterion": "Similarity rank",
+          "reason": "Similarity score 43.4 ranked below the top 6"
+        }
+      ],
+      "counts": {
+        "universe": 21,
+        "selected": 6,
+        "excluded": 15,
+        "underContractSelected": 1
+      }
+    },
+    "pricePerSfTint": {
+      "universe": {
+        "method": "Quintiles of price per SF (20/40/60/80th percentiles, linear interpolation)",
+        "breaks": [
+          161.94,
+          173.08,
+          187.5,
+          198.62
+        ],
+        "items": [
+          {
+            "id": 1,
+            "name": "Mesquite Hollow Commerce Center",
+            "pricePerSf": 190.69,
+            "bucket": 4,
+            "color": "#C2915F"
+          },
+          {
+            "id": 2,
+            "name": "Ocotillo Bend Business Park",
+            "pricePerSf": 187.5,
+            "bucket": 3,
+            "color": "#7D8B99"
+          },
+          {
+            "id": 3,
+            "name": "Maple Courtyard",
+            "pricePerSf": 176.83,
+            "bucket": 3,
+            "color": "#7D8B99"
+          },
+          {
+            "id": 4,
+            "name": "Silver Basin Commerce Center",
+            "pricePerSf": 200,
+            "bucket": 5,
+            "color": "#B4622A"
+          },
+          {
+            "id": 5,
+            "name": "Millbrook Lofts",
+            "pricePerSf": 169,
+            "bucket": 2,
+            "color": "#3E5674"
+          },
+          {
+            "id": 6,
+            "name": "Pine Needle Warehouse",
+            "pricePerSf": 172.22,
+            "bucket": 2,
+            "color": "#3E5674"
+          },
+          {
+            "id": 7,
+            "name": "Canyon Freight Center",
+            "pricePerSf": 157.59,
+            "bucket": 1,
+            "color": "#1F2A44"
+          },
+          {
+            "id": 8,
+            "name": "Paloverde Tech Center",
+            "pricePerSf": 205.79,
+            "bucket": 5,
+            "color": "#B4622A"
+          },
+          {
+            "id": 9,
+            "name": "Laurel Gates",
+            "pricePerSf": 198.62,
+            "bucket": 4,
+            "color": "#C2915F"
+          },
+          {
+            "id": 10,
+            "name": "Brookstone Trade Court",
+            "pricePerSf": 207.8,
+            "bucket": 5,
+            "color": "#B4622A"
+          },
+          {
+            "id": 11,
+            "name": "Sandstone Ridge Crossdock",
+            "pricePerSf": 161.94,
+            "bucket": 1,
+            "color": "#1F2A44"
+          },
+          {
+            "id": 12,
+            "name": "Quail Run Logistics",
+            "pricePerSf": 175,
+            "bucket": 3,
+            "color": "#7D8B99"
+          },
+          {
+            "id": 13,
+            "name": "Ironwash Industrial Center",
+            "pricePerSf": 144.7,
+            "bucket": 1,
+            "color": "#1F2A44"
+          },
+          {
+            "id": 14,
+            "name": "Kestrel Yard Commerce",
+            "pricePerSf": 221.05,
+            "bucket": 5,
+            "color": "#B4622A"
+          },
+          {
+            "id": 15,
+            "name": "Bluff Spring Flex Center",
+            "pricePerSf": 194.92,
+            "bucket": 4,
+            "color": "#C2915F"
+          },
+          {
+            "id": 16,
+            "name": "Saltgrass Rio Industrial",
+            "pricePerSf": 193.79,
+            "bucket": 4,
+            "color": "#C2915F"
+          },
+          {
+            "id": 17,
+            "name": "Juniper Rail Distribution",
+            "pricePerSf": 135.59,
+            "bucket": 1,
+            "color": "#1F2A44"
+          },
+          {
+            "id": 18,
+            "name": "Copperline Logistics Park Bldg B",
+            "pricePerSf": 150,
+            "bucket": 1,
+            "color": "#1F2A44"
+          },
+          {
+            "id": 19,
+            "name": "Dry Creek Industrial Flats",
+            "pricePerSf": 167.89,
+            "bucket": 2,
+            "color": "#3E5674"
+          },
+          {
+            "id": 20,
+            "name": "Larkhaven Loop Commerce",
+            "pricePerSf": 173.08,
+            "bucket": 2,
+            "color": "#3E5674"
+          },
+          {
+            "id": 21,
+            "name": "Tarmac View Distribution Annex",
+            "pricePerSf": 187.23,
+            "bucket": 3,
+            "color": "#7D8B99"
+          }
+        ],
+        "legend": [
+          {
+            "bucket": 1,
+            "color": "#1F2A44",
+            "min": 135.59,
+            "max": 161.94,
+            "minExclusive": false,
+            "count": 5,
+            "label": "$135.59 to $161.94 per SF"
+          },
+          {
+            "bucket": 2,
+            "color": "#3E5674",
+            "min": 161.94,
+            "max": 173.08,
+            "minExclusive": true,
+            "count": 4,
+            "label": "Over $161.94 to $173.08 per SF"
+          },
+          {
+            "bucket": 3,
+            "color": "#7D8B99",
+            "min": 173.08,
+            "max": 187.5,
+            "minExclusive": true,
+            "count": 4,
+            "label": "Over $173.08 to $187.50 per SF"
+          },
+          {
+            "bucket": 4,
+            "color": "#C2915F",
+            "min": 187.5,
+            "max": 198.62,
+            "minExclusive": true,
+            "count": 4,
+            "label": "Over $187.50 to $198.62 per SF"
+          },
+          {
+            "bucket": 5,
+            "color": "#B4622A",
+            "min": 198.62,
+            "max": 221.05,
+            "minExclusive": true,
+            "count": 4,
+            "label": "Over $198.62 to $221.05 per SF"
+          }
+        ]
+      },
+      "selected": {
+        "method": "Quintiles of price per SF (20/40/60/80th percentiles, linear interpolation)",
+        "breaks": [
+          172.22,
+          175,
+          187.5,
+          190.69
+        ],
+        "items": [
+          {
+            "id": 2,
+            "name": "Ocotillo Bend Business Park",
+            "pricePerSf": 187.5,
+            "bucket": 3,
+            "color": "#7D8B99"
+          },
+          {
+            "id": 1,
+            "name": "Mesquite Hollow Commerce Center",
+            "pricePerSf": 190.69,
+            "bucket": 4,
+            "color": "#C2915F"
+          },
+          {
+            "id": 12,
+            "name": "Quail Run Logistics",
+            "pricePerSf": 175,
+            "bucket": 2,
+            "color": "#3E5674"
+          },
+          {
+            "id": 6,
+            "name": "Pine Needle Warehouse",
+            "pricePerSf": 172.22,
+            "bucket": 1,
+            "color": "#1F2A44"
+          },
+          {
+            "id": 7,
+            "name": "Canyon Freight Center",
+            "pricePerSf": 157.59,
+            "bucket": 1,
+            "color": "#1F2A44"
+          },
+          {
+            "id": 16,
+            "name": "Saltgrass Rio Industrial",
+            "pricePerSf": 193.79,
+            "bucket": 5,
+            "color": "#B4622A"
+          }
+        ],
+        "legend": [
+          {
+            "bucket": 1,
+            "color": "#1F2A44",
+            "min": 157.59,
+            "max": 172.22,
+            "minExclusive": false,
+            "count": 2,
+            "label": "$157.59 to $172.22 per SF"
+          },
+          {
+            "bucket": 2,
+            "color": "#3E5674",
+            "min": 172.22,
+            "max": 175,
+            "minExclusive": true,
+            "count": 1,
+            "label": "Over $172.22 to $175.00 per SF"
+          },
+          {
+            "bucket": 3,
+            "color": "#7D8B99",
+            "min": 175,
+            "max": 187.5,
+            "minExclusive": true,
+            "count": 1,
+            "label": "Over $175.00 to $187.50 per SF"
+          },
+          {
+            "bucket": 4,
+            "color": "#C2915F",
+            "min": 187.5,
+            "max": 190.69,
+            "minExclusive": true,
+            "count": 1,
+            "label": "Over $187.50 to $190.69 per SF"
+          },
+          {
+            "bucket": 5,
+            "color": "#B4622A",
+            "min": 190.69,
+            "max": 193.79,
+            "minExclusive": true,
+            "count": 1,
+            "label": "Over $190.69 to $193.79 per SF"
+          }
+        ]
+      }
+    },
+    "pricing": {
+      "noi": 2023369,
+      "noiBasis": "T12 (Dec 2025 to Nov 2026)",
+      "rentableSf": 186000,
+      "directCap": {
+        "capRates": {
+          "lowValue": 0.0625,
+          "mid": 0.06,
+          "highValue": 0.0575
+        },
+        "scenarios": [
+          {
+            "label": "Low value",
+            "capRate": 0.0625,
+            "value": 32373904,
+            "pricePerSf": 174.05
+          },
+          {
+            "label": "Mid",
+            "capRate": 0.06,
+            "value": 33722817,
+            "pricePerSf": 181.31
+          },
+          {
+            "label": "High value",
+            "capRate": 0.0575,
+            "value": 35189026,
+            "pricePerSf": 189.19
+          }
+        ],
+        "low": 32373904,
+        "mid": 33722817,
+        "high": 35189026,
+        "capRateRationale": "Selected comp cap rates range 5.70% to 6.15% (median 5.92%, mean 5.93%). Mid cap of 6.00% reflects in-place WALT of 3.1 years and 93.0% occupancy."
+      },
+      "salesComparison": {
+        "comps": [
+          {
+            "id": 2,
+            "name": "Ocotillo Bend Business Park",
+            "pricePerSf": 187.5,
+            "capRate": 0.0595,
+            "underContract": false,
+            "indicatedValue": 34875000
+          },
+          {
+            "id": 1,
+            "name": "Mesquite Hollow Commerce Center",
+            "pricePerSf": 190.69,
+            "capRate": 0.059,
+            "underContract": true,
+            "indicatedValue": 35468340
+          },
+          {
+            "id": 12,
+            "name": "Quail Run Logistics",
+            "pricePerSf": 175,
+            "capRate": 0.0605,
+            "underContract": false,
+            "indicatedValue": 32550000
+          },
+          {
+            "id": 6,
+            "name": "Pine Needle Warehouse",
+            "pricePerSf": 172.22,
+            "capRate": 0.0585,
+            "underContract": false,
+            "indicatedValue": 32032920
+          },
+          {
+            "id": 7,
+            "name": "Canyon Freight Center",
+            "pricePerSf": 157.59,
+            "capRate": 0.0615,
+            "underContract": false,
+            "indicatedValue": 29311740
+          },
+          {
+            "id": 16,
+            "name": "Saltgrass Rio Industrial",
+            "pricePerSf": 193.79,
+            "capRate": 0.057,
+            "underContract": false,
+            "indicatedValue": 36044940
+          }
+        ],
+        "pricePerSf": {
+          "min": 157.59,
+          "q1": 172.92,
+          "median": 181.25,
+          "mean": 179.47,
+          "q3": 189.89,
+          "max": 193.79
+        },
+        "capRate": {
+          "median": 0.05925,
+          "mean": 0.059333
+        },
+        "low": 32162190,
+        "mid": 33712500,
+        "high": 35320005,
+        "medianValue": 33712500,
+        "meanValue": 33380490,
+        "method": "No line-item adjustments; comparability is controlled by the screen. Mid uses the median $/SF; low and high use the 25th and 75th percentiles."
+      },
+      "reconciliation": {
+        "weights": {
+          "directCap": 0.6,
+          "salesComparison": 0.4
+        },
+        "unrounded": {
+          "low": 32289218,
+          "mid": 33718690,
+          "high": 35241418
+        },
+        "range": {
+          "low": 32300000,
+          "high": 35200000
+        },
+        "low": 32300000,
+        "mid": 33700000,
+        "high": 35200000,
+        "point": 33700000,
+        "impliedCapRate": 0.060041,
+        "impliedPricePerSf": 181.18,
+        "impliedCapRateRange": {
+          "atLow": 0.062643,
+          "atHigh": 0.057482
+        },
+        "impliedPricePerSfRange": {
+          "atLow": 173.66,
+          "atHigh": 189.25
+        },
+        "summary": "Reconciled value $32.3M to $35.2M; point $33,700,000 ($181.18/SF, 6.00% implied cap). Weights: direct cap 60%, sales comparison 40%."
+      },
+      "sensitivity": {
+        "capRates": [
+          0.055,
+          0.0575,
+          0.06,
+          0.0625,
+          0.065
+        ],
+        "noiChanges": [
+          -0.05,
+          -0.025,
+          0,
+          0.025,
+          0.05
+        ],
+        "noiValues": [
+          1922201,
+          1972785,
+          2023369,
+          2073953,
+          2124537
+        ],
+        "rows": [
+          {
+            "capRate": 0.055,
+            "values": [
+              34900000,
+              35900000,
+              36800000,
+              37700000,
+              38600000
+            ]
+          },
+          {
+            "capRate": 0.0575,
+            "values": [
+              33400000,
+              34300000,
+              35200000,
+              36100000,
+              36900000
+            ]
+          },
+          {
+            "capRate": 0.06,
+            "values": [
+              32000000,
+              32900000,
+              33700000,
+              34600000,
+              35400000
+            ]
+          },
+          {
+            "capRate": 0.0625,
+            "values": [
+              30800000,
+              31600000,
+              32400000,
+              33200000,
+              34000000
+            ]
+          },
+          {
+            "capRate": 0.065,
+            "values": [
+              29600000,
+              30400000,
+              31100000,
+              31900000,
+              32700000
+            ]
+          }
+        ],
+        "rounding": "Each cell = NOI x (1 + change) / cap rate, rounded to the nearest $100,000"
+      },
+      "roundingRules": {
+        "pointValue": "Nearest $100,000",
+        "rangeEndpoints": "Nearest $100,000",
+        "sensitivityCells": "Nearest $100,000",
+        "directCapAndSalesComparison": "Nearest $1 (inputs to reconciliation are unrounded)",
+        "pricePerSf": "Nearest $0.01",
+        "capRates": "Fractions to 6 decimals (display to 2 decimals of a percent)"
+      },
+      "assumptions": {
+        "noiBasis": "T12",
+        "noiOverride": null,
+        "capRateMid": 0.06,
+        "capRateSpread": 0.0025,
+        "weights": {
+          "directCap": 0.6,
+          "salesComparison": 0.4
+        },
+        "salesRangePercentiles": [
+          0.25,
+          0.75
+        ],
+        "roundPointTo": 100000,
+        "roundRangeTo": 100000,
+        "sensitivityCapStep": 0.0025,
+        "sensitivityCapSteps": 2,
+        "sensitivityNoiChanges": [
+          -0.05,
+          -0.025,
+          0,
+          0.025,
+          0.05
+        ]
+      }
+    },
+    "leaseComps": [
+      {
+        "id": "L1",
+        "name": "Copper Park Flex",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "sf": 76800,
+        "rentPsf": 13.1,
+        "leaseType": "NNN",
+        "tenant": "Pallisade Robotics",
+        "leaseDate": "2026-09-15",
+        "termMonths": 64,
+        "escalationPct": 0.035,
+        "freeRentMonths": 4,
+        "tiPsf": 8,
+        "seed": true,
+        "source": "Broker confirmation",
+        "annualRent": 1006080,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      },
+      {
+        "id": "L2",
+        "name": "East Copper Distribution",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "sf": 120000,
+        "rentPsf": 12.65,
+        "leaseType": "NNN",
+        "tenant": "Rowan Hollis Distribution",
+        "leaseDate": "2026-07-01",
+        "termMonths": 84,
+        "escalationPct": 0.035,
+        "freeRentMonths": 3,
+        "tiPsf": 5,
+        "seed": true,
+        "source": "Broker confirmation",
+        "annualRent": 1518000,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      },
+      {
+        "id": "L3",
+        "name": "West Arch Commerce",
+        "city": "Atlanta",
+        "state": "GA",
+        "market": "Atlanta",
+        "submarket": "I-20 West",
+        "sf": 155000,
+        "rentPsf": 13.4,
+        "leaseType": "NNN",
+        "tenant": "Galebrook Home Goods",
+        "leaseDate": "2026-06-10",
+        "termMonths": 60,
+        "escalationPct": 0.04,
+        "freeRentMonths": 2,
+        "tiPsf": 4.5,
+        "seed": true,
+        "source": "Broker confirmation",
+        "annualRent": 2077000,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      },
+      {
+        "id": "L4",
+        "name": "Redtail Flex Suites",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "sf": 18400,
+        "rentPsf": 14.2,
+        "leaseType": "NNN",
+        "tenant": "Quillon Medical Devices",
+        "leaseDate": "2026-10-01",
+        "termMonths": 60,
+        "escalationPct": 0.04,
+        "freeRentMonths": 2,
+        "tiPsf": 12,
+        "seed": false,
+        "source": "Closing statement",
+        "annualRent": 261280,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      },
+      {
+        "id": "L5",
+        "name": "Quail Run Logistics Bldg 2",
+        "city": "Gilbert",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "sf": 42000,
+        "rentPsf": 13.35,
+        "leaseType": "NNN",
+        "tenant": "Tinder Peak Outdoor Supply",
+        "leaseDate": "2026-08-01",
+        "termMonths": 62,
+        "escalationPct": 0.035,
+        "freeRentMonths": 2,
+        "tiPsf": 6,
+        "seed": false,
+        "source": "Broker confirmation",
+        "annualRent": 560700,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      },
+      {
+        "id": "L6",
+        "name": "Cottonfield Commerce Bldg 2",
+        "city": "Chandler",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "sf": 65000,
+        "rentPsf": 12.9,
+        "leaseType": "NNN",
+        "tenant": "Brasswing HVAC Supply",
+        "leaseDate": "2026-05-15",
+        "termMonths": 60,
+        "escalationPct": 0.035,
+        "freeRentMonths": 3,
+        "tiPsf": 7.5,
+        "seed": false,
+        "source": "Buyer-side confirmation",
+        "annualRent": 838500,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      },
+      {
+        "id": "L7",
+        "name": "Saltgrass Rio Flex",
+        "city": "Tempe",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Airport",
+        "sf": 28500,
+        "rentPsf": 14.05,
+        "leaseType": "NNN",
+        "tenant": "Lumenfold Displays",
+        "leaseDate": "2026-04-01",
+        "termMonths": 48,
+        "escalationPct": 0.04,
+        "freeRentMonths": 1,
+        "tiPsf": 10,
+        "seed": false,
+        "source": "Broker confirmation",
+        "annualRent": 400425,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      },
+      {
+        "id": "L8",
+        "name": "Sunpath Logistics",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "sf": 96000,
+        "rentPsf": 12.45,
+        "leaseType": "NNN",
+        "tenant": "Oriel Freight Systems",
+        "leaseDate": "2026-03-01",
+        "termMonths": 84,
+        "escalationPct": 0.035,
+        "freeRentMonths": 4,
+        "tiPsf": 4,
+        "seed": false,
+        "source": "Recorded deed",
+        "annualRent": 1195200,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      },
+      {
+        "id": "L9",
+        "name": "Hawes Crossing Trade Center",
+        "city": "Mesa",
+        "state": "AZ",
+        "market": "Phoenix Metro",
+        "submarket": "Southeast Valley",
+        "sf": 33000,
+        "rentPsf": 13.6,
+        "leaseType": "NNN",
+        "tenant": "Fernhollow Print Works",
+        "leaseDate": "2026-11-01",
+        "termMonths": 60,
+        "escalationPct": 0.04,
+        "freeRentMonths": 2,
+        "tiPsf": 9,
+        "seed": false,
+        "source": "Broker confirmation",
+        "annualRent": 448800,
+        "rentBasis": "$/SF/yr NNN, starting rate"
+      }
+    ],
+    "leaseCompStats": {
+      "market": "Phoenix Metro",
+      "count": 8,
+      "minRentPsf": 12.45,
+      "maxRentPsf": 14.2,
+      "medianRentPsf": 13.23,
+      "meanRentPsf": 13.29,
+      "sfWeightedRentPsf": 12.99,
+      "avgFreeRentMonths": 2.6,
+      "avgTiPsf": 7.69,
+      "inPlaceVsMedian": -0.076
+    },
+    "marketOverview": {
+      "name": "Southeast Valley Industrial Submarket",
+      "market": "Phoenix Metro",
+      "asOfQuarter": "2026 Q3",
+      "note": "Fictional demo statistics.",
+      "inventorySf": 98500000,
+      "quarters": [
+        "2024 Q4",
+        "2025 Q1",
+        "2025 Q2",
+        "2025 Q3",
+        "2025 Q4",
+        "2026 Q1",
+        "2026 Q2",
+        "2026 Q3"
+      ],
+      "vacancyRate": [
+        0.081,
+        0.089,
+        0.096,
+        0.102,
+        0.107,
+        0.109,
+        0.104,
+        0.098
+      ],
+      "askingRentPsfNnn": [
+        12.05,
+        12.18,
+        12.3,
+        12.41,
+        12.52,
+        12.63,
+        12.77,
+        12.92
+      ],
+      "netAbsorptionSf": [
+        1450000,
+        920000,
+        780000,
+        1060000,
+        640000,
+        910000,
+        1380000,
+        1620000
+      ],
+      "underConstructionSf": [
+        6800000,
+        6150000,
+        5300000,
+        4450000,
+        3900000,
+        3150000,
+        2700000,
+        2350000
+      ],
+      "deliveriesSf": [
+        2100000,
+        1850000,
+        1900000,
+        1700000,
+        1300000,
+        1150000,
+        980000,
+        760000
+      ],
+      "summary": {
+        "vacancyRate": {
+          "current": 0.098,
+          "yearOverYearChange": -0.004,
+          "eightQuarterChange": 0.017,
+          "trend": "Falling"
+        },
+        "askingRentPsfNnn": {
+          "current": 12.92,
+          "yearOverYearChange": 0.51,
+          "eightQuarterChange": 0.87,
+          "trend": "Rising"
+        },
+        "netAbsorptionSf": {
+          "current": 1620000,
+          "yearOverYearChange": 560000,
+          "eightQuarterChange": 170000,
+          "trend": "Rising",
+          "trailingFourQuarters": 4550000
+        },
+        "underConstructionSf": {
+          "current": 2350000,
+          "yearOverYearChange": -2100000,
+          "eightQuarterChange": -4450000,
+          "trend": "Falling"
+        },
+        "deliveriesSf": {
+          "current": 760000,
+          "yearOverYearChange": -940000,
+          "eightQuarterChange": -1340000,
+          "trend": "Falling",
+          "trailingFourQuarters": 4190000
+        }
+      },
+      "narrative": [
+        "Vacancy peaked at 10.9% in 2026 Q1 after two years of speculative deliveries and has compressed for two consecutive quarters.",
+        "The construction pipeline is down by about two thirds from its 2024 Q4 level, limiting new competitive supply through 2027.",
+        "Asking rents have grown each quarter, up about 7% over eight quarters, with small-bay and flex product leading."
+      ]
+    },
+    "buyerPool": [
+      {
+        "name": "Granite Owl Capital Partners",
+        "type": "Private equity",
+        "appetiteScore": 88,
+        "bidLowPct": 0.985,
+        "bidHighPct": 1.025,
+        "targetLeveredIrr": 0.13,
+        "recentActivityCompIds": [
+          2
+        ],
+        "rationale": "Active Southeast Valley flex buyer; closed Ocotillo Bend Business Park in Nov 2026 and seeks scale in the submarket.",
+        "likelyBidLow": 33200000,
+        "likelyBidHigh": 34500000,
+        "likelyBidLabel": "$33.2M to $34.5M"
+      },
+      {
+        "name": "Wrenfield Advisors Fund IV",
+        "type": "Private equity",
+        "appetiteScore": 81,
+        "bidLowPct": 0.97,
+        "bidHighPct": 1.01,
+        "targetLeveredIrr": 0.14,
+        "recentActivityCompIds": [
+          7,
+          16
+        ],
+        "rationale": "Value-add mandate focused on mark-to-market rollover; two Phoenix acquisitions in 2026.",
+        "likelyBidLow": 32700000,
+        "likelyBidHigh": 34000000,
+        "likelyBidLabel": "$32.7M to $34.0M"
+      },
+      {
+        "name": "Corvane Industrial REIT",
+        "type": "REIT",
+        "appetiteScore": 84,
+        "bidLowPct": 0.98,
+        "bidHighPct": 1.02,
+        "targetLeveredIrr": null,
+        "recentActivityCompIds": [
+          1,
+          10
+        ],
+        "rationale": "Under contract on Mesquite Hollow Commerce Center; prefers newer multi-tenant product with 28-foot plus clear height.",
+        "likelyBidLow": 33000000,
+        "likelyBidHigh": 34400000,
+        "likelyBidLabel": "$33.0M to $34.4M"
+      },
+      {
+        "name": "Bellmoor Logistics Trust",
+        "type": "REIT",
+        "appetiteScore": 72,
+        "bidLowPct": 0.96,
+        "bidHighPct": 1,
+        "targetLeveredIrr": null,
+        "recentActivityCompIds": [
+          4,
+          11
+        ],
+        "rationale": "Core-plus Southwest buyer; underwrites conservatively on near-term rollover.",
+        "likelyBidLow": 32400000,
+        "likelyBidHigh": 33700000,
+        "likelyBidLabel": "$32.4M to $33.7M"
+      },
+      {
+        "name": "Thornbury 1031 Exchange, LLC",
+        "type": "1031 exchange",
+        "appetiteScore": 69,
+        "bidLowPct": 0.97,
+        "bidHighPct": 1.015,
+        "targetLeveredIrr": null,
+        "recentActivityCompIds": [
+          6
+        ],
+        "rationale": "Exchange capital with identified-property deadline; values stable NNN income.",
+        "likelyBidLow": 32700000,
+        "likelyBidHigh": 34200000,
+        "likelyBidLabel": "$32.7M to $34.2M"
+      },
+      {
+        "name": "Tamsin Row Exchange, LLC",
+        "type": "1031 exchange",
+        "appetiteScore": 63,
+        "bidLowPct": 0.95,
+        "bidHighPct": 0.99,
+        "targetLeveredIrr": null,
+        "recentActivityCompIds": [
+          15
+        ],
+        "rationale": "Smaller exchange buyer stretching on size; may need a financing contingency.",
+        "likelyBidLow": 32000000,
+        "likelyBidHigh": 33400000,
+        "likelyBidLabel": "$32.0M to $33.4M"
+      },
+      {
+        "name": "Sundial Fabrication Co.",
+        "type": "User",
+        "appetiteScore": 52,
+        "bidLowPct": 0.94,
+        "bidHighPct": 0.98,
+        "targetLeveredIrr": null,
+        "recentActivityCompIds": [],
+        "rationale": "Seeking an owner-occupied facility of 100,000 SF or more; would absorb suites as leases roll.",
+        "likelyBidLow": 31700000,
+        "likelyBidHigh": 33000000,
+        "likelyBidLabel": "$31.7M to $33.0M"
+      },
+      {
+        "name": "Halverine Precision Components",
+        "type": "User",
+        "appetiteScore": 47,
+        "bidLowPct": 0.93,
+        "bidHighPct": 0.97,
+        "targetLeveredIrr": null,
+        "recentActivityCompIds": [],
+        "rationale": "In-place tenant (Suite 100) exploring ownership to control expansion space.",
+        "likelyBidLow": 31300000,
+        "likelyBidHigh": 32700000,
+        "likelyBidLabel": "$31.3M to $32.7M"
+      }
+    ],
+    "marketingPlan": [
+      {
+        "week": 1,
+        "start": "2027-01-11",
+        "end": "2027-01-15",
+        "phase": "Preparation",
+        "title": "Finalize offering materials",
+        "tasks": [
+          "Ownership approval of pricing guidance",
+          "Upload leases, T12, rent roll, survey, and Phase I to the data room",
+          "Finalize targeted buyer list of 420 contacts"
+        ],
+        "milestone": "Launch approval from ownership",
+        "kpi": {
+          "confidentialityAgreements": 0,
+          "tours": 0,
+          "offers": 0
+        }
+      },
+      {
+        "week": 2,
+        "start": "2027-01-18",
+        "end": "2027-01-22",
+        "phase": "Launch",
+        "title": "Market launch",
+        "tasks": [
+          "Email teaser to targeted buyer list",
+          "Execute confidentiality agreements",
+          "Release offering memorandum and data room access"
+        ],
+        "milestone": "Offering memorandum released",
+        "kpi": {
+          "confidentialityAgreements": 60,
+          "tours": 0,
+          "offers": 0
+        }
+      },
+      {
+        "week": 3,
+        "start": "2027-01-25",
+        "end": "2027-01-29",
+        "phase": "Tours",
+        "title": "Property tours begin",
+        "tasks": [
+          "Tours on Tuesdays and Thursdays",
+          "Lender introductions and financing guidance",
+          "Weekly activity report to ownership"
+        ],
+        "milestone": "First tours completed",
+        "kpi": {
+          "confidentialityAgreements": 95,
+          "tours": 12,
+          "offers": 0
+        }
+      },
+      {
+        "week": 4,
+        "start": "2027-02-01",
+        "end": "2027-02-05",
+        "phase": "Diligence support",
+        "title": "Buyer diligence support",
+        "tasks": [
+          "Maintain data room Q and A log",
+          "Provide lease abstracts and CAM reconciliations",
+          "Second round of tours"
+        ],
+        "milestone": "Q and A log current",
+        "kpi": {
+          "confidentialityAgreements": 115,
+          "tours": 22,
+          "offers": 0
+        }
+      },
+      {
+        "week": 5,
+        "start": "2027-02-08",
+        "end": "2027-02-12",
+        "phase": "Call for offers",
+        "title": "Announce call for offers",
+        "tasks": [
+          "Distribute offer guidelines and purchase agreement form",
+          "Collect pricing feedback from active groups",
+          "Confirm offer date with ownership"
+        ],
+        "milestone": "Call-for-offers date set",
+        "kpi": {
+          "confidentialityAgreements": 125,
+          "tours": 28,
+          "offers": 0
+        }
+      },
+      {
+        "week": 6,
+        "start": "2027-02-15",
+        "end": "2027-02-19",
+        "phase": "Initial offers",
+        "title": "Initial offers due",
+        "tasks": [
+          "Initial offers due Wednesday at 5 pm local time",
+          "Offer matrix and buyer qualification review",
+          "Ownership call to select finalists"
+        ],
+        "milestone": "Finalists selected",
+        "kpi": {
+          "confidentialityAgreements": 130,
+          "tours": 30,
+          "offers": 9
+        }
+      },
+      {
+        "week": 7,
+        "start": "2027-02-22",
+        "end": "2027-02-26",
+        "phase": "Best and final",
+        "title": "Best and final round",
+        "tasks": [
+          "Finalist interviews and site visits",
+          "Best and final offers due",
+          "Verify equity and debt sources for finalists"
+        ],
+        "milestone": "Best and final offers received",
+        "kpi": {
+          "confidentialityAgreements": 130,
+          "tours": 32,
+          "offers": 4
+        }
+      },
+      {
+        "week": 8,
+        "start": "2027-03-01",
+        "end": "2027-03-05",
+        "phase": "Selection",
+        "title": "Buyer selection",
+        "tasks": [
+          "Select buyer and negotiate letter of intent",
+          "Circulate purchase agreement draft",
+          "Open escrow and set diligence calendar"
+        ],
+        "milestone": "Letter of intent executed",
+        "kpi": {
+          "confidentialityAgreements": 130,
+          "tours": 32,
+          "offers": 1
+        }
+      }
+    ],
+    "advisoryTeam": [
+      {
+        "name": "Marisol Vandeberg",
+        "title": "Executive Managing Director, Industrial Capital Markets",
+        "role": "Lead advisor and pricing",
+        "yearsExperience": 19,
+        "phone": "(480) 555-0142",
+        "email": "mvandeberg@blackwaterpartners.example",
+        "office": "Phoenix"
+      },
+      {
+        "name": "Theo Ashgrove",
+        "title": "Senior Director, Industrial Capital Markets",
+        "role": "Buyer outreach and tours",
+        "yearsExperience": 11,
+        "phone": "(480) 555-0167",
+        "email": "tashgrove@blackwaterpartners.example",
+        "office": "Phoenix"
+      },
+      {
+        "name": "Priya Kallendar",
+        "title": "Senior Financial Analyst",
+        "role": "Underwriting, comps, and data room",
+        "yearsExperience": 5,
+        "phone": "(480) 555-0189",
+        "email": "pkallendar@blackwaterpartners.example",
+        "office": "Phoenix"
+      }
+    ],
+    "selfTest": [
+      {
+        "check": "T12 revenue annual total ties to the 12 monthly lines",
+        "pass": true,
+        "detail": "$2,088,798 vs $2,088,798"
+      },
+      {
+        "check": "T12 recoveries annual total ties to the 12 monthly lines",
+        "pass": true,
+        "detail": "$499,437 vs $499,437"
+      },
+      {
+        "check": "T12 opex annual total ties to the 12 monthly lines",
+        "pass": true,
+        "detail": "$564,866 vs $564,866"
+      },
+      {
+        "check": "T12 noi annual total ties to the 12 monthly lines",
+        "pass": true,
+        "detail": "$2,023,369 vs $2,023,369"
+      },
+      {
+        "check": "T12 monthly NOI = revenue + recoveries - opex in every month",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "T12 monthly opex equals the sum of its detail lines",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Expiry day counts match hand-counted days and an independent civil-calendar algorithm",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "WALT by rent matches hand computation",
+        "pass": true,
+        "detail": "3.1169 years vs hand 3.1169"
+      },
+      {
+        "check": "WALT by SF matches hand computation",
+        "pass": true,
+        "detail": "3.0560 years vs hand 3.056"
+      },
+      {
+        "check": "Rent roll SF sums to rentable SF",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Rollover SF plus vacant SF equals rentable SF",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Comp universe has exactly 21 comps with ids 1 to 21",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "All six seed comps are present with their published values",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Exactly one comp in the universe is under contract",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Every sale comp has an allowed source",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Every lease comp has an allowed source",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Price per SF equals price / SF for every comp",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Screen selects exactly 6 comps",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "The under-contract comp survives into the selected 6 and is flagged",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Every exclusion has a reason; selected + excluded = universe",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Funnel counts are consistent at every step",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Reconciled value range ordering low < mid < high",
+        "pass": true,
+        "detail": "$32,300,000 < $33,700,000 < $35,200,000"
+      },
+      {
+        "check": "Direct cap and sales comparison ordering low < mid < high",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Point value is rounded to the nearest $100,000",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Sensitivity center cell equals direct cap mid rounded to $100,000",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Implied cap rate = NOI / point value",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Tint assigns every comp to one of 5 buckets with a 5-entry legend",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "No em dashes, en dashes, or emojis in any BOV text string",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "ppm": {
+    "terms": {
+      "fundName": "Blackwater Southwest Industrial Fund III, LP",
+      "generalPartner": "Blackwater SWIF III GP, LLC",
+      "sponsor": "Blackwater Partners Investment Management, LLC",
+      "propertyManager": "Blackwater Property Services, LLC (sponsor affiliate)",
+      "investment": "Acquisition of Copper Ridge Commerce Center, Mesa, AZ (186,000 SF multi-tenant industrial and flex)",
+      "structure": "Single-asset Delaware limited partnership",
+      "minimumCommitment": 250000,
+      "preferredReturn": 0.08,
+      "prefCompounding": "Cumulative, compounded annually",
+      "fees": {
+        "acquisitionFeePct": 0.01,
+        "acquisitionFeeBasis": "Gross purchase price, paid at closing",
+        "assetManagementFeePct": 0.01,
+        "assetManagementFeeBasis": "LP contributed equity, per year, paid annually from operating cash flow",
+        "dispositionFeePct": 0.0075,
+        "dispositionFeeBasis": "Gross sale price, paid at closing of the sale"
+      },
+      "waterfallTiers": [
+        {
+          "tier": 1,
+          "label": "Return of capital plus 8% preferred return",
+          "hurdleIrr": 0.08,
+          "investorShare": 1,
+          "gpPromoteShare": 0
+        },
+        {
+          "tier": 2,
+          "label": "80/20 split until investors reach a 15% IRR",
+          "hurdleIrr": 0.15,
+          "investorShare": 0.8,
+          "gpPromoteShare": 0.2
+        },
+        {
+          "tier": 3,
+          "label": "70/30 split thereafter",
+          "hurdleIrr": null,
+          "investorShare": 0.7,
+          "gpPromoteShare": 0.3
+        }
+      ],
+      "waterfallNotes": "Investors are the LPs and the GP co-investment, pari passu by capital. Hurdles are tracked as IRR hurdle balances compounded annually. No GP catch-up.",
+      "gpCoInvestPct": 0.05,
+      "holdPeriodYears": 5,
+      "targetClosing": "2027-04-01",
+      "distributionFrequency": "Modeled annually in arrears; quarterly distributions expected in practice",
+      "investorEligibility": "Accredited investors only",
+      "offeringType": "Private placement under an exemption from securities registration (fictional demo)",
+      "reporting": "Quarterly investor reports, annual audited financial statements, Schedule K-1 targeted by March 31",
+      "liquidity": "No redemption rights; transfers require GP consent",
+      "offeringSize": 15300000,
+      "offeringSizeLabel": "$15,300,000 of limited partnership interests",
+      "capital": {
+        "lp": 15300000,
+        "gpCoInvest": 805263,
+        "total": 16105263
+      }
+    },
+    "assumptions": {
+      "closeDate": "2027-04-01",
+      "holdYears": 5,
+      "purchasePrice": null,
+      "closingCostPct": 0.01,
+      "capexReserve": 1350000,
+      "initialCapexProgram": 450000,
+      "initialCapexMonths": 6,
+      "workingCapitalMin": 250000,
+      "equityRoundTo": 100000,
+      "loan": {
+        "lender": "Valcourt Ridge Bank, N.A.",
+        "ltv": 0.6,
+        "rate": 0.0585,
+        "amortYears": 30,
+        "ioMonths": 24,
+        "termYears": 7,
+        "originationFeePct": 0.01,
+        "thirdPartyCosts": 95000,
+        "roundTo": 10000,
+        "prepayment": "Prepayable at par after month 48 (no penalty at the modeled month-60 exit)"
+      },
+      "marketRentPsf": 13.25,
+      "marketRentBaseDate": "2026-12-11",
+      "marketRentGrowth": 0.035,
+      "newLeaseEscalation": 0.035,
+      "newLeaseTermYears": 5,
+      "renewalProbability": 0.7,
+      "downtimeMonths": 6,
+      "tiRenewalPsf": 3,
+      "tiNewPsf": 10,
+      "lcRenewalPct": 0.03,
+      "lcNewPct": 0.06,
+      "vacantLeaseUp": {
+        "suite": "700",
+        "commencementMonth": 6,
+        "termYears": 7,
+        "tiPsf": 15,
+        "lcPct": 0.06
+      },
+      "creditLossPct": 0.01,
+      "opexGrowth": 0.03,
+      "managementFeePct": 0.03,
+      "capitalReservePsf": 0.15,
+      "exitCap": 0.0625,
+      "saleCostPct": 0.015
+    },
+    "sourcesAndUses": {
+      "sources": [
+        {
+          "key": "seniorLoan",
+          "label": "Senior loan (Valcourt Ridge Bank, N.A., 60% LTV, 5.85% fixed)",
+          "amount": 20220000,
+          "pctOfTotal": 0.5566
+        },
+        {
+          "key": "lpEquity",
+          "label": "LP equity",
+          "amount": 15300000,
+          "pctOfTotal": 0.4212
+        },
+        {
+          "key": "gpCoInvest",
+          "label": "GP co-investment (5% of equity)",
+          "amount": 805263,
+          "pctOfTotal": 0.0222
+        }
+      ],
+      "uses": [
+        {
+          "key": "purchasePrice",
+          "label": "Purchase price",
+          "amount": 33700000,
+          "pctOfTotal": 0.9277
+        },
+        {
+          "key": "closingCosts",
+          "label": "Closing costs (1.00% of price)",
+          "amount": 337000,
+          "pctOfTotal": 0.0093
+        },
+        {
+          "key": "acquisitionFee",
+          "label": "Acquisition fee (1.00% of price)",
+          "amount": 337000,
+          "pctOfTotal": 0.0093
+        },
+        {
+          "key": "capexReserve",
+          "label": "Capex, TI, and leasing reserve",
+          "amount": 1350000,
+          "pctOfTotal": 0.0372
+        },
+        {
+          "key": "financingCosts",
+          "label": "Financing costs (1.00% origination plus $95,000 third-party)",
+          "amount": 297200,
+          "pctOfTotal": 0.0082
+        },
+        {
+          "key": "workingCapital",
+          "label": "Working capital reserve",
+          "amount": 304063,
+          "pctOfTotal": 0.0084
+        }
+      ],
+      "totalSources": 36325263,
+      "totalUses": 36325263,
+      "balanced": true,
+      "purchasePrice": 33700000,
+      "purchasePricePsf": 181.18,
+      "loanAmount": 20220000,
+      "lpEquity": 15300000,
+      "gpCoInvest": 805263,
+      "totalEquity": 16105263,
+      "closingCosts": 337000,
+      "acquisitionFee": 337000,
+      "capexReserve": 1350000,
+      "financingCosts": 297200,
+      "workingCapital": 304063,
+      "requiredEquityBeforeRounding": 16051200,
+      "goingInCapRateT12": 0.060041,
+      "notes": "Purchase price equals the BOV reconciled point value. LP equity is rounded up to the nearest $100,000; the excess funds working capital, so sources equal uses to the dollar."
+    },
+    "projections": {
+      "assumptions": {
+        "closeDate": "2027-04-01",
+        "holdYears": 5,
+        "purchasePrice": null,
+        "closingCostPct": 0.01,
+        "capexReserve": 1350000,
+        "initialCapexProgram": 450000,
+        "initialCapexMonths": 6,
+        "workingCapitalMin": 250000,
+        "equityRoundTo": 100000,
+        "loan": {
+          "lender": "Valcourt Ridge Bank, N.A.",
+          "ltv": 0.6,
+          "rate": 0.0585,
+          "amortYears": 30,
+          "ioMonths": 24,
+          "termYears": 7,
+          "originationFeePct": 0.01,
+          "thirdPartyCosts": 95000,
+          "roundTo": 10000,
+          "prepayment": "Prepayable at par after month 48 (no penalty at the modeled month-60 exit)"
+        },
+        "marketRentPsf": 13.25,
+        "marketRentBaseDate": "2026-12-11",
+        "marketRentGrowth": 0.035,
+        "newLeaseEscalation": 0.035,
+        "newLeaseTermYears": 5,
+        "renewalProbability": 0.7,
+        "downtimeMonths": 6,
+        "tiRenewalPsf": 3,
+        "tiNewPsf": 10,
+        "lcRenewalPct": 0.03,
+        "lcNewPct": 0.06,
+        "vacantLeaseUp": {
+          "suite": "700",
+          "commencementMonth": 6,
+          "termYears": 7,
+          "tiPsf": 15,
+          "lcPct": 0.06
+        },
+        "creditLossPct": 0.01,
+        "opexGrowth": 0.03,
+        "managementFeePct": 0.03,
+        "capitalReservePsf": 0.15,
+        "exitCap": 0.0625,
+        "saleCostPct": 0.015
+      },
+      "sourcesAndUsesRef": {
+        "totalEquity": 16105263,
+        "lpEquity": 15300000,
+        "gpCoInvest": 805263,
+        "loanAmount": 20220000,
+        "purchasePrice": 33700000
+      },
+      "years": [
+        {
+          "year": 1,
+          "periodStart": "2027-04-01",
+          "periodEnd": "2028-03-31",
+          "avgOccupancy": 0.9554,
+          "baseRent": 2254854,
+          "vacancyCreditLoss": 27863,
+          "recoveries": 531431,
+          "revenue": 2758422,
+          "opex": 584915,
+          "noi": 2173507,
+          "label": "Year 1",
+          "debtService": 1182870,
+          "interest": 1182870,
+          "principal": 0,
+          "endingLoanBalance": 20220000,
+          "capex": 934805,
+          "capexDetail": {
+            "recurringReserve": 28737,
+            "tenantImprovementsAndCommissions": 456068,
+            "initialCapexProgram": 450000
+          },
+          "reserveDraw": 934805,
+          "reserveBalanceEnd": 415195,
+          "assetManagementFee": 153000,
+          "cashFlowBeforeDistributions": 837637,
+          "dscr": 1.84,
+          "debtYield": 0.1075,
+          "cashOnCash": 0.052
+        },
+        {
+          "year": 2,
+          "periodStart": "2028-04-01",
+          "periodEnd": "2029-03-31",
+          "avgOccupancy": 0.9665,
+          "baseRent": 2407749,
+          "vacancyCreditLoss": 29639,
+          "recoveries": 556193,
+          "revenue": 2934303,
+          "opex": 605020,
+          "noi": 2329283,
+          "label": "Year 2",
+          "debtService": 1182870,
+          "interest": 1182870,
+          "principal": 0,
+          "endingLoanBalance": 20220000,
+          "capex": 537530,
+          "capexDetail": {
+            "recurringReserve": 29599,
+            "tenantImprovementsAndCommissions": 507931,
+            "initialCapexProgram": 0
+          },
+          "reserveDraw": 415195,
+          "reserveBalanceEnd": 0,
+          "assetManagementFee": 153000,
+          "cashFlowBeforeDistributions": 871078,
+          "dscr": 1.97,
+          "debtYield": 0.1152,
+          "cashOnCash": 0.0541
+        },
+        {
+          "year": 3,
+          "periodStart": "2029-04-01",
+          "periodEnd": "2030-03-31",
+          "avgOccupancy": 0.9718,
+          "baseRent": 2570579,
+          "vacancyCreditLoss": 31493,
+          "recoveries": 578702,
+          "revenue": 3117788,
+          "opex": 625888,
+          "noi": 2491900,
+          "label": "Year 3",
+          "debtService": 1431433,
+          "interest": 1176096,
+          "principal": 255337,
+          "endingLoanBalance": 19964663.23,
+          "capex": 30487,
+          "capexDetail": {
+            "recurringReserve": 30487,
+            "tenantImprovementsAndCommissions": 0,
+            "initialCapexProgram": 0
+          },
+          "reserveDraw": 0,
+          "reserveBalanceEnd": 0,
+          "assetManagementFee": 153000,
+          "cashFlowBeforeDistributions": 876980,
+          "dscr": 1.74,
+          "debtYield": 0.1232,
+          "cashOnCash": 0.0545
+        },
+        {
+          "year": 4,
+          "periodStart": "2030-04-01",
+          "periodEnd": "2031-03-31",
+          "avgOccupancy": 0.975,
+          "baseRent": 2670640,
+          "vacancyCreditLoss": 32693,
+          "recoveries": 598669,
+          "revenue": 3236616,
+          "opex": 645353,
+          "noi": 2591263,
+          "label": "Year 4",
+          "debtService": 1431433,
+          "interest": 1160752,
+          "principal": 270681,
+          "endingLoanBalance": 19693982.18,
+          "capex": 279270,
+          "capexDetail": {
+            "recurringReserve": 31402,
+            "tenantImprovementsAndCommissions": 247868,
+            "initialCapexProgram": 0
+          },
+          "reserveDraw": 0,
+          "reserveBalanceEnd": 0,
+          "assetManagementFee": 153000,
+          "cashFlowBeforeDistributions": 727560,
+          "dscr": 1.81,
+          "debtYield": 0.1282,
+          "cashOnCash": 0.0452
+        },
+        {
+          "year": 5,
+          "periodStart": "2031-04-01",
+          "periodEnd": "2032-03-31",
+          "avgOccupancy": 0.969,
+          "baseRent": 2768471,
+          "vacancyCreditLoss": 33818,
+          "recoveries": 613329,
+          "revenue": 3347982,
+          "opex": 665245,
+          "noi": 2682737,
+          "label": "Year 5",
+          "debtService": 1431433,
+          "interest": 1144485,
+          "principal": 286948,
+          "endingLoanBalance": 19407034.74,
+          "capex": 345060,
+          "capexDetail": {
+            "recurringReserve": 32344,
+            "tenantImprovementsAndCommissions": 312716,
+            "initialCapexProgram": 0
+          },
+          "reserveDraw": 0,
+          "reserveBalanceEnd": 0,
+          "assetManagementFee": 153000,
+          "cashFlowBeforeDistributions": 753244,
+          "dscr": 1.87,
+          "debtYield": 0.1327,
+          "cashOnCash": 0.0468
+        }
+      ],
+      "forwardYear": {
+        "year": 6,
+        "periodStart": "2032-04-01",
+        "periodEnd": "2033-03-31",
+        "avgOccupancy": 0.9863,
+        "baseRent": 2922517,
+        "vacancyCreditLoss": 35676,
+        "recoveries": 645093,
+        "revenue": 3531934,
+        "opex": 687332,
+        "noi": 2844602,
+        "label": "Year 6 (forward 12 months, used for exit)"
+      },
+      "exit": {
+        "exitDate": "2032-04-01",
+        "exitCap": 0.0625,
+        "forwardNoi": 2844602,
+        "grossSalePrice": 45514000,
+        "grossSalePricePsf": 244.7,
+        "saleCosts": 682710,
+        "dispositionFee": 341355,
+        "loanPayoff": 19407035,
+        "loanPayoffExact": 19407034.74,
+        "netSaleProceeds": 25082900,
+        "reserveRelease": 0,
+        "workingCapitalRelease": 304063,
+        "exitDistributable": 25386963,
+        "rounding": "Gross sale price to the nearest $1,000; costs and payoff to the nearest $1"
+      },
+      "cashFlows": {
+        "labels": [
+          "Close",
+          "Year 1",
+          "Year 2",
+          "Year 3",
+          "Year 4",
+          "Year 5"
+        ],
+        "total": [
+          -16105263,
+          837637,
+          871078,
+          876980,
+          727560,
+          26140207
+        ],
+        "unlevered": [
+          -34037000,
+          1238702,
+          1791753,
+          2461413,
+          2311993,
+          47168967
+        ],
+        "note": "total = equity cash flows before the promote (t = 0 is the equity contribution)"
+      },
+      "debt": {
+        "lender": "Valcourt Ridge Bank, N.A.",
+        "loanAmount": 20220000,
+        "rate": 0.0585,
+        "ioMonths": 24,
+        "amortYears": 30,
+        "interestOnlyPayment": 98572.5,
+        "amortizingPayment": 119286.06,
+        "formula": "Payment = L x r / (1 - (1 + r)^-n), r = rate / 12, n = amortization months; interest-only months pay L x r",
+        "monthly": [
+          {
+            "month": 1,
+            "date": "2027-04-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 2,
+            "date": "2027-05-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 3,
+            "date": "2027-06-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 4,
+            "date": "2027-07-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 5,
+            "date": "2027-08-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 6,
+            "date": "2027-09-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 7,
+            "date": "2027-10-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 8,
+            "date": "2027-11-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 9,
+            "date": "2027-12-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 10,
+            "date": "2028-01-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 11,
+            "date": "2028-02-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 12,
+            "date": "2028-03-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 13,
+            "date": "2028-04-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 14,
+            "date": "2028-05-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 15,
+            "date": "2028-06-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 16,
+            "date": "2028-07-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 17,
+            "date": "2028-08-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 18,
+            "date": "2028-09-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 19,
+            "date": "2028-10-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 20,
+            "date": "2028-11-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 21,
+            "date": "2028-12-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 22,
+            "date": "2029-01-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 23,
+            "date": "2029-02-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 24,
+            "date": "2029-03-01",
+            "interestOnly": true,
+            "beginningBalance": 20220000,
+            "payment": 98572.5,
+            "interest": 98572.5,
+            "principal": 0,
+            "endingBalance": 20220000
+          },
+          {
+            "month": 25,
+            "date": "2029-04-01",
+            "interestOnly": false,
+            "beginningBalance": 20220000,
+            "payment": 119286.06,
+            "interest": 98572.5,
+            "principal": 20713.56,
+            "endingBalance": 20199286.44
+          },
+          {
+            "month": 26,
+            "date": "2029-05-01",
+            "interestOnly": false,
+            "beginningBalance": 20199286.44,
+            "payment": 119286.06,
+            "interest": 98471.52,
+            "principal": 20814.54,
+            "endingBalance": 20178471.91
+          },
+          {
+            "month": 27,
+            "date": "2029-06-01",
+            "interestOnly": false,
+            "beginningBalance": 20178471.91,
+            "payment": 119286.06,
+            "interest": 98370.05,
+            "principal": 20916.01,
+            "endingBalance": 20157555.9
+          },
+          {
+            "month": 28,
+            "date": "2029-07-01",
+            "interestOnly": false,
+            "beginningBalance": 20157555.9,
+            "payment": 119286.06,
+            "interest": 98268.09,
+            "principal": 21017.97,
+            "endingBalance": 20136537.93
+          },
+          {
+            "month": 29,
+            "date": "2029-08-01",
+            "interestOnly": false,
+            "beginningBalance": 20136537.93,
+            "payment": 119286.06,
+            "interest": 98165.62,
+            "principal": 21120.43,
+            "endingBalance": 20115417.49
+          },
+          {
+            "month": 30,
+            "date": "2029-09-01",
+            "interestOnly": false,
+            "beginningBalance": 20115417.49,
+            "payment": 119286.06,
+            "interest": 98062.66,
+            "principal": 21223.4,
+            "endingBalance": 20094194.1
+          },
+          {
+            "month": 31,
+            "date": "2029-10-01",
+            "interestOnly": false,
+            "beginningBalance": 20094194.1,
+            "payment": 119286.06,
+            "interest": 97959.2,
+            "principal": 21326.86,
+            "endingBalance": 20072867.24
+          },
+          {
+            "month": 32,
+            "date": "2029-11-01",
+            "interestOnly": false,
+            "beginningBalance": 20072867.24,
+            "payment": 119286.06,
+            "interest": 97855.23,
+            "principal": 21430.83,
+            "endingBalance": 20051436.41
+          },
+          {
+            "month": 33,
+            "date": "2029-12-01",
+            "interestOnly": false,
+            "beginningBalance": 20051436.41,
+            "payment": 119286.06,
+            "interest": 97750.75,
+            "principal": 21535.3,
+            "endingBalance": 20029901.1
+          },
+          {
+            "month": 34,
+            "date": "2030-01-01",
+            "interestOnly": false,
+            "beginningBalance": 20029901.1,
+            "payment": 119286.06,
+            "interest": 97645.77,
+            "principal": 21640.29,
+            "endingBalance": 20008260.82
+          },
+          {
+            "month": 35,
+            "date": "2030-02-01",
+            "interestOnly": false,
+            "beginningBalance": 20008260.82,
+            "payment": 119286.06,
+            "interest": 97540.27,
+            "principal": 21745.79,
+            "endingBalance": 19986515.03
+          },
+          {
+            "month": 36,
+            "date": "2030-03-01",
+            "interestOnly": false,
+            "beginningBalance": 19986515.03,
+            "payment": 119286.06,
+            "interest": 97434.26,
+            "principal": 21851.8,
+            "endingBalance": 19964663.23
+          },
+          {
+            "month": 37,
+            "date": "2030-04-01",
+            "interestOnly": false,
+            "beginningBalance": 19964663.23,
+            "payment": 119286.06,
+            "interest": 97327.73,
+            "principal": 21958.32,
+            "endingBalance": 19942704.91
+          },
+          {
+            "month": 38,
+            "date": "2030-05-01",
+            "interestOnly": false,
+            "beginningBalance": 19942704.91,
+            "payment": 119286.06,
+            "interest": 97220.69,
+            "principal": 22065.37,
+            "endingBalance": 19920639.54
+          },
+          {
+            "month": 39,
+            "date": "2030-06-01",
+            "interestOnly": false,
+            "beginningBalance": 19920639.54,
+            "payment": 119286.06,
+            "interest": 97113.12,
+            "principal": 22172.94,
+            "endingBalance": 19898466.6
+          },
+          {
+            "month": 40,
+            "date": "2030-07-01",
+            "interestOnly": false,
+            "beginningBalance": 19898466.6,
+            "payment": 119286.06,
+            "interest": 97005.02,
+            "principal": 22281.03,
+            "endingBalance": 19876185.57
+          },
+          {
+            "month": 41,
+            "date": "2030-08-01",
+            "interestOnly": false,
+            "beginningBalance": 19876185.57,
+            "payment": 119286.06,
+            "interest": 96896.4,
+            "principal": 22389.65,
+            "endingBalance": 19853795.92
+          },
+          {
+            "month": 42,
+            "date": "2030-09-01",
+            "interestOnly": false,
+            "beginningBalance": 19853795.92,
+            "payment": 119286.06,
+            "interest": 96787.26,
+            "principal": 22498.8,
+            "endingBalance": 19831297.11
+          },
+          {
+            "month": 43,
+            "date": "2030-10-01",
+            "interestOnly": false,
+            "beginningBalance": 19831297.11,
+            "payment": 119286.06,
+            "interest": 96677.57,
+            "principal": 22608.48,
+            "endingBalance": 19808688.63
+          },
+          {
+            "month": 44,
+            "date": "2030-11-01",
+            "interestOnly": false,
+            "beginningBalance": 19808688.63,
+            "payment": 119286.06,
+            "interest": 96567.36,
+            "principal": 22718.7,
+            "endingBalance": 19785969.93
+          },
+          {
+            "month": 45,
+            "date": "2030-12-01",
+            "interestOnly": false,
+            "beginningBalance": 19785969.93,
+            "payment": 119286.06,
+            "interest": 96456.6,
+            "principal": 22829.45,
+            "endingBalance": 19763140.48
+          },
+          {
+            "month": 46,
+            "date": "2031-01-01",
+            "interestOnly": false,
+            "beginningBalance": 19763140.48,
+            "payment": 119286.06,
+            "interest": 96345.31,
+            "principal": 22940.75,
+            "endingBalance": 19740199.73
+          },
+          {
+            "month": 47,
+            "date": "2031-02-01",
+            "interestOnly": false,
+            "beginningBalance": 19740199.73,
+            "payment": 119286.06,
+            "interest": 96233.47,
+            "principal": 23052.58,
+            "endingBalance": 19717147.15
+          },
+          {
+            "month": 48,
+            "date": "2031-03-01",
+            "interestOnly": false,
+            "beginningBalance": 19717147.15,
+            "payment": 119286.06,
+            "interest": 96121.09,
+            "principal": 23164.96,
+            "endingBalance": 19693982.18
+          },
+          {
+            "month": 49,
+            "date": "2031-04-01",
+            "interestOnly": false,
+            "beginningBalance": 19693982.18,
+            "payment": 119286.06,
+            "interest": 96008.16,
+            "principal": 23277.89,
+            "endingBalance": 19670704.29
+          },
+          {
+            "month": 50,
+            "date": "2031-05-01",
+            "interestOnly": false,
+            "beginningBalance": 19670704.29,
+            "payment": 119286.06,
+            "interest": 95894.68,
+            "principal": 23391.37,
+            "endingBalance": 19647312.92
+          },
+          {
+            "month": 51,
+            "date": "2031-06-01",
+            "interestOnly": false,
+            "beginningBalance": 19647312.92,
+            "payment": 119286.06,
+            "interest": 95780.65,
+            "principal": 23505.41,
+            "endingBalance": 19623807.51
+          },
+          {
+            "month": 52,
+            "date": "2031-07-01",
+            "interestOnly": false,
+            "beginningBalance": 19623807.51,
+            "payment": 119286.06,
+            "interest": 95666.06,
+            "principal": 23620,
+            "endingBalance": 19600187.51
+          },
+          {
+            "month": 53,
+            "date": "2031-08-01",
+            "interestOnly": false,
+            "beginningBalance": 19600187.51,
+            "payment": 119286.06,
+            "interest": 95550.91,
+            "principal": 23735.14,
+            "endingBalance": 19576452.37
+          },
+          {
+            "month": 54,
+            "date": "2031-09-01",
+            "interestOnly": false,
+            "beginningBalance": 19576452.37,
+            "payment": 119286.06,
+            "interest": 95435.21,
+            "principal": 23850.85,
+            "endingBalance": 19552601.52
+          },
+          {
+            "month": 55,
+            "date": "2031-10-01",
+            "interestOnly": false,
+            "beginningBalance": 19552601.52,
+            "payment": 119286.06,
+            "interest": 95318.93,
+            "principal": 23967.12,
+            "endingBalance": 19528634.39
+          },
+          {
+            "month": 56,
+            "date": "2031-11-01",
+            "interestOnly": false,
+            "beginningBalance": 19528634.39,
+            "payment": 119286.06,
+            "interest": 95202.09,
+            "principal": 24083.96,
+            "endingBalance": 19504550.43
+          },
+          {
+            "month": 57,
+            "date": "2031-12-01",
+            "interestOnly": false,
+            "beginningBalance": 19504550.43,
+            "payment": 119286.06,
+            "interest": 95084.68,
+            "principal": 24201.37,
+            "endingBalance": 19480349.06
+          },
+          {
+            "month": 58,
+            "date": "2032-01-01",
+            "interestOnly": false,
+            "beginningBalance": 19480349.06,
+            "payment": 119286.06,
+            "interest": 94966.7,
+            "principal": 24319.36,
+            "endingBalance": 19456029.7
+          },
+          {
+            "month": 59,
+            "date": "2032-02-01",
+            "interestOnly": false,
+            "beginningBalance": 19456029.7,
+            "payment": 119286.06,
+            "interest": 94848.14,
+            "principal": 24437.91,
+            "endingBalance": 19431591.79
+          },
+          {
+            "month": 60,
+            "date": "2032-03-01",
+            "interestOnly": false,
+            "beginningBalance": 19431591.79,
+            "payment": 119286.06,
+            "interest": 94729.01,
+            "principal": 24557.05,
+            "endingBalance": 19407034.74
+          }
+        ],
+        "endingBalance": 19407034.74
+      },
+      "suiteSummary": [
+        {
+          "suite": "100",
+          "tenant": "Halverine Precision Components",
+          "sf": 42000,
+          "annualRent": [
+            514080,
+            518980,
+            527275,
+            623420,
+            645295,
+            667660
+          ],
+          "events": [
+            {
+              "month": 24,
+              "date": "2029-03-01",
+              "phase": "Rollover downtime (probability weighted)",
+              "ratePsf": 14.3,
+              "leasingCost": 331317
+            },
+            {
+              "month": 30,
+              "date": "2029-09-01",
+              "phase": "Rollover lease at market",
+              "ratePsf": 14.3,
+              "leasingCost": 0
+            }
+          ]
+        },
+        {
+          "suite": "200",
+          "tenant": "Dune Relay Logistics",
+          "sf": 38500,
+          "annualRent": [
+            489816,
+            506949,
+            524851,
+            543235,
+            495014,
+            612343
+          ],
+          "events": [
+            {
+              "month": 52,
+              "date": "2031-07-01",
+              "phase": "Rollover downtime (probability weighted)",
+              "ratePsf": 15.5,
+              "leasingCost": 312716
+            },
+            {
+              "month": 58,
+              "date": "2032-01-01",
+              "phase": "Rollover lease at market",
+              "ratePsf": 15.5,
+              "leasingCost": 0
+            }
+          ]
+        },
+        {
+          "suite": "300",
+          "tenant": "Coppervale Cabinetry",
+          "sf": 24000,
+          "annualRent": [
+            265428,
+            307908,
+            344280,
+            356340,
+            368760,
+            352404
+          ],
+          "events": [
+            {
+              "month": 10,
+              "date": "2028-01-01",
+              "phase": "Rollover downtime (probability weighted)",
+              "ratePsf": 13.74,
+              "leasingCost": 186703
+            },
+            {
+              "month": 16,
+              "date": "2028-07-01",
+              "phase": "Rollover lease at market",
+              "ratePsf": 13.74,
+              "leasingCost": 0
+            },
+            {
+              "month": 70,
+              "date": "2033-01-01",
+              "phase": "Rollover downtime (probability weighted)",
+              "ratePsf": 16.32,
+              "leasingCost": 198778
+            }
+          ]
+        },
+        {
+          "suite": "400",
+          "tenant": "Brightmesa Solar Supply",
+          "sf": 31000,
+          "annualRent": [
+            413850,
+            428420,
+            443300,
+            391298,
+            476470,
+            493210
+          ],
+          "events": [
+            {
+              "month": 37,
+              "date": "2030-04-01",
+              "phase": "Rollover downtime (probability weighted)",
+              "ratePsf": 14.85,
+              "leasingCost": 247868
+            },
+            {
+              "month": 43,
+              "date": "2030-10-01",
+              "phase": "Rollover lease at market",
+              "ratePsf": 14.85,
+              "leasingCost": 0
+            }
+          ]
+        },
+        {
+          "suite": "500",
+          "tenant": "Corridane Medical Distribution",
+          "sf": 22500,
+          "annualRent": [
+            276300,
+            251213,
+            322763,
+            334013,
+            345713,
+            357863
+          ],
+          "events": [
+            {
+              "month": 19,
+              "date": "2028-10-01",
+              "phase": "Rollover downtime (probability weighted)",
+              "ratePsf": 14.1,
+              "leasingCost": 176614
+            },
+            {
+              "month": 25,
+              "date": "2029-04-01",
+              "phase": "Rollover lease at market",
+              "ratePsf": 14.1,
+              "leasingCost": 0
+            }
+          ]
+        },
+        {
+          "suite": "600",
+          "tenant": "Ironleaf Fabrication Works",
+          "sf": 15000,
+          "annualRent": [
+            206850,
+            214100,
+            221625,
+            229350,
+            237475,
+            232273
+          ],
+          "events": [
+            {
+              "month": 71,
+              "date": "2033-02-01",
+              "phase": "Rollover downtime (probability weighted)",
+              "ratePsf": 16.37,
+              "leasingCost": 124382
+            }
+          ]
+        },
+        {
+          "suite": "700",
+          "tenant": "Vacant",
+          "sf": 13000,
+          "annualRent": [
+            88530,
+            180180,
+            186485,
+            192985,
+            199745,
+            206765
+          ],
+          "events": [
+            {
+              "month": 7,
+              "date": "2027-10-01",
+              "phase": "Lease-up (new lease)",
+              "ratePsf": 13.62,
+              "leasingCost": 269365
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "goingInCapRate": 0.064496,
+        "unleveredIrr": 0.108921,
+        "leveredIrrBeforePromote": 0.138437,
+        "equityMultipleBeforePromote": 1.8288,
+        "averageCashOnCash": 0.0505,
+        "minDscr": 1.74,
+        "yearOneDebtYield": 0.1075
+      },
+      "feeSummary": {
+        "acquisitionFee": 337000,
+        "assetManagementFees": 765000,
+        "dispositionFee": 341355,
+        "totalFeesExcludingPromote": 1443355
+      }
+    },
+    "waterfall": {
+      "tiers": [
+        {
+          "tier": 1,
+          "label": "Return of capital plus 8% preferred return",
+          "hurdleIrr": 0.08,
+          "investorShare": 1,
+          "gpPromoteShare": 0
+        },
+        {
+          "tier": 2,
+          "label": "80/20 split until investors reach a 15% IRR",
+          "hurdleIrr": 0.15,
+          "investorShare": 0.8,
+          "gpPromoteShare": 0.2
+        },
+        {
+          "tier": 3,
+          "label": "70/30 split thereafter",
+          "hurdleIrr": null,
+          "investorShare": 0.7,
+          "gpPromoteShare": 0.3
+        }
+      ],
+      "gpShareOfInvestorCapital": 0.04999999068627442,
+      "periods": [
+        {
+          "t": 0,
+          "label": "Close",
+          "contribution": 16105263,
+          "lpContribution": 15300000,
+          "gpContribution": 805263,
+          "distributable": 0,
+          "tiers": [
+            {
+              "tier": 1,
+              "label": "Return of capital plus 8% preferred return",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 2,
+              "label": "80/20 split until investors reach a 15% IRR",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 3,
+              "label": "70/30 split thereafter",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            }
+          ],
+          "lp": 0,
+          "gpCoInvest": 0,
+          "gpPromote": 0,
+          "gpTotal": 0,
+          "allocatedTotal": 0,
+          "hurdleBalancesStart": [
+            16105263,
+            16105263,
+            0
+          ],
+          "hurdleBalancesEnd": [
+            16105263,
+            16105263,
+            0
+          ]
+        },
+        {
+          "t": 1,
+          "label": "Year 1",
+          "contribution": 0,
+          "lpContribution": 0,
+          "gpContribution": 0,
+          "distributable": 837637,
+          "tiers": [
+            {
+              "tier": 1,
+              "label": "Return of capital plus 8% preferred return",
+              "cash": 837637,
+              "toInvestors": 837637,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 2,
+              "label": "80/20 split until investors reach a 15% IRR",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 3,
+              "label": "70/30 split thereafter",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            }
+          ],
+          "lp": 795755.16,
+          "gpCoInvest": 41881.84,
+          "gpPromote": 0,
+          "gpTotal": 41881.84,
+          "allocatedTotal": 837637,
+          "hurdleBalancesStart": [
+            17393684.04,
+            18521052.45,
+            0
+          ],
+          "hurdleBalancesEnd": [
+            16556047.04,
+            17683415.45,
+            0
+          ]
+        },
+        {
+          "t": 2,
+          "label": "Year 2",
+          "contribution": 0,
+          "lpContribution": 0,
+          "gpContribution": 0,
+          "distributable": 871078,
+          "tiers": [
+            {
+              "tier": 1,
+              "label": "Return of capital plus 8% preferred return",
+              "cash": 871078,
+              "toInvestors": 871078,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 2,
+              "label": "80/20 split until investors reach a 15% IRR",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 3,
+              "label": "70/30 split thereafter",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            }
+          ],
+          "lp": 827524.11,
+          "gpCoInvest": 43553.89,
+          "gpPromote": 0,
+          "gpTotal": 43553.89,
+          "allocatedTotal": 871078,
+          "hurdleBalancesStart": [
+            17880530.8,
+            20335927.77,
+            0
+          ],
+          "hurdleBalancesEnd": [
+            17009452.8,
+            19464849.77,
+            0
+          ]
+        },
+        {
+          "t": 3,
+          "label": "Year 3",
+          "contribution": 0,
+          "lpContribution": 0,
+          "gpContribution": 0,
+          "distributable": 876980,
+          "tiers": [
+            {
+              "tier": 1,
+              "label": "Return of capital plus 8% preferred return",
+              "cash": 876980,
+              "toInvestors": 876980,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 2,
+              "label": "80/20 split until investors reach a 15% IRR",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 3,
+              "label": "70/30 split thereafter",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            }
+          ],
+          "lp": 833131.01,
+          "gpCoInvest": 43848.99,
+          "gpPromote": 0,
+          "gpTotal": 43848.99,
+          "allocatedTotal": 876980,
+          "hurdleBalancesStart": [
+            18370209.03,
+            22384577.23,
+            0
+          ],
+          "hurdleBalancesEnd": [
+            17493229.03,
+            21507597.23,
+            0
+          ]
+        },
+        {
+          "t": 4,
+          "label": "Year 4",
+          "contribution": 0,
+          "lpContribution": 0,
+          "gpContribution": 0,
+          "distributable": 727560,
+          "tiers": [
+            {
+              "tier": 1,
+              "label": "Return of capital plus 8% preferred return",
+              "cash": 727560,
+              "toInvestors": 727560,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 2,
+              "label": "80/20 split until investors reach a 15% IRR",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 3,
+              "label": "70/30 split thereafter",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            }
+          ],
+          "lp": 691182.01,
+          "gpCoInvest": 36377.99,
+          "gpPromote": 0,
+          "gpTotal": 36377.99,
+          "allocatedTotal": 727560,
+          "hurdleBalancesStart": [
+            18892687.35,
+            24733736.82,
+            0
+          ],
+          "hurdleBalancesEnd": [
+            18165127.35,
+            24006176.82,
+            0
+          ]
+        },
+        {
+          "t": 5,
+          "label": "Year 5",
+          "contribution": 0,
+          "lpContribution": 0,
+          "gpContribution": 0,
+          "distributable": 26140207,
+          "tiers": [
+            {
+              "tier": 1,
+              "label": "Return of capital plus 8% preferred return",
+              "cash": 19618337.54,
+              "toInvestors": 19618337.54,
+              "toGpPromote": 0
+            },
+            {
+              "tier": 2,
+              "label": "80/20 split until investors reach a 15% IRR",
+              "cash": 6521869.46,
+              "toInvestors": 5217495.57,
+              "toGpPromote": 1304373.89
+            },
+            {
+              "tier": 3,
+              "label": "70/30 split thereafter",
+              "cash": 0,
+              "toInvestors": 0,
+              "toGpPromote": 0
+            }
+          ],
+          "lp": 23594041.69,
+          "gpCoInvest": 1241791.42,
+          "gpPromote": 1304373.89,
+          "gpTotal": 2546165.31,
+          "allocatedTotal": 26140207,
+          "hurdleBalancesStart": [
+            19618337.54,
+            27607103.34,
+            0
+          ],
+          "hurdleBalancesEnd": [
+            -5217495.57,
+            2771270.23,
+            0
+          ]
+        }
+      ],
+      "lp": {
+        "cashFlows": [
+          -15300000,
+          795755.16,
+          827524.11,
+          833131.01,
+          691182.01,
+          23594041.69
+        ],
+        "contributed": 15300000,
+        "distributed": 26741633.98,
+        "profit": 11441633.98,
+        "irr": 0.1277275676157028,
+        "multiple": 1.747819214379085,
+        "npvAtIrr": 0.000014899298548698425
+      },
+      "gp": {
+        "coInvestContributed": 805263,
+        "coInvestDistributions": 1407454.13,
+        "promote": 1304373.89,
+        "totalDistributions": 2711828.02,
+        "irr": 0.2898938632993401,
+        "multiple": 3.3676302276399133,
+        "promoteShareOfProfit": 0.0977
+      },
+      "investors": {
+        "irr": 0.1277275674707703,
+        "cashFlows": [
+          -16105263,
+          837637,
+          871078,
+          876980,
+          727560,
+          24835833.11
+        ]
+      },
+      "totals": {
+        "distributable": 29453462,
+        "profit": 13348199,
+        "highestTierReached": 2
+      },
+      "diagnostics": {
+        "firstPromotePeriod": 5,
+        "hurdle1BalanceAtFirstPromote": 0
+      }
+    },
+    "lpIrrSensitivity": {
+      "exitCaps": [
+        0.0575,
+        0.06,
+        0.0625,
+        0.065,
+        0.0675
+      ],
+      "rentGrowths": [
+        0.025,
+        0.03,
+        0.035,
+        0.04,
+        0.045
+      ],
+      "base": {
+        "exitCap": 0.0625,
+        "rentGrowth": 0.035
+      },
+      "rows": [
+        {
+          "rentGrowth": 0.025,
+          "cells": [
+            {
+              "exitCap": 0.0575,
+              "lpIrr": 0.1442,
+              "lpMultiple": 1.87,
+              "gpPromote": 1811588
+            },
+            {
+              "exitCap": 0.06,
+              "lpIrr": 0.1315,
+              "lpMultiple": 1.78,
+              "gpPromote": 1418828
+            },
+            {
+              "exitCap": 0.0625,
+              "lpIrr": 0.1193,
+              "lpMultiple": 1.69,
+              "gpPromote": 1057349
+            },
+            {
+              "exitCap": 0.065,
+              "lpIrr": 0.1075,
+              "lpMultiple": 1.6,
+              "gpPromote": 723630
+            },
+            {
+              "exitCap": 0.0675,
+              "lpIrr": 0.0961,
+              "lpMultiple": 1.53,
+              "gpPromote": 414740
+            }
+          ]
+        },
+        {
+          "rentGrowth": 0.03,
+          "cells": [
+            {
+              "exitCap": 0.0575,
+              "lpIrr": 0.1483,
+              "lpMultiple": 1.91,
+              "gpPromote": 1944600
+            },
+            {
+              "exitCap": 0.06,
+              "lpIrr": 0.1357,
+              "lpMultiple": 1.81,
+              "gpPromote": 1546758
+            },
+            {
+              "exitCap": 0.0625,
+              "lpIrr": 0.1235,
+              "lpMultiple": 1.72,
+              "gpPromote": 1180782
+            },
+            {
+              "exitCap": 0.065,
+              "lpIrr": 0.1118,
+              "lpMultiple": 1.63,
+              "gpPromote": 842762
+            },
+            {
+              "exitCap": 0.0675,
+              "lpIrr": 0.1004,
+              "lpMultiple": 1.56,
+              "gpPromote": 529962
+            }
+          ]
+        },
+        {
+          "rentGrowth": 0.035,
+          "cells": [
+            {
+              "exitCap": 0.0575,
+              "lpIrr": 0.1522,
+              "lpMultiple": 1.94,
+              "gpPromote": 2118355
+            },
+            {
+              "exitCap": 0.06,
+              "lpIrr": 0.1399,
+              "lpMultiple": 1.84,
+              "gpPromote": 1675042
+            },
+            {
+              "exitCap": 0.0625,
+              "lpIrr": 0.1277,
+              "lpMultiple": 1.75,
+              "gpPromote": 1304374
+            },
+            {
+              "exitCap": 0.065,
+              "lpIrr": 0.116,
+              "lpMultiple": 1.66,
+              "gpPromote": 962053
+            },
+            {
+              "exitCap": 0.0675,
+              "lpIrr": 0.1047,
+              "lpMultiple": 1.58,
+              "gpPromote": 645148
+            }
+          ]
+        },
+        {
+          "rentGrowth": 0.04,
+          "cells": [
+            {
+              "exitCap": 0.0575,
+              "lpIrr": 0.1558,
+              "lpMultiple": 1.97,
+              "gpPromote": 2321111
+            },
+            {
+              "exitCap": 0.06,
+              "lpIrr": 0.144,
+              "lpMultiple": 1.87,
+              "gpPromote": 1804845
+            },
+            {
+              "exitCap": 0.0625,
+              "lpIrr": 0.1319,
+              "lpMultiple": 1.78,
+              "gpPromote": 1429290
+            },
+            {
+              "exitCap": 0.065,
+              "lpIrr": 0.1202,
+              "lpMultiple": 1.69,
+              "gpPromote": 1082668
+            },
+            {
+              "exitCap": 0.0675,
+              "lpIrr": 0.1089,
+              "lpMultiple": 1.61,
+              "gpPromote": 761853
+            }
+          ]
+        },
+        {
+          "rentGrowth": 0.045,
+          "cells": [
+            {
+              "exitCap": 0.0575,
+              "lpIrr": 0.1595,
+              "lpMultiple": 2,
+              "gpPromote": 2530501
+            },
+            {
+              "exitCap": 0.06,
+              "lpIrr": 0.1482,
+              "lpMultiple": 1.9,
+              "gpPromote": 1938672
+            },
+            {
+              "exitCap": 0.0625,
+              "lpIrr": 0.1362,
+              "lpMultiple": 1.81,
+              "gpPromote": 1558425
+            },
+            {
+              "exitCap": 0.065,
+              "lpIrr": 0.1245,
+              "lpMultiple": 1.72,
+              "gpPromote": 1207307
+            },
+            {
+              "exitCap": 0.0675,
+              "lpIrr": 0.1132,
+              "lpMultiple": 1.64,
+              "gpPromote": 882190
+            }
+          ]
+        }
+      ]
+    },
+    "sponsorTrackRecord": [
+      {
+        "name": "Saltbush Logistics Center",
+        "market": "Tempe, AZ",
+        "propertyType": "Industrial",
+        "sf": 142000,
+        "acquiredYear": 2015,
+        "soldYear": 2019,
+        "equityInvested": 9200000,
+        "distributions": [
+          520000,
+          560000,
+          610000,
+          14180000
+        ],
+        "note": "Leased to 100% and sold to a core buyer.",
+        "status": "Realized",
+        "holdYears": 4,
+        "totalDistributions": 15870000,
+        "realizedIrr": 0.1561,
+        "equityMultiple": 1.73,
+        "returnBasis": "Net to LPs after fees and promote, annual cash flows"
+      },
+      {
+        "name": "Cholla Park Flex",
+        "market": "Chandler, AZ",
+        "propertyType": "Flex",
+        "sf": 96000,
+        "acquiredYear": 2016,
+        "soldYear": 2021,
+        "equityInvested": 7400000,
+        "distributions": [
+          380000,
+          410000,
+          450000,
+          470000,
+          11950000
+        ],
+        "note": "Small-bay repositioning; rents marked to market on rollover.",
+        "status": "Realized",
+        "holdYears": 5,
+        "totalDistributions": 13660000,
+        "realizedIrr": 0.1413,
+        "equityMultiple": 1.85,
+        "returnBasis": "Net to LPs after fees and promote, annual cash flows"
+      },
+      {
+        "name": "Rimrock Trade Center",
+        "market": "Phoenix, AZ",
+        "propertyType": "Industrial",
+        "sf": 214000,
+        "acquiredYear": 2017,
+        "soldYear": 2022,
+        "equityInvested": 12600000,
+        "distributions": [
+          690000,
+          720000,
+          760000,
+          810000,
+          22400000
+        ],
+        "note": "Sold during peak industrial pricing.",
+        "status": "Realized",
+        "holdYears": 5,
+        "totalDistributions": 25380000,
+        "realizedIrr": 0.1626,
+        "equityMultiple": 2.01,
+        "returnBasis": "Net to LPs after fees and promote, annual cash flows"
+      },
+      {
+        "name": "Sagebrush Crossdock",
+        "market": "North Las Vegas, NV",
+        "propertyType": "Industrial",
+        "sf": 176000,
+        "acquiredYear": 2018,
+        "soldYear": 2022,
+        "equityInvested": 10100000,
+        "distributions": [
+          600000,
+          640000,
+          700000,
+          16900000
+        ],
+        "note": "Cross-dock conversion for a regional carrier.",
+        "status": "Realized",
+        "holdYears": 4,
+        "totalDistributions": 18840000,
+        "realizedIrr": 0.1803,
+        "equityMultiple": 1.87,
+        "returnBasis": "Net to LPs after fees and promote, annual cash flows"
+      },
+      {
+        "name": "Coyote Wash Business Park",
+        "market": "Tucson, AZ",
+        "propertyType": "Flex",
+        "sf": 88000,
+        "acquiredYear": 2019,
+        "soldYear": 2024,
+        "equityInvested": 6800000,
+        "distributions": [
+          310000,
+          150000,
+          280000,
+          330000,
+          6900000
+        ],
+        "note": "Underperformed: two tenant defaults in 2020 and 2021 and slower lease-up.",
+        "status": "Realized",
+        "holdYears": 5,
+        "totalDistributions": 7970000,
+        "realizedIrr": 0.0346,
+        "equityMultiple": 1.17,
+        "returnBasis": "Net to LPs after fees and promote, annual cash flows"
+      },
+      {
+        "name": "Desert Willow Distribution",
+        "market": "Albuquerque, NM",
+        "propertyType": "Industrial",
+        "sf": 124000,
+        "acquiredYear": 2020,
+        "soldYear": 2025,
+        "equityInvested": 8900000,
+        "distributions": [
+          470000,
+          520000,
+          560000,
+          600000,
+          12700000
+        ],
+        "note": "Renewed anchor tenant for 7 years prior to sale.",
+        "status": "Realized",
+        "holdYears": 5,
+        "totalDistributions": 14850000,
+        "realizedIrr": 0.1178,
+        "equityMultiple": 1.67,
+        "returnBasis": "Net to LPs after fees and promote, annual cash flows"
+      }
+    ],
+    "trackRecordSummary": {
+      "deals": 6,
+      "totalEquity": 55000000,
+      "totalDistributions": 96570000,
+      "pooledIrr": 0.1437,
+      "pooledMultiple": 1.76,
+      "years": "2015 to 2025",
+      "disclaimer": "Past performance is not indicative of future results. Fictional track record for demo purposes."
+    },
+    "riskFactors": [
+      {
+        "title": "Lease rollover concentration",
+        "text": "Leases representing 90.6% of in-place base rent expire during the projected hold. Renewal rates, downtime, market rents, and leasing costs may be worse than assumed."
+      },
+      {
+        "title": "Industrial supply and vacancy",
+        "text": "The Southeast Valley absorbed a large wave of speculative deliveries. New construction or slower absorption could pressure rents and occupancy."
+      },
+      {
+        "title": "Tenant credit",
+        "text": "All tenants are private companies without public credit ratings. A default could reduce cash flow and require unplanned leasing costs."
+      },
+      {
+        "title": "Leverage and interest rates",
+        "text": "The senior loan is 60% of the purchase price at a 5.85% fixed rate, with amortization beginning in month 25. Leverage magnifies losses, and the loan rate is close to the going-in cap rate."
+      },
+      {
+        "title": "Exit valuation",
+        "text": "Returns depend heavily on the exit cap rate. In the base case a 50 bps higher exit cap reduces the projected LP IRR from 12.8% to 10.5%. Projections are estimates and are not guaranteed."
+      },
+      {
+        "title": "Illiquidity",
+        "text": "There is no public market for the interests, transfers require GP consent, and the hold period may be extended beyond five years."
+      },
+      {
+        "title": "Affiliated acquisition",
+        "text": "The property is being acquired from an affiliated Blackwater fund at a price supported by a valuation prepared by a Blackwater affiliate. The price may differ from what an unaffiliated buyer would pay."
+      },
+      {
+        "title": "Reliance on the sponsor",
+        "text": "Investors rely on the GP and key persons for all decisions. Limited partners have no right to participate in management."
+      },
+      {
+        "title": "Operating costs",
+        "text": "Property taxes, insurance, and utility costs may rise faster than projected. Costs attributable to vacant space are not recoverable from tenants."
+      },
+      {
+        "title": "Environmental and physical conditions",
+        "text": "Industrial tenants may handle regulated materials. A Phase I assessment has been obtained, but unknown conditions, extreme heat, and roof or HVAC failures could create unplanned costs."
+      }
+    ],
+    "conflictsOfInterest": [
+      {
+        "title": "Affiliated seller",
+        "text": "The seller, Blackwater Southwest Industrial Fund II, LP, is managed by the sponsor. The transfer is conditioned on advisory committee approval and an independent appraisal at or above the purchase price."
+      },
+      {
+        "title": "Affiliated valuation and brokerage",
+        "text": "The Blackwater Partners capital markets team prepared the opinion of value. No brokerage commission will be charged on the affiliated transfer."
+      },
+      {
+        "title": "Fees to sponsor affiliates",
+        "text": "The sponsor and its affiliates receive acquisition, asset management, and disposition fees, plus property management fees recovered from tenants, regardless of investment performance."
+      },
+      {
+        "title": "Allocation of opportunities",
+        "text": "Blackwater manages other vehicles that invest in Southwest industrial property. Opportunities are allocated under a written policy that may not favor this fund."
+      },
+      {
+        "title": "Time and attention",
+        "text": "The sponsor principals devote time to other funds and properties and are not required to devote full time to this partnership."
+      },
+      {
+        "title": "Promote incentives",
+        "text": "The GP promote may create an incentive to pursue riskier strategies or to time a sale for the GP benefit. The 5% GP co-investment partially aligns interests."
+      }
+    ],
+    "taxConsiderations": {
+      "note": "General information about topics investors commonly review with their advisors. This is not tax advice. Each investor should consult its own tax advisor.",
+      "topics": [
+        {
+          "title": "Partnership taxation and Schedule K-1",
+          "text": "The fund is expected to be treated as a partnership; income, gain, loss, and deductions flow through to investors on Schedule K-1."
+        },
+        {
+          "title": "Depreciation and cost segregation",
+          "text": "Building and land improvement depreciation may offset operating income. Availability of accelerated or bonus depreciation depends on law in effect."
+        },
+        {
+          "title": "Passive activity and at-risk rules",
+          "text": "Losses allocated to individual investors may be limited by passive activity, at-risk, and basis rules."
+        },
+        {
+          "title": "Tax-exempt investors",
+          "text": "Because the property is financed with debt, tax-exempt investors may realize unrelated business taxable income."
+        },
+        {
+          "title": "State and local filings",
+          "text": "Investors may be required to file nonresident state income tax returns where the property is located, or participate in composite returns."
+        },
+        {
+          "title": "Sale of the property",
+          "text": "Gain on sale may include long-term capital gain and depreciation recapture taxed at different rates. Investors generally cannot use a like-kind exchange for their partnership interests."
+        }
+      ]
+    },
+    "subscriptionSteps": [
+      {
+        "step": 1,
+        "title": "Review offering documents",
+        "text": "Read the PPM, limited partnership agreement, and subscription agreement; send questions to investor relations."
+      },
+      {
+        "step": 2,
+        "title": "Confirm accredited status",
+        "text": "Provide accredited investor verification, such as a letter from a CPA, attorney, or registered adviser."
+      },
+      {
+        "step": 3,
+        "title": "Complete investor questionnaire",
+        "text": "Submit the investor questionnaire, Form W-9 or W-8, and identity verification for KYC and AML review."
+      },
+      {
+        "step": 4,
+        "title": "Sign subscription documents",
+        "text": "Execute the subscription agreement and the limited partnership agreement signature page electronically."
+      },
+      {
+        "step": 5,
+        "title": "GP review and acceptance",
+        "text": "The GP reviews each subscription and may accept or reject it in whole or in part; countersigned documents are returned."
+      },
+      {
+        "step": 6,
+        "title": "Fund the commitment",
+        "text": "Wire the full commitment to the escrow agent, Sunfield Title and Escrow, by Mar 25, 2027."
+      },
+      {
+        "step": 7,
+        "title": "Closing confirmation",
+        "text": "Receive the closing notice, opening capital account statement, and investor portal access."
+      }
+    ],
+    "selfTest": [
+      {
+        "check": "Sources equal uses to the dollar",
+        "pass": true,
+        "detail": "$36,325,263 vs $36,325,263"
+      },
+      {
+        "check": "Every sources and uses line is a whole dollar amount",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "GP co-invest is 5% of total equity (within $1)",
+        "pass": true,
+        "detail": "$805,263 of $16,105,263"
+      },
+      {
+        "check": "Working capital reserve is at least the minimum",
+        "pass": true,
+        "detail": "$304,063"
+      },
+      {
+        "check": "Loan equals LTV x purchase price, rounded to $10,000",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Every month: interest + principal = payment (to the cent)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Loan payoff matches the closed-form amortization balance",
+        "pass": true,
+        "detail": "$19,407,035 closed form"
+      },
+      {
+        "check": "Each year: revenue = base rent - credit loss + recoveries; NOI = revenue - opex",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Each year: cash flow = NOI - debt service - capex + reserve draw - asset management fee",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Exit: gross - sale costs - disposition fee - payoff = net sale proceeds",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Exit price = forward NOI / exit cap (nearest $1,000)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Waterfall: LP + GP co-invest + GP promote = distributable in every period (to the cent)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Waterfall contributions equal total equity from sources and uses",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "LP IRR check: NPV of LP cash flows at the solved IRR is about 0 (under $1)",
+        "pass": true,
+        "detail": "NPV 0.000015"
+      },
+      {
+        "check": "LP equity multiple = LP distributions / LP contributions",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Promote is paid only after the 8% hurdle is cleared",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "No 70/30 promote unless investors exceed a 15% IRR",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Investor class IRR equals LP IRR (pari passu)",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Sensitivity: LP IRR falls as exit cap rises and rises with rent growth",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Sensitivity base cell equals the base-case LP IRR",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Track record IRRs recompute to NPV of about 0",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Disclosure counts: 6 deals, 10 risks, 6 conflicts, 6 tax topics, 7 subscription steps",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "Tax section carries a not-tax-advice note",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "check": "No em dashes, en dashes, or emojis in any PPM text string",
+        "pass": true,
+        "detail": ""
+      }
+    ]
+  },
+  "headline": {
+    "waltByRentYears": 3.12,
+    "waltBySfYears": 3.06,
+    "t12Noi": 2023369,
+    "selectedComps": [
+      {
+        "id": 2,
+        "name": "Ocotillo Bend Business Park",
+        "pricePerSf": 187.5,
+        "capRate": 0.0595,
+        "underContract": false
+      },
+      {
+        "id": 1,
+        "name": "Mesquite Hollow Commerce Center",
+        "pricePerSf": 190.69,
+        "capRate": 0.059,
+        "underContract": true
+      },
+      {
+        "id": 12,
+        "name": "Quail Run Logistics",
+        "pricePerSf": 175,
+        "capRate": 0.0605,
+        "underContract": false
+      },
+      {
+        "id": 6,
+        "name": "Pine Needle Warehouse",
+        "pricePerSf": 172.22,
+        "capRate": 0.0585,
+        "underContract": false
+      },
+      {
+        "id": 7,
+        "name": "Canyon Freight Center",
+        "pricePerSf": 157.59,
+        "capRate": 0.0615,
+        "underContract": false
+      },
+      {
+        "id": 16,
+        "name": "Saltgrass Rio Industrial",
+        "pricePerSf": 193.79,
+        "capRate": 0.057,
+        "underContract": false
+      }
+    ],
+    "valueRange": {
+      "low": 32300000,
+      "high": 35200000
+    },
+    "pointValue": 33700000,
+    "impliedCapRate": 0.060041,
+    "impliedPricePerSf": 181.18,
+    "totalSources": 36325263,
+    "totalUses": 36325263,
+    "lpEquity": 15300000,
+    "gpCoInvest": 805263,
+    "loanAmount": 20220000,
+    "exitGrossPrice": 45514000,
+    "lpNetIrr": 0.1277,
+    "lpEquityMultiple": 1.75,
+    "gpPromote": 1304374,
+    "unleveredIrr": 0.108921
+  },
+  "selfTestSummary": {
+    "bov": {
+      "passed": 28,
+      "total": 28
+    },
+    "ppm": {
+      "passed": 24,
+      "total": 24
+    }
+  }
+}

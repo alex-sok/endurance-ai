@@ -1,0 +1,283 @@
+:root {
+  --navy:#0B1F3A; --ink:#2B2F36; --muted:#6B7280; --line:#D5D9DF;
+  --paper:#F4F6F8; --copper:#B07A3C; --serif:Georgia,"Times New Roman",serif;
+  color:var(--ink); font:16px/1.4 Arial,Helvetica,sans-serif;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,ol,dl,dd {margin:0}
+button,select {color:var(--navy); background:white; font:inherit; cursor:pointer; border:1px solid var(--line); border-radius:6px; padding:8px 14px}
+button:disabled {color:var(--muted); opacity:.65; cursor:default}
+button:hover:not(:disabled),select:hover {border-color:var(--navy); background:var(--paper)}
+:focus-visible {outline:2px solid var(--copper);outline-offset:2px}
+body {height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr); background:var(--paper)}
+#toolbar,.controls,#pager,.page-jump {display:flex; justify-content:space-between; align-items:center; gap:10px}
+#toolbar,#pager {padding:12px 24px; background:white; font-size:14px}
+#toolbar {border-bottom:1px solid var(--line)}
+.identity {display:flex; align-items:center; gap:16px}
+.identity strong {color:var(--navy); font-size:17px; letter-spacing:-.03em}
+.identity span {color:var(--muted); font-size:13px}
+#download {background:var(--navy); color:white; border-color:var(--navy); font-weight:600}
+#download:hover {background:var(--ink)}
+#reader {display:grid; grid-template-columns:235px minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; min-height:0}
+#sections {position:relative; grid-row:1/3; overflow:auto; padding:14px 10px; background:white; border-right:1px solid var(--line)}
+#sections button {display:flex; align-items:center; gap:12px; text-align:left; width:100%; border:none; font-size:14px; padding:10px 12px}
+#sections span {font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted)}
+#sections [aria-current] {background:var(--navy); color:white}
+#sections [aria-current] span {color:white}
+#sections button:not([aria-current]):hover {background:var(--paper); color:var(--navy)}
+#sections button:not([aria-current]):hover span {color:var(--navy)}
+#stage {display:flex; min-width:0; min-height:0; overflow:auto; padding:20px; outline-offset:-3px; background:#e6e9ee; overscroll-behavior:contain}
+#bounds {margin:auto; flex:none; position:relative; box-shadow:0 4px 18px #0b1f3a20; overflow:hidden}
+#book {transform-origin:top left; width:11in; position:absolute; top:0; left:0}
+#pager {border-top:1px solid var(--line); gap:6px}
+#pager button {min-width:88px}
+.page-jump {min-width:0}
+#counter {font-variant-numeric:tabular-nums; white-space:nowrap; min-width:47px}
+#jump {appearance:none; min-width:0; padding-right:32px; background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%230b1f3a' stroke-width='1.5'/%3E%3C/svg%3E") right 9px center no-repeat}
+#progress {display:grid; padding:24px; overflow:auto}
+.progress-card {width:min(100%,840px); margin:auto; display:grid; grid-template-columns:38% 1fr; background:white; border:1px solid var(--line)}
+.progress-photo {background:center/cover url(/assets/bov-cover.webp)}
+.progress-copy {padding:clamp(20px,4vw,46px)}
+.progress-copy h1 {font:normal 34px/1.05 var(--serif); color:var(--navy); letter-spacing:-.03em; margin:14px 0 10px}
+#source {font-size:15px; color:var(--muted)}
+progress {display:block; width:100%; height:6px; margin:20px 0; accent-color:var(--copper)}
+#progress ol {padding-left:20px; font-size:15px; line-height:2; min-height:10em}
+#progress li::marker {color:var(--copper)}
+#progress li:last-child {font-weight:bold}
+@media screen and (max-width:980px) {
+  #reader {grid-template-columns:minmax(0,1fr)}
+  #sections {display:none}
+  .identity {display:grid; gap:2px}
+}
+@media screen and (max-width:650px) {
+  #toolbar,#pager {padding:10px; font-size:13px}
+  #pager button {min-width:0}
+  #pager button,.controls button {padding:8px}
+  .controls {gap:5px}
+  .identity strong {font-size:14px}
+  .identity span {font-size:12px}
+  #stage {padding:7px}
+  #progress {padding:12px}
+  .progress-card {grid-template-columns:1fr}
+  .progress-photo {height:105px}
+  #jump {width:100%}
+  .page-jump {gap:6px}
+}
+@media screen and (max-width:520px) {
+  #toolbar {flex-direction:column; align-items:stretch; gap:7px}
+  .identity {display:flex; justify-content:space-between; gap:6px}
+  .controls button {flex:1; white-space:nowrap}
+  .identity span {max-width:50%; text-align:right}
+  #progress li {line-height:1.4; margin:8px 0}
+}
+
+/* Letter pages always have a 10 by 7.5 inch live area. Scale the container
+   only in the viewer so that the print layout has identical line breaks. */
+.sheet {
+  background:white; width:11in; height:8.5in; padding:.5in; position:relative;
+  font-size:10pt; line-height:1.45; font-variant-numeric:tabular-nums;
+  display:grid; grid-template-rows:34px 98px minmax(0,1fr) 34px; color:var(--ink);
+}
+.sheet img {width:100%; height:100%; object-fit:cover; display:block; min-height:0}
+.sheet svg {display:block; width:100%; height:auto}
+.eyebrow {font:bold 10.5px/1.3 Arial,Helvetica,sans-serif; text-transform:uppercase; letter-spacing:.145em; color:var(--copper)}
+.running,.heading,.sheet footer,.cover-top,.cover-bottom {display:flex; align-items:center; justify-content:space-between}
+.running {color:var(--navy); border-bottom:1px solid var(--copper); align-items:flex-start}
+.running span {font:normal 20px/1 var(--serif); letter-spacing:-.035em}
+.running .eyebrow {color:var(--muted); font-size:10px; padding-top:5px}
+.heading {padding:4px 0}
+.heading > span {color:var(--copper); font:normal 54px/1 var(--serif); letter-spacing:-.04em}
+.sheet h2,.sheet h3 {font:normal 38px/1.08 var(--serif); color:var(--navy); letter-spacing:-.035em; margin-top:5px}
+.sheet h3 {font-size:23px; letter-spacing:-.025em; margin:0 0 10px}
+.content {min-height:0; padding-bottom:17px}
+.sheet p+p {margin-top:10px}
+.sheet .small,.sheet small {display:block; font-size:11.5px; line-height:1.4; color:var(--muted)}
+.sheet .intro {font-size:14px; color:var(--ink)}
+.sheet footer {border-top:1px solid var(--line); color:var(--muted); font-size:10.5px; padding-top:8px; white-space:nowrap}
+.sheet footer span:last-child {color:var(--navy)}
+.sheet footer b {display:inline-block; border-left:1px solid var(--line); padding-left:13px; margin-left:13px; font-size:12px}
+.sheet .columns {display:grid; grid-template-columns:1fr 1fr; gap:32px}
+.sheet table {width:100%; border-collapse:collapse; font:9pt/1.28 Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; color:var(--ink)}
+.sheet td,.sheet th {text-align:right; padding:7px 8px; border-bottom:1px solid var(--line)}
+.sheet th {background:var(--navy); color:white; font-size:11.5px; font-weight:600; white-space:nowrap}
+.sheet .left {text-align:left}
+.sheet table strong {font-weight:600; color:var(--navy)}
+.sheet .totals tr:last-child td {font-weight:700; background:var(--paper); border-top:1.5px solid var(--navy); color:var(--navy)}
+.sheet .compact :is(td,th) {padding:3.15px 7px; font-size:11.5px}
+.facts {font-size:12.5px; margin-top:14px}
+.facts>div {display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); padding:6px 0}
+.facts dt {color:var(--muted)}
+.facts dd {text-align:right; color:var(--navy); font-weight:600}
+.note-panel {background:var(--paper); padding:15px 18px; font-size:13px}
+.note-panel p {margin-top:6px}
+.metrics,.opinion {display:flex; justify-content:space-between; gap:12px; background:var(--paper); padding:16px 20px}
+.metrics>div {flex:auto; border-right:1px solid var(--line)}
+.metrics>div:last-child {border:0; flex:0 0 auto; padding-right:12px}
+.metrics .eyebrow {font-size:10px; color:var(--muted); letter-spacing:.1em}
+.metrics strong,.opinion strong {display:block; font:normal 26px/1.1 var(--serif); color:var(--navy); margin-top:5px; letter-spacing:-.03em}
+.sheet.cover {display:flex; flex-direction:column; justify-content:space-between; padding:.5in; isolation:isolate; color:white; background:var(--navy)}
+.cover img,.cover::before {position:absolute; inset:0; z-index:-2}
+.cover::before {content:""; background:linear-gradient(180deg,rgba(11,31,58,.64) 0%,rgba(11,31,58,.05) 25%,transparent 49%,rgba(11,31,58,.78) 75%,#0B1F3A 100%); z-index:-1}
+.cover-top {padding-bottom:18px; border-bottom:1px solid #ffffff88}
+.cover-top strong {font:normal 32px/1 var(--serif); letter-spacing:-.04em}
+.cover-top .eyebrow {color:white; font-weight:500; font-size:12px}
+.cover-copy .eyebrow {display:inline-block; color:white; background:var(--copper); padding:7px 12px; font-size:13px}
+.cover-copy h1 {font:normal 66px/1.1 var(--serif); letter-spacing:-.044em; margin:16px 0 6px}
+.address {font-size:18px; color:white}
+.cover-bottom {margin-top:30px; border-top:1px solid #ffffff88; padding-top:18px; font-size:13px; line-height:1.6}
+.cover-bottom div+div {text-align:right}
+.statement {padding:28px 32px; background:var(--navy); color:white; border-left:5px solid var(--copper)}
+.statement .eyebrow,.closing .eyebrow {color:white}
+.statement h3 {color:white; font-size:32px; margin:12px 0 5px}
+.notice-copy {margin-top:32px}
+.notice-copy p {font-size:14px; line-height:1.58}
+.notice-copy p+h3 {margin-top:23px}
+.p3 .content {display:grid; grid-template-columns:39% 1fr; gap:44px}
+.contents-art {position:relative; min-height:0}
+.contents-art img {object-position:45% center}
+.contents-art>div {position:absolute; bottom:0; left:0; right:0; padding:54px 24px 24px; background:linear-gradient(transparent,var(--navy))}
+.contents-art h3 {margin:5px 0; font-size:38px; color:white}
+.contents-art .eyebrow {color:white}
+.contents-links {display:grid; grid-auto-rows:1fr}
+.contents-links button {display:flex; justify-content:space-between; align-items:center; border:0; border-bottom:1px solid var(--line); border-radius:0; font-size:14px; padding:0 4px}
+.contents-links strong {color:var(--copper)}
+.opinion {background:var(--navy); padding:17px 20px; align-items:center}
+.opinion .eyebrow {color:white}
+.opinion strong {font-size:30px; color:white}
+.opinion>div:first-child strong {font-size:39px}
+.opinion>div:first-child {border-right:1px solid #ffffff50; padding-right:35px}
+.p4 .metrics {padding-block:12px}
+.p4 .metrics strong {font-size:24px}
+.executive-grid {display:grid; grid-template-columns:1.57fr 1fr; gap:28px; margin-top:20px}
+.executive-grid .small {margin-top:14px}
+.highlights {display:grid; grid-template-columns:1fr 1fr; column-gap:36px; row-gap:18px}
+.highlights>div {display:flex; gap:17px; padding-top:11px; border-top:1px solid var(--line); min-height:95px}
+.highlights span {font:normal 34px/1 var(--serif); color:var(--copper)}
+.highlights h3 {margin-bottom:5px}
+.highlights-art {height:187px; margin-top:22px}
+.highlights-art img {object-position:center 55%}
+.p6 .content {display:grid; grid-template-columns:1.14fr 1fr; gap:34px}
+.property-art {display:grid; grid-template-rows:57% 36% auto; gap:8px; min-height:0}
+.property-art img+img {object-position:center 61%}
+.p6 h3 {font-size:26px}
+.p7 table {margin-top:16px}
+.p7 .metrics {padding-block:12px}
+.p7 td {padding-block:6px}
+.rollover {display:grid; grid-template-columns:2.2fr 1fr; gap:30px; margin-top:16px}
+.rollover .small {margin-top:12px}
+.rollover svg {max-height:147px}
+.leases {margin:20px 0 22px}
+.sheet .leases :is(th,td) {padding:8px 5px; font-size:11.5px}
+.lease-read {align-items:center}
+.lease-read > div+div {font-size:12px; color:var(--muted)}
+.p9 .content {display:grid; grid-template-columns:44% 1fr; gap:34px}
+.funnel {display:flex; flex-direction:column; justify-content:space-between}
+.stage>div:first-child {display:flex; justify-content:space-between; font-size:12.5px; color:var(--navy)}
+.track {width:100%; height:7px; margin:4px 0; background:var(--paper)}
+.track i {display:block; background:var(--navy); height:100%}
+.stage:last-child i {background:var(--copper)}
+.sheet .stage .small {font-size:11.5px; line-height:1.23}
+.sheet .reasons :is(th,td) {font-size:11.5px; padding:5.2px 6px}
+.reasons td:first-child {white-space:nowrap; color:var(--navy); font-weight:bold}
+.reasons+p {margin-top:10px}
+.sales {margin:17px 0}
+.sheet .sales :is(td,th) {padding:6px 6px}
+.sales td:first-child {font-weight:bold}
+.sheet .sales .flag {font-weight:bold; color:var(--copper)}
+.p10 .note-panel {margin-top:16px}
+.p10 .metrics {padding-block:12px}
+.p11 .content {display:grid;grid-template-columns:612px 1fr;gap:24px;align-items:center}
+.aerial {margin-bottom:8px}
+.sale-cards button {display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;width:100%;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:13px 3px;text-align:left;font-size:13px}
+.sale-cards button span:first-child {font-weight:700;display:grid;place-items:center;border-radius:50%;height:28px;color:white;text-shadow:0 1px 3px #000}
+.sale-cards button b {text-align:right}
+.sale-cards small {margin-top:4px}
+.sale-cards p {margin-top:14px}
+.comparison-maps {display:grid;grid-template-columns:1.18fr 1fr;gap:20px}
+.sales-legend {display:flex;justify-content:space-between;padding:18px 0;border-block:1px solid var(--line);margin:20px 0 14px;font-size:12px}
+.sales-legend i {display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:middle;border-radius:3px}
+.p13 .metrics {margin:16px 0 26px}
+.trends {padding:0 8px}
+.market-read,.team {display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin:22px 0 19px}
+.market-read>div,.team>div {border-top:1px solid var(--line); padding-top:15px}
+.market-read p {margin-top:7px}
+.p14 .reconciliation {grid-template-columns:1.45fr 1fr; gap:26px}
+.reconciliation .note-panel {margin-top:12px; padding:10px 14px}
+.reconciliation td,.reconciliation th {padding-block:7.8px}
+.sensitivity {display:grid; grid-template-columns:1fr 2.25fr; gap:30px; align-items:center; padding-block:15px 14px; margin:14px 0 11px; border-block:1px solid var(--line)}
+.sheet .matrix :is(td,th) {padding:8px}
+.matrix td:first-child {background:var(--paper); font-weight:600}
+.matrix .base {display:block; color:white; background:var(--copper); padding:8px; margin:-8px}
+.buyers {margin:20px 0 16px}
+.sheet .buyers :is(td,th) {padding:9px 6px; font-size:12px}
+.buyers td:nth-child(5),.buyers td:nth-child(3) {white-space:nowrap}
+.buyers td:nth-child(2) {width:21%}
+.buyers td:nth-child(4) {color:var(--navy); font-weight:bold}
+.buyers td:last-child {width:39%}
+.timeline-head {display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px}
+.timeline-head span {font-size:12px; color:var(--muted)}
+.timeline {position:relative; margin-bottom:14px}
+.timeline::before {content:""; position:absolute; top:28px; bottom:28px; left:15px; border-left:1px solid var(--copper)}
+.week {display:grid; align-items:center; grid-template-columns:36px 134px 1.5fr 1fr 210px; gap:14px; min-height:57px; font-size:12px}
+.week+.week {border-top:1px solid var(--line)}
+.week-id {position:relative; width:31px; line-height:31px; text-align:center; border-radius:50%; color:white; background:var(--navy)}
+.week:last-child .week-id {background:var(--copper)}
+.week strong {color:var(--navy)}
+.week-kpis {display:flex; gap:15px; justify-content:flex-end; text-align:right}
+.week-kpis>div {min-width:45px}
+.week-kpis strong {font:normal 19px var(--serif)}
+.week-kpis small {font-size:11px}
+.closing {background:var(--navy); color:white; display:grid; grid-template-columns:61% 39%; border-bottom:3px solid var(--copper)}
+.closing>div {padding:25px 28px}
+.closing h3 {color:white; font-size:31px; margin:9px 0 15px}
+.closing p {line-height:1.5}
+.closing img {height:100%; max-height:350px; object-position:41% center}
+.team {margin-top:21px; font-size:12px}
+.team h3 {margin:10px 0 7px}
+.team .eyebrow {font-size:10px}
+.team p {min-height:52px}
+.team p+div {margin-top:6px; color:var(--navy)}
+#sale {padding:24px; width:min(450px,94vw); max-height:90dvh; border:0; border-radius:8px; color:var(--ink)}
+#sale::backdrop {background:#0B1F3A77}
+#sale form {text-align:right; margin-bottom:4px; font-size:13px}
+#sale h2 {font:normal 27px/1.1 var(--serif); color:var(--navy); margin:6px 0}
+#sale p,#sale .facts {font-size:14px}
+#sale .note-panel {margin-top:20px}
+#sale .facts>div {gap:16px}
+[data-sale] {cursor:pointer}
+[data-sale]:hover circle,[data-sale]:focus-visible circle {stroke:var(--copper); stroke-width:3}
+.sheet .screen-tip {color:var(--navy)}
+@media screen { .sheet:not(.current) {display:none} }
+@page {size:letter landscape; margin:.5in}
+@page :first {margin:0}
+@media print {
+  * {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  html,body,#reader,#stage,#bounds,#book {
+    display:block; position:static; margin:0; padding:0; height:auto!important; width:auto!important;
+    background:white; overflow:visible; transform:none!important; box-shadow:none;
+  }
+  #toolbar,#progress,#sections,#pager,#sale,#sale::backdrop,.screen-tip {display:none!important}
+  .sheet:not(.cover) {width:10in; height:7.5in; padding:0}
+  .sheet {break-inside:avoid; page-break-inside:avoid}
+  .sheet:not(:last-child) {page-break-after:always; break-after:page}
+  .sheet button {font-family:inherit}
+}
+
+/* Keep the workspace dark around the printable paper. */
+@media screen {
+  body:has(#reader),#stage {color-scheme:dark;background:#101114;color:#eeeff1}
+  #toolbar,#pager,#sections,.progress-card,#sale {background:#16171b;border-color:#303137;color:#eeeff1}
+  #sections span,.identity span,#sale .eyebrow {color:#a9adb9}
+  #sections button {background:none;color:#ced0d4}
+  #sections button[aria-current],#sections button:not([aria-current]):hover {background:#292b31;color:white}
+  #sections button:not([aria-current]):hover span {color:white}
+  .identity strong,.progress-copy h1,.progress-copy .eyebrow,#sale h2,#sale dt,#sale dd {color:inherit}
+  #toolbar button,#pager button,#jump,#sale button {background-color:#212329;color:#efeff1;border-color:#35373e}
+  #jump {background-image:none;appearance:auto;padding-right:6px}
+  #toolbar #download {background:#eeeff1;color:#141518}
+  #toolbar button:hover,#pager button:hover,#jump:hover,#sale button:hover {border-color:#999fa8}
+  #sale .note-panel {background:#22242b}
+  #sale .facts>div {border-color:#35373e}
+  .sheet {color-scheme:light}
+}

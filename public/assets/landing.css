@@ -405,22 +405,10 @@ dialog::backdrop {background:#020204bf;backdrop-filter:blur(5px)}
 .demo-head a {flex:none;font-size:.9rem;font-weight:500;text-decoration:underline;text-underline-offset:.25em}
 .demo-frame {height:min(54rem, 100dvh - 8rem);background:white}
 #catalog {width:min(93vw,75rem);overflow:hidden}
-#catalog .os-shell {background:var(--page)}
-#catalog .os-shell :is(input,select,table),#catalog .os-shell .os-card {background:var(--brand-canvas)}
-#catalog .os-shell :is(.os-actions,.os-pages) button {background:#232528;color:var(--ink)}
-#catalog .os-shell :is(.os-actions,.os-pages) button:hover {background:#383a3e}
-#catalog .os-shell button.os-primary {background:#ebebed;color:var(--page)}
-#catalog .os-shell button.os-primary:hover {background:white}
 .catalog-bar {background:var(--page)}
 .catalog-view {height:min(51rem, 100dvh - 9rem);overflow:auto;overscroll-behavior:contain}
-#catalog .os-shell {box-shadow:none;border:none;border-radius:0;font-size:1rem}
-#catalog .os-shell .os-filters button,#catalog .os-card>span:nth-child(3),#catalog .os-shell .os-foot b {font-size:.9rem}
-#catalog .os-card .os-row small {font-size:.75rem;letter-spacing:.025em;text-transform:none}
-#catalog .os-card .os-foot svg {display:none}
-#catalog .os-shell input,#catalog .os-shell select {font-size:1rem}
-#catalog .os-heading input {min-width:0}
-#catalog .os-heading h3 {display:none}
-#catalog .os-shell button:focus-visible {outline-color:var(--orange)}
+#catalog #store-root {padding:clamp(16px,3vw,36px);background:var(--os-bg);min-height:100%}
+.catalog-view:has(.os-sheet[open]) {overflow:hidden}
 @media(max-width:650px) {
   .demo-dialog,#catalog {max-width:none;max-height:none;width:100%;height:100dvh;border-radius:0}
   .demo-head,.catalog-bar {height:4.5rem;padding-inline:1.1rem;gap:.65rem}
@@ -438,25 +426,3 @@ dialog::backdrop {background:#020204bf;backdrop-filter:blur(5px)}
 #modal .extra-fields summary {display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-block:.25rem}
 #modal .extra-fields summary::after {content:"";width:.58rem;height:.58rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:.5rem}
 #modal .extra-fields[open] summary::after {transform:rotate(225deg)}
-#catalog .os-toolbar .os-sector-select {display:none}
-#catalog .os-store-nav {margin-top:0}
-#catalog .os-shell .os-card {border-radius:.84rem;transition:background .2s,box-shadow .2s}
-#catalog .os-shell .os-card:hover {background:#1c1d20;border-color:#ffffff42}
-#catalog .os-shell .os-card .os-foot b {color:var(--soft)}
-#catalog .os-shell .os-card .os-row:first-child {color:var(--soft)}
-#catalog .os-shell .os-card .os-row:first-child svg {color:inherit}
-#catalog .os-shell .os-filters button[aria-pressed=true] {background:#28292d;color:var(--ink)}
-#catalog .os-shell .os-store-nav button[aria-pressed=true] {background:transparent}
-#catalog .os-toolbar label {font-size:.875rem}
-@media(max-width:760px){
-  #catalog .os-filters[aria-label="Filter by industry"],#catalog .os-heading>div {display:none}
-  #catalog .os-shell .os-store-nav {display:grid;grid-template-columns:1fr 1fr;gap:.35rem;border:0;margin-bottom:1rem;padding:0}
-  #catalog .os-shell .os-store-nav button {text-align:center;padding:.6rem .25rem;font-size:.875rem}
-  #catalog .os-shell .os-store-nav button[aria-pressed=true] {border-radius:.63rem;box-shadow:none;background:var(--ink);color:var(--page)}
-  #catalog .os-toolbar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.75rem 0 1.12rem}
-  #catalog .os-toolbar label,#catalog .os-toolbar .os-sector-select {display:grid;gap:.25rem;grid-template-columns:minmax(0,1fr);color:var(--muted)}
-  #catalog .os-toolbar select {width:100%}
-  #catalog .os-heading input {width:100%}
-  #catalog .os-heading {display:block}
-  #catalog .os-shell .os-output {padding:1rem}
-}
