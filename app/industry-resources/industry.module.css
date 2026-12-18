@@ -49,6 +49,8 @@ p.hint { margin-top: 1.25rem }
 p.question { font-size: 1.09rem; font-weight: 510; letter-spacing: -.01em; line-height: 1.45; margin: 0 0 .7rem }
 p.follow { margin-top: 1.5rem }
 .sample p, .cost p { line-height: 1.6; margin: 1.25rem 0; font-size: 1.04rem }
+.sample p.result { font-size: .97rem; color: #d4d6db }
+.sample p.result strong, .sample details p strong { display: block; margin-bottom: .3rem; font-weight: 550; color: white }
 .sample details { border-block: 1px solid var(--line); margin-bottom: 1.25rem }
 .sample summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; cursor: pointer; color: #b6bac1; font-size: .92rem }
 .sample summary::-webkit-details-marker { display: none }

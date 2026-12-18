@@ -19,7 +19,7 @@ return <Frame current="/case-studies">
       <div className="model truck" aria-hidden="true"/>
       <div><p className="eyebrow ribbon-label">Brain OS · Dispatch</p>
         <h2>Freight dispatch with Brain OS</h2>
-        <p>Five people created 94 orders at one brokerage in September 2026. Follow an order from a Teams message to a confirmed change in McLeod.</p>
+        <p>Five people created 94 orders at one brokerage in September 2026. The team later voided nine of those orders. Follow the record from Teams to McLeod.</p>
         <span>Read the study ↗</span></div>
     </a>
     <a href="/margins/proof">

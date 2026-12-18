@@ -15,7 +15,7 @@ export const guides = {
   },
   "property-diligence": {
     app: "re-diligence",
-    finding: "Ask for the concessions ledger separately from the rent roll. The rent roll alone leaves questions about property concessions, assessments and capital work unresolved.",
+    finding: "Cedar Row is missing its concessions ledger. The rent roll alone leaves questions about property concessions, assessments and capital work unresolved.",
     answer: "Compare the deal checklist with the actual property, period and contents of each upload. Assign missing or outdated items to their workstream owners.",
     change: "The concessions ledger arrives",
     revised: "After the owner checks the period, leave two requests open for Cedar Row. The latest assessment and capital expenditure history still need evidence.",
@@ -27,7 +27,7 @@ export const guides = {
   },
   "property-budget-variance": {
     app: "re-budget-variance",
-    finding: "The catch-up expense is insurance. It explains $15,000 of the $24,000 shortfall only if the ledger supports the manager’s explanation.",
+    finding: "The one-time expense is an insurance adjustment. It explains $15,000 of the $24,000 shortfall only if the ledger supports the manager’s explanation.",
     answer: "Reconcile actual net operating income to the approved budget. Separate documented catch-up entries and flag the residual for a property manager’s explanation.",
     change: "Only $10,000 is substantiated",
     revised: "A $24,000 gap less $10,000 supported by the insurance entry leaves $14,000 to investigate. Request the remaining backup.",

@@ -15,7 +15,7 @@ export const guides = {
   },
   "production-shortages": {
     app: "shortages",
-    finding: "The initial shortage is 28 housings. A new reservation consumes stock and increases that shortage, even if the warehouse count stays the same.",
+    finding: "Friday’s production run is missing 28 housings after allocating the 92 available against the 120 required. A new reservation consumes stock and increases that shortage, even if the warehouse count stays the same.",
     answer: "Subtract usable, unreserved stock from the run requirement. Show inbound shipments separately until receiving confirms they are available for that run.",
     change: "12 housings reserved elsewhere",
     revised: "Only 80 housings remain available for Friday. The uncovered requirement increases to 40. Ask planning to check replenishment dates.",
@@ -27,7 +27,7 @@ export const guides = {
   },
   "job-cost-variance": {
     app: "job-margin",
-    finding: "Job 614 is $500 over plan before any material return. Look at the $320 material variance separately from the $180 labor variance.",
+    finding: "Job 614 is $500 over plan across labor and material before any return. Look at the $320 material variance separately from the $180 labor variance.",
     answer: "Compare actual material and labor with the approved estimate for the same production order. Keep the two variances separate so costing can investigate each cause.",
     change: "A $120 material return posts",
     revised: "Net material overrun falls to $200. Labor remains $180 over plan, leaving a $380 combined variance for review.",
@@ -39,7 +39,7 @@ export const guides = {
   },
   "quality-hold-tracing": {
     app: "quality",
-    finding: "Three open jobs initially reference Lot 62. Removing a job from this trace requires evidence of a different lot, independently of the inspection decision.",
+    finding: "Quality must review three active jobs tied to the failed batch from lot 62. Removing a job from this trace requires evidence of a different lot, independently of the inspection decision.",
     answer: "Trace the lot through issue records to open production orders. Give quality staff the job list with inspection references and leave disposition to the authorized team.",
     change: "One job used a different lot",
     revised: "After verifying the corrected issue record, list two open jobs for Lot 62. Keep the quality hold in place for review.",

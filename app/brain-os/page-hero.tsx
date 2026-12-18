@@ -15,7 +15,7 @@ export function BrainPageHero({ hero, headline, sections, kind }: {
         <p className="eyebrow">{technical ? "Technical guide" : "Case study · Logistics"}</p>
         <h1>{headline}</h1>
         <p className="lead">{technical
-          ? "See how Brain OS by Endurance AI Labs reads a request in Microsoft Teams, checks permissions and prepares a change in McLeod for review."
+          ? "At one freight brokerage, Brain OS by Endurance AI Labs lets dispatch review a McLeod order draft in Microsoft Teams. The write tool requires a separate confirmation call. Human approval also depends on instructions to the assistant."
           : "At one brokerage, five people created 94 orders with Brain OS by Endurance AI Labs from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided nine."}</p>
         <ArticleByline path={technical ? "/brain-os/technical" : "/brain-os/use-cases"}/>
         <div className="actions">

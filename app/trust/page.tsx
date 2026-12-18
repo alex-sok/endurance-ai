@@ -26,9 +26,9 @@ const sections = [
     links: [["Approval, audit and pause behavior", "/brain-os/technical#guard"], ["Dispatcher activity records", "/brain-os/use-cases#actions"]],
   },
   {
-    id: "data", title: "What data and security terms can I verify?",
-    evidence: "Endurance makes no certification claim here. Data location, model access, retention and deletion are deployment decisions. The public technical guide documents one configuration. A buyer needs written terms for the proposed environment, including any model provider’s handling of prompts and files.",
-    verify: "Ask for the data flow from source to model, logs and backups. Confirm hosting region, providers, training terms, retention periods, deletion owner and incident contact. Request applicable security reports and their scope directly.",
+    id: "data", title: "Where does data go, and what security terms apply?",
+    evidence: "This page makes no certification claim. Request security reports for your proposed environment and check what each report covers. Data location, model access, retention and deletion are deployment decisions. The public technical guide documents one configuration. A buyer needs written terms for the proposed environment, including any model provider’s handling of prompts and files.",
+    verify: "Ask for the data flow from source to model, logs and backups. Confirm hosting region, providers, training terms, retention periods, deletion owner and incident contact.",
     links: [["Architecture review questions", "/brain-os/technical#runs"], ["Documented limits", "/brain-os/technical#limits"]],
   },
   {

@@ -70,7 +70,7 @@ export default function AboutPage() {
         <div className="about-hero-copy">
           <p className="eyebrow">ABOUT ENDURANCE</p>
           <h1 id="about-title">We’re Endurance.</h1>
-          <p className="about-intro">We’re a research and engineering team in San Francisco. We build Brain OS alongside the people who run businesses, from dispatchers to dealership teams.</p>
+          <p className="about-intro">Endurance AI Labs is a research and engineering team in San Francisco. We build Brain OS alongside freight brokers, construction teams and dealerships. We also build Margins for freight commissions.</p>
           <a className="about-text-link" href="#team">Meet the team</a>
         </div>
         <div className="model city" role="img" aria-label="Model of the San Francisco skyline"/>

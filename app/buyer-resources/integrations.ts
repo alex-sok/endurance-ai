@@ -7,8 +7,8 @@ export const integrations: Record<IntegrationPath, Integration> = {
     label: "McLeod TMS",
     system: "McLeod, the transportation management system",
     access: "Read and write",
-    headline: "How does Brain OS work with McLeod?",
-    answer: "At one brokerage, Brain OS reads live McLeod records and prepares changes to orders, stops, rates, carriers and drivers. A dispatcher can review a draft in Microsoft Teams. The McLeod connector requires a separate confirmation call to save the change.",
+    headline: "What can a freight AI assistant do in McLeod?",
+    answer: "At one brokerage, Brain OS reads live McLeod records and prepares changes to orders, stops, rates, carriers and drivers. A dispatcher can review a draft in Microsoft Teams. The McLeod connector requires a separate confirmation call to save the change. It cannot independently verify human approval.",
     example: "A customer moves pickup from 8:00 to 10:30 a.m. The last trip still says 8:00. Ask for the current stop and the proposed change together so the dispatcher can spot a copied appointment before saving.",
     steps: [
       ["Read the correct order", "Start with the customer reference and load number. Inspect the live stops and dates. Prior trips can supply context, but the current shipment controls the request."],

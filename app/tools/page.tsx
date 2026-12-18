@@ -22,7 +22,7 @@ export default function Tools() {
       <header className="wrap directory-intro">
         <p className="eyebrow">Free tools · Endurance AI Labs</p>
         <h1>{title}</h1>
-        <p className="lead">Try a fictional record or enter your own numbers. Each calculator runs in your browser. For a batch of records, download all five worksheets in one Excel file.</p>
+        <p className="lead">Try a fictional record or enter your own numbers. Each calculator runs in your browser. The Excel workbook includes all five worksheets for batch review.</p>
         <a className={ui.source} href={workbook} download><Download size={18}/>Download five Excel worksheets</a>
       </header>
       <nav className={`wrap ${styles.directory}`} aria-label="Calculators">

@@ -108,6 +108,7 @@ export default function FreightBrokeragePage() {
                 In one brokerage’s Microsoft Teams workflow, a dispatcher shares a load sheet.
                 Brain OS checks the previous trip in McLeod and applies the customer’s rules.
                 The dispatcher reviews the draft in Teams before confirming the order.
+                A separate confirmation call saves it. The connector checks the call but cannot independently verify human approval.
               </p>
               <GuideLink className="inline" href="/guides/mcleod-order-entry">See order approval in McLeod</GuideLink>
             </article>

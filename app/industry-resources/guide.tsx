@@ -20,9 +20,10 @@ function Scenario({ guide, sector }: { guide: RecordData; sector: Sector }) {
     <header><div><FileText size={18}/>Fictional record</div></header>
     <Scene sector={sector}/>
     <p>{guide.example}</p>
+    <p className={ui.result}><strong>Initial result</strong> {guide.finding}</p>
     <details data-scenario="">
-      <summary><span>Separate scenario<strong>{guide.change}</strong></span><Plus size={19} aria-hidden="true"/></summary>
-      <p>{guide.revised}</p>
+      <summary><span>Separate scenario · Recheck the result<strong>{guide.change}</strong></span><Plus size={19} aria-hidden="true"/></summary>
+      <p><strong>Revised result</strong> {guide.revised}</p>
     </details>
     <a className="quiet" id="try-workflow" href="#try-workflow" aria-haspopup="dialog" data-app={guide.app}>
       Try {guide.demo.name} <ArrowUpRight size={16}/>
@@ -37,7 +38,7 @@ function Pilot({ guide, sector }: { guide: RecordData; sector: Sector }) {
     <dl>
       <div><dt>Source records</dt><dd>{guide.demo.systems}</dd></div>
       <div><dt>Match fields</dt><dd>{guide.keys}</dd></div>
-      <div><dt>Review owner</dt><dd>{guide.reviewer}</dd></div>
+      <div><dt>Review owner</dt><dd><a className="inline" href="#permissions">{guide.reviewer}</a></dd></div>
     </dl>
   </div>;
 }
@@ -121,7 +122,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
           </div>
           <div className="ledger-text">
             {workflow ? <>
-              <p><strong>Initial review</strong> · {guide.finding}</p>
+              <p><strong>Who checks the inputs?</strong> {guide.reviewer}. Start with the original inputs, then test the correction separately.</p>
               <p><strong>Records to check</strong> · {guide.demo.systems}</p>
               <ol className={styles.steps}>{guide.demo.steps.map((step, i) =>
                 <li key={step}><span aria-hidden="true">0{i+1}</span><p>{step}</p></li>)}</ol>
@@ -129,15 +130,21 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
             </> : <>
               <p>{guide.example}</p>
               {comparison ? <>
-                <p><strong>{guide.change}</strong></p><p>{guide.revised}</p>
+                <p><strong>Separate scenario</strong> · {guide.change}</p><p><strong>Revised result</strong> · {guide.revised}</p>
                 <p>Keep the existing process if it handles this case reliably at lower total cost. Pilot Brain OS when gathering and reconciling the records still takes substantial manual work.</p>
               </> : <>
                 <p><strong>Exception test</strong> · {guide.test}</p>
-                <p><strong>Access test</strong> · Repeat the lookup as someone without permission. Check that neither the record nor a summary appears. Keep writes disabled and show the time of the last successful read.</p>
+                <div id="permissions">
+                  <h3>{topic.title} pilot permissions</h3>
+                  <p><strong>Who should review the records?</strong> {guide.reviewer}. In this {sector.name.toLowerCase()} pilot, verify the match fields against the source records before accepting a result.</p>
+                  <p><strong>What if a user lacks permission?</strong> Run the same pilot lookup as a user without access. Verify that neither the record nor a summary appears. Keep writes disabled and show the reviewer the time of the last successful read.</p>
+                </div>
                 <p><strong>Measure</strong> · Track {topic.metric}.</p>
               </>}
             </>}
-            <p className={ui.follow}><strong>Review owner</strong> · {guide.reviewer}</p>
+            {(workflow || comparison) && <p className={ui.follow}>{comparison && <><strong>Review owner</strong> · {guide.reviewer}.{" "}</>}
+              <a className="inline" href={topicPath(sector, "integrations", topic) + "#permissions"}>Check pilot permissions</a>
+            </p>}
           </div>
         </section>
         <section className="wrap chapter ledger" id="scope">

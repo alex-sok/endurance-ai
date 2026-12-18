@@ -123,8 +123,8 @@ return <Frame current="/pricing">
       </tr>
     </tbody>
   </table>
-  <h3>Does a Brain subscription include writing orders to my TMS?</h3>
-  <p>Brain answers questions with sources. Endurance quotes Brain OS workflows and the connection to your transportation management system separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
+  <h3>Does the Brain plan include TMS order writes?</h3>
+  <p>No. Brain answers questions with sources. Endurance quotes Brain OS workflows and the connection to your transportation management system separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
   <p><GuideLink href="/compare">Compare Brain OS and Margins with your current process</GuideLink></p>
   <p><GuideLink href="/trust">Check permissions, rollout steps and pilot terms</GuideLink></p>
 </section>

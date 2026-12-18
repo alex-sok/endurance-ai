@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     desk: "Dispatch",
     illustration: "truck",
     headline: "How does AI order entry work in McLeod?",
-    answer: "At one brokerage, a dispatcher sends a load sheet to Brain OS in Microsoft Teams. Brain OS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams before confirming the new order.",
+    answer: "At one brokerage, a dispatcher sends a load sheet to Brain OS in Microsoft Teams. Brain OS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. A separate confirmation call writes the order to the TMS.",
     sample: {
       title: "Pickup appointment",
       rows: [
