@@ -50,12 +50,13 @@ for (let first = start; first < end; first += 7 * day) {
     const status = row.http_status;
     statuses[status] = (statuses[status] ?? 0) + row.vercel_request_count_sum;
   }
-  // Limit each query to four sources (40 possible action paths).
+  // Stay below the query's 50-group truncation boundary as the allowlist grows.
+  const batch = Math.max(1, Math.floor(49 / actions.length));
   for (const [name, engines] of Object.entries(engagement)) {
     const sources = name === "Source tag only" ? [...new Set(Object.values(aiHosts))].map(engine => "tag-" + engine.toLowerCase() + "/") :
       searchEngines.filter(engine => referralLabel(engine) === name).map(engine => engine.toLowerCase() + "/");
-    for (let start = 0; start < sources.length; start += 4) {
-      const filter = sources.slice(start, start + 4).map(s => `startswith(request_path, '${eventPrefix}${s}')`).join(" or ");
+    for (let start = 0; start < sources.length; start += batch) {
+      const filter = sources.slice(start, start + batch).map(s => `startswith(request_path, '${eventPrefix}${s}')`).join(" or ");
       for (const row of totals(first, last, post + " and (" + filter + ")", "request_path")) {
         const event = parseEvent(row.request_path);
         if (!event || (event.tagged ? "Source tag only" : referralLabel(event.engine)) !== name) {
@@ -72,7 +73,7 @@ console.log(JSON.stringify({
   measure: "HTML GET requests. Counts may include repeats or automation. Missing referrers are invisible.",
   aiReferralsHttp200: referrals,
   actionKeys: actions,
-  conversionMeasure: "Opted-in actions once per page load. Pilot and ordinary booking counts are disjoint. A completed checklist can include holds. Verify bookings in the CRM.",
+  conversionMeasure: "Opted-in actions once per page load. Each booking step has one route combining prior activities. Activity groups overlap. A completed checklist can include holds. Verify bookings in the CRM.",
   engagement,
   botRequestsByHttpStatus: crawlers,
 }, null, 2));

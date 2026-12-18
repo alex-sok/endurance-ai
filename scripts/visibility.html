@@ -135,20 +135,32 @@ function traffic(){
  const qa=r.host.startsWith("test."), bots=Object.entries(r.botRequestsByHttpStatus).sort((a,b)=>val(b[1])-val(a[1]))
  const total=bots.reduce((n,[,stats])=>n+val(stats),0),ok=bots.reduce((n,[,stats])=>n+(stats["200"]||0),0)
  const keys=["calculator","worksheet","demo-open","demo-use","booking-start","booking-confirmed"]
- const actions=[],pilots=[]
+ const actions=[],pilots=[],decisions=[]
+ const activities=[["roi","Comparison completed","comparison-complete"],["scenario","Scenario changed","scenario-change"],["citation","Citation copied","citation-copy"]]
+ const decisionEnabled=activities.every(([, ,key])=>r.actionKeys?.includes(key))
  const pilotEnabled=r.actionKeys?.includes("pilot-download")
- let pilotActions=0
+ let otherActions=0
  for(const [kind,sources] of Object.entries(r.engagement||{})){
   for(const [source,counts] of Object.entries(sources)){
    const name=source+" · "+kind
-   const [downloads,completions,starts,confirmed]=["pilot-download","pilot-complete","pilot-booking-start","pilot-booking-confirmed"].map(k=>counts[k]||0)
+   const bookings=(step,activity)=>Object.entries(counts).reduce((sum,[key,n])=>{
+    const matches=key===step||key.endsWith("-"+step)
+    return matches&&(!activity||key.split("-").includes(activity))?sum+n:sum
+   },0)
+   const downloads=counts["pilot-download"]||0,completions=counts["pilot-complete"]||0
+   const starts=bookings("booking-start","pilot"),confirmed=bookings("booking-confirmed","pilot")
    if(downloads||completions||starts||confirmed)pilots.push([name,downloads,completions,starts,confirmed])
-   pilotActions+=downloads+completions
-   actions.push([name,...keys.map(k=>(counts[k]||0)+(k==="booking-start"?starts:k==="booking-confirmed"?confirmed:0))])
+   otherActions+=downloads+completions
+   for(const [activity,label,key] of activities){
+    const n=counts[key]||0,start=bookings("booking-start",activity),end=bookings("booking-confirmed",activity)
+    if(n||start||end)decisions.push([name,label,n,start,end])
+    otherActions+=n
+   }
+   actions.push([name,...keys.map(k=>k.startsWith("booking-")?bookings(k):counts[k]||0)])
   }
  }
  const confirmed=actions.reduce((n,row)=>n+row.at(-1),0)
- const count=actions.reduce((n,row)=>n+val(row.slice(1)),pilotActions)
+ const count=actions.reduce((n,row)=>n+val(row.slice(1)),otherActions)
  el("period").textContent=r.host+" · "+fmt(r.from)+" to "+fmt(r.untilExclusive)+" Pacific · End exclusive"
  root.replaceChildren()
  root.append(make("span",qa?"QA only · Exclude these requests and actions from buyer reporting":"Public site · Read-only snapshot",qa?"tag warn":"tag"))
@@ -165,6 +177,11 @@ function traffic(){
  else engagement.append(note(r.engagement?"No opted-in actions recorded for this window.":"This snapshot predates action tracking. Counts are unavailable."))
  engagement.append(note("Actions count once per page load and action for opted-in browsers. A booking confirmation needs reconciliation with the CRM."))
  root.append(engagement)
+ const decision=panel("Comparisons, citations and subsequent bookings")
+ if(decisions.length)decision.append(table(["Source","Prior action","Actions","Booking starts","Confirmed"],decisions))
+ else decision.append(note(decisionEnabled?"No comparison or citation actions recorded in this window.":"Comparison and citation tracking was unavailable in this snapshot."))
+ decision.append(note("A comparison needs six valid inputs. A scenario change needs a calculated result. Only successful clipboard copies count. A booking can follow several actions in the same tab within 30 minutes of arrival. It counts once in the total above. Do not add the booking columns across activities."))
+ root.append(decision)
  const pilot=panel("Pilot kits and subsequent bookings")
  if(pilots.length)pilot.append(table(["Source","Kit requests","Checklists completed","Booking starts","Confirmed"],pilots))
  else pilot.append(note(pilotEnabled?"No pilot activity recorded in this window.":"Pilot tracking was unavailable in this snapshot."))

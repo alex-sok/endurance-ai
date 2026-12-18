@@ -5,7 +5,7 @@ import { publicPages } from "../lib/seo.ts";
 
 // Standalone Node tests do not load Next's build-time definitions.
 process.env.NEXT_PUBLIC_SEARCH_PATHS = Object.keys(publicPages).join("|");
-const { rememberSearchEntry, searchEntry, searchSignal, setPilotActivity } = await import("../lib/search-referral.ts");
+const { rememberSearchEntry, searchEntry, searchSignal, rememberActivity, clearActivities } = await import("../lib/search-referral.ts");
 
 const origin = "https://endurancelabs.ai";
 const storage = new Map();
@@ -26,21 +26,37 @@ test("pilot activity follows the original referral without renewing it or enteri
   const clock = t.mock.method(Date, "now", () => 5000);
   const entry = visit("/pilots/construction", "https://chatgpt.com/");
   clock.mock.mockImplementation(() => 5000 + 29 * 60000);
-  setPilotActivity(true);
+  rememberActivity("pilot");
   assert.deepEqual(visit("/book", origin + "/pilots/construction"), entry);
-  assert.deepEqual(searchSignal(), {engine:"ChatGPT", tagged:false, pilot:true});
+  assert.deepEqual(searchSignal(), {engine:"ChatGPT", tagged:false, prior:["pilot"]});
   assert.deepEqual(searchEntry(), {engine:"ChatGPT", landing:"/pilots/construction"});
-  setPilotActivity(false);
-  assert.equal(searchSignal().pilot, false);
-  setPilotActivity(true);
+  clearActivities();
+  assert.deepEqual(searchSignal().prior, []);
+  rememberActivity("pilot");
   clock.mock.mockImplementation(() => 5000 + 30 * 60000);
   assert.equal(searchSignal(), undefined);
   visit("/pilots", "https://www.bing.com/");
-  assert.equal(searchSignal().pilot, false);
-  setPilotActivity(true);
+  assert.deepEqual(searchSignal().prior, []);
+  rememberActivity("pilot");
   visit("/book?utm_medium=cpc", origin + "/pilots");
   assert.equal(searchSignal(), undefined);
-  setPilotActivity(true);
+  rememberActivity("pilot");
+  assert.equal(searchSignal(), undefined);
+});
+
+test("cost and citation flags expire together and never reach the inquiry", t => {
+  const clock = t.mock.method(Date, "now", () => 100);
+  const entry = visit("/use-cases/construction/compare/wip-schedules", "https://chatgpt.com/");
+  assert.ok(entry);
+  for (const action of ["citation", "roi", "scenario", "125.40", "roi"]) rememberActivity(action);
+  assert.deepEqual(searchSignal().prior, ["roi", "scenario", "citation"]);
+  assert.doesNotMatch([...storage.values()].join(""), /125\.40/);
+  assert.deepEqual(visit("/book", origin + entry.landing), entry);
+  clearActivities();
+  assert.deepEqual(searchSignal().prior, []);
+  clock.mock.mockImplementation(() => 100 + 29 * 60000);
+  rememberActivity("roi");
+  clock.mock.mockImplementation(() => 100 + 30 * 60000);
   assert.equal(searchSignal(), undefined);
 });
 

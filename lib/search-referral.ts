@@ -71,29 +71,44 @@ export function searchEntry() {
   }
 }
 
-// Keep the advisory signal out of the CRM payload.
+// Only these flags may follow an opted-in referral, never calculator amounts,
+// copied text or checklist answers. Keep them out of the CRM payload.
+export const activities = ["pilot", "roi", "scenario", "citation"] as const;
+export type Activity = typeof activities[number];
+
 export function searchSignal() {
   const entry = searchEntry();
   if (!entry) return;
   try {
     const stored = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (typeof stored?.tagged === "boolean") return { engine: entry.engine, tagged: stored.tagged, pilot: stored.pilot === true };
+    if (typeof stored?.tagged === "boolean") {
+      return { engine: entry.engine, tagged: stored.tagged, prior: activities.filter(key => stored[key] === true) };
+    }
   } catch {
     return undefined;
   }
 }
 
-// One flag on the original 30-minute referral. Never store a kit name,
-// answers or a new timestamp. searchEntry() still returns only engine and landing.
-export function setPilotActivity(active: boolean) {
+// Use the original 30-minute expiry, even after multiple actions.
+export function rememberActivity(activity: Activity) {
   try {
-    if (active && !searchSignal()) return;
+    if (!activities.includes(activity) || !searchSignal()) return;
     const stored = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (!stored || (stored.pilot === true) === active) return;
-    if (active) stored.pilot = true;
-    else delete stored.pilot;
+    if (!stored || stored[activity] === true) return;
+    stored[activity] = true;
     sessionStorage.setItem(key, JSON.stringify(stored));
   } catch {
     // Quota limits or disabled storage must never affect a booking.
+  }
+}
+
+export function clearActivities() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(key) || "null");
+    if (!stored || !activities.some(name => name in stored)) return;
+    for (const name of activities) delete stored[name];
+    sessionStorage.setItem(key, JSON.stringify(stored));
+  } catch {
+    // Consent checks still apply when storage is unavailable.
   }
 }

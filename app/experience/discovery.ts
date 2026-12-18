@@ -1,5 +1,5 @@
-import { allowed, eventPath, type DiscoveryAction } from "@/lib/discovery-events";
-import { searchSignal, setPilotActivity } from "@/lib/search-referral";
+import { activityFor, allowed, attributedAction, eventPath, type DiscoveryAction } from "@/lib/discovery-events";
+import { clearActivities, rememberActivity, searchSignal } from "@/lib/search-referral";
 
 const sent = new Set<DiscoveryAction>();
 
@@ -17,18 +17,16 @@ export function analyticsEnabled() {
 
 export function trackDiscovery(action: DiscoveryAction) {
   if (!analyticsEnabled()) {
-    setPilotActivity(false);
+    clearActivities();
     return;
   }
-  if (sent.has(action)) return;
   const signal = searchSignal();
   if (!signal) return;
-  // A booking sends one event, with or without prior pilot activity.
-  const routeAction = signal.pilot && (action === "booking-start" || action === "booking-confirmed")
-    ? `pilot-${action}` as const : action;
-  const path = eventPath(signal.engine, routeAction, signal.tagged);
+  const path = eventPath(signal.engine, attributedAction(action, signal.prior), signal.tagged);
   if (!path) return;
-  if (action === "pilot-download" || action === "pilot-complete") setPilotActivity(true);
+  const activity = activityFor[action];
+  if (activity) rememberActivity(activity);
+  if (sent.has(action)) return;
   sent.add(action);
   // Never interrupt a download or booking if analytics is unavailable.
   void fetch(path, {method: "POST", keepalive: true, credentials: "same-origin", referrerPolicy: "origin"})
@@ -36,7 +34,7 @@ export function trackDiscovery(action: DiscoveryAction) {
 }
 
 export function watchDiscovery() {
-  if (!analyticsEnabled()) setPilotActivity(false);
+  if (!analyticsEnabled()) clearActivities();
   const abort = new AbortController();
   const options = {capture: true, signal: abort.signal};
   document.addEventListener("input", event => {
