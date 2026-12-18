@@ -1,0 +1,4 @@
+{
+  "db_max_pool_size_unit": "percent",
+  "db_max_pool_size": 17
+}
