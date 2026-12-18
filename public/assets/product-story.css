@@ -11,14 +11,14 @@
 .endurance-site:has(.product-story) .wide-nav :is(a:hover,summary:hover,[aria-current]) {color:var(--ink)}
 .product-story {
   --rule:1px solid #ffffff1d;
-  --section-gap:calc(1.35 * var(--section-space));
+  --section-gap:var(--section-space);
   --detail-gap:clamp(3rem,5vw,4.75rem);
   color:var(--ink);
   color-scheme:dark;
 }
 .product-story :is(h1,h2,h3) {text-wrap:balance}
 .story-hero {text-align:center}
-.story-film {height:50vh;height:50svh;position:relative}
+.story-film {height:var(--site-film);position:relative}
 /* Leave room for the call note on tall phones. */
 @media (max-width:720px) {
   .story-crm .story-film {max-height:98vw}
@@ -29,20 +29,13 @@
   :is(.story-crm,.story-looking-glass) .story-film {max-height:55vw}
 }
 .story-film button {
-  position:absolute;bottom:1.25rem;right:clamp(1.25rem,3.2vw,3.5rem);
-  display:grid;place-items:center;width:2.5rem;height:2.5rem;
-  border:var(--rule);border-radius:50%;background:#141518b8;opacity:0;transition:opacity .2s;
+  position:absolute;display:grid;place-items:center;
+  border:var(--rule);border-radius:50%;background:#141518b8;transition:background-color .2s,color .2s;
 }
-.story-film:hover button,.story-film button:is(:focus-visible,[aria-label^="Play"]) {opacity:1}
 .story-film [aria-label^="Play"] svg+svg,.story-film [aria-label^="Pause"] svg:first-child {display:none}
 .story-label,.story-eyebrow {color:var(--muted);font-size:.9375rem;font-weight:510;line-height:1.5rem;letter-spacing:-.011em}
-.story-hero h1 {font-size:4rem;line-height:1.06;font-weight:590;letter-spacing:-.022em;margin:0 auto}
-.story-label {display:block;margin-bottom:1rem}
-.story-lede {
-  max-width:min(28rem,100% - 3rem);margin:2rem auto 0;
-  font-size:1.0625rem;line-height:1.6;color:var(--muted);text-wrap:balance;
-}
-.story-hero .actions {justify-content:center;gap:1.5rem;margin:1.65rem auto 0}
+.story-hero h1 {margin:0 auto}
+.story-label {display:block}
 .product-story .btn {font-size:.875rem;min-height:2.35rem;padding:.5rem 1.08rem;letter-spacing:-.014em}
 .story-link,.story-close .grace-link {
   display:inline-flex;gap:.52rem;align-items:center;color:#c0c2c9;font-size:.94rem;
@@ -51,7 +44,7 @@
 .story-link:hover,.story-close .grace-link:hover {color:white;text-decoration-color:#fff9}
 .story-wrap {width:min(70rem,100% - 2 * var(--gutter));margin-inline:auto}
 .story-section {margin-top:var(--section-gap)}
-.story-hero+.story-section {margin-top:clamp(7.5rem,11vw,11.25rem)}
+.story-hero+.story-section {margin-top:var(--section-space)}
 .story-intro,.story-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--column-gap)}
 .story-wrap h2 {font-size:clamp(2rem,3.2vw,2.75rem);line-height:1.12;letter-spacing:-.038em;font-weight:510}
 .story-intro h2 {max-width:12.4em}
@@ -218,22 +211,10 @@
     .story-margins .story-pair .story-link {justify-self:start}
   }
 }
-@media (min-width:641px) and (max-height:840px) {
-  .story-label {margin-bottom:.55rem}
-  .story-lede {margin-top:1.125rem}
-  .story-hero .actions {margin-top:1.25rem}
-}
-@media (min-width:961px) and (max-height:759px), (max-width:960px) and (max-height:660px) {
-  .story-film {height:42svh}
-}
 @media (min-aspect-ratio:2/1) {
   .story-margins video {object-position:50% 43%}
 }
-@media (hover:none) {
-  .story-film button {opacity:1}
-}
 @media (max-width:960px) {
-  .story-hero h1 {font-size:3rem;line-height:1.06}
   .story-tabs button {padding:.55rem .7rem;font-size:.83rem}
   .story-window {grid-template-columns:repeat(2,minmax(0,1fr))}
   .story-trio {gap:.75rem}
@@ -261,14 +242,8 @@
   .story-close .actions,.story-callout .actions {gap:1rem;flex-wrap:wrap}
 }
 @media (max-width:640px) {
-  .story-hero h1 {font-size:min(2rem,8.3vw);letter-spacing:-.03em}
-  .story-label {font-size:.875rem;margin-bottom:.65rem}
-  .story-lede {font-size:1rem;line-height:1.54;margin-top:1.15rem;max-width:min(27rem,100% - 2.5rem)}
-  .story-hero .actions {margin-top:1.5rem;gap:1.25rem}
   .story-margins video {object-position:40% center}
   .story-industry video {object-position:56% center}
-  .story-film button {width:2.2rem;height:2.2rem;right:1rem;bottom:1rem}
-  .story-hero+.story-section {margin-top:5.875rem}
   .story-section h2 {font-size:1.94rem}
   .story-toolbar {gap:.5rem;padding:1rem;font-size:.84rem}
   .story-toolbar small {font-size:.75rem}

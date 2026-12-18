@@ -140,7 +140,7 @@ export function debtSchedule() {
   const rows=portfolio.filter(p=>p.maturity).sort((a,b)=>a.maturity.localeCompare(b.maturity));
   return title('Debt Schedule','Review loan terms, coverage and upcoming maturities by asset.') +
     stats([['Loan balance',compact(portfolioTotal('balance'))],['Assets with loan records',rows.length],
-      ['Below 1.25×',rows.filter(p=>Number.isFinite(p.dscr)&&p.dscr<1.25).length],['Next maturity',rows[0]?.maturity || '—']]) +
+      ['Below 1.25×',rows.filter(p=>Number.isFinite(p.dscr)&&p.dscr<1.25).length],['Next maturity',rows[0]?.maturity || '–']]) +
     stressPanel()+card('Debt and covenants',action('Export debt schedule','export','debt')+table(['Property','Balance','Rate','DSCR','Maturity','Status'],rows.map(p=>[
       link('asset/'+p.id+'/debt',p.name),money(p.balance),pct(assetRecords[p.id].debt.rate),ratio(p.dscr),escapeHtml(p.maturity),
       !Number.isFinite(p.dscr)?'Coverage unavailable':p.dscr<1.25?'Review':'Clears demo floor'

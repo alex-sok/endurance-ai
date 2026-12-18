@@ -24,7 +24,7 @@ async function openCatalog(trigger) {
   if (!store) {
     const {createStore} = await import('./store.js');
     if (!store) {
-      store = createStore({compactFilters:true});
+      store = createStore();
       viewport.append(store.root);
     }
   }
@@ -45,8 +45,9 @@ document.addEventListener('click', event => {
     fallback.click();
   });
 });
+catalog.addEventListener('close',()=>store?.closeDetail());
 catalog.addEventListener('click', event => {
-  if (event.target === catalog || event.target.closest('[data-dismiss]')) catalog.close();
+  if (event.target === catalog || event.target.closest('.catalog-bar [data-dismiss]')) catalog.close();
 });
 
 // A click before this module loads follows the workflow link's fragment.

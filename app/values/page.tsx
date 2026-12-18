@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { coreValues } from "@/lib/core-values";
 import { Frame } from "@/app/experience/frame";
-import { ArrowUpRight } from 'lucide-react';
 import { callUrl } from "../landing/site-chrome";
 
 export const metadata = pageMetadata("/values");
@@ -59,8 +58,7 @@ export default function ValuesPage() {
     <main id="main" className="about-page values-page">
       <section className="about-hero values-hero wrap" aria-labelledby="values-title">
         <div className="about-hero-copy">
-          <p className="eyebrow">OUR CORE VALUES</p>
-          <h1 id="values-title"><span>Three values,</span> <span>said plainly.</span></h1>
+          <h1 id="values-title">Our core values</h1>
           <p className="about-intro">These values guide how we learn a business, work with its people, and see a project through to daily use.</p>
         </div>
         <nav className="values-index" aria-label="Our values">
@@ -86,14 +84,9 @@ export default function ValuesPage() {
           </section>
         ))}
       </div>
-      <section className="contact" aria-labelledby="values-close-title">
-        <div className="contact-content wrap">
-          <div className="contact-heading"><p className="eyebrow">LET’S BUILD WHAT’S NEXT</p><h2 id="values-close-title">We research. We build.<br />We ship.</h2></div>
-          <div className="contact-actions">
-            <p>Tell us where the work gets stuck.<br />Let’s make more room for what comes next.</p>
-            <a className="primary-button" href={callUrl} target="_blank" rel="noreferrer"><span>Tell us about your work</span><ArrowUpRight size={17} /></a>
-          </div>
-        </div>
+      <section className="contact wrap" aria-labelledby="values-close-title">
+        <h2 id="values-close-title">Where does your team get stuck?</h2>
+        <a className="btn" href={callUrl}>Book a walkthrough</a>
       </section>
     </main>
     </Frame>;

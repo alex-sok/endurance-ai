@@ -1,20 +1,8 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Btn — site-standard button with the two variants used everywhere.
- *
- * primary  — inkwell fill (#262510 bg, bone text). Main CTAs.
- * signal   — orange outlined (#f54e00 border + text). Secondary CTAs.
- * outline  — neutral outlined (surface border, ink text). Tertiary.
- * ghost    — no border (muted text, surface hover). Subtle actions.
- *
- * Works as <button> or <a> — pass `as="a"` with href/target/rel.
- *
- * Change a variant's visual once here; every instance updates.
- */
-
+// Shared portal and administration controls.
 const variants = {
-  primary:     "bg-ink text-bone hover:bg-[#141414] border-transparent",
+  primary:     "bg-ink text-bone hover:bg-ink/90 border-transparent",
   signal:      "text-signal border border-signal hover:bg-signal/5 bg-transparent",
   outline:     "text-ink border border-surface hover:bg-surface bg-transparent",
   ghost:       "text-muted-ash hover:text-ink hover:bg-surface border-transparent bg-transparent",
@@ -49,14 +37,13 @@ export function Btn<T extends "button" | "a" = "button">({
       className={cn(
         // Base
         "inline-flex items-center justify-center shrink-0",
-        "px-4 py-2 text-xs font-medium uppercase font-mono tracking-[0.1em]",
-        "transition-all duration-150",
-        "disabled:opacity-30 disabled:pointer-events-none",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/50",
+        "min-h-11 rounded-lg px-4 py-2 text-sm font-medium",
+        "transition-colors motion-reduce:transition-none duration-150",
+        "disabled:opacity-60 disabled:cursor-not-allowed",
+        "focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2",
         variants[variant],
         className
       )}
-      style={{ borderRadius: "4px" }}
       {...props}
     >
       {children}

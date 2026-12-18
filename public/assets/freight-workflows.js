@@ -435,7 +435,7 @@ function DetailPanel({
       ["Proof of delivery",load.pod?"On file":load.actualDeliveryAt?"Pending":"Not due"],
       ["Rate confirmation",load.confirmed?"Accepted":load.carrierContact?"Pending":"Unassigned"],
       ["Billing hold",load.billingHold||"None on record"]
-    ].map(([label,value])=>jsxs2("div",{children:[jsx3("dt",{children:label}),jsx3("dd",{children:value||"—"})]},label))}),
+    ].map(([label,value])=>jsxs2("div",{children:[jsx3("dt",{children:label}),jsx3("dd",{children:value||"–"})]},label))}),
     jsx3(Row,{className:"detail-acts",children: [
       jsx3("button",{className:"btn secondary","data-detail":"rate","data-id":load.key,children:load.carrierContact?"Rate Confirmation":"Assign carrier"}),
       load.actualDeliveryAt?jsx3("button",{className:"btn secondary","data-detail":"load","data-id":load.key,children:"Review billing"}):null

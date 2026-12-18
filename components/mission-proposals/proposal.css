@@ -1,3 +1,4 @@
+.mission-access,
 .mission-document {
   --mp-ink: #213840;
   --mp-blue: #4665bc;
@@ -6,6 +7,47 @@
   color: var(--mp-ink);
   font-family: var(--font-plex-sans), "Figtree", Arial, sans-serif;
   line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+:is(.mission-document, .mission-access) :focus-visible {
+  outline: .125rem solid var(--mp-blue);
+  outline-offset: .25rem;
+}
+.mission-access {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+.mission-access form { width: min(100%, 26rem); min-width: 0; }
+.mission-access img { width: 9rem; height: auto; }
+.mission-access h1 {
+  margin: 2.5rem 0 1rem;
+  font: 500 clamp(2rem, 5vw, 2.75rem)/1.1 var(--font-display), sans-serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.mission-access p { margin: 0; text-wrap: pretty; }
+.mission-access label { display: block; margin-top: 2rem; font-weight: 500; }
+.mission-access :is(input, button) {
+  width: 100%;
+  min-height: 2.875rem;
+  border-radius: .5rem;
+  font: inherit;
+  padding: .75rem 1rem;
+}
+.mission-access input {
+  display: block;
+  border: thin solid color-mix(in srgb, var(--mp-ink) 60%, var(--mp-paper));
+  margin-block: .5rem 1rem;
+}
+.mission-access button { background: var(--mp-blue); color: var(--mp-paper); cursor: pointer; }
+.mission-access button:hover { background: var(--mp-ink); }
+.mission-access button:disabled { cursor: progress; }
+.mission-access [role="alert"] { margin-top: 1rem; font-weight: 600; }
+.mission-access form > p:last-child { font-size: .9375rem; margin-top: 2rem; overflow-wrap: anywhere; }
+.mission-access a { text-underline-offset: .2em; text-decoration: underline; }
+.mission-document {
   max-width: 1440px;
   margin: auto;
   text-align: left;
@@ -27,7 +69,7 @@
 .mission-document h1,
 .mission-document h2,
 .mission-document h3 {
-  font-family: var(--font-display), inherit;
+  font-family: var(--font-display), var(--font-plex-sans), sans-serif;
   color: inherit;
   margin: 0;
   font-weight: 500;

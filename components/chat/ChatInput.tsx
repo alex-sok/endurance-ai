@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -37,42 +36,35 @@ export function ChatInput({ onSubmit, placeholder, disabled }: ChatInputProps) {
   const canSubmit = value.trim().length > 0 && !disabled;
 
   return (
-    <div
-      className="relative flex items-center gap-3 px-3 py-2 transition-all duration-150"
-      style={{
-        background: "transparent",
-        border: "1px solid #7a7974",
-        borderRadius: "0px",
-      }}
-    >
+    <div data-chat-input="" className="relative flex items-center gap-3 rounded-lg border border-stone-400 px-3 py-2 transition-colors duration-150 focus-within:border-stone-900">
       <textarea
         ref={textareaRef}
+        aria-label="Message"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={placeholder ?? "Ask anything…"}
         disabled={disabled}
         rows={1}
-        style={{ caretColor: "#262510", letterSpacing: "0.08px" }}
         className={cn(
-          "flex-1 resize-none overflow-hidden bg-transparent text-sm text-[#262510] placeholder:text-[#7a7974] focus:outline-none leading-relaxed min-h-[1.5rem] max-h-40",
+          "min-w-0 flex-1 resize-none overflow-hidden bg-transparent text-base text-stone-900 placeholder:text-stone-500 leading-relaxed min-h-[1.5rem] max-h-40",
           disabled && "opacity-40 cursor-not-allowed"
         )}
       />
-      <motion.button
+      <button
+        type="button"
+        aria-label="Send message"
         onClick={handleSubmit}
         disabled={!canSubmit}
-        whileTap={{ scale: 0.9 }}
         className={cn(
-          "shrink-0 w-7 h-7 flex items-center justify-center transition-all duration-150",
+          "shrink-0 size-11 flex items-center justify-center rounded-md transition-colors duration-150",
           canSubmit
-            ? "bg-[#262510] text-[#f7f7f4] hover:bg-[#141414]"
-            : "border border-[#e6e5e0] text-[#cdcdc9] cursor-not-allowed"
+            ? "bg-stone-900 text-stone-50 hover:bg-stone-800 motion-safe:active:scale-95 cursor-pointer"
+            : "bg-stone-100 text-stone-500 cursor-not-allowed"
         )}
-        style={{ borderRadius: "4px" }}
       >
-        <ArrowUp size={13} strokeWidth={2} />
-      </motion.button>
+        <ArrowUp size={18} strokeWidth={2} aria-hidden="true" />
+      </button>
     </div>
   );
 }

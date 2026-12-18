@@ -19,16 +19,14 @@ export default function Home() {
         <CityAtWork/>
         <aside className="pm-study" aria-label="Customer story">
           <div className="pm-width">
-            <div>
-              <p className="eyebrow ribbon-label">Case study</p>
-              <h3>Inside a freight brokerage</h3>
-            </div>
+            <h3>Inside a freight brokerage</h3>
             <div className="pm-findings">
-              <p>One customer reported that planning a truckload from a packing list took 30 seconds with brainOS, down from two hours by hand.</p>
+              <p>One customer reported that planning a truckload from a packing list took <strong>30 seconds with brainOS</strong>, down from two hours by hand.</p>
               <p>In a separate review of 24,299 priced loads at one brokerage, Margins caught 20 duplicate loads before payment.</p>
             </div>
             <nav aria-label="Freight evidence">
-              <a className="inline" href="/brain-os/use-cases">Read the case study</a>
+              <a className="inline" href="/brain-os/use-cases">Read the dispatch study</a>
+              <a className="inline" href="/case-studies/freight-load-planning">See the truckload planning test</a>
               <a className="inline" href="/margins/proof">See the Margins audit</a>
               <a className="inline" href="/research/freight-operations">Explore the freight data</a>
             </nav>
@@ -36,9 +34,8 @@ export default function Home() {
         </aside>
         <section id="belief" className="mission wrap" aria-labelledby="mission-title">
           <div className="story">
-            <p className="eyebrow">Our mission</p>
             <h2 id="mission-title">Give people time back.</h2>
-            <p className="lead">An hour spent chasing a receipt is an hour of someone’s life. We sit with the people doing the work to find those lost hours.</p>
+            <p className="lead">An hour spent chasing a receipt is an hour of someone’s life. We sit down with the people doing the work to find where those hours go.</p>
             <div className="actions">
               <a className="inline" href="/about">Meet Endurance</a>
               <a className="inline" href="/values">Our core values</a>

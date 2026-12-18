@@ -1,16 +1,19 @@
-name: Staging security
+name: Website security
 on:
   push:
     branches: [staging]
   pull_request:
-    branches: [staging]
+    branches: [staging, main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
 permissions:
   contents: read
 concurrency:
-  group: staging-security-${{ github.ref }}
+  group: website-security-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   verify:
+    # Main requires a distinct check so a staging push cannot satisfy it.
+    name: ${{ github.base_ref == 'main' && 'Production security' || 'verify' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:

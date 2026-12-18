@@ -1000,102 +1000,12 @@
 }
 
 /* =========================================================== Access */
-.invest-theme .inv-access {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(32px, 6vw, 96px);
-}
-
-.invest-theme .inv-access__inner {
-  max-width: 480px;
-  width: 100%;
-}
-
-.invest-theme .inv-access__title {
-  margin-top: 24px;
-  margin-bottom: 16px;
-  max-width: 18ch;
-}
-
-.invest-theme .inv-access__accent {
-  color: var(--inv-signal);
-}
-
-.invest-theme .inv-access__sub {
-  margin-bottom: 40px;
-  color: var(--inv-fg-muted);
-}
-
-.invest-theme .inv-access__form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.invest-theme .inv-access__field {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.invest-theme .inv-access__label {
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--inv-fg-muted);
-}
-
-.invest-theme .inv-access__input {
-  width: 100%;
-  background: var(--inv-bg-elev);
-  border: 1px solid var(--inv-divider);
-  color: var(--inv-fg-pure);
-  font-family: var(--inv-font-mono);
-  font-size: 16px;
-  padding: 16px 18px;
-  letter-spacing: 0.06em;
-  outline: 0;
-  transition: border-color 200ms var(--inv-ease);
-}
-
-.invest-theme .inv-access__input:focus {
-  border-color: var(--inv-signal);
-}
-
-.invest-theme .inv-access__submit {
-  align-self: flex-start;
-}
-
-.invest-theme .inv-access__submit[disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.invest-theme .inv-access__error {
-  color: var(--inv-signal);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-
-.invest-theme .inv-access__foot {
-  margin-top: 48px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--inv-fg-muted);
-}
-
-.invest-theme .inv-access__foot a {
-  color: var(--inv-fg);
-  text-decoration: none;
-  border-bottom: 1px solid var(--inv-divider);
-  padding-bottom: 2px;
-}
-
-.invest-theme .inv-access__foot a:hover {
-  border-color: var(--inv-signal);
+.invest-theme .briefing-access {
+  --access-paper: var(--inv-bg);
+  --access-field: var(--inv-bg-elev);
+  --access-ink: var(--inv-fg);
+  --access-secondary: var(--inv-fg-muted);
+  --access-focus: var(--inv-signal);
 }
 
 .invest-theme .sr-only {

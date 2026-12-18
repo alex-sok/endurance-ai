@@ -16,8 +16,8 @@ export function ArticleByline({ path }: { path: ArticlePath }) {
     { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}</time>;
   return <p className="source-line" data-byline="">
     By <a href="/about">{SITE_NAME}</a>
-    {dates && <> · Published {stamp(dates.published)}</>}
-    {dates && dates.modified !== dates.published && <> · Updated {stamp(dates.modified)}</>}
+    {dates && <>, published {stamp(dates.published)}</>}
+    {dates && dates.modified !== dates.published && <>, updated {stamp(dates.modified)}</>}
   </p>;
 }
 

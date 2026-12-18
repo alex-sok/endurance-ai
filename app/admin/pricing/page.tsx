@@ -1,3 +1,4 @@
+import { AdminPageFrame } from "@/components/admin/AdminPageFrame";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminAuthorized } from "@/lib/admin-auth";
@@ -6,11 +7,6 @@ export const dynamic = "force-dynamic";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-interface PriceBadgeProps {
-  label: string;
-  accent?: boolean;
-}
-
 interface TierProps {
   name: string;
   price: string;
@@ -18,111 +14,42 @@ interface TierProps {
   description: string;
 }
 
-// ── Components ────────────────────────────────────────────────────────────────
-
-function PriceBadge({ label, accent = false }: PriceBadgeProps) {
-  return (
-    <span
-      className="inline-block text-xs px-2.5 py-1 font-medium"
-      style={{
-        fontFamily:  "var(--font-jetbrains)",
-        borderRadius: "4px",
-        background:  accent ? "#262510" : "#f0efe9",
-        color:       accent ? "#f7f7f4" : "#262510",
-        border:      accent ? "1px solid #262510" : "1px solid #e6e5e0",
-      }}
-    >
-      {label}
-    </span>
-  );
-}
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p
-      className="text-[10px] uppercase mb-4"
-      style={{ color: "#7a7974", letterSpacing: "0.25em", fontFamily: "var(--font-jetbrains)" }}
-    >
-      {children}
-    </p>
-  );
-}
-
-function ServiceCard({
+function Service({
   title,
   tagline,
   description,
-  badges,
+  price,
   tiers,
   note,
 }: {
   title: string;
   tagline: string;
   description: string;
-  badges?: React.ReactNode;
+  price?: string;
   tiers?: TierProps[];
   note?: string;
 }) {
   return (
-    <div
-      className="p-6"
-      style={{ border: "1px solid #e6e5e0", borderRadius: "4px" }}
-    >
-      {/* Title row */}
-      <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-        <div>
-          <h3 className="text-base font-semibold" style={{ letterSpacing: "-0.02em" }}>
-            {title}
-          </h3>
-          <p className="text-xs mt-0.5" style={{ color: "#7a7974" }}>{tagline}</p>
-        </div>
-        {badges && <div className="flex flex-wrap gap-2">{badges}</div>}
-      </div>
-
-      {/* Description */}
-      <p className="text-sm leading-relaxed mb-4" style={{ color: "#4a4940", maxWidth: "680px" }}>
-        {description}
-      </p>
-
-      {/* Tier grid */}
+    <article className="border-t border-surface py-6">
+      <header className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-xl font-medium tracking-tight">{title}</h3>
+        {price && <strong className="font-medium">{price}</strong>}
+      </header>
+      <p className="mt-1 text-sm text-muted-ash">{tagline}</p>
+      <p className="mt-4 max-w-2xl text-base leading-relaxed">{description}</p>
       {tiers && (
-        <div className={`grid gap-3 ${tiers.length === 2 ? "grid-cols-1 sm:grid-cols-2" : tiers.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"}`}>
+        <ul className="mt-5 divide-y divide-surface">
           {tiers.map((tier) => (
-            <div
-              key={tier.name}
-              className="px-4 py-3"
-              style={{ background: "#f0efe9", borderRadius: "4px", border: "1px solid #e6e5e0" }}
-            >
-              <p
-                className="text-[10px] uppercase mb-1"
-                style={{ color: "#7a7974", letterSpacing: "0.2em", fontFamily: "var(--font-jetbrains)" }}
-              >
-                {tier.name}
-              </p>
-              <p className="text-lg font-semibold mb-0.5" style={{ letterSpacing: "-0.03em" }}>
-                {tier.price}
-              </p>
-              <p className="text-xs mb-2" style={{ color: "#7a7974", fontFamily: "var(--font-jetbrains)" }}>
-                {tier.duration}
-              </p>
-              <p className="text-xs leading-relaxed" style={{ color: "#4a4940" }}>
-                {tier.description}
-              </p>
-            </div>
+            <li key={tier.name} className="grid gap-1 py-4 text-sm sm:grid-cols-4 sm:gap-4">
+              <strong className="font-medium">{tier.name}</strong>
+              <p className="tabular-nums">{tier.price}<small className="block text-sm text-muted-ash">{tier.duration}</small></p>
+              <p className="sm:col-span-2">{tier.description}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-
-      {/* Note */}
-      {note && (
-        <p
-          className="text-xs mt-3"
-          style={{ color: "#7a7974", fontStyle: "italic", fontFamily: "var(--font-jetbrains)" }}
-        >
-          {note}
-        </p>
-      )}
-    </div>
+      {note && <p className="mt-3 text-sm text-muted-ash">{note}</p>}
+    </article>
   );
 }
 
@@ -137,7 +64,7 @@ const SERVICES = [
         tagline: "Know exactly where AI moves the needle — before you spend anything.",
         description:
           "We come in, look at what you're doing, what you're not doing, and tell you exactly where AI can generate real ROI — and where it's a waste of money. One flat fee. No retainer. No obligation to continue. You walk away with a prioritized roadmap you can act on immediately, whether you work with us or not. Most companies spending on AI without this are guessing.",
-        badges: <PriceBadge label="$999 flat" accent />,
+        price: "$999 flat",
       },
     ],
   },
@@ -352,72 +279,20 @@ export default async function PricingPage() {
   if (!allowed) redirect("/admin");
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ background: "#f7f7f4", color: "#262510", fontFamily: "var(--font-figtree)" }}
-    >
-      <div className="max-w-4xl mx-auto px-6 py-16">
-
-        {/* Header */}
-        <div className="flex items-center justify-between mb-10">
-          <div>
-            <p
-              className="text-xs mb-2 uppercase"
-              style={{ color: "#7a7974", letterSpacing: "0.25em", fontFamily: "var(--font-jetbrains)" }}
-            >
-              Endurance AI Labs
-            </p>
-            <h1 className="text-2xl font-semibold" style={{ letterSpacing: "-0.025em" }}>
-              Services & Pricing
-            </h1>
-            <p className="text-sm mt-1" style={{ color: "#7a7974" }}>
-              Offerings, tiers, and descriptions
-            </p>
-          </div>
-          <a
-            href="/admin"
-            className="text-xs px-4 py-2 transition-colors hover:bg-[#e6e5e0]"
-            style={{
-              border:       "1px solid #cdcdc9",
-              borderRadius: "4px",
-              fontFamily:   "var(--font-jetbrains)",
-              letterSpacing: "0.1em",
-              color:        "#7a7974",
-            }}
-          >
-            ← Mission Control
-          </a>
-        </div>
-
-        {/* Services */}
-        {SERVICES.map(({ section, items }) => (
-          <section key={section} className="mb-10">
-            <SectionLabel>{section}</SectionLabel>
-            <div className="space-y-4">
-              {items.map((item) => (
-                <ServiceCard key={item.title} {...item} />
-              ))}
-            </div>
-          </section>
-        ))}
-
-        {/* Footer note */}
-        <div
-          className="mt-6 px-5 py-4 text-sm"
-          style={{ border: "1px solid #e6e5e0", borderRadius: "4px", color: "#7a7974" }}
-        >
-          All prices in USD. Enterprise and custom scopes available on request. Contact{" "}
-          <a
-            href="mailto:hello@endurancelabs.ai"
-            className="underline underline-offset-2"
-            style={{ color: "#262510" }}
-          >
-            hello@endurancelabs.ai
-          </a>{" "}
-          to discuss scope.
-        </div>
-
-      </div>
-    </div>
+    <AdminPageFrame title="Services and pricing" description="Service packages, tiers and fees.">
+      {SERVICES.map(({ section, items }) => (
+        <section key={section} className="mb-10">
+          <h2 className="mb-4 text-2xl font-medium tracking-tight">{section}</h2>
+          {items.map((item) => <Service key={item.title} {...item} />)}
+        </section>
+      ))}
+      <footer className="border-t border-surface pt-5 text-sm text-muted-ash">
+        All prices in USD. Enterprise and custom scopes available on request. Contact{" "}
+        <a href="mailto:hello@endurancelabs.ai" className="text-ink underline underline-offset-2">
+          hello@endurancelabs.ai
+        </a>{" "}
+        to discuss scope.
+      </footer>
+    </AdminPageFrame>
   );
 }

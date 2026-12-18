@@ -117,7 +117,7 @@ export function BrainOSConsole({ variant = "embedded" }: { variant?: "embedded" 
         <div className="bpos-bar">
           <span className="bpos-brand">
             <span className="bpos-sq">B</span>
-            <b>brainOS</b>
+            <b>BrainOS</b>
             <span className="bpos-plat">{d.name}</span>
           </span>
           <nav className="bpos-mods" aria-label="Modules">
@@ -157,12 +157,12 @@ export function BrainOSConsole({ variant = "embedded" }: { variant?: "embedded" 
           {showBand ? (
             <div className="bpos-band">
               {view.ticker ? (
-                <div className="bpos-ticker" aria-label="Market inputs">
+                <aside className="bpos-ticker">
                   <span className="bpos-tick-kick">
                     <i className="bpos-pulse" />
                     Market
                   </span>
-                  <div className="bpos-tick-scroll">
+                  <section className="bpos-tick-scroll" aria-label="Market inputs" tabIndex={0}>
                     {view.ticker.map((t) => (
                       <span className="bpos-tick" key={t[0]}>
                         <em>{t[0]}</em>
@@ -170,13 +170,13 @@ export function BrainOSConsole({ variant = "embedded" }: { variant?: "embedded" 
                         {t[2] ? <i>{t[2]}</i> : null}
                       </span>
                     ))}
-                  </div>
-                </div>
+                  </section>
+                </aside>
               ) : null}
               <div className="bpos-band-in">
                 <div className="bpos-band-head">
                   <div>
-                    <p className="bpos-band-kick">{d.name} — period operating report</p>
+                    <p className="bpos-band-kick">{d.name} · period operating report</p>
                     <h3>{view.bandTitle}</h3>
                   </div>
                   <span className="bpos-band-meta">{view.bandMeta}</span>

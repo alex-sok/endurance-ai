@@ -1,3 +1,5 @@
+import { DirectoryIntro } from "@/app/experience/directory-intro";
+import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
 import { StructuredData } from "@/app/structured-data";
@@ -19,14 +21,13 @@ export default function Products() {
       })) },
     }]}/>
     <main id="main" className={ui.page}>
-      <header className="wrap directory-intro">
-        <p className="eyebrow">Endurance AI Labs · Products</p>
+      <DirectoryIntro path="/products">
         <h1>Which Endurance product fits your team?</h1>
         <p className="lead">Find answers in company records with brainOS. Financial Ops uses brainOS to reconcile payments. Margins handles freight broker commissions. Endurance CRM tracks sales follow-ups. Looking Glass is an outer-loop IDE for teams working with coding agents.</p>
         <nav className={ui.links} aria-label="On this page">
           <a href="#pricing">Pricing</a>{choices.map(c => <a key={c.name} href={"#" + c.path.slice(1)}>{c.name}</a>)}
         </nav>
-      </header>
+      </DirectoryIntro>
       <section className={`wrap ${styles.compare} ${styles.summary}`} id="pricing">
         <h2>Compare scope and cost</h2>
         <ComparisonTable/>
@@ -37,11 +38,11 @@ export default function Products() {
       </section>
       {choices.map(item => <section key={item.name} id={item.path.slice(1)} className="wrap chapter ledger">
         <div><p className="eyebrow">{item.buyer}</p><h2>{item.name}</h2>
-          <GuideLink className={ui.source} href={item.path}>Explore {item.name} ↗</GuideLink>
+          <GuideLink className={ui.source} href={item.path}>Explore {item.name}<ArrowUpRight size={18} aria-hidden="true"/></GuideLink>
         </div>
         <div className="ledger-text">
           <h3>{item.question}</h3><p>{item.start}</p><p>{item.limit}</p>
-          <GuideLink className={ui.source} href={item.proof}>{item.link} ↗</GuideLink>
+          <GuideLink className={ui.source} href={item.proof}>{item.link}<ArrowUpRight size={18} aria-hidden="true"/></GuideLink>
         </div>
       </section>)}
       <section id="credits" className="wrap chapter ledger">

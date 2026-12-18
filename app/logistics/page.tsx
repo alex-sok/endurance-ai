@@ -1,4 +1,8 @@
-import { cookies } from "next/headers";
+import { LenisProvider } from "./lib/lenis-provider";
+import { ProgressIndicator } from "./components/ProgressIndicator";
+import { Preloader } from "./components/Preloader";
+import { V2Nav } from "./components/V2Nav";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { allowed, gateCookie } from "@/lib/gates";
 import { Hero } from "./sections/Hero";
@@ -15,6 +19,17 @@ import { Edge } from "./sections/Edge";
 import { Close } from "./sections/Close";
 
 /**
+ * Runs during HTML parse, before paint and before hydration: stamps
+ * data-run on the preloader overlay (the element right above this
+ * script) only for first-visit + motion-OK sessions. The overlay is
+ * display:none without the attribute, so repeat visitors never see a
+ * flash. The attribute lives on the preloader's own div (which sets
+ * suppressHydrationWarning) — NOT on <html>, which React owns and
+ * would flag as a hydration mismatch. See components/Preloader.tsx.
+ */
+const INTRO_SNIPPET = `try{var p=document.querySelector(".v2-preloader");if(p&&!sessionStorage.getItem("logi-intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){p.setAttribute("data-run","");sessionStorage.setItem("logi-intro-seen","1")}}catch(e){}`;
+
+/**
  * /logistics — the investor page.
  *
  * Twelve sections, in narrative order. Each is a self-contained beat
@@ -26,8 +41,14 @@ import { Close } from "./sections/Close";
  */
 export default async function LogisticsPage() {
   if (!await allowed("logistics",(await cookies()).get(gateCookie("logistics"))?.value)) redirect("/logistics/access");
+  const nonce = (await headers()).get('x-page-nonce') ?? undefined;
   return (
     <main>
+      <Preloader />
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: INTRO_SNIPPET }} />
+      <LenisProvider />
+      <ProgressIndicator />
+      <V2Nav />
       <Hero />
       <hr className="logi-rule" />
       <Problem />

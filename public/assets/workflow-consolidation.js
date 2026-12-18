@@ -106,7 +106,7 @@ export const workflowGroups = [
       'Prepare the customer business review with recovery actions, owners and a growth recommendation.']
   },
   {
-    ids:['cn-bid-triage','bid-intake','cn-prequal'],
+    ids:['cn-bid-triage','bid-intake','cn-owner-prequal'],
     description:'Turn bid invitations into qualified pursuits with a documented go/no-go screen.',
     steps:['Extract the invitation, due dates, addenda, trade scope and owner prequalification requirements.',
       'Check market and scope fit, lead time, margin, team capacity, and prerequisites.',

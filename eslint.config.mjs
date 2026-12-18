@@ -6,6 +6,11 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   // Override default ignores of eslint-config-next.
+  {
+    // Keep the supplied financial model byte-identical to its source.
+    files: ["public/assets/bov-ppm-logic.js"],
+    rules: { "import/no-anonymous-default-export": "off" },
+  },
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",

@@ -46,56 +46,51 @@ export default async function AdminPage() {
   const message = MESSAGES[new Date().getDay() % MESSAGES.length];
 
   return (
-    <div className="min-h-screen" style={{ background: "#f7f7f4", color: "#262510", fontFamily: "var(--font-figtree)" }}>
-      <div className="max-w-2xl mx-auto px-6 py-16">
-        <div className="mb-10">
-          <Image unoptimized width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-5 w-auto mb-3" />
-          <h1 className="text-2xl font-semibold" style={{ letterSpacing: "-0.025em" }}>Mission Control</h1>
-          <p className="text-sm mt-1" style={{ color: "#7a7974" }}>Portal Administration</p>
-        </div>
+    <main className={isAuthenticated ? "min-h-screen bg-bone text-ink" : "grid min-h-svh items-center bg-bone text-ink"}>
+      <section className={isAuthenticated ? "mx-auto w-full max-w-3xl px-6 py-16" : "mx-auto w-full max-w-md px-6 py-12"}>
+        <header className="mb-8">
+          <Image unoptimized width={811} height={117} src="/logo-endurance.svg" alt="Endurance AI Labs" className="h-5 w-auto mb-8" />
+          <h1 className="text-4xl font-medium tracking-tight">Mission Control</h1>
+          <p className="mt-2 text-base text-muted-ash">Portal administration</p>
+        </header>
 
         {isAuthenticated && stats ? (
           <>
-            {/* Stats strip */}
-            <div className="grid grid-cols-3 gap-3 mb-8">
+            <ul className="mb-8 grid gap-4 sm:grid-cols-3">
               {[
                 { label: "Portals Created", value: stats.portals, sub: `${stats.published} live` },
                 { label: "RAG Chunks", value: stats.chunks.toLocaleString(), sub: "indexed & embedded" },
                 { label: "Today's Mandate", value: null, quote: message },
               ].map(({ label, value, sub, quote }) => (
-                <div
+                <li
                   key={label}
-                  className="px-4 py-4 flex flex-col justify-between"
-                  style={{ border: "1px solid #e6e5e0", borderRadius: "4px", minHeight: "80px" }}
+                  className="flex min-h-24 flex-col justify-between border-t border-surface py-4"
                 >
-                  <p
-                    className="text-[10px] uppercase tracking-[0.2em] mb-2"
-                    style={{ color: "#7a7974", fontFamily: "var(--font-jetbrains)" }}
-                  >
+                  <p className="mb-2 text-sm text-muted-ash">
                     {label}
                   </p>
                   {quote ? (
-                    <p className="text-sm font-medium leading-snug" style={{ color: "#262510", letterSpacing: "-0.01em" }}>
+                    <p className="text-sm font-medium leading-snug">
                       &ldquo;{quote}&rdquo;
                     </p>
                   ) : (
                     <>
-                      <p className="text-3xl font-semibold" style={{ letterSpacing: "-0.04em", color: "#262510" }}>
+                      <p className="text-3xl font-medium tracking-tight tabular-nums">
                         {value}
                       </p>
-                      <p className="text-xs mt-1" style={{ color: "#7a7974" }}>{sub}</p>
+                      <p className="mt-1 text-sm text-muted-ash">{sub}</p>
                     </>
                   )}
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
             <AdminDashboard />
           </>
         ) : (
           <AdminLogin />
         )}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

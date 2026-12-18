@@ -37,8 +37,8 @@
   --ai: var(--brand-brown);
   --ai-light: var(--brand-secondary);
   --forest: var(--brand-ink);
-  --on-forest: var(--brand-inset);
-  --forest-muted: var(--brand-rule);
+  --on-forest: light-dark(var(--brand-inset),var(--brand-ink));
+  --forest-muted: light-dark(var(--brand-rule),var(--brand-text));
   --r-sm: 8px;
   --radius: 16px;
   --r-lg: 24px;
@@ -766,9 +766,9 @@ main:focus-visible .page-heading h1 {
 }
 .editorial-card {
   background:
-    radial-gradient(ellipse at 20% 135%, #a68a7166, transparent 64%),
-    radial-gradient(ellipse at 75% -20%, var(--brand-brown), transparent 65%),
-    var(--forest);
+    radial-gradient(ellipse at 20% 135%, light-dark(#a68a7166,#a68a7126), transparent 64%),
+    radial-gradient(ellipse at 75% -20%, light-dark(var(--brand-brown),#efa87526), transparent 65%),
+    light-dark(var(--forest),var(--brand-inset));
   color: var(--on-forest);
 }
 .editorial-card .eyebrow {
@@ -800,7 +800,7 @@ main:focus-visible .page-heading h1 {
   margin-bottom: var(--s6);
 }
 .editorial-card:hover {
-  background-color: var(--brand-deep);
+  background-color: light-dark(var(--brand-deep),var(--brand-secondary));
 }
 .editorial-link > span {
   transition: transform var(--fast) var(--ease);

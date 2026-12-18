@@ -28,6 +28,102 @@ export const constructionSources = [
 
 export const constructionWorkflows = [
   {
+    "id": "cn-certified-payroll",
+    "name": "Certified Payroll & Public Works Reporting",
+    "team": "Payroll",
+    "description": "Produce weekly certified payroll for every public job and submit it to each awarding agency's portal.",
+    "trigger": "Weekly payroll closes on a prevailing wage job",
+    "systems": "Payroll, timecards, wage determinations and agency portals",
+    "steps": [
+      "Map each worker's hours to the correct classification.",
+      "Check wages and fringes against the wage determination.",
+      "Prepare the certified payroll report for each agency."
+    ],
+    "example": "Week 32 on the Riverside Library job flags one apprentice ratio issue before submission.",
+    "output": "Weekly certified payroll reports for each awarding agency",
+    "approval": "The payroll manager signs each statement of compliance."
+  },
+  {
+    "id": "cn-lien-waivers",
+    "name": "Lien Rights and Waivers",
+    "team": "Project Accounting",
+    "description": "Send preliminary notices to owners and lenders on time and collect the right waivers from subs before each payment, so no lien rights are lost.",
+    "trigger": "A new job starts or a pay application is due",
+    "systems": "Contracts, job records, pay applications and state notice rules",
+    "steps": [
+      "Calculate notice deadlines by state and job.",
+      "Send preliminary notices and track delivery.",
+      "Collect conditional and unconditional waivers before releasing payment."
+    ],
+    "example": "Three preliminary notices are due Friday. Two subs are missing conditional waivers for the June draw.",
+    "output": "Preliminary notices for owners and lenders and a waiver log",
+    "approval": "A project accountant approves each notice."
+  },
+  {
+    "id": "cn-surety-package",
+    "name": "Surety Bonding Package",
+    "team": "Finance",
+    "description": "Produce the surety submission for your bond agent and underwriter: WIP schedule, backlog, job history, resumes and financial tie-out, to support higher bond limits.",
+    "trigger": "Year end financials or a larger bid opportunity",
+    "systems": "WIP schedule, financial statements, backlog and job history",
+    "steps": [
+      "Tie the WIP schedule to the financial statements.",
+      "Summarize backlog, job history and key resumes.",
+      "Draft the bonding capacity memo and submission."
+    ],
+    "example": "WIP ties to the audited statements within $2,000. The memo supports raising the single job limit to $25M.",
+    "output": "A surety submission for the bond agent and underwriter",
+    "approval": "The CFO approves the submission."
+  },
+  {
+    "id": "cn-bid-soq",
+    "name": "Bid Proposal and SOQ Package",
+    "team": "Preconstruction",
+    "description": "Assemble the proposal or statement of qualifications for the owner's selection committee: narrative, past performance, key personnel, safety record and schedule approach.",
+    "trigger": "An RFP or RFQ is received",
+    "systems": "Project history, resumes, safety records and the solicitation documents",
+    "steps": [
+      "Extract requirements into a compliance checklist.",
+      "Select relevant past projects and key personnel.",
+      "Assemble the formatted proposal."
+    ],
+    "example": "The RFQ requires five similar projects. Seven qualify and the checklist shows two open items.",
+    "output": "A formatted proposal or SOQ for the owner's selection committee",
+    "approval": "The preconstruction director approves the final package."
+  },
+  {
+    "id": "cn-delay-claim",
+    "name": "Delay and Change Claim Package",
+    "team": "Project Controls",
+    "description": "Build the request for equitable adjustment for the owner or construction manager, with schedule impacts, daily reports and cost evidence attached.",
+    "trigger": "A delay or changed condition affects the schedule",
+    "systems": "Contracts, schedule, daily reports, timesheets and cost reports",
+    "steps": [
+      "Identify the delay events and tie them to the schedule.",
+      "Quantify time and cost impacts from records.",
+      "Draft the claim narrative with exhibits."
+    ],
+    "example": "A 23-day foundation delay supports a $412,000 request for equitable adjustment.",
+    "output": "A claim package for the owner or construction manager",
+    "approval": "The project executive approves the claim before submission."
+  },
+  {
+    "id": "cn-prequal",
+    "name": "Subcontractor Prequal Responder",
+    "team": "Risk",
+    "description": "Complete owner and general contractor prequalification questionnaires from safety stats, financials, insurance and policies already in BrainOS.",
+    "trigger": "A prequalification request arrives",
+    "systems": "Safety logs, financials, insurance certificates and policies",
+    "steps": [
+      "Map each question to stored records.",
+      "Fill answers and attach required documents.",
+      "Flag questions that need a person to answer."
+    ],
+    "example": "A 140-question form is 92% complete. EMR and insurance limits are attached.",
+    "output": "A completed prequalification submission for the owner or GC",
+    "approval": "A risk manager reviews answers before submission."
+  },
+  {
     "id": "cn-field-log",
     "name": "Daily Field Report",
     "team": "Operations",
@@ -188,7 +284,7 @@ export const constructionWorkflows = [
     "approval": "Business development director approves outreach."
   },
   {
-    "id": "cn-prequal",
+    "id": "cn-owner-prequal",
     "name": "Owner Prequalification",
     "team": "Sales",
     "description": "Check eligibility before committing estimating hours.",

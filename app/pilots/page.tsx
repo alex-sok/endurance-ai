@@ -1,3 +1,4 @@
+import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -23,15 +24,14 @@ export default function Pilots() {
       })) },
     }]}/>
     <main id="main" className={ui.page}>
-      <header className="wrap directory-intro">
-        <p className="eyebrow">brainOS · Read-only exercises</p>
+      <DirectoryIntro path="/pilots">
         <h1>{title}</h1>
         <p className="lead">Pick one workflow. Run four fictional records through your current process and compare the results with the answer key. Each kit includes a CSV and six checks before you connect real data.</p>
         <nav className={ui.links} aria-label="Plan a workflow pilot">
           <a href="#baseline">Check production readiness</a>
           <a href="/compatibility">Check software compatibility</a>
         </nav>
-      </header>
+      </DirectoryIntro>
       <nav className={`wrap ${styles.directory}`} aria-label="Industry pilot kits">
         {plans.map(plan => <a key={plan.slug} href={pilotPath(plan.slug)}>
           <span>{plan.industry}</span><div><h2>{plan.title}</h2><p>{plan.goal}</p></div>

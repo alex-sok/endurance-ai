@@ -25,11 +25,11 @@ export function AdminSignOut() {
   }
 
   return (
-    <div>
-      <button type="button" className="p-4" onClick={signOut} disabled={state === "pending"}>
+    <>
+      <button type="button" className="min-h-11 cursor-pointer text-muted-ash hover:underline disabled:cursor-progress" onClick={signOut} disabled={state === "pending"}>
         {state === "pending" ? "Signing out…" : "Sign out"}
       </button>
-      {state === "error" && <span role="alert">Couldn’t confirm sign-out. Try again.</span>}
-    </div>
+      {state === "error" && <p role="alert">Couldn’t confirm sign-out. Try again.</p>}
+    </>
   );
 }

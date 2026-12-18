@@ -61,7 +61,7 @@ export function committee(state) {
 export function underwritingResult(input,deal) {
   const [model,downside]=scenarios(input);
   const irr = ({cashFlow,equity})=>{
-    if(cashFlow.at(-1)<=0) return '—';
+    if(cashFlow.at(-1)<=0) return '–';
     let low=-.9999, high=1;
     const pv=r=>cashFlow.reduce((sum,v,i)=>sum+v/(1+r)**(i+1),0);
     while(pv(high)>equity) high*=2;
@@ -72,7 +72,7 @@ export function underwritingResult(input,deal) {
     }
     return pct(high*100);
   };
-  const maxLoan=m=>m.service?money(input.noi*(m===downside?.9:1)*m.debt/(1.25*m.service)):'—';
+  const maxLoan=m=>m.service?money(input.noi*(m===downside?.9:1)*m.debt/(1.25*m.service)):'–';
   return stats([['Going-in cap',pct(model.cap*100)],['DSCR',ratio(model.dscr)],['Equity multiple',ratio(model.multiple)],['Initial equity',compact(model.equity)]]) +
     table(['Metric','Base','Downside'],[
       ['Levered IRR',irr(model),irr(downside)],['Debt at closing',money(model.debt),money(downside.debt)],

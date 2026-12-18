@@ -66,11 +66,10 @@ export function AccessForm({ from, configError }: AccessFormProps) {
   }
 
   return (
-    <form className="logi-access__form" onSubmit={onSubmit} noValidate>
-      <label className="logi-access__field">
-        <span className="logi-mono logi-access__label">Access phrase</span>
+    <form onSubmit={onSubmit} noValidate>
+      <label>
+        Access phrase
         <input
-          className="logi-access__input"
           type="password"
           name="password"
           autoComplete="off"
@@ -86,16 +85,14 @@ export function AccessForm({ from, configError }: AccessFormProps) {
       </label>
       <button
         type="submit"
-        className="logi-cta logi-access__submit"
         disabled={submitting || password.length === 0}
       >
-        {submitting ? "Verifying…" : "Unlock →"}
+        {submitting ? "Verifying…" : "Open briefing"}
       </button>
       {error ? (
         <p
           id="logi-access-error"
           role="alert"
-          className="logi-mono logi-access__error"
         >
           {error}
         </p>

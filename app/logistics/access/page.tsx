@@ -22,22 +22,13 @@ export default async function AccessPage({
 }) {
   const params = await searchParams;
   return (
-    <main className="logi-access">
-      <div className="logi-access__inner">
-        <div className="logi-tag">Endurance Logistics</div>
-        <h1 className="logi-display-sm logi-access__title">
-          This page is{" "}
-          <span className="logi-access__accent">password protected</span>.
-        </h1>
-        <p className="logi-body logi-body-muted logi-access__sub">
-          Enter the access phrase you were sent.
-        </p>
+    <main className="briefing-access">
+      <section aria-labelledby="access-title">
+        <h1 id="access-title">Endurance Logistics</h1>
+        <p>Enter the access phrase you received to open this private briefing.</p>
         <AccessForm from={params.from} configError={params.err === "config"} />
-        <p className="logi-mono logi-access__foot">
-          Trouble getting in? Email{" "}
-          <a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a>.
-        </p>
-      </div>
+        <p>Need help? <a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a></p>
+      </section>
     </main>
   );
 }

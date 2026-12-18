@@ -42,18 +42,18 @@ export default function AdminLogin() {
     <form onSubmit={handleSubmit} className="space-y-6">
       <UnderlineField label="Work email" type="email" value={email} autoComplete="username" autoFocus required onChange={e => setEmail(e.target.value)} />
       <UnderlineField
-        label="Password"
+        label="Admin password"
+        autoComplete="current-password"
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         required
         placeholder="Enter password"
         error={error}
-        autoComplete="current-password"
       />
       <UnderlineField label="Authenticator code" inputMode="numeric" autoComplete="one-time-code" value={code} required pattern="[0-9]{6}" onChange={e => setCode(e.target.value)} />
       <Btn type="submit" disabled={loading || !password || !email || code.length !== 6} className="w-full py-2.5">
-        {loading ? "Authenticating…" : "Access Mission Control →"}
+        {loading ? "Authenticating…" : "Sign in"}
       </Btn>
     </form>
   );

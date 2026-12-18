@@ -1,3 +1,4 @@
+import { AdminPageFrame, AdminStats, AdminTable } from "@/components/admin/AdminPageFrame";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { adminAuthorized } from "@/lib/admin-auth";
@@ -105,13 +106,6 @@ function fmt(iso: string) {
   });
 }
 
-function scoreColor(score: number | null): string {
-  if (score === null) return "#cdcdc9";
-  if (score >= 75)   return "#16a34a"; // green
-  if (score >= 50)   return "#f54e00"; // orange
-  return "#7a7974";                    // muted
-}
-
 function scoreLabel(score: number | null): string {
   if (score === null) return "—";
   if (score >= 75)    return `🔥 ${score}`;
@@ -179,267 +173,69 @@ export default async function OpsPage() {
   const failCount = health.filter((h) => !h.ok).length;
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ background: "#f7f7f4", color: "#262510", fontFamily: "var(--font-figtree)" }}
-    >
-      <div className="max-w-4xl mx-auto px-6 py-16">
-
-        {/* Header */}
-        <div className="flex items-center justify-between mb-10">
-          <div>
-            <p
-              className="text-xs mb-2 uppercase"
-              style={{ color: "#7a7974", letterSpacing: "0.25em", fontFamily: "var(--font-jetbrains)" }}
-            >
-              Endurance AI Labs
-            </p>
-            <h1 className="text-2xl font-semibold" style={{ letterSpacing: "-0.025em" }}>
-              Operations
-            </h1>
-            <p className="text-sm mt-1" style={{ color: "#7a7974" }}>
-              System health · Leads · Activity
-            </p>
-          </div>
-          <a
-            href="/admin"
-            className="text-xs px-4 py-2 transition-colors"
-            style={{
-              border: "1px solid #cdcdc9", borderRadius: "4px",
-              fontFamily: "var(--font-jetbrains)", letterSpacing: "0.1em",
-              color: "#7a7974",
-            }}
-          >
-            ← Mission Control
-          </a>
-        </div>
-
-        {/* ── Today at a glance ─────────────────────────────────────────── */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
-          {[
-            { label: "Site Visits Today",   value: todaySiteSessions.length },
-            { label: "Chat Opens Today",    value: todayChatOpens },
-            { label: "Leads Today",         value: todayLeads },
-            { label: "Leads This Week",     value: weekLeads },
-          ].map(({ label, value }) => (
-            <div
-              key={label}
-              className="px-5 py-4"
-              style={{ border: "1px solid #e6e5e0", borderRadius: "4px" }}
-            >
-              <p
-                className="text-[10px] uppercase mb-2"
-                style={{ color: "#7a7974", letterSpacing: "0.2em", fontFamily: "var(--font-jetbrains)" }}
-              >
-                {label}
+    <AdminPageFrame title="Operations" description="System health, leads and recent activity.">
+      <AdminStats entries={[
+        ["Site visits today", todaySiteSessions.length],
+        ["Chat opens today", todayChatOpens],
+        ["Leads today", todayLeads],
+        ["Leads this week", weekLeads],
+      ]} />
+      <section className="mb-10">
+        <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-medium tracking-tight">System health</h2>
+          <p className={allOk ? "text-sm" : "text-sm font-semibold text-destructive"}>
+            {allOk ? "All systems operational" : `${failCount} issue${failCount > 1 ? "s" : ""} detected`}
+          </p>
+        </header>
+        <ul className="divide-y divide-surface border-y border-surface text-sm">
+          {health.map((check) => (
+            <li key={check.name} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
+              {check.name}
+              <p className={check.ok ? "tabular-nums text-muted-ash" : "text-destructive"}>
+                {check.ok ? `${check.latency} ms` : "Down"}
               </p>
-              <p className="text-3xl font-semibold" style={{ letterSpacing: "-0.04em" }}>
-                {value}
-              </p>
-            </div>
+              {!check.ok && check.detail && <p className="basis-full wrap-anywhere">{check.detail}</p>}
+            </li>
           ))}
-        </div>
-
-        {/* ── System health ──────────────────────────────────────────────── */}
-        <section className="mb-10">
-          <div className="flex items-center justify-between mb-3">
-            <h2
-              className="text-xs uppercase"
-              style={{ color: "#7a7974", letterSpacing: "0.2em", fontFamily: "var(--font-jetbrains)" }}
-            >
-              System Health
-            </h2>
-            <span
-              className="text-xs px-2 py-0.5"
-              style={{
-                fontFamily: "var(--font-jetbrains)",
-                borderRadius: "4px",
-                background: allOk ? "#dcfce7" : "#fee2e2",
-                color:      allOk ? "#16a34a"  : "#dc2626",
-                border:     `1px solid ${allOk ? "#bbf7d0" : "#fecaca"}`,
-              }}
-            >
-              {allOk ? "All systems operational" : `${failCount} issue${failCount > 1 ? "s" : ""} detected`}
-            </span>
-          </div>
-
-          <div style={{ border: "1px solid #e6e5e0", borderRadius: "4px", overflow: "hidden" }}>
-            {health.map((h, i) => (
-              <div
-                key={h.name}
-                className="flex items-center justify-between px-5 py-3"
-                style={{ borderBottom: i < health.length - 1 ? "1px solid #e6e5e0" : undefined }}
-              >
-                <div className="flex items-center gap-3">
-                  <span style={{ fontSize: "8px", color: h.ok ? "#16a34a" : "#dc2626" }}>
-                    {h.ok ? "●" : "●"}
-                  </span>
-                  <span className="text-sm" style={{ color: h.ok ? "#262510" : "#dc2626" }}>
-                    {h.name}
-                  </span>
-                  {!h.ok && h.detail && (
-                    <span className="text-xs" style={{ color: "#dc2626", fontFamily: "var(--font-jetbrains)" }}>
-                      {h.detail}
-                    </span>
-                  )}
-                </div>
-                <span
-                  className="text-xs"
-                  style={{ color: "#cdcdc9", fontFamily: "var(--font-jetbrains)" }}
-                >
-                  {h.ok ? `${h.latency}ms` : "❌ down"}
-                </span>
-              </div>
+        </ul>
+      </section>
+      <section className="mb-10">
+        <h2 className="mb-3 text-xl font-medium tracking-tight">Recent leads</h2>
+        {!leads.length ? (
+          <p>No leads yet. Lead capture requires the 011_site_leads migration.</p>
+        ) : (
+          <AdminTable label="Recent leads" headings={["Contact", "Company", "Type", "Score", "Time"]}>
+            {leads.map((lead) => (
+              <tr key={lead.id}>
+                <td>{lead.name || "—"}<p>{lead.email || "—"}</p></td>
+                <td>{lead.company || "—"}</td>
+                <td>{lead.type.replace("lead-capture", "chat").replace("mission-intake", "intake").replace("talk-to-team", "talk")}</td>
+                <td>{scoreLabel(lead.score)}</td>
+                <td>{fmt(lead.created_at)}</td>
+              </tr>
             ))}
-          </div>
-        </section>
-
-        {/* ── Recent leads ───────────────────────────────────────────────── */}
-        <section className="mb-10">
-          <h2
-            className="text-xs uppercase mb-3"
-            style={{ color: "#7a7974", letterSpacing: "0.2em", fontFamily: "var(--font-jetbrains)" }}
-          >
-            Recent Leads
-          </h2>
-
-          {leads.length === 0 ? (
-            <div
-              className="text-center py-12 text-sm"
-              style={{ border: "1px solid #e6e5e0", borderRadius: "4px", color: "#cdcdc9" }}
-            >
-              No leads yet — run the SQL migration (011_site_leads) to enable.
-            </div>
-          ) : (
-            <div style={{ border: "1px solid #e6e5e0", borderRadius: "4px", overflow: "hidden" }}>
-              {/* Header row */}
-              <div
-                className="grid px-5 py-2 text-[10px] uppercase"
-                style={{
-                  gridTemplateColumns: "1fr 1fr 120px 80px 160px",
-                  background: "#e6e5e0", color: "#7a7974",
-                  letterSpacing: "0.2em", fontFamily: "var(--font-jetbrains)",
-                  borderBottom: "1px solid #cdcdc9",
-                }}
-              >
-                <span>Contact</span>
-                <span>Company</span>
-                <span>Type</span>
-                <span>Score</span>
-                <span>Time</span>
-              </div>
-
-              {leads.map((lead, i) => (
-                <div
-                  key={lead.id}
-                  className="grid px-5 py-3 items-center hover:bg-[#e6e5e0]/30 transition-colors"
-                  style={{
-                    gridTemplateColumns: "1fr 1fr 120px 80px 160px",
-                    borderBottom: i < leads.length - 1 ? "1px solid #e6e5e0" : undefined,
-                  }}
-                >
-                  <div>
-                    <p className="text-sm font-medium" style={{ letterSpacing: "-0.02em" }}>
-                      {lead.name || <span style={{ color: "#cdcdc9" }}>—</span>}
-                    </p>
-                    <p className="text-xs mt-0.5" style={{ color: "#7a7974" }}>
-                      {lead.email || <span style={{ color: "#cdcdc9" }}>—</span>}
-                    </p>
-                  </div>
-                  <p className="text-sm" style={{ color: "#7a7974" }}>
-                    {lead.company || <span style={{ color: "#cdcdc9" }}>—</span>}
-                  </p>
-                  <span
-                    className="text-[10px] uppercase px-2 py-0.5 self-start"
-                    style={{
-                      fontFamily: "var(--font-jetbrains)", letterSpacing: "0.05em",
-                      background: "#e6e5e0", borderRadius: "4px",
-                      border: "1px solid #cdcdc9", color: "#7a7974",
-                      width: "fit-content",
-                    }}
-                  >
-                    {lead.type.replace("lead-capture", "chat").replace("mission-intake", "intake").replace("talk-to-team", "talk")}
-                  </span>
-                  <p
-                    className="text-sm font-medium"
-                    style={{ color: scoreColor(lead.score), fontFamily: "var(--font-jetbrains)" }}
-                  >
-                    {scoreLabel(lead.score)}
-                  </p>
-                  <p className="text-xs" style={{ color: "#7a7974" }}>
-                    {fmt(lead.created_at)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {/* ── Recent portal activity ─────────────────────────────────────── */}
-        <section>
-          <h2
-            className="text-xs uppercase mb-3"
-            style={{ color: "#7a7974", letterSpacing: "0.2em", fontFamily: "var(--font-jetbrains)" }}
-          >
-            Recent Portal Activity
-          </h2>
-
-          {portalSessions.length === 0 ? (
-            <div
-              className="text-center py-12 text-sm"
-              style={{ border: "1px solid #e6e5e0", borderRadius: "4px", color: "#cdcdc9" }}
-            >
-              No portal sessions yet.
-            </div>
-          ) : (
-            <div style={{ border: "1px solid #e6e5e0", borderRadius: "4px", overflow: "hidden" }}>
-              <div
-                className="grid px-5 py-2 text-[10px] uppercase"
-                style={{
-                  gridTemplateColumns: "1fr 80px 160px",
-                  background: "#e6e5e0", color: "#7a7974",
-                  letterSpacing: "0.2em", fontFamily: "var(--font-jetbrains)",
-                  borderBottom: "1px solid #cdcdc9",
-                }}
-              >
-                <span>Portal</span>
-                <span>Chat Turns</span>
-                <span>Time</span>
-              </div>
-              {portalSessions.slice(0, 10).map((s, i) => {
-                const portal = Array.isArray(s.portals) ? s.portals[0] : s.portals as { client_name: string; slug: string } | null;
-                return (
-                  <div
-                    key={s.id}
-                    className="grid px-5 py-3 items-center hover:bg-[#e6e5e0]/30 transition-colors"
-                    style={{
-                      gridTemplateColumns: "1fr 80px 160px",
-                      borderBottom: i < 9 ? "1px solid #e6e5e0" : undefined,
-                    }}
-                  >
-                    <div>
-                      <p className="text-sm font-medium" style={{ letterSpacing: "-0.02em" }}>
-                        {portal?.client_name ?? "—"}
-                      </p>
-                      <p className="text-xs mt-0.5" style={{ color: "#cdcdc9", fontFamily: "var(--font-jetbrains)" }}>
-                        /mission/{portal?.slug ?? "—"}
-                      </p>
-                    </div>
-                    <p
-                      className="text-sm"
-                      style={{ color: s.chat_turns > 0 ? "#f54e00" : "#cdcdc9", fontFamily: "var(--font-jetbrains)" }}
-                    >
-                      {s.chat_turns > 0 ? s.chat_turns : "—"}
-                    </p>
-                    <p className="text-xs" style={{ color: "#7a7974" }}>{fmt(s.started_at)}</p>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-      </div>
-    </div>
+          </AdminTable>
+        )}
+      </section>
+      <section>
+        <h2 className="mb-3 text-xl font-medium tracking-tight">Recent portal activity</h2>
+        {!portalSessions.length ? (
+          <p>No portal sessions yet.</p>
+        ) : (
+          <AdminTable label="Recent portal activity" headings={["Portal", "Chat turns", "Time"]}>
+            {portalSessions.slice(0, 10).map((session) => {
+              const portal = Array.isArray(session.portals) ? session.portals[0] : session.portals as { client_name: string; slug: string } | null;
+              return (
+                <tr key={session.id}>
+                  <td>{portal?.client_name ?? "—"}<p>/mission/{portal?.slug ?? "—"}</p></td>
+                  <td>{session.chat_turns > 0 ? session.chat_turns : "—"}</td>
+                  <td>{fmt(session.started_at)}</td>
+                </tr>
+              );
+            })}
+          </AdminTable>
+        )}
+      </section>
+    </AdminPageFrame>
   );
 }

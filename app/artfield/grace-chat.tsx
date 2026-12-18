@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSiteAnalytics } from '@/hooks/useSiteAnalytics';
+import styles from './grace-chat.module.css';
 
 const loadAdvisor = () => import('@/components/landing/ChatOverlay');
 function warmAdvisor() {
@@ -17,11 +18,18 @@ export function GraceChat() {
   const [ChatOverlay, setOverlay] = useState<typeof import('@/components/landing/ChatOverlay').ChatOverlay | null>(null);
   const [failed, setFailed] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const { onSectionEnter, onChatOpen, onCtaClick, getSessionId } = useSiteAnalytics();
   const close = useCallback(() => {
+    dialog.current?.close();
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
   }, []);
+
+  // Open before the input measures its placeholder on narrow screens.
+  useLayoutEffect(() => {
+    if (open && ChatOverlay) dialog.current?.showModal();
+  }, [open, ChatOverlay]);
 
   useEffect(() => {
     if (!open || ChatOverlay) return;
@@ -68,7 +76,7 @@ export function GraceChat() {
 
   return <>
     <Button ref={trigger} variant="link" className="grace-link h-auto rounded-none border-0 bg-transparent p-0 font-normal"
-      onFocus={warmAdvisor} onPointerEnter={warmAdvisor} aria-busy={open && !ChatOverlay}
+      onFocus={warmAdvisor} onPointerEnter={warmAdvisor} aria-busy={open && !ChatOverlay} aria-haspopup="dialog"
       onClick={() => {
         if (open) return;
         setFailed(false);
@@ -78,6 +86,11 @@ export function GraceChat() {
       {open && !ChatOverlay ? 'Opening Grace…' : 'Or meet Grace, our AI advisor'} <ArrowUpRight size={14} />
     </Button>
     {failed && <span role="alert">Grace couldn’t load. Please try again.</span>}
-    {open && ChatOverlay && createPortal(<ChatOverlay open onClose={close} getSessionId={getSessionId} />, document.body)}
+    {open && ChatOverlay && createPortal(
+      <dialog ref={dialog} aria-label="Grace, our AI advisor" className={styles.advisor} onCancel={close}>
+        <ChatOverlay open onClose={close} getSessionId={getSessionId} />
+      </dialog>,
+      document.body,
+    )}
   </>;
 }

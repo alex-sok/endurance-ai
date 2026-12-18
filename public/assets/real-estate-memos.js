@@ -181,7 +181,7 @@ export function buildMemo(d) {
       ['Case','Annual NOI','Coverage','Maximum loan'],[['Base',noi],['10% NOI decline',noi*0.90],[d.scenario,noi-d.hit]].map(([label,v])=>[label,usd(v),times(v/service),usd(v/1.25/0.0625)])),
     section('Five-year equity cash flow','Assume annual NOI growth of '+pct(d.growth)+', a five-year interest-only loan and a recurring '+usd(d.reserve)+' annual reserve below NOI. Year five includes net proceeds of '+usd(base.proceeds)+' after 2% selling costs and loan payoff. Returns are before tax and sponsor fees.',
       ['Year','NOI','After interest and reserve','Equity cash flow'],[
-        ['Closing','—','—',usd(-equity)],...base.flows.map((f,i)=>[String(i+1),usd(f.income),usd(f.distribution),usd(f.cash)])
+        ['Closing','–','–',usd(-equity)],...base.flows.map((f,i)=>[String(i+1),usd(f.income),usd(f.distribution),usd(f.cash)])
       ]),
     section('Exit sensitivity','A sale at the end of year five uses year-six NOI. Each case changes annual income growth and the exit cap rate. The specific coverage shocks above are separate tests.',
       ['Case','Growth','Exit cap','Sale price','Equity IRR','Multiple'],[['Downside',d.growth-0.02,d.exit+0.0075],['Base',d.growth,d.exit],['Upside',d.growth+0.01,d.exit-0.0025]].map(([label,g,c])=>{

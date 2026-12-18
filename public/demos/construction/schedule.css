@@ -24,7 +24,7 @@
 #job-schedule tbody tr:hover td{background:var(--brand-inset)}
 #job-schedule .ws-group>*{background:var(--brand-selected)}
 #job-schedule .ws-total>*{background:var(--brand-inset);font-weight:650}
-#job-schedule tfoot .ws-total>*{position:sticky;bottom:0;background:var(--brand-ink);color:var(--on-action,white);z-index:2}
+#job-schedule tfoot .ws-total>*{position:sticky;bottom:0;background:var(--brand-rule);color:var(--brand-ink);z-index:2}
 #job-schedule :is(.ws-group,.ws-total)>th{position:sticky;left:0}
 .ws-focus{background:var(--brand-inset);border-radius:8px;margin-bottom:12px;padding:14px}
 .ws-focus [data-dismiss]{float:right}

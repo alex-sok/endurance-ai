@@ -86,12 +86,12 @@ function regionMap(list,selected){
     paths+='<path d="M'+x+' '+y+'l'+dx+' '+dy+'"/><circle cx="'+x+'" cy="'+y+'" r="2"/>';
     markers+='<button data-city="'+name+'" class="cmp-cluster" style="left:'+(x+dx)/7.2+'%;top:'+(y+dy)/3.52+'%" title="'+name+' · '+n+'" aria-label="'+name+' · '+n+' comps" aria-pressed="'+(selected?.market===name)+'">'+n+'</button>';
   }
-  return '<div class="cmp-world"><svg viewBox="0 0 720 352" aria-hidden="true"><g fill="#f9f8f0" stroke="#c7cec1" stroke-width="0.85">'+outlines+'</g><g fill="#75877c" stroke="#75877c">'+paths+'</g><g fill="#8f9d93" font-size="11" letter-spacing="2"><text x="147" y="93">NM</text><text x="253" y="169">TX</text><text x="308" y="72">OK</text><text x="398" y="115">AR</text><text x="426" y="184">MS</text><text x="481" y="167">AL</text><text x="465" y="72">TN</text><text x="630" y="29">VA</text></g></svg>'+markers+'</div>';
+  return '<div class="cmp-world"><svg viewBox="0 0 720 352" aria-hidden="true"><g fill="var(--brand-inset)" stroke="var(--brand-rule)" stroke-width="0.85">'+outlines+'</g><g fill="var(--brand-muted)" stroke="var(--brand-muted)">'+paths+'</g><g fill="var(--brand-muted)" font-size="11" letter-spacing="2"><text x="147" y="93">NM</text><text x="253" y="169">TX</text><text x="308" y="72">OK</text><text x="398" y="115">AR</text><text x="426" y="184">MS</text><text x="481" y="167">AL</text><text x="465" y="72">TN</text><text x="630" y="29">VA</text></g></svg>'+markers+'</div>';
 }
 function cityMap(list,selected,market){
   return '<div class="cmp-urban"><div class="cmp-city">'+
-    '<svg viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="#a9bbaa" stroke-dasharray="3 3"><circle cx="150" cy="150" r="100"/><circle cx="150" cy="150" r="50"/><path d="M0 150 H300 M150 0 V300"/></g><g font-size="10" fill="#435b4e" text-anchor="middle"><text x="150" y="13">N ↑</text><text x="150" y="47">10 mi</text><text x="150" y="97">5 mi</text></g></svg>'+
-    list.map(r=>'<button title="'+r.name+'" aria-label="'+r.name+'" aria-pressed="'+(selected===r)+'" data-pin="'+r.id+'" class="cmp-pin" style="left:'+(50+r.dx/0.3)+'%;top:'+(50-r.dy/0.3)+'%;--pin:'+['#275b46','#926022','#466389'][types.indexOf(r.assetType)]+'"></button>').join('')+
+    '<svg viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="var(--brand-muted)" stroke-dasharray="3 3"><circle cx="150" cy="150" r="100"/><circle cx="150" cy="150" r="50"/><path d="M0 150 H300 M150 0 V300"/></g><g font-size="10" fill="var(--brand-text)" text-anchor="middle"><text x="150" y="13">N ↑</text><text x="150" y="47">10 mi</text><text x="150" y="97">5 mi</text></g></svg>'+
+    list.map(r=>'<button title="'+r.name+'" aria-label="'+r.name+'" aria-pressed="'+(selected===r)+'" data-pin="'+r.id+'" class="cmp-pin" style="left:'+(50+r.dx/0.3)+'%;top:'+(50-r.dy/0.3)+'%;--pin:'+['var(--re-green)','var(--brand-brown)','var(--comparison)'][types.indexOf(r.assetType)]+'"></button>').join('')+
     '</div><button class="bw-button" data-cmd="back">← All markets</button><b>'+market+'</b></div>';
 }
 function benchmark(r,rows,sales){

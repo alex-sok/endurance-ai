@@ -62,6 +62,9 @@ p.follow { margin-top: 1.5rem }
 .sample summary strong { display: block; color: white; font-size: 1.04rem; font-weight: 510; line-height: 1.4; margin-top: .35rem }
 .sample summary:hover strong { text-decoration: underline; text-underline-offset: .2em }
 .sample details[open] svg { transform: rotate(45deg) }
+@media screen {
+  .sample details:not([open]) > p { display: none }
+}
 .sample details p { margin: 0 0 1.2rem; color: #d4d6db }
 .sample a { display: inline-flex; text-align: left; align-items: center; gap: .55rem; line-height: 1.4; white-space: normal }
 .sample.sample dl { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 0 }

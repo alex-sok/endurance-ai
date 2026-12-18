@@ -1,3 +1,5 @@
+import { LenisProvider } from "./lib/lenis-provider";
+import { ProgressIndicator } from "./components/ProgressIndicator";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { allowed, gateCookie } from "@/lib/gates";
@@ -32,6 +34,8 @@ export default async function InvestmentsPage() {
   if (!await allowed("investments",(await cookies()).get(gateCookie("investments"))?.value)) redirect("/investments/access");
   return (
     <main>
+      <LenisProvider />
+      <ProgressIndicator />
       <RevealClient />
       <Hero />
       <hr className="inv-rule" />

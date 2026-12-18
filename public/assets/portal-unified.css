@@ -4,7 +4,7 @@
   :root {
     --portal-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
     --portal-display: Georgia, "Times New Roman", serif;
-    --portal-rail: 228px;
+    --portal-rail: 248px;
     --portal-gap: clamp(16px, 3vw, 44px);
     --portal-rule: var(--ds-row-border, var(--fn-border, var(--demo-line, var(--brand-selected))));
     --portal-accent: var(--brand-ink);
@@ -103,9 +103,10 @@
   #bw-main .bw-title .bw-badge,
   .greet-block .eyebrow {
     display: inline-block;
-    font: 500 11px/1.5 var(--portal-ui);
-    text-transform: uppercase;
-    letter-spacing: .09em;
+    font: 450 .875rem/1.45 var(--portal-ui);
+    text-transform: none;
+    letter-spacing: normal;
+    text-wrap: pretty;
     margin: 0;
   }
   .workspace-home .ds-heading-description,
@@ -154,7 +155,9 @@
     border-top: 1px solid var(--portal-rule);
     font: 500 12px/1.4 var(--portal-ui);
   }
-  :is(.home-app,.bw-launch):hover { border-color: var(--brand-brown); }
+  :is(.home-app,.bw-launch):is(:hover, :focus-visible) {
+    border-color: color-mix(in srgb, currentColor 32%, var(--portal-rule));
+  }
   :is(.bw-kpi,.brief .bbox,.workspace-body .metric) :is(strong,.bbox-v,.metric-value) {
     font: 550 clamp(20px,2vw,28px)/1.25 var(--portal-ui);
     font-variant-numeric: tabular-nums;
@@ -183,10 +186,10 @@
   .bw-header .bw-header-actions .bw-button,
   .topbar :is(.dealer-store,.cr-store,.workspace-store-cta,.btn.askbtn,.top-actions .bc-launch),
   .ws-topbar .ws-header-actions > .ws-assistant {
-    min-height: 38px;
-    font-size: 12px;
-    padding: 7px 9px;
-    gap: 5px;
+    min-height: 2.75rem;
+    font-size: .8125rem;
+    padding: .4375rem .5625rem;
+    gap: .3125rem;
   }
   .workspace-home .home-app-grid,.bw-launchers,.brief .bboxes { gap: 10px; }
   .workspace-home .home-app,.bw-launchers .bw-launch { padding: 16px 13px; }

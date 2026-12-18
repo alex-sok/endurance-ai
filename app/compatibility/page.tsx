@@ -1,3 +1,4 @@
+import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { TOOLS } from "@/app/brain-os/technical/content";
@@ -63,15 +64,14 @@ export default function Compatibility() {
       },
     }]}/>
     <main id="main" className={ui.page}>
-      <header className="wrap directory-intro">
-        <p className="eyebrow">brainOS · Software compatibility</p>
+      <DirectoryIntro path="/compatibility">
         <h1>{title}</h1>
         <p className="lead">You can connect an AI agent without replacing your ERP or TMS if the system supports the actions you need. Check what brainOS could read or change at one freight brokerage and which connections are still proposals.</p>
         <nav className={ui.links} aria-label="Plan an integration">
           <a href="#requirements">How do I check a legacy system?</a>
           <GuideLink href="/pilots">Download a read-only pilot exercise</GuideLink>
         </nav>
-      </header>
+      </DirectoryIntro>
       <Finder industries={industries} examples={examples}/>
       <section className="wrap chapter ledger" id="requirements">
         <h2>Can an AI agent work with a legacy ERP or TMS?</h2>

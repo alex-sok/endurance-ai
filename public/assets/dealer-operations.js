@@ -78,7 +78,7 @@ function dealerFundingBridge(){
   const value=rows=>sum(rows,x=>x.balance);
   const byLender=[...new Set(all.map(x=>x.lender))].sort();
   const drill=(rows,lender,age='')=>rows.length?
-    '<button class="btn sm" data-funding-lender="'+esc(lender)+'" data-funding-age="'+age+'" aria-label="Review '+(lender||'all lenders')+' '+(age||'all ages')+' '+money(value(rows))+'">'+money(value(rows))+'</button>':'—';
+    '<button class="btn sm" data-funding-lender="'+esc(lender)+'" data-funding-age="'+age+'" aria-label="Review '+(lender||'all lenders')+' '+(age||'all ages')+' '+money(value(rows))+'">'+money(value(rows))+'</button>':'–';
   const grid=table('citBridge',[...byLender,''],[
     {h:'Lender',ent:1,v:l=>esc(l||'All lenders')},
     ...fundingBands.map(age=>({h:age,num:1,v:l=>drill(all.filter(x=>(!l||x.lender===l)&&fundingAge(x)===age),l,age)})),

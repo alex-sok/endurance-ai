@@ -65,3 +65,57 @@ body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted-ash); }
+
+/* Shared by access forms, internal tools and client briefings, never the public site. */
+body {
+  --field-height: 2.875rem;
+  --field-radius: calc(2 * var(--radius));
+  --muted-ash: color-mix(in srgb, var(--steel-500) 80%, var(--ink));
+  --destructive: color-mix(in srgb, var(--rust) 90%, var(--ink));
+}
+body :is(a,button,input,textarea,select,summary):focus-visible {
+  outline: .125rem solid currentColor;
+  outline-offset: .25rem;
+}
+body :is(table,output,dl) {font-variant-numeric:tabular-nums}
+body :is(h1,h2,h3) {min-width:0;overflow-wrap:break-word;text-wrap:balance}
+.briefing-access {
+  min-height:100svh;
+  display:grid;
+  align-items:center;
+  justify-items:center;
+  padding:clamp(1.25rem,5vw,4rem);
+  color:var(--access-ink);
+  background:var(--access-paper);
+}
+.briefing-access section {width:min(100%,27rem);min-width:0}
+.briefing-access h1 {font-size:clamp(2rem,5vw,2.75rem);line-height:1.1;letter-spacing:-.04em;font-weight:500}
+.briefing-access p {margin-top:1rem;color:var(--access-secondary);font-size:1rem;line-height:1.55;text-wrap:pretty}
+.briefing-access form {display:grid;gap:1rem;margin-block:2rem}
+.briefing-access label {font-size:.9375rem;font-weight:500}
+.briefing-access :is(input,button) {
+  display:block;
+  width:100%;
+  min-height:var(--field-height);
+  border-radius:var(--field-radius);
+  font:inherit;
+  font-size:1rem;
+  padding:.75rem 1rem;
+}
+.briefing-access input {
+  border:thin solid color-mix(in srgb,var(--access-ink) 35%,transparent);
+  margin-top:.5rem;
+  background:var(--access-field);
+  color:var(--access-ink);
+}
+.briefing-access button {color:var(--access-paper);background:var(--access-ink);font-weight:500;cursor:pointer}
+.briefing-access button:disabled {opacity:.5;cursor:not-allowed}
+.briefing-access button:enabled:hover {background:color-mix(in srgb,var(--access-ink) 85%,var(--access-focus))}
+.briefing-access :is(input,a,button):focus-visible {outline-color:var(--access-focus)}
+.briefing-access form + p, .briefing-access p[role="alert"] {font-size:.9375rem}
+.briefing-access p[role="alert"] {margin:0;color:var(--access-ink)}
+.briefing-access a {color:var(--access-ink);text-decoration:underline;text-underline-offset:.25em}
+@media (prefers-reduced-motion:reduce) {
+  html:focus-within {scroll-behavior:auto}
+  body :is(button,a,input,select,textarea) {transition:none}
+}
