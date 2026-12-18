@@ -1,4 +1,5 @@
 import { GuideLink } from "@/app/guides/guide-link";
+import { path as planningPath, planningSummary } from "@/app/case-studies/freight-load-planning/records";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleData } from "@/app/structured-data";
 import { Frame } from "@/app/experience/frame";
@@ -84,13 +85,16 @@ export default function UseCasesPage() {
                 </li>
               ))}
             </ul>
+            <p className="bp-source">
+              <GuideLink href={planningPath}>Compare a truckload plan with a planner’s count</GuideLink>
+              {" · "}{planningSummary}
+            </p>
           </div>
         </section>
 
         <p className="wrap bp-source">
           <GuideLink href="/guides/unbilled-loads">Build the morning list of unbilled loads</GuideLink>
           {" · "}<GuideLink href="/guides/mcleod-order-entry">Review a draft order in McLeod</GuideLink>
-          {" · "}<GuideLink href="/case-studies/freight-load-planning">Compare a truckload plan with a planner’s count</GuideLink>
         </p>
         <section id="adoption" className="bp-section" aria-labelledby="adoption-title">
           <div className="wrap">

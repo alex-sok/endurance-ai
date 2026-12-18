@@ -152,7 +152,7 @@ def fetch(path, expected=200, *, base=options.base):
         return response.headers, response.read()
 
 
-agents = ("Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot")
+agents = ("Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Perplexity-User", "Claude-SearchBot")
 release_days = {}
 
 
@@ -177,7 +177,9 @@ def read_sitemap(base, preview=False):
     # Check the exact submitted path. A redirect, a login screen or a robots
     # exclusion can make a well-formed sitemap unreachable to a crawler.
     rules = RobotFileParser()
-    rules.parse(fetch("/robots.txt", base=base)[1].decode().splitlines())
+    headers, robots = fetch("/robots.txt", base=base)
+    assert headers.get_content_type() == "text/plain", (base, "robots.txt MIME type")
+    rules.parse(robots.decode("utf-8-sig").splitlines())
     assert rules.site_maps() == [origin + "/sitemap.xml"], (base, "Unexpected sitemap reference", rules.site_maps())
     for agent in agents:
         assert rules.can_fetch(agent, origin + "/sitemap.xml"), (base, agent, "sitemap blocked by robots.txt")
@@ -186,7 +188,8 @@ def read_sitemap(base, preview=False):
     assert ("noindex" in headers.get("X-Robots-Tag", "").lower()) == preview, (base, "XML sitemap indexing policy")
     xml = ElementTree.fromstring(body.decode("utf-8"))
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-    assert xml.tag == ns + "urlset" and len(xml) > 0, (base, "Expected a sitemap URL set")
+    assert xml.tag == ns + "urlset" and 0 < len(xml) <= 50_000, (base, "Invalid sitemap URL set", len(xml))
+    assert len(body) <= 50 * 1024 * 1024, (base, "Uncompressed sitemap exceeds 50 MB")
     urls = []
     for entry in xml:
         assert entry.tag == ns + "url" and len(entry.findall(ns + "loc")) == 1, (base, "Invalid sitemap entry")
@@ -204,7 +207,6 @@ def read_sitemap(base, preview=False):
         assert headers.get_content_type() == "text/plain", (base, "Text sitemap MIME type")
         assert ("noindex" in headers.get("X-Robots-Tag", "").lower()) == preview, (base, "Text sitemap indexing policy")
         check_text_sitemap(text, urls)
-    if base == options.base and not options.sitemap_only:
         read_dates(xml)
     return rules, urls
 
@@ -492,7 +494,9 @@ def check_evidence(pages):
         headings[key] = path
     assert "Explore all industries" in copy["/"] and "brainOS by Endurance AI Labs" in copy["/"]
     assert {"dispatch", "payroll", "cite"} <= pages[research].ids
-    assert {research, "/margins/proof"} <= pages["/"].section_links["main"]
+    assert {planning, research, "/margins/proof"} <= pages["/"].section_links["main"]
+    assert "first brainOS draft proposed 16" in copy["/brain-os/use-cases"]
+    assert "repeat test, brainOS proposed 14" in copy["/brain-os/use-cases"]
     assert "/workflows/proof-of-delivery" in pages["/brain-os/use-cases"].section_links["main"]
     assert research + "#payroll" in pages["/guides/freight-commission-audit"].section_links["main"]
     assert "/guides/freight-commission-audit#worksheet" in pages[research].section_links["main"]
@@ -761,13 +765,14 @@ if options.compare_live:
         if origin + old in missing:
             assert urljoin(options.base, fetch(old, 308)[0]["Location"]) == urljoin(options.base, new)
     print(f"Retained {len(live_urls) - len(missing)} live URLs, redirected {len(missing)} and added {len(set(urls) - set(live_urls))}.")
+for agent in agents:
+    assert rules.can_fetch(agent, origin + planning_data), (agent, "planning data blocked")
+    for private in ("/admin/", "/mission/example"):
+        assert not rules.can_fetch(agent, origin + private), (agent, private)
 if options.sitemap_only:
     print(f"Passed XML and text sitemap delivery and crawl rules for {len(urls)} URLs at {options.base}.")
     raise SystemExit(0)
 
-for agent in agents:
-    for private in ("/admin/", "/mission/example"):
-        assert not rules.can_fetch(agent, origin + private), (agent, private)
 priorities = (Path(__file__).resolve().parents[1] / "docs/indexing-priorities.txt").read_text().splitlines()
 assert priorities and len(priorities) == len(set(priorities)), "Missing or duplicate inspection priorities"
 assert set(priorities) <= set(urls), ("Priority URLs missing from sitemap", set(priorities) - set(urls))

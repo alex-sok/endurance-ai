@@ -28,7 +28,8 @@ export default function Home() {
               <p>In a separate review of 24,299 priced loads at one brokerage, Margins caught 20 duplicate loads before payment.</p>
             </div>
             <nav aria-label="Freight evidence">
-              <a className="inline" href="/brain-os/use-cases">Read the case study</a>
+              <a className="inline" href="/brain-os/use-cases">Read the dispatch study</a>
+              <a className="inline" href="/case-studies/freight-load-planning">See the truckload planning test</a>
               <a className="inline" href="/margins/proof">See the Margins audit</a>
               <a className="inline" href="/research/freight-operations">Explore the freight data</a>
             </nav>
