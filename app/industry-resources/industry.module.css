@@ -47,6 +47,9 @@
 .list p, p.hint { font-size: 1.02rem; line-height: 1.6; color: #b6bac1; margin-top: .45rem; max-width: 46rem }
 p.hint { margin-top: 1.25rem }
 .check { margin-top: 2.2rem; font-size: 1.35rem; line-height: 1.3; letter-spacing: -.02em }
+.worked { scroll-margin-top: 6rem }
+.worked p.hint { margin-top: .75rem }
+.worked strong { color: white; font-weight: 540 }
 p.question { font-size: 1.09rem; font-weight: 510; letter-spacing: -.01em; line-height: 1.45; margin: 0 0 .7rem }
 p.follow { margin-top: 1.5rem }
 .industry [id="permissions"] { scroll-margin-top: 6rem; margin-block: 1.8rem }

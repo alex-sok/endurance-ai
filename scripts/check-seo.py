@@ -308,8 +308,30 @@ companion_answers = {
 }
 
 
+def check_claims(copy):
+    # Check the visible sources. A response from an external engine needs a separate review.
+    challenges = json.loads((Path(__file__).parent.parent / "docs/claim-challenges.json").read_text(encoding="utf-8"))
+    forbidden = {
+        "savings": r"guaranteed (?:return|savings|payback)|guarantees? (?:a profit|savings|lower costs)",
+        "availability": r"already connected|available (?:by default|out of the box)|no setup required",
+        "approval": r"automatically (?:approves|authorizes|releases)|no (?:human )?review (?:needed|required)",
+        "terms": r"both credits (?:apply|stack)|automatically (?:changes|amends|increases) (?:the|your)",
+    }
+    assert len(challenges) == len({r["question"] for r in challenges}) == 24
+    sectors = [r["industry"] for r in challenges]
+    assert len(set(sectors)) == 12 and all(sectors.count(s) == 2 for s in set(sectors))
+    for risk in forbidden:
+        assert sum(r["risk"] == risk for r in challenges) == 6, risk
+    for row in challenges:
+        page = copy[row["path"]]
+        assert row["required"] and all(term in page for term in row["required"]), row
+        overstatement = re.search(forbidden[row["risk"]], page, re.I)
+        assert not overstatement, (row["question"], overstatement.group())
+
+
 def check_evidence(pages):
     copy = {path: " ".join(" ".join(doc.copy).split()) for path, doc in pages.items()}
+    check_claims(copy)
     older = {"/brain-os/technical": "2026-09-26", "/brain-os/use-cases": "2026-09-26", "/margins/proof": "2026-09-03"}
     dated = 0
     for path, doc in pages.items():
@@ -534,6 +556,10 @@ def check_evidence(pages):
                 assert "Setup plus 12 months of fees and staff time" in copy[path], path
                 assert "Fictional cost example" in copy[path] and "Staff time and cost" in copy[path] and "costs" in doc.ids, path
                 assert "payback" in doc.ids and "Consider a brainOS pilot when" in copy[path], path
+                assert doc.citation_controls == ["worked-return"] and "worked-return" in doc.ids, path
+                assert "#worked-return" in doc.section_links["main"], path
+                for term in ("Worked example", "First-year ROI is", "Savings are not guaranteed", "Setup payback ·"):
+                    assert term in copy[path], (path, term)
                 for term in ("Break-even fee", "Setup payback", "First-year ROI", "Staff cost range", "conservative", "optimistic"):
                     assert term in copy[path], (path, term)
     assert "Workflow apps and onboarding are separate" in copy["/pricing"]

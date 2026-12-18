@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     desk: "Dispatch",
     illustration: "truck",
     headline: "McLeod order entry from Microsoft Teams",
-    answer: "At one brokerage, a dispatcher sends a load sheet to brainOS in Microsoft Teams. brainOS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. After approval, the McLeod write tool checks for a separate confirmation call before it saves the order.",
+    answer: "At one brokerage, a dispatcher sends a load sheet to brainOS in Microsoft Teams. brainOS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. After approval, the McLeod write tool requires a separate confirmation call. It cannot independently verify human approval.",
     sample: {
       title: "Pickup appointment",
       rows: [

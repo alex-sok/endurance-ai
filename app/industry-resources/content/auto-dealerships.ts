@@ -2,6 +2,7 @@ import type { Guide } from "./types";
 
 export const guides = {
   "warranty-claim-follow-up": {
+    limit: "A completed file does not approve a warranty claim. The warranty manager still reviews the documentation and the payment record.",
     access: [
       "Allow a service writer to read repair 77 while restricting the W2 remittance file.",
       "The claim view displays payment detail or treats C9 as unpaid because the remittance is hidden.",
@@ -53,7 +54,8 @@ export const guides = {
     answer: "Match received parts to open repair lines and check the appointment book. Ask service to arrange a visit only after the parts lead verifies the match.",
     change: "A return visit is booked",
     revised: "Both customers now have appointments. Link the new booking to its repair line and remove the duplicate outreach task.",
-    matchRule: "In this example, a special part arrived at store 4 under special order S14. The dealership needs to match the part and reservation to the repair line before calling the customer.",
+    matchQuestion: "What should the parts desk match before calling?",
+    matchRule: "Match the special order, store and part number to the repair line. If two customers ordered the same mirror, check the vehicle on the repair order before calling.",
     keys: "store, special order, part number and repair line",
     test: "Receive two mirrors for different vehicles under one shipment. Require a separate repair match for each before suggesting outreach.",
     reviewer: "Parts lead",
@@ -86,6 +88,7 @@ export const guides = {
     answer: "Find the oldest unresolved service step for each stock number. Distinguish time waiting for authorization from time in the shop before contacting the next owner.",
     change: "The estimate is approved",
     revised: "Close the approval follow-up for U182 and ask service for a scheduled start. The paint work remains open until completion is recorded.",
+    choice: ["What could a used car manager try alongside the aging dashboard?", "Test brainOS when reconditioning approvals are split between email and the service queue. Replay a revised estimate with read-only access. A manager still approves the work."],
     matchRule: "Check the latest estimate revision for the stock number and repair operation. Approval of an earlier estimate leaves added work pending.",
     keys: "store, stock number, repair operation and estimate revision",
     test: "Enter a revised paint quote after an earlier approval. Keep the new revision pending until the manager reviews the changed amount.",

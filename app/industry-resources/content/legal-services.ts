@@ -2,6 +2,7 @@ import type { Guide } from "./types";
 
 export const guides = {
   "matter-budget-tracking": {
+    limit: "The 90% alert does not change the fee cap. The supervising partner must check the engagement terms before relying on any increase.",
     access: [
       "Allow a timekeeper on M5 to see personal entries without the approved research budget.",
       "A response reveals the fee cap or exposes the remaining balance through a percentage.",
@@ -58,7 +59,8 @@ export const guides = {
     answer: "Show work awaiting an invoice separately from invoices awaiting payment. Tie both periods to the same cutoff and give billing staff a list of the oldest unresolved entries.",
     change: "Payment posts after the cutoff",
     revised: "Keep the closed report intact. In the current review, match the receipt and remove the settled invoice from the follow-up list.",
-    matchRule: "To match a payment in a law firm’s billing ledger, trace the receipt reference to the invoice and matter. Apply only the amount posted by the reporting cutoff to that period’s balance.",
+    matchQuestion: "How do you trace an incoming payment?",
+    matchRule: "The identifier to match in a law firm’s billing ledger is the receipt reference. Follow it to the invoice and matter and use the posting date to check the cutoff.",
     keys: "matter ID, invoice, receipt reference and reporting cutoff",
     test: "Import a receipt twice with the same reference. Apply it once and check that earlier period totals remain reproducible.",
     reviewer: "Billing manager",
@@ -78,7 +80,7 @@ export const guides = {
       "Rate history · M3, T8, $300 through April 30 and $320 from May 1",
       "Use $600 as the April reference value. Keep the later rate visible so the reviewer can explain a $40 discrepancy.",
     ],
-    costCheck: "Time the search for an agreed historical rate before classifying a reduction. If the billing export includes that rate, the spreadsheet may already explain most differences.",
+    costCheck: "Time the search for an agreed historical rate before classifying a reduction. Use a realization spreadsheet if the firm has one rate table and a reason code for every discount. Check the effective date of the rates before comparing billed and standard value.",
     manual: "Maintain rate history by timekeeper and matter. Recalculate one entry spanning a rate change using the original work date.",
     workload: [60, "time records", 5, 4],
     app: "rate-review",

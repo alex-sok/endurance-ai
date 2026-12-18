@@ -58,8 +58,15 @@ export default async function ToolPage(props: Props) {
           <div><p className="eyebrow">Calculation method</p><h2>{sheet.question}</h2></div>
           <div className="ledger-text">
             <p>{sheet.method}</p>
+            {tool === "field-ticket" && <>
+              <h3>What if the equipment fee lacks a receipt?</h3>
+              <p>In a separate example, eight hours at $145 support $1,160 in labor. Set the $90 equipment line aside for backup before billing it.</p>
+              <GuideLink className="inline" href="/use-cases/energy/workflows/field-ticket-billing#scenario">Check the revised field ticket</GuideLink>
+            </>}
             <h3>Original example</h3><p data-example-result="">{workedExample(tool)}</p>
             <h3>Before you act</h3><p>{sheet.verify}</p>
+            {tool === "design-fee" && <p>The $12,000 estimate does not amend the fee agreement. Have the studio principal review the{" "}
+              <GuideLink className="inline" href="/use-cases/architecture-firms/workflows/design-scope-fees#scenario">scope change and revised hours</GuideLink> with the client.</p>}
             <Context source={ref}/>
             <nav className={ui.links} aria-label="Related guidance">
               <GuideLink href={meta.guide}>{meta.label}</GuideLink>

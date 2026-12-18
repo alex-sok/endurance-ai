@@ -42,8 +42,8 @@ export default function BrainOSPage() {
               map, or check what’s holding up settlement. Switch industries to explore a different team’s work.
             </p>
             <p className="source-line">
-              DAT, Samsara and QuickBooks appear in the demo. The September 2026 brokerage deployment did not
-              connect them. <GuideLink className="story-link" href="/integrations">See documented connections</GuideLink>
+              The reference freight brokerage had no QuickBooks connection in September 2026. The demo also shows DAT and Samsara.
+              The brokerage did not connect them. <GuideLink className="story-link" href="/integrations">See documented connections</GuideLink>
             </p>
           </StoryIntro>
           <div className="industry-console" id="console-tool">

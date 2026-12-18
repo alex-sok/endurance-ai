@@ -35,6 +35,7 @@ export const guides = {
     trial: "Replay the month with both estimates and a late invoice. Require each variance to show its source period before the controller reviews it.",
   },
   "change-order-billing": {
+    limit: "Matching CO 17 cannot authorize billing. The project manager and controller must review the signed revision and prior draws.",
     review: {
       integrations: {
         question: "Which version should a contractor match to the next progress draw?",
@@ -59,7 +60,8 @@ export const guides = {
     answer: "Match each approved change to a schedule line and prior draws. Separate authorized work from pending requests before proposing an amount to bill.",
     change: "CO 17 was already billed",
     revised: "The prior draw accounts for all $8,400. Link that draw and remove the proposed addition to avoid billing twice.",
-    matchRule: "For a construction draw, use the signed revision in the change order register. Match the project ID and change number to the draw line. A higher unsigned amount stays outside the draw.",
+    matchQuestion: "Which change belongs in a draw?",
+    matchRule: "When reconciling a construction draw with the change order register, use the signed revision. Leave a later proposal out until the project manager confirms it.",
     keys: "project ID, change number, signed revision and draw line",
     test: "Submit an unsigned revision with a higher amount. Keep the signed amount visible and route the revision for confirmation.",
     reviewer: "Project manager and controller",

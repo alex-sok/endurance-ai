@@ -28,7 +28,7 @@ export default function Guides() {
       <main id="main">
         <div className={`wrap directory-intro ${styles.intro}`}>
           <h1>Freight brokerage guides</h1>
-          <p className="lead">Follow an order through dispatch, billing and payday. Try the billing checklist and commission worksheet with sample loads.</p>
+          <p className="lead">Follow an order through dispatch, billing and payday. For delivered loads with no bill date, check the invoice register before preparing a new bill. Use the worksheets to trace missing proof and commission adjustments.</p>
           <a className="inline" href="/resources/freight-review.xlsx" download>Download both worksheets (Excel)</a>
         </div>
         <nav className={`wrap ${styles.directory}`} aria-label="Freight brokerage guides">

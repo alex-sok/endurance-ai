@@ -5,11 +5,13 @@ import { WorkflowReading } from "./reading";
 import { referenceFor } from "@/app/evidence/references";
 import { toolForPage, toolIndex, toolPath } from "@/lib/operations-tools";
 import { Context } from "@/app/evidence/context";
+import { Citation } from "@/app/evidence/citation";
 import { PracticalCheck } from "@/app/evidence/practical-check";
 import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { headline, hubPath, sections, topicPath, type Sector, type Topic, type Section, type TopicPath } from "@/lib/industry-pages";
 import { Scene } from "./scene";
 import { Cost } from "./cost";
+import { compareCosts } from "./cost-model";
 import { labels } from "./navigation";
 import { recordFor } from "./records";
 import styles from "../buyer-resources/resources.module.css";
@@ -62,16 +64,19 @@ function FieldMapping({ guide, topic, sector }: { guide: RecordData; topic: Topi
       <h3>How should the {sector.name.toLowerCase()} team test for incorrect matches and outdated records?</h3>
       <p><strong>{topic.system} integration</strong> · Use read-only access to check {guide.keys}.</p>
       <p><strong>Exception test</strong> · {guide.test}</p>
+      {["reconditioning-delays", "outage-documentation"].includes(topic.slug) &&
+        <p><strong>Fictional example</strong> · {guide.change}. {guide.revised}</p>}
       <div id="permissions">
         <h3>{topic.title} pilot permissions</h3>
-        <p><strong>Who should review the records?</strong> {guide.reviewer}. Check the match above with an authorized test account and record the last successful read.</p>
+        <p><strong>Who should review {topic.title.toLowerCase()} in a pilot?</strong> {guide.reviewer}. Check the match above with an authorized test account and record the last successful read.</p>
         <p><strong>What if a user lacks permission?</strong> {scenario}</p>
         <dl className={ui.mapping} data-access-test="">
           <div><dt>Fail the test if this happens</dt><dd>{failure}</dd></div>
           <div><dt>Expected response</dt><dd>{response}</dd></div>
         </dl>
-        <p>Keep writes disabled. For restricted information, verify that neither the record nor a summary appears in results, previews or exports.</p>
+        <p>Keep writes disabled. If another user cannot see the records, verify that neither the record nor a summary appears in results, previews or exports.</p>
       </div>
+      {guide.limit && <p><strong>Decision limits</strong> · {guide.limit}</p>}
       <p><strong>Measure</strong> · Track {topic.metric}.</p>
     </div>
   </section>;
@@ -85,7 +90,38 @@ function staffCosts([count, , current, pilot]: RecordData["workload"]): [number,
   return [monthly(current), monthly(pilot)];
 }
 
-function Comparison({ guide, topic, sector }: { guide: RecordData; topic: Topic; sector: Sector }) {
+type Example = { guide: RecordData; topic: Topic; sector: Sector };
+
+function WorkedReturn({ guide, topic, sector }: Example) {
+  const [count, unit, current, pilot] = guide.workload;
+  const [left, right] = staffCosts(guide.workload);
+  // Compare incremental fees only. The buyer's inputs never enter this citation.
+  const setup = 600, fee = 40;
+  const result = compareCosts(["0", "0", String(left), String(setup), String(fee), String(right)], 20);
+  if (!result || result.base.roi === null) throw new Error("Invalid cost example for " + topic.slug);
+  const { base, investment } = result;
+  const money = (cents: number) => dollars(cents / 100);
+  const assumptions = `For ${count} ${unit} a month at ${dollars(hourlyRate)} per hour, assume ${current} minutes per review today and ${pilot} with the pilot. Count only additional charges of ${dollars(setup)} upfront and ${dollars(fee)} monthly. That adds ${money(investment)} in year one.`;
+  const limit = base.maxMonthlyFee === null
+    ? "The pilot would cost more in year one even with no added monthly fee."
+    : `To break even in year one, the added monthly fee can be at most ${money(base.maxMonthlyFee)}.`;
+  const net = base.net === 0 ? "Equal first-year costs" :
+    money(Math.abs(base.net)) + (base.net > 0 ? " lower first-year cost" : " higher first-year cost");
+  const roi = result.base.roi.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 1 });
+  const outcome = `${net} with the pilot. First-year ROI is ${roi}. Setup payback · ${base.payback}.`;
+  const caveat = "Fictional example only. Prices require a written quote. Savings are not guaranteed.";
+  return <section className={ui.worked} id="worked-return">
+    <h3 className={ui.check}>{topic.title} · Worked example</h3>
+    <p className={ui.hint}>{assumptions}</p>
+    <p className={ui.hint}><strong>{outcome}</strong> {limit}</p>
+    <p className={ui.hint}>{caveat}</p>
+    <Citation anchor="worked-return" label={topic.title + " return example"}
+      text={`${sector.name} · ${topic.title} · ${topic.alternative} vs. brainOS. ${caveat} ${assumptions} ${outcome} ${limit}`}
+      source={topicPath(sector, "compare", topic) + "#evaluation"}/>
+  </section>;
+}
+
+function Comparison({ guide, topic, sector }: Example) {
   const [count, unit, current, pilot] = guide.workload;
   const [left, right] = staffCosts(guide.workload);
   const delta = 12 * (left - right);
@@ -93,6 +129,7 @@ function Comparison({ guide, topic, sector }: { guide: RecordData; topic: Topic;
     count + " × " + minutes + " minutes = " + count * minutes + " minutes monthly. " +
     dollars(cost) + " monthly, " + dollars(cost * 12) + " annually.";
   const rows = [
+    ...(guide.choice ? [["When it fits", guide.sufficient, "Consider a brainOS pilot when " + guide.pilotWhen + "."]] : []),
     ["Review method", guide.manual, guide.trial],
     ["Staff time and cost", estimate(current, left), estimate(pilot, right)],
   ];
@@ -110,12 +147,17 @@ function Comparison({ guide, topic, sector }: { guide: RecordData; topic: Topic;
       : delta < 0 ? `Here the pilot needs ${dollars(-delta)} more in staff costs in year one. It would need to cost that much less in fees and setup to break even.`
       : "Both methods use the same staff time here. Setup and recurring fees determine the first-year cost difference."}
       {" "}<a className="inline" href="#costs">Calculate with your own costs</a></p>
+    <WorkedReturn guide={guide} topic={topic} sector={sector}/>
     <h3 className={ui.check}>What could change the decision?</h3>
     <p className={ui.hint}>{guide.costCheck}</p>
     <p className={ui.hint}><strong>Review owner</strong> · {guide.reviewer}. Track {topic.metric}.</p>
     <p className={ui.hint}><a className="inline" href={topicPath(sector, "workflows", topic) + "#scenario"}>
       Test a correction · {guide.change}
     </a></p>
+    {["supplier-invoice-matching", "drawing-revision-review", "maintenance-meter-records", "member-cart-charges"].includes(topic.slug) &&
+      <p className={ui.hint}><strong>Expected result</strong> · {guide.revised}</p>}
+    {topic.slug === "change-order-billing" &&
+      <p className={ui.hint}>For a construction draw, match the change order register to the signed revision. Keep a proposed revision separate until it is authorized.</p>}
   </section>;
 }
 
@@ -128,6 +170,17 @@ function scopeFor(sector: Sector) {
 
 type Props = { sector: Sector; topic: Topic; section: Section; path: TopicPath };
 
+function introduction(section: Section, topic: Topic, guide: RecordData) {
+  if (section === "workflows") return [topic.question, guide.answer];
+  if (section === "integrations") {
+    return [guide.matchQuestion ?? topic.title, guide.matchRule + " Confirm the connection with Endurance before using live data."];
+  }
+  if (guide.choice) return guide.choice;
+  const alternative = topic.alternative.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
+  const condition = guide.sufficient[0].toLowerCase() + guide.sufficient.slice(1);
+  return [topic.title, "Your existing " + alternative + " may be enough when " + condition];
+}
+
 export function IndustryGuide({ sector, topic, section, path }: Props) {
   const guide = recordFor(topic);
   const review = guide.review?.[section];
@@ -136,9 +189,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
   const workflow = section === "workflows", comparison = section === "compare";
   const hub = hubPath(sector);
   const title = headline(section, topic);
-  const lead = workflow ? guide.answer : comparison
-    ? "Your existing " + topic.alternative.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()) + " may be enough when " + guide.sufficient[0].toLowerCase() + guide.sufficient.slice(1)
-    : guide.matchRule + " Confirm the connection with Endurance before using live data.";
+  const [question, lead] = introduction(section, topic, guide);
   const sources = [
     ["How Endurance scopes integrations", "/brain-os/technical#travels"],
     ["Permissions and approval controls", "/brain-os/technical#guard"],
@@ -150,9 +201,9 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
       <a href={hub}><ArrowLeft size={16} aria-hidden="true"/>{sector.name}</a> / <a href={hub + "#" + section}>{labels[section]}</a>
     </nav>
     <h1>{title}</h1>
-    <p className={ui.question}>{workflow ? topic.question : topic.title}</p>
+    <p className={ui.question}>{question}</p>
     <p className="lead">{lead}</p>
-    {comparison && <p className={ui.hint}>Consider a brainOS pilot when {guide.pilotWhen}.</p>}
+    {comparison && !guide.choice && <p className={ui.hint}>Consider a brainOS pilot when {guide.pilotWhen}.</p>}
     <ArticleByline path={path}/>
     <div className="actions">
       <a className="btn" href={comparison ? "#evaluation" : "#example"}>
@@ -182,11 +233,12 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
               <h2>{guide.demo.name}</h2>
             </div>
             <div className="ledger-text">
-              <p><strong>Who checks the inputs?</strong> {guide.reviewer}. Start with the original inputs, then test the correction separately.</p>
+              <p><strong>Who checks the inputs in this worked example?</strong> {guide.reviewer}. Start with the original inputs, then test the correction separately.</p>
               <p><strong>Records to check</strong> · {guide.demo.systems}</p>
               <ol className={styles.steps}>{guide.demo.steps.map((step, i) =>
                 <li key={step}><span aria-hidden="true">0{i+1}</span><p>{step}</p></li>)}</ol>
               <p className={ui.follow}>Before closing the review, check {guide.keys}.</p>
+              {guide.limit && <p><strong>Decision limits</strong> · {guide.limit}</p>}
             </div>
           </section>
         ) : comparison ? <Comparison guide={guide} topic={topic} sector={sector}/> : <FieldMapping guide={guide} topic={topic} sector={sector}/>}

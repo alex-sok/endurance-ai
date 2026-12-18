@@ -26,8 +26,8 @@ export const showcases = {
     lead: "brainOS brings field reports, change orders and billing records together by job. Compare progress on site with what you’ve billed and see what belongs on the next draw.",
     demo: "Try the billing demo",
     modelWidth: 627, pin: [31, 54], marker: "Review job 214",
-    question: "Are we billing enough?",
-    setup: "The field report puts a $150,000 job at 68% complete. That’s $102,000 of work against $90,000 billed. The controller sees a $12,000 gap on the work in progress (WIP) schedule.",
+    question: "How much work remains unbilled?",
+    setup: "Multiply the revised contract value by the approved progress percentage. On the work in progress (WIP) schedule, $150,000 at 68% earns $102,000. Subtract $90,000 billed to get $12,000. A positive balance calls for a billing review.",
     change: "The superintendent revises progress to 60%. Apply the new estimate to see whether the next draw still needs an adjustment.",
     context: "Monthly close",
     sample: {
@@ -90,7 +90,7 @@ export const showcases = {
     demo: "Try the claims demo",
     modelWidth: 627, pin: [39, 70], marker: "Review claim 274",
     question: "Can we resubmit this claim?",
-    setup: "Claim 274 is missing the technician’s notes. A different claim came back $80 short. The warranty team has two issues to resolve, each with its own paperwork.",
+    setup: "Fictional record · Claim 274 lacks a technician narrative. A separate $690 claim paid $610. The warranty manager sends one back to service and checks the $80 difference against the remittance.",
     change: "Attach the notes to claim 274 and check its status. The separate payment difference stays on the follow-up list.",
     context: "Service desk",
     sample: {
@@ -154,7 +154,7 @@ export const showcases = {
     modelWidth: 627, pin: [55, 59], marker: "Review the reports",
     question: "One leak or two?",
     setup: "Three occupants report water in the lobby. The descriptions sound alike, so the maintenance desk groups the reports into one work order.",
-    change: "Check the address on the third report. It came from the west tower. Move it to the right building to see how many jobs the desk needs to route.",
+    change: "One report is from another tower. Keep the two matching reports together. Open a separate review for the other tower so that its lobby issue reaches the right maintenance team.",
     context: "Lobby leak",
     sample: {
       title: "Service desk", kind: "Sample reports",
@@ -174,8 +174,8 @@ export const showcases = {
     demo: "Try the waitlist demo",
     modelWidth: 627, pin: [58, 37], marker: "Check the tee sheet",
     question: "Who gets the next call?",
-    setup: "A foursome cancels its Saturday 9:20 tee time. Two groups on the waitlist asked for that window, and the first group can no longer play.",
-    change: "Log the decline to see who’s next. All four spots stay open on the tee sheet until a group accepts.",
+    setup: "A foursome cancels its Saturday 9:20 tee time. Two groups on the waitlist asked for that window. The first group declines.",
+    change: "Log the decline, recheck the four open spots and offer the time to the next eligible party. Keep the booking open until someone accepts.",
     context: "Saturday",
     sample: {
       title: "9:20 AM", kind: "Sample tee time",

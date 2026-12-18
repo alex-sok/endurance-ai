@@ -43,7 +43,7 @@ export const observations = [
       ["Created orders later voided through brainOS", laterVoids, created, 100, "%", 1, "order-voids"],
       ["Stop comments as a share of recorded changes", comments, dispatchTotal, 100, "%", 1, "stop-comments"],
     ],
-    interpretation: "The log also lists 13 void actions during the window. That count can include orders created earlier. To measure what happened to the 94 orders created by five people in this group, count only the nine later voids tied to those orders.",
+    interpretation: "Five people created 94 orders. The team later voided nine of them. We counted the nine later voids by following those order IDs. The log’s 13 void actions count activity during the reporting window and can include orders created earlier.",
     limit: "The log records actions. It does not establish why an order was voided, how many shipments were completed or how much labor was saved. Friday was a partial day.",
     check: "Export successful writes from a fixed period. Count creation events, then track their order IDs forward to find subsequent voids. Keep the follow-up cutoff with the result.",
   },
@@ -51,7 +51,7 @@ export const observations = [
     anchor: "payroll", product: "Margins", title: "20 duplicate loads across 24,299 priced",
     source: payrollSource, sourceLabel: "Commission audit method and counts",
     window: "March 29 to August 16, 2026 · 20 closed weekly runs",
-    method: "One brokerage reviewed on August 24, 2026 had 38,015 audit lines. Each line pairs a load with an earner. Multiple people may legitimately share a load. The duplicate frequency below uses priced loads as its denominator.",
+    method: "One brokerage reviewed on August 24, 2026 had 38,015 audit lines. Count one line per earner on each load. A valid two-person split creates two lines for one load. The duplicate frequency below uses priced loads as its denominator.",
     measures: [
       ["Duplicates stopped per 10,000 loads priced", payroll.repeats, payroll.loads, 10000, "per 10,000", 2, "duplicate-rate"],
       ["Approximate exposure per duplicate load", payroll.exposure, payroll.repeats, 1, "USD", 2, "duplicate-exposure"],

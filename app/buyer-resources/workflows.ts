@@ -65,7 +65,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
     kind: "workflow",
     label: "Commission reconciliation",
     headline: "Why did a broker’s commission change?",
-    answer: "Margins is the application for weekly broker commissions at a freight brokerage. The software calculates what each broker earned from load revenue, carrier cost and the applicable split. Margins checks prior runs for duplicates and corrections before payroll. The brokerage approves payment.",
+    answer: "Margins is the application for weekly broker commissions at a freight brokerage. The software calculates what each broker earned from load revenue, carrier cost and the applicable split. Margins checks prior runs, blocks exact duplicates and flags changed amounts for payroll review. The brokerage approves payment.",
     record: "Load 804 · Correction",
     example: "The revised broker commission is $158, a $26 decrease from $184. The original load earned $4,100 against $3,180 in carrier cost. A $130 increase in cost leaves $790 of margin. At a 20% split, check the corrected commission against the amount paid before applying the difference.",
     steps: [
@@ -73,7 +73,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
       ["Rebuild the corrected margin", "Identify the cost that changed and attach the approved bill. Use the split that applied to the original load. A later change to the broker’s plan may have a different effective date."],
       ["Record the difference once", "Send the correction and its source to the person who approves adjustments. Keep the earlier statement intact and link the approved adjustment to the affected run."],
     ],
-    decision: ["How do you distinguish a duplicate from a correction?", "The same load and earner with unchanged amounts can repeat a payment. A changed bill calls for review of the difference. One brokerage using Margins stopped 20 duplicate loads before payment across 20 closed weekly runs."],
-    sources: [["See how the brokerage counted duplicates", "/margins/proof#counting"], ["Download the commission worksheet", "/guides/freight-commission-audit#worksheet"], ["Compare Margins with spreadsheets", "/compare/margins-vs-spreadsheets"]],
+    decision: ["How do you distinguish a duplicate from a correction?", "The same load and earner with unchanged amounts can repeat a payment. A changed bill calls for review of the difference. Across 20 closed weekly runs at one brokerage, Margins stopped 20 duplicate loads that would have paid about $5,491 twice."],
+    sources: [["See how the brokerage counted duplicates", "/margins/proof#counting"], ["Download the commission worksheet", "/guides/freight-commission-audit#worksheet"], ["Compare Margins with spreadsheets", "/compare/margins-vs-spreadsheets"], ["Compare brainOS and Margins by Endurance AI Labs", "/products"]],
   },
 };

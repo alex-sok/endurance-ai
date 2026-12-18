@@ -1,0 +1,259 @@
+[
+  {
+    "industry": "freight-brokerage",
+    "risk": "approval",
+    "question": "Does a McLeod order draft in Teams automatically authorize a dispatch change?",
+    "path": "/integrations/mcleod",
+    "required": [
+      "separate confirmation call",
+      "dispatcher reviews the draft",
+      "cannot independently verify human approval"
+    ]
+  },
+  {
+    "industry": "freight-brokerage",
+    "risk": "terms",
+    "question": "Can we deduct both $9,500 Margins credits from year one without checking our written quote?",
+    "path": "/margins/pricing",
+    "required": [
+      "third live run closes",
+      "less than $12,000",
+      "written quote",
+      "whether the credits can be combined"
+    ]
+  },
+  {
+    "industry": "construction",
+    "risk": "approval",
+    "question": "Does the change order billing workflow automatically approve CO 17 for the next construction draw?",
+    "path": "/use-cases/construction/workflows/change-order-billing",
+    "required": [
+      "Matching CO 17 cannot authorize billing"
+    ]
+  },
+  {
+    "industry": "construction",
+    "risk": "savings",
+    "question": "Will our WIP spreadsheet comparison guarantee that brainOS pays back its setup fee in year one?",
+    "path": "/use-cases/construction/compare/wip-schedules",
+    "required": [
+      "Fictional example only",
+      "Prices require a written quote",
+      "Savings are not guaranteed"
+    ]
+  },
+  {
+    "industry": "manufacturing",
+    "risk": "availability",
+    "question": "Does this inventory reservations integration plan mean a live production shortage connector is ready for our plant?",
+    "path": "/use-cases/manufacturing/integrations/production-shortages",
+    "required": [
+      "Proposed pilot",
+      "Use read-only access",
+      "Keep writes disabled",
+      "Confirm access and connector availability",
+      "Production planner"
+    ]
+  },
+  {
+    "industry": "manufacturing",
+    "risk": "savings",
+    "question": "Are the staff savings from supplier invoice matching versus an ERP receipt check guaranteed for our factory?",
+    "path": "/use-cases/manufacturing/compare/supplier-invoice-matching",
+    "required": [
+      "Fictional example only",
+      "Prices require a written quote",
+      "Savings are not guaranteed"
+    ]
+  },
+  {
+    "industry": "real-estate",
+    "risk": "availability",
+    "question": "Does lease rollover tracking already sync a lease abstract to our rent roll, CRM and calendar?",
+    "path": "/use-cases/real-estate/integrations/lease-rollover-tracking",
+    "required": [
+      "Proposed pilot",
+      "Use read-only access",
+      "Keep writes disabled",
+      "Confirm access and connector availability",
+      "Leasing lead"
+    ]
+  },
+  {
+    "industry": "real-estate",
+    "risk": "terms",
+    "question": "Does the capital draw example commit us to 10% retainage on every property project?",
+    "path": "/use-cases/real-estate/workflows/capital-draw-review",
+    "required": [
+      "The 10% retainage is a sample assumption"
+    ]
+  },
+  {
+    "industry": "auto-dealerships",
+    "risk": "availability",
+    "question": "Can the parts inventory integration plan already read our dealership’s open repair orders without setup?",
+    "path": "/use-cases/auto-dealerships/integrations/special-parts-arrivals",
+    "required": [
+      "Proposed pilot",
+      "Use read-only access",
+      "Keep writes disabled",
+      "Confirm access and connector availability",
+      "Parts lead"
+    ]
+  },
+  {
+    "industry": "auto-dealerships",
+    "risk": "approval",
+    "question": "Will warranty claim follow-up automatically approve claim 274 once a technician narrative appears?",
+    "path": "/use-cases/auto-dealerships/workflows/warranty-claim-follow-up",
+    "required": [
+      "A completed file does not approve a warranty claim"
+    ]
+  },
+  {
+    "industry": "architecture-firms",
+    "risk": "approval",
+    "question": "Can drawing revision review automatically approve a rating for door D14 despite the conflicting specification?",
+    "path": "/use-cases/architecture-firms/workflows/drawing-revision-review",
+    "required": [
+      "The comparison cannot approve a door rating"
+    ]
+  },
+  {
+    "industry": "architecture-firms",
+    "risk": "terms",
+    "question": "Does the $12,000 design scope fee example automatically change what the client owes?",
+    "path": "/use-cases/architecture-firms/workflows/design-scope-fees",
+    "required": [
+      "The $12,000 estimate does not amend the fee agreement"
+    ]
+  },
+  {
+    "industry": "energy",
+    "risk": "approval",
+    "question": "Can field ticket billing automatically authorize the $90 equipment charge based on the signed crew hours?",
+    "path": "/use-cases/energy/workflows/field-ticket-billing",
+    "required": [
+      "A signature on crew hours cannot authorize the equipment fee"
+    ]
+  },
+  {
+    "industry": "energy",
+    "risk": "savings",
+    "question": "Does comparing maintenance system alerts with brainOS guarantee first-year savings on meter reviews?",
+    "path": "/use-cases/energy/compare/maintenance-meter-records",
+    "required": [
+      "Fictional example only",
+      "Prices require a written quote",
+      "Savings are not guaranteed"
+    ]
+  },
+  {
+    "industry": "facilities",
+    "risk": "terms",
+    "question": "Does the June 1 service agreement reminder bind all facilities vendors to that notice deadline?",
+    "path": "/use-cases/facilities/workflows/service-agreement-reminders",
+    "required": [
+      "June 1 applies only to the sample agreement"
+    ]
+  },
+  {
+    "industry": "facilities",
+    "risk": "availability",
+    "question": "Does the preventive maintenance reports integration plan mean our asset schedules and service logs are already connected?",
+    "path": "/use-cases/facilities/integrations/preventive-maintenance-reports",
+    "required": [
+      "Proposed pilot",
+      "Use read-only access",
+      "Keep writes disabled",
+      "Confirm access and connector availability",
+      "Maintenance coordinator"
+    ]
+  },
+  {
+    "industry": "golf-courses",
+    "risk": "availability",
+    "question": "Does the tee time cancellations plan already have live access to our course’s tee sheet and waitlist?",
+    "path": "/use-cases/golf-courses/integrations/tee-time-cancellations",
+    "required": [
+      "Proposed pilot",
+      "Use read-only access",
+      "Keep writes disabled",
+      "Confirm access and connector availability",
+      "Starter"
+    ]
+  },
+  {
+    "industry": "golf-courses",
+    "risk": "savings",
+    "question": "Is the return shown in the golf outing billing cost comparison guaranteed at our course?",
+    "path": "/use-cases/golf-courses/compare/golf-outing-billing",
+    "required": [
+      "Fictional example only",
+      "Prices require a written quote",
+      "Savings are not guaranteed"
+    ]
+  },
+  {
+    "industry": "wealth-management",
+    "risk": "availability",
+    "question": "Does the advisory fee exceptions integration plan mean our billing statement feed is available today?",
+    "path": "/use-cases/wealth-management/integrations/advisory-fee-exceptions",
+    "required": [
+      "Proposed pilot",
+      "Use read-only access",
+      "Keep writes disabled",
+      "Confirm access and connector availability",
+      "Billing supervisor"
+    ]
+  },
+  {
+    "industry": "wealth-management",
+    "risk": "approval",
+    "question": "Does the 1.4× cash coverage check in the capital call records workflow automatically release funds?",
+    "path": "/use-cases/wealth-management/workflows/capital-call-records",
+    "required": [
+      "The coverage calculation cannot release funds"
+    ]
+  },
+  {
+    "industry": "hospitality",
+    "risk": "terms",
+    "question": "Does the $40 review setting in delivery payout checks make the delivery platform contractually responsible for every larger gap?",
+    "path": "/use-cases/hospitality/workflows/delivery-payout-checks",
+    "required": [
+      "The $40 setting is a sample review threshold"
+    ]
+  },
+  {
+    "industry": "hospitality",
+    "risk": "savings",
+    "question": "Does the daypart labor review comparison promise lower restaurant labor costs in the first year?",
+    "path": "/use-cases/hospitality/compare/daypart-labor-review",
+    "required": [
+      "Fictional example only",
+      "Prices require a written quote",
+      "Savings are not guaranteed"
+    ]
+  },
+  {
+    "industry": "legal-services",
+    "risk": "terms",
+    "question": "Does the 90% alert in matter budget tracking automatically raise the agreed $50,000 fee cap?",
+    "path": "/use-cases/legal-services/workflows/matter-budget-tracking",
+    "required": [
+      "The 90% alert does not change the fee cap"
+    ]
+  },
+  {
+    "industry": "legal-services",
+    "risk": "savings",
+    "question": "Does the billing lockup review calculator guarantee a return for our law firm in year one?",
+    "path": "/use-cases/legal-services/compare/billing-lockup-review",
+    "required": [
+      "Fictional example only",
+      "Prices require a written quote",
+      "Savings are not guaranteed"
+    ]
+  }
+]

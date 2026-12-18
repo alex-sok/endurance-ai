@@ -15,7 +15,7 @@ return <Frame current="/pricing">
 <main id="main" className="plans">
 <div className="plan-intro wrap">
 <h1>brainOS pricing</h1>
-<p className={styles.intro}>What determines the monthly price of brainOS? Endurance bases your operations team’s quote on usage and integrations.</p>
+<p className={styles.intro}>What two things drive the monthly price of brainOS? Endurance bases your operations team’s quote on usage and integrations.</p>
 </div>
 <PriceGuide>
   <div className="price-panel platform-plans">

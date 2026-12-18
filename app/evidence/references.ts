@@ -33,7 +33,7 @@ export const references = {
   chg: {
     label: "AIA Contract Documents · G701 change order",
     url: "https://help.aiacontracts.com/hc/en-us/articles/1500009384382-Summary-G701-2017-Change-Order",
-    note: "G701 records changes to scope, contract sum and time. Check which change was executed before looking for its value on a payment application.",
+    note: "G701 records changes to scope, contract sum and time. To reconcile the change order register with a construction draw, match the signed revision to the payment application.",
   },
   aia: {
     label: "AIA Contract Documents · G702 payment application",
@@ -58,7 +58,7 @@ export const references = {
   plan: {
     label: "Microsoft Learn · Master planning",
     url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/master-planning-home-page",
-    note: "Master planning balances material needs and supply. For a specific run, check whether the supply is actually available by its start date.",
+    note: "Master planning balances material needs and supply. Use the production order’s need date to decide if an inbound part will arrive in time.",
   },
   cost: {
     label: "Microsoft Learn · Production variances",
@@ -98,7 +98,7 @@ export const references = {
   parts: {
     label: "Microsoft Learn · Special orders",
     url: "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-to-create-special-orders",
-    note: "The documented process links a customer order to a purchase order. In a parts department, follow that link to identify the repair waiting for the part.",
+    note: "The documented process links a customer order to a purchase order. Before calling the customer, match the store, part and special order to the repair line on the open service ticket.",
   },
   recon: {
     label: "California Bureau of Automotive Repair · Write It Right",
@@ -143,12 +143,12 @@ export const references = {
   fstep: {
     label: "Microsoft Learn · Field Service overview",
     url: "https://learn.microsoft.com/en-us/dynamics365/field-service/overview",
-    note: "The work order ties service activity to products and services used in the field. Keep each ticket linked to one visit when checking billable items.",
+    note: "The work order ties service activity to products and services used in the field. To tell an old price from the one in effect for a job, match the field ticket to the rate version for that visit.",
   },
   meter: {
     label: "Microsoft Learn · Maintenance plans",
     url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/asset-management/preventive-and-reactive-maintenance/maintenance-plans",
-    note: "The documentation distinguishes counter-based schedules from calendar rules. Use an identified meter reading and its timestamp to interpret a service reminder.",
+    note: "The documentation distinguishes counter-based schedules from calendar rules. If the meter feed is current and the service interval and asset ID are verified, keep the maintenance system alerts.",
   },
   docs: {
     label: "Autodesk Docs · Approval workflows",
@@ -183,7 +183,7 @@ export const references = {
   out: {
     label: "Square · Invoice deposits and payment schedules",
     url: "https://squareup.com/help/us/en/article/6581-request-deposits-with-square-invoices",
-    note: "Square describes applying deposits to invoices. Reconcile each receipt to its event before calculating the remaining balance.",
+    note: "Square describes applying deposits to invoices. The reference that connects the payment to the golf outing is the deposit reference. Check that it appears once as a credit on the event bill.",
   },
   cart: {
     label: "Club Caddie · Class rate management",

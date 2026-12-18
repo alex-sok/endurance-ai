@@ -252,6 +252,11 @@ export function CommissionPricing() {
             </StoryIntro>
           </section>
           <PricingFAQ name="margins-faq" fit={LINE_BLOCK} items={FAQ.items} />
+          <section className="story-wrap story-section">
+            <StoryIntro title="How does brainOS pricing differ?">
+              <p>Margins pricing depends on weekly payees. <a className="inline" href="/pricing">brainOS pricing</a> depends on usage and integrations. Workflow apps are separate, and onboarding is quoted separately. Ask for a written quote.</p>
+            </StoryIntro>
+          </section>
           <StoryClose title="Start with one workflow." />
         </PriceGuide>
       </main>

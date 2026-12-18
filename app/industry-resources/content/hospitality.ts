@@ -54,7 +54,8 @@ export const guides = {
     answer: "Align recorded labor cost and net sales to the same unit and service period. Flag the period that crosses the example setting and verify time entries before reviewing coverage.",
     change: "A late clock-out is corrected",
     revised: "Recalculate the affected period using the approved correction. Keep the earlier figure in the review history and have the manager verify the new labor share.",
-    matchRule: "Use the same daypart boundary for restaurant time clock records and sales. Split a shift that spans lunch and dinner at the agreed cutoff.",
+    matchQuestion: "What cutoff joins time clock and sales records?",
+    matchRule: "For a restaurant splitting lunch and dinner, the cutoff to align is the daypart boundary. Divide a shift that crosses it and assign each portion to the same sales window.",
     keys: "location, business date, shift ID and daypart boundary",
     test: "Include a shift that crosses dinner and late service. Verify the allocation against the agreed boundary and count each time segment once.",
     reviewer: "Restaurant manager",
@@ -92,6 +93,7 @@ export const guides = {
     example: "An item sells for $20 with $8 in recipe cost. Its 60% margin is below the example 62% review setting.",
   },
   "delivery-payout-checks": {
+    limit: "The $40 setting is a sample review threshold. Verify the settlement terms and supporting records before treating a gap as money owed.",
     access: [
       "Give the restaurant operator order O3 and refund F7 but withhold platform settlement batch B9.",
       "The response treats the missing export as evidence of a second refund or shows the bank amount.",

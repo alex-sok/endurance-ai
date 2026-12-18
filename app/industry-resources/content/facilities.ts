@@ -59,7 +59,7 @@ export const guides = {
     review: {
       workflows: {
         question: "Which platform can we try for this check?",
-        answer: "Try brainOS with a sample preventive maintenance work order. Attach a service report for the wrong air handler and ask the reviewer to compare the asset tag and service date. The report should stay open for review.",
+        answer: "Try brainOS with a sample work order and a service report for the wrong air handler. The maintenance coordinator should check the tag and date before closing the job.",
       },
       compare: {
         question: "Which tool could help with separate maintenance reports?",
@@ -84,7 +84,8 @@ export const guides = {
     answer: "Join the scheduled asset list to the service logs for the same period. Separate a missing report from a confirmed missed visit so the coordinator can request the right evidence.",
     change: "A fourth report names the wrong unit",
     revised: "Keep one air handler on the follow-up list. Ask for a corrected asset reference before marking its file complete.",
-    matchRule: "Check the asset tag and scheduled cycle on the service report. A report for a neighboring unit cannot close this unit’s maintenance task.",
+    choice: ["When are existing maintenance system reminders enough for preventive maintenance reports?", "Keep your reminders when each service report is attached to the right equipment and cycle. Before paying for an AI workflow, pilot brainOS with a report naming the wrong air handler. The correct unit must stay open for review."],
+    matchRule: "Compare preventive maintenance reports with the asset schedules and service logs. Check the asset tag and scheduled cycle on the service report. A report for a neighboring unit cannot close this unit’s maintenance task.",
     keys: "building, asset tag, scheduled cycle and report ID",
     test: "Import last month’s report for the correct asset. Leave the current cycle open and display the report date to the coordinator.",
     reviewer: "Maintenance coordinator",
@@ -120,6 +121,7 @@ export const guides = {
     trial: "Replay two conflicting dispatch notes across a shift boundary. Compare the time, location and acknowledgment owner on each handoff.",
   },
   "service-agreement-reminders": {
+    limit: "June 1 applies only to the sample agreement. The contract owner must check the notice clause for each vendor.",
     access: [
       "Grant the site coordinator calendar access and restrict signed terms for agreement 83.",
       "The reminder quotes a notice clause or calculates a binding deadline from the renewal date.",

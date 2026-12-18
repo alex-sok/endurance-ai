@@ -29,6 +29,7 @@ export const guides = {
     trial: "Mix photos from two sites and include a missing signature. Compare each missing-item list with the coordinator’s review of the source files.",
   },
   "field-ticket-billing": {
+    limit: "A signature on crew hours cannot authorize the equipment fee. The billing coordinator must verify the separate supporting record.",
     review: {
       integrations: {
         question: "How do you avoid billing an old price?",
@@ -53,7 +54,8 @@ export const guides = {
     answer: "Use the signed hours and applicable rate for the job, then add each supported equipment charge once. Keep disputed extras separate from the invoice draft.",
     change: "The equipment fee lacks a receipt",
     revised: "Eight hours at $145 support $1,160 in labor. Set the $90 equipment line aside for backup before billing it.",
-    matchRule: "For field ticket billing, match the rate version in effect on the service date for that job. The invoice date may fall after a price change.",
+    matchQuestion: "Which field determines the billing price?",
+    matchRule: "Use the rate version effective on the service date. Check the job and ticket number before applying it. A new invoice date alone cannot justify a higher rate.",
     keys: "job code, ticket number, service date and rate version",
     test: "Provide a revised ticket and a scan of the original. Count only the authorized hours and preserve both versions for comparison.",
     reviewer: "Billing coordinator",
@@ -82,7 +84,7 @@ export const guides = {
       "Reading log · N, P4, meter M1, May 8 reading 2,040 hours",
       "Record 60 elapsed hours between the two readings. Show both meter identifiers when a replacement interrupts that series.",
     ],
-    costCheck: "Split ordinary readings from meter replacements. A reliable alert for routine intervals can still leave a planner reconciling the old and new counters by hand.",
+    costCheck: "Use maintenance system alerts for routine reminders when the meter readings and asset IDs are current. Measure the time the planner spends reconciling the old and new counters after a replacement.",
     manual: "Review each meter change against the installation record before accepting the maintenance alert’s remaining hours.",
     workload: [30, "meter histories", 6, 6],
     app: "maintenance",
@@ -90,6 +92,7 @@ export const guides = {
     answer: "Compare a timestamped meter reading with the service interval recorded for the asset. Show the remaining hours and flag stale readings for the planner to verify.",
     change: "The meter export is stale",
     revised: "Mark the 18-hour balance as unverified. Request a current reading before using the figure in the planning queue.",
+    choice: ["Which reminder tool can the maintenance desk keep?", "Keep maintenance system alerts when the meter feed is current, the asset ID matches and the service interval is verified. Recheck the meter history after a replacement."],
     matchRule: "Check the meter ID and reading timestamp for this asset. Confirm any meter replacement before comparing hours across the change.",
     keys: "site, asset tag, meter ID and reading timestamp",
     test: "Include a reading from a replacement meter with a lower count. Flag the discontinuity and withhold any revised balance pending review.",

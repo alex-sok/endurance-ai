@@ -65,6 +65,11 @@ export default async function FinanceReview(props: Props) {
         <section className="wrap chapter ledger" id="scope">
           <div><p className="eyebrow">Scope and sources</p><h2>Before you connect the ledger</h2></div>
           <div className="ledger-text">
+            {slug === "accounts-payable" && <>
+              <h3>Supplier invoice matching</h3>
+              <p>Match the purchase order line to all posted receipts in the same unit. Ask receiving to resolve the quantity difference before accounts payable clears the invoice.</p>
+              <GuideLink className="inline" href="/use-cases/manufacturing/workflows/supplier-invoice-matching#scenario">Check a partial receipt for castings</GuideLink>
+            </>}
             <p>Test one closed example with read-only records. Agree on the cutoff, access and approval steps with your finance lead. Confirm connectors and any posting or messaging permissions in writing.</p>
             <Context source={reference}/>
             <p>The reference describes a method. The examples here illustrate a proposed review. Confirm your own software edition and connection with Endurance.</p>
