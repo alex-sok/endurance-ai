@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { StructuredData } from "@/app/structured-data";
+import { featuredIndustries } from "@/lib/industry-pages";
 import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
 import { pilotPath } from "@/lib/pilots";
-import { allPlans } from "./plan";
+import { planFor } from "./plan";
 import styles from "../buyer-resources/resources.module.css";
 import ui from "../evidence/pages.module.css";
 
@@ -11,7 +12,7 @@ export const metadata = pageMetadata("/pilots");
 
 export default function Pilots() {
   const title = "Industry pilot kits";
-  const plans = allPlans();
+  const plans = featuredIndustries.map(({ slug }) => planFor(slug));
   return <Frame current="/pilots">
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/pilots", name: title,

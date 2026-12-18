@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
 import { financePages } from "./finance-guides.ts";
 import { toolPages } from "./operations-tools.ts";
-import { industryPages } from "./industry-pages.ts";
+import { featuredIndustries, industryPages } from "./industry-pages.ts";
 import { walkthroughPages } from "./walkthroughs.ts";
 import { releaseDates } from "./release-history.ts";
 import { pilotPages } from "./pilots.ts";
@@ -156,7 +156,7 @@ export const publicPages = {
   ...toolPages,
   ...walkthroughPages,
   "/pilots": {
-    title: "12 industry pilot kits | brainOS",
+    title: `${featuredIndustries.length} industry pilot kits | brainOS`,
     description: "Try a read-only workflow with fictional records, a separate answer key and an implementation checklist. Download a free pilot kit for your industry.",
   },
   ...pilotPages,

@@ -34,6 +34,7 @@ class Document(HTMLParser):
         self.links, self.ids, self.meta = set(), set(), {}
         self.section_links = {"main": set(), "footer": set(), "header": set()}
         self.footer_guides = []
+        self.pilot_links = []
         self.demos, self.walkthroughs = set(), set()
         self.booking_links, self.form_methods, self.required = [], [], set()
         self.sections = []
@@ -67,6 +68,8 @@ class Document(HTMLParser):
             if "footer" in self.sections and attrs["href"].startswith("/use-cases/"):
                 self.footer_guides.append(attrs["href"])
             if "main" in self.sections:
+                if attrs["href"].startswith("/pilots/"):
+                    self.pilot_links.append(attrs["href"])
                 if attrs.get("data-app"):
                     self.demos.add(attrs["data-app"])
                 if attrs["href"] == "/book" and attrs.get("data-workflow"):
@@ -296,7 +299,11 @@ def check_evidence(pages):
         for fact in facts:
             assert fact in copy[path], (path, fact)
     main = {p: doc.section_links["main"] for p, doc in pages.items()}
-    assert pilot_pages <= main["/pilots"]
+    featured = ("freight-brokerage", "manufacturing", "construction", "energy",
+                "architecture-firms", "real-estate", "golf-courses", "auto-dealerships")
+    kits = ["/pilots/" + slug for slug in featured]
+    assert pages["/pilots"].pilot_links == kits, "Featured pilot kit order"
+    assert pages["/pilots"].titles == [f"{len(kits)} industry pilot kits | brainOS"], "Pilot kit count"
     for pilot in pilot_pages:
         slug = pilot.split("/")[-1]
         hub = "/use-cases/" + slug
@@ -409,8 +416,6 @@ def check_evidence(pages):
     for fact in ("third live run", "$9,500", "$12,000", "written quote", "whether the credits can be combined"):
         assert fact in copy["/products"], fact
     directory = pages["/use-cases"]
-    featured = ("freight-brokerage", "manufacturing", "construction", "energy",
-                "architecture-firms", "real-estate", "golf-courses", "auto-dealerships")
     hubs = ["/use-cases/" + slug for slug in featured]
     for path, doc in pages.items():
         if path != "/logistics/new/":
@@ -419,11 +424,12 @@ def check_evidence(pages):
     assert {"industries", "logistics", *featured[1:]} <= directory.ids, "Industry bookmarks"
     assert f"Explore {len(hubs)} industries" in copy["/use-cases"], "Industry count"
     assert len(directory.demos) == len(hubs) <= len(directory.walkthroughs), "Industry demo and booking links"
-    collection, = (item for item in directory.schema if item["@type"] == "CollectionPage")
-    items = collection["mainEntity"]["itemListElement"]
-    assert [(item["position"], item["url"]) for item in items] == [
-        (position, origin + hub) for position, hub in enumerate(hubs, 1)
-    ], "Industry list"
+    for path, links in (("/use-cases", hubs), ("/pilots", kits)):
+        collection, = (item for item in pages[path].schema if item["@type"] == "CollectionPage")
+        items = collection["mainEntity"]["itemListElement"]
+        assert [(item["position"], item["url"]) for item in items] == [
+            (position, origin + link) for position, link in enumerate(links, 1)
+        ], (path, "Featured industry list")
     for hub, paths in sector_paths.items():
         collection, = (item for item in pages[hub].schema if item["@type"] == "CollectionPage")
         items = collection["mainEntity"]["itemListElement"]
@@ -694,6 +700,8 @@ if options.corpus:
 # Integration articles still have a direct link from /compatibility.
 via_directory = {article for hub, articles in sector_paths.items() if hub not in pages["/"].footer_guides
                  for article in articles if "/integrations/" not in article}
+# Unlisted pilot kits remain linked from their industry guides and calculators.
+via_directory.update(pilot_pages - set(pages["/pilots"].pilot_links))
 
 
 def within_reach(path):
