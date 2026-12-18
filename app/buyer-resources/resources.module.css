@@ -1,5 +1,6 @@
 .resources :is(h1,h2,h3) { text-wrap: balance }
 .resources :global(.directory-intro) :global(.lead) { max-width: 48rem }
+.resources :global(.directory-intro).integrationIntro { padding-block: clamp(2.5rem, 4.8vw, 4.5rem) clamp(2.35rem, 3.7vw, 3.5rem) }
 .resources .hero nav, .hero nav a, .switcher, .switcher a, .brief a {
   display: flex;
   flex-wrap: wrap;
@@ -36,7 +37,7 @@ nav.directory { max-width: 76rem }
   border-top: 1px solid var(--line);
 }
 .directory span { font-size: .95rem; color: var(--muted) }
-.directory h2 { font-size: clamp(1.42rem, 2.45vw, 2.25rem); font-weight: 490; letter-spacing: -.043em; line-height: 1.14 }
+.directory :is(h2,h3) { font-size: clamp(1.42rem, 2.45vw, 2.25rem); font-weight: 490; letter-spacing: -.043em; line-height: 1.14 }
 .directory p { margin: .55rem 0 0; color: var(--muted); text-wrap: pretty }
 .directory svg, .links svg, .exercise header svg, .brief a svg { color: var(--orange); flex-shrink: 0 }
 .directory a:hover p { color: var(--ink) }

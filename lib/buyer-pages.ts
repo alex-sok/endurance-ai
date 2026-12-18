@@ -30,8 +30,8 @@ export const buyerPages = {
     type: "article",
   },
   "/integrations": {
-    title: "brainOS Integrations for Freight Brokerages | Endurance",
-    description: "See which systems one freight deployment connected, what each connector could read or change and which connections appear only in sample screens.",
+    title: "brainOS Software Integrations by Industry | Endurance",
+    description: "Explore integration plans for eight industries, find API and MCP documentation for your software and see how one brokerage connected brainOS to its tools.",
   },
   "/integrations/mcleod": {
     title: "McLeod TMS Integration for Freight Dispatch | brainOS",

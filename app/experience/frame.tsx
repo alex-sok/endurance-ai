@@ -97,12 +97,13 @@ export function Frame({ current, children }: { current: string; children: ReactN
           <nav aria-label="Resources"><h3>Resources</h3>
             <NavLinks links={resources} current={current}/>
             <a href="/compatibility">Software compatibility</a>
+            <a href="/integrations">Integrations</a>
             <a href="/tools">Calculators and worksheets</a>
             <a href="/pilots">Industry pilot kits</a>
             <details className="industry-links">
               <summary>Freight resources</summary>
               <GuideLink href="/guides">Freight guides</GuideLink>
-              <a href="/workflows">Freight workflows</a><a href="/integrations">Integrations</a>
+              <a href="/workflows">Freight workflows</a>
               <a href="/compare">Compare options</a>
               <a href="/research/freight-operations">Freight research</a>
               <a href="/brain-os/use-cases">Freight study</a>

@@ -95,7 +95,7 @@ export default function FreightBrokeragePage() {
           <BillingExample />
         </section>
 
-        <section className="wrap chapter ledger">
+        <section className="wrap chapter ledger" id="integrations">
           <div>
             <h2>Where dispatch uses AI</h2>
             <a className="inline" href="/brain-os/technical#tools">See the TMS integrations and controls</a>

@@ -42,7 +42,7 @@ const sections = [
     id: "deployment", label: "Integrations", title: "Which integrations are available?",
     evidence: "One brokerage used McLeod, Teams, Truckstop and Highway. The construction example in the technical guide was in development in autumn 2026. The other industry integration plans describe proposed read-only tests. A demo does not confirm availability in your environment.",
     verify: "Confirm your software edition and access options. Record who owns credentials, how current the records must be and which actions are supported. Test a missing permission and a stale record before moving beyond reads.",
-    links: [["Software compatibility", "/compatibility"], ["Five freight connections", "/integrations"], ["Other implementation contexts", "/brain-os/technical#travels"]],
+    links: [["Software compatibility", "/compatibility"], ["Five freight connections", "/integrations#freight"], ["Other implementation contexts", "/brain-os/technical#travels"]],
   },
   {
     id: "pilot", label: "Pilot", title: "How long did the freight brokerage take to roll out brainOS?",

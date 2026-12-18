@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { publicPages } from "@/lib/seo";
 import type { TopicPath } from "@/lib/industry-pages";
 
-type GuidePath = keyof typeof publicPages | "/#how-it-works" | `${TopicPath}#scenario` | "/use-cases#industries" | "/use-cases#golf-courses";
+type GuidePath = keyof typeof publicPages | "/#how-it-works" | `${TopicPath}#scenario` | "/use-cases#industries" | "/use-cases#golf-courses" | "/integrations#freight";
 
 // Keep the full document navigation used by Frame. Its dialogs and standalone
 // demo scripts bind when each page loads.

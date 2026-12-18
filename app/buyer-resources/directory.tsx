@@ -1,4 +1,5 @@
 import { GuideLink } from "@/app/guides/guide-link";
+import type { ReactNode } from "react";
 import { IndustryLinks } from "@/app/industry-resources/navigation";
 import { ArrowUpRight, ArrowRight, Truck, Plug, Scale } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -23,8 +24,8 @@ export const directories = {
   },
   "/integrations": {
     label: "Integrations", icon: Plug,
-    title: "brainOS freight integrations",
-    intro: "At one brokerage, dispatch worked in Teams, checked orders in McLeod and posted loads to Truckstop. Explore five connections documented in September 2026. Each new deployment needs its own access review.",
+    title: "brainOS integrations",
+    intro: "Find the software your team uses and check what brainOS can read or update.",
     note: "Which accounting software was connected?",
     action: "The broker had no QuickBooks connection in September 2026. You can see DAT, Samsara and QuickBooks in the demo. None was connected to the brokerage on September 22, 2026. DAT was in development.",
   },
@@ -41,9 +42,11 @@ export function pathsFor(group: Directory) {
   return (Object.keys(resources) as Detail[]).filter(path => path.startsWith(group + "/"));
 }
 
-export function ResourceDirectory({ group }: { group: Directory }) {
+export function ResourceDirectory({ group, children }: { group: Directory; children?: ReactNode }) {
   const info = directories[group];
   const items = pathsFor(group);
+  const isIntegrations = group === "/integrations";
+  const Heading = isIntegrations ? "h3" : "h2";
   const collection = {
     "@type": "CollectionPage", name: info.title, url: SITE_URL + group,
     description: publicPages[group].description,
@@ -55,23 +58,23 @@ export function ResourceDirectory({ group }: { group: Directory }) {
   return <Frame current={group}>
     <StructuredData graph={[collection]}/>
     <main id="main" className={styles.resources}>
-      <div className="directory-intro wrap">
-        <p className="eyebrow">Endurance AI Labs · Freight brokerage</p>
+      <div className={`directory-intro wrap${isIntegrations ? " " + styles.integrationIntro : ""}`}>
+        {!isIntegrations && <p className="eyebrow">Endurance AI Labs · Freight brokerage</p>}
         <h1>{info.title}</h1>
         <p className="lead">{info.intro}</p>
         {group === "/compare" && <p>brainOS answers questions with sources. TMS writes require a separately scoped workflow. Ask for a custom quote covering access, workflow apps and onboarding. <a className="inline" href="/products">Check plan coverage</a></p>}
-        {group === "/integrations" && <p><a className="inline" href="/compatibility">Check software compatibility across industries</a></p>}
-        <nav className={styles.switcher} aria-label="Freight resources">
+        {!isIntegrations && <nav className={styles.switcher} aria-label="Freight resources">
           {Object.entries(directories).map(([path, { label, icon: Icon }]) =>
             <a key={path} href={path} aria-current={group === path ? "page" : undefined}><Icon size={17} aria-hidden="true"/>{label}</a>)}
-        </nav>
+        </nav>}
       </div>
+      {children}
       <nav className={`wrap ${styles.directory}`} aria-label={info.label}>
         {items.map(path => {
           const item = resources[path];
           return <a href={path} key={path}>
             <span>{item.kind === "integration" ? item.access : item.kind === "workflow" ? item.record : item.alternative}</span>
-            <div><h2>{item.label}</h2><p>{item.headline}</p></div><ArrowUpRight aria-hidden="true"/>
+            <div><Heading>{item.label}</Heading><p>{item.headline}</p></div><ArrowUpRight aria-hidden="true"/>
           </a>;
         })}
       </nav>
@@ -86,17 +89,17 @@ export function ResourceDirectory({ group }: { group: Directory }) {
             <p>Ask a second reviewer to reproduce a commission split without searching earlier files. If the history is missing, <GuideLink className="inline" href="/compare/margins-vs-spreadsheets">compare the same run in Margins</GuideLink>. For {BANDS[0].range} weekly payees the subscription costs {BANDS[0].monthly} a month, before implementation and credits.</p>
           </>}
           <ul className={styles.links}>
-            {group === "/integrations" && <li><a href="/brain-os/technical#tools">All nine documented connections<ArrowRight size={18}/></a></li>}
+            {isIntegrations && <li><a href="/brain-os/technical#tools">All nine documented connections<ArrowRight size={18}/></a></li>}
             <li><GuideLink href="/guides">Freight guides and worksheets<ArrowRight size={18}/></GuideLink></li>
             <li><a href="/case-studies">Read the two deployment studies<ArrowRight size={18}/></a></li>
             <li><a href="/pricing#compare">Compare products and pricing<ArrowRight size={18}/></a></li>
           </ul>
         </div>
       </section>
-      <IndustryLinks group={group}/>
+      {!isIntegrations && <IndustryLinks group={group}/>}
       <section className="wrap contact">
-        <h2>Walk through a load with us.</h2>
-        <a href="/book" className="btn" data-workflow="Freight brokerage">Book a walkthrough</a>
+        <h2>{isIntegrations ? "Check your software with us." : "Walk through a load with us."}</h2>
+        <a href="/book" className="btn" data-workflow={isIntegrations ? "Software integrations" : "Freight brokerage"}>Book a walkthrough</a>
       </section>
     </main>
   </Frame>;

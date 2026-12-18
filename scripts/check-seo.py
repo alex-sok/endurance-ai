@@ -34,6 +34,7 @@ class Document(HTMLParser):
         self.links, self.ids, self.meta = set(), set(), {}
         self.section_links = {"main": set(), "footer": set(), "header": set()}
         self.footer_guides = []
+        self.industry_links, self.software_logos = [], []
         self.pilot_links = []
         self.calculator_links = []
         self.main_options, self.main_sections = [], []
@@ -69,11 +70,15 @@ class Document(HTMLParser):
             self.main_options.append(attrs.get("value"))
         if tag == "section" and "main" in self.sections and "id" in attrs:
             self.main_sections.append(attrs["id"])
+        if tag == "img" and "main" in self.sections and attrs.get("src", "").startswith("/assets/integrations/"):
+            self.software_logos.append(urlsplit(attrs["src"]).path)
         if tag == "a" and attrs.get("href"):
             self.links.add(attrs["href"])
             if "footer" in self.sections and attrs["href"].startswith("/use-cases/"):
                 self.footer_guides.append(attrs["href"])
             if "main" in self.sections:
+                if attrs["href"].startswith("/use-cases/"):
+                    self.industry_links.append(attrs["href"])
                 if attrs["href"].startswith("/pilots/"):
                     self.pilot_links.append(attrs["href"])
                 if attrs["href"].startswith("/tools/"):
@@ -531,6 +536,16 @@ def check_evidence(pages):
         assert fact in copy["/products"], fact
     directory = pages["/use-cases"]
     hubs = ["/use-cases/" + slug for slug in featured]
+    connections = pages["/integrations"]
+    assert connections.industry_links == [hub + "#integrations" for hub in hubs], "Integration industry order"
+    assert all("integrations" in pages[hub].ids for hub in hubs), "Industry integration targets"
+    logos = connections.software_logos
+    assert len(logos) == len(set(logos)) and f"Show all {len(logos)} tools" in copy["/integrations"]
+    assert {"/assets/integrations/" + name for name in (
+        "microsoft-teams.svg", "slack.svg", "salesforce.svg", "quickbooks.png", "mcleod.webp",
+        "google-drive.svg", "procore.png", "sap.svg", "netsuite.svg",
+    )} <= set(logos), "Missing software logos"
+    assert all((Path(__file__).parent.parent / "public" / logo.lstrip("/")).is_file() for logo in logos)
     for path, doc in pages.items():
         if path != "/logistics/new/":
             assert doc.footer_guides == hubs, (path, "Industry guides footer", doc.footer_guides)
@@ -833,7 +848,8 @@ assert not unreached, ("Priority URLs beyond expected link depth", unreached)
 for path in industry_pages | additions:
     assert within_reach(path), (path, "industry discovery")
 for hub in sector_paths:
-    for section in industry_sections:
+    # Integrations uses the featured hubs in Use cases order, checked above.
+    for section in ("workflows", "compare"):
         assert hub + "#" + section in pages["/" + section].section_links["main"], (hub, section)
 
 directories = {"/workflows", "/integrations", "/compare"}
