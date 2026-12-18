@@ -6,6 +6,7 @@ for (const [name,width] of [["port",1200],["guides",1120],["models",820],["studi
   await sharp(path+".webp").resize({width,withoutEnlargement:true})
     .webp({quality:85, effort:6}).toFile(path+"-compact.webp");
 }
+// CRM and Looking Glass have separately framed mobile films and posters.
 for (const name of ["financial-ops", "brain-hero", "margins-hero", "industry-hero"]) {
   const path = "public/assets/" + name;
   await sharp(path+".webp").resize({width:960,withoutEnlargement:true})

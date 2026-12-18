@@ -29,6 +29,8 @@ const meetingTopics: Record<string, string> = {
   "/margins/proof": "Margins",
   "/margins/pricing": "Margins",
   "/financial-ops": "Financial Ops",
+  "/crm": "Endurance CRM",
+  "/looking-glass": "Looking Glass",
   "/use-cases/freight-brokerage": "Freight brokerage",
   "/guides/mcleod-order-entry": "McLeod order entry",
   "/guides/unbilled-loads": "Freight billing",

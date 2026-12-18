@@ -13,7 +13,7 @@ import { CALENDLY_URL } from "@/lib/conversation-flows";
 
 const products = [
   ["brainOS", "/brain-os"], ["Financial Ops", "/financial-ops"], ["Margins", "/margins"],
-  ["App Store", "/#apps"],
+  ["AI-native CRM", "/crm"], ["Looking Glass", "/looking-glass"], ["App Store", "/#apps"],
 ];
 const primary = [["Use cases", "/use-cases"], ["Pricing", "/pricing"]];
 const resources = [
@@ -56,6 +56,8 @@ const pageStyles: Record<string, string[]> = {
   "/": ["product-modules"],
   "/brain-os": ["industry-console", "product-story"],
   "/margins": ["product-story"],
+  "/crm": ["product-story"],
+  "/looking-glass": ["product-story"],
   "/pricing": ["product-story", "price-guide"],
   "/financial-ops": ["financial-ops"],
 };

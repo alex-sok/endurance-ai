@@ -22,7 +22,7 @@ export default function Products() {
       <header className="wrap directory-intro">
         <p className="eyebrow">Endurance AI Labs · Products</p>
         <h1>Which Endurance product fits your team?</h1>
-        <p className="lead">Use brainOS to find answers in company records and act on them across your systems. Financial Ops uses brainOS with your existing ledger. Margins handles freight broker commissions.</p>
+        <p className="lead">Find answers in company records with brainOS. Financial Ops uses brainOS to reconcile payments. Margins handles freight broker commissions. Endurance CRM tracks sales follow-ups. Looking Glass is an outer-loop IDE for teams working with coding agents.</p>
         <nav className={ui.links} aria-label="On this page">
           <a href="#pricing">Pricing</a>{choices.map(c => <a key={c.name} href={"#" + c.path.slice(1)}>{c.name}</a>)}
         </nav>

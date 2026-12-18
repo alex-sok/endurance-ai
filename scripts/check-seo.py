@@ -240,7 +240,7 @@ finance_examples = {
     "/financial-ops/bank-reconciliation": ("$1,000", "$970", "$30", "$0 unexplained", "difference is $10", "$960 bank deposit"),
     "/financial-ops/month-end-close": ("12", "Three checks remain", "Two remain"),
 }
-additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", agent_roi, "/products", "/financial-ops"}
+additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", agent_roi, "/products", "/financial-ops", "/crm", "/looking-glass"}
 walkthroughs = {
     "/walkthroughs/late-load": "MF-1051",
     "/walkthroughs/construction-wip": "Westhaven",
@@ -536,8 +536,11 @@ def check_evidence(pages):
         assert {"/trust", "/products", "/pricing", "/book", "/financial-ops"} <= pages[target].section_links["main"]
         for fact in (*facts, "Fictional example", "Separate scenario", "Review owner", "read-only"):
             assert fact in copy[target], (target, fact)
+    for path in ("/crm", "/looking-glass"):
+        assert "example" in pages[path].ids and path + "#example" in pages["/products"].section_links["main"]
+        assert {"/products", "/book"} <= pages[path].section_links["main"]
     product_list, = (o for o in pages["/products"].schema if o["@type"] == "CollectionPage")
-    expected_urls = {origin + url for url in ("/brain-os", "/margins", "/financial-ops")}
+    expected_urls = {origin + url for url in ("/brain-os", "/margins", "/financial-ops", "/crm", "/looking-glass")}
     assert {o["url"] for o in product_list["mainEntity"]["itemListElement"]} == expected_urls
     assert len(product_list["mainEntity"]["itemListElement"]) == len(expected_urls)
     assert {"workspace", "answers", "knowledge", "workflows"} <= pages["/brain-os"].ids
@@ -549,7 +552,8 @@ def check_evidence(pages):
             assert value in copy[path], (path, value)
     for target in ("/products", "/pricing"):
         assert "$1,250" not in copy[target]
-        for fact in ("Financial Ops", "brainOS", "Margins", "$1,950", "TMS", "quote"):
+        assert {"/crm", "/looking-glass"} <= pages[target].section_links["main"]
+        for fact in ("Financial Ops", "brainOS", "Margins", "Endurance CRM", "Looking Glass", "$1,950", "TMS", "quote"):
             assert fact in copy[target], (target, fact)
     for fact in ("third live run", "$9,500", "$12,000", "written quote", "whether the credits can be combined"):
         assert fact in copy["/products"], fact
@@ -816,7 +820,7 @@ for url, path, headers, doc in documents:
     assert doc.canonicals == [canonical], (path, doc.canonicals)
     assert not doc.links.intersection(consolidated), (path, "retired product link")
     for section in ("header", "footer"):
-        assert {"/brain-os", "/margins", "/financial-ops", "/use-cases", "/pricing", "/#belief", "/values"} <= doc.section_links[section], (path, section)
+        assert {"/brain-os", "/margins", "/financial-ops", "/crm", "/looking-glass", "/use-cases", "/pricing", "/#belief", "/values"} <= doc.section_links[section], (path, section)
     # A footer link alone can mask a missing or misdirected primary CTA.
     booking = "#booking" if path == "/book" else "/book"
     assert doc.booking_links == [booking], (path, "booking CTA", doc.booking_links)
@@ -1032,7 +1036,7 @@ for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "
             assert source.startswith(origin + "/") and source[len(origin):] in doc.links, (path, source)
             assert urlsplit(source).path in pages, source
 for path, brand in {"/": "brainOS", "/brain-os": "brainOS", "/margins": "Margins",
-                    "/financial-ops": "Financial Ops"}.items():
+                    "/financial-ops": "Financial Ops", "/crm": "Endurance CRM", "/looking-glass": "Looking Glass"}.items():
     for target in (path, (path.rstrip("/") + "/pricing")):
         if target not in pages:
             continue

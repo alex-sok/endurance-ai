@@ -26,6 +26,22 @@ export const choices = [
     limit: "A split between two earners can be valid. Check the load, earner and rule against earlier runs before counting a duplicate. Keep payment authorization in your existing process.",
     proof: "/margins/proof", link: "Review the commission audit",
   },
+  {
+    name: "Endurance CRM", path: "/crm", task: "Review suggested deal updates from email and call notes, edit follow-up drafts, and ask Rocky which deals have gone quiet.",
+    price: "Ask about access", terms: "Tell us how your sales team tracks deals and where customer conversations happen.", pricing: "/book",
+    buyer: "Sales teams managing accounts and deals", question: "What did we promise on the last call?",
+    start: "Compare the suggested next step with the customer’s words. Accept or dismiss the change, then review the draft reply.",
+    limit: "A request for pricing can move a conversation forward without changing the deal stage. Your team decides which updates to accept and what to send.",
+    proof: "/crm#example", link: "Review a sales follow-up",
+  },
+  {
+    name: "Looking Glass", path: "/looking-glass", task: "Use an outer-loop IDE to track coding agents across repos, plan with Scout, and review pull requests and handoffs.",
+    price: "Ask about access", terms: "Tell us which repos and coding agents your team uses.", pricing: "/book",
+    buyer: "Engineering teams working with coding agents", question: "Did CI test the commit your agent finished?",
+    start: "Open a handoff from your shift brief. Compare the local branch with the linked pull request. If a teammate has unpushed commits, ask them to push the changes and check the new CI results.",
+    limit: "Accepting a handoff records the reviewer’s decision. Your team still controls when to merge and deploy the change.",
+    proof: "/looking-glass#example", link: "Review an agent handoff",
+  },
 ] as const;
 
 export function ComparisonTable() {
@@ -34,7 +50,12 @@ export function ComparisonTable() {
     <tbody>{choices.map(item => <tr key={item.name}>
       <th scope="row"><GuideLink href={item.path}>{item.name}</GuideLink></th>
       <td>{item.task}</td>
-      <td><GuideLink href={item.pricing}>{item.price}</GuideLink><span>{item.terms}</span></td>
+      <td>
+        <GuideLink href={item.pricing} data-workflow={item.name} aria-label={item.price + " for " + item.name}>
+          {item.price}
+        </GuideLink>
+        <span>{item.terms}</span>
+      </td>
     </tr>)}</tbody>
   </table>;
 }

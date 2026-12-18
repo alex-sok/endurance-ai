@@ -127,7 +127,7 @@ test("responsive assets match their declared widths and preserve aspect ratios",
     await check("industry/" + slug, [768, 256]);
   }
   await check("industry/freight-brokerage", [768, 256]);
-  for (const film of ["brain-hero", "margins-hero", "industry-hero", "financial-ops"]) {
+  for (const film of ["brain-hero", "margins-hero", "industry-hero", "crm-hero", "looking-glass-hero", "financial-ops"]) {
     await check(film, [960, 480]);
   }
 });

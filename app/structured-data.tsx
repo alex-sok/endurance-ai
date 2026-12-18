@@ -34,6 +34,8 @@ const brands = {
   "/": brand("brainOS", "/"),
   "/margins": brand("Margins", "/margins"),
   "/financial-ops": brand("Financial Ops", "/financial-ops"),
+  "/crm": brand("Endurance CRM", "/crm"),
+  "/looking-glass": brand("Looking Glass", "/looking-glass"),
 };
 
 type Product = keyof typeof brands;

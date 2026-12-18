@@ -1,0 +1,155 @@
+.bar, .heading, .test, .queue li, .status, .plan li {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.bar {
+  gap: 2rem;
+  padding: .85rem 1.5rem;
+  font-size: .92rem;
+  color: #dedfe4;
+  border-bottom: var(--rule);
+}
+.heading > svg, .bar small, .test > span, .request figcaption span, .item span {color: #9da1ad}
+.bar small {margin-left: auto; font-size: .83rem}
+.tabs button {gap: .6rem}
+.tabs button span {font-size: .75rem; color: #a8adbc; font-variant-numeric: tabular-nums}
+.blue {--tone: #aebaf6}
+.green {--tone: #8ed0be}
+.test .green {color: var(--tone)}
+.amber {--tone: #dabc8d}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  font-size: .68rem;
+  font-weight: 550;
+  color: #e1e3ea;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tone, #aebaf6) 30%, transparent), #ffffff0c);
+}
+
+/* Review and verification */
+.checks {
+  padding: clamp(1.5rem, 3.25vw, 3.5rem);
+  display: grid;
+  align-content: center;
+  font-size: .88rem;
+  color: #c1c4cd;
+  background: radial-gradient(ellipse at 50% 40%, #7788c30d, transparent 74%), #101114;
+  border-left: var(--rule);
+}
+.graph {width: 100%; max-height: 8rem; margin: 1.05rem 0 1.3rem}
+.glow {filter: drop-shadow(0 0 6px #a5b3ff)}
+.test {min-height: 2.8rem}
+.test code {font-size: .94em; color: #b6bdce}
+.test + .test {border-top: 1px solid #ffffff0e}
+.test > span {margin-left: auto; font-size: .82rem}
+.request {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 4fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem clamp(1.5rem, 3.25vw, 3.5rem);
+  border-top: var(--rule);
+  color: #bfc1ca;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.request figcaption {font-size: .84rem; color: #e3e4ea}
+.request figcaption span {display: block}
+.request blockquote {text-wrap: pretty}
+
+/* The two smaller previews share a fixed row rhythm across all views. */
+.preview {
+  container-type: inline-size;
+  margin-bottom: 2rem;
+  min-height: 16.5rem;
+  border-radius: .75rem .75rem 0 0;
+  background: linear-gradient(#17191e, #111216 55%, transparent);
+  box-shadow: inset 0 1px #ffffff1c;
+  color: #dcdee6;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.preview .bar {justify-content: space-between; gap: .45rem; padding: .82rem 1.2rem}
+.preview .tabs button {font-size: .82rem; padding: .42rem .68rem}
+.queue {padding: .5rem .75rem}
+.queue li {min-height: 3.88rem; padding: .45rem .8rem; gap: .8rem}
+.queue li:first-child {background: linear-gradient(120deg, #ffffff0c, #ffffff05); border-radius: .5rem}
+.queue li:nth-child(n + 3) {border-top: 1px solid #ffffff0d}
+.icon {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: .5rem;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 9%, transparent);
+}
+.item {color: #e2e3ea; line-height: 1.45}
+.item span {display: block; font-size: .77rem}
+.status {flex: none; margin-left: auto; color: var(--tone); font-size: .77rem; gap: .4rem; width: 6rem}
+.status::before {content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: currentColor}
+.plan {padding: .5rem 1.5rem}
+.plan .heading, .plan li {min-height: 3.88rem}
+.plan .heading:first-child {font-size: 1rem; font-weight: 510}
+.plan .heading span:last-child {
+  margin-left: auto;
+  font-size: .76rem;
+  font-weight: 450;
+  background: #ffffff0b;
+  border-radius: .35rem;
+  padding: .15rem .45rem;
+  color: #b9becb;
+}
+.plan li, .plan .heading + .heading {color: #c2c5d0; border-top: 1px solid #ffffff0e}
+.plan ol {counter-reset: step}
+.plan li::before {
+  counter-increment: step;
+  content: counter(step);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  color: #b8c1ee;
+  background: #9ba8ec1a;
+  font-size: .76rem;
+}
+
+@container (max-width: 415px) {
+  .bar .heading {gap: .4rem; font-size: .83rem}
+  .preview .bar {padding-inline: .8rem}
+  .preview .tabs button {gap: .4rem; padding-inline: .5rem}
+  .queue {padding-inline: .35rem}
+  .queue li {padding-inline: .5rem; font-size: .83rem; gap: .6rem}
+  .status {width: auto}
+  .plan {padding-inline: 1rem; font-size: .84rem}
+}
+@container (max-width: 365px) {
+  .queue .avatar, .bar .heading svg {display: none}
+}
+@container (max-width: 315px) {
+  .preview .tabs button {padding-inline: .35rem; font-size: .77rem}
+  .bar .heading {font-size: .78rem}
+  .queue .icon {display: none}
+  .queue li {gap: .4rem}
+}
+@media (max-width: 760px) {
+  .bar {padding: 1rem 1.35rem; flex-wrap: wrap; gap: .75rem}
+  .bar small {font-size: .74rem}
+  .bar:has(small) .tabs {order: 1; width: 100%}
+  .checks {border-left: 0; border-top: var(--rule); padding: 1.35rem}
+  .request {grid-template-columns: 1fr; padding: 1.35rem; gap: .6rem}
+  .request figcaption span {display: inline; margin-left: .6rem}
+  .preview {margin-bottom: 1.3rem}
+}
+@media (max-width: 380px) {
+  .bar, .request, .checks {padding: 1rem}
+  .bar {font-size: .82rem; gap: .5rem}
+  .test {gap: .4rem; font-size: .78rem}
+  .test > span, .request figcaption {font-size: .74rem}
+}

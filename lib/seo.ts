@@ -98,7 +98,7 @@ export const publicPages = {
   },
   "/pricing": {
     title: "brainOS Pricing and AI Workflow Costs | Endurance AI Labs",
-    description: "The monthly price of brainOS depends on usage and integrations. Compare Financial Ops and Margins, check separate fees and estimate your cost per verified task.",
+    description: "See how usage and integrations affect brainOS pricing. Compare costs and access for Financial Ops, Margins, Endurance CRM and Looking Glass.",
   },
   "/financial-ops": {
     title: "AI Invoice Matching and Reconciliation | Financial Ops",
@@ -108,6 +108,26 @@ export const publicPages = {
       width: 1920,
       height: 960,
       alt: "Financial Ops by Endurance AI Labs",
+    },
+  },
+  "/crm": {
+    title: "AI-Native CRM for Sales Follow-Ups | Endurance CRM",
+    description: "See how Endurance CRM suggests deal updates from call notes and email, drafts follow-ups for review, and helps sales teams find deals that have gone quiet.",
+    image: {
+      url: "/assets/crm-hero.webp",
+      width: 1920,
+      height: 960,
+      alt: "Endurance CRM shows the Up next queue and a suggested deal update from a call with Alder Works.",
+    },
+  },
+  "/looking-glass": {
+    title: "Looking Glass | Outer-Loop IDE for Coding Agents",
+    description: "Track Codex and Claude Code across repositories in Looking Glass, an outer-loop IDE. Plan with Scout, spot unpushed commits, and review pull request checks.",
+    image: {
+      url: "/assets/looking-glass-hero.webp",
+      width: 1920,
+      height: 960,
+      alt: "The Looking Glass shift brief shows coding agents across repositories and a local branch two commits ahead of pull request #184.",
     },
   },
   "/margins": {
@@ -159,8 +179,8 @@ export const publicPages = {
   },
   ...financePages,
   "/products": {
-    title: "brainOS, Financial Ops and Margins | Endurance",
-    description: "Compare Endurance products by task, source records, approval steps and pricing. See what to include when requesting a quote or planning a pilot.",
+    title: "Compare Products and Pricing | Endurance AI Labs",
+    description: "Compare brainOS, Financial Ops, Margins, Endurance CRM and Looking Glass by task, approval process and pricing. Try an example for your team.",
   },
   ...toolPages,
   ...walkthroughPages,
