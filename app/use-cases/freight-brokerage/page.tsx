@@ -142,12 +142,13 @@ export default function FreightBrokeragePage() {
           <DispatchChart />
         </section>
 
-        <section className="wrap chapter ledger">
+        <section className="wrap chapter ledger" id="compare">
           <div>
             <h2>Planning a pilot</h2>
             <GuideLink className="inline" href="/guides">Explore the freight guides</GuideLink>
             <p><GuideLink className="inline" href="/workflows#freight-brokerage">Try five freight workflows</GuideLink></p>
             <p><GuideLink className="inline" href="/integrations">Check your systems</GuideLink></p>
+            <p><GuideLink className="inline" href="/compare#freight-brokerage">Compare freight software</GuideLink></p>
           </div>
           <div className="ledger-text">
             <article>

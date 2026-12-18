@@ -267,6 +267,7 @@ practical_checks = {
 next_steps = {
     "/integrations": {"/compatibility"},
     "/workflows": {"/pilots", "/integrations", "/compare"},
+    "/compare": {"/workflows", "/integrations", "/products", "/pricing#compare"},
     "/demos": set(walkthroughs),
     "/": {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/trust", agent_roi},
     "/brain-os": {"/compatibility", agent_roi},
@@ -559,25 +560,26 @@ def check_evidence(pages):
         assert fact in copy["/products"], fact
     directory = pages["/use-cases"]
     hubs = ["/use-cases/" + slug for slug in featured]
-    workflows = pages["/workflows"]
-    workflow_hubs = [hub + "#workflows" for hub in hubs]
-    assert workflows.main_sections == [*featured, "scope"], "Workflow industry order"
-    assert [link for link in workflows.industry_links if link not in industry_articles] == workflow_hubs
-    assert all("workflows" in pages[hub].ids for hub in hubs), "Industry workflow targets"
-    collection, = (item for item in workflows.schema if item["@type"] == "CollectionPage")
-    groups = collection["mainEntity"]["itemListElement"]
-    assert [(g["position"], g["url"]) for g in groups] == [
-        (i, origin + href) for i, href in enumerate(workflow_hubs, 1)
-    ], "Workflow industry list"
-    workflow_paths = set()
-    for hub, group in zip(hubs, groups):
-        prefix = "/workflows/" if hub == hubs[0] else hub + "/workflows/"
-        tasks = {p for p in pages if p.startswith(prefix)}
-        workflow_paths.update(tasks)
-        entries = group["item"]["itemListElement"]
-        assert len(tasks) == len(entries) == 5 and tasks <= main["/workflows"], (hub, "Workflow links")
-        assert {row["url"] for row in entries} == {origin + p for p in tasks}, (hub, "Workflow collection")
-    assert main["/workflows"] & industry_articles == workflow_paths & industry_articles, "Unexpected industry workflow"
+    for section in ("workflows", "compare"):
+        listing = pages["/" + section]
+        targets = [hub + "#" + section for hub in hubs]
+        assert listing.main_sections == [*featured, "scope"], (section, "Industry order")
+        assert [link for link in listing.industry_links if link not in industry_articles] == targets
+        assert all(section in pages[hub].ids for hub in hubs), (section, "Industry targets")
+        collection, = (item for item in listing.schema if item["@type"] == "CollectionPage")
+        groups = collection["mainEntity"]["itemListElement"]
+        assert [(g["position"], g["url"]) for g in groups] == [
+            (i, origin + href) for i, href in enumerate(targets, 1)
+        ], (section, "Industry list")
+        guide_paths = set()
+        for hub, group in zip(hubs, groups):
+            prefix = ("" if hub == hubs[0] else hub) + "/" + section + "/"
+            guides = {p for p in pages if p.startswith(prefix)}
+            guide_paths.update(guides)
+            entries = group["item"]["itemListElement"]
+            assert len(guides) == len(entries) == 5 and guides <= main["/" + section], (hub, section, "Guide links")
+            assert {row["url"] for row in entries} == {origin + p for p in guides}, (hub, section, "Guide collection")
+        assert main["/" + section] & industry_articles == guide_paths & industry_articles, (section, "Unexpected guide")
     connections = pages["/integrations"]
     assert connections.industry_links == [hub + "#integrations" for hub in hubs], "Integration industry order"
     assert all("integrations" in pages[hub].ids for hub in hubs), "Industry integration targets"
@@ -873,7 +875,7 @@ if options.corpus:
               for p, doc in pages.items() if p != "/logistics/new/"}
     options.corpus.write_text(json.dumps(corpus, ensure_ascii=False), encoding="utf-8")
 
-# Guides outside the footer are reached through the resource directories.
+# Guides outside the footer are reached through related industry pages.
 via_directory = {article for hub, articles in sector_paths.items() if hub not in pages["/"].footer_guides
                  for article in articles}
 # Unlisted pilot kits and calculators remain linked from their industry guides.
@@ -889,8 +891,6 @@ unreached = {url for url in priorities if not within_reach(urlsplit(url).path)}
 assert not unreached, ("Priority URLs beyond expected link depth", unreached)
 for path in industry_pages | additions:
     assert within_reach(path), (path, "industry discovery")
-for hub in sector_paths:
-    assert hub + "#compare" in pages["/compare"].section_links["main"], (hub, "compare")
 
 directories = {"/workflows", "/integrations", "/compare"}
 resources = set()
@@ -900,7 +900,7 @@ for directory in directories:
     assert children <= pages[directory].section_links["main"]
     collection, = (o for o in pages[directory].schema if o["@type"] == "CollectionPage")
     entries = collection["mainEntity"]["itemListElement"]
-    if directory == "/workflows":
+    if directory in ("/workflows", "/compare"):
         entries = entries[0]["item"]["itemListElement"]  # Freight routes belong to the first industry.
     assert {x["url"] for x in entries} == {origin + p for p in children}
     for child in children:

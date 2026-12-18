@@ -1,24 +1,33 @@
 import { ArrowUpRight } from "lucide-react";
-import type { Directory } from "@/lib/buyer-pages";
-import { hubPath, sectors, type Section } from "@/lib/industry-pages";
-import ui from "./industry.module.css";
+import { featuredIndustries, headline, topicPath, type Section } from "@/lib/industry-pages";
+import ui from "./directory.module.css";
 
 export const labels: Record<Section, string> = {
   workflows: "Sample workflows", integrations: "Integration plans", compare: "Buyer comparisons",
 };
 
-export function IndustryLinks({ group }: { group: Directory }) {
-  const section = group.slice(1) as Section;
-  return <section id="industries" className="wrap chapter ledger">
-    <div>
-      <p className="eyebrow">{labels[section]}</p>
-      <h2>Explore other industries</h2>
-    </div>
-    <nav className={ui.industries} aria-label="Industry guides">
-      {sectors.map(sector =>
-        <a key={sector.slug} href={hubPath(sector) + "#" + section}>
-          {sector.name}<ArrowUpRight size={18} aria-hidden="true"/>
-        </a>)}
-    </nav>
-  </section>;
+type Guide = { path: string; label: string; description: string };
+
+export function industryGroups(section: "workflows" | "compare", freight: Guide[]) {
+  return featuredIndustries.map(({ slug, name, href, sector }) => ({
+    slug, name, href: href + "#" + section,
+    guides: slug === "freight-brokerage" ? freight : sector.topics.map(topic => ({
+      path: topicPath(sector, section, topic),
+      label: section === "compare" ? topic.alternative : topic.title,
+      description: section === "compare" ? headline(section, topic) + " · " + topic.title : topic.question,
+    })),
+  }));
+}
+
+export function IndustryLinks({ title, groups }: { title: string; groups: ReturnType<typeof industryGroups> }) {
+  return <nav id="industries" aria-label={title} className={`wrap ${ui.industries}`}>
+    {groups.map(({ slug, name, href, guides }) =>
+      <section key={slug} id={slug}>
+        <h2><a href={href}>{name}<ArrowUpRight size={18} aria-hidden="true"/></a></h2>
+        <ul>
+          {guides.map(({ path, label, description }) =>
+            <li key={path}><a href={path} title={description}>{label}</a></li>)}
+        </ul>
+      </section>)}
+  </nav>;
 }

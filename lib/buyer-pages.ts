@@ -59,8 +59,8 @@ export const buyerPages = {
     type: "article",
   },
   "/compare": {
-    title: "Compare Freight Automation and Commission Tools | Endurance",
-    description: "Compare brainOS with rules, internal builds and AI assistants. Evaluate Margins alongside spreadsheets and TMS commission reports using sample work.",
+    title: "Compare Software Options by Industry | Endurance AI Labs",
+    description: "Compare brainOS with existing tools across eight industries. Evaluate the costs of a pilot and compare Margins with spreadsheets and TMS commission reports.",
   },
   "/compare/brain-os-vs-workflow-automation": {
     title: "brainOS vs. Rules-Based Workflow Automation | Endurance",
