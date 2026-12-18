@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { StructuredData } from "@/app/structured-data";
@@ -56,7 +57,7 @@ export default function Guides() {
             </article>
             <article>
               <h3>Work with a live order</h3>
-              <p><a className="inline" href="/use-cases/freight-brokerage">Brain OS by Endurance AI Labs</a> connects those instructions with the brokerage’s TMS. Dispatch can review an order and billing can find missing documents.</p>
+              <p><GuideLink className="inline" href="/use-cases/freight-brokerage">Brain OS by Endurance AI Labs</GuideLink> connects those instructions with the brokerage’s TMS. Dispatch can review an order and billing can find missing documents.</p>
             </article>
             <article>
               <h3>Calculate a payout</h3>

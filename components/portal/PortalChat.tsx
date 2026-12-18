@@ -20,21 +20,20 @@ interface Props {
 }
 
 export function PortalChat({ portal, mobileOpen, onMobileClose }: Props) {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[]>(() => [{
+    role: "assistant",
+    content: `I have full context on the ${portal.client_name} engagement: strategy, approach, timeline, and team. What do you need to know?`,
+  }]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [streamingContent, setStreamingContent] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Welcome message on mount
   useEffect(() => {
-    setMessages([{
-      role: "assistant",
-      content: `I have full context on the ${portal.client_name} engagement: strategy, approach, timeline, and team. What do you need to know?`,
-    }]);
-    setTimeout(() => inputRef.current?.focus(), 400);
-  }, [portal.client_name]);
+    const timer = setTimeout(() => inputRef.current?.focus(), 400);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Auto-scroll during streaming
   useEffect(() => {
@@ -153,7 +152,7 @@ export function PortalChat({ portal, mobileOpen, onMobileClose }: Props) {
             </button>
           </div>
           <p className="text-xs tracking-[0.15em] uppercase pl-[18px]" style={{ color: "rgba(255,255,255,0.4)" }}>
-            {portal.client_name} // Tactical Briefing
+            {portal.client_name} {"//"} Tactical Briefing
           </p>
         </div>
 
@@ -164,7 +163,7 @@ export function PortalChat({ portal, mobileOpen, onMobileClose }: Props) {
           style={{ scrollbarWidth: "none" }}
         >
           {messages.map((msg, i) => (
-            <MessageBubble key={i} message={msg} portal={portal} />
+            <MessageBubble key={i} message={msg} />
           ))}
 
           {/* Streaming bubble */}
@@ -257,7 +256,7 @@ export function PortalChat({ portal, mobileOpen, onMobileClose }: Props) {
 
 // ── Message bubble ────────────────────────────────────────────────────────────
 
-function MessageBubble({ message, portal }: { message: Message; portal: Portal }) {
+function MessageBubble({ message }: { message: Message }) {
   const isUser = message.role === "user";
 
   if (isUser) {

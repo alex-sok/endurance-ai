@@ -69,6 +69,7 @@ export function PortalShell({ portal, sections }: Props) {
       </div>
 
       <PortalChat
+        key={portal.id}
         portal={portal}
         mobileOpen={mobileOpen}
         onMobileClose={() => setMobileOpen(false)}

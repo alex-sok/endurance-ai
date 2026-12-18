@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { ChatOverlay } from "./ChatOverlay";
 import { LandingClose } from "./LandingClose";
@@ -80,7 +81,8 @@ export function ProductLanding(product: ProductContent) {
 
         <figure className="lp-object" data-section="product" aria-label={product.frameAlt}>
           <div className="lp-feature-frame">
-            <img src={product.frameSrc} alt={product.frameAlt} />
+            <Image src={product.frameSrc} alt={product.frameAlt} width={1440} height={900}
+              sizes="(max-width: 1280px) 94vw, 1200px" style={{ height: "auto" }} />
           </div>
         </figure>
 

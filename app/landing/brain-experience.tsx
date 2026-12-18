@@ -31,11 +31,14 @@ export function DayStory() {
 function Hours() { return <><div className="hour h9">09:00</div><div className="hour h10">10:00</div><div className="hour h11">11:00</div><div className="hour h12">12:00</div></>; }
 
 export function WorldSelect() {
-  const [selected, setSelected] = useState<string>('manufacturing');
+  // Keep the last decoded image visible while the new selection loads.
+  const [{ selected, displayed, loadedDetails }, setView] = useState({
+    selected: 'manufacturing',
+    displayed: 'manufacturing',
+    loadedDetails: [] as string[],
+  });
   const [orientation, setOrientation] = useState<'horizontal' | 'vertical'>('horizontal');
-  const [displayed, setDisplayed] = useState<string>('manufacturing');
   const [entered, setEntered] = useState(false);
-  const [loadedDetails, setLoadedDetails] = useState<string[]>([]);
   const imageViewport = useRef<HTMLDivElement>(null);
   const displayedWorld = industries.find(world => world.id === displayed) ?? industries[0];
 
@@ -57,7 +60,12 @@ export function WorldSelect() {
       if (!id) return;
       const ready = () => {
         void image.decode().then(() => {
-          if (!disposed) setLoadedDetails(loaded => loaded.includes(id) ? loaded : [...loaded, id]);
+          if (disposed) return;
+          setView(view => view.loadedDetails.includes(id) ? view : {
+            ...view,
+            displayed: view.selected === id ? id : view.displayed,
+            loadedDetails: [...view.loadedDetails, id],
+          });
         }).catch(() => { /* Retain the previous image if this asset fails. */ });
       };
       image.addEventListener('load', ready);
@@ -79,14 +87,12 @@ export function WorldSelect() {
     };
   }, []);
 
-  // Keep the previous sharp view until the selected asset has decoded. Each
-  // image stays mounted, so rapid tab changes cannot reveal a stale frame.
-  useEffect(() => {
-    if (loadedDetails.includes(selected)) setDisplayed(selected);
-  }, [selected, loadedDetails]);
-
   return <Tabs orientation={orientation} value={selected} onValueChange={value => {
-    if (typeof value === 'string') setSelected(value);
+    if (typeof value === 'string') setView(view => ({
+      ...view,
+      selected: value,
+      displayed: view.loadedDetails.includes(value) ? value : view.displayed,
+    }));
   }} className="world-tabs wrap">
     <TabsList className="world-nav" aria-label="Explore industries">{industries.map((world, index) => <TabsTrigger key={world.id} value={world.id}><span className="world-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span>{world.label}</span><ArrowUpRight size={18} aria-hidden="true" /></TabsTrigger>)}</TabsList>
     <div className="world-stage">

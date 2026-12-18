@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap, prefersReducedMotion } from "../../lib/v2-motion";
 
 /**
@@ -60,7 +60,11 @@ export function SceneCanvas({
 }: SceneCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cbRef = useRef({ load, onReady, onError });
-  cbRef.current = { load, onReady, onError };
+
+  // Only expose committed callbacks to the long-lived scene.
+  useLayoutEffect(() => {
+    cbRef.current = { load, onReady, onError };
+  }, [load, onReady, onError]);
 
   useEffect(() => {
     const canvas = canvasRef.current;

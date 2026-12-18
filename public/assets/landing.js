@@ -39,7 +39,10 @@ document.addEventListener('click', event => {
   if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   openCatalog(trigger).catch(() => {
-    location.assign('/demos/freight.html#app-store?industry=' + encodeURIComponent(trigger.dataset.catalog || 'All apps'));
+    // The portable site and the standalone demo use native document navigation.
+    const fallback = document.createElement('a');
+    fallback.href = '/demos/freight.html#app-store?industry=' + encodeURIComponent(trigger.dataset.catalog || 'All apps');
+    fallback.click();
   });
 });
 catalog.addEventListener('click', event => {

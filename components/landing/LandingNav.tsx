@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -43,7 +44,7 @@ export function LandingNav({ onOpenChat, onNavigate }: Props) {
             onNavigate?.("top");
           }}
         >
-          <img src="/logo-endurance.svg" alt="" />
+          <Image width={811} height={117} src="/logo-endurance.svg" alt="" />
         </a>
         <div className="lp-nav-links">
           {LINKS.map((link) => (

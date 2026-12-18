@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import type { CSSProperties } from "react";
 import {
   ArrowRight, ArrowUpRight, Building2, Calculator, Check, Database, FileSearch, KeyRound,
@@ -95,7 +96,7 @@ export function IndustryDemos() {
           <button type="button" data-demo={id} data-page={page} key={id}>
             {label}<ArrowUpRight aria-hidden="true"/>
           </button>)}
-        <a href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></a>
+        <GuideLink href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></GuideLink>
       </div>
     </section>
   );
@@ -117,8 +118,8 @@ export function LastMile() {
         </div>
         <div className="pm-explore">
           <button data-catalog="" className="inline">Browse all 168 workflows</button>
-          <a className="inline" href="/use-cases">Explore nine industries</a>
-          <a className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</a>
+          <GuideLink className="inline" href="/use-cases">Explore all industries</GuideLink>
+          <GuideLink className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</GuideLink>
         </div>
       </div>
     </section>

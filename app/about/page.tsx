@@ -1,3 +1,4 @@
+import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import type { ReactNode } from 'react';
 import { CALENDLY_URL as callUrl, CONTACT_EMAIL } from '@/lib/conversation-flows';
@@ -106,7 +107,7 @@ export default function AboutPage() {
               <li><strong>Energy operators and service companies</strong> coordinating field crews, work orders, assets and inspections across the systems they already run.</li>
               <li><strong>Auto dealerships</strong> connecting vehicle inventory, lead follow-up, and handoffs between sales and service.</li>
               <li><strong>Architecture firms</strong> keeping drawings, specifications, and decisions in sync across clients, consultants, and project teams.</li>
-              <li><strong>Golf courses and clubs</strong> across the United States that need <a href="/use-cases#golf-courses">specialized golf operations software</a> to coordinate tee times, caddie work, and member and guest service.</li>
+              <li><strong>Golf courses and clubs</strong> across the United States that need <GuideLink href="/use-cases#golf-courses">specialized golf operations software</GuideLink> to coordinate tee times, caddie work, and member and guest service.</li>
               <li><strong>Professional services, hospitality, real estate and wealth management teams</strong>, where the <a href="/brain-os">Brain OS console</a> shows the same pattern applied to matters, units, listings and portfolios.</li>
             </ul>
             <p className="about-source-note">Explore the <a href="/brain-os">Brain OS industry workflows</a> and <a href="/margins">how Margins works</a>. These segments describe product fit, not a named client roster.</p>

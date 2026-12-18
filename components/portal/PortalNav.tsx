@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import type { Portal, PortalSection } from "@/types/portal";
@@ -36,7 +37,9 @@ export function PortalNav({ portal, sections, activeSection, onSelectSection, on
 
           {/* Left: wordmark + client */}
           <div className="flex items-center gap-2.5">
-            <img
+            <Image
+              width={811}
+              height={117}
               src="/logo-endurance.svg"
               alt="Endurance AI Labs"
               className="block w-auto"
