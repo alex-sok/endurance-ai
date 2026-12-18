@@ -9,7 +9,7 @@ type Guide = {
   answer: string;
   sample: { title: string; rows: [string, string][]; result: string };
   task: string;
-  steps: [string, string][];
+  steps: [string, string, { href: keyof typeof publicPages; label: string }?][];
   question: string;
   explanation: string;
   evidence: string;
@@ -24,15 +24,16 @@ export const guides: Guide[] = [
     product: "/",
     desk: "Dispatch",
     illustration: "truck",
-    headline: "How does AI order entry work in McLeod?",
+    headline: "McLeod order entry from Microsoft Teams",
     answer: "At one brokerage, a dispatcher sends a load sheet to Brain OS in Microsoft Teams. Brain OS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. A separate confirmation call writes the order to the TMS.",
     sample: {
       title: "Pickup appointment",
       rows: [
         ["Previous order", "8:00 a.m."],
         ["New load sheet", "10:30 a.m."],
-        ["Draft pickup", "10:30 a.m."],
-        ["McLeod order", "Awaiting approval"],
+        ["Teams draft", "10:30 a.m."],
+        ["Before approval", "No new order"],
+        ["After approval", "Verify 10:30 a.m."],
       ],
       result: "Check the new time before confirming",
     },
@@ -59,7 +60,7 @@ export const guides: Guide[] = [
     product: "/",
     desk: "Billing",
     illustration: "depot",
-    headline: "How do you find delivered but unbilled loads?",
+    headline: "Delivered but unbilled loads checklist",
     answer: "Filter your transportation management system (TMS) for delivered loads with no bill date. Check each load against the invoice register, the customer’s terms and the signed proof of delivery. For each missing document, assign an owner. Brain OS can flag a missing proof of delivery or a charge that needs a separate receipt.",
     sample: {
       title: "Load 608",
@@ -74,7 +75,8 @@ export const guides: Guide[] = [
     task: "Build the morning billing list",
     steps: [
       ["Check for an existing invoice", "Match the load number and customer reference to the accounting ledger. An invoice can exist even when the TMS has a blank bill date. Resolve that discrepancy before drafting another invoice."],
-      ["Separate the missing paperwork", "If the customer requires signed proof of delivery (POD), check that the document names the right shipment and receiver. Send the carrier the load number and ask for the missing signature or page."],
+      ["Separate the missing paperwork", "If the customer requires signed proof of delivery (POD), check that the document names the right shipment and receiver. Send the carrier the load number and ask for the missing signature or page.",
+        { href: "/workflows/proof-of-delivery", label: "Find loads missing proof of delivery" }],
       ["Review each extra charge", "An unloading fee, also called a lumper fee, may need its own receipt. Match the facility, date, load reference and amount to the shipment. Check the customer’s terms before billing a partial amount."],
     ],
     question: "Can the freight charge go out before the receipt arrives?",
@@ -92,7 +94,7 @@ export const guides: Guide[] = [
     product: "/margins",
     desk: "Commissions",
     illustration: "core",
-    headline: "How do you audit freight broker commissions?",
+    headline: "Freight broker commission audit for Excel",
     answer: "Trace each statement line to the original load, the eligible margin and the deal in effect that week. Recalculate the split, account for adjustments and check earlier pay runs for the same load before releasing payment.",
     sample: {
       title: "Weekly statement",

@@ -1,6 +1,7 @@
 /* The models and panoramas ship as pre-optimized local WebP files. */
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from "react";
+import { directoryImage } from "@/lib/directory-images";
 import { asset } from "@/lib/asset";
 import type { Sector } from "@/lib/industry-pages";
 import { showcases } from "./showcases";
@@ -15,6 +16,10 @@ export function modelPin(slug: Sector["slug"]) {
 
 export function IndustryModel({ slug, priority = false }: { slug: Industry; priority?: boolean }) {
   if (slug === "freight-brokerage") return <span className="model depot" aria-hidden="true"/>;
-  return <img className={ui.model} src={asset("/assets/industry/" + slug + "-model.webp")} alt=""
-    width={432} height={432} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"}/>;
+  const { modelWidth } = showcases[slug];
+  const src = asset("/assets/industry/" + slug + "-model.webp");
+  const compact = asset(directoryImage(slug, "model", 400));
+  return <img className={ui.model} src={src} alt="" sizes="(max-width: 760px) min(90vw, 432px), min(42vw, 432px)"
+    srcSet={compact + " 400w, " + src + " " + modelWidth + "w"}
+    width={modelWidth} height={modelWidth} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"}/>;
 }

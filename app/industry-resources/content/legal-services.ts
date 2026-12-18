@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "matter-budget-tracking": {
+    mapping: [
+      "Matter M5 · research phase, approved cap version 2 at $20,000 from June 1",
+      "Fee ledger · M5, research phase, June 30 total $18,500",
+      "Show $1,500 remaining under version 2. Link the signed amendment for the matter owner’s review.",
+    ],
+    costCheck: "Measure the time spent finding signed changes to phase caps. Where every amendment is recorded promptly in the matter system, its existing alert may be sufficient.",
+    manual: "Record the signed cap and effective date by phase. Compare the alert threshold with the latest authorized change.",
+    workload: [30, "matter budgets", 8, 6],
     app: "matter-budget",
     finding: "The supervising partner should review changes to the fee cap. Preserve the signed authorization and its effective date with the revised budget.",
     answer: "Compare recorded fees with the latest authorized cap for the same matter and phase. Show pending entries separately and route a threshold flag to the supervising partner.",
@@ -15,6 +23,14 @@ export const guides = {
     example: "The team has recorded $46,000 against a $50,000 cap. At 92% used, the matter crosses the example 90% review threshold.",
   },
   "billing-lockup-review": {
+    mapping: [
+      "Matter M8 · invoice I3 for $4,000, June 30 reporting cutoff",
+      "Receipt register · I3, receipt R2 for $1,500 posted July 2",
+      "Keep $4,000 outstanding in the June view. Show the $2,500 balance only after the July posting.",
+    ],
+    costCheck: "Separate time spent finding unapplied receipts from time spent reviewing work that has yet to be invoiced. An aging report may cover only one of those queues.",
+    manual: "Save a dated aging export and reconcile each subsequent receipt against the original invoice before updating the current balance.",
+    workload: [60, "open invoices", 6, 4],
     app: "time-lockup",
     finding: "The combined lockup is 78 days. The 32 days before invoicing and the 46 days awaiting collection call for different follow-ups.",
     answer: "Show work awaiting an invoice separately from invoices awaiting payment. Tie both periods to the same cutoff and give billing staff a list of the oldest unresolved entries.",
@@ -28,6 +44,14 @@ export const guides = {
     example: "The firm records 32 unbilled days and 46 collection days. Combined lockup is 78 days, above the sample setting of 75 days.",
   },
   "rate-realization-review": {
+    mapping: [
+      "Matter M3 · timekeeper T8, entry E4 for two hours on April 9",
+      "Rate history · M3, T8, $300 through April 30 and $320 from May 1",
+      "Use $600 as the April reference value. Keep the later rate visible so the reviewer can explain a $40 discrepancy.",
+    ],
+    costCheck: "Time the search for an agreed historical rate before classifying a reduction. If the billing export includes that rate, the spreadsheet may already explain most differences.",
+    manual: "Maintain rate history by timekeeper and matter. Recalculate one entry spanning a rate change using the original work date.",
+    workload: [60, "time records", 5, 4],
     app: "rate-review",
     finding: "The realization rate is 90%. Reconcile the $1,000 difference to agreed rates and discretionary adjustments before drawing conclusions.",
     answer: "Compare billed value with the firm’s reference value for the same time entries. Separate agreed rates, discretionary discounts and corrections so the billing lead can explain each difference.",
@@ -41,6 +65,14 @@ export const guides = {
     example: "Billed value is $9,000 against a $10,000 reference. The 90% realization rate falls below the example 92% setting.",
   },
   "matter-margin-review": {
+    mapping: [
+      "Matter M4 · phase A, March entry T6, three associate hours",
+      "Staffing ledger · M4, March associate cost of $90 per hour, T6 reassigned to phase B",
+      "Assign the $270 cost to phase B. Confirm that the total across both phases still includes exactly $270 from T6.",
+    ],
+    costCheck: "Reopen a period with a staffing change. Measure how long the reviewer needs to trace a transferred entry and reconcile both phases to the original matter total.",
+    manual: "Reconcile phase subtotals to the matter total and inspect any transferred time entry that appears in both phase exports.",
+    workload: [15, "matter reports", 20, 16],
     app: "case-profit",
     finding: "The billing team verifies the time transfer between phases. The same cost should appear only once in the matter total.",
     answer: "Trace recorded revenue and assigned staffing costs to the same matter, phase and reporting period. Mark missing or reallocated time before presenting the variance to a partner.",
@@ -54,6 +86,14 @@ export const guides = {
     example: "On a fictional $20,000 matter, assigned costs of $13,600 leave a 32% margin. The sample firm reviews margins below 35%.",
   },
   "exhibit-collection": {
+    mapping: [
+      "Matter M7 · disclosure checklist 3, exhibit E4, May 8 document required",
+      "Document index · M7, E4, file dated May 3, uploaded May 8",
+      "Keep E4 open until the coordinator verifies the requested version. Display the document date separately from the upload date.",
+    ],
+    costCheck: "Count the coordinator’s time checking dates, matter ownership and file access. A complete set of filenames can still leave the reviewer waiting for the right versions.",
+    manual: "Record a matter ID, document date and reviewer for every required exhibit. Verify access to each file before assembling the packet.",
+    workload: [30, "exhibits", 8, 6],
     app: "document-readiness",
     finding: "Use the approved exhibit checklist for this matter. A second copy of an existing document cannot fill the missing slot.",
     answer: "Compare the approved exhibit checklist with the documents received for that matter. Record missing identifiers and version conflicts for staff review before circulating a packet.",

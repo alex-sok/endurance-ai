@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "food-cost-variance": {
+    mapping: [
+      "Kitchen K2 · recipe 4, ingredient T6, two cans per batch",
+      "Receiving log · K2, T6, $36 per case of 12 cans for this service week",
+      "Convert the case price to $3 per can. The ingredient contributes $6 to a batch before waste.",
+    ],
+    costCheck: "Separate new supplier pack sizes from actual price increases. If purchasing records already carry converted unit costs, the recipe sheet may need very little maintenance.",
+    manual: "Add a pack-size column and recompute a batch by hand after a vendor changes the number of units per case.",
+    workload: [30, "recipe checks", 10, 8],
     app: "food-cost",
     finding: "Check ingredient prices on the latest supplier invoice before investigating portions. A new pack size may also change the cost per serving.",
     answer: "Compare recipe quantities and current ingredient costs with usage for the same period. Separate price changes from portion differences before asking the kitchen team to investigate.",
@@ -15,6 +23,14 @@ export const guides = {
     example: "Food cost variance is 4% above plan. The sample review limit is 3%. Check the latest ingredient prices before attributing the difference to portions.",
   },
   "daypart-labor-review": {
+    mapping: [
+      "Location L2 · Friday shift S9, clocked 19:00 to 23:00 with no breaks",
+      "Service calendar · L2, Friday late service begins at 21:00",
+      "Assign two hours to dinner and two to late service. Check that the four hours still reconcile to shift S9.",
+    ],
+    costCheck: "Time the correction of a shift that crosses two service periods. Include the reconciliation to payroll hours so an apparent gain cannot come from dropping part of a shift.",
+    manual: "Split cross-boundary shifts using the location’s service calendar and reconcile both segments to paid hours in the time clock.",
+    workload: [60, "shift reviews", 5, 4],
     app: "labor-plan",
     finding: "Dinner accounts for the 30% labor share. Confirm the approved time punches before changing the staffing plan.",
     answer: "Align recorded labor cost and net sales to the same unit and service period. Flag the period that crosses the example setting and verify time entries before reviewing coverage.",
@@ -28,6 +44,14 @@ export const guides = {
     example: "Dinner labor is $900 on $3,000 of sales. The 30% share exceeds this restaurant’s example setting of 28%.",
   },
   "menu-item-margins": {
+    mapping: [
+      "POS · unit R4, soup item S2, large, $9 less discount D1 of $1",
+      "Recipe book · R4, item S2, large portion costs $3 on the sale date",
+      "Match the large portion to $8 in net sales. Show $5 after recipe cost, before labor and overhead.",
+    ],
+    costCheck: "Compare the work needed to rebuild one discounted sale after a recipe change. A POS report with dated portion costs may already provide all the evidence the kitchen needs.",
+    manual: "Export each size under its own item ID. Check one discounted sale against the recipe active on the service date.",
+    workload: [60, "menu items", 6, 5],
     app: "menu-profit",
     finding: "Separate full-price orders from discounted orders for each menu size. That isolates the selling price effect before comparing ingredient costs.",
     answer: "Pair actual selling prices with the recipe version and portion cost used during service. Separate promotional discounts from changes in food cost when reviewing a low item margin.",
@@ -41,6 +65,14 @@ export const guides = {
     example: "An item sells for $20 with $8 in recipe cost. Its 60% margin is below the example 62% review setting.",
   },
   "delivery-payout-checks": {
+    mapping: [
+      "Restaurant R1 · order O3, refund F7 for $25 in settlement B8",
+      "Platform export · R1, batch B9, repeats refund F7 against order O3",
+      "Retain B8 as the original adjustment and deduct $25 once. Attach the B9 reference to the review note.",
+    ],
+    costCheck: "Count adjustments carried into a second settlement. Include the time it takes to locate the original refund when the same order appears in more than one payout.",
+    manual: "Build a refund register across payout periods. Match each adjustment to a platform order and the first settlement that included it.",
+    workload: [90, "settlement lines", 4, 2],
     app: "channel-close",
     finding: "The remaining payout gap is $35 once the refund is verified. A gap below the alert setting can still be unresolved.",
     answer: "Match the settlement to order totals, fees, refunds and credits in the same payout period. Give the platform contact a list of unexplained differences with order references.",
@@ -54,6 +86,14 @@ export const guides = {
     example: "The platform owes $1,200 on the order worksheet and posts $1,140. The $60 gap exceeds the sample review setting of $40.",
   },
   "restaurant-unit-review": {
+    mapping: [
+      "Unit A · food cost, period 7, four weeks, final statement",
+      "Unit B · food cost, period 7, five weeks, final statement",
+      "Show both week counts and hold the total-dollar comparison until the reviewer selects comparable dates.",
+    ],
+    costCheck: "Have a manager explain a weak unit after aligning fiscal weeks and account groups. Count time spent rebuilding comparable statements outside the dashboard.",
+    manual: "Check the fiscal calendar before sorting unit totals. Trace one account group back to both final statements.",
+    workload: [12, "unit statements", 25, 20],
     app: "unit-performance",
     finding: "The restaurant posted a shared cost twice. Reconcile the revised unit statement to accounting before requesting a recovery plan.",
     answer: "Compare each unit’s reported margin with the same period and account grouping. Highlight one-time entries and confirm the underlying figures with the unit manager before requesting a plan.",

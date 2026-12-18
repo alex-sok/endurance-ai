@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { GuideLink } from "@/app/guides/guide-link";
+import type { publicPages } from "@/lib/seo";
 import { Plus } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 
@@ -180,7 +182,7 @@ export function PricingFAQ({
 }: {
   name: string;
   fit: { title: string; body: string };
-  items: { q: string; a: string }[];
+  items: { q: string; a: string; related?: { href: keyof typeof publicPages; label: string } }[];
 }) {
   return (
     <section id="faq" className="story-wrap story-specs">
@@ -195,7 +197,7 @@ export function PricingFAQ({
               {item.q}
               <Plus size={16} aria-hidden="true" />
             </summary>
-            <p>{item.a}</p>
+            <p>{item.a}{item.related && <> <GuideLink className="inline" href={item.related.href}>{item.related.label}</GuideLink></>}</p>
           </details>
         ))}
       </div>

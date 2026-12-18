@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "tee-time-cancellations": {
+    mapping: [
+      "North course · Saturday 08:10, four spaces released",
+      "Waitlist · North, same Saturday, party of four at 08:10 requested Thursday at 09:12",
+      "Show the matching party and its request time. Recheck the live slot before a staff member offers the opening.",
+    ],
+    costCheck: "Measure how often the slot changes between choosing a party and making the offer. If the native waitlist reserves the opening during outreach, include that advantage.",
+    manual: "Filter the waitlist by course, time window and party size. Check the request sequence and remaining capacity at contact time.",
+    workload: [60, "cancelled bookings", 4, 4],
     app: "tee-sheet",
     finding: "The cancellation opens four spots at 9:20 AM on Saturday. Offer them to one eligible party at a time and check for an intervening booking.",
     answer: "Check available spots against group size, preferred time and waitlist order. Give the starter the first eligible group and confirm the slot is still open before outreach.",
@@ -14,6 +22,14 @@ export const guides = {
     trial: "Add a phone request and an online booking while the starter reviews a cancellation. Check the offer order and repeat the availability check before outreach.",
   },
   "golf-outing-billing": {
+    mapping: [
+      "Outing E7 · June 12, event total $6,300 including POS check 82",
+      "Receipts · E7, deposit D4 for $2,000 and credit C1 for $500",
+      "Show a $3,800 balance. Check 82 is already in the total, so adding its charges again would overbill the outing.",
+    ],
+    costCheck: "Record the time spent tracing a deposit when the organizer runs more than one outing. A consistent event number on every receipt can make that step a simple lookup.",
+    manual: "Tick off each point-of-sale check against the banquet order. Verify the booking on deposits and credits before subtracting them.",
+    workload: [12, "outings", 30, 20],
     app: "outing",
     finding: "The golf outing organizer owes $4,300 after the first deposit. Apply a later deposit only after confirming it belongs to this event.",
     answer: "Reconcile the event total with posted deposits and credits assigned to that booking. Include clubhouse and course charges once and present the remaining balance for review.",
@@ -26,6 +42,14 @@ export const guides = {
     trial: "Use two outings for the same organizer and one late clubhouse check. Compare the balances with the deposit register and final check totals.",
   },
   "member-cart-charges": {
+    mapping: [
+      "Member 83 · June benefit includes two cart uses",
+      "Rental log · member 83, June tickets C7, C8 and a second copy of C8",
+      "Count two distinct uses. Attach the extra copy to C8 and leave the remaining allowance at zero.",
+    ],
+    costCheck: "Compare the number of disputed rentals after the monthly statement closes. Include the staff time spent explaining how each use counted against the member’s allowance.",
+    manual: "Count unique rental tickets within the benefit period and review any manual credits on the same membership.",
+    workload: [90, "rental tickets", 4, 2],
     app: "membership",
     finding: "The disputed rental is $48. Review actual cart usage against the family plan before proposing an account adjustment.",
     answer: "Match cart charges to the membership terms in effect on the play date. Check included rentals against actual usage and identify the charge a manager should review.",
@@ -38,6 +62,14 @@ export const guides = {
     trial: "Test a duplicated ticket and a genuine third rental together. Require a clear explanation of which charge is disputed and which benefit applies.",
   },
   "rain-check-review": {
+    mapping: [
+      "West course · June 11 closure from 13:00 to 15:00, booking B4",
+      "Credit log · West, June 11, booking B4 linked to rain check RC7",
+      "Show RC7 as already associated with B4. Keep the closure reason and original booking time for staff review.",
+    ],
+    costCheck: "Include the second pass after the course reopens. A register that reliably links credits to original bookings may handle reruns without a new system.",
+    manual: "Mark issued credit references on the affected tee sheet. Reconcile the register after the closure notice is sent again.",
+    workload: [30, "booking checks", 6, 4],
     app: "weather",
     finding: "Of the 12 groups affected by the noon closure, eight qualify for rain checks under the sample policy. Before issuing a credit, distinguish earlier credits from newly eligible bookings.",
     answer: "Match the closure window to the affected tee times and the club’s written eligibility rules. Separate affected groups from eligible groups and check for credits already issued.",
@@ -50,6 +82,14 @@ export const guides = {
     trial: "Include partially completed rounds and previously issued credits. Compare the proposed list with a staff review under the same written policy.",
   },
   "grounds-crew-handoff": {
+    mapping: [
+      "East course · July 6, hole 1, first start 07:10 on tee sheet 2",
+      "Grounds log · East, July 6, hole 1, plan based on tee sheet 1 at 07:40",
+      "Flag the 30-minute change for the crew lead. Keep the first start on hole 10 on a separate line.",
+    ],
+    costCheck: "Count last-minute changes in starting holes and the calls needed to relay each change. A single daily start with a stable sheet may require little coordination.",
+    manual: "Write the sheet revision beside each starting hole and ask the crew lead to confirm any changed start before the handoff.",
+    workload: [30, "daily plans", 8, 8],
     app: "course",
     finding: "The proposed handoff is 6:50 AM. The ten-minute interval is a scheduling assumption for this example and needs the superintendent’s confirmation.",
     answer: "Pair the current first start with the crew’s agreed lead time. Show both times, identify affected work on the front nine and ask the superintendent to confirm the plan.",

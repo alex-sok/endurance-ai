@@ -179,6 +179,7 @@ export default function TechnicalPage() {
                 {RUNS.spec.map(s => <tr key={s.part}><th scope="row">{s.part}</th><td>{s.what}</td><td>{s.note}</td></tr>)}
               </tbody>
             </table>
+            <p><GuideLink className="bp-quiet-link" href="/compare/brain-os-vs-in-house">Compare building freight AI in-house with Brain OS</GuideLink></p>
             <div className="bp-split is-gap">
               <div>
                 <p className="eyebrow">{RUNS.conversation.title.toUpperCase()}</p>

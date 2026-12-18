@@ -25,7 +25,6 @@
 .financial-ops :is(p,dt) {color:var(--muted)}
 .financial-ops .fo-label {font-size:.9375rem;font-weight:510;line-height:1.5;letter-spacing:-.011em}
 .fo-motion {height:50vh;height:50svh;position:relative}
-.fo-motion video {width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(black 62%,transparent)}
 .fo-motion button {
   position:absolute;bottom:1.25rem;right:clamp(1.25rem,3.2vw,3.5rem);
   border:var(--rule);border-radius:50%;width:2.5rem;height:2.5rem;

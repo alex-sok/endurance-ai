@@ -93,10 +93,11 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
   industry?: { name: string; path: PublicPath };
 }) {
   const url = SITE_URL + path;
-  const section = path.split("/")[1];
+  const study = path === "/margins/proof" || path === "/brain-os/use-cases" || path.startsWith("/research/");
+  const section = study ? "case-studies" : path.split("/")[1];
   const labels: Record<string, string> = {
     guides: "Freight guides", workflows: "Freight workflows", integrations: "Integrations", compare: "Comparisons",
-    tools: "Calculators", research: "Case studies", "financial-ops": "Financial Ops",
+    tools: "Calculators", "case-studies": "Case studies", "brain-os": "Brain OS", "financial-ops": "Financial Ops",
   };
   const article = {
     "@type": "Article", "@id": url + "#article", url, headline,
@@ -112,7 +113,7 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: industry ? "Use cases" : labels[section], item: SITE_URL + "/" + (section === "research" ? "case-studies" : section) },
+        { "@type": "ListItem", position: 1, name: industry ? "Use cases" : labels[section], item: SITE_URL + "/" + section },
         ...(industry ? [{ "@type": "ListItem", position: 2, name: industry.name, item: SITE_URL + industry.path }] : []),
         { "@type": "ListItem", position: industry ? 3 : 2, name: headline, item: url },
       ],

@@ -12,11 +12,11 @@ function Ledger({data}:{data:typeof LEDGER}){
     <dl>{data.rows.map(row=><div key={row.label}><dt>{row.label}<small>{row.qualifier}</small></dt><dd>{row.figure}</dd></div>)}</dl>
   </section>;
 }
-export function MarginsReport(){
+export function MarginsReport({ headline }: { headline: string }){
   return <Frame current="/case-studies">
     <main id="main">
       <section className="wrap guide-intro">
-        <div><p className="eyebrow">Case study · Commissions</p><h1>Margins in production</h1><p className="lead">One brokerage used Margins to price 24,299 loads across 20 closed weekly pay runs. It stopped 20 duplicate loads before payment, preventing about $5,491 in duplicate payouts.</p>
+        <div><nav className="eyebrow" aria-label="Breadcrumb"><GuideLink href="/case-studies">Case studies</GuideLink> / <span aria-current="page">Commissions</span></nav><h1>{headline}</h1><p className="lead">One brokerage used Margins to price 24,299 loads across 20 closed weekly pay runs. It stopped 20 duplicate loads before payment, preventing about $5,491 in duplicate payouts.</p>
           <p className="source-line">March 29 through August 16, 2026. <a className="inline" href="#counting">How we counted</a></p>
           <ArticleByline path="/margins/proof"/>
           <div className="actions"><a href="#ledger" className="btn">See the ledger</a><button className="inline" data-app="commissions">Try a sample</button></div></div>
@@ -30,7 +30,8 @@ export function MarginsReport(){
         <div className="ledger-text">
           <p>We reviewed one brokerage’s closed pay runs on August 24, 2026. A load can pay more than one broker. Counting each load once per earner produced 38,015 audit lines for 24,299 loads.</p>
           <p>Margins checked each load against earlier files. The $5,491 covers only amounts that would have gone out twice. A revised bill with a different amount goes to a person for review. The 605 exceptions include other issues, such as an agent code with no matching broker.</p>
-          <p>To repeat the check, match the load, earner and rule in each statement to the last closed run that included that load. Keep the original payment and the correction on separate lines.</p>
+          <p>To repeat the check, match the load, earner and rule in each statement to the last closed run that included that load. Keep the original payment and the correction on separate lines. <GuideLink className="inline" href="/workflows/commission-reconciliation">Recalculate a corrected carrier bill</GuideLink></p>
+          <p><a className="inline" href="/research/freight-operations#payroll">Review the duplicate rate and download the figures</a></p>
           <a className="inline" href={LEDGER.demo.href}>{LEDGER.demo.label}</a>
         </div>
       </section>

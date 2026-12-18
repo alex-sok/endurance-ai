@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "broker-deal-intake": {
+    mapping: [
+      "Broker email · 8 Lake St, offering OM-9, May 2, broker B",
+      "CRM · 8 Lake Street, OM-9, broker B, April 26 package",
+      "Treat the May attachment as a new package version. Keep the original message and one opportunity for OM-9.",
+    ],
+    costCheck: "Count minutes spent reopening attachments to identify the latest rent roll. Address matching alone cannot show whether a revised package fills a gap in diligence.",
+    manual: "Normalize street suffixes, then review the offering number and broker before merging possible duplicates in the CRM.",
+    workload: [30, "offering packages", 16, 10],
     app: "re-deal-screen-underwrite-ic",
     finding: "After combining repeat messages in the broker inbox, twelve distinct property opportunities remain. A new document for an existing offering can change its screening status without increasing the deal count.",
     answer: "Group submissions by property and offering, keep the newest package with its source and separate incomplete files from those reviewed against the team’s mandate.",
@@ -14,6 +22,14 @@ export const guides = {
     trial: "Supply the original fourteen emails in a different order. Check that revisions are linked to the same twelve deals and that missing information stays visible.",
   },
   "property-diligence": {
+    mapping: [
+      "Deal R5 · tax folder, request for the 2026 assessment",
+      "Data room · R5, tax assessment uploaded in 2026, document period 2025",
+      "Record 2025 as the period supplied. Leave the 2026 assessment outstanding for the tax reviewer.",
+    ],
+    costCheck: "Compare the effort to confirm the reporting period inside a file with the effort to track its arrival. A checklist may handle receipt well while staff still read every page.",
+    manual: "Give each requested period its own row. Ask the owner to cite the page showing the assessment year before closing it.",
+    workload: [60, "document requests", 6, 4],
     app: "re-diligence",
     finding: "Cedar Row is missing its concessions ledger. The rent roll alone leaves questions about property concessions, assessments and capital work unresolved.",
     answer: "Compare the deal checklist with the actual property, period and contents of each upload. Assign missing or outdated items to their workstream owners.",
@@ -26,6 +42,14 @@ export const guides = {
     trial: "Shuffle filenames and include a prior-year assessment. Have an independent reviewer compare the open requests with the contents of the room.",
   },
   "property-budget-variance": {
+    mapping: [
+      "Property Y3 · July repairs, account 520, approved plan B at $9,000",
+      "Property ledger · Y3, July, account 520, expense $10,400",
+      "Report $1,400 over plan B. Attach the manager’s July note only if the property and account also agree.",
+    ],
+    costCheck: "Measure the time spent looking for an explanation after the totals reconcile. If property managers already annotate every variance by account, most of that work is complete.",
+    manual: "Freeze the approved budget column. Reconcile the trial balance to the property total before explaining individual variances.",
+    workload: [30, "account reviews", 10, 8],
     app: "re-budget-variance",
     finding: "The one-time expense is an insurance adjustment. It explains $15,000 of the $24,000 shortfall only if the ledger supports the manager’s explanation.",
     answer: "Reconcile actual net operating income to the approved budget. Separate documented catch-up entries and flag the residual for a property manager’s explanation.",
@@ -38,6 +62,14 @@ export const guides = {
     trial: "Include a manager note that disagrees with the insurance entry. Require a reconciliation to the posted amount and identify the unsupported portion.",
   },
   "lease-rollover-tracking": {
+    mapping: [
+      "Lease L9 · property R1, suite 204, expires September 30",
+      "Signed amendment · R1, L9, effective July 1, extends expiry to December 31",
+      "For an August review, show December 31 as the current expiry and preserve the original September date in history.",
+    ],
+    costCheck: "Count calendar edits caused by signed amendments over a quarter. A building with few midterm changes may need only a regular calendar review.",
+    manual: "Maintain a separate reminder for each notice date and record who checked the last signed amendment against the calendar.",
+    workload: [15, "lease reviews", 12, 12],
     app: "re-lease-rollover",
     finding: "The tenant occupies 30,000 square feet at Paloma. Its share of leased area and the rent potentially at risk measure different things.",
     answer: "Match active suites to signed lease dates and the current rent roll. Show each suite’s share of leased area and keep downtime estimates separate from recorded rent.",
@@ -50,6 +82,14 @@ export const guides = {
     trial: "Compare a signed extension with an unsigned proposal. Check which date drives the reminder and whether the source agreement is easy to inspect.",
   },
   "capital-draw-review": {
+    mapping: [
+      "Draw 4 · project D8, inspection June 18, approved net work $270,000",
+      "Payment ledger · D8, payment P6 for $230,000 through draw 3",
+      "Subtract P6 once. Show $40,000 for review on draw 4 and link the inspection that supports it.",
+    ],
+    costCheck: "Time the reconciliation of one payment covering several invoices. A single payment reference may explain multiple lines in the draw, so count investigation time once.",
+    manual: "Tie each cumulative certificate to a paid-to-date column and reconcile payment IDs against the prior draw before sign-off.",
+    workload: [12, "draws", 40, 30],
     app: "re-capex-draws",
     finding: "Certified work of $300,000 less $30,000 retention and $210,000 already paid supports a $60,000 draw. Verify transfers made since the last certificate.",
     answer: "Multiply the approved budget by certified progress, apply the agreed retention and subtract payments already recorded for that project. Send discrepancies to the project lead.",

@@ -124,6 +124,7 @@ export default function FreightBrokeragePage() {
                 Compare the stop record, driver’s latest text and carrier’s email in one place.
                 If the arrival times disagree, open the source messages before updating the shipper.
               </p>
+              <GuideLink className="inline" href="/compare/brain-os-vs-ai-assistants">Compare a chat assistant with a connected dispatch workflow</GuideLink>
             </article>
           </div>
         </section>

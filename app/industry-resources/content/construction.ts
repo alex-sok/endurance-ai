@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "wip-schedules": {
+    mapping: [
+      "Job ledger · J42, May 31 close, $90,000 billed",
+      "Progress report · J42, revision 3 approved May 29, 68% complete",
+      "Store revision 3 and its approval date with May. A June 2 revision belongs in the June review.",
+    ],
+    costCheck: "Time the search for the last approved estimate after a project manager revises progress. If the ledger already keeps a dated snapshot, a second copy may just add another balance to reconcile.",
+    manual: "Lock the May tab, retain the signed progress report and trace each billing total back to the ledger export.",
+    workload: [20, "active jobs", 18, 12],
     app: "cn-wip-close",
     finding: "The $12,000 gap comes from subtracting cumulative billings from earned work. A lower progress estimate can erase that gap without another invoice.",
     answer: "Multiply the revised contract value by the approved completion percentage. Subtract cumulative billings through the same date. A positive balance calls for a billing review.",
@@ -14,6 +22,14 @@ export const guides = {
     trial: "Replay the month with both estimates and a late invoice. Require each variance to show its source period before the controller reviews it.",
   },
   "change-order-billing": {
+    mapping: [
+      "Change register · project C8, CO 17, signed revision B for $8,400",
+      "Draw 6 · project C8, line 12, CO 17-B, $8,400 billed",
+      "Link the signed change to line 12. With the entire revision in draw 6, the unbilled balance is zero.",
+    ],
+    costCheck: "Count how many signed changes span two draws. A simple yes or no billing flag hides partial amounts, even if every change has a signature.",
+    manual: "Add columns for revision, prior draw number and remaining value. Reconcile partial draws before marking a change complete.",
+    workload: [30, "change orders", 8, 6],
     app: "cn-change-orders",
     finding: "The project manager and controller sign off on the change order before it enters a progress draw. Check earlier draws for the same conduit work.",
     answer: "Match each approved change to a schedule line and prior draws. Separate authorized work from pending requests before proposing an amount to bill.",
@@ -26,6 +42,14 @@ export const guides = {
     trial: "Give both reviewers two versions of CO 17 and the last draw. Check whether the suggested line points to the signed version and subtracts earlier billing.",
   },
   "pay-applications": {
+    mapping: [
+      "Contract G2 · line 4, 10% retention, prior certified work $50,000",
+      "June application · G2, line 4, cumulative work $130,000",
+      "The current work column should show $80,000. With $8,000 retained this period, $72,000 goes to review.",
+    ],
+    costCheck: "Include the time it takes to explain retention on one disputed line to the owner. A fast total has little value if the controller has to rebuild the certificate by hand.",
+    manual: "Carry forward the previous certified total and compare the module’s retention setting with each line of the signed schedule.",
+    workload: [15, "applications", 24, 20],
     app: "cn-pay-apps",
     finding: "The current request is $76,000 after $4,000 of retainage. A change in retention alters the payment calculation while the value of completed work stays the same.",
     answer: "Apply the agreed retention percentage to eligible work for this period. Reconcile prior certificates separately so cumulative amounts do not become new charges.",
@@ -38,6 +62,14 @@ export const guides = {
     trial: "Run a period with separate retention terms on two lines. Compare the current amount and the retained balance against the certified application.",
   },
   "bid-addenda": {
+    mapping: [
+      "Bid B7 · hardware set H3, 18 closers in the takeoff",
+      "Addendum 2 · set H3, 21 closers, unit each",
+      "Keep the original count alongside the new quantity. Send a net increase of three closers to estimating.",
+    ],
+    costCheck: "Separate the time spent finding revised pages from the time spent deciding which quantities change. An overlay may already solve the first problem.",
+    manual: "Mark each clouded detail with its takeoff line and reconcile the piece count before repricing the package.",
+    workload: [12, "addenda", 30, 20],
     app: "cn-addenda",
     finding: "Reprice six additional sets only if the current estimate still carries 42. Applying the addendum a second time would overstate the bid.",
     answer: "Compare the latest issued schedule with the takeoff used for the bid. Give the estimator only the quantity differences, with a reference to each changed item.",
@@ -50,6 +82,14 @@ export const guides = {
     trial: "Test a quantity change described in a note as well as a renumbered row. Require a link back to the relevant sheet and takeoff line.",
   },
   "drawing-conflicts-and-rfis": {
+    mapping: [
+      "Register · project P3, sheet A4, opening 07, issued May 6",
+      "Field note · P3, opening 07, references structural detail S2 issued May 6",
+      "Pair the two details under opening 07. Carry both sheet references into the question for the design team.",
+    ],
+    costCheck: "Count RFIs returned for obsolete references. A better template helps with missing fields, while a drawing register check catches a sheet superseded yesterday.",
+    manual: "Require both detail numbers, issue dates and a marked location in the template. Search earlier RFIs for the same opening.",
+    workload: [24, "drawing questions", 15, 10],
     app: "cn-rfi",
     finding: "Ask the designer for one coordinated dimension for the opening. Include both sheet references so the reply can resolve the construction team’s question.",
     answer: "Identify the opening, both sheet revisions and the exact discrepancy. Draft a question for the design team and leave the dimension unresolved until an authorized reply arrives.",

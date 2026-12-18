@@ -8,9 +8,11 @@ type Slug = Sector["slug"] | "freight-brokerage";
 export function Panorama({ slug, lazy = false }: { slug: Slug; lazy?: boolean }) {
   const image = slug === "freight-brokerage" ? sierra : panorama(slug);
   const src = "url" in image ? asset(image.url) : image.src;
-  // These WebPs are already sized for the largest panel at 2×.
+  const compact = asset("/assets/industry/" + slug + "-compact.webp");
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className={ui.scene} src={src} alt="" width={image.width} height={image.height} loading={lazy ? "lazy" : "eager"} />;
+  return <img className={ui.scene} src={src} alt="" width={image.width} height={image.height}
+    sizes="(max-width: 760px) 90vw, min(44vw, 560px)" srcSet={compact + " 768w, " + src + " " + image.width + "w"}
+    loading={lazy ? "lazy" : "eager"} />;
 }
 
 export function Scene({ sector, inRecord = false }: { sector: Sector; inRecord?: boolean }) {

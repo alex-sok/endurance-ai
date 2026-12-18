@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "work-order-triage": {
+    mapping: [
+      "Inbox · building E, lobby leak, 08:15 on June 4",
+      "Work order 63 · building E, lobby leak, opened at 08:05 on June 4",
+      "Suggest a link to order 63 and preserve both reporters. Check the precise location before combining their requests.",
+    ],
+    costCheck: "Count the time saved merging repeated messages alongside the time spent reopening tickets combined across sites. One incorrect merge can leave a second building waiting.",
+    manual: "Route by building and room first. Ask dispatch to compare open tickets for the same location before merging reports.",
+    workload: [120, "service requests", 4, 3],
     app: "triage",
     finding: "The three tenants reported a leak in the same lobby. Preserve three contact histories even when maintenance receives one job.",
     answer: "Compare building, exact location, reported issue and time window. Link matching requests to one maintenance job while retaining each report and its original timestamp.",
@@ -14,6 +22,14 @@ export const guides = {
     trial: "Give dispatch three descriptions of one leak and a similar report from another site. Compare the grouping with the dispatcher’s decision and check that no report disappears.",
   },
   "vendor-visit-verification": {
+    mapping: [
+      "Invoice 41 · vendor V2, site N, June 9, two attendance charges",
+      "Work orders 21 and 22 · site N, vendor V2, visit V88 on June 9",
+      "Group both tasks under V88. Ask for evidence of a second visit before accepting another attendance fee.",
+    ],
+    costCheck: "Measure the time spent identifying which tasks happened during the same visit. If vendors supply a consistent attendance ID, grouping lines in a spreadsheet may resolve the issue.",
+    manual: "Add a visit ID column and group the invoice by vendor, site and date. Count visits separately from work order lines.",
+    workload: [30, "vendor invoices", 14, 10],
     app: "vendor-match",
     finding: "The site logs support two visits from the maintenance vendor. Ask the site team for the third visit record before accepting all three charges.",
     answer: "Reconcile each billed visit to a completed work order or signed site log. Ask the vendor for evidence of unmatched visits before approving the disputed portion.",
@@ -26,6 +42,14 @@ export const guides = {
     trial: "Reconcile three billed visits against a split order and a late signed report. Check the supported count and trace each exception to the log.",
   },
   "preventive-maintenance-reports": {
+    mapping: [
+      "Building K · air handler AH3, June maintenance cycle",
+      "Service report SR8 · building K, AH3, work completed May 30 for May",
+      "Link SR8 to the May cycle. The June reminder remains active until a June record is verified.",
+    ],
+    costCheck: "Record how often a closed work order still needs its report chased. A reminder handles a due date, while matching the report to a cycle may still consume staff time.",
+    manual: "Open the completion report from the reminder and verify the service cycle as well as the asset tag.",
+    workload: [60, "service reports", 4, 3],
     app: "pm",
     finding: "Four air handlers were due. Request a report for the outstanding unit without presuming the technician missed the visit.",
     answer: "Join the scheduled asset list to the service logs for the same period. Separate a missing report from a confirmed missed visit so the coordinator can request the right evidence.",
@@ -38,6 +62,14 @@ export const guides = {
     trial: "Try a report sent by email with a prior-cycle attachment. Compare the follow-up lists with a manual check of all four assets.",
   },
   "shift-handoff": {
+    mapping: [
+      "Site H · night shift June 7, contractor C, visit 51 confirmed for 06:00",
+      "Dispatch log · visit 51, update at 22:40 moves arrival to 07:30",
+      "Pass 07:30 to the next shift with the 22:40 update. Keep the earlier time available in the visit history.",
+    ],
+    costCheck: "Ask the incoming supervisor to locate the last confirmed arrival without calling the previous shift. Count the callbacks and time spent checking conflicting messages.",
+    manual: "Record who confirmed each appointment change and its timestamp. Ask the next shift to identify the current time without opening the inbox.",
+    workload: [30, "shift changes", 12, 8],
     app: "site-handoff",
     finding: "The evening team should meet the plumbing contractor at Building C. Check the time again at handoff in case dispatch has moved the appointment.",
     answer: "List open requests, location, promised arrival time and receiving owner. Preserve the latest dispatch note and ask the incoming coordinator to acknowledge each change.",
@@ -50,6 +82,14 @@ export const guides = {
     trial: "Replay two conflicting dispatch notes across a shift boundary. Compare the time, location and acknowledgment owner on each handoff.",
   },
   "service-agreement-reminders": {
+    mapping: [
+      "Site F · agreement 83, signed version 2, notice date October 1",
+      "Calendar · F, agreement 83, renewal date December 1",
+      "Keep October 1 as the notice event and December 1 as the renewal. Show the signed version beside both.",
+    ],
+    costCheck: "Count signed amendments per renewal cycle. If dates rarely change, reviewing each extracted clause may cost more than maintaining a pair of calendar reminders.",
+    manual: "Use distinct calendar entries for notice and renewal, each linked to the signed clause and an accountable owner.",
+    workload: [12, "agreement reviews", 15, 20],
     app: "obligations",
     finding: "The notice deadline is June 1 in this example. Treat the July 1 renewal as a separate calendar event and keep a reference to the applicable clause.",
     answer: "Extract both dates from the applicable service agreement and record the source clause. Ask the contract owner to confirm them before scheduling a reminder.",

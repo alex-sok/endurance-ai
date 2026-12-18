@@ -33,7 +33,7 @@ test("industry directories list every guide under one public URL", () => {
 test("each industry features a working example from its own guides and distinct artwork", async () => {
   const images = new Set();
   for (const sector of sectors) {
-    const { topic, sample } = showcases[sector.slug];
+    const { topic, sample, modelWidth } = showcases[sector.slug];
     assert.ok(sector.topics.some(item => item.slug === topic), topic);
     assert.notEqual(sample.original.result, sample.revised.result, topic);
     const { image } = industryPages[hubPath(sector)];
@@ -42,7 +42,7 @@ test("each industry features a working example from its own guides and distinct 
     const scene = await sharp("public" + image.url).metadata();
     assert.deepEqual([scene.width, scene.height], [image.width, image.height], sector.slug);
     const model = await sharp("public/assets/industry/" + sector.slug + "-model.webp").metadata();
-    assert.equal(model.width, model.height, sector.slug);
+    assert.deepEqual([model.width, model.height], [modelWidth, modelWidth], sector.slug);
   }
 });
 
@@ -114,6 +114,36 @@ test("illustrative revisions and fee calculations reconcile", async () => {
       const demo = apps.find(app => app.id === guide.app);
       const answer = guide[field] ?? demo[field];
       assert.ok(answer.includes("$" + amount.toLocaleString("en-US")), slug);
+    }
+  }
+});
+
+test("responsive assets match their declared widths and preserve aspect ratios", async () => {
+  async function check(name, dimensions) {
+    const image = await sharp("public/assets/" + name + "-compact.webp").metadata();
+    assert.deepEqual([image.width, image.height], dimensions, name);
+  }
+  for (const { slug } of sectors) {
+    await check("industry/" + slug, [768, 256]);
+  }
+  await check("industry/freight-brokerage", [768, 256]);
+  for (const film of ["brain-hero", "margins-hero", "industry-hero", "financial-ops"]) {
+    await check(film, [960, 480]);
+  }
+});
+
+test("integration and comparison examples have distinct records and review methods", async () => {
+  const examples = new Set();
+  for (const { slug } of sectors) {
+    const { guides } = await import("../app/industry-resources/content/" + slug + ".ts");
+    for (const { mapping, manual, workload, costCheck } of Object.values(guides)) {
+      assert.equal(mapping.length, 3);
+      for (const line of [...mapping, manual, costCheck]) {
+        assert.ok(line.trim() && !examples.has(line), line);
+        examples.add(line);
+      }
+      const [count, unit, current, pilot] = workload;
+      assert.ok(unit.trim() && [count, current, pilot].every(n => Number.isInteger(n) && n > 0), slug);
     }
   }
 });

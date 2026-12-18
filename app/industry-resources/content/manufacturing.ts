@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "supplier-invoice-matching": {
+    mapping: [
+      "PO 92 · line 2, invoice for 500 castings, unit each",
+      "Receiving log · PO 92 line 2, R8 for 300 and R9 for 180",
+      "Sum the two distinct receipt IDs to 480. Leave 20 units unresolved and attach both receipt references.",
+    ],
+    costCheck: "Measure the effort spent chasing a second receiving slip. If receipts reach the ERP on time, tune its quantity rules before budgeting for another review queue.",
+    manual: "Use the ERP receipt history to reproduce the 480 units. Check how its tolerance setting handles the remaining 20.",
+    workload: [120, "invoice lines", 3, 2],
     app: "supplier-match",
     finding: "Receiving needs to verify 20 castings. A later receipt clears the quantity difference only if it covers the same order line and has a distinct receipt ID.",
     answer: "Match the purchase order line to all posted receipts in the same unit. Send the unmatched quantity to receiving for verification before accounts payable clears the invoice.",
@@ -14,6 +22,14 @@ export const guides = {
     trial: "Test one split shipment with a packing slip that uses a supplier part number. Check whether each approach can identify the missing receipt without releasing payment.",
   },
   "production-shortages": {
+    mapping: [
+      "Order 57 · plant E, part P9, Friday requirement 240 units",
+      "Inventory · plant E, P9, 210 available Thursday, 40 due Monday",
+      "Show a Friday gap of 30 units. Keep the Monday delivery in a separate dated column.",
+    ],
+    costCheck: "Run the comparison again after the planner moves a production date. Count the calls needed to find out which supplier commitments can still cover the order.",
+    manual: "Freeze Friday’s plan and mark reserved stock and dated receipts separately before escalating a shortage.",
+    workload: [60, "material requirements", 5, 4],
     app: "shortages",
     finding: "Friday’s production run is missing 28 housings after allocating the 92 available against the 120 required. A new reservation consumes stock and increases that shortage, even if the warehouse count stays the same.",
     answer: "Subtract usable, unreserved stock from the run requirement. Show inbound shipments separately until receiving confirms they are available for that run.",
@@ -26,6 +42,14 @@ export const guides = {
     trial: "Include a supplier delay in email and a reservation in inventory. Test whether the planner can see the conflict with Friday’s schedule and trace both dates.",
   },
   "job-cost-variance": {
+    mapping: [
+      "Job 614 · estimate B, materials $2,000",
+      "Cost journal · job 614, issue M17 for $2,500 and return R4 for $120",
+      "Group both transactions under materials. The net cost is $2,380 and the remaining variance is $380.",
+    ],
+    costCheck: "Include the time needed to locate a credit posted after a job closed. If returns already carry the originating transaction ID, a workbook lookup may be sufficient.",
+    manual: "Keep credits as signed transactions. Check each return against the originating job before refreshing the variance pivot.",
+    workload: [30, "jobs", 12, 8],
     app: "job-margin",
     finding: "Job 614 is $500 over plan across labor and material before any return. Look at the $320 material variance separately from the $180 labor variance.",
     answer: "Compare actual material and labor with the approved estimate for the same production order. Keep the two variances separate so costing can investigate each cause.",
@@ -38,6 +62,14 @@ export const guides = {
     trial: "Replay a close with a late material return. Check whether both approaches can show the original overrun, the correcting entry and the net result.",
   },
   "quality-hold-tracing": {
+    mapping: [
+      "Inspection Q44 · plant W, lot L7 on hold",
+      "Material issues · plant W, L7, issues 18 and 19 to jobs A and B",
+      "List both jobs with their issue IDs under Q44. Leave any disposition decision with the quality team.",
+    ],
+    costCheck: "Time both directions of a trace. A list of jobs reached by one lot is only half the exercise if the reviewer also needs to connect a finished job back to a specific inspection.",
+    manual: "Trace a lot forward to each issue, then trace one affected job back to the inspection and plant.",
+    workload: [12, "lot reviews", 20, 15],
     app: "quality",
     finding: "Quality must review three active jobs tied to the failed batch from lot 62. Removing a job from this trace requires evidence of a different lot, independently of the inspection decision.",
     answer: "Trace the lot through issue records to open production orders. Give quality staff the job list with inspection references and leave disposition to the authorized team.",
@@ -50,6 +82,14 @@ export const guides = {
     trial: "Compare a corrected issue slip with the original inspection record. Require the same affected jobs as an independent trace and flag ambiguous lot numbers.",
   },
   "customer-order-entry": {
+    mapping: [
+      "Email attachment · account 36, PO 901, revision 2, destination S4",
+      "ERP · account 36, PO 901, revision 1, destination S3",
+      "Show a proposed destination change on the existing order. Keep the new address pending customer verification.",
+    ],
+    costCheck: "Separate routine imports from orders with revised destinations. Price the work of confirming an address with the customer in both options.",
+    manual: "Check how the import rejects a repeated PO and whether staff can see which address changed on a revision.",
+    workload: [150, "orders", 4, 3],
     app: "order-entry",
     finding: "Confirm the delivery address on PO 842. The new destination is the reason the 240-unit order stays in draft.",
     answer: "Check the requested quantity and ship-to location against current customer records. Hold a new destination for independent confirmation before entering the order.",

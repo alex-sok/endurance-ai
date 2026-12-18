@@ -6,6 +6,8 @@ import { financeIndex, financeGuides, financePath } from "@/lib/finance-guides";
 import guideStyles from "./guides.module.css";
 import { ArrowUpRight, Landmark, Mail, Pause, Play, Plus, ReceiptText, X } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
+import { ProductFilm } from "@/app/experience/product-film";
+import { asset } from "@/lib/asset";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
 import { DepositGuide } from "./guide";
 import { Dashboard, InvoiceTable, Overview, PaymentHistory, Permissions } from "./report";
@@ -198,17 +200,7 @@ export default function FinancialOps() {
       <main id="main" className="financial-ops">
         <section className="fo-hero" aria-labelledby="fo-title">
           <div className="fo-motion">
-            <video
-              aria-hidden="true"
-              loop
-              muted
-              playsInline
-              preload="none"
-              poster="/assets/financial-ops.webp"
-            >
-              <source src="/assets/financial-ops-compact.mp4" media="(max-width: 720px)" type="video/mp4" />
-              <source src="/assets/financial-ops.mp4" type="video/mp4" />
-            </video>
+            <ProductFilm file="financial-ops"/>
             <button aria-label="Play chart animation" hidden>
               <Play size={15} />
               <Pause size={15} />
@@ -242,6 +234,7 @@ export default function FinancialOps() {
                 Compare a $2,350 invoice with the $2,200 rate agreement. Check the extra $150 before you approve
                 the bill.
               </p>
+              <GuideLink className="inline" href="/tools/supplier-invoice">Check a supplier invoice against partial receipts</GuideLink>
             </div>
             <div>
               <PaymentHistory />
@@ -334,7 +327,7 @@ export default function FinancialOps() {
           </div>
         </section>
       </main>
-      <Script src="/assets/financial-ops.js" type="module" strategy="afterInteractive" />
+      <Script src={asset("/assets/financial-ops.js")} type="module" strategy="afterInteractive" />
     </Frame>
   );
 }

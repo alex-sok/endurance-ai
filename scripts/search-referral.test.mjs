@@ -1,7 +1,11 @@
 // node --test scripts/search-referral.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rememberSearchEntry, searchEntry } from "../lib/search-referral.ts";
+import { publicPages } from "../lib/seo.ts";
+
+// Standalone Node tests do not load Next's build-time definitions.
+process.env.NEXT_PUBLIC_SEARCH_PATHS = Object.keys(publicPages).join("|");
+const { rememberSearchEntry, searchEntry } = await import("../lib/search-referral.ts");
 
 const origin = "https://endurancelabs.ai";
 const storage = new Map();
@@ -28,6 +32,13 @@ test("only the engine and landing path follow a search visitor to the inquiry", 
   assert.equal(visit("/about", "https://www.google.com.example.org/"), undefined);
   assert.deepEqual(visit("/", "https://bing.com/"), { engine: "Bing", landing: "/" });
   assert.equal(visit("/"), undefined);
+});
+
+test("all public landing paths survive a referral without retaining query data", () => {
+  for (const landing of Object.keys(publicPages)) {
+    assert.deepEqual(visit(landing + "?example=private", "https://www.google.com/"), { engine: "Google", landing });
+  }
+  assert.equal(visit("/use-cases/construction/unlisted", "https://www.google.com/"), undefined);
 });
 
 test("paid tags and new campaigns clear search attribution", () => {

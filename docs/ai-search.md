@@ -48,6 +48,10 @@ The [480 source checks](answer-evidence.csv) include the original 40 freight che
 
 The industry directories, article titles and canonical paths come from `lib/industry-pages.ts`. The guides pair each App Store example with a proposed read-only test, a counterexample and a buyer comparison in `app/industry-resources/content`. The three desk-policy collections use worked examples with the same illustrative thresholds as the catalog. A pilot plan does not establish that a connector is available. Never reuse deployment results for another industry.
 
+Keep each workflow’s initial result and correction together at `#scenario`. An integration example needs two sample records, the expected match and a permissions check. A comparison needs a way to test the existing method, a pilot exercise and a reason the cost estimate might change. The fictional workload lists monthly volume, unit, current minutes and pilot minutes per unit. The example values staff time at $40 per hour. The calculator leaves setup and fees for the buyer to supply.
+
+Run `node scripts/optimize-industry.mjs` after replacing an industry image and `node scripts/optimize-media.mjs` after replacing a product film or its poster. Keep the wide guide illustrations separate from the cropped directory thumbnails. Verify the small-screen still before playing a film and confirm the play control works with reduced motion enabled.
+
 Generate the private review files in a working directory outside the public website.
 
 ```sh

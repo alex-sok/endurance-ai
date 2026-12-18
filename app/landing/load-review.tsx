@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { GuideLink } from "@/app/guides/guide-link";
 import {
   ArrowRight, ArrowUpRight, ChartNoAxesCombined, Check, CircleDashed, FileCheck2,
   FileText, MoveRight, Paperclip, ReceiptText, RotateCcw, Truck, UsersRound,
@@ -208,6 +209,9 @@ export function LoadReview() {
               </div>
             </div>
           </div>
+          <p className="pm-billing-guide">
+            <GuideLink className="inline" href="/guides/unbilled-loads">Build a delivered but unbilled loads report <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
+          </p>
         </div>
       </section>
     </>

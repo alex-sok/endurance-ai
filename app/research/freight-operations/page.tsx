@@ -26,12 +26,13 @@ export default function FreightResearch() {
     <main id="main" className={ui.page}>
       <article>
         <header className="wrap directory-intro">
-          <p className="eyebrow">Endurance research · Freight brokerage</p>
+          <nav className="eyebrow" aria-label="Breadcrumb"><GuideLink href="/case-studies">Case studies</GuideLink> / <span aria-current="page">Freight research</span></nav>
           <h1>{title}</h1>
           <p className="lead">The dispatch log shows {fmt(creations[1])} new orders among {fmt(creations[2])} recorded changes. A separate payroll review found {display(frequency)} duplicate loads per 10,000 priced. Each study covers one freight operation.</p>
           <ArticleByline path={path}/>
           <nav className={ui.links} aria-label="Study sections">
             <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
+            <a href="#cite">Cite the findings</a>
             <a href={download} download><Download size={17}/>Download the data · CSV</a>
           </nav>
         </header>
@@ -54,6 +55,16 @@ export default function FreightResearch() {
             <a className={ui.source} href={item.source}>{item.sourceLabel}<ArrowUpRight size={17}/></a>
           </div>
         </section>)}
+        <section id="cite" className="wrap chapter ledger">
+          <div><h2>Cite the findings</h2></div>
+          <div className="ledger-text">
+            <h3><a className="inline" href="#dispatch">Dispatch activity at one brokerage</a></h3>
+            <p>Endurance AI Labs recorded {fmt(creations[1])} new orders among {fmt(creations[2])} changes at one freight brokerage from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided {fmt(voids[1])} of those orders through Brain OS.</p>
+            <h3><a className="inline" href="#payroll">Duplicate commission payments</a></h3>
+            <p>In a separate study of 20 closed weekly pay runs from March 29 through August 16, 2026, Endurance AI Labs found {fmt(frequency[1])} duplicate loads among {fmt(frequency[2])} loads priced at one brokerage. Potential duplicate payouts totaled approximately {"$" + fmt(exposure[1])}.</p>
+            <p>Source · Endurance AI Labs, <cite>{title}</cite> (2026). Include the observation window and link to the relevant calculation when quoting a figure.</p>
+          </div>
+        </section>
         <section id="observations" className="wrap chapter ledger">
           <div><h2>How to use these figures</h2></div>
           <div className="ledger-text">

@@ -1,6 +1,8 @@
 // Shared with the lead validator. Keep only a known source, a public path and
 // the entry time in this tab. Never forward query strings or raw referrers.
-import { publicPages } from "./seo.ts";
+// Next embeds this allowlist at build time. The server separately validates
+// the selected path against the original publicPages object.
+const publicPaths = new Set(process.env.NEXT_PUBLIC_SEARCH_PATHS?.split("|"));
 
 const key = "endurance.searchEntry";
 export const aiHosts = {
@@ -41,7 +43,7 @@ export function rememberSearchEntry() {
     sessionStorage.removeItem(key);
     if (campaign) return;
     const landing = location.pathname.replace(/\/$/, "") || "/";
-    if (!Object.hasOwn(publicPages, landing)) return;
+    if (!publicPaths.has(landing)) return;
 
     // Some clients strip the referrer but leave a source tag on the URL.
     // Never let one override a different referring site or a paid campaign.
@@ -61,7 +63,7 @@ export function searchEntry() {
     const { engine, landing, time } = JSON.parse(sessionStorage.getItem(key) || "null") ?? {};
     const age = Date.now() - time;
     if (age >= 0 && age < 30 * 60_000 && searchEngines.includes(engine)
-        && typeof landing === "string" && Object.hasOwn(publicPages, landing)) {
+        && typeof landing === "string" && publicPaths.has(landing)) {
       return { engine, landing };
     }
   } catch {

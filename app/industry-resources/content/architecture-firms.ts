@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "rfq-response-planning": {
+    mapping: [
+      "RFQ 31 · May 4 amendment, civic projects, two staff profiles",
+      "Archive · library project L7, approved description, principal résumé dated April 9",
+      "Link the civic reference to L7. Show the résumé date separately so the proposal lead can check its currency.",
+    ],
+    costCheck: "Include the architect’s time checking dates and project credits. A quickly drafted narrative can cost more if the principal must verify every sentence against the archive.",
+    manual: "Give the writing assistant only approved project descriptions. Time the page-limit edits and the separate check of each staff credential.",
+    workload: [6, "proposal responses", 90, 70],
     app: "rfp",
     finding: "The civic library bid requires two staff profiles and three civic project examples. A shorter page limit changes the layout without reducing those requirements.",
     answer: "Extract the required project types, staff credentials and page limit from the solicitation. Pair each requirement with approved material and reserve space for mandatory forms.",
@@ -14,6 +22,14 @@ export const guides = {
     trial: "Give both options a revised page limit and a library of mixed project types. Check the contents against the RFQ and verify every résumé version.",
   },
   "submittal-coordination": {
+    mapping: [
+      "Project A5 · submittal 081, revision C, door detail 7",
+      "Consultant log · A5, 081, response on revision B, detail 7",
+      "Carry the response as revision B history. The consultant still owes an answer on revision C.",
+    ],
+    costCheck: "Count consultant chases triggered by an answer filed under the wrong revision. Measure the coordinator’s search time separately from the consultant’s response time.",
+    manual: "Keep one row per submission cycle. Reconcile the revision on the returned PDF before changing a status to answered.",
+    workload: [60, "submittals", 6, 5],
     app: "submittals",
     finding: "The envelope consultant should review the mismatch at the roof transition. Send both A5.2 and the specific revision of submittal 07-14.",
     answer: "Identify both details, the issue dates and the consultant responsible for the affected scope. Draft a focused request and hold the architect’s response until the consultant replies.",
@@ -26,6 +42,14 @@ export const guides = {
     trial: "Provide two submissions and a response referring only to the first. Compare the revision and consultant named in each proposed reply.",
   },
   "design-scope-fees": {
+    mapping: [
+      "Proposal 18 · scope B, design phase, senior designer, 32 hours",
+      "Rate schedule · proposal 18, design, senior designer at $150 per hour from May 1",
+      "For work covered by the May rate, show $4,800 for this role and phase. Preserve the rate sheet date beside the calculation.",
+    ],
+    costCheck: "Ask each estimator to price one extra revision round and show the agreed rates. Compare how long it takes to explain the change to a principal reviewing the fee.",
+    manual: "Lock the effective rate by phase. Recalculate hours for one added round and check which roles appear twice.",
+    workload: [12, "fee estimates", 25, 20],
     app: "scope",
     finding: "The additional concept fee is $12,000 for 80 design hours. Preserve the original fee and attach the extension for approval.",
     answer: "List the additional roles, hours per person and approved rates for the phase. Multiply each role’s hours by its rate and keep the extension separate from the base proposal.",
@@ -38,6 +62,14 @@ export const guides = {
     trial: "Give each approach a client email changing hours on one phase. Compare which lines change and whether the original proposal stays intact.",
   },
   "unbilled-design-work": {
+    mapping: [
+      "Project A3 · design development, time entry T82 for five hours",
+      "Invoice 27 · A3, line 6, includes three hours from T82",
+      "Flag the two remaining hours for review. Show the invoice reference before anyone classifies the balance as billable.",
+    ],
+    costCheck: "Measure the effort to separate partially billed time from work moved to another phase. Include the project manager’s review of whether the remaining hours are chargeable.",
+    manual: "Trace partial entries to invoice detail and look at transfers between phases before counting time as unbilled.",
+    workload: [60, "time entries", 5, 3],
     app: "unbilled",
     finding: "The amount awaiting invoicing is $9,200. The 85% figure describes use of the phase fee and cannot tell the billing team which entries are outstanding.",
     answer: "Compare approved timesheets to billed entries for the same project phase. Show fee usage separately from unbilled value and send outstanding entries to the project manager.",
@@ -50,6 +82,14 @@ export const guides = {
     trial: "Use one corrected time entry and a partial invoice. Reconcile remaining work to entry IDs and verify that fee usage is reported independently.",
   },
   "drawing-revision-review": {
+    mapping: [
+      "Project A6 · east building, door D14, issue 4, hardware section 08 71 00",
+      "Reviewer letter · A6 east, D14, issue 4, revised closer specified",
+      "Open the issued detail and letter together. Route the closer discrepancy with both references to the architect.",
+    ],
+    costCheck: "Count open comments that have to be placed again after sheet numbers change. If markup links survive a reissue, the existing review tool may cover the costly step.",
+    manual: "Overlay the issued sheets and pin each comment to a door mark, building and specification section before assigning it.",
+    workload: [24, "drawing revisions", 20, 15],
     app: "drawing-review",
     finding: "Coordinate the rating for door D14 before resubmission. Confirm that both documents refer to the same building and door.",
     answer: "Record the door mark, both source references and the open review comment. Send the conflict to the design lead without choosing a technical rating.",

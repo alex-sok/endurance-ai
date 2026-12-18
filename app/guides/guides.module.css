@@ -128,7 +128,7 @@ section.practice > h2 { max-width: 28ch; margin: .7rem 0 1.25rem; text-wrap: bal
   vertical-align: top;
   text-wrap: pretty;
 }
-.practice tr > :last-child { width: 40%; padding-right: 0 }
+.decisions tr > :last-child { width: 40%; padding-right: 0 }
 .practice th:first-child { width: 18%; font-weight: 510; font-variant-numeric: tabular-nums }
 .practice thead th { font-size: .9rem; color: var(--muted); padding-block: .8rem }
 .practice td:first-of-type { color: #bbbfc5 }
@@ -140,7 +140,7 @@ section.practice > h2 { max-width: 28ch; margin: .7rem 0 1.25rem; text-wrap: bal
 .practice > :global(.actions) { margin-top: 1.75rem }
 @media (max-width: 720px) {
   .practice :is(th,td) { font-size: .94rem; padding: 1rem .85rem 1rem 0 }
-  .practice tr > :last-child { width: 45% }
+  .decisions tr > :last-child { width: 45% }
   .practice table { margin-top: 1.8rem }
   .practice th:first-child { width: auto }
   .directory > a {
@@ -156,14 +156,42 @@ section.practice > h2 { max-width: 28ch; margin: .7rem 0 1.25rem; text-wrap: bal
   .record dl > div, .record a { font-size: .88rem }
   .practice :global(.btn) { font-size: .9rem; padding-inline: 1rem; min-width: 0; white-space: normal }
 }
+.steps :global(.inline) { display: inline-block; margin-top: .75rem }
+.preview { margin: 1.4rem 0; background: #ffffff06; border-radius: .9rem; padding: 0 1.15rem }
+.preview summary {
+  display: flex; gap: .65rem; align-items: center; justify-content: space-between;
+  font-size: 1.04rem; line-height: 1.45; padding: 1.2rem 0; cursor: pointer;
+}
+.preview summary::-webkit-details-marker, .sheet span { display: none }
+.preview summary svg { flex: none }
+.preview[open] summary svg { transform: rotate(45deg) }
+.preview summary:hover { text-decoration: underline; text-underline-offset: .25rem }
+.preview[open] { padding-bottom: 1.25rem }
+.sheet { margin: .35rem 0 1rem }
+.sheet table { margin: 0; font-variant-numeric: tabular-nums; width: 100% }
+.sheet caption { text-align: left; color: var(--muted); font-size: .89rem; margin-bottom: .5rem }
+.sheet :is(th,td) { padding: .85rem 1.4rem .85rem 0; font-size: .96rem; white-space: nowrap }
+.sheet tr > :last-child { padding-right: 0 }
+.sheet tbody tr:last-child > * { border: 0 }
+@media (max-width: 740px) {
+  .sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .sheet :is(table,caption,tbody,tr) { display: block }
+  .sheet tr { padding: .75rem 0; border-top: 1px solid var(--line) }
+  .sheet tbody tr > :is(th,td) {
+    display: flex; justify-content: space-between; gap: .75rem; padding: .25rem 0;
+    border: none; width: auto; text-align: right; white-space: normal; font-size: .92rem;
+  }
+  .sheet span { display: block; text-align: left; color: var(--muted); font-weight: 430 }
+  .sheet tr td:first-of-type { color: var(--ink) }
+}
 @media (max-width: 570px) {
-  .practice thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  .practice table, .practice tbody, .practice tr { display: block }
-  .practice tr { border-top: 1px solid var(--line); padding: 1.4rem 0 }
-  .practice tr:last-child { border-bottom: 1px solid var(--line) }
-  .practice tr > :is(th,td), .practice tr > :last-child { display: block; width: 100%; padding: 0; border: none }
-  .practice tbody th:first-child { font-size: 1.15rem }
-  .practice td { margin-top: .65rem }
+  .decisions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .decisions, .decisions tbody, .decisions tr { display: block }
+  .decisions tr { border-top: 1px solid var(--line); padding: 1.4rem 0 }
+  .decisions tr:last-child { border-bottom: 1px solid var(--line) }
+  .decisions tr > :is(th,td), .decisions tr > :last-child { display: block; width: 100%; padding: 0; border: none }
+  .decisions tbody th:first-child { font-size: 1.15rem }
+  .decisions td { margin-top: .65rem }
 }
 @media (prefers-reduced-motion: reduce) {
   .directory > a > svg, .sources svg { transition: none }

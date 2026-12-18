@@ -5,8 +5,9 @@ import { MarginsReport } from "@/app/experience/reports";
 export const metadata = pageMetadata("/margins/proof");
 
 export default function MarginsProofPage() {
+  const headline = "Freight commissions across 20 pay runs";
   return <>
-    <ArticleData path="/margins/proof" headline="Margins in production" product="/margins" />
-    <MarginsReport />
+    <ArticleData path="/margins/proof" headline={headline} product="/margins" />
+    <MarginsReport headline={headline} />
   </>;
 }

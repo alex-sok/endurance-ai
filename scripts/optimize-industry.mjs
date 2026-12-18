@@ -7,6 +7,12 @@ import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
 
 await mkdir("public/assets/industry/directory", { recursive: true });
 async function generate(slug, kind, input) {
+  if (kind === "landscape") {
+    // The article and industry hub preserve the original 3:1 panorama.
+    await sharp(input).resize({width: 768, withoutEnlargement: true})
+      .webp({quality: 84, effort: 6})
+      .toFile(`public/assets/industry/${slug}-compact.webp`);
+  }
   for (const width of directoryWidths[kind]) {
     // Preserve the same center crop as .landscape's object-fit: cover.
     const height = kind === "landscape" ? Math.round(width / 2.34) : width;

@@ -60,7 +60,11 @@ const legacyPages = {
 
 const version = process.env.VERCEL_GIT_COMMIT_SHA?.match(/^[a-f0-9]{12}/)?.[0];
 const nextConfig: NextConfig = {
-  env: { NEXT_PUBLIC_ASSET_RELEASE:version ?? "" },
+  env: {
+    NEXT_PUBLIC_ASSET_RELEASE: version ?? "",
+    // Referral attribution needs only the public paths, not the full SEO content.
+    NEXT_PUBLIC_SEARCH_PATHS: Object.keys(publicPages).join("|"),
+  },
   poweredByHeader: false,
   devIndicators,
   // Home dir has a stray package-lock.json; pin Turbopack to this app so

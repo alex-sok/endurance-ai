@@ -174,6 +174,20 @@ finance_examples = {
     "/financial-ops/month-end-close": ("12", "Three checks remain", "Two remain"),
 }
 additions = calculators | finance_examples.keys() | {research, "/trust", "/tools", "/products", "/financial-ops"}
+# Require contextual links in the rendered article, even if a footer links to the same URL.
+next_steps = {
+    "/": {"/guides/unbilled-loads"},
+    "/guides/unbilled-loads": {"/workflows/proof-of-delivery", "/compare/brain-os-vs-workflow-automation", "/tools/accessorial-revenue"},
+    "/guides/mcleod-order-entry": {"/integrations/mcleod"},
+    "/guides/freight-commission-audit": {"/margins/proof#catches"},
+    "/margins": {"/compare/margins-vs-spreadsheets"},
+    "/margins/pricing": {"/compare/margins-vs-tms"},
+    "/margins/proof": {"/workflows/commission-reconciliation", research + "#payroll"},
+    "/brain-os/technical": {"/compare/brain-os-vs-in-house"},
+    "/brain-os/use-cases": {research + "#dispatch"},
+    "/use-cases/freight-brokerage": {"/compare/brain-os-vs-ai-assistants"},
+    "/financial-ops": {"/tools/supplier-invoice"},
+}
 reference_file = Path(__file__).resolve().parents[1] / "app/evidence/references.ts"
 references = set(re.findall(r'url: "(https://[^"]+)"', reference_file.read_text(encoding="utf-8")))
 
@@ -206,6 +220,23 @@ def check_evidence(pages):
     for path, facts in companion_answers.items():
         for fact in facts:
             assert fact in copy[path], (path, "companion answer", fact)
+    for path, targets in next_steps.items():
+        missing = targets - pages[path].section_links["main"]
+        assert not missing, (path, "missing related reading", missing)
+    headings = {}
+    for path, doc in pages.items():
+        heading, = doc.h1
+        key = " ".join(heading.casefold().split())
+        assert key and key not in headings, (path, "empty or repeated main heading", headings.get(key))
+        headings[key] = path
+    assert "Explore all industries" in copy["/"] and "Brain OS by Endurance AI Labs" in copy["/"]
+    assert {"dispatch", "payroll", "cite"} <= pages[research].ids
+    for guide, values in {
+        "unbilled-loads": ("Excel preview", "G12", "$2,600", "Review full draft"),
+        "freight-commission-audit": ("Excel preview", "BR01", "BR02", "20% = $650", "+$50"),
+        "mcleod-order-entry": ("Teams draft", "10:30 a.m.", "Before approval", "After approval"),
+    }.items():
+        assert all(value in copy["/guides/" + guide] for value in values), guide
     cited = set()
     for path in industry_articles | calculators | finance_examples.keys() | {p for p in pages if p.startswith(("/guides/", "/workflows/", "/compare/", "/integrations/"))}:
         doc = pages[path]
@@ -265,8 +296,11 @@ def check_evidence(pages):
             if group == "integrations":
                 assert "permissions" in doc.ids and "Who should review" in copy[path] and "user lacks permission" in copy[path]
                 assert "Proposed pilot" in copy[path] and "Keep writes disabled" in copy[path], path
+                assert all(label in copy[path] for label in ("Source fields", "Related fields", "Expected result")), path
             if group == "compare":
+                assert f"{hub}/workflows/{topic}#scenario" in doc.section_links["main"], path
                 assert "Setup plus 12 months of fees and staff time" in copy[path], path
+                assert "Fictional cost example" in copy[path] and "Staff time and cost" in copy[path] and "costs" in doc.ids, path
     assert "Workflow apps and onboarding are separate" in copy["/pricing"]
     assert "In build, autumn 2026" in copy["/brain-os/technical"] and "a synced copy" in copy["/brain-os/technical"]
     failures = []
@@ -366,7 +400,7 @@ if options.questions:
 if options.built_only:
     # The same HTML that ships to staging, without a server or a network call.
     build = Path(__file__).resolve().parents[1] / ".next/server/app"
-    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys() | additions | companion_answers.keys()
+    required = {row["path"] for row in questions} | {"/brain-os", "/use-cases", "/pricing"} | sector_paths.keys() | additions | companion_answers.keys() | next_steps.keys()
     documents = {}
     for path in required:
         filename = "index.html" if path == "/" else path.lstrip("/") + ".html"
@@ -583,8 +617,10 @@ for path in guides | resources | {"/brain-os/use-cases", "/brain-os/technical", 
     assert article["author"]["name"] == "Endurance AI Labs" and "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split())
     stamps = [article[key] for key in ("datePublished", "dateCreated", "dateModified") if key in article]
     assert stamps and stamps == sorted(stamps) and all(day in doc.dates for day in stamps), (path, stamps)
+    breadcrumbs, = (obj["itemListElement"] for obj in doc.schema if obj["@type"] == "BreadcrumbList")
+    assert breadcrumbs[-1]["item"] == article["url"] and breadcrumbs[-1]["name"] == article["headline"], path
+    assert breadcrumbs[0]["item"].removeprefix(origin) in pages, (path, "missing breadcrumb destination")
     if path in guides | resources | {research}:
-        assert any(obj["@type"] == "BreadcrumbList" for obj in doc.schema), path
         assert len(article["citation"]) >= 2 and "/book" in doc.links, path
         for source in article["citation"]:
             if source in references:

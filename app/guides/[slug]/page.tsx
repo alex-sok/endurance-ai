@@ -47,7 +47,7 @@ export default async function GuidePage(props: Props) {
               <ArticleByline path={path} />
               {path === "/guides/mcleod-order-entry"
                 ? <a className="inline" href="#permissions">Check permissions by role</a>
-                : <a className="inline" href="#worksheet">Get the worksheet and examples</a>}
+                : <a className="inline" href="#worksheet">Preview and download the Excel worksheet</a>}
             </div>
             <figure className={styles.record}>
               <figcaption>
@@ -65,8 +65,11 @@ export default async function GuidePage(props: Props) {
           <section className="wrap chapter ledger" id="review">
             <div><h2>{guide.task}</h2></div>
             <ol className={styles.steps}>
-              {guide.steps.map(([step, detail]) => (
-                <li key={step}><h3>{step}</h3><p>{detail}</p></li>
+              {guide.steps.map(([step, detail, link]) => (
+                <li key={step}>
+                  <h3>{step}</h3><p>{detail}</p>
+                  {link && <GuideLink className="inline" href={link.href}>{link.label}</GuideLink>}
+                </li>
               ))}
             </ol>
           </section>

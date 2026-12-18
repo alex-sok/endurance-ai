@@ -1,4 +1,9 @@
 export type Guide = {
+  mapping: [source: string, related: string, expected: string];
+  costCheck: string;
+  manual: string;
+  // Fictional inputs for comparing staff time, never a product quote or measured result.
+  workload: [monthlyCount: number, unit: string, currentMinutes: number, pilotMinutes: number];
   app: string;
   finding: string;
   answer: string;

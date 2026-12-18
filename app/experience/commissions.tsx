@@ -336,7 +336,7 @@ export function Commissions() {
                 {["Moving money", "Replacing your TMS", "Small pay runs", "Multiple brokerages"][i]}
                 <Plus />
               </summary>
-              <p>{item}</p>
+              <p>{item}{i === 2 && <> <GuideLink className="inline" href="/compare/margins-vs-spreadsheets">Compare a commission spreadsheet with Margins</GuideLink></>}</p>
             </details>
           ))}
         </div>

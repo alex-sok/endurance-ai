@@ -181,7 +181,7 @@ export const sectors = [
         metric: "charges linked to unrelated field work",
       },
       {
-        slug: "outage-documentation", title: "Outage documentation", system: "Maintenance document control", alternative: "Document checklist",
+        slug: "outage-documentation", title: "Outage documentation", system: "Maintenance document control", alternative: "Outage document checklist",
         question: "Which outage job cards are missing approved drawings?",
         metric: "job cards linked to an unapproved revision",
       },
@@ -336,7 +336,7 @@ export const sectors = [
         metric: "costs counted in more than one phase",
       },
       {
-        slug: "exhibit-collection", title: "Exhibit collection", system: "Exhibit checklist", alternative: "Document checklist",
+        slug: "exhibit-collection", title: "Exhibit collection", system: "Exhibit checklist", alternative: "Exhibit document checklist",
         question: "Which required exhibits are still missing from a matter file?",
         metric: "missing exhibits mistakenly marked as received",
       },
@@ -376,9 +376,9 @@ function phrase(text: string) {
 function describe(section: Section, topic: Topic) {
   const task = phrase(topic.title);
   switch (section) {
-    case "workflows": return `${topic.question} Try a Brain OS example, change one record and check how the decision changes.`;
-    case "integrations": return `Plan a read-only Brain OS pilot for ${task}. Check how to match records, test permissions and track ${topic.metric}.`;
-    case "compare": return `Compare your ${phrase(topic.alternative)} with Brain OS for ${task}. Estimate costs and measure ${topic.metric}.`;
+    case "workflows": return `${topic.question} Try a worked example and check for ${topic.metric}.`;
+    case "integrations": return `Plan a read-only pilot for ${task}. Match sample fields, test permissions and track ${topic.metric}.`;
+    case "compare": return `Compare ${phrase(topic.alternative)} and Brain OS for ${task}. Estimate review costs and track ${topic.metric}.`;
   }
 }
 

@@ -2,9 +2,11 @@
 const film = document.querySelector('.story-film video');
 const control = document.querySelector('.story-film button');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const conserve = () => navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType ?? "");
+const conserve = () => navigator.connection?.saveData || /(^|-)[23]g$/.test(navigator.connection?.effectiveType ?? "");
 let paused = reduce.matches || conserve();
 let visible = false;
+film.addEventListener('playing', () => { film.dataset.started = ''; });
+film.addEventListener('error', () => { delete film.dataset.started; });
 
 function label() {
   const verb = film.paused ? 'Play' : 'Pause';

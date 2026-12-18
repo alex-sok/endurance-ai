@@ -182,6 +182,7 @@ export default function UseCasesPage() {
             <div className="bp-callout" id="order-counts">
               <h3 className="small-label">Why does the chart show 13 voids?</h3>
               <p>The team voided 13 orders during the reporting window, regardless of when they were created. Of the 94 new orders, the team later voided nine through Brain OS. The records shown here don’t establish the reasons for those voids or an error rate.</p>
+              <p><a href="/research/freight-operations#dispatch" className="bp-quiet-link">Check the order counts and download the figures</a></p>
               <a href="/brain-os/technical#limits" className="bp-quiet-link">Read the documented limits of order entry</a>
             </div>
             <div className="bp-tiles is-proof is-two">

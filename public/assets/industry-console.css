@@ -553,4 +553,8 @@
 .industry-console .bpos-tick-kick {color:var(--muted)}
 .industry-console .bpos-bv {font-weight:520}
 .industry-console .bpos-band-grid {gap:.5rem}
+@media (max-width: 360px) {
+  .industry-console .bpos-bv {font-size: 1.06rem}
+  .industry-console .bpos-bcard {padding-inline: .55rem}
+}
 .industry-console .bpos-tab:focus-visible {outline-offset:-3px}

@@ -1,4 +1,5 @@
 import { ArticleByline } from "@/app/structured-data";
+import { GuideLink } from "@/app/guides/guide-link";
 
 type Link = { label: string; href: string };
 type Hero = { primary: Link; secondary: Link };
@@ -12,7 +13,10 @@ export function BrainPageHero({ hero, headline, sections, kind }: {
     <link rel="preload" as="image" href="/assets/guides.webp" media="(width > 720px)" fetchPriority="high" />
     <section className="wrap guide-intro">
       <div>
-        <p className="eyebrow">{technical ? "Technical guide" : "Case study · Logistics"}</p>
+        <nav className="eyebrow" aria-label="Breadcrumb">
+          <GuideLink href={technical ? "/brain-os" : "/case-studies"}>{technical ? "Brain OS" : "Case studies"}</GuideLink>
+          {" / "}<span aria-current="page">{technical ? "Technical guide" : "Freight dispatch"}</span>
+        </nav>
         <h1>{headline}</h1>
         <p className="lead">{technical
           ? "At one freight brokerage, Brain OS by Endurance AI Labs lets dispatch review a McLeod order draft in Microsoft Teams. The write tool requires a separate confirmation call. Human approval also depends on instructions to the assistant."

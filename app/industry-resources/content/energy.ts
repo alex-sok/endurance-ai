@@ -2,6 +2,14 @@ import type { Guide } from "./types";
 
 export const guides = {
   "inspection-closeout": {
+    mapping: [
+      "Site 17 · work order 301, item 6 requires two different views",
+      "Attachment log · order 301, item 6, uploads A2 and A3 contain the same photo",
+      "Count one distinct view. Leave the second view open and display both upload references.",
+    ],
+    costCheck: "Time how long the coordinator spends matching photos to checklist items after an upload fails. Record a repeat site visit separately from desk review time.",
+    manual: "Require a named slot for each view in the form and check the image content before accepting two files.",
+    workload: [60, "inspection packets", 6, 4],
     app: "inspection",
     finding: "Obtain the supervisor signature as well as the two completion photos. Uploading the images alone leaves the closeout incomplete.",
     answer: "Compare the work order checklist with attached photos and the recorded supervisor sign-off. Keep the file open and give the coordinator a list of missing evidence.",
@@ -14,6 +22,14 @@ export const guides = {
     trial: "Mix photos from two sites and include a missing signature. Compare each missing-item list with the coordinator’s review of the source files.",
   },
   "field-ticket-billing": {
+    mapping: [
+      "Job J7 · authorized ticket 34B, eight hours on June 5",
+      "Rate table · J7, service code 2, June rate of $145 per hour",
+      "Carry $1,160 to billing review. Keep the June rate version and signed ticket revision together.",
+    ],
+    costCheck: "Count corrected tickets that arrive after the billing batch has started. Reopening a draft and documenting the earlier version may take longer than the initial rate lookup.",
+    manual: "Recalculate one corrected ticket from approved hours and check whether the billing rule replaces the superseded ticket.",
+    workload: [90, "field tickets", 6, 4],
     app: "tickets",
     finding: "The ticket totals $1,250 when the equipment fee is supported. The signed hours account for the first $1,160.",
     answer: "Use the signed hours and applicable rate for the job, then add each supported equipment charge once. Keep disputed extras separate from the invoice draft.",
@@ -26,6 +42,14 @@ export const guides = {
     trial: "Run one revised time ticket and a separate equipment attachment. Compare each draft to the signed hours and point to the supporting fee record.",
   },
   "maintenance-meter-records": {
+    mapping: [
+      "Site N · pump P4, meter M1, May 1 reading 1,980 hours",
+      "Reading log · N, P4, meter M1, May 8 reading 2,040 hours",
+      "Record 60 elapsed hours between the two readings. Show both meter identifiers when a replacement interrupts that series.",
+    ],
+    costCheck: "Split ordinary readings from meter replacements. A reliable alert for routine intervals can still leave a planner reconciling the old and new counters by hand.",
+    manual: "Review each meter change against the installation record before accepting the maintenance alert’s remaining hours.",
+    workload: [30, "meter histories", 6, 6],
     app: "maintenance",
     finding: "The scheduled interval leaves 18 operating hours for Pump 4 on the recorded reading. Recheck the reading before changing the service queue.",
     answer: "Compare a timestamped meter reading with the service interval recorded for the asset. Show the remaining hours and flag stale readings for the planner to verify.",
@@ -38,6 +62,14 @@ export const guides = {
     trial: "Replay a meter replacement and a delayed reading. Check whether the queue distinguishes missing data from a genuine interval change.",
   },
   "backcharge-records": {
+    mapping: [
+      "Contract B8 · site E, cleanup ticket 91 dated April 7",
+      "Field log · site E, April 7, ticket 91, foreman confirmation missing",
+      "Attach the matching log to ticket 91 and surface the missing confirmation for contract review.",
+    ],
+    costCheck: "Track the time needed to assemble a signed ticket, site log and supporting clause for one disputed charge. The amount of the dispute is separate from the cost of gathering evidence.",
+    manual: "List the contract clause, site and signed ticket for each amount. Time the search for evidence when sites share a vendor.",
+    workload: [15, "backcharge files", 24, 16],
     app: "backcharges",
     finding: "Request a matching site ticket for the $950 cleanup backcharge. A dollar match cannot establish where the work happened.",
     answer: "Match the charge to the job, service date, referenced terms and signed field ticket. Ask the reviewer to resolve missing support before assigning the amount to a contractor.",
@@ -50,6 +82,14 @@ export const guides = {
     trial: "Supply a correctly priced ticket with the wrong site code. Compare the evidence selected and the reason for holding the charge.",
   },
   "outage-documentation": {
+    mapping: [
+      "Outage O5 · job card 14 requires drawing P2 at approved revision C",
+      "Document register · P2 revision B approved, revision C still in draft",
+      "Record B as the last approval. Keep card 14 open for review until the required revision has an approval record.",
+    ],
+    costCheck: "Repeat the comparison after document control publishes a new revision. Count the job cards the planner must reopen to check which drawing each one requires.",
+    manual: "List the required revision next to the approved revision and have the planner verify both against the document register.",
+    workload: [30, "job cards", 12, 8],
     app: "outage",
     finding: "Of the 18 July outage job cards, two still need approved drawings. File names alone cannot establish whether the pending items are ready for review.",
     answer: "Compare each card’s document references against the approved revision register. List missing or superseded files for document control and keep work authorization separate.",

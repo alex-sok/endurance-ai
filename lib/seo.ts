@@ -65,18 +65,18 @@ export const publicPages = {
     description: "Follow a load from order entry to billing and broker commissions. Download a freight billing checklist and commission audit worksheet with sample records.",
   },
   "/guides/unbilled-loads": {
-    title: "How to Find Delivered but Unbilled Loads | Endurance",
-    description: "Find delivered loads with no bill date, check proof of delivery and match lumper receipts. Download a billing checklist with four sample loads.",
+    title: "Delivered but Unbilled Loads Checklist and Excel Template",
+    description: "Find delivered loads missing a bill date. Use a free Excel checklist with four sample loads to check invoices, signed delivery records and lumper receipts.",
     type: "article",
   },
   "/guides/mcleod-order-entry": {
-    title: "AI Order Entry in McLeod TMS | Brain OS by Endurance",
-    description: "See how a dispatcher uses Microsoft Teams to review a Brain OS draft before it reaches McLeod. Check permissions, approvals and how to verify the saved order.",
+    title: "McLeod Order Entry from Microsoft Teams with Brain OS",
+    description: "Follow one brokerage’s dispatch process from a load sheet in Microsoft Teams to a saved McLeod order. Check appointment changes, permissions and approvals.",
     type: "article",
   },
   "/guides/freight-commission-audit": {
-    title: "How to Audit Freight Broker Commissions | Margins by Endurance",
-    description: "Download a commission audit template to check a broker’s split against a statement. See how to review adjustments, duplicate loads and corrected bills.",
+    title: "Freight Broker Commission Audit Template for Excel",
+    description: "Download a free Excel worksheet to audit broker splits, adjustments and rebills. Check a shared load against two pay agreements and spot duplicate payments.",
     type: "article",
   },
   "/brain-os/use-cases": {
