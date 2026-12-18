@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -9,6 +10,8 @@ import ui from "../../evidence/pages.module.css";
 
 export const metadata = pageMetadata(path);
 const title = "Freight dispatch and commission benchmarks";
+const chart = "/resources/freight-duplicate-loads.png";
+const sourceNote = "/resources/freight-duplicate-loads.txt";
 const fmt = (value: number) => value.toLocaleString("en-US");
 
 export default function FreightResearch() {
@@ -20,6 +23,7 @@ export default function FreightResearch() {
     <StructuredData graph={[{
       "@type": "Dataset", "@id": url + "#observations", name: title, url,
       description: publicPages[path].description, creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+      image: SITE_URL + chart,
       variableMeasured: observations.flatMap(item => item.measures.map(m => m[0])),
       isBasedOn: studySources.map(source => SITE_URL + source),
       distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE_URL + download }],
@@ -34,7 +38,8 @@ export default function FreightResearch() {
           <nav className={ui.links} aria-label="Study sections">
             <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
             <a href="#workload">Review workload</a><a href="#adoption">Participation</a><a href="#usage">Questions</a>
-            <a href="#cite">Cite the findings</a><a href="#observations">Methods and disclosure</a>
+            <a href="#cite">Cite the findings</a><a href="#duplicate-loads-chart">Download chart</a>
+            <a href="#observations">Methods and disclosure</a>
             <a href={download} download><Download size={17}/>Download the data · CSV</a>
           </nav>
         </header>
@@ -58,6 +63,9 @@ export default function FreightResearch() {
             <h3>Limits of the data</h3><p>{item.limit}</p>
             <h3>Repeat the check</h3><p>{item.check}</p>
             <a className={ui.source} href={item.source}>{item.sourceLabel}<ArrowUpRight size={17}/></a>
+            {item.anchor === "payroll" && <GuideLink className={ui.source} href="/guides/freight-commission-audit#worksheet">
+              Check a prior pay run with the commission workbook<ArrowUpRight size={17}/>
+            </GuideLink>}
           </div>
         </section>)}
         <section id="cite" className="wrap chapter ledger">
@@ -67,6 +75,20 @@ export default function FreightResearch() {
             <p>Endurance AI Labs recorded {fmt(creations[1])} new orders among {fmt(creations[2])} changes at one freight brokerage from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided {fmt(voids[1])} of those orders through brainOS.</p>
             <h3><a className="inline" href="#payroll">Duplicate commission payments</a></h3>
             <p>In a separate study of 20 closed weekly pay runs from March 29 through August 16, 2026, Endurance AI Labs found {fmt(frequency[1])} duplicate loads among {fmt(frequency[2])} loads priced at one brokerage. Potential duplicate payouts totaled approximately {"$" + fmt(exposure[1])}.</p>
+            <figure id="duplicate-loads-chart" className={ui.figure}>
+              <a href={chart} aria-label="View the full-size duplicate loads chart">
+                <Image src={chart} alt="20 of 24,299 priced loads were duplicates at one brokerage, or 8.23 per 10,000." width={2400} height={1500} unoptimized/>
+              </a>
+              <figcaption>
+                <strong>How to cite the rate</strong>
+                <p>{fmt(frequency[1])} ÷ {fmt(frequency[2])} × 10,000 = {display(frequency)} per 10,000 priced loads. Count each load once, even if two people earned commission. This rate describes one brokerage.</p>
+                <nav className={ui.links} aria-label="Download freight research">
+                  <a href={chart} download><Download size={16}/>Chart · PNG</a>
+                  <a href={sourceNote} download>Source note · TXT</a>
+                  <a href={download} download>Calculations · CSV</a>
+                </nav>
+              </figcaption>
+            </figure>
             <p>Use the copy button beside any result to include its calculation, observation window, limits and source link.</p>
             <p>Source · Endurance AI Labs, <cite>{title}</cite> (2026). Include the observation window and link to the relevant calculation when quoting a figure.</p>
           </div>

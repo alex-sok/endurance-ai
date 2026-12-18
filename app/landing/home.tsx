@@ -23,8 +23,15 @@ export default function Home() {
               <p className="eyebrow ribbon-label">Case study</p>
               <h3>Inside a freight brokerage</h3>
             </div>
-            <p>One customer reported that planning a truckload from a packing list took 30 seconds with brainOS, down from two hours by hand.</p>
-            <a className="inline" href="/brain-os/use-cases">Read the case study</a>
+            <div className="pm-findings">
+              <p>One customer reported that planning a truckload from a packing list took 30 seconds with brainOS, down from two hours by hand.</p>
+              <p>In a separate review of 24,299 priced loads at one brokerage, Margins caught 20 duplicate loads before payment.</p>
+            </div>
+            <nav aria-label="Freight evidence">
+              <a className="inline" href="/brain-os/use-cases">Read the case study</a>
+              <a className="inline" href="/margins/proof">See the Margins audit</a>
+              <a className="inline" href="/research/freight-operations">Explore the freight data</a>
+            </nav>
           </div>
         </aside>
         <section id="belief" className="mission wrap" aria-labelledby="mission-title">

@@ -393,7 +393,9 @@
 .pm-study .pm-width {display:grid; grid-template-columns:1fr 1.45fr .55fr; align-items:start; padding-block:3.8rem}
 .pm-study p,.pm-study h3,.pm-study a {margin:0; padding-inline:var(--pm-inset)}
 .pm-study p {max-width:52ch}
-.pm-study a {justify-self:end}
+.pm-study .pm-findings,.pm-study nav {display:grid; gap:1rem}
+.pm-study nav {justify-items:start; justify-self:end}
+.pm-study nav .inline {width:fit-content; text-wrap:balance}
 .pm-study {border-bottom:1px solid var(--pm-hairline)}
 @media (prefers-reduced-motion:no-preference) {
   .pm-estimator[open] {animation:pm-fade .2s ease-out}
@@ -439,7 +441,7 @@
   .pm-workspace::after {display:none}
   .pm-match {font-size:.8rem}
   .pm-study .pm-width {grid-template-columns:1fr; padding-block:3rem; gap:.8rem}
-  .pm-study a {justify-self:start}
+  .pm-study nav {justify-self:start; margin-top:.6rem}
 }
 @media (max-width:760px) {
   .pm-home {--pm-space:4.3rem; --pm-inset:1.25rem}
@@ -474,7 +476,7 @@
   .pm-demos :is(button,a) {font-size:.94rem}
   .pm-growth .pm-width {grid-template-columns:1fr; padding-inline:.45rem}
   .pm-specs,.pm-study .pm-width {padding-inline:.45rem}
-  .pm-specs li,.pm-spec-nav,.pm-study .pm-width>*,.pm-study .pm-width :is(h3,.ribbon-label) {padding-inline:0}
+  .pm-specs li,.pm-spec-nav,.pm-study .pm-width>*,.pm-study .pm-width :is(h3,p,a) {padding-inline:0}
   .pm-specs ul {gap:2.3rem 1.5rem}
 }
 @media (max-width:760px) and (max-height:700px) {

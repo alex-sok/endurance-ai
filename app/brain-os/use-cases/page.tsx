@@ -201,6 +201,9 @@ export default function UseCasesPage() {
           <div className="wrap">
             <Heading kicker={ROLES.kicker} title={ROLES.title} lede={ROLES.lede} id="roles-title" />
             <div id="role-tool"><RoleTabs /></div>
+            <GuideLink className="bp-quiet-link" href="/workflows/proof-of-delivery">
+              Back office exercise · Check four delivered loads for missing proof of delivery
+            </GuideLink>
           </div>
         </section>
 

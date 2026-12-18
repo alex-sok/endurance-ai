@@ -491,6 +491,14 @@ def check_evidence(pages):
         headings[key] = path
     assert "Explore all industries" in copy["/"] and "brainOS by Endurance AI Labs" in copy["/"]
     assert {"dispatch", "payroll", "cite"} <= pages[research].ids
+    assert {research, "/margins/proof"} <= pages["/"].section_links["main"]
+    assert "/workflows/proof-of-delivery" in pages["/brain-os/use-cases"].section_links["main"]
+    assert research + "#payroll" in pages["/guides/freight-commission-audit"].section_links["main"]
+    assert "/guides/freight-commission-audit#worksheet" in pages[research].section_links["main"]
+    assert "duplicate-loads-chart" in pages[research].ids
+    assert "20 ÷ 24,299 × 10,000 = 8.23" in copy[research]
+    for suffix in ("png", "txt"):
+        assert "/resources/freight-duplicate-loads." + suffix in pages[research].section_links["main"]
     for guide, values in {
         "unbilled-loads": ("Excel preview", "G12", "$2,600", "Review full draft"),
         "freight-commission-audit": ("Excel preview", "BR01", "BR02", "20% = $650", "+$50"),
@@ -917,6 +925,11 @@ for row in records[1:]:
 assert table_path in pages[research].section_links["main"]
 dataset, = (item for item in pages[research].schema if item["@type"] == "Dataset")
 assert dataset["distribution"][0]["contentUrl"] == origin + table_path
+assert dataset["image"] == origin + "/resources/freight-duplicate-loads.png"
+for extension, mime in (("png", "image/png"), ("txt", "text/plain")):
+    asset = "/resources/freight-duplicate-loads." + extension
+    headers, body = fetch(asset)
+    assert headers.get_content_type() == mime and body == (Path(__file__).resolve().parents[1] / "public" / asset[1:]).read_bytes(), asset
 headers, data = fetch(table_path)
 assert headers.get_content_type() == "text/csv"
 records = list(csv.DictReader(StringIO(data.decode("utf-8-sig"))))
