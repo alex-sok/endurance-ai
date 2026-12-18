@@ -1,23 +1,4 @@
-/* Per-screen tables for the Brain OS console, pulled from the demos.
- *
- * Every column schema here is lifted from a page that actually exists:
- *   logistics    — Copperline (settlement queue defects, AR ageing, the
- *                  three-way match, payout statements with the margin gate)
- *   construction — construction portal (bid tab with CSI codes, WIP with EAC,
- *                  G702 pay apps, trades standard-vs-actual)
- *   legal        — lawfirm portal (intake with conflict hits, prebill audit,
- *                  AFA economics, capacity by practice group)
- *   hospitality  — 1100 Group restaurant OS (SPLH and break premiums,
- *                  theoretical vs actual, inventory reconciliation,
- *                  the four-wall P&L)
- *   brokerage    — Circa (BOV comp grid with net adjustments, the desk
- *                  ledger, market reports, agent book with retention risk)
- *   wealth       — Rosemont (model holdings, composite net-of-fees,
- *                  committee votes, the compliance calendar)
- *
- * Data is synthetic throughout, kept consistent with the figures already on
- * the command centres. Keyed `industry.module`. */
-
+// Fictional sample tables keyed by industry and module.
 import type { Grid, BarRow } from "./bpos-views";
 
 export interface TabPanel {
@@ -28,7 +9,7 @@ export interface TabPanel {
 }
 
 export const BPOS_TABS: Record<string, TabPanel> = {
-  /* ── logistics · Copperline ─────────────────────────────────────────── */
+  /* ── logistics ─────────────────────────────────────────────────────── */
 
   "logistics.Carrier audit": {
     grid: {
@@ -43,7 +24,7 @@ export const BPOS_TABS: Record<string, TabPanel> = {
         ["INV-0005", "Delgado Freight Lines", "Email", "$1,326.00", "$1,210.00", "+$116.00", "4 of 4", "Unapproved accessorial"],
         ["INV-0006", "Redstone Motor Freight", "EDI 210", "$2,264.00", "$2,264.00", "$0.00", "4 of 4", "Auto-approved"],
         ["INV-0007", "Copper Basin Hauling", "Email", "$886.00", "$886.00", "$0.00", "2 of 4", "Remit-to mismatch"],
-        ["INV-0008", "Novara Carriers", "Carrier portal", "$1,020.00", "$1,020.00", "$0.00", "4 of 4", "Auto-approved"],
+        ["INV-0008", "Hartwell Carriers", "Carrier portal", "$1,020.00", "$1,020.00", "$0.00", "4 of 4", "Auto-approved"],
       ],
     },
   },
@@ -176,7 +157,7 @@ export const BPOS_TABS: Record<string, TabPanel> = {
     },
   },
 
-  /* ── legal · lawfirm portal ─────────────────────────────────────────── */
+  /* ── legal ─────────────────────────────────────────────────────────── */
 
   "legal.Intake": {
     grid: {
@@ -250,7 +231,7 @@ export const BPOS_TABS: Record<string, TabPanel> = {
     },
   },
 
-  /* ── hospitality · 1100 Group restaurant OS ─────────────────────────── */
+  /* ── hospitality ───────────────────────────────────────────────────── */
 
   "hospitality.Labor": {
     grid: {
@@ -331,7 +312,7 @@ export const BPOS_TABS: Record<string, TabPanel> = {
     },
   },
 
-  /* ── brokerage · Circa ──────────────────────────────────────────────── */
+  /* ── brokerage ─────────────────────────────────────────────────────── */
 
   "brokerage.BOV": {
     grid: {
@@ -405,7 +386,7 @@ export const BPOS_TABS: Record<string, TabPanel> = {
     },
   },
 
-  /* ── wealth · Rosemont ──────────────────────────────────────────────── */
+  /* ── wealth ────────────────────────────────────────────────────────── */
 
   "wealth.Models": {
     grid: {
@@ -413,14 +394,14 @@ export const BPOS_TABS: Record<string, TabPanel> = {
       meta: "Sleeves to funds · every weight against its band",
       cols: ["Asset class", "Fund", "Vehicle", "Sleeve weight", "Model weight", "Fee", "Status"],
       rows: [
-        ["US large cap", "Rosemont Core Equity", "SMA", "62%", "38.4%", "0.18%", "In band"],
+        ["US large cap", "Fielding Core Equity", "SMA", "62%", "38.4%", "0.18%", "In band"],
         ["US small/mid", "Ashcroft SMID Index", "ETF", "18%", "11.2%", "0.06%", "In band"],
         ["International dev.", "Meridian Intl Equity", "Fund", "14%", "8.7%", "0.31%", "Drifted +2.6%"],
         ["Emerging markets", "Caldwell EM Index", "ETF", "6%", "3.7%", "0.11%", "In band"],
-        ["Core fixed income", "Rosemont Muni Ladder", "SMA", "70%", "14.0%", "0.15%", "In band"],
+        ["Core fixed income", "Fielding Muni Ladder", "SMA", "70%", "14.0%", "0.15%", "In band"],
         ["Credit", "Harborview IG Credit", "Fund", "20%", "4.0%", "0.29%", "In band"],
         ["Real assets", "Sable Real Asset Idx", "ETF", "10%", "2.0%", "0.24%", "Drifted −1.1%"],
-        ["Alternatives", "Whitmore Diversified Alts", "LP", "—", "18.0%", "1.10%", "Quarterly gate"],
+        ["Alternatives", "Calder Diversified Alts", "LP", "—", "18.0%", "1.10%", "Quarterly gate"],
       ],
     },
   },

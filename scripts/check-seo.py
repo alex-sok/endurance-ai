@@ -358,8 +358,9 @@ def check_evidence(pages):
         assert f"Access {access} Scope One brokerage" in copy["/integrations/" + slug], (slug, "directory access")
     assert "DAT (in development, not shipped), Samsara, QuickBooks" in architecture
     assert "did not connect them" in copy["/brain-os"]
+    assert "Product demo with sample data" in architecture
     invoice, rate, disputed, lumper, approved, held = claim_amounts("/brain-os/technical",
-        r"INV-88214 · \$([\d,]+).{1,40}Rate confirmation \$([\d,]+).{1,75}Detention \$(\d+) · lumper \$(\d+).{1,180}Approved amount \$([\d,]+).{1,80}Disputed \$(\d+)")
+        r"Carrier B · INV-0001 · \$([\d,]+).{1,40}Rate confirmation \$([\d,]+).{1,75}Detention \$(\d+) · lumper \$(\d+).{1,180}Approved amount \$([\d,]+).{1,80}Disputed \$(\d+)")
     assert rate + lumper == approved and invoice - approved == disputed == held, "Invoice breakdown does not reconcile"
 
 

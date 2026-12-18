@@ -4,7 +4,7 @@
 //
 //   command — a dark operating band over a wide data grid. Real estate and
 //             wealth run this way: one source of truth, drill-downs a click
-//             away. Modelled on the Blackwater Executive Command Center.
+//             away.
 //   board   — a KPI strip over contract-style progress rows and a rollup.
 //             Construction, hospitality and brokerage read as a book of jobs,
 //             units or listings, each with a number that is tracking or not.
@@ -695,7 +695,7 @@ export const BPOS_FEATURES: Record<string, Feature> = {
     inputs: [
       ["Invoice", "Carrier B \u00b7 INV-0001 \u00b7 $2,610.00"],
       ["Rate confirmation", "$2,410.00 \u00b7 signed Jun 17"],
-      ["Accessorials claimed", "Detention 2.0 hr \u00b7 lumper $84"],
+      ["Accessorials claimed", "Detention $116 \u00b7 lumper $84"],
       ["Supported by", "Telematics dwell 1.4 hr \u00b7 receipt on file"],
       ["Contract terms", "Detention after 2 hr \u00b7 $60/hr"],
     ],
