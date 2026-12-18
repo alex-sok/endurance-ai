@@ -1,6 +1,6 @@
 .resources :is(h1,h2,h3) { text-wrap: balance }
 .resources :global(.directory-intro) :global(.lead) { max-width: 48rem }
-.resources :global(.directory-intro).integrationIntro { padding-block: clamp(2.5rem, 4.8vw, 4.5rem) clamp(2.35rem, 3.7vw, 3.5rem) }
+.resources :global(.directory-intro).industryIntro { padding-block: clamp(2.5rem, 4.8vw, 4.5rem) clamp(2.35rem, 3.7vw, 3.5rem) }
 .resources .hero nav, .hero nav a, .switcher, .switcher a, .brief a {
   display: flex;
   flex-wrap: wrap;

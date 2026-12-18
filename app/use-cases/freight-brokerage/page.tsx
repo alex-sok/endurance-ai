@@ -76,7 +76,7 @@ export default function FreightBrokeragePage() {
           </a>
         </section>
 
-        <section className={`wrap chapter ${styles.split}`} aria-labelledby="billing-title">
+        <section className={`wrap chapter ${styles.split}`} id="workflows" aria-labelledby="billing-title">
           <div className="ledger-text">
             <h2 id="billing-title">What can we bill today?</h2>
             <p>
@@ -146,7 +146,7 @@ export default function FreightBrokeragePage() {
           <div>
             <h2>Planning a pilot</h2>
             <GuideLink className="inline" href="/guides">Explore the freight guides</GuideLink>
-            <p><GuideLink className="inline" href="/workflows">Try five freight workflows</GuideLink></p>
+            <p><GuideLink className="inline" href="/workflows#freight-brokerage">Try five freight workflows</GuideLink></p>
             <p><GuideLink className="inline" href="/integrations">Check your systems</GuideLink></p>
           </div>
           <div className="ledger-text">

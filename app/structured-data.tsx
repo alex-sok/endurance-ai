@@ -88,7 +88,7 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
   const section = study ? "case-studies" : path.startsWith("/walkthroughs/") ? "demos" : path.split("/")[1];
   const labels: Record<string, string> = {
     demos: "Demos",
-    guides: "Freight guides", workflows: "Freight workflows", integrations: "Integrations", compare: "Comparisons",
+    guides: "Freight guides", workflows: "Workflows", integrations: "Integrations", compare: "Comparisons",
     tools: "Calculators", "case-studies": "Case studies", "brain-os": "brainOS", "financial-ops": "Financial Ops",
   };
   const dates = releaseDates(path);

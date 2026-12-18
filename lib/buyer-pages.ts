@@ -1,8 +1,8 @@
 // Lightweight inventory shared by metadata, sitemap generation and referral validation.
 export const buyerPages = {
   "/workflows": {
-    title: "Freight Brokerage Workflows and Demos | Endurance AI Labs",
-    description: "Try five freight workflows with sample records. Review carrier invoices, calculate detention, collect proof of delivery, check rates and reconcile commissions.",
+    title: "AI Workflows by Industry | Endurance AI Labs",
+    description: "Try sample workflows across eight industries. Audit a freight invoice, trace a production shortage, review a change order or check an inspection record.",
   },
   "/workflows/carrier-invoice-audit": {
     title: "AI Carrier Invoice Audit for Freight Brokers | brainOS",

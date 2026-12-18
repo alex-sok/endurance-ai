@@ -264,6 +264,7 @@ practical_checks = {
 # Require contextual links in the rendered article, even if a footer links to the same URL.
 next_steps = {
     "/integrations": {"/compatibility"},
+    "/workflows": {"/pilots", "/integrations", "/compare"},
     "/demos": set(walkthroughs),
     "/": {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/trust", agent_roi},
     "/brain-os": {"/compatibility", agent_roi},
@@ -536,6 +537,25 @@ def check_evidence(pages):
         assert fact in copy["/products"], fact
     directory = pages["/use-cases"]
     hubs = ["/use-cases/" + slug for slug in featured]
+    workflows = pages["/workflows"]
+    workflow_hubs = [hub + "#workflows" for hub in hubs]
+    assert workflows.main_sections == [*featured, "scope"], "Workflow industry order"
+    assert [link for link in workflows.industry_links if link not in industry_articles] == workflow_hubs
+    assert all("workflows" in pages[hub].ids for hub in hubs), "Industry workflow targets"
+    collection, = (item for item in workflows.schema if item["@type"] == "CollectionPage")
+    groups = collection["mainEntity"]["itemListElement"]
+    assert [(g["position"], g["url"]) for g in groups] == [
+        (i, origin + href) for i, href in enumerate(workflow_hubs, 1)
+    ], "Workflow industry list"
+    workflow_paths = set()
+    for hub, group in zip(hubs, groups):
+        prefix = "/workflows/" if hub == hubs[0] else hub + "/workflows/"
+        tasks = {p for p in pages if p.startswith(prefix)}
+        workflow_paths.update(tasks)
+        entries = group["item"]["itemListElement"]
+        assert len(tasks) == len(entries) == 5 and tasks <= main["/workflows"], (hub, "Workflow links")
+        assert {row["url"] for row in entries} == {origin + p for p in tasks}, (hub, "Workflow collection")
+    assert main["/workflows"] & industry_articles == workflow_paths & industry_articles, "Unexpected industry workflow"
     connections = pages["/integrations"]
     assert connections.industry_links == [hub + "#integrations" for hub in hubs], "Integration industry order"
     assert all("integrations" in pages[hub].ids for hub in hubs), "Industry integration targets"
@@ -848,9 +868,7 @@ assert not unreached, ("Priority URLs beyond expected link depth", unreached)
 for path in industry_pages | additions:
     assert within_reach(path), (path, "industry discovery")
 for hub in sector_paths:
-    # Integrations uses the featured hubs in Use cases order, checked above.
-    for section in ("workflows", "compare"):
-        assert hub + "#" + section in pages["/" + section].section_links["main"], (hub, section)
+    assert hub + "#compare" in pages["/compare"].section_links["main"], (hub, "compare")
 
 directories = {"/workflows", "/integrations", "/compare"}
 resources = set()
@@ -859,7 +877,10 @@ for directory in directories:
     assert len(children) >= 5 and directory in pages["/"].links
     assert children <= pages[directory].section_links["main"]
     collection, = (o for o in pages[directory].schema if o["@type"] == "CollectionPage")
-    assert {x["url"] for x in collection["mainEntity"]["itemListElement"]} == {origin + p for p in children}
+    entries = collection["mainEntity"]["itemListElement"]
+    if directory == "/workflows":
+        entries = entries[0]["item"]["itemListElement"]  # Freight routes belong to the first industry.
+    assert {x["url"] for x in entries} == {origin + p for p in children}
     for child in children:
         assert distance[child] <= 2 and directory in pages[child].section_links["main"]
         assert "/book" in pages[child].section_links["main"]

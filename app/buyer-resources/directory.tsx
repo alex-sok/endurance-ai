@@ -1,7 +1,7 @@
 import { GuideLink } from "@/app/guides/guide-link";
 import type { ReactNode } from "react";
 import { IndustryLinks } from "@/app/industry-resources/navigation";
-import { ArrowUpRight, ArrowRight, Truck, Plug, Scale } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Workflow, Plug, Scale } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { StructuredData } from "@/app/structured-data";
 import { publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -15,13 +15,7 @@ import styles from "./resources.module.css";
 
 export const resources: Record<Detail, Entry> = { ...workflows, ...integrations, ...comparisons };
 export const directories = {
-  "/workflows": {
-    label: "Freight workflows", icon: Truck,
-    title: "Freight brokerage workflows",
-    intro: "Change a receipt, a timestamp or a carrier bill and see what the team should review next. Each example runs here with fictional records.",
-    note: "Bring a case from your own desk",
-    action: "Choose one load with a disputed charge or a corrected payout. With identifying details removed, compare the decision your team made with the steps in the example.",
-  },
+  "/workflows": { label: "Workflows", icon: Workflow },
   "/integrations": {
     label: "Integrations", icon: Plug,
     title: "brainOS integrations",
@@ -42,7 +36,7 @@ export function pathsFor(group: Directory) {
   return (Object.keys(resources) as Detail[]).filter(path => path.startsWith(group + "/"));
 }
 
-export function ResourceDirectory({ group, children }: { group: Directory; children?: ReactNode }) {
+export function ResourceDirectory({ group, children }: { group: Exclude<Directory, "/workflows">; children?: ReactNode }) {
   const info = directories[group];
   const items = pathsFor(group);
   const isIntegrations = group === "/integrations";
@@ -58,7 +52,7 @@ export function ResourceDirectory({ group, children }: { group: Directory; child
   return <Frame current={group}>
     <StructuredData graph={[collection]}/>
     <main id="main" className={styles.resources}>
-      <div className={`directory-intro wrap${isIntegrations ? " " + styles.integrationIntro : ""}`}>
+      <div className={`directory-intro wrap${isIntegrations ? " " + styles.industryIntro : ""}`}>
         {!isIntegrations && <p className="eyebrow">Endurance AI Labs · Freight brokerage</p>}
         <h1>{info.title}</h1>
         <p className="lead">{info.intro}</p>

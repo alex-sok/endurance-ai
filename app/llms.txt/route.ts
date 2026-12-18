@@ -14,9 +14,9 @@ export const dynamic = "force-static";
 const readingList = {
   "Company and products": ["/", "/about", "/products", "/values", "/financial-ops", "/margins"],
   "Finance review guides": financeGuides.map(financePath),
-  "Use cases and integrations": ["/use-cases", "/use-cases/freight-brokerage", "/brain-os/technical"],
+  "Use cases and workflows": ["/use-cases", "/workflows", "/use-cases/freight-brokerage", "/brain-os/technical"],
   "Freight guides": ["/guides", "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"],
-  "Freight workflows": buyerPaths.filter(path => path.startsWith("/workflows")),
+  "Freight workflows": buyerPaths.filter(path => path.startsWith("/workflows/")),
   "Freight integrations": buyerPaths.filter(path => path.startsWith("/integrations")),
   "Buyer comparisons": buyerPaths.filter(path => path.startsWith("/compare")),
   ...Object.fromEntries(sectors.map(sector => [sector.name + " examples and evaluation guides", [
