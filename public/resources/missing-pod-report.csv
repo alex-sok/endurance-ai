@@ -1,0 +1,4 @@
+fictional_load_id,carrier,status,days_since_delivery_on_monday,pod_on_file
+812,Carrier A,Delivered,5,No
+813,Carrier B,Delivered,3,No
+814,Carrier C,Delivered,5,Signed

@@ -44,7 +44,7 @@ export const publicPages = {
   },
   "/use-cases/freight-brokerage": {
     title: "AI for Freight Brokers | Dispatch and Billing with brainOS",
-    description: "Use brainOS with your TMS to draft orders, find unbilled loads and match delivery paperwork. Try a freight billing example and see one brokerage’s results.",
+    description: "Explore open-deck load planning and missing POD reports with brainOS. See how Margins checks weekly broker commissions for duplicates and legitimate splits.",
   },
   "/compatibility": {
     title: "AI Agent Integrations and Software Compatibility | brainOS",
@@ -68,8 +68,8 @@ export const publicPages = {
     description: "Compare a truckload plan with a planner’s count, trace 94 dispatch orders and see how one brokerage caught duplicate commissions across 20 weekly pay runs.",
   },
   "/case-studies/freight-load-planning": {
-    title: "AI Truckload Planning from a Packing List | brainOS Case Study",
-    description: "A freight planner counted 14 trucks. The first AI plan proposed 16. A repeat test matched the planner’s 14. See the counts, review process and limits.",
+    title: "Open-Deck Load Planning from a Packing List | brainOS",
+    description: "See how a freight brokerage uses brainOS to draft a trailer plan from a packing list. Compare 16 trucks with a planner’s 14 and check a sample load by piece.",
     type: "article",
   },
   "/guides": {
@@ -93,7 +93,7 @@ export const publicPages = {
   },
   "/brain-os/use-cases": {
     title: "Freight Dispatch Automation Case Study | brainOS",
-    description: "Follow one brokerage through a week of load planning, order entry and billing. See what dispatchers approved and estimate time savings for your team.",
+    description: "See how one freight brokerage uses brainOS to plan open-deck loads, prepare orders in McLeod and find missing proof of delivery before invoicing.",
     type: "article",
   },
   "/pricing": {
@@ -132,7 +132,7 @@ export const publicPages = {
   },
   "/margins": {
     title: "Freight Broker Commission Software | Margins by Endurance",
-    description: "Calculate broker splits from your TMS, flag duplicate loads before payday and trace each commission statement back to the loads behind it.",
+    description: "Calculate freight broker commissions from TMS data. Margins checks for duplicates across weekly pay runs, handles shared loads and flags rebills for review.",
     image: margins,
   },
   "/margins/pricing": {

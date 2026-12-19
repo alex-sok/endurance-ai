@@ -1,4 +1,6 @@
 import { DeliveryOptions, deliverySources } from "./delivery-options";
+import { MorningReport } from "./morning-report";
+import { CommissionCases } from "./commission-cases";
 import { GuideIndex } from "@/app/experience/guide-index";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft, ArrowRight, Download } from "lucide-react";
@@ -87,12 +89,16 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   const compare = entry.kind === "comparison";
   const sources = [...entry.sources];
   if (technical) sources.unshift(["Check documented systems and permissions", "/brain-os/technical#tools"]);
-  const destination = compare ? "#comparison" : "#example";
+  const delivery = path === "/workflows/proof-of-delivery";
+  const commissions = path === "/workflows/commission-reconciliation";
+  const destination = delivery ? "#morning-report" : commissions ? "#pay-run-test" : compare ? "#comparison" : "#example";
+  const action = delivery ? "Try the morning report" : commissions ? "Test three pay decisions"
+    : compare ? "Compare side by side" : technical ? "See an example" : "See the steps";
   const label = directories[group].label;
   return <Frame current={path}>
     <ArticleData path={path} product={margins ? "/margins" : "/"} headline={entry.headline}
       sources={[...new Set([reference.url, ...sources.map(([, href]) => href),
-        ...(path === "/workflows/proof-of-delivery" ? deliverySources : [])])]}/>
+        ...(delivery ? deliverySources : [])])]}/>
     <main id="main">
       <article className={styles.resources}>
         <header className={`wrap guide-intro ${styles.hero}`}>
@@ -104,7 +110,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             <p className="lead">{entry.answer}</p>
             <ArticleByline path={path} />
             <div className="actions">
-              <a className="btn" href={destination}>{compare ? "Compare side by side" : technical ? "See an example" : "See the steps"}</a>
+              <a className="btn" href={destination}>{action}</a>
               <a className="inline" href={margins ? "/margins/pricing" : "/pricing"}>{product} pricing</a>
             </div>
           </div>
@@ -114,12 +120,15 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
         </header>
         <GuideIndex>
           {compare && <a href="#comparison">Comparison</a>}
+          {delivery && <a href="#morning-report">Morning report</a>}
+          {commissions && <a href="#pay-run-test">Pay run test</a>}
           <a href="#example">{compare ? "Test both options" : technical ? "Example" : "Steps"}</a>
-          {path === "/workflows/proof-of-delivery" && <><a href="#pod-software">Compare tools</a><a href="#pilot-check">Pilot check</a></>}
+          {delivery && <><a href="#pod-software">Compare tools</a><a href="#pilot-check">Pilot check</a></>}
           <a href="#evidence">Evidence</a>
           <a href="#related">Related guides</a>
         </GuideIndex>
-        {path === "/workflows/commission-reconciliation" && <PracticalCheck subject="commission-reconciliation"/>}
+        {commissions && <><CommissionCases/><PracticalCheck subject="commission-reconciliation"/></>}
+        {delivery && <MorningReport/>}
         {compare && <ComparisonTable entry={entry} product={product}/>}
         <section className="wrap chapter ledger" id="example">
           <div>
@@ -136,7 +145,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             </ol>}
           </div>
         </section>
-        {path === "/workflows/proof-of-delivery" && <><DeliveryOptions/><DeliveryCheck/></>}
+        {delivery && <><DeliveryOptions/><DeliveryCheck/></>}
         <section className="wrap chapter ledger" id="evidence">
           <div><h2>{entry.decision[0]}</h2></div>
           <div className="ledger-text">
