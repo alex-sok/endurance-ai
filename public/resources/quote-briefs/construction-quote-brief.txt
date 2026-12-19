@@ -1,0 +1,26 @@
+Construction WIP pilot kit | Request for a comparable quote
+
+Compare WIP software quotes across job sites by pricing one job at one month-end cutoff. In a construction demo, a change approved after close should stay in the next period unless an authorized reviewer chooses to reopen the schedule.
+
+How should a contractor compare construction WIP software quotes?
+Compare the cost of one job reconciled at one month-end cutoff.
+Use one closed month and the same active jobs. Ask whether the price includes mapping job codes, importing signed changes and rebuilding the schedule after a late posting.
+
+Review owner — Project controller
+Source records — Revised contract, signed progress report and cumulative billing register
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+What happens to a change signed after month-end close?
+A late signed change must leave the closed WIP schedule intact. Only someone with permission to reopen the period should be able to replace it. Show the signature date and the next open period.
+Pause the pilot if the following occurs
+The software lets a user reopen a closed WIP schedule without permission.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/construction#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

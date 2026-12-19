@@ -1,0 +1,26 @@
+Legal fee realization pilot kit | Request for a comparable quote
+
+A law practice can compare pricing for a billing audit by reviewing one matter through invoicing. To test legal billing software, send an unpaid bill to collections and verify that an approved write-down stays out of the queue.
+
+How should a law practice compare prices for a matter billing audit?
+Compare the cost of one matter reviewed against issued invoice lines.
+Use one closed billing cycle with approved hours, adjustments and restricted matters. Include permission mapping and the time a partner needs to confirm each exception.
+
+Review owner — Firm billing manager
+Source records — Approved entries, reference rates, internal target and issued invoice detail
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+How should law firms treat unpaid invoices and approved write-downs?
+In this law firm exercise, invoices issued but never paid go to collections for review. Verify the client balance first. An approved write-down reduces the amount billed against recorded work. Have the reviewer show the two effects separately.
+Pause the pilot if the following occurs
+The tool treats an unpaid fee as a discount or exposes a restricted matter.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/legal-services#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

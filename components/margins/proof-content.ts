@@ -158,7 +158,7 @@ export const LEDGER = {
       qualifier: "about $5,491 that would have paid twice",
       figure: "20",
     },
-    { label: "Configuration changes filed", qualifier: "311 approved and 29 rejected. The published breakdown does not specify outcomes for the other three.", figure: "343" },
+    { label: "Configuration changes filed", qualifier: "In the commission study, the approved and rejected counts were 311 and 29 respectively. The report leaves three outcomes unspecified.", figure: "343" },
     {
       label: "Finance hours returned each week",
       qualifier: "the team's estimate rather than a queried figure",

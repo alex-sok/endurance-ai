@@ -14,6 +14,8 @@ const drawings = {
   "/tools": Plot,
   "/guides": Drawer,
   "/trust": Vault,
+  "/enterprise": Layers,
+  "/research/workflow-costs": Plot,
   "/research/freight-operations": Loupe,
 };
 

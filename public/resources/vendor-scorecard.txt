@@ -1,0 +1,42 @@
+AI workflow evaluation matrix  |  Endurance AI Labs
+https://endurancelabs.ai/enterprise#rfp
+
+Task ____   Site ____   Cutoff ____   Reviewers ____   Evidence folder ____
+A  Current process ____     B  Internal build ____     C  Vendor ____
+Copy a column for each additional vendor. Use a common term and the same records.
+
+Required controls                             A       B       C      Evidence ID
+Restricted records stay private               ____    ____    ____   ____________
+Rejected writes leave source unchanged        ____    ____    ____   ____________
+Replayed records create no extra payment      ____    ____    ____   ____________
+Stop, recovery and audit replay demonstrated  ____    ____    ____   ____________
+Retention, export and deletion terms agreed   ____    ____    ____   ____________
+
+Mark pass, fail or unknown. Hold any option with a failure or missing proof.
+Do not allow a high score to offset a failed control.
+
+Compare eligible options                      A       B       C      Evidence ID
+Unique tasks tested / verified                ____    ____    ____   ____________
+Incorrect actions / unresolved items          ____    ____    ____   ____________
+Annual volume and peak daily volume           ____    ____    ____   ____________
+First-year cost per verified completion       ____    ____    ____   ____________
+Three-year cost including transition          ____    ____    ____   ____________
+Owner and response time for a broken feed     ____    ____    ____   ____________
+
+Agree on targets before testing. Score 0 for no evidence, 1 for missing the
+target, 3 for meeting it and 5 for exceeding it in a repeat test. Use 2 and 4
+for intermediate results and record why. Higher scores always mean better fit.
+
+Criterion                     Weight          A       B       C      Evidence ID
+Verified accuracy               40            ____    ____    ____   ____________
+Operating cost                  25            ____    ____    ____   ____________
+Integration effort              20            ____    ____    ____   ____________
+Support and exit                15            ____    ____    ____   ____________
+Total points out of 100                       ____    ____    ____
+
+Multiply each score by its weight and divide by 5. Sum the four results.
+Example for a passing option with scores 4, 3, 4, 2 gives 32 + 15 + 16 + 6 = 69.
+If a different volume changes the ranking, document both outcomes.
+
+Selected option or hold ____     Why ____     Required changes ____
+Approver ____     Approval date ____     Next review ____

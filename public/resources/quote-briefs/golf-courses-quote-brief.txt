@@ -1,0 +1,26 @@
+Golf outing payments pilot kit | Request for a comparable quote
+
+For a golf outing vendor bid, count one event account reconciled from deposit to final receipt. Test a duplicate sponsor deposit by loading the same receipt in two exports. The club should credit it once.
+
+What should a golf club include in an outing billing quote?
+Compare the cost of one event account reconciled through the final receipt.
+Ask vendors to quote an event with a sponsor deposit, guest charges and a revised headcount. Include the cost of matching deposits from the event system and the register.
+
+Review owner — Club events manager
+Source records — Final event bill, deposit register and payment receipts
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+How do we check for a duplicate sponsor deposit?
+To simulate double entry at a golf course, import the same outing deposit in two exports. Verify that the receipt ID appears in both and the deposit reduces the event balance only once.
+Pause the pilot if the following occurs
+The deposit reduces the balance twice or the system guesses the event terms.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/golf-courses#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

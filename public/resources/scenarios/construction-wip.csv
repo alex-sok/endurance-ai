@@ -1,0 +1,4 @@
+Record type,Approved contract value (USD),Approved completion (%),Billed through cutoff (USD),Underbilling at cutoff (USD),Method URL
+Fictional,150000,60,90000,0,https://endurancelabs.ai/research/workflow-costs#construction-wip
+Fictional,150000,64,90000,6000,https://endurancelabs.ai/research/workflow-costs#construction-wip
+Fictional,150000,68,90000,12000,https://endurancelabs.ai/research/workflow-costs#construction-wip

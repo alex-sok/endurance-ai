@@ -7,6 +7,7 @@ import { financeIndex, financePath } from "@/lib/finance-guides";
 import { pilotPath, pilotTitle } from "@/lib/pilots";
 import { featuredTools, industryFor, reading } from "@/lib/industry-reading";
 import { walkthroughPath, walkthroughs } from "@/lib/walkthroughs";
+import { studies } from "@/app/research/workflow-costs/experiments";
 import { Context } from "@/app/evidence/context";
 import { references } from "@/app/evidence/references";
 import { toolNames, toolIndex, toolPath } from "@/lib/operations-tools";
@@ -69,6 +70,7 @@ export default async function ToolPage(props: Props) {
               <GuideLink className="inline" href="/use-cases/architecture-firms/workflows/design-scope-fees#scenario">scope change and revised hours</GuideLink> with the client.</p>}
             <Context source={ref}/>
             <nav className={ui.links} aria-label="Related guidance">
+              {studies.some(s => s.tool === tool) && <a href={"/research/workflow-costs#" + tool}>See three fictional cases and download the data</a>}
               <GuideLink href={meta.guide}>{meta.label}</GuideLink>
               <GuideLink href={pilotPath(industryFor(tool))}>{pilotTitle(industryFor(tool))}</GuideLink>
               <a href={pilotPath(industryFor(tool)) + "#quote"}>Compare vendor quotes for {title.toLowerCase()}</a>

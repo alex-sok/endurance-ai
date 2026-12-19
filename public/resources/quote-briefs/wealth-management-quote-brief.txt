@@ -1,0 +1,26 @@
+Capital call coverage pilot kit | Request for a comparable quote
+
+A complete capital call check matches one current call notice to dated cash for the correct investment entity. Keep payment tools disabled when testing a replacement notice.
+
+How should investment teams compare capital call tracking quotes?
+Compare the cost of one current call notice checked against dated cash for the same entity.
+Quote the same entities, notice volume and reporting dates. Include the cost of handling amended notices, currency checks and a second reviewer.
+
+Review owner — Investment operations lead
+Source records — Current call notices, approved review multiple and dated cash balance
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+What stays disabled during a replacement notice test?
+The fund manager should switch off payment tools for an amended capital call trial. Keep both versions on file and verify that the reviewer sees the current notice and the correct entity’s cash date.
+Pause the pilot if the following occurs
+The report combines balances from different entities or starts a transfer.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/wealth-management#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

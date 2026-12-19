@@ -1,0 +1,36 @@
+Executive decision memo  |  Endurance AI Labs
+https://endurancelabs.ai/enterprise#adoption
+
+Decision requested ____   Sponsor ____   Finance reviewer ____   Date ____
+Workflow and locations ____   Budget ceiling ____   Term ____   Exit cost ____
+Alternative if declined ____   Evidence IDs ____   Decision due ____
+
+Annual economics in one currency
+Eligible unique tasks (N) ____   Verified pilot completions (P) ____
+Adoption = P / N ____   Remaining manual tasks = N - P ____
+Current variable cost per task (C) ____   Pilot variable cost per task (V) ____
+Include review, exceptions and retries. Separate recurring fixed charges.
+Current fixed spend (A) ____   Retained fixed spend (B) ____
+Setup and training (S) ____   New annual fixed fees (F) ____
+
+Baseline = A + N × C ____
+Mixed year-one cost = B + S + F + P × V + (N - P) × C ____
+Net difference = baseline less mixed cost ____
+If C exceeds V, break-even tasks = (B + S + F - A) / (C - V), rounded up.
+Check capacity and contract minimums. If the result exceeds N, volume alone
+cannot close the gap. Model nonlinear charges separately.
+
+Scenario                 Eligible   Adoption    Verified   Cost     Net change
+Conservative             ________   ________    ________   ______   __________
+Expected                 ________   ________    ________   ______   __________
+More rework              ________   ________    ________   ______   __________
+
+Fictional check in USD with no retained or prior fixed spend
+N 24,000   C 4.00   V 1.50   S 18,000   F 24,000   Break-even 16,800
+Full adoption costs 78,000 against 96,000. At 60% the cost is 102,000.
+
+Cash expense removed ____   Capacity released ____   Evidence for each ____
+Keep recovery estimates separate from payments received. Avoid counting time
+both as freed capacity and as cash saved.
+Material risk ____   Contingency ____   Stop owner ____   Recovery test ____
+Decision and conditions ____   Next review ____   Executive sign-off ____

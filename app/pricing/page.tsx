@@ -114,6 +114,7 @@ return <Frame current="/pricing">
   <h3>Can brainOS update orders in my TMS?</h3>
   <p>brainOS answers questions with sources. To update an order, you also need a workflow and a connection to your transportation management system (TMS). We quote these separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
   <p><GuideLink href="/products">Compare products and implementation steps</GuideLink></p>
+  <p><GuideLink href="/enterprise">Estimate rollout costs and build an executive business case</GuideLink></p>
   <p><GuideLink href="/compare">Compare brainOS and Margins with your current process</GuideLink></p>
   <p><GuideLink href="/trust">Check permissions, rollout steps and pilot terms</GuideLink></p>
 </section>

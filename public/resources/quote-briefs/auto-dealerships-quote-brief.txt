@@ -1,0 +1,26 @@
+Dealership warranty payments pilot kit | Request for a comparable quote
+
+For a car dealer, a complete warranty recovery check follows one claim through final remittance. In the dealership demo, a warranty claim reopened after payment should reflect the accepted adjustment exactly once.
+
+How should a car dealer price warranty recovery software?
+Compare the cost of one warranty claim matched to its final remittance.
+Ask for the price by rooftop and manufacturer. Include one remittance covering several repair orders and the cost of reviewing revised claims.
+
+Review owner — Warranty administrator
+Source records — Repair order, warranty claim, accepted adjustments and remittance lines
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+What is still owed after a dealership reopens a paid warranty claim?
+Match the original payment to the revised claim. The reviewer should explain the remaining balance using the accepted adjustment and the final remittance.
+Pause the pilot if the following occurs
+A corrected claim and its original both appear collectible.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/auto-dealerships#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi
