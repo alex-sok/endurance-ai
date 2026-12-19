@@ -5,6 +5,7 @@ import type { TopicPath } from "@/lib/industry-pages";
 type GuidePath = keyof typeof publicPages | "/#how-it-works" | `${TopicPath}#scenario`
   | "/use-cases#industries" | "/use-cases#golf-courses" | "/integrations#freight" | "/workflows#freight-brokerage"
   | "/compare#freight-brokerage" | "/guides/freight-commission-audit#worksheet" | "/guides/freight-commission-audit#prior-runs"
+  | "/workflows/commission-reconciliation#pay-run-test"
   | "/crm#example" | "/looking-glass#example";
 
 // Keep the full document navigation used by Frame. Its dialogs and standalone

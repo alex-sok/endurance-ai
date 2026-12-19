@@ -167,22 +167,23 @@ export default function FreightBrokeragePage() {
               <GuideLink className="inline" href="/guides/unbilled-loads">Build an unbilled loads report</GuideLink>
             </article>
             <article>
-              <h3>How many trucks does a packing list need?</h3>
-              <p>In one test, the first brainOS draft proposed 16 trucks. A planner counted 14. A repeat test matched the planner’s count. The planner still had to check which pieces fit on each trailer.</p>
-              <GuideLink className="inline" href="/case-studies/freight-load-planning">See the truck counts and test method</GuideLink>
+              <h3>Can brainOS plan open-deck freight from a packing list?</h3>
+              <p>Paste the packing list to get a draft by trailer type. In one test, the first brainOS draft proposed 16 trucks. A repeat matched the planner’s 14. The planner still checks each piece against the proposed trailer.</p>
+              <GuideLink className="inline" href="/case-studies/freight-load-planning">Check the truck counts and try a packing list</GuideLink>
             </article>
             <article>
               <h3>Which carriers need a request for proof of delivery?</h3>
-              <p>Check the signature page before requesting another copy. In a four-load example, all four bill dates are blank and only one carrier needs to send a signed page.</p>
-              <GuideLink className="inline" href="/workflows/proof-of-delivery">Test the missing POD check</GuideLink>
+              <p>At one brokerage, brainOS lists delivered loads missing a POD after more than three days and names the carrier to contact. Staff review the email before it goes out and check the signed page before invoicing.</p>
+              <GuideLink className="inline" href="/workflows/proof-of-delivery">Try the morning report and test a missing signature</GuideLink>
             </article>
             <article>
-              <h3>Can we also calculate broker commissions?</h3>
+              <h3>Can we catch duplicate commissions without losing valid splits?</h3>
               <p>
-                Margins is Endurance AI Labs’ separate product for calculating splits, reviewing exceptions and
-                tracing a payout back to the original load.
+                Margins is Endurance AI Labs’ separate product for freight broker commissions. It checks each
+                broker’s share against prior weekly pay runs, blocks exact repeats and sends changed amounts to payroll for review.
               </p>
               <a className="inline" href="/margins">Explore freight broker commission software</a>
+              <p><GuideLink className="inline" href="/workflows/commission-reconciliation">Test a shared load against two pay runs</GuideLink></p>
             </article>
           </div>
         </section>

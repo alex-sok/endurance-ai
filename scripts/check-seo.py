@@ -283,17 +283,20 @@ next_steps = {
     "/guides/unbilled-loads": {"/workflows/proof-of-delivery", "/compare/brain-os-vs-workflow-automation", "/tools/accessorial-revenue"},
     "/guides/mcleod-order-entry": {"/integrations/mcleod"},
     "/guides/freight-commission-audit": {"/margins/proof#catches"},
-    "/margins": {"/compare/margins-vs-spreadsheets"},
+    "/margins": {"/compare/margins-vs-spreadsheets", "/workflows/commission-reconciliation#pay-run-test"},
     "/margins/pricing": {"/compare/margins-vs-tms"},
     "/margins/proof": {"/workflows/commission-reconciliation", research + "#payroll"},
     "/brain-os/technical": {"/compare/brain-os-vs-in-house"},
     "/brain-os/use-cases": {research + "#dispatch", planning},
     "/case-studies": {research, planning},
     research: {planning, "#dispatch", "#payroll", "#observations"},
-    planning: {planning_data, "/case-studies", "/tools/ai-agent-roi", "/use-cases/freight-brokerage",
+    planning: {planning_data, "/resources/open-deck-packing-list.csv", "/case-studies", "/tools/ai-agent-roi", "/use-cases/freight-brokerage",
                "/brain-os/use-cases#before-after", research + "#dispatch"},
-    "/use-cases/freight-brokerage": {"/compare/brain-os-vs-ai-assistants", "/workflows/proof-of-delivery", planning},
+    "/use-cases/freight-brokerage": {"/compare/brain-os-vs-ai-assistants", "/workflows/proof-of-delivery", planning,
+                                     "/workflows/commission-reconciliation"},
+    "/workflows/commission-reconciliation": {"/guides/freight-commission-audit#prior-runs", "/margins/proof#counting"},
     "/workflows/proof-of-delivery": {"/brain-os/use-cases#roles", "/brain-os/use-cases#before-after",
+                                    "/resources/missing-pod-report.csv", "/brain-os/use-cases#missing-pod",
                                     "/guides/unbilled-loads", "/resources/unbilled-loads-practice.csv", agent_roi},
     "/financial-ops": {"/tools/supplier-invoice"},
 }
@@ -323,12 +326,17 @@ companion_answers = {
     "/workflows/rate-confirmation": ("unsigned revision", "keep the current rate", "signed copy for that load"),
     "/margins/pricing": ("20 duplicate loads", "about $5,491", "20 weekly runs"),
     "/use-cases/freight-brokerage": ("brainOS by Endurance AI Labs", "Margins is Endurance AI Labs’ separate product"),
+    "/brain-os/use-cases": ("open-deck truckload plan", "more than three days ago", "waits for approval"),
+    "/workflows/commission-reconciliation": ("Margins by Endurance AI Labs", "blocks exact duplicates", "legitimate split",
+                                           "20 duplicate loads", "difference is $0", "Review the $50 difference", "Keep both brokers"),
     "/workflows/proof-of-delivery": ("At one freight brokerage", "more than three days ago", "sends it after approval",
+                                     "1 overdue POD", "Load 813", "does not establish automatic signature checks",
                                      "files the reply against the load", "Four fictional loads",
                                      "Only load 611 needs a POD request", "first nine columns"),
     "/compare": ("brainOS answers questions with sources", "TMS writes require a separately scoped workflow"),
     research: ("94 new orders", "nine later voids", "13 void actions"),
     planning: ("one shipment", "planner counted 14 trucks", "first brainOS draft proposed 16",
+               "Open-deck load planning", "step decks", "7,000 lb", "assigns B twice", "fictional exercise",
                "repeat test, brainOS proposed 14", "gap fell from 2 trucks to 0",
                "answered 32 of 32 messages", "December 8 and 9, 2026", "first-party case study",
                "We did not verify what the carrier dispatched or charged", "Messages can include retries"),
@@ -929,6 +937,27 @@ resources.update(finance_examples)
 planning_dataset, = (obj for obj in pages[planning].schema if obj["@type"] == "Dataset")
 assert planning_dataset["distribution"][0]["contentUrl"] == origin + planning_data
 assert planning_dataset["name"] == pages[planning].h1[0]
+
+# The fictional exercises must reproduce the visible decisions independently
+# of the customer observations. Reject HTML fallback pages at download URLs.
+def practice_rows(name):
+    headers, content = fetch("/resources/" + name + ".csv")
+    assert headers.get_content_type() == "text/csv", name
+    return list(csv.DictReader(StringIO(content.decode("utf-8-sig"))))
+
+
+crates = practice_rows("open-deck-packing-list")
+pieces = {r["fictional_piece_id"]: r for r in crates}
+assert len(crates) == 4 and set(pieces) == set("ABCD")
+assert int(pieces["D"]["height_in"]) > int(pieces["B"]["height_in"])
+for draft in ("ABCB", "ABCD"):
+    assert [sum(int(pieces[k]["weight_lb"]) for k in truck) for truck in (draft[:2], draft[2:])] == [3000, 4000]
+loads = practice_rows("missing-pod-report")
+assert len(loads) == 3 and all(load["status"] == "Delivered" for load in loads)
+for day, expected in enumerate([["812"], ["812", "813"]]):
+    assert [load["fictional_load_id"] for load in loads
+            if load["pod_on_file"] == "No" and int(load["days_since_delivery_on_monday"]) + day > 3] == expected
+
 headers, data = fetch(planning_data)
 assert headers.get_content_type() == "text/csv" and "attachment" in headers.get("Content-Disposition", "")
 records = list(csv.reader(StringIO(data.decode("utf-8-sig"))))
@@ -1082,6 +1111,6 @@ if options.review:
     data = json.dumps({"date": date.today().isoformat(), "questions": questions[:len(prompts)]}).replace("<", "\\u003c")
     options.review.write_text(template.replace("__QUESTIONS__", data), encoding="utf-8")
 print(f"Passed source checks for {len(questions)} buyer questions. AI citations require independent observation.")
-print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, seven downloads, 12 pilot kits, {len(references)} references, "
+print(f"Passed for {len(pages)} sitemap URLs, {len(priorities)} priority URLs, nine downloads, 12 pilot kits, {len(references)} references, "
       f"{len(images)} share images, {len(agents)} crawler policies, "
       f"{len(reading_list)} reading list URLs, booking paths, internal fragments, schema, guide sources, exclusions and redirects.")

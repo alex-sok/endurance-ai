@@ -6,7 +6,7 @@ type Subject = Topic["slug"] | "commission-reconciliation";
 const checks: Partial<Record<Subject, Check>> = {
   "commission-reconciliation": {
     question: "How can a freight broker avoid paying a sales rep twice for the same shipment?",
-    method: "Before payroll, match each shipment and rep to the last paid statement. Use the load ID and the rep’s ID together. Two brokers can share a load, so the shipment number alone can flag a legitimate split.",
+    method: "Before payroll, match each shipment and rep to the deal in effect at the time. Add up payments and adjustments across all closed weeks. Two brokers can share a load, so the shipment number alone can flag a legitimate split.",
     decision: "If the same rep appears twice with identical amounts, Margins blocks the repeat. If a carrier bill changed, review the difference against what the rep already earned before paying an adjustment.",
   },
   "supplier-invoice-matching": {
