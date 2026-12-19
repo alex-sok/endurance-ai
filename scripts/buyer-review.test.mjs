@@ -46,12 +46,12 @@ test("the break-even rate includes rework on reviewed tasks and respects the bud
 
 test("every pilot has a distinct buying decision and a brief tied to its own records", () => {
   const plans = allPlans();
-  for (const key of ["question", "test", "unit", "stop"]) {
+  for (const key of ["question", "test", "unit", "scenario", "stop"]) {
     assert.equal(new Set(plans.map(p => buying[p.slug][key])).size, plans.length);
   }
   for (const p of plans) {
     const text = scopeText(p.slug, p.title, p.owner, p.inputs);
-    for (const term of [p.owner, p.inputs, buying[p.slug].stop, "/pilots/" + p.slug + "#quote"]) {
+    for (const term of [p.owner, p.inputs, ...Object.values(buying[p.slug]), "/pilots/" + p.slug + "#quote"]) {
       assert.ok(text.includes(term));
     }
   }

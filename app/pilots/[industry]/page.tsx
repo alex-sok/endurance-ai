@@ -98,13 +98,13 @@ export default async function Pilot(props: Props) {
       <section id="quote" className="wrap chapter ledger">
         <Stack gap={3} hAlign="start">
           <Heading level={2}>{brief.question}</Heading>
-          <Text as="p" size="lg">{brief.compare}</Text>
+          <Text as="p" size="lg">Compare the cost of {brief.unit}. {brief.compare}</Text>
           <ScopeDownload name={slug} content={scopeText(slug, plan.title, plan.owner, plan.inputs)}/>
         </Stack>
         <Stack gap={3} className="ledger-text">
-          <Heading level={3}>What counts as one completed check?</Heading>
-          <Text as="p">Use {brief.unit}. Count corrections in the cost and count each completed check once. Compare setup, twelve months of fees, usage and staff time at the same volume.</Text>
-          <Heading level={3}>What should the vendor demonstrate?</Heading>
+          <Heading level={3}>How do we calculate cost per check?</Heading>
+          <Text as="p">Add setup, twelve months of fees, usage and staff time, including corrections. Divide by the number of completed checks in that year. Count each result once, even if it took two attempts.</Text>
+          <Heading level={3}>{brief.scenario}</Heading>
           <Text as="p">{brief.test}</Text>
           <Text as="p"><strong>Pause the test if this happens.</strong> {brief.stop}</Text>
           <Link hasUnderline href="/tools/ai-agent-roi#review-rate">Calculate the cost of review and corrections</Link>
