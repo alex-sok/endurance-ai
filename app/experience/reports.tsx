@@ -27,6 +27,7 @@ export function MarginsReport({ headline }: { headline: string }){
         <div className="ledger-text">
           <p>At this brokerage, the rate was 8.23 duplicate loads per 10,000 priced loads (20 ÷ 24,299 × 10,000). This measures repeated broker commissions. Carrier invoices fall outside the count. Other brokerages may see different rates.</p>
           <p>We reviewed one brokerage’s closed pay runs on August 24, 2026. A load can pay more than one broker. Counting each load once per earner produced 38,015 audit lines for 24,299 loads.</p>
+          <p>Reviewers approved 311 configuration requests in the freight commission audit. They rejected 29. Of 343 filed changes, that leaves three without a reported outcome. Count those separately when checking the approval rate.</p>
           <p>Margins checked each load against earlier files. The $5,491 covers only amounts that would have gone out twice. A revised bill with a different amount goes to a person for review. The 605 exceptions include other issues, such as an agent code with no matching broker.</p>
           <h3>How does Margins handle legitimate splits across weekly pay runs?</h3>
           <p>Margins calculates each broker’s share under the deal that applied to the load. It blocks an exact repeat from an earlier pay run. Two brokers with separate agreements can both earn a commission on the same load. Payroll approves the final payment.</p>

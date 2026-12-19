@@ -1,0 +1,26 @@
+Restaurant delivery payouts pilot kit | Request for a comparable quote
+
+Restaurant operators can compare delivery reconciliation quotes per platform payout matched to a bank credit. Handle refunds already in a delivery app’s net payout by confirming each refund without deducting it again.
+
+How should restaurant operators compare delivery payout reconciliation quotes?
+Compare the cost of one platform payout traced to the bank credit.
+Follow a restaurant delivery settlement through to the bank credit before costing reconciliation. Separate the per-location cost from platform fees and exception review. Include payouts that combine orders, refunds and deposits from different days.
+
+Review owner — Restaurant controller
+Source records — Order ledger, net settlement, refund references and bank credit
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+What happens when the platform already deducted a refund?
+Use the net payout without deducting it again. Have the reviewer trace the refund to the original order, the settlement and the store’s bank deposit.
+Pause the pilot if the following occurs
+A refund appears twice or a deposit from another store masks the gap.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/hospitality#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

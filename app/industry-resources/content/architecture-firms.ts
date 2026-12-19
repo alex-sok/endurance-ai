@@ -17,7 +17,7 @@ export const guides = {
     workload: [6, "proposal responses", 90, 70],
     app: "rfp",
     finding: "The civic library bid requires two staff profiles and three civic project examples. A shorter page limit changes the layout without reducing those requirements.",
-    answer: "Extract the required project types, staff credentials and page limit from the solicitation. Pair each requirement with approved material and reserve space for mandatory forms.",
+    answer: "For a public RFQ with a page limit, an architecture firm should pick relevant jobs by matching past work to the requested project types. Extract the required project types, staff credentials and page limit from the solicitation. Pair each requirement with approved material and reserve space for mandatory forms.",
     change: "The client cuts the limit to ten pages",
     revised: "Keep the three civic examples and two résumés. Rework the layout to ten pages and flag any required material that no longer fits.",
     matchRule: "Apply the latest amendment for that solicitation, then verify that each résumé version reflects the proposed team.",

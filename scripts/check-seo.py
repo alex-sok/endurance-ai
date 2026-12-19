@@ -249,7 +249,7 @@ walkthroughs = {
     "/walkthroughs/property-screening": "D-241",
     "/walkthroughs/deal-funding": "CIT-42200",
 }
-additions.update({"/compatibility", "/demos", *walkthroughs})
+additions.update({"/enterprise", "/research/workflow-costs", "/compatibility", "/demos", *walkthroughs})
 practical_checks = {
     "commission-reconciliation": "shipment and rep",
     "supplier-invoice-matching": "only 70 arrived",
@@ -269,9 +269,12 @@ practical_checks = {
 next_steps = {
     "/integrations": {"/compatibility"},
     "/workflows": {"/pilots", "/integrations", "/compare"},
-    "/compare": {"/workflows", "/integrations", "/products", "/pricing#compare"},
+    "/compare": {"/enterprise", "/workflows", "/integrations", "/products", "/pricing#compare"},
     "/demos": set(walkthroughs),
-    "/": {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/trust", agent_roi},
+    "/enterprise": {"/research/workflow-costs", "/trust", "/pilots", agent_roi, "/book",
+                    "/resources/executive-business-case.txt", "/resources/vendor-scorecard.txt", "/resources/implementation-plan.txt"},
+    "/research/workflow-costs": {"/enterprise", "/book", research},
+    "/": {"/enterprise", "/research/workflow-costs", "/tools", "/guides/unbilled-loads", "/guides/mcleod-order-entry", "/trust", agent_roi},
     "/brain-os": {"/compatibility", agent_roi},
     "/trust": {agent_roi, "/pilots", "/guides/mcleod-order-entry"},
     "/pricing": {agent_roi},
@@ -436,7 +439,15 @@ def check_evidence(pages):
         assert {"checklist", "test-records", "quote"} <= pages[pilot].ids, pilot
         assert pilot + "#quote" in main[tool], (tool, "missing link to the industry quote brief")
         assert "Download quote brief (TXT)" in copy[pilot], pilot
+        assert f"/resources/quote-briefs/{slug}-quote-brief.txt" in main[pilot], pilot
         assert copy[pilot].count("Check answer") == 4 and "0 of 6 passed" in copy[pilot], pilot
+    cases = "/research/workflow-costs"
+    files = {d["distribution"][0]["contentUrl"] for d in pages[cases].schema if d["@type"] == "Dataset"}
+    assert len(files) == 4
+    for name in ("supplier-invoice", "construction-wip", "design-fee", "warranty-recovery"):
+        path = f"/resources/scenarios/{name}.csv"
+        assert path in main[cases] and origin + path in files and "/tools/" + name in main[cases]
+        assert cases + "#" + name in main["/tools/" + name] and name in pages[cases].ids
     for walk in walkthroughs:
         assert any(walk in main[tool] for tool in calculators), walk
         assert any(walk in main[hub] for hub in {*sector_paths, "/use-cases/freight-brokerage"}), walk

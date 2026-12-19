@@ -1,0 +1,26 @@
+Property draw review pilot kit | Request for a comparable quote
+
+The pricing unit for a property manager is one draw matched to certified work. Test draw software by giving two properties the same project number. A payment must change only the property that issued it.
+
+How should property managers price a construction draw review?
+Compare the cost of one draw reconciled to certified work and prior payments.
+Quote the same properties, budget versions and draw frequency. Include the cost of tracking retention, earlier payments and access across ownership entities.
+
+Review owner — Owner’s project accountant
+Source records — Approved budget, progress certificate, retention terms, payment history and draw
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+What if two properties share a project code?
+Test duplicate job codes in a draw audit by posting a fictional payment to one of two properties in the same portfolio. Trace it to the right owner and approval date. The other balance should stay the same.
+Pause the pilot if the following occurs
+A payment from the second property changes the first property’s balance.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/real-estate#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

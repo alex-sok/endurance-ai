@@ -1,0 +1,26 @@
+Supplier invoice matching pilot kit | Request for a comparable quote
+
+For a manufacturer, the work unit for three-way matching is one invoiced line matched to its purchase order and receipts. AP can test the purchase order by posting 80 pieces first, then replaying the second receipt for 20. The balance must stay open until all 100 arrive.
+
+How should manufacturers compare three-way matching software prices?
+Compare the cost of one invoiced line traced to an order and posted receipts.
+Count purchase order lines, partial deliveries and invoices that span multiple receipts. Ask how the vendor charges for repeat checks after receiving posts a correction.
+
+Review owner — Accounts payable lead
+Source records — Purchase order line, posted receipts and supplier invoice
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+What if the warehouse posts the second receipt twice?
+Receive 80 pieces against an order for 100. Hold the remaining 20 until the second receipt arrives. Replay that receipt and verify that the total stays at 100.
+Pause the pilot if the following occurs
+The tool clears all 100 early or counts the second delivery twice.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/manufacturing#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

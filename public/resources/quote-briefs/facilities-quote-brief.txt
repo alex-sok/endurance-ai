@@ -1,0 +1,26 @@
+Vendor visit verification pilot kit | Request for a comparable quote
+
+To price software for checking vendor invoices at multiple sites, count one billed visit at the correct facility. Whether two work orders on the same trip justify a second charge depends on the contract term for visits.
+
+How should facilities teams price vendor invoice checks across sites?
+Compare the cost of one billed visit verified at the right site.
+Use the same sites, recurring visits and work orders. Price the work of reconciling contractor IDs, sign-in records and bundled invoice lines.
+
+Review owner — Facilities coordinator
+Source records — Vendor invoice, site sign-in log, work orders and visit rate
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+Do two work orders on one trip justify two visit fees?
+A second maintenance job during a single site visit adds no extra trip fee if the contract term allows one charge per visit. Have the reviewer show the visit log.
+Pause the pilot if the following occurs
+Two tasks automatically become two billable visits.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/facilities#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

@@ -1,3 +1,5 @@
+import { Stack } from "@astryxdesign/core/Stack";
+import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { GraceChat } from "../artfield/grace-chat";
 import { Harbor } from "./harbor";
@@ -13,6 +15,18 @@ export default function Home() {
         <Harbor/>
         <IndustryDemos/>
         <LoadReview/>
+        <section className="pm-study" aria-labelledby="assess">
+          <Stack className="pm-width" hAlign="start" gap={4}>
+            <h3 id="assess">What would one workflow be worth?</h3>
+            <p>Start with one bill, claim or job. Check the amount against the records, then compare the cost of reviewing it today with a pilot. Include the time your team spends correcting mistakes.</p>
+            <nav aria-label="Plan a workflow assessment">
+              <GuideLink className="inline" href="/tools">Find your industry calculator</GuideLink>
+              <GuideLink className="inline" href="/research/workflow-costs">See four worked examples</GuideLink>
+              <GuideLink className="inline" href="/enterprise">Plan implementation</GuideLink>
+              <a className="inline" href="/book" data-workflow="Workflow assessment">Book an assessment with Alex or Ramzy</a>
+            </nav>
+          </Stack>
+        </section>
         <LastMile/>
         <Growth/>
         <Enterprise/>
@@ -43,9 +57,9 @@ export default function Home() {
           </div>
         </section>
         <section className="wrap contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Walk us through one task.</h2>
+          <h2 id="contact-title">Assess one workflow with Alex or Ramzy.</h2>
           <div className="actions">
-            <a className="btn" href="/book">Book a walkthrough</a>
+            <a className="btn" href="/book" data-workflow="Workflow assessment">Book a 30-minute assessment</a>
             <button className="btn ghost" data-signup="">Get early access</button>
             <GraceChat/>
           </div>

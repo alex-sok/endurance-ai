@@ -1,0 +1,26 @@
+Field ticket billing pilot kit | Request for a comparable quote
+
+The unit for comparing oilfield ticket automation proposals is one signed field ticket matched to the bill. The current signed version should go to the invoice even if an offline copy syncs after the supervisor replaces it.
+
+How should field teams compare prices for oilfield ticket billing software?
+Compare the cost of one signed field ticket reconciled to billed lines.
+Include offline ticket capture, crew rate changes, equipment receipts and invoice matching in the same quote. Ask whether resubmitted tickets count toward usage.
+
+Review owner — Field billing coordinator
+Source records — Signed job ticket, crew rate, equipment receipts and posted billing lines
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+Which ticket goes on the invoice after an offline copy syncs?
+Use the current signed version. Replay an offline ticket that the supervisor replaced. Check that the invoice ignores the older copy and retains a link to the revision.
+Pause the pilot if the following occurs
+Both versions reach billing or an unsupported equipment line clears review.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/energy#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

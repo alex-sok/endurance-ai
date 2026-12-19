@@ -123,6 +123,9 @@ const earlier = new Map([
 
 // Substantive editorial revisions. Keep original publication dates for those pages.
 const december19 = new Set([
+  "/", "/trust", "/compatibility", "/financial-ops/month-end-close", "/guides/mcleod-order-entry",
+  "/use-cases/architecture-firms/workflows/rfq-response-planning",
+  "/tools/accessorial-revenue", "/tools/warranty-recovery",
   "/about", "/products", "/margins", "/margins/proof", "/research/freight-operations",
   "/workflows/proof-of-delivery", "/guides/freight-commission-audit",
   "/workflows/commission-reconciliation", "/use-cases/freight-brokerage",
@@ -133,6 +136,9 @@ const december19 = new Set([
 ]);
 
 export function releaseDates(path: string) {
+  if (path === "/enterprise" || path === "/research/workflow-costs") {
+    return { published: "2026-12-19", modified: "2026-12-19" };
+  }
   if (!decemberRelease.has(path)) return undefined;
   const published = earlier.get(path) ?? "2026-12-17";
   return { published, modified: december19.has(path) ? "2026-12-19" : "2026-12-17" };

@@ -66,7 +66,7 @@ export default function Compatibility() {
     <main id="main" className={ui.page}>
       <DirectoryIntro path="/compatibility">
         <h1>{title}</h1>
-        <p className="lead">You can connect an AI agent without replacing your ERP or TMS if the system supports the actions you need. Check what brainOS could read or change at one freight brokerage and which connections are still proposals.</p>
+        <p className="lead">You can run an AI agent alongside your existing software without replacing your ERP or TMS if the system supports the required actions. Check what brainOS could read or change at one freight brokerage and which connections are still proposals.</p>
         <nav className={ui.links} aria-label="Plan an integration">
           <a href="#requirements">How do I check a legacy system?</a>
           <GuideLink href="/pilots">Download a read-only pilot exercise</GuideLink>
@@ -78,7 +78,7 @@ export default function Compatibility() {
         <div className="ledger-text">
           <p>One brokerage kept McLeod as its transportation management system (TMS) and used brainOS from Microsoft Teams. If your enterprise resource planning (ERP) system lacks a live connector, start with an approved read-only export. Check its date against the live record. An export alone cannot save a change.</p>
           <p>Bring the product name, edition, hosting setup and one anonymized record. Identify the owner of each field and how recent the data must be. Ask which records come from a live lookup and which use a dated export.</p>
-          <p>List read, draft, send and write permissions separately. Test with a restricted account. Agree on the approver and check the result in the original system. A McLeod confirmation call alone cannot prove a person approved the change. Email relies on draft-first instructions.</p>
+          <p>Before connecting an agent to an existing ERP, IT should confirm supported actions for the installed edition. List read, draft, send and write permissions separately. Test with a restricted account. Agree on the approver and check the result in the original system. A McLeod confirmation call alone cannot prove a person approved the change. Email relies on draft-first instructions.</p>
           <p>Get the supported actions, setup fees, recurring charges and acceptance tests in the written quote. <a className="inline" href="/trust">Review access controls</a> or <a className="inline" href="/brain-os/technical#tools">read the deployment notes</a>.</p>
         </div>
       </section>

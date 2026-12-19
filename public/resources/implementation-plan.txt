@@ -1,0 +1,38 @@
+Multi-site AI implementation plan  |  Endurance AI Labs
+https://endurancelabs.ai/enterprise#rollout
+
+Repeat this record for each company and location.
+Entity ____   Site ____   Workflow ____   Operating cycle and timezone ____
+Source and edition ____   Connector owner ____   Local decision maker ____
+In scope ____   Out of scope ____   Budget limit ____   Decision date ____
+
+1. Baseline
+Select normal, corrected, duplicate, missing and restricted records.
+Agree on a cutoff and record the expected answer for each case.
+Eligible tasks ____   Unique completions ____   Manual minutes ____   Errors ____
+Pass threshold ____   Maximum rework ____   Non-negotiable stop conditions ____
+
+2. Access review
+List roles with read, draft, send and write permissions separately.
+Account ____   Scope ____   Denied lookup ____   Result ____   Evidence ID ____
+Confirm retention, deletion, external messaging controls and support contact.
+Disable live writes during comparison. Use fictional or approved test records.
+
+3. Parallel run
+Date ____   Case ID ____   Expected ____   Observed ____   Reviewer ____
+Record time for every attempt and count a corrected completion once.
+Verify the source after a rejection, duplicate receipt and failed connector.
+Keep unverified differences open. Record who resolves each one and by when.
+
+4. Stop and recover
+Pause owner ____   Fallback process ____   Reconciliation owner ____
+Stop queued actions and separately check outgoing communications.
+Affected IDs ____   Corrected records ____   Audit evidence ____   Retest ____
+Resume authority ____   Signed decision ____   Time ____   Restrictions ____
+
+5. Expansion decision
+Use the same supplier number at two sites. Confirm that the second company’s
+records never enter the first company’s search results, totals or export.
+Company-specific exceptions ____   Local role mapping ____   Training owner ____
+Proceed / hold / stop ____   Local sign-off ____   Next review date ____
+Recheck adoption, review effort and incidents after a full local cycle.
