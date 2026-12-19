@@ -29,7 +29,9 @@ export function MarginsReport({ headline }: { headline: string }){
           <p>We reviewed one brokerage’s closed pay runs on August 24, 2026. A load can pay more than one broker. Counting each load once per earner produced 38,015 audit lines for 24,299 loads.</p>
           <p>Reviewers approved 311 configuration requests in the freight commission audit. They rejected 29. Of 343 filed changes, that leaves three without a reported outcome. Count those separately when checking the approval rate.</p>
           <p>Margins checked each load against earlier files. The $5,491 covers only amounts that would have gone out twice. A revised bill with a different amount goes to a person for review. The 605 exceptions include other issues, such as an agent code with no matching broker.</p>
-          <p>To repeat the check, match the load, earner and rule in each statement to the last closed run that included that load. Keep the original payment and the correction on separate lines. <GuideLink className="inline" href="/workflows/commission-reconciliation">Recalculate a corrected carrier bill</GuideLink></p>
+          <h3>How does Margins handle legitimate splits across weekly pay runs?</h3>
+          <p>Margins calculates each broker’s share under the deal that applied to the load. It blocks an exact repeat from an earlier pay run. Two brokers with separate agreements can both earn a commission on the same load. Payroll approves the final payment.</p>
+          <p>To repeat the check, match the load, earner and rule across all closed weeks. Include prior adjustments when totaling what each broker received. <GuideLink className="inline" href="/workflows/commission-reconciliation">Recalculate a corrected carrier bill</GuideLink></p>
           <p><a className="inline" href="/research/freight-operations#payroll">Review the duplicate rate and download the figures</a></p>
           <p><GuideLink className="inline" href="/guides/freight-commission-audit#prior-runs">Check two closed weeks against a new statement</GuideLink></p>
           <a className="inline" href={LEDGER.demo.href}>{LEDGER.demo.label}</a>

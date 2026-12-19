@@ -20,7 +20,7 @@ export default function UseCasesPage() {
   const weekdayRows = ADOPTION.weekdays.labels.map((d, i) => [d, ADOPTION.weekdays.lastWeek[i], ADOPTION.weekdays.thisWeek[i]]);
   return (
     <Frame current="/brain-os/use-cases">
-      <ArticleData path="/brain-os/use-cases" headline={headline} product="/" />
+      <ArticleData path="/brain-os/use-cases" headline={headline} product="/" sources={[planningPath, "/workflows/proof-of-delivery"]}/>
       <main id="main">
         <BrainPageHero hero={HERO} kind="use-cases" headline={headline}
           sections={[{ href: '#product', label: 'Product view' }, { href: '#before-after', label: 'Workflows' }, { href: '#adoption', label: 'Adoption' }, { href: '#roles', label: 'By role' }, { href: '#calculator', label: 'Impact calculator' }, { href: '#rollout', label: 'Rollout' }]}
@@ -86,8 +86,8 @@ export default function UseCasesPage() {
               ))}
             </ul>
             <p className="bp-source">
-              <GuideLink href={planningPath}>Compare a truckload plan with a planner’s count</GuideLink>
-              {" · "}{planningSummary}
+              <GuideLink href={planningPath}>Open-deck load planning from a packing list</GuideLink>
+              {" · "}{planningSummary} Matching the count leaves each piece assignment for the planner to verify.
             </p>
           </div>
         </section>
@@ -205,6 +205,9 @@ export default function UseCasesPage() {
           <div className="wrap">
             <Heading kicker={ROLES.kicker} title={ROLES.title} lede={ROLES.lede} id="roles-title" />
             <div id="role-tool"><RoleTabs /></div>
+            <p className="bp-source" id="missing-pod">
+              Before invoicing, the back office uses a morning report from brainOS to find loads delivered more than three days ago with no proof of delivery (POD). The report names the carrier for each load. When asked, brainOS drafts a request, waits for approval before sending it and files the reply against the load. Staff still need to check whether the returned copy is signed.
+            </p>
             <GuideLink className="bp-quiet-link" href="/workflows/proof-of-delivery">
               Back office exercise · Check four delivered loads for missing proof of delivery
             </GuideLink>

@@ -252,7 +252,7 @@ export function Commissions() {
     <ProductStory
       product="margins"
       title={["Freight commissions.", "From load to payday."]}
-      description="Calculate splits from your TMS, catch exceptions, and trace every commission back to the load."
+      description="Margins calculates freight broker commissions from your TMS, checks for duplicate payments across weekly runs and tracks each broker’s share of a split load."
       actions={
         <>
           <a className="btn" href={HERO.fillHref}>
@@ -316,9 +316,10 @@ export function Commissions() {
         <div className="story-callout">
           <div>
             <p>{BAND.note}</p>
-            <GuideLink className="story-link" href="/guides/freight-commission-audit">
-              How to audit a freight commission
-            </GuideLink>
+            <nav className="actions" aria-label="Commission checks">
+              <GuideLink className="story-link" href="/guides/freight-commission-audit">Audit a freight commission</GuideLink>
+              <GuideLink className="story-link" href="/workflows/commission-reconciliation#pay-run-test">Compare a repeat, a correction and a split</GuideLink>
+            </nav>
           </div>
           <a className="btn ghost" href={BAND.cta.href}>
             {BAND.cta.label}

@@ -36,6 +36,8 @@ export function GET() {
     "# " + SITE_NAME, "",
     "> Endurance AI Labs builds brainOS, an AI operating system for industrial groups. Its AI agents use company records to check invoices and prepare orders in existing systems. Margins handles freight broker commissions. Endurance CRM helps sales teams follow up on deals. Looking Glass is an outer-loop IDE for teams working with coding agents across repositories.", "",
     "At one brokerage, dispatchers reviewed drafts in Microsoft Teams. A separate confirmation call saved orders in McLeod. The connector could not verify human approval. The pause control excluded email.",
+    "Freight planners at one brokerage paste packing lists into brainOS for open-deck trailer drafts. The planner checks every piece. A morning report identifies loads delivered more than three days ago with no proof of delivery. Carrier emails require approval in this workflow.",
+    "Margins calculates freight broker commissions, checks for duplicate payments across weekly pay runs and handles shared loads. Changed amounts go to payroll for review.",
     "Endurance quotes brainOS based on usage and integrations. Workflow apps and onboarding are separate. Cost per verified task is a buyer calculation.",
     "The free AI agent ROI calculator compares current and pilot costs, including human review and rework. Its fictional invoice example shows first-year ROI, setup payback and three-year cost.", "",
     "The demos use sample records. Each case study describes one deployment within the period it names.",

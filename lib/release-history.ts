@@ -128,6 +128,8 @@ const december19 = new Set([
   "/tools/accessorial-revenue", "/tools/warranty-recovery",
   "/about", "/products", "/margins", "/margins/proof", "/research/freight-operations",
   "/workflows/proof-of-delivery", "/guides/freight-commission-audit",
+  "/workflows/commission-reconciliation", "/use-cases/freight-brokerage",
+  "/case-studies/freight-load-planning", "/brain-os/use-cases",
   "/tools/ai-agent-roi", "/pilots", "/tools/supplier-invoice", "/tools/design-fee",
   "/pricing", "/margins/pricing",
   ...Array.from(decemberRelease).filter(path => path.startsWith("/pilots/")),

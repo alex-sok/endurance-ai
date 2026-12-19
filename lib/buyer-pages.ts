@@ -15,8 +15,8 @@ export const buyerPages = {
     type: "article",
   },
   "/workflows/proof-of-delivery": {
-    title: "AI Proof of Delivery Checks for Freight Brokers | brainOS",
-    description: "Compare missing POD checks in Shipwell, ReadyTMS, LoadStop and brainOS. Test whether four delivered loads need a signature, a receipt or an invoice check.",
+    title: "Find Missing Proof of Delivery Before Invoicing | brainOS",
+    description: "See how brainOS flags delivered loads missing a POD and prepares carrier emails for approval. Try a freight brokerage’s three-day rule on a sample report.",
     type: "article",
   },
   "/workflows/rate-confirmation": {
@@ -25,8 +25,8 @@ export const buyerPages = {
     type: "article",
   },
   "/workflows/commission-reconciliation": {
-    title: "Freight Broker Commission Reconciliation | Margins",
-    description: "Reconcile a weekly broker statement to one load. Check the effective split, a prior payment and a revised carrier cost before approving a pay run.",
+    title: "Duplicate Freight Broker Commissions and Splits | Margins",
+    description: "Check weekly pay runs for duplicate broker commissions. See how Margins handles a shared load, a repeat payment and a revised bill at a freight brokerage.",
     type: "article",
   },
   "/integrations": {

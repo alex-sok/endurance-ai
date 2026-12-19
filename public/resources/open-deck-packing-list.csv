@@ -1,0 +1,5 @@
+fictional_piece_id,description,length_in,width_in,height_in,weight_lb
+A,Crate,96,48,52,1800
+B,Crate,80,48,48,1200
+C,Crate,120,72,80,2800
+D,Crate,80,48,96,1200
