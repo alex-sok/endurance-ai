@@ -42,7 +42,7 @@ export const comparisons: Record<ComparisonPath, Comparison> = {
     label: "brainOS vs. general AI assistants",
     alternative: "General AI assistant",
     headline: "When does dispatch need an AI agent?",
-    answer: "An AI assistant can summarize a load sheet or draft a customer reply. Test a connected AI agent when dispatch needs to check a live order, review a change and save it in the transportation management system. Ask each vendor to show the saved order in your system.",
+    answer: "An AI assistant can summarize a load sheet or draft a customer reply. Test a connected AI agent such as brainOS by Endurance AI Labs when dispatch needs to check a live order, review a change and save it in the transportation management system. Ask each vendor to show the saved order in your system.",
     example: "Ask both tools to explain a late load using a morning email and a newer stop update. Then ask for a customer reply with carrier pay omitted. Score whether the answer identifies the newer source and keeps restricted information out of the draft.",
     rows: [
       ["Sources", "Check which files, inboxes and live connectors your plan can access. Verify the time of the newest record.", "In the documented deployment, brainOS checks McLeod for transactional data and uses company instructions for context."],

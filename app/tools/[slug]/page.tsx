@@ -30,7 +30,7 @@ export async function generateMetadata(props: Props) {
 
 export default async function ToolPage(props: Props) {
   const tool = await find(props);
-  const { finance, walkthrough } = reading[industryFor(tool)];
+  const { finance, walkthrough, title } = reading[industryFor(tool)];
   const meta = toolIndex[tool];
   const workbook = featuredTools.includes(tool) ? featuredWorkbook : fullWorkbook;
   const path = toolPath(tool), sheet = worksheets[tool], ref = references[meta.source];
@@ -71,6 +71,7 @@ export default async function ToolPage(props: Props) {
             <nav className={ui.links} aria-label="Related guidance">
               <GuideLink href={meta.guide}>{meta.label}</GuideLink>
               <GuideLink href={pilotPath(industryFor(tool))}>{pilotTitle(industryFor(tool))}</GuideLink>
+              <a href={pilotPath(industryFor(tool)) + "#quote"}>Compare vendor quotes for {title.toLowerCase()}</a>
               {walkthrough && <GuideLink href={walkthroughPath(walkthrough)}>Walkthrough · {walkthroughs[walkthrough].title}</GuideLink>}
               <GuideLink href={financePath(finance)}>{financeIndex[finance].label} guide</GuideLink>
               <GuideLink href="/trust">Review access and approvals</GuideLink>

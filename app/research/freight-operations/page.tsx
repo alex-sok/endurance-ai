@@ -34,7 +34,7 @@ export default function FreightResearch() {
         <DirectoryIntro path="/research/freight-operations">
           <nav className="eyebrow" aria-label="Breadcrumb"><GuideLink href="/case-studies">Case studies</GuideLink> / <span aria-current="page">Freight research</span></nav>
           <h1>{title}</h1>
-          <p className="lead">The dispatch log shows {fmt(creations[1])} new orders among {fmt(creations[2])} recorded changes. In a separate payroll study, the duplicate rate was {display(frequency)} per {fmt(frequency[3])} priced loads. The sample contained {fmt(frequency[2])} priced loads at one brokerage.</p>
+          <p className="lead">The dispatch log shows {fmt(creations[1])} new orders among {fmt(creations[2])} recorded changes. In a separate freight broker commission audit, Margins flagged {fmt(frequency[1])} duplicate loads before payment. The rate was {display(frequency)} per {fmt(frequency[3])} priced loads. The sample contained {fmt(frequency[2])} priced loads at one brokerage.</p>
           <ArticleByline path={path}/>
           <nav className={ui.links} aria-label="Study sections">
             <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>

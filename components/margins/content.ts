@@ -69,7 +69,8 @@ export const BEATS: MarginsBeat[] = [
     ],
     receipts: [
       { value: "13", label: "pay mechanisms in force" },
-      { value: "343", label: "changes filed and reviewed: 311 approved, 29 rejected" },
+      { value: "311", label: "configuration changes approved" },
+      { value: "29", label: "configuration changes rejected" },
     ],
     demo: { label: "Walk a load's precedence ladder", href: "/margins/app/loads" },
   },

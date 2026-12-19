@@ -21,7 +21,7 @@ export default function AgentROI() {
         provider: { "@id": organization["@id"], "@type": "Organization", name: organization.name, url: SITE_URL },
         isAccessibleForFree: true,
         featureList: ["Cost per verified task", "Human review and rework costs", "First-year ROI",
-          "Three-year cost", "Setup payback", "Break-even staff cost", "CSV export"],
+          "Three-year cost", "Setup payback", "Break-even staff cost", "Break-even review rate", "CSV export"],
         description: publicPages[path].description,
       },
     }, {
@@ -53,6 +53,10 @@ export default function AgentROI() {
             <p>For the same number of verified tasks, subtract the AI pilot’s first-year cost from the current process’s first-year cost. Divide those savings by the extra setup and fees for year one, then multiply by 100. If setup and fees don’t increase, compare total costs directly.</p>
             <h3>How do I include human review and rework?</h3>
             <p>Choose <b>Hours and rates</b>. For each process, add up the time people spend doing the work, checking it and correcting mistakes. Enter each hour once. The calculator multiplies those monthly hours by the hourly cost of staff, including benefits. If you know the full monthly labor cost, use <b>Monthly totals</b> instead.</p>
+            <h3 id="review-rate">What share of tasks can people review before the pilot costs more?</h3>
+            <p>Choose <b>Review rates</b>. In this fictional pilot, reviewing 30% of 100 tasks at six minutes each takes three hours. Reworking 20% of those 30 at ten minutes each adds one hour. Six hours of processing brings the total to ten hours.</p>
+            <p>At $50 per hour, the monthly staff budget of $600 allows six hours for checks and corrections after processing. Each reviewed task averages eight extra minutes including rework. The pilot breaks even at 45 reviews out of 100. If the required review rate is higher, include that cost in the decision.</p>
+            <p>For this estimate, every submitted task eventually finishes. Use actual hours when some cases remain open. Count all attempts and compare equal completed volumes.</p>
             <h3>What goes into the total cost of ownership?</h3>
             <p>Count setup, integration and training once. Add monthly software, usage, support and staff costs for 12 months. Include time spent reviewing drafts, handling failures and maintaining the connection. The three-year total uses 36 months at the same rates and volume. Saved hours may free up staff time while payroll stays the same.</p>
             <h3>What is the cost per verified task?</h3>
@@ -89,8 +93,8 @@ export default function AgentROI() {
           </div>
         </section>
         <section className="wrap contact">
-          <h2>Measure one workflow with us.</h2>
-          <a className="btn" href="/book" data-workflow="AI agent ROI">Book a walkthrough</a>
+          <h2>Check your break-even point with us.</h2>
+          <a className="btn" href="/book" data-workflow="AI agent ROI">Review a pilot budget</a>
         </section>
       </div>
     </main>

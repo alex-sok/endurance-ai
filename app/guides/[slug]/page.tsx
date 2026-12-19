@@ -7,6 +7,7 @@ import { referenceFor } from "@/app/evidence/references";
 import { Context } from "@/app/evidence/context";
 import { pageMetadata } from "@/lib/seo";
 import { guides } from "../guides";
+import { CommissionCheck } from "../commission-check";
 import { Practice } from "../practice";
 import styles from "../guides.module.css";
 
@@ -45,6 +46,7 @@ export default async function GuidePage(props: Props) {
               <h1>{headline}</h1>
               <p className="lead">{answer}</p>
               <ArticleByline path={path} />
+              {path === "/guides/freight-commission-audit" && <p><a className="inline" href="#prior-runs">Compare closed pay runs online</a></p>}
               {path === "/guides/mcleod-order-entry"
                 ? <a className="inline" href="#permissions">Check permissions by role</a>
                 : <a className="inline" href="#worksheet">Preview and download the Excel worksheet</a>}
@@ -74,6 +76,7 @@ export default async function GuidePage(props: Props) {
             </ol>
           </section>
           <Practice path={path} />
+          {path === "/guides/freight-commission-audit" && <CommissionCheck/>}
           <section className="wrap chapter ledger" id="evidence">
             <div><h2>{guide.question}</h2></div>
             <div className="ledger-text">

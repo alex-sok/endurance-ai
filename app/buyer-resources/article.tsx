@@ -1,3 +1,4 @@
+import { DeliveryOptions, deliverySources } from "./delivery-options";
 import { GuideIndex } from "@/app/experience/guide-index";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft, ArrowRight, Download } from "lucide-react";
@@ -90,7 +91,8 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   const label = directories[group].label;
   return <Frame current={path}>
     <ArticleData path={path} product={margins ? "/margins" : "/"} headline={entry.headline}
-      sources={[reference.url, ...new Set(sources.map(([, href]) => href))]}/>
+      sources={[...new Set([reference.url, ...sources.map(([, href]) => href),
+        ...(path === "/workflows/proof-of-delivery" ? deliverySources : [])])]}/>
     <main id="main">
       <article className={styles.resources}>
         <header className={`wrap guide-intro ${styles.hero}`}>
@@ -113,7 +115,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
         <GuideIndex>
           {compare && <a href="#comparison">Comparison</a>}
           <a href="#example">{compare ? "Test both options" : technical ? "Example" : "Steps"}</a>
-          {path === "/workflows/proof-of-delivery" && <a href="#pilot-check">Pilot check</a>}
+          {path === "/workflows/proof-of-delivery" && <><a href="#pod-software">Compare tools</a><a href="#pilot-check">Pilot check</a></>}
           <a href="#evidence">Evidence</a>
           <a href="#related">Related guides</a>
         </GuideIndex>
@@ -134,7 +136,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             </ol>}
           </div>
         </section>
-        {path === "/workflows/proof-of-delivery" && <DeliveryCheck/>}
+        {path === "/workflows/proof-of-delivery" && <><DeliveryOptions/><DeliveryCheck/></>}
         <section className="wrap chapter ledger" id="evidence">
           <div><h2>{entry.decision[0]}</h2></div>
           <div className="ledger-text">

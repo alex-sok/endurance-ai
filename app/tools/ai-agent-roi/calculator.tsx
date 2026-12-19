@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Calculator, Download, RotateCcw } from "lucide-react";
 import { maxCost } from "@/app/industry-resources/cost-model";
-import { estimate, example, validField, type Field } from "./estimate";
+import { Button } from "@astryxdesign/core/Button";
+import { estimate, example, rateComparison, validField, type Field } from "./estimate";
 import ui from "../../evidence/pages.module.css";
 import styles from "./calculator.module.css";
 
@@ -11,6 +12,8 @@ const methods = [["current", "Current"], ["pilot", "AI pilot"]] as const;
 const labels = {
   setup: "One-time setup", fees: "Monthly fees", staff: "Monthly staff cost",
   work: "Processing hours", review: "Review hours", rework: "Rework hours",
+  reviewPct: "Tasks reviewed (%)", reviewMins: "Minutes per review",
+  redoPct: "Reviewed tasks redone (%)", redoMins: "Minutes per redo",
   rate: "Cost per hour", verified: "Verified tasks per month",
 };
 const metrics = [
@@ -22,11 +25,16 @@ const money = (cents: number | null) => cents === null ? "N/A" : cents > 0 && ce
 
 export function WorkflowCalculator() {
   const [inputs, setInputs] = useState(example);
-  const [hours, setHours] = useState(false);
-  const fields: Field[] = hours
+  const [mode, setMode] = useState<"totals" | "hours" | "rates">("totals");
+  const hours = mode === "hours";
+  const rates = mode === "rates";
+  const fields: Field[] = rates
+    ? ["setup", "fees", "verified", "work", "rate", "reviewPct", "reviewMins", "redoPct", "redoMins"]
+    : hours
     ? ["setup", "fees", "work", "review", "rework", "rate", "verified"]
     : ["setup", "fees", "staff", "verified"];
-  const result = estimate(inputs, hours);
+  const model = rates ? rateComparison(inputs) : null;
+  const result = rates ? model?.estimate : estimate(inputs, hours);
   const sample = methods.every(([method]) => fields.every(key => inputs[method][key] === example[method][key]));
 
   function download() {
@@ -39,7 +47,13 @@ export function WorkflowCalculator() {
       ["Endurance AI Labs", "https://endurancelabs.ai/tools/ai-agent-roi", sample ? "Fictional example" : "User estimates"],
       ["Workflow comparison (USD except counts and hours)", "Current", "AI pilot"],
       ...fields.map(key => [labels[key], ...methods.map(([m]) => Number(inputs[m][key]))]),
-      ...(hours ? [[labels.staff, ...methods.map(([m]) => dollars(result[m].monthlyStaff))]] : []),
+      ...(hours || rates ? [[labels.staff, ...methods.map(([m]) => dollars(result[m].monthlyStaff))]] : []),
+      ...(model ? [
+        ["Expected reviews", model.current.reviewed, model.pilot.reviewed],
+        ["Expected reworks", model.current.redone, model.pilot.redone],
+        ["Review and rework hours", model.current.hours, model.pilot.hours],
+        ["Highest affordable review rate (%)", "", model.limit ?? ""],
+      ] : []),
       ...metrics.map(([key, label]) => [label, ...methods.map(([m]) => dollars(result[m][key]))]),
       ["First-year savings (negative means extra cost)", "", dollars(result.net)],
       ["First-year ROI", "", result.roi === null ? "" : (100 * result.roi).toFixed(2) + "%"],
@@ -58,12 +72,14 @@ export function WorkflowCalculator() {
   return <section className={ui.calculator} aria-label="Compare workflow costs in USD" id="calculator" data-calculator="ai-agent-roi">
     <header>
       <span><Calculator size={18} aria-hidden="true"/>{sample ? "Fictional example" : "Your estimates"}</span>
-      <button type="button" onClick={() => { setInputs(example); setHours(false); }}><RotateCcw size={15} aria-hidden="true"/>Reset</button>
+      <button type="button" onClick={() => { setInputs(example); setMode("totals"); }}><RotateCcw size={15} aria-hidden="true"/>Reset</button>
     </header>
     <div role="group" aria-label="Staff cost method" className={styles.mode}>
-      <button type="button" aria-pressed={!hours} onClick={() => setHours(false)}>Monthly totals</button>
-      <button type="button" aria-pressed={hours} onClick={() => setHours(true)}>Hours and rates</button>
+      <button type="button" aria-pressed={mode === "totals"} onClick={() => setMode("totals")}>Monthly totals</button>
+      <button type="button" aria-pressed={hours} onClick={() => setMode("hours")}>Hours and rates</button>
+      <Button label="Review rates" size="sm" variant="ghost" aria-pressed={rates} onClick={() => setMode("rates")}/>
     </div>
+    {rates && <p className={styles.hint}>Enter total monthly processing hours before review. Enter 30 for 30%. The redo percentage applies only to reviewed tasks.</p>}
     {hours && <p className={styles.hint}>Enter team hours per month. Count each hour once. These hours and rates replace the monthly staff totals.</p>}
     <table className={styles.matrix}>
       <thead><tr>
@@ -74,7 +90,7 @@ export function WorkflowCalculator() {
         {fields.map(key => <tr key={key}>
           <th scope="row">{labels[key]}</th>
           {methods.map(([method, name]) => <td key={method}>
-            <input type="number" aria-label={name + " " + labels[key]} min={0} max={maxCost}
+            <input type="number" aria-label={name + " " + labels[key]} min={0} max={key.endsWith("Pct") ? 100 : maxCost}
               step={key === "verified" ? 1 : 0.01} inputMode={key === "verified" ? "numeric" : "decimal"}
               value={inputs[method][key]} aria-invalid={!validField(key, inputs[method][key])}
               onChange={event => setInputs({
@@ -82,7 +98,11 @@ export function WorkflowCalculator() {
               })}/>
           </td>)}
         </tr>)}
-        {hours && result && <tr>
+        {model && <tr>
+          <th scope="row">Review and rework hours</th>
+          {methods.map(([method]) => <td key={method}>{model[method].hours.toLocaleString("en-US", {maximumFractionDigits: 2})}</td>)}
+        </tr>}
+        {(hours || rates) && result && <tr>
           <th scope="row">{labels.staff}</th>
           {methods.map(([method]) => <td key={method}>{money(result[method].monthlyStaff)}</td>)}
         </tr>}
@@ -95,7 +115,7 @@ export function WorkflowCalculator() {
       </tbody>}
     </table>
     <div className={ui.output} role="status" aria-atomic="true">
-      {!result ? <p>Fill in all fields. Use whole task counts and nonnegative amounts with up to two decimals. Each input and monthly staff cost must be at most one billion.</p>
+      {!result ? <p>Fill in all fields. Use whole task counts and nonnegative amounts with up to two decimals. Percentages must be between 0 and 100. Other inputs and monthly staff cost cannot exceed one billion.</p>
         : result.net === null ? <p>Compare the same number of verified tasks to see savings and ROI. With zero completions, cost per task is unavailable.</p>
         : <>
           <span>{result.net < 0 ? "Extra cost in year one" : "Estimated first-year savings"}</span>
@@ -105,6 +125,9 @@ export function WorkflowCalculator() {
             <div><dt>Setup payback</dt><dd>{result.payback}</dd></div>
             {result.staffLimit !== null && <div><dt>Break-even staff cost</dt><dd>{money(result.staffLimit) + "/mo"}</dd></div>}
           </dl>
+          {model && result.staffLimit !== null && <p>{model.limit === null
+            ? "Processing alone exceeds the staff budget, even at zero reviews."
+            : "At these costs, reviewing up to " + model.limit + "% of pilot tasks fits the first-year budget. Keep required checks in place."}</p>}
           {result.staffLimit === null && <p>Setup and fees alone exceed the current first-year budget.</p>}
         </>}
     </div>

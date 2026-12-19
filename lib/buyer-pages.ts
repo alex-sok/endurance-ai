@@ -16,7 +16,7 @@ export const buyerPages = {
   },
   "/workflows/proof-of-delivery": {
     title: "AI Proof of Delivery Checks for Freight Brokers | brainOS",
-    description: "Find delivered loads missing a signed POD before invoicing. See how one brokerage follows up with carriers and test four sample loads with a free CSV.",
+    description: "Compare missing POD checks in Shipwell, ReadyTMS, LoadStop and brainOS. Test whether four delivered loads need a signature, a receipt or an invoice check.",
     type: "article",
   },
   "/workflows/rate-confirmation": {
