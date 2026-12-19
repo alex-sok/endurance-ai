@@ -5,6 +5,21 @@ import type { publicPages } from "@/lib/seo";
 // External publications explain record types and methods. Deployment claims
 // come solely from the linked Endurance studies and technical guide.
 export const references = {
+  shipwellPod: {
+    label: "Shipwell help center",
+    url: "https://intercom.help/shipwell/en/articles/18811196-how-to-find-shipments-missing-a-pod-proof-of-delivery",
+    note: "With Analytics enabled, the Freight Invoice Audit Report flags shipments with fewer PODs than expected. With Settlements or Invoicing, a missing POD can also surface during invoice processing.",
+  },
+  readyPod: {
+    label: "ReadyTMS billing guide",
+    url: "https://readytms.com/how-to-get-a-missing-pod-before-invoicing",
+    note: "Drivers can upload documents. The office gets a POD inbox, a list of delivered loads awaiting invoices and a paperwork check against the rate confirmation.",
+  },
+  loadstopPod: {
+    label: "LoadStop invoice automation",
+    url: "https://loadstop.com/features/invoice-automation",
+    note: "LoadStop describes an option to generate an invoice when a POD arrives.",
+  },
   dupe: {
     label: "Microsoft Learn · Vendor invoice controls",
     url: "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/vendor-invoices-overview",

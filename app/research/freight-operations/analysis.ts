@@ -48,7 +48,7 @@ export const observations = [
     check: "Export successful writes from a fixed period. Count creation events, then track their order IDs forward to find subsequent voids. Keep the follow-up cutoff with the result.",
   },
   {
-    anchor: "payroll", product: "Margins", title: "20 duplicate loads across 24,299 priced",
+    anchor: "payroll", product: "Margins", title: "How many duplicate freight commissions did the brokerage catch?",
     source: payrollSource, sourceLabel: "Commission audit method and counts",
     window: "March 29 to August 16, 2026 · 20 closed weekly runs",
     method: "One brokerage reviewed on August 24, 2026 had 38,015 audit lines. Count one line per earner on each load. A valid two-person split creates two lines for one load. The duplicate frequency below uses priced loads as its denominator.",

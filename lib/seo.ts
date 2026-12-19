@@ -141,14 +141,14 @@ export const publicPages = {
     image: margins,
   },
   "/margins/proof": {
-    title: "Freight Commission Case Study | 20 Pay Runs with Margins",
-    description: "See how one brokerage applied pay rules across 24,299 loads. Follow exceptions, approvals and commission statements through 20 weekly pay runs.",
+    title: "Duplicate Freight Broker Commissions | Margins Case Study",
+    description: "One brokerage stopped 20 duplicate loads across 24,299 priced loads. See how Margins checked prior commissions, valid splits and rebills over 20 pay runs.",
     type: "article",
     image: margins,
   },
   "/about": {
-    title: "About Endurance AI Labs | The Team Behind brainOS",
-    description: "Meet the San Francisco research and engineering team behind brainOS. Learn how Endurance works with operators to connect their systems and automate tasks.",
+    title: "About Endurance AI Labs | brainOS, Margins and Our Team",
+    description: "Meet the San Francisco team behind brainOS, Financial Ops, Margins, Endurance CRM and Looking Glass. See what each product does and who uses it.",
   },
   "/values": {
     title: "Our Values | Endurance AI Labs",
@@ -175,7 +175,7 @@ export const publicPages = {
   },
   "/tools/ai-agent-roi": {
     title: "Free AI Agent ROI Calculator | Cost per Verified Task | Endurance",
-    description: "Compare human review and rework costs before and after an AI pilot. Calculate cost per verified task, first-year ROI, payback and three-year cost. Save a CSV.",
+    description: "Model review rates, rework and cost per verified task. Find the break-even review rate, first-year ROI, payback and three-year cost. Export a free CSV.",
   },
   ...financePages,
   "/products": {

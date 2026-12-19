@@ -7,6 +7,12 @@ import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { calculatorFor, industries, reading } from "@/lib/industry-reading";
 import { kitPath, pilotPath } from "@/lib/pilots";
 import { toolPath } from "@/lib/operations-tools";
+import { Stack } from "@astryxdesign/core/Stack";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Link } from "@astryxdesign/core/Link";
+import { ScopeDownload } from "../scope-download";
+import { buying, scopeText } from "../buying";
 import { Checklist } from "../checklist";
 import { planFor } from "../plan";
 import ui from "../pilots.module.css";
@@ -27,6 +33,7 @@ export default async function Pilot(props: Props) {
   const slug = await find(props);
   const plan = planFor(slug);
   const page = pilotPath(slug);
+  const brief = buying[slug];
   const calculator = calculatorFor(slug);
   const { tool } = reading[slug];
   return <Frame current="/pilots">
@@ -44,6 +51,7 @@ export default async function Pilot(props: Props) {
         <div className="actions">
           <a className="btn" href={kitPath(slug)} data-pilot-kit="" download><Download size={17}/>Download pilot kit</a>
           <a className="inline" href="#checklist">Run the six checks</a>
+          <Link hasUnderline href="#quote">Compare vendor quotes</Link>
         </div>
         <p className="source-line">ZIP · Four fictional records, a separate CSV answer key and an implementation checklist</p>
       </header>
@@ -87,8 +95,23 @@ export default async function Pilot(props: Props) {
           </ul>
         </div>
       </section>
+      <section id="quote" className="wrap chapter ledger">
+        <Stack gap={3} hAlign="start">
+          <Heading level={2}>{brief.question}</Heading>
+          <Text as="p" size="lg">{brief.compare}</Text>
+          <ScopeDownload name={slug} content={scopeText(slug, plan.title, plan.owner, plan.inputs)}/>
+        </Stack>
+        <Stack gap={3} className="ledger-text">
+          <Heading level={3}>What counts as one completed check?</Heading>
+          <Text as="p">Use {brief.unit}. Count corrections in the cost and count each completed check once. Compare setup, twelve months of fees, usage and staff time at the same volume.</Text>
+          <Heading level={3}>What should the vendor demonstrate?</Heading>
+          <Text as="p">{brief.test}</Text>
+          <Text as="p"><strong>Pause the test if this happens.</strong> {brief.stop}</Text>
+          <Link hasUnderline href="/tools/ai-agent-roi#review-rate">Calculate the cost of review and corrections</Link>
+        </Stack>
+      </section>
       <section className="wrap contact"><h2>Compare your findings.</h2>
-        <a className="btn" href="/book" data-workflow={plan.title}>Book a walkthrough</a>
+        <a className="btn" href="/book" data-workflow={plan.title}>Review a pilot with us</a>
       </section>
     </main>
   </Frame>;

@@ -16,7 +16,7 @@ const people = [
 ];
 
 const faqs = [
-  { question: 'What is Endurance AI Labs?', answer: 'Endurance AI Labs is an AI research and engineering company based in San Francisco. It builds brainOS, connected business software, and custom workflows that help operations teams recover time.' },
+  { question: 'What is Endurance AI Labs?', answer: 'Endurance AI Labs is an AI research and engineering company based in San Francisco. It builds brainOS, Financial Ops, Margins, Endurance CRM and Looking Glass. The team also builds custom workflows with operators.' },
   { question: 'How does brainOS use company knowledge?', answer: 'brainOS finds answers in company documents, messages and meeting notes. Your team can check the original source and use it to prepare an order or review an invoice in the systems you already run.' },
   { question: 'How is Endurance different from Zapier or n8n?', answer: 'Zapier and n8n provide platforms for building automations, and both offer access to implementation partners. Endurance combines its own products with a research and engineering team that works alongside operators to build the system around their workflows.', source: { href: 'https://n8n.io/expert-partners/', label: 'n8n partner program' } },
   { question: 'How long does it take to get started?', answer: 'The published Margins pilot runs for two to three days using your own load data, alongside the existing pay process. That is a product-specific pilot window; brainOS and custom project delivery dates depend on the agreed scope.', source: { href: '/margins', label: 'How the Margins pilot works' } },
@@ -32,7 +32,7 @@ const facts: { label: string; value: ReactNode }[] = [
   { label: 'Founders', value: 'Alex Sok and Ramzy Azar' },
   { label: 'Headquarters', value: 'San Francisco, California, United States' },
   { label: 'Website', value: <a href={companyUrl}>endurancelabs.ai</a> },
-  { label: 'Core Offering', value: 'brainOS: company knowledge and operational workflows, connected on any ERP or system of record' },
+  { label: 'Core Offering', value: 'brainOS by Endurance AI Labs connects company knowledge with operational workflows in existing systems.' },
   { label: 'Services', value: 'brainOS implementation; institutional memory; freight commission operations; custom AI engineering; process mapping, workshops, and training' },
   { label: 'Communication', value: <><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and <a href={callUrl}>booked introductory calls</a>. Project channels and response commitments: confirm with the team.</> },
   { label: 'Notable Clients', value: 'Client names are not publicly disclosed in the case study cited here.' },
@@ -70,7 +70,7 @@ export default function AboutPage() {
       <section className="about-hero wrap" aria-labelledby="about-title">
         <div className="about-hero-copy">
           <h1 id="about-title">We’re Endurance.</h1>
-          <p className="about-intro">Endurance AI Labs is a research and engineering team in San Francisco. We build brainOS, a lightweight, nimble AI operating system for industrial groups. We also build Margins for freight commissions.</p>
+          <p className="about-intro">Endurance AI Labs is a research and engineering team in San Francisco. We build brainOS for industrial operations, Financial Ops for finance teams and Margins for freight brokerages. We also build Endurance CRM for sales teams and Looking Glass for software developers.</p>
           <a className="about-text-link" href="#team">Meet the team</a>
         </div>
         <div className="model city" role="img" aria-label="Model of the San Francisco skyline"/>
@@ -82,6 +82,9 @@ export default function AboutPage() {
           <div className="about-section-body about-service-list">
             <article><h3>Company knowledge and workflows in brainOS</h3><p>brainOS by Endurance AI Labs connects company documents, messages, meetings and code to the ERP or system of record where work happens. For example, operations staff can compare invoices with supporting records and prepare a change for review in the same conversation.</p><a className="about-text-link" href="/brain-os">Explore brainOS →</a></article>
             <article><h3>Margins: freight commission operations</h3><p>Freight brokers use Margins to check commissions against the original load records. It reads the brokerage’s transportation management system records, calculates each split and links every statement back to the original loads.</p><a className="about-text-link" href="/margins">Explore Margins →</a></article>
+            <article><h3>Financial Ops for accounting teams</h3><p>Financial Ops uses brainOS to check an invoice against a purchase order and a receipt. A reviewer can trace a discrepancy back to the source records.</p><GuideLink className="about-text-link" href="/financial-ops">Try invoice matching →</GuideLink></article>
+            <article><h3>Endurance CRM for sales teams</h3><p>Review a deal update suggested from call notes, edit a follow-up and check which accounts need attention.</p><GuideLink className="about-text-link" href="/crm">Review a sample deal →</GuideLink></article>
+            <article><h3>Looking Glass for engineering teams</h3><p>Track coding agents across repositories. Compare a local change with the commit that passed checks before accepting a handoff.</p><GuideLink className="about-text-link" href="/looking-glass">Check a sample handoff →</GuideLink></article>
             <article><h3>Custom AI engineering and adoption</h3><p>We learn how a process works from the people who run it, then build and test the software with them. Workshops and training help the system become part of daily work.</p></article>
           </div>
         </section>
@@ -136,7 +139,7 @@ export default function AboutPage() {
         </section>
         <section id="facts" className="about-section about-facts-section" aria-labelledby="facts-title">
           <div className="about-section-heading"><h2 id="facts-title">Key facts</h2><p className="about-heading-note">Company information in one place, with product-specific details kept in context.</p></div>
-          <div className="about-section-body"><table className="about-facts-table" aria-labelledby="facts-title"><caption>Company and product details reviewed September 26, 2026. Undisclosed figures are not estimates.</caption><tbody>{facts.map(fact => <tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody></table></div>
+          <div className="about-section-body"><table className="about-facts-table" aria-labelledby="facts-title"><caption>Company details reviewed September 26, 2026. Product descriptions reviewed December 19, 2026.</caption><tbody>{facts.map(fact => <tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody></table></div>
         </section>
         <section id="faq" className="about-section about-faq-section" aria-labelledby="faq-title">
           <div className="about-section-heading"><h2 id="faq-title">Frequently asked questions</h2></div>

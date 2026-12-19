@@ -6,5 +6,5 @@ export const kitPath = (industry: Industry) => `/resources/pilots/${industry}.zi
 export const pilotTitle = (industry: Industry) => reading[industry].title + " pilot kit";
 export const pilotPages = Object.fromEntries(industries.map(slug => [pilotPath(slug), {
   title: pilotTitle(slug) + " | brainOS",
-  description: "Practice " + reading[slug].title.toLowerCase() + " with four fictional records. Compare the results, check permissions and download the " + calculatorFor(slug).industry.toLowerCase() + " pilot checklist.",
+  description: "Test " + reading[slug].title.toLowerCase() + " with four fictional records. Get a " + calculatorFor(slug).industry.toLowerCase() + " pilot checklist and quote brief to compare cost and review time.",
 }])) as Record<PilotPath, { title: string; description: string }>;

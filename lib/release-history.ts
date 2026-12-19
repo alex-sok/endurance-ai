@@ -1,4 +1,4 @@
-// Dates are Pacific calendar days of verified releases, never build times.
+// Use Pacific calendar days of publication and substantive edits, never build times.
 // Keep this snapshot independent of the growing staging page catalog.
 const decemberRelease = new Set([
   "/",
@@ -121,8 +121,16 @@ const earlier = new Map([
   ["/margins/proof", "2026-09-03"],
 ]);
 
+// Substantive editorial revisions. Keep original publication dates for those pages.
+const december19 = new Set([
+  "/about", "/products", "/margins", "/margins/proof", "/research/freight-operations",
+  "/workflows/proof-of-delivery", "/guides/freight-commission-audit",
+  "/tools/ai-agent-roi", "/pilots",
+  ...Array.from(decemberRelease).filter(path => path.startsWith("/pilots/")),
+]);
+
 export function releaseDates(path: string) {
   if (!decemberRelease.has(path)) return undefined;
-  const modified = "2026-12-17";
-  return { published: earlier.get(path) ?? modified, modified };
+  const published = earlier.get(path) ?? "2026-12-17";
+  return { published, modified: december19.has(path) ? "2026-12-19" : "2026-12-17" };
 }

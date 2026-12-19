@@ -13,7 +13,7 @@ export function MarginsReport({ headline }: { headline: string }){
   return <Frame current="/case-studies">
     <main id="main">
       <section className="wrap guide-intro">
-        <div><nav className="eyebrow" aria-label="Breadcrumb"><GuideLink href="/case-studies">Case studies</GuideLink> / <span aria-current="page">Commissions</span></nav><h1>{headline}</h1><p className="lead">One brokerage used Margins to price 24,299 loads across 20 closed weekly pay runs. It stopped 20 duplicate loads before payment, preventing about $5,491 in duplicate payouts.</p>
+        <div><nav className="eyebrow" aria-label="Breadcrumb"><GuideLink href="/case-studies">Case studies</GuideLink> / <span aria-current="page">Commissions</span></nav><h1>{headline}</h1><p className="lead">A freight brokerage used Margins by Endurance AI Labs to price 24,299 loads across 20 closed weekly pay runs. The team stopped 20 duplicate loads before payment, preventing about $5,491 in potential duplicate commissions.</p>
           <p className="source-line">March 29 through August 16, 2026. <a className="inline" href="#counting">How we counted</a></p>
           <ArticleByline path="/margins/proof"/>
           <div className="actions"><a href="#ledger" className="btn">See the ledger</a><button className="inline" data-app="commissions">Try a sample</button></div></div>
@@ -22,13 +22,15 @@ export function MarginsReport({ headline }: { headline: string }){
       <nav className="guide-index" aria-label="On this page"><div className="wrap"><a href="#ledger">The ledger</a>{CHAPTERS.map((ch,i)=><a key={ch.slug} href={'#'+ch.slug}>{['Deal terms','Exceptions','Statements'][i]}</a>)}</div></nav>
       <Ledger data={LEDGER}/>
       <section className="wrap chapter ledger" id="counting">
-        <div><h2>How did we count duplicate loads?</h2>
+        <div><h2>How common were duplicate freight broker commissions?</h2>
           <a className="inline" href="#catches">Review the exceptions</a></div>
         <div className="ledger-text">
+          <p>At this brokerage, the rate was 8.23 duplicate loads per 10,000 priced loads (20 ÷ 24,299 × 10,000). This measures repeated broker commissions. Carrier invoices fall outside the count. Other brokerages may see different rates.</p>
           <p>We reviewed one brokerage’s closed pay runs on August 24, 2026. A load can pay more than one broker. Counting each load once per earner produced 38,015 audit lines for 24,299 loads.</p>
           <p>Margins checked each load against earlier files. The $5,491 covers only amounts that would have gone out twice. A revised bill with a different amount goes to a person for review. The 605 exceptions include other issues, such as an agent code with no matching broker.</p>
           <p>To repeat the check, match the load, earner and rule in each statement to the last closed run that included that load. Keep the original payment and the correction on separate lines. <GuideLink className="inline" href="/workflows/commission-reconciliation">Recalculate a corrected carrier bill</GuideLink></p>
           <p><a className="inline" href="/research/freight-operations#payroll">Review the duplicate rate and download the figures</a></p>
+          <p><GuideLink className="inline" href="/guides/freight-commission-audit#prior-runs">Check two closed weeks against a new statement</GuideLink></p>
           <a className="inline" href={LEDGER.demo.href}>{LEDGER.demo.label}</a>
         </div>
       </section>
