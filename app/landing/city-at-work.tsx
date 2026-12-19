@@ -73,8 +73,10 @@ export function CityAtWork() {
         <h2 id="city-title">A city at work.</h2>
         <p>Choose a location to try a brainOS workflow.</p>
       </header>
-      <div className={styles.scene}>
-        <div ref={stage} className={styles.skyline} data-hairline="city" aria-hidden="true">
+      {/* Scope the figure around its controls. Hairline's default flat palette
+          targets direct SVG children, while this scene lights each face. */}
+      <figure className={styles.scene} data-hairline="city">
+        <div ref={stage} className={styles.skyline} aria-hidden="true">
           <svg viewBox="0 0 400 320" />
         </div>
         <ul className={styles.locations}>
@@ -97,7 +99,7 @@ export function CityAtWork() {
           aria-label={paused ? "Play city animation" : "Pause city animation"}>
           {paused ? <Play size={16} fill="currentColor" aria-hidden="true"/> : <Pause size={16} fill="currentColor" aria-hidden="true"/>}
         </button>
-      </div>
+      </figure>
     </section>
   );
 }
