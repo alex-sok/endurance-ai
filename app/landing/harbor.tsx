@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { GuideLink } from "@/app/guides/guide-link";
 import { asset } from "@/lib/asset";
 import { ArrowRight, Pause, Play, Plus } from "lucide-react";
 
@@ -132,7 +133,7 @@ export function Harbor() {
         </p>
         <div className="hero-demo">
           <a className="btn" href="/demos">Try a demo <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
-          <small>No account needed</small>
+          <GuideLink className="inline" href="/tools/ai-agent-roi">Estimate ROI</GuideLink>
         </div>
       </div>
       <div className="quay" ref={scene}>

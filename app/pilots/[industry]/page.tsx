@@ -11,8 +11,7 @@ import { Stack } from "@astryxdesign/core/Stack";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Link } from "@astryxdesign/core/Link";
-import { ScopeDownload } from "../scope-download";
-import { buying, scopeText } from "../buying";
+import { buying } from "../buying";
 import { Checklist } from "../checklist";
 import { planFor } from "../plan";
 import ui from "../pilots.module.css";
@@ -48,6 +47,7 @@ export default async function Pilot(props: Props) {
         <GuideLink className="eyebrow" href="/pilots"><ArrowLeft size={16}/> Industry pilot kits · {plan.industry}</GuideLink>
         <h1>{plan.title}</h1>
         <p className="lead">{plan.goal}</p>
+        <Text as="p" display="block" size="lg">{brief.summary}</Text>
         <div className="actions">
           <a className="btn" href={kitPath(slug)} data-pilot-kit="" download><Download size={17}/>Download pilot kit</a>
           <a className="inline" href="#checklist">Run the six checks</a>
@@ -99,7 +99,7 @@ export default async function Pilot(props: Props) {
         <Stack gap={3} hAlign="start">
           <Heading level={2}>{brief.question}</Heading>
           <Text as="p" size="lg">Compare the cost of {brief.unit}. {brief.compare}</Text>
-          <ScopeDownload name={slug} content={scopeText(slug, plan.title, plan.owner, plan.inputs)}/>
+          <a className="btn" href={"/resources/quote-briefs/" + slug + "-quote-brief.txt"} data-quote-brief={tool} download><Download aria-hidden="true"/>Download quote brief (TXT)</a>
         </Stack>
         <Stack gap={3} className="ledger-text">
           <Heading level={3}>How do we calculate cost per check?</Heading>

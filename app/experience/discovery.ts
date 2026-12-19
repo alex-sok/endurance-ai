@@ -1,3 +1,4 @@
+import { forgetAgenda, rememberTopic } from "./assessment";
 import { activityFor, allowed, attributedAction, eventPath, type DiscoveryAction } from "@/lib/discovery-events";
 import { clearActivities, rememberActivity, searchSignal } from "@/lib/search-referral";
 
@@ -18,6 +19,7 @@ export function analyticsEnabled() {
 export function trackDiscovery(action: DiscoveryAction) {
   if (!analyticsEnabled()) {
     clearActivities();
+    forgetAgenda();
     return;
   }
   const signal = searchSignal();
@@ -34,16 +36,24 @@ export function trackDiscovery(action: DiscoveryAction) {
 }
 
 export function watchDiscovery() {
-  if (!analyticsEnabled()) clearActivities();
+  if (!analyticsEnabled()) {
+    clearActivities();
+    forgetAgenda();
+  }
   const abort = new AbortController();
   const options = {capture: true, signal: abort.signal};
   document.addEventListener("input", event => {
-    if (event.isTrusted && event.target instanceof HTMLInputElement &&
-        event.target.closest("[data-calculator], [data-cost], #calculator")) trackDiscovery("calculator");
+    if (!event.isTrusted || !(event.target instanceof HTMLInputElement)) return;
+    const sheet = event.target.closest<HTMLElement>("[data-calculator], [data-cost], #calculator");
+    if (!sheet) return;
+    rememberTopic(analyticsEnabled(), "tool", sheet.dataset.calculator);
+    trackDiscovery("calculator");
   }, options);
   document.addEventListener("click", event => {
     const target = event.target;
     if (!event.isTrusted || !(target instanceof Element)) return;
+    const brief = target.closest<HTMLAnchorElement>("a[data-quote-brief][download]");
+    if (brief) rememberTopic(analyticsEnabled(), "brief", brief.dataset.quoteBrief);
     if (target.closest('a[data-pilot-kit][download]')) trackDiscovery("pilot-download");
     if (target.closest('a[data-worksheet][download], a[href="/resources/freight-review.xlsx"], a[href="/resources/unbilled-loads-practice.csv"]')) {
       trackDiscovery("worksheet");

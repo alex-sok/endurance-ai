@@ -15,6 +15,7 @@ return <Frame current="/case-studies">
     <div className="actions">
       <GuideLink className="btn" href="/case-studies/freight-load-planning">See the 14-truck planning test</GuideLink>
       <GuideLink className="inline" href="/research/freight-operations">Explore ten freight measures and download the data ↗</GuideLink>
+      <GuideLink className="inline" href="/research/workflow-costs">Try four fictional comparisons in other industries ↗</GuideLink>
     </div>
   </div>
   <nav className="wrap study-pair" aria-label="Case studies">

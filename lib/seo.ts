@@ -160,6 +160,16 @@ export const publicPages = {
   },
   ...buyerPages,
   ...industryPages,
+  "/enterprise": {
+    title: "Enterprise AI buying guide and RFP templates | Endurance",
+    description: "Price an AI rollout across locations, compare an internal build with a partner, score vendors and test adoption. Download three editable decision templates.",
+    type: "article",
+  },
+  "/research/workflow-costs": {
+    title: "What changes the amount under review? | Endurance Research",
+    description: "Reproduce 12 fictional invoice, WIP, warranty and design fee calculations. See how a single changed input affects each result. Download the four datasets.",
+    type: "article",
+  },
   "/research/freight-operations": {
     title: "Freight dispatch and commission benchmarks | Endurance",
     description: "Reproduce ten freight calculations from dispatch logs, weekly usage and 20 commission runs. Check source records, periods and limits. Download the data.",

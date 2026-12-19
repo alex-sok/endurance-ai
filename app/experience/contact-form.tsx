@@ -6,7 +6,9 @@ import { Booking, type Meeting } from "./booking";
 import { DemoAgenda } from "../book/demo-agenda";
 import styles from "../book/demo.module.css";
 import { discoveryOptions, rememberSearchEntry, searchEntry } from "@/lib/search-referral";
-import { watchDiscovery, trackDiscovery } from "./discovery";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { agendaSuggestion, selectedWorkflow } from "./assessment";
+import { analyticsEnabled, watchDiscovery, trackDiscovery } from "./discovery";
 
 const modes = {
   "brain-os-business": ["brainOS", "Get early access", "Request access"],
@@ -48,6 +50,9 @@ type Context = {
 export function ContactForm({ source, workflow, messages, onClose }: Context & { onClose?: () => void }) {
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
   const demo = source === "meeting";
+  const [selected, setSelected] = useState("");
+  const suggestion = useSyncExternalStore(subscribe,
+    () => demo ? agendaSuggestion(analyticsEnabled(), workflow) : "", () => "");
   const [meeting, setMeeting] = useState<Meeting>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -65,7 +70,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
         body: JSON.stringify({
           ...fields,
           source,
-          workflow,
+          workflow: demo ? selectedWorkflow(analyticsEnabled(), workflow, selected) : workflow,
           page: location.pathname,
           searchEntry: searchEntry(),
           ...(source === "advisor" ? { type: "lead-capture", messages: messages?.slice(-8).map(m => ({role:m.role,content:m.content.slice(0,2000)})) } : {}),
@@ -186,6 +191,9 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
               : "A workflow, a bottleneck, or a question for our team…"}
           />
         </label>
+        {suggestion && <CheckboxInput label={"Add to my meeting request · " + suggestion}
+          description="Only the topic names will be shared. Your figures stay in this tab."
+          value={selected === suggestion} onChange={checked => setSelected(checked ? suggestion : "")}/>}
         {demo && (
           <details className="el-more">
             <summary>More about your team <em>(optional)</em></summary>

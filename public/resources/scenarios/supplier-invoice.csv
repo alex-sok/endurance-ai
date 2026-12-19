@@ -1,0 +1,4 @@
+Record type,Units invoiced (units),Units received (units),Invoiced unit price (USD),Invoice amount to check (USD),Method URL
+Fictional,500,480,12,240,https://endurancelabs.ai/research/workflow-costs#supplier-invoice
+Fictional,500,490,12,120,https://endurancelabs.ai/research/workflow-costs#supplier-invoice
+Fictional,500,500,12,0,https://endurancelabs.ai/research/workflow-costs#supplier-invoice
