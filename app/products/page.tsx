@@ -64,7 +64,7 @@ export default function Products() {
       <section className="wrap chapter ledger" id="first-year-cost">
         <Heading level={2}>How do you compare first-year software quotes?</Heading>
         <article className="ledger-text">
-          <Text as="p" display="block" size="lg">Give each vendor the same monthly volume and the same exception. Ask for setup, minimum fees, usage at peak volume, integration work, training and support. Confirm which items the quote already includes.</Text>
+          <Text as="p" display="block" size="lg">Ask vendors to itemize setup, minimum fees, usage at peak volume, integration work, training and support. For comparable first-year software quotes, give each vendor the same monthly volume and the same exception. Check which cost items the subscription already covers.</Text>
           <Text as="p" display="block" size="lg">For a dispatch trial, count an order only after you can verify it in the TMS. Include time spent on failed attempts and corrections. Compare the full first-year cost per verified order with the process you use today.</Text>
           <nav className={ui.links} aria-label="Compare a written offer">
             <GuideLink href="/pilots">Get an industry quote brief</GuideLink>

@@ -524,6 +524,9 @@ def check_evidence(pages):
     assert "pod-software" in pages[pod].ids and all(v in copy[pod] for v in ("Shipwell", "ReadyTMS", "LoadStop")), pod
     assert "prior-runs" in pages["/guides/freight-commission-audit"].ids
     assert "first-year-cost" in pages["/products"].ids
+    assert "quote" in pages["/pricing"].ids and "/pilots" in main["/pricing"]
+    assert "60 earners" in copy["/margins/pricing"] and "$33,000" in copy["/margins/pricing"]
+    assert "$240 to review" in copy["/tools/supplier-invoice"] and "total $800" in copy["/tools/design-fee"]
     for phrase in ["25.1% of all 375 recorded changes", "9.6% of the 94 new orders", "8.23", "exposure per duplicate load was $274.55", "1.56", "partial day", "605 exceptions", "38,015 audit lines"]:
         assert phrase in copy[research], (research, phrase)
     assert "38,015 audit lines" in copy["/margins/proof"] and "605 exceptions" in copy["/margins/proof"]
