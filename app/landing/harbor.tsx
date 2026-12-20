@@ -128,8 +128,8 @@ export function Harbor() {
       <div className="hero-caption wrap">
         <h1 id="headline">brainOS</h1>
         <p className="harbor-intro">
-          <strong className="tagline">An AI operating system for industrial groups.</strong>{" "}
-          AI agents match receipts to invoices, flag missing paperwork and draft orders for approval in the tools you already use.
+          <strong className="tagline">You did the work. Bill for all of it.</strong>{" "}
+          AI agents flag charges missing from your invoices and show you the proof, from a driver’s receipt to a signed change order.
         </p>
         <div className="hero-demo">
           <a className="btn" href="/demos">Try a demo <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>

@@ -47,14 +47,14 @@ export default function Home() {
           </div>
         </aside>
         <section id="belief" className="mission wrap" aria-labelledby="mission-title">
-          <div className="story">
+          <Stack className="story" gap={0}>
             <h2 id="mission-title">Give people time back.</h2>
             <p className="lead">An hour spent chasing a receipt is an hour of someone’s life. We sit down with the people doing the work to find where those hours go.</p>
-            <div className="actions">
+            <nav className="actions" aria-label="About Endurance">
               <a className="inline" href="/about">Meet Endurance</a>
               <a className="inline" href="/values">Our core values</a>
-            </div>
-          </div>
+            </nav>
+          </Stack>
         </section>
         <section className="wrap contact" id="contact" aria-labelledby="contact-title">
           <h2 id="contact-title">Assess one workflow with Alex or Ramzy.</h2>

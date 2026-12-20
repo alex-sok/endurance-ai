@@ -41,19 +41,25 @@
   margin: 2.625rem auto 0;
   aspect-ratio: 5 / 4;
   container-type: inline-size;
+  touch-action: manipulation;
 }
 
 .skyline {
-  --hairline-plate: var(--page);
-  --hairline-edge: var(--pm-secondary);
-  --hairline-hi: var(--pm-marker);
-  --hairline-mid: var(--pm-steel);
-  --hairline-lo: var(--pm-track);
-  --hairline-stroke: 1.1;
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
+
+/* Keep the steel edges in the same coordinate system as their faces. */
+.skyline svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+}
+
+.skyline :global(.hi) { stroke: var(--pm-marker); }
 
 .locations {
   --anchor: 50%;
@@ -142,13 +148,24 @@
 
 .solar .place::before {
   /* Include the sweep of the outer rotor in the Energy link. */
-  clip-path: polygon(0 0, 84% 0, 84% 69%, 100% 80%, 50% 100%, 0 80%);
+  width: 27cqw;
+  clip-path: polygon(0 0, 82% 0, 82% 69%, 96% 80%, 50% 100%, 0 80%);
+}
+
+.crane .place::before {
+  /* Cover the full span of the jib and the load at either end of its trip. */
+  clip-path: polygon(7% 0, 87% 0, 87% 69%, 100% 80%, 50% 100%, 0 80%, 7% 69%);
 }
 
 :is(.studio, .showroom, .factory) .place::before {
   top: auto;
   bottom: calc(100% + var(--reach));
   clip-path: polygon(14% 0, 86% 0, 100% 63%, 50% 100%, 0 63%);
+}
+
+.factory .place::before {
+  /* Follow the two stacks so the factory never intercepts the crane's load. */
+  clip-path: polygon(43% 0, 68% 0, 68% 30%, 85% 54%, 85% 69%, 50% 100%, 0 63%, 8% 43%, 43% 29%);
 }
 
 .place svg { color: var(--pm-secondary); }
@@ -178,6 +195,7 @@
 .skyline:has(svg:empty) ~ .motion { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .skyline :global(.sil) { transition: stroke .26s var(--pm-ease); }
   .city[data-arrival="waiting"] .skyline { opacity: .5; }
   .city[data-arrival="shown"] .skyline { transition: opacity 1.2s ease-out; }
   .place svg { transition: transform .36s, color .25s; }
@@ -196,7 +214,7 @@
 @media (max-width: 680px) {
   .city { padding-bottom: calc(var(--pm-space) + 4rem); }
   .scene { margin-top: 5rem; --showroom-lead: calc(4cqw + 2.5rem); }
-  .skyline { --hairline-stroke: .8; }
+  .skyline :is(line, :global(.sil)) { stroke-width: .55; }
   .tower { --reach: calc(7cqw + .625rem); }
   .studio { --anchor: 65%; }
   .factory { --anchor: 36%; }
