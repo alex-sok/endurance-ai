@@ -6,6 +6,10 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
+import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from xml.etree import ElementTree
@@ -16,6 +20,11 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 KEY = "3f9f076ac90383e4a230b171b2400caf"
 PUBLIC_PATH = re.compile(r"/(?:[a-z0-9-]+(?:/[a-z0-9-]+)*)?")
 PRIVATE = {"admin", "api", "mission", "portal", "system", "test", "staging", "investments", "logistics", "copperline", "proposals"}
+RELEASE = re.compile(rb"assets/landing\.js\?v=([0-9a-f]{12})(?![0-9a-f])")
+
+
+class RevisionPending(Exception):
+    """A public page is not yet serving the requested release."""
 
 
 class Direct(HTTPRedirectHandler):
@@ -25,10 +34,17 @@ class Direct(HTTPRedirectHandler):
 
 def fetch(path):
     req = Request(ORIGIN + path, headers={"User-Agent": "EndurancePublishCheck/1.0"})
-    with build_opener(Direct).open(req, timeout=25) as response:
-        if response.status != 200 or "noindex" in ",".join(response.headers.get_all("X-Robots-Tag", [])).lower():
-            raise ValueError("Unexpected status or indexing policy for " + path)
-        return response.read()
+    # urllib can wrap a connection timeout, or raise a read timeout directly.
+    for attempt in range(2):
+        try:
+            with build_opener(Direct).open(req, timeout=25) as response:
+                if response.status != 200 or "noindex" in ",".join(response.headers.get_all("X-Robots-Tag", [])).lower():
+                    raise ValueError("Unexpected status or indexing policy for " + path)
+                return response.read()
+        except (TimeoutError, URLError) as exc:
+            if attempt or not isinstance(getattr(exc, "reason", exc), TimeoutError):
+                raise
+            print(f"Timed out reading {path}, trying this GET once more.", file=sys.stderr)
 
 
 def public_path(path):
@@ -96,20 +112,59 @@ class Page(HTMLParser):
         return sha256(" ".join(" ".join(self.parts).split()).encode()).hexdigest()
 
 
-def verify(revision):
-    if not re.fullmatch("[0-9a-f]{40}", revision) or ("assets/landing.js?v=" + revision[:12]).encode() not in fetch("/"):
-        raise ValueError("Production revision changed or is not ready")
+def verified_html(path, revision):
+    html = fetch(path)
+    versions = {v.decode() for v in RELEASE.findall(html)}
+    if versions != {revision[:12]}:
+        seen = ", ".join(sorted(versions)) or "no release marker"
+        raise RevisionPending(f"{path} served {seen}, expected {revision[:12]}")
+    return html
 
 
 def snapshot(revision):
-    verify(revision)
+    if not re.fullmatch("[0-9a-f]{40}", revision):
+        raise ValueError("Invalid production revision")
+
+    def digest(path):
+        return Page(verified_html(path, revision).decode()).digest(path)
+
+    # Fingerprint the same homepage response that established readiness.
+    pages = {"/": digest("/")}
     paths = inventory(fetch("/sitemap.xml"))
-    def read(path):
-        return path, Page(fetch(path).decode()).digest(path)
+    paths.remove("/")
     with ThreadPoolExecutor(max_workers=4) as pool:
-        pages = dict(pool.map(read, paths))
-    verify(revision)
+        pages.update(zip(paths, pool.map(digest, paths)))
+    verified_html("/", revision)
     return {"revision": revision, "pages": pages}
+
+
+def wait_for_main(revision, repository):
+    def still_current():
+        head = subprocess.check_output(
+            ["gh", "api", f"repos/{repository}/commits/main", "--jq", ".sha"], text=True
+        ).strip()
+        if not re.fullmatch("[0-9a-f]{40}", head):
+            raise ValueError("Could not determine the current main revision")
+        return head == revision
+
+    # Only the read-only scan can repeat. Never replay a submission.
+    deadline = time.monotonic() + 360
+    while still_current():
+        try:
+            current = snapshot(revision)
+        except (RevisionPending, HTTPError) as exc:
+            if isinstance(exc, HTTPError) and exc.code not in (502, 503, 504):
+                raise
+            if time.monotonic() + 8 > deadline:
+                raise
+            print(f"{exc}. Waiting for production to settle.", file=sys.stderr)
+            time.sleep(8)
+        else:
+            if still_current():
+                return current
+            break
+    print("Superseded by a newer push to main. Skipping publication.")
+    return None
 
 
 def changes(before, after):
@@ -141,8 +196,11 @@ def main():
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--send", action="store_true", help="Send only the difference after live verification")
+    parser.add_argument("--wait-for-main", metavar="OWNER/REPO", help="Wait for a consistent release while this revision is main")
     args = parser.parse_args()
-    current = snapshot(args.revision)
+    current = wait_for_main(args.revision, args.wait_for_main) if args.wait_for_main else snapshot(args.revision)
+    if current is None:
+        return
     if args.previous:
         updated = changes(json.loads(args.previous.read_text()), current)
         print(len(updated), "changes among", len(current["pages"]), "current pages", flush=True)
