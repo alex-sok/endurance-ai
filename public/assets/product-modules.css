@@ -663,10 +663,23 @@
     linear-gradient(transparent 70%,var(--page) 98%)}
   .hero .identify {right:140%; font-size:.8125rem; padding-inline:.5rem; gap:.5rem}
   .hero .thread {width:40%}
+  .quay[data-scene="construction"] .identify {right:110%}
+  .quay[data-scene="construction"] .thread {width:10%}
   .hero-caption h1 {font-size:2.875rem}
   .hero-caption .harbor-intro {max-width:46vw; line-height:1.4; margin-top:.75rem}
   .harbor-intro .tagline {font-size:1rem; margin-bottom:.5rem}
   .hero-demo {margin-top:1rem}
+}
+/* Keep the low scene labels above their pins when the intro sits beside the picture. */
+@media (width > 47.5rem), (width >= 40.625rem) and (height <= 33.75rem) {
+  .hero .quay:is([data-scene="manufacturing"],[data-scene="dealerships"]) .load {
+    &::before {left:0; right:auto; translate:-50% -50%}
+    .identify {right:100%; translate:50% calc(-50% - var(--spacing-8))}
+    .thread {
+      width:var(--border-width); height:var(--spacing-8); translate:50% -50%;
+      background:linear-gradient(var(--pm-rim),var(--pm-marker));
+    }
+  }
 }
 @media(max-width:640px) {
   .pm-grid article {display:flex; align-items:stretch}
