@@ -16,30 +16,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Check public URL filtering
+      - name: Test public URL filtering and release verification
         run: python3 -B scripts/test-indexnow.py
-      - name: Wait for this version on the public domain
-        id: deploy
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for attempt in {1..45}; do
-            if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
-              echo "Superseded by a newer push to main."
-              exit 0
-            fi
-            if curl -fsS --max-time 12 https://endurancelabs.ai/ -o "$RUNNER_TEMP/home" &&
-               grep -Fq "assets/landing.js?v=${GITHUB_SHA:0:12}" "$RUNNER_TEMP/home"; then
-              echo "ready=true" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            sleep 8
-          done
-          echo "::error::The expected revision was not observed in production."
-          exit 1
       - name: Restore last published fingerprints
-        if: steps.deploy.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -49,9 +28,11 @@ jobs:
             gh run download "$prior" --name public-page-hashes --dir "$RUNNER_TEMP/prior"
             test -s "$RUNNER_TEMP/prior/pages.json"
           fi
-      - name: Compare canonical pages and notify IndexNow
-        if: steps.deploy.outputs.ready == 'true'
+      - name: Verify production, compare canonical pages and notify IndexNow
+        id: publish
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           previous=()
           if [[ -s "$RUNNER_TEMP/prior/pages.json" ]]; then
@@ -59,10 +40,13 @@ jobs:
           else
             echo "::notice::First run or expired history. Creating baseline only."
           fi
-          python3 -B scripts/indexnow.py --revision "$GITHUB_SHA" --output "$RUNNER_TEMP/pages.json" \
-            "${previous[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -B scripts/indexnow.py --revision "$GITHUB_SHA" --wait-for-main "$GITHUB_REPOSITORY" \
+            --output "$RUNNER_TEMP/pages.json" "${previous[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ -s "$RUNNER_TEMP/pages.json" ]]; then
+            echo "verified=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.deploy.outputs.ready == 'true'
+        if: steps.publish.outputs.verified == 'true'
         with:
           name: public-page-hashes
           path: ${{ runner.temp }}/pages.json

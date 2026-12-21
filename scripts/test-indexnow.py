@@ -1,11 +1,126 @@
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError, URLError
 
 import indexnow as idx
 
 
+REVISION = "a" * 40
+OLD = "b" * 40
+SITEMAP = (f"<urlset><url><loc>{idx.ORIGIN}/</loc></url>"
+           f"<url><loc>{idx.ORIGIN}/tools</loc></url></urlset>").encode()
+
+
+def page(path="/", version=REVISION):
+    canonical = idx.ORIGIN if path == "/" else idx.ORIGIN + path
+    return (f'<title>Page</title><link rel="canonical" href="{canonical}">'
+            f'<main>Text<a href="/tools">Go</a></main>'
+            f'<script src="/assets/landing.js?v={version[:12]}"></script>').encode()
+
+
+class DeploymentTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.output = Path(directory.name) / "pages.json"
+        previous = self.output.with_name("previous.json")
+        previous.write_text(json.dumps({"pages": {"/": "old"}}))
+        argv = ["indexnow.py", "--revision", REVISION, "--wait-for-main", "owner/repo",
+                "--previous", str(previous), "--output", str(self.output), "--send"]
+        self.mock("sys.argv", argv)
+        self.mock("builtins.print")
+        self.head = self.mock("indexnow.subprocess.check_output", return_value=REVISION)
+        self.sleep = self.mock("indexnow.time.sleep")
+        self.fetch = self.mock("indexnow.fetch")
+        self.notify = self.mock("indexnow.notify")
+
+    def mock(self, *args, **kwargs):
+        p = patch(*args, **kwargs)
+        self.addCleanup(p.stop)
+        return p.start()
+
+    def test_waits_for_one_consistent_snapshot_then_sends_once(self):
+        self.fetch.side_effect = [
+            page(version=OLD),                         # deployment still rolling out
+            page(), SITEMAP, page("/tools", OLD),      # mixed releases
+            page(), SITEMAP, page("/tools"), page(version=OLD),  # changed during scan
+            page(), SITEMAP, page("/tools"), page(),
+        ]
+        idx.main()
+        self.assertEqual(self.sleep.call_count, 3)
+        self.notify.assert_called_once_with(["/", "/tools"])
+        self.assertEqual(json.loads(self.output.read_text()), {
+            "revision": REVISION,
+            "pages": {p: idx.Page(page(p).decode()).digest(p) for p in ["/", "/tools"]},
+        })
+
+    def test_newer_main_discards_completed_scan(self):
+        self.head.side_effect = [REVISION, OLD]
+        self.fetch.side_effect = [page(), SITEMAP, page("/tools"), page()]
+        idx.main()
+        self.notify.assert_not_called()
+        self.assertFalse(self.output.exists())
+
+    def test_only_transient_gateway_errors_wait(self):
+        self.fetch.side_effect = [HTTPError(idx.ORIGIN, 503, "Unavailable", {}, None),
+                                  HTTPError(idx.ORIGIN, 403, "Forbidden", {}, None)]
+        with self.assertRaises(HTTPError) as error:
+            idx.main()
+        self.assertEqual(error.exception.code, 403)
+        self.sleep.assert_called_once()
+        self.notify.assert_not_called()
+
+    @patch("indexnow.time.monotonic", side_effect=[0, 360])
+    def test_unpublished_revision_times_out(self, clock):
+        self.fetch.return_value = b"missing release"
+        with self.assertRaisesRegex(idx.RevisionPending, "no release marker"):
+            idx.main()
+        self.sleep.assert_not_called()
+        self.notify.assert_not_called()
+        self.assertFalse(self.output.exists())
+
+    def test_policy_violation_fails_immediately(self):
+        self.fetch.return_value = b'<meta name="robots" content="noindex">' + page()
+        with self.assertRaisesRegex(ValueError, "Excluded page"):
+            idx.main()
+        self.sleep.assert_not_called()
+        self.notify.assert_not_called()
+        self.assertFalse(self.output.exists())
+
+    def test_ambiguous_submission_failure_is_never_replayed(self):
+        self.fetch.side_effect = [page(), SITEMAP, page("/tools"), page()]
+        self.notify.side_effect = TimeoutError
+        with self.assertRaises(TimeoutError):
+            idx.main()
+        self.notify.assert_called_once()
+        self.assertFalse(self.output.exists())
+
+
 class PublicationTests(unittest.TestCase):
+    @patch("builtins.print")
+    @patch("indexnow.build_opener")
+    def test_only_get_timeouts_get_a_second_attempt(self, opener, log):
+        response = MagicMock()
+        response.__enter__.return_value.status = 200
+        response.__enter__.return_value.read.return_value = b"page"
+        request = opener.return_value.open
+        request.side_effect = [URLError(TimeoutError()), response]
+        self.assertEqual(idx.fetch("/"), b"page")
+        self.assertEqual(request.call_count, 2)
+        request.reset_mock()
+        request.side_effect = TimeoutError
+        with self.assertRaises(TimeoutError):
+            idx.fetch("/")
+        self.assertEqual(request.call_count, 2)
+        request.reset_mock()
+        request.side_effect = URLError("certificate failure")
+        with self.assertRaises(URLError):
+            idx.fetch("/")
+        request.assert_called_once()
+
     def test_scope(self):
         for path in ["/", "/brain-os", "/use-cases/freight-brokerage"]:
             self.assertTrue(idx.public_path(path))
