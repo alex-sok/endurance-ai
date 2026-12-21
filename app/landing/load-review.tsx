@@ -7,7 +7,7 @@ import { Stack } from "@astryxdesign/core/Stack";
 import { GuideLink } from "@/app/guides/guide-link";
 import {
   ArrowRight, ArrowUpRight, ChartNoAxesCombined, Check, CircleDashed, FileCheck2,
-  FileText, MoveRight, Paperclip, ReceiptText, RotateCcw, Truck, UsersRound,
+  FileText, Minus, MoveRight, Paperclip, Plus, ReceiptText, RotateCcw, Truck, UsersRound,
 } from "lucide-react";
 
 function Report({ matched }: { matched: boolean }) {
@@ -159,6 +159,8 @@ function Manifest({ matched, step, select, toggle }: {
 }
 
 export function LoadReview() {
+  const details = useRef<HTMLDetailsElement>(null);
+  const [expanded, setExpanded] = useState(false);
   const [matched, setMatched] = useState(false);
   const [step, setStep] = useState(0);
   const controls = useRef<(HTMLButtonElement | null)[]>([]);
@@ -172,20 +174,34 @@ export function LoadReview() {
 
   useEffect(() => {
     const heroLink = document.querySelector('.quay a[href="#how-it-works"]');
-    const showAnswer = () => setStep(0);
+    const showAnswer = () => {
+      if (details.current) details.current.open = true;
+      setStep(0);
+    };
+    const followLink = () => {
+      if (location.hash === "#how-it-works" || location.hash === "#product") showAnswer();
+    };
+    followLink();
     heroLink?.addEventListener("click", showAnswer);
-    return () => heroLink?.removeEventListener("click", showAnswer);
+    window.addEventListener("hashchange", followLink);
+    return () => {
+      heroLink?.removeEventListener("click", showAnswer);
+      window.removeEventListener("hashchange", followLink);
+    };
   }, []);
 
   return (
-    <>
-      <section className="pm-section" id="brain" aria-labelledby="brain-title">
+    <details id="freight" ref={details} onToggle={event => setExpanded(event.currentTarget.open)}>
+      <summary className="pm-width">
+        <Stack as="span" paddingBlock={6} direction="horizontal" hAlign="between" vAlign="center">
+          <strong>Try a freight example with sample records</strong>
+          {expanded ? <Minus aria-hidden="true"/> : <Plus aria-hidden="true"/>}
+        </Stack>
+      </summary>
+      <section className="pm-section" id="freight-teams" aria-labelledby="freight-title">
         <div className="pm-width">
-          <h2 id="brain-title">AI for everyday operations.</h2>
-          <Stack className="pm-intro" gap={2}>
-            <p>How much of Monday morning goes into finding out what changed on Friday?</p>
-            <p>brainOS brings together the information scattered across your business so your team knows what needs attention.</p>
-          </Stack>
+          <h2 id="freight-title">How can a receipt be missing if you have it?</h2>
+          <p className="pm-intro">Dispatch has it in a message. The person preparing invoices needs it on the load.</p>
           <div className="pm-grid" role="group" aria-label="Interactive example with sample data">
             <article>
               <Stack className="pm-art" hAlign="center" vAlign="center" gap={0}><Thread matched={matched}/></Stack>
@@ -244,8 +260,11 @@ export function LoadReview() {
           <p className="pm-billing-guide">
             <GuideLink className="inline" href="/guides/unbilled-loads">Get the unbilled loads checklist <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
           </p>
+          <p className="pm-billing-guide">
+            <GuideLink className="inline" href="/guides/mcleod-order-entry">See how dispatchers check orders in McLeod <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
+          </p>
         </div>
       </section>
-    </>
+    </details>
   );
 }

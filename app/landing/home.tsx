@@ -7,7 +7,8 @@ import { IndustryHero } from "./industry-hero";
 import { LoadReview } from "./load-review";
 import { Growth } from "./growth";
 import { CityAtWork } from "./city-at-work";
-import { Enterprise, IndustryDemos, LastMile } from "./product-modules";
+import { IndustryExamples } from "./industry-examples";
+import { Delivery, Enterprise, Founders, IndustryDemos } from "./product-modules";
 
 export default function Home() {
   return (
@@ -15,7 +16,7 @@ export default function Home() {
       <main id="main" className="pm-home">
         <IndustryHero/>
         <IndustryDemos/>
-        <LoadReview/>
+        <IndustryExamples/>
         <section className="pm-study" id="approach" aria-labelledby="assess">
           <Stack className="pm-width" hAlign="start" gap={4}>
             <h2 id="assess">A practical way to put AI to work.</h2>
@@ -29,7 +30,11 @@ export default function Home() {
             </nav>
           </Stack>
         </section>
-        <aside className="pm-study" aria-labelledby="study-title">
+        <Founders/>
+        <Delivery/>
+        <Growth/>
+        <Enterprise/>
+        <aside className="pm-study" id="field-test" aria-labelledby="study-title">
           <Stack className="pm-width" hAlign="start" gap={4}>
             <h3 id="study-title">We were two trucks apart</h3>
             <Stack className="pm-findings" gap={4}>
@@ -41,25 +46,14 @@ export default function Home() {
               <a className="inline" href="/case-studies/freight-load-planning">See the test and its limits</a>
               <a className="inline" href="/brain-os/use-cases">Read the dispatch study</a>
               <a className="inline" href="/research/freight-operations">Check the freight data</a>
+              <a className="inline" href="/margins/proof">Read the Margins audit</a>
             </nav>
           </Stack>
         </aside>
-        <LastMile/>
-        <Growth/>
-        <Enterprise/>
+        <LoadReview/>
         <CityAtWork/>
-        <section id="belief" className="mission wrap" aria-labelledby="mission-title">
-          <Stack className="story" gap={0}>
-            <h2 id="mission-title">The morning after the demo</h2>
-            <p className="lead">An AI model can read a receipt. Your billing team knows which customer will send the invoice back without it. At Endurance, we build that knowledge into the tools you already use so you can run your morning without us in the room.</p>
-            <nav className="actions" aria-label="About Endurance">
-              <a className="inline" href="/about">Meet Endurance</a>
-              <a className="inline" href="/values">Our core values</a>
-            </nav>
-          </Stack>
-        </section>
         <section className="wrap contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">What did you have to chase down today?</h2>
+          <h2 id="contact-title">What did your team have to check twice this week?</h2>
           <Stack className="actions" direction="horizontal" vAlign="center">
             <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough</a>
             <a className="btn ghost" href="/demos">Try a demo</a>

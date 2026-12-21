@@ -187,7 +187,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
             rows={2}
             name="message"
             placeholder={demo
-              ? "We spend Fridays chasing signed change orders so we can bill."
+              ? "We check every revised drawing by hand before we send it to the field."
               : "A workflow, a bottleneck, or a question for our team…"}
           />
         </label>

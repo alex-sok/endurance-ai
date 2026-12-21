@@ -19,9 +19,9 @@ const locations = [
     href: "/use-cases/real-estate/workflows/property-diligence",
   },
   {
-    name: "Construction", style: styles.crane, app: "cn-change-orders",
-    task: "Find a signed change order missing from a bill",
-    href: "/use-cases/construction/workflows/change-order-billing",
+    name: "Construction", style: styles.crane, app: "cn-addenda",
+    task: "Check a bid against the latest addendum",
+    href: "/use-cases/construction/workflows/bid-addenda",
   },
   {
     name: "Architecture", style: styles.studio, app: "drawing-review",
@@ -71,7 +71,7 @@ export function CityAtWork() {
     <section className={styles.city} id="city" aria-labelledby="city-title">
       <header className={styles.heading}>
         <h2 id="city-title">A city at work</h2>
-        <p>Endurance builds AI for industrial groups, logistics operators and architecture firms. Pick a location to try a task.</p>
+        <p>Pick a location to try a task on the factory floor, at a construction site or in an architect’s studio.</p>
       </header>
       {/* Scope the figure around its controls. Hairline's default flat palette
           targets direct SVG children, while this scene lights each face. */}

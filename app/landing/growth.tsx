@@ -109,7 +109,7 @@ export function Growth() {
       <div className="pm-width">
         <div className="story">
           <h2 id="growth-title">When do you stop the clock?</h2>
-          <p className="lead">When the invoice is ready to send. If a ten-minute invoice takes one minute to draft and four to check, you’ve saved five.</p>
+          <p className="lead">When the estimate is ready to send. If a ten-minute estimate takes one minute to draft and four to check, you’ve saved five.</p>
           <p className="lead">Our goal is to show a return on one task in 90 days, counting software, setup and review.</p>
           <button type="button" className="quiet pm-estimate" aria-haspopup="dialog" aria-controls="savings-dialog"
             onClick={openCalculator}>
