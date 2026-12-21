@@ -2,19 +2,16 @@ import { Stack } from "@astryxdesign/core/Stack";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { GraceChat } from "../artfield/grace-chat";
-import { IndustryHero } from "./industry-hero";
-import { LoadReview } from "./load-review";
+import { IndustryShowcase } from "./industry-hero";
 import { Growth } from "./growth";
 import { CityAtWork } from "./city-at-work";
-import { Enterprise, IndustryDemos, LastMile } from "./product-modules";
+import { Enterprise, LastMile } from "./product-modules";
 
 export default function Home() {
   return (
     <Frame current="/">
       <main id="main" className="pm-home">
-        <IndustryHero/>
-        <IndustryDemos/>
-        <LoadReview/>
+        <IndustryShowcase/>
         <section className="pm-study" aria-labelledby="assess">
           <Stack className="pm-width" hAlign="start" gap={4}>
             <h3 id="assess">What would one workflow be worth?</h3>
@@ -37,6 +34,7 @@ export default function Home() {
             <div className="pm-findings">
               <p>One customer reported that planning a truckload from a packing list took <strong>30 seconds with brainOS</strong>, down from two hours by hand.</p>
               <p>In a separate review of 24,299 priced loads at one brokerage, Margins caught 20 duplicate loads before payment.</p>
+              <p>On <GuideLink href="/guides/unbilled-loads">sample load 608</GuideLink>, matching a $200 unloading receipt raises the draft invoice from $2,400 to $2,600.</p>
             </div>
             <nav aria-label="Freight evidence">
               <a className="inline" href="/brain-os/use-cases">Read the dispatch study</a>

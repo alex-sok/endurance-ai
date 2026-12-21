@@ -1,12 +1,13 @@
 import type { TopicPath } from "@/lib/industry-pages";
 
-type HeroScene = {
-  id: string;
+export type HeroScene = {
+  id: "construction" | "real-estate" | "manufacturing" | "dealerships" | "port";
   name: string;
   alt: string;
   question: string;
   action: string;
   app?: string;
+  demo?: { id: string; page: string };
   href: TopicPath | "#how-it-works";
 };
 
@@ -18,6 +19,7 @@ export const heroScenes: HeroScene[] = [
     question: "Extra work billed?",
     action: "Check a signed change order against the bill",
     app: "cn-change-orders",
+    demo: { id: "construction", page: "wip" },
     href: "/use-cases/construction/workflows/change-order-billing",
   },
   {
@@ -27,6 +29,7 @@ export const heroScenes: HeroScene[] = [
     question: "Ready to close?",
     action: "Find missing documents in a property deal",
     app: "re-diligence",
+    demo: { id: "realEstate", page: "diligence" },
     href: "/use-cases/real-estate/workflows/property-diligence",
   },
   {
@@ -45,6 +48,7 @@ export const heroScenes: HeroScene[] = [
     question: "Claim paid?",
     action: "Check the manufacturer's payment on a warranty claim",
     app: "ad-warranty",
+    demo: { id: "dealer", page: "operations" },
     href: "/use-cases/auto-dealerships/workflows/warranty-claim-follow-up",
   },
   {
@@ -53,6 +57,7 @@ export const heroScenes: HeroScene[] = [
     alt: "A crane lifts a single orange container from a ship at the quay.",
     question: "Ready to bill?",
     action: "Inspect load 608 in a sample billing review",
+    demo: { id: "freight", page: "loads" },
     href: "#how-it-works",
   },
 ];

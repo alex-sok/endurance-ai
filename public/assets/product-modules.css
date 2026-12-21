@@ -183,7 +183,7 @@
   min-height:21rem; aspect-ratio:1.14; display:grid; place-items:center; position:relative;
   width:100%; isolation:isolate; font-variant-numeric:tabular-nums;
 }
-/* Line up the three views of the same load, including the matched state. */
+/* Line up the three views of the same record, including the matched state. */
 @media (min-width:961px) {
   #brain .pm-window {display:flex; flex-direction:column; min-height:clamp(18rem,23.5vw,20.5rem)}
   .pm-checklist ul,.pm-conversation {flex:1; align-content:space-around}
@@ -216,6 +216,16 @@
 }
 .pm-graph {display:block; width:100%; margin:1rem 0 .4rem; overflow:visible}
 .pm-dates {justify-content:space-between; font-size:.75rem; letter-spacing:0}
+.pm-tally {flex:1; padding-block-start:var(--spacing-4); color:var(--pm-secondary)}
+.pm-gauge {position:relative; width:min(72%,11rem); aspect-ratio:1; color:var(--muted)}
+.pm-gauge svg {position:absolute; inset:0; width:100%; height:100%}
+.pm-gauge circle:last-child {transition:stroke-dashoffset .5s var(--pm-ease)}
+.pm-gauge .pm-amount {font-size:clamp(1.5rem,2.1vw,2rem)}
+.pm-example-head {margin-block-end:var(--pm-chapter)}
+.pm-example-head .pm-intro {margin-block-end:0}
+.pm-home .pm-open-demo {
+  display:inline-flex; flex:none; gap:var(--spacing-2); align-items:center; min-height:var(--site-hit); color:var(--pm-soft);
+}
 .pm-checklist ul {display:grid; gap:.84rem; padding:1.2rem 1.25rem; list-style:none}
 .pm-checklist li {display:flex; align-items:center; gap:.7rem; color:var(--soft)}
 .pm-checklist li svg,.pm-payout dt svg,.pm-attachment svg:last-child:not(:only-child) {color:var(--pm-check)}
@@ -249,7 +259,7 @@
 .pm-conversation > div + div .pm-face {background:var(--pm-raised)}
 .pm-attachment {display:inline-flex; align-items:center; gap:.38rem; padding:.35rem .55rem; background:var(--pm-overlay); border-radius:.34rem; margin-top:.68rem; font-size:.9em}
 
-/* The shipment review */
+/* Review the evidence for the selected industry. */
 .pm-connect {grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .pm-billing-guide {text-align:center;margin-top:1.5rem}
 .pm-billing-guide a {display:inline-flex; align-items:center; gap:.4rem; min-height:2.75rem}
@@ -328,6 +338,7 @@
   font-size:.975rem; color:var(--pm-secondary); white-space:nowrap;
 }
 .pm-demos :is(button,a):hover {color:var(--ink)}
+.pm-demos button[aria-pressed="true"] {color:var(--ink); text-decoration:underline; text-underline-offset:var(--spacing-2)}
 .pm-demos .pm-width svg {width:.92rem}
 .pm-demos a:hover svg {color:var(--ink); transform:translateX(2px)}
 
@@ -513,6 +524,7 @@
 .pm-study p {margin:0; max-width:52ch}
 .pm-study strong {color:var(--ink); font-weight:500}
 .pm-study .pm-findings,.pm-study nav {display:grid; gap:1rem}
+.pm-findings a {color:var(--ink); text-decoration:underline; text-underline-offset:.2em}
 .pm-study nav {justify-items:start; justify-self:end; gap:.125rem}
 .pm-study nav .inline {width:fit-content; text-wrap:balance}
 .pm-study {border-bottom:1px solid var(--pm-hairline)}
@@ -572,7 +584,7 @@
   .pm-spec-nav :is(h3,p) {grid-column:1/3; margin:0; max-width:52ch}
   .pm-relay {grid-area:1/3/5/4; place-self:center; margin:0}
   .pm-spec-nav .inline {min-height:2.75rem; width:fit-content}
-  .pm-demos .pm-width {display:grid; grid-template-columns:repeat(5,auto); gap:.5rem 1rem}
+  .pm-demos .pm-width {display:grid; grid-template-columns:repeat(6,auto); gap:.5rem 1rem}
   .pm-demos .pm-width h2 {grid-column:1/-1; margin-bottom:.5rem}
   .pm-connect {grid-template-columns:.85fr 1.65fr}
   .pm-workspace {width:90%}
@@ -595,6 +607,7 @@
   .hero-demo .btn {font-size:.9375rem; padding-inline:1rem; gap:.625rem; min-height:2.75rem}
   .hero-demo small {font-size:.8125rem}
   .pm-intro {font-size:1.0625rem; margin-top:.75rem}
+  .pm-example-head {flex-direction:column}
   .pm-explore {gap:.625rem 1.5rem; flex-wrap:wrap}
   .pm-connect {grid-template-columns:minmax(0,1fr)}
   .pm-tabs {grid-template-rows:auto; grid-template-columns:repeat(4,1fr); border-right:0; border-bottom:1px solid var(--pm-hairline)}
