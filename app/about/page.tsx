@@ -1,3 +1,4 @@
+import { CompanyReference } from "./company-reference";
 import { Stack } from "@astryxdesign/core/Stack";
 import { plan } from "@/app/case-studies/freight-load-planning/records";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -110,8 +111,7 @@ export default function AboutPage() {
             </Stack>
           </Stack>
         </section>
-        <section id="services" className="about-section" aria-labelledby="services-title">
-          <Stack className="about-section-heading" gap={0}><h2 id="services-title">What Endurance does</h2></Stack>
+        <CompanyReference id="services" title="What Endurance does">
           <Stack className="about-section-body" gap={0}>
             <h3>How many can we use?</h3>
             <p>A planner counts 92 housings. Another job reserves 12. Nobody touches the shelf. The answer to “How many are there?” stays at 92. The answer to “How many can we use?” falls to 80. brainOS shows the planner both records.</p>
@@ -121,17 +121,15 @@ export default function AboutPage() {
               <a href="/products">See all products</a>
             </Stack>
           </Stack>
-        </section>
-        <section id="difference" className="about-section" aria-labelledby="difference-title">
-          <Stack className="about-section-heading" gap={0}><h2 id="difference-title">What we’ve learned</h2></Stack>
+        </CompanyReference>
+        <CompanyReference id="difference" title="What we’ve learned">
           <Stack className="about-section-body" gap={0} hAlign="start">
             <h3>The count was right. Was the plan?</h3>
             <p>A planner and brainOS eventually agreed on {plan.repeat} trucks for one shipment. Two plans can use the same number of trucks and put different pieces on each one. The planner still had to check what went where.</p>
             <a className="about-text-link" href="/case-studies/freight-load-planning#truck-count">Read the test and its limits</a>
           </Stack>
-        </section>
-        <section id="customers" className="about-section" aria-labelledby="customers-title">
-          <Stack className="about-section-heading" gap={0}><h2 id="customers-title">Where this works</h2></Stack>
+        </CompanyReference>
+        <CompanyReference id="customers" title="Where this works">
           <Stack className="about-section-body" gap={0}>
             <p className="about-body-intro">A planner checks a reservation. An estimator checks a revised bid. An architect checks a drawing against a specification. In each case, the answer depends on a second record.</p>
             <p>Try these three examples with sample records. To see what happened in daily use, follow our study of one freight brokerage.</p>
@@ -141,9 +139,8 @@ export default function AboutPage() {
               <GuideLink href="/use-cases">All industries</GuideLink>
             </Stack>
           </Stack>
-        </section>
-        <section id="process" className="about-section" aria-labelledby="process-title">
-          <Stack className="about-section-heading" gap={0}><h2 id="process-title">How we work</h2></Stack>
+        </CompanyReference>
+        <CompanyReference id="process" title="How we work">
           <Stack className="about-section-body" gap={0}>
             <h3>Bring a job you know well.</h3>
             <p>In 30 minutes, Alex or Ramzy will walk through it with you. Where did someone stop to check? Which detail changed the answer? How would you know if brainOS got it right?</p>
@@ -154,17 +151,15 @@ export default function AboutPage() {
               <GuideLink href="/#work">See the delivery plan</GuideLink>
             </Stack>
           </Stack>
-        </section>
-        <section id="facts" className="about-section about-facts-section" aria-labelledby="facts-title">
-          <Stack className="about-section-heading" gap={0}><h2 id="facts-title">Key facts</h2></Stack>
+        </CompanyReference>
+        <CompanyReference id="facts" title="Key facts">
           <Stack className="about-section-body" gap={0}>
             <table className="about-facts-table" aria-labelledby="facts-title">
               <tbody>{facts.map(fact => <tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody>
             </table>
           </Stack>
-        </section>
-        <section id="faq" className="about-section about-faq-section" aria-labelledby="faq-title">
-          <Stack className="about-section-heading" gap={0}><h2 id="faq-title">Frequently asked questions</h2></Stack>
+        </CompanyReference>
+        <CompanyReference id="faq" title="Frequently asked questions">
           <Stack className="about-section-body about-faq-list" gap={0}>
             {faqs.map(({ question, answer, links }) => (
               <article key={question}>
@@ -176,7 +171,12 @@ export default function AboutPage() {
               </article>
             ))}
           </Stack>
-        </section>
+        </CompanyReference>
+        <Stack as="section" className="founder-note" gap={5} hAlign="start" aria-label="A note from the founders">
+          <p>The person who catches a mistake can usually tell you where to look for it. That’s who we sit with first.</p>
+          <p>Ramzy, Alex and Sid</p>
+          <a className="inline" href="/book">Walk us through one job</a>
+        </Stack>
       </Stack>
     </main>
   </Frame>;

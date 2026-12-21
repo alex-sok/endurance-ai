@@ -93,6 +93,9 @@ export function Frame({ current, children }: { current: string; children: ReactN
     </header>
     {children}
     <footer className="foot">
+      <figure className="bay-dusk" aria-hidden="true">
+        <img src={asset("/assets/home/waterfront.webp")} alt="" loading="lazy" decoding="async" width="2016" height="672"/>
+      </figure>
       <div className="wrap">
         <div className="foot-top">
           <div><Brand/><p>Research and engineering<br/>in San Francisco, California.</p><a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a></div>

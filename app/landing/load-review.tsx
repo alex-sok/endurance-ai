@@ -194,7 +194,7 @@ export function LoadReview() {
     <details id="freight" ref={details} onToggle={event => setExpanded(event.currentTarget.open)}>
       <summary className="pm-width">
         <Stack as="span" paddingBlock={6} direction="horizontal" hAlign="between" vAlign="center">
-          <strong>Try a freight example with sample records</strong>
+          <strong>Match a $200 receipt to load 608</strong>
           {expanded ? <Minus aria-hidden="true"/> : <Plus aria-hidden="true"/>}
         </Stack>
       </summary>

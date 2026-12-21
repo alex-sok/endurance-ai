@@ -49,8 +49,11 @@ function glazing(pen, m, x, y, w, d, z, h, floors, bays, fins = false) {
     for (let i = 0; i < floors; i++) {
       const j = (i*i + 3*i + floors + (left ? 1 : 3)) % count;
       const a = j/count, b = (j+1)/count, bottom = i/floors, top = (i+1)/floors;
+      // The sun catches a handful of occupied rooms in the taller offices.
+      const lit = floors >= 6 && (i + (left ? 2 : 4)) % 5 === 0;
       face([at(a,bottom), at(b,bottom), at(b,top), at(a,top)],
-        i%3 ? "var(--pm-shadow)" : "var(--pm-rim)");
+        lit ? "color-mix(in srgb, var(--pm-pending) 65%, var(--page))"
+          : i%3 ? "var(--pm-shadow)" : "var(--pm-rim)");
     }
     lines(bands, 0, fins ? 1.12 : .78);
     lines(bands, left ? 40 : 22, .27);
@@ -312,6 +315,38 @@ function dealership({ group, P, pen }, m) {
   }
 }
 
+// The delivery lane runs behind the front three blocks. Animate a single
+// rigid group in world coordinates so its wheels track the roadway.
+function delivery(svg, project, m) {
+  const truck = mk("g", { "data-vehicle": "delivery" }, svg);
+  const [x0, y0] = project(0, 0, 0);
+  const local = (x, y, z) => {
+    const [u,v] = project(x,y,z);
+    return [u-x0,v-y0];
+  };
+  const { box, line, face, plane } = brush(truck, local);
+  plane(-7, -2.9, 14, 6, 0, "var(--pm-shadow-deep)");
+  box(-6, -2.25, 12, 4.5, 1, 1, m.metal, false);
+  box(-6.6, -2.4, 8.6, 4.8, 2, 4.8, m.concrete);
+  box(2.4, -2.35, 4, 4.7, 1.65, 3.85, m.container);
+  face([[6.45,-2,3.6],[6.45,2,3.6],[6.45,2,5.1],[6.45,-2,5.1]], m.darkGlass);
+  face([[3.3,2.4,3.6],[6,2.4,3.6],[6,2.4,5.1],[3.3,2.4,5.1]], m.darkGlass);
+  for (const y of [-2,1]) line([[6.5,y,2.3],[6.5,y+1,2.3]], "var(--pm-marker)", .64);
+  for (const x of [-4.5,4.6]) {
+    const [cx,cy] = local(x,2.5,1.2);
+    mk("ellipse", {cx,cy,rx:.93,ry:1.4,fill:steel(0),stroke:steel(43),"stroke-width":.26}, truck);
+  }
+  function drive(time) {
+    const t = (time + 6) % 26;
+    const x = -80 + 160 * travel(t,0,18);
+    const [u,v] = project(x,32,-.6);
+    truck.setAttribute("transform", "translate(" + r2(u) + " " + r2(v) + ")");
+    truck.setAttribute("opacity", String(travel(t,0,1.4) * (1 - travel(t,16.6,18))));
+  }
+  drive(0);
+  return drive;
+}
+
 // Native links own hit testing and focus. Draw back to front so rising
 // districts keep their depth order without shifting the labels.
 export function drawCity(stage, svg) {
@@ -337,10 +372,11 @@ export function drawCity(stage, svg) {
   skyline(parcel(null, -62, 0).pen, m, "west");
   skyline(parcel(null, 0, -62).pen, m, "east");
   yard(parcel(null, 0, 0).pen, m);
-  const turn = energy(parcel("inspection", -62, 62), m);
-  const moveCrane = construction(parcel("cn-change-orders", 62, -62), m);
-  studio(parcel("drawing-review", 0, 62).pen, m);
+  const moveCrane = construction(parcel("cn-addenda", 62, -62), m);
   factory(parcel("shortages", 62, 0), m);
+  const drive = delivery(svg, project, m);
+  const turn = energy(parcel("inspection", -62, 62), m);
+  studio(parcel("drawing-review", 0, 62).pen, m);
   dealership(parcel("ad-parts", 62, 62), m);
 
   // Hairline's shared clock sleeps offscreen. Advance by visible time only,
@@ -353,6 +389,7 @@ export function drawCity(stage, svg) {
       seconds += dt;
       turn(seconds);
       moveCrane(seconds);
+      drive(seconds);
     }
     if (lifting) {
       lifting = false;

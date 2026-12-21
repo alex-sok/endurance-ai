@@ -514,3 +514,46 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 @media (prefers-reduced-motion:reduce) {
   .endurance-site :is(a,button,summary) {transition:none}
 }
+
+/* End of the working day, below the last call to action. */
+.endurance-site .bay-dusk {margin:0 auto; width:min(100%,120rem); pointer-events:none}
+.bay-dusk img {
+  display:block; width:100%; height:clamp(10rem,24vw,30rem);
+  object-fit:cover; object-position:50% 55%;
+  mask-image:linear-gradient(transparent,currentColor 20% 70%,transparent);
+}
+.endurance-site .foot:has(.bay-dusk) {border-top:none}
+.endurance-site .bay-dusk + .wrap .foot-top {padding-top:var(--site-gap)}
+.endurance-site .about-hero .model.city {position:relative; isolation:isolate}
+.about-hero .model.city::after {
+  content:""; position:absolute; pointer-events:none; inset:12% 0 20%; opacity:.55;
+  background:radial-gradient(ellipse 48% 15% at 42% 50%,color-mix(in srgb,var(--soft) 22%,transparent), transparent),
+    radial-gradient(ellipse 42% 10% at 66% 67%,color-mix(in srgb,var(--soft) 26%,transparent),transparent);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .about-hero .model.city::after {animation:bay-mist 4s ease-out both}
+  @keyframes bay-mist {from {transform:translateX(-7%); opacity:.95}}
+}
+
+
+.missing-page {padding-block:var(--section-space); display:grid; align-items:center; gap:var(--site-gap); grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.missing-page h1 {font-size:var(--site-heading)}
+.missing-page p {color:var(--site-secondary); max-width:38ch}
+.missing-page svg {width:min(100%,29rem); margin-inline:auto}
+
+
+.endurance-site .company-reference {border-top:var(--border-width) solid var(--line)}
+.company-reference summary {display:flex; justify-content:space-between; align-items:center; gap:var(--spacing-5); padding-block:var(--spacing-6)}
+.company-reference h2 {font-size:clamp(1.25rem,2vw,1.65rem); font-weight:490; letter-spacing:-.033em}
+.company-reference summary svg {color:var(--site-secondary); flex-shrink:0}
+.company-reference summary:hover svg {color:var(--ink)}
+.company-reference[open] summary svg {transform:rotate(45deg)}
+.company-reference .about-section-body {max-width:72ch; padding-block:var(--spacing-3) var(--site-gap)}
+.company-reference .about-section-body h3 {color:var(--ink); margin-bottom:var(--spacing-2); line-height:1.35; letter-spacing:-.025em; font-size:1.125rem}
+.company-reference .about-facts-table {overflow-wrap:anywhere}
+.founder-note {border-top:var(--border-width) solid var(--line); padding-block:var(--section-space); text-wrap:balance}
+.founder-note p:first-child {font-size:var(--site-subheading); max-width:38ch; line-height:1.23; letter-spacing:-.035em}
+.founder-note p + p {font-size:var(--site-lead); color:var(--site-secondary)}
+@media (prefers-reduced-motion:no-preference) {
+  .company-reference summary svg {transition:transform .24s ease-out}
+}

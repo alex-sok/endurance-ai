@@ -6,6 +6,9 @@ import {
 } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { founders, foundingStory } from "@/lib/founders";
+import { EarlyDemo } from "./early-demo";
+import { asset } from "@/lib/asset";
+import Image from "next/image";
 
 const examples = [
   { label: "Manufacturing", id: "manufacturing" },
@@ -30,24 +33,27 @@ export function Founders() {
   return (
     <section id="belief" className="pm-section" aria-labelledby="mission-title">
       <Stack className="pm-width" gap={0}>
-        <h2 id="mission-title">{foundingStory.title}</h2>
-        <p className="pm-intro">{foundingStory.opening}</p>
-        <Stack className="pm-grid" gap={0}>
-          {founders.map(({ name, role, summary }) => (
-            <article key={name}>
-              <Stack paddingInline={6} paddingBlockStart={6} gap={1}>
-                <h3>{name}</h3>
-                <p>{role}</p>
-              </Stack>
-              <Stack className="pm-caption">
-                <p>{summary}</p>
-              </Stack>
-            </article>
-          ))}
-        </Stack>
-        <Stack as="nav" direction="horizontal" className="pm-explore" aria-label="About Endurance">
-          <a className="inline" href="/about">Meet Endurance</a>
-          <a className="inline" href="/values">Our core values</a>
+        <h2 className="founding-line" id="mission-title">We build brainOS around the things your team knows by heart and your software leaves out.</h2>
+        <Stack className="field-story founder-spread" gap={0}>
+          <figure>
+            <Image src={asset("/assets/home/drafting-table.webp")} width={1200} height={800}
+              alt="An architectural model under a drafting lamp, with the fog lifting over the bay." unoptimized/>
+            <figcaption>
+              {founders.map(({name,role}) =>
+                <Stack key={name} gap={1}><strong>{name}</strong><small>{role}</small></Stack>)}
+            </figcaption>
+          </figure>
+          <Stack gap={4} hAlign="start">
+            <h3>{foundingStory.title}</h3>
+            <p>{foundingStory.opening}</p>
+            <p>Ramzy brought the prototype to Alex. In {foundingStory.year}, they founded Endurance with Sid. We still give brainOS a job your team has finished and ask the person who did it to check the answer.</p>
+            <p><strong>If we have to be there to explain it, we have more work to do.</strong></p>
+            <EarlyDemo/>
+            <Stack as="nav" aria-label="About Endurance" direction="horizontal" wrap="wrap" gap={5}>
+              <a className="inline" href="/about">Meet Endurance</a>
+              <a className="inline" href="/values">Our core values</a>
+            </Stack>
+          </Stack>
         </Stack>
       </Stack>
     </section>
@@ -69,10 +75,10 @@ export function Delivery() {
         <p className="pm-intro">The person who catches a mistake can usually tell you where to look for it. That’s who we sit with first.</p>
         <Stack className="pm-specs" gap={0}>
           <Stack className="pm-spec-nav" gap={0} hAlign="start">
-            <h3>One job from start to finish</h3>
-            <p>What would your team need to see to trust brainOS with the next one?</p>
+            <h3 id="approach">One job from start to finish</h3>
+            <p>The best way to find out what AI can do tomorrow is to give it a job you finished yesterday.</p>
             <Relay className="pm-relay" theme="dark" intensity={0.35} label="One job connects several people and records."/>
-            <a className="inline" href="/book" data-workflow="Workflow assessment">Book a walkthrough</a>
+            <a className="inline" href="/book" data-workflow="Workflow assessment">Book 30 minutes with Alex or Ramzy</a>
             <GuideLink className="inline" href="/enterprise">Plan a rollout</GuideLink>
           </Stack>
           <ul>

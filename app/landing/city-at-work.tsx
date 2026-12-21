@@ -44,8 +44,10 @@ export function CityAtWork() {
   const stage = useRef<HTMLDivElement>(null);
   const drawing = useRef<ReturnType<typeof drawCity> | null>(null);
   const [paused, setPaused] = useState(false);
+  const stopped = useRef(false);
 
   function toggleMotion() {
+    stopped.current = !paused;
     drawing.current?.setPaused(!paused);
     setPaused(!paused);
   }
@@ -59,6 +61,7 @@ export function CityAtWork() {
     void import("./city-figure").then(({ drawCity }) => {
       if (disposed) return;
       drawing.current = drawCity(element, svg);
+      if (stopped.current) drawing.current.setPaused(true);
     });
     return () => {
       disposed = true;
