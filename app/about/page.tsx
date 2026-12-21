@@ -82,7 +82,7 @@ export default function AboutPage() {
             <Stack className="about-origin" gap={0}>
               <h3>{foundingStory.title}</h3>
               <p>{foundingStory.opening}</p>
-              <p>That question still shapes how we build brainOS. We ask your team to bring us a job you’ve already finished. You know which detail changed the answer. Can brainOS find it, too?</p>
+              <p>We still use that test. We give brainOS a job your team has already finished and ask the person who did it to check the answer. If we have to be there to explain it, we have more work to do.</p>
             </Stack>
             <Stack className="about-team-list" gap={0}>
               {founders.map(({ name, role, bio, linkedIn: profile }) => (
@@ -152,7 +152,12 @@ export default function AboutPage() {
         </section>
         <section id="facts" className="about-section about-facts-section" aria-labelledby="facts-title">
           <div className="about-section-heading"><h2 id="facts-title">Key facts</h2><p className="about-heading-note">Company information in one place, with product-specific details kept in context.</p></div>
-          <div className="about-section-body"><table className="about-facts-table" aria-labelledby="facts-title"><caption>Founder profiles updated December 21, 2026. Company details reviewed September 26, 2026. Product descriptions reviewed December 19, 2026.</caption><tbody>{facts.map(fact => <tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody></table></div>
+          <Stack className="about-section-body" gap={0}>
+            <table className="about-facts-table" aria-labelledby="facts-title">
+              <caption>Founder profiles updated December 21, 2026. Product descriptions reviewed December 19, 2026. Other company details reviewed September 26, 2026.</caption>
+              <tbody>{facts.map(fact => <tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody>
+            </table>
+          </Stack>
         </section>
         <section id="faq" className="about-section about-faq-section" aria-labelledby="faq-title">
           <div className="about-section-heading"><h2 id="faq-title">Frequently asked questions</h2></div>

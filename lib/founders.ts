@@ -11,20 +11,20 @@ export const founders = [
     name: "Ramzy Azar",
     role: "Co-founder & COO",
     summary: "Ramzy took his prototype to Alex. He now leads operations and finance at Endurance, drawing on his years in real estate investing.",
-    bio: "Ramzy leads operations and finance. After UC Berkeley, he worked in finance and became a principal at a real estate investment firm. That’s where he built the prototype he brought to Alex.",
+    bio: "Ramzy leads operations and finance. After UC Berkeley, he went into real estate investing. As a principal at his firm, he built the prototype he brought to Alex.",
   },
   {
     name: "Alex Sok",
     role: "Co-founder & CEO",
     summary: "Alex started in an AI research lab in 2018. He went on to lead AI product teams in wealth management and legal services.",
-    bio: "Alex started in AI research in 2018. His work spans Tetration, Cisco and product leadership at Prospera in wealth management. He’s also led AI product teams in legal services. Alex is a three-time founder and angel investor.",
+    bio: "Alex is a three-time founder and angel investor. He started in AI research in 2018, worked at Tetration and Cisco and led product at Prospera. He’s built AI products for wealth managers and legal teams.",
     linkedIn: alexLinkedIn,
   },
   {
     name: "Sid Bhambhani",
     role: "Co-founder & CTO",
     summary: "Sid leads engineering at Endurance. Over 25 years in software, he’s built and sold a company of his own.",
-    bio: "Sid leads engineering at Endurance. He’s spent 25 years building software. Between 2017 and 2023, he founded, built and sold his own software company.",
+    bio: "Sid leads engineering at Endurance. His 25 years in software include founding, running and selling his own company between 2017 and 2023.",
   },
 ];
 
