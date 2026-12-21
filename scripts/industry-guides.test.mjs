@@ -63,6 +63,8 @@ test("homepage scenes preserve pin alignment and open the matching workflow", as
       assert.equal(href, "#how-it-works");
       continue;
     }
+    const clip = await stat(source + ".mp4");
+    assert.ok(clip.isFile() && clip.size > 0, id);
     assert.equal(industryPages[href]?.type, "article", href);
     const [, , sector, , topic] = href.split("/");
     const { guides } = await import(`../app/industry-resources/content/${sector}.ts`);

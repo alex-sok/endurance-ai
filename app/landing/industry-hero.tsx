@@ -8,6 +8,26 @@ import { asset } from "@/lib/asset";
 import { Rigging } from "./harbor";
 import { heroArtwork, heroScenes } from "./hero-scenes";
 
+function SceneMotion({ source, playing }: { source: string; playing: boolean }) {
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!playing) return;
+    const clip = video.current!;
+    // Keep the photograph visible if playback is blocked or the clip hasn't arrived.
+    if (!clip.src) clip.src = asset(source + ".mp4");
+    void clip.play().catch(() => {});
+    return () => clip.pause();
+  }, [playing, source]);
+
+  return (
+    <video ref={video} className="scene-motion" aria-hidden="true" muted playsInline loop
+      disablePictureInPicture preload="none"
+      onPlaying={event => { event.currentTarget.dataset.ready = "true"; }}
+      onError={event => { delete event.currentTarget.dataset.ready; }} />
+  );
+}
+
 export function IndustryHero() {
   const hero = useRef<HTMLElement>(null);
   const [canAnimate, setCanAnimate] = useState(false);
@@ -49,7 +69,6 @@ export function IndustryHero() {
   }, [playing, current, requested, loaded, next]);
 
   function select(index: number) {
-    setPaused(true);
     setRequested(index);
     if (loaded.includes(index)) setCurrent(index);
   }
@@ -94,7 +113,9 @@ export function IndustryHero() {
                   }} />
               </picture>
             )}
-            {id === "port" && <Rigging playing={active && playing && ready} />}
+            {id === "port"
+              ? <Rigging playing={active && playing && ready} />
+              : showImage && <SceneMotion source={source} playing={active && playing && ready} />}
             <a className="load" href={app ? href + "#try-workflow" : href} data-app={app}
               aria-label={`${question} ${action}`} aria-haspopup={app ? "dialog" : undefined}
               onMouseEnter={() => setInspecting(true)} onMouseLeave={() => setInspecting(false)}

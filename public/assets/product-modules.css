@@ -66,10 +66,17 @@
 .pm-home .hero {--dock:clamp(2.5rem,4vw,4rem)}
 .hero .quay {transition:opacity .65s ease-in-out}
 .hero .quay[inert] {opacity:0; pointer-events:none}
-.hero .quay picture {display:block}
-.quay[data-scene="construction"] .load {left:55.5%; top:31%}
+.hero .quay picture {display:block; position:relative; z-index:-1}
+/* Only the right two thirds of the photograph contain motion. */
+.hero .scene-motion {
+  position:absolute; z-index:-1; top:0; right:0; width:calc(200% / 3); height:100%; pointer-events:none;
+  mask-image:linear-gradient(to right,transparent,black 3%); opacity:0;
+  transition:opacity var(--pm-fast) var(--pm-ease);
+}
+.hero .scene-motion[data-ready] {opacity:1}
+.quay[data-scene="construction"] .load {left:55.5%; top:31.5%}
 .quay[data-scene="real-estate"] .load {left:55%; top:40%}
-.quay[data-scene="manufacturing"] .load {left:59.5%; top:36%}
+.quay[data-scene="manufacturing"] .load {left:54.5%; top:60%}
 .quay[data-scene="dealerships"] .load {left:56%; top:56%}
 .hero-caption h1 {width:fit-content}
 .hero-caption .harbor-intro {
@@ -145,7 +152,7 @@
   .hero .scene-picker {display:none}
 }
 @media (width > 120rem) {
-  .hero .quay picture {mask-image:linear-gradient(to right,black 85%,transparent)}
+  .hero .quay {mask-image:linear-gradient(to right,black 85%,transparent)}
 }
 @media (47.5rem < width <= 60rem) {
   .scene-choice {width:calc(var(--site-hit) + var(--spacing-3))}
@@ -529,7 +536,7 @@
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   .pm-relay {pointer-events:none}
-  .pm-home .port-motion,.pm-home .hoist {display:none}
+  .pm-home :is(.port-motion,.hoist,.scene-motion) {display:none}
   .pm-home .load {transform:none!important}
   .pm-home * {transition:none!important}
 }
@@ -629,11 +636,11 @@
     width:min(202%,clamp(31rem,130svh - 12rem,100svh)); left:50%;
     mask-image:linear-gradient(to right,transparent,black 15% 86%,transparent);
   }
-  .hero .quay[data-scene="construction"] {left:56%}
+  .hero .quay[data-scene="construction"] {left:59%; width:min(192%,clamp(31rem,130svh - 12rem,100svh))}
   .hero .quay[data-scene="dealerships"] {left:45%}
-  .hero .quay[data-scene="construction"] .load {left:55.5%; top:36%}
+  .hero .quay[data-scene="construction"] .load {left:55.5%; top:36.5%}
   .hero .quay[data-scene="real-estate"] .load {left:62.5%; top:41%}
-  .hero .quay[data-scene="manufacturing"] .load {left:69%; top:32%}
+  .hero .quay[data-scene="manufacturing"] .load {left:73%; top:33%}
   .hero .quay[data-scene="dealerships"] .load {left:68%; top:47%}
   .quay:not([data-scene="port"]) .load {
     width:max-content; height:auto; flex-direction:column; translate:-50% -100%;
