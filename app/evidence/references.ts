@@ -121,9 +121,9 @@ export const references = {
     note: "California’s guide distinguishes the repair estimate from authorization. Use the distinction to track waiting time and consult the rules applicable to your shop.",
   },
   vin: {
-    label: "NHTSA · VIN decoder",
-    url: "https://www.nhtsa.gov/vin-decoder",
-    note: "The decoder provides vehicle attributes for a VIN. Verify the model and trim before comparing sales across stores. The sales figures must come from dealer records.",
+    label: "NHTSA · vPIC VIN decoder",
+    url: "https://vpic.nhtsa.dot.gov/decoder/",
+    note: "NHTSA decodes the information a manufacturer put in a VIN. Confirm the model and trim against dealer records before comparing sales across stores.",
   },
   loane: {
     label: "Capital One · Auto financing documentation",
@@ -226,9 +226,9 @@ export const references = {
     note: "The template standardizes the information supplied in a notice. Track the current notice version when assembling a list of upcoming calls.",
   },
   drift: {
-    label: "Investor.gov · Rebalancing",
-    url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing",
-    note: "The definition explains the relationship between an allocation and its target mix. The sample percentage is a review setting and provides no instruction to trade.",
+    label: "FINRA · Portfolio rebalancing (PDF, p. 11)",
+    url: "https://www.finra.org/sites/default/files/digital-investment-advice-report.pdf#page=11",
+    note: "FINRA explains how an allocation can drift from its target. The percentage in this example triggers a review. It gives no instruction to trade.",
   },
   food: {
     label: "Restaurant365 · Actual versus theoretical analysis",
@@ -261,8 +261,8 @@ export const references = {
     note: "Clio describes matter budgets and notifications. A review threshold can prompt staff to check terms. It provides no authority to increase a fee cap.",
   },
   lock: {
-    label: "Clio · Law firm performance measures",
-    url: "https://www.clio.com/resources/legal-trends/benchmarks/",
+    label: "Clio · Insights and benchmarking",
+    url: "https://help.clio.com/hc/en-us/articles/57109008017819-Insights-Benchmarking-in-Clio-Manage",
     note: "Clio distinguishes realization, collection and lockup. Check the definition and denominator before comparing billing performance across teams.",
   },
   prof: {
@@ -276,9 +276,9 @@ export const references = {
     note: "The document preview allows reviewers to inspect the underlying file. Compare its matter and version with the approved checklist before marking an exhibit received.",
   },
   freight: {
-    label: "FMCSA · Driver detention research",
-    url: "https://www.fmcsa.dot.gov/research-and-analysis/research/effects-detention-times-commercial-motor-vehicle-driver-fatigue",
-    note: "The research describes the time drivers spend at facilities. A broker still needs the applicable free time, rate and supporting timestamps for a specific claim.",
+    label: "FMCSA · Driver detention research brief",
+    url: "https://rosap.ntl.bts.gov/view/dot/194",
+    note: "FMCSA studied delays at shipping and receiving facilities. A broker still needs the agreed free time, rate and supporting timestamps for a specific claim.",
   },
   lading: {
     label: "49 CFR § 373.103 · Freight or expense bills",
@@ -306,9 +306,9 @@ export const references = {
     note: "The reference distinguishes mail-reading permissions from sending permissions. Confirm the granted mailbox scope with the administrator.",
   },
   tm: {
-    label: "McLeod Software · PowerBroker integrations",
-    url: "https://www.mcleodsoftware.com/powerbroker-integrations-logistics-brokerage-3pl/",
-    note: "McLeod describes its integration options. The Endurance study separately records the actions tested by the reference brokerage.",
+    label: "SMC³ · McLeod PowerBroker LTL integration",
+    url: "https://www.smc3.com/press-releases-20240923.htm",
+    note: "SMC³ describes how its APIs connect to McLeod’s PowerBroker LTL module. For the specific actions tested at one brokerage, see the Endurance study.",
   },
   truck: {
     label: "Truckstop · Broker load board",

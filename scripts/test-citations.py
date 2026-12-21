@@ -1,15 +1,19 @@
 """Exercise the review decisions without contacting publishers."""
 import datetime as dt
 import json
+from email.message import Message
+from io import BytesIO
 from pathlib import Path
 import runpy
 import unittest
 from urllib.error import HTTPError
-from unittest.mock import patch
+from urllib.response import addinfourl
+from unittest.mock import Mock, patch
 
 monitor = runpy.run_path(str(Path(__file__).with_name("check-citations.py")))
 compare = monitor["compare"]
 check = monitor["check"]
+inspect = monitor["inspect"]
 catalog = monitor["catalog"]()
 
 
@@ -24,6 +28,48 @@ class Citations(unittest.TestCase):
             error = HTTPError(catalog[0][2], code, "", {}, None)
             with patch.dict(check.__globals__, inspect=lambda _: (_ for _ in ()).throw(error)):
                 self.assertEqual(check(catalog[0], {})["status"], expected)
+
+    def test_denial_diagnostics(self):
+        for header, value, provider in [("cf-mitigated", "challenge", "Cloudflare"),
+                                         ("Server", "AkamaiGHost", "Akamai")]:
+            headers = Message()
+            headers[header] = value
+            error = HTTPError(catalog[0][2], 403, "Forbidden", headers, None)
+            with patch.dict(check.__globals__, inspect=lambda _: (_ for _ in ()).throw(error)):
+                result = check(catalog[0], {})
+            self.assertEqual(result["status"], "unverified")
+            self.assertIn(provider, result["reason"])
+
+    def test_public_article(self):
+        url = "https://help.clio.com/hc/en-us/articles/123-Test-Article"
+        endpoint = "https://help.clio.com/api/v2/help_center/en-us/articles/123.json"
+        article = dict(id=123, html_url=url, draft=False, locale="en-us", title="Test",
+                       body="<script>hidden</script><p>" + "Budget notifications. " * 20 + "</p>")
+
+        def fetch(data, mime="application/json"):
+            headers = Message()
+            headers["Content-Type"] = mime
+            response = addinfourl(BytesIO(json.dumps(data).encode()), headers, endpoint)
+            opener = Mock()
+            opener.return_value.open.return_value = response
+            with patch.dict(inspect.__globals__, build_opener=opener):
+                result = inspect(url)
+                self.assertEqual(opener.return_value.open.call_args.args[0].full_url, endpoint)
+                return result
+
+        meta, text = fetch({"article": article})
+        self.assertEqual(meta["destination"], endpoint)
+        self.assertEqual(meta["title"], "Test")
+        self.assertIn("budget notifications", text)
+        self.assertNotIn("hidden", text)
+        for change in (dict(id=456), dict(draft=True), dict(locale="fr"), dict(html_url=url + "-other"),
+                       dict(body=""), dict(title="Just a moment...")):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                fetch({"article": {**article, **change}})
+        with self.assertRaises(ValueError):
+            fetch({"article": article}, "text/html")
+        with self.assertRaises(ValueError):
+            fetch({"error": "restricted"})
 
     def test_changes(self):
         old = dict(url="https://example.com", destination="https://example.com", title="Test", note="same",

@@ -142,6 +142,10 @@ python3 scripts/test-citations.py
 python3 scripts/check-citations.py --report /tmp/endurance-publishers.json
 ```
 
+The monitor uses its own user agent. For public Clio Help Center articles it reads the [publisher’s localized article API](https://developer.zendesk.com/api-reference/help_center/help-center-api/articles/#show-article-by-locale), checks that the ID, language, published status and reader URL match, then compares the article body. A different article, login screen or challenge cannot supply a matching baseline. Readers still get the regular article link.
+
+If a publisher blocks the monitor, check the reported HTTP status and any challenge details. Look for a documented public feed for that exact article or a directly accessible primary source for the same statement. When replacing a source, update the visible citation and its note together. Keep the review open until the new passage and destination have been checked.
+
 Compare each finding with the specific note in `app/evidence/references.ts`. A 404 or 410 is a broken-link finding. A redirect to another host, access restriction, unreadable document or timeout needs manual inspection. Check publisher material directly when automated access fails. Review changed titles, missing key phrases, changes to the cited note and substantial changes to sampled text. Stable fingerprints alone cannot establish that guidance is current. Recheck for superseding guidance at the 90-day review, which becomes due on the next staging run.
 
 The report never updates [the reviewed baseline](citation-baseline.json). After checking the new evidence, replace only that entry’s URL, note digest, title, destination and fingerprints from the report. Choose a short supporting phrase present in the source and set `reviewed` to the date of inspection. For manual-only sources record how you verified the page. Keep failures visible until resolved.
