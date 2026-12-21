@@ -18,9 +18,9 @@ export function UnderwritingExample() {
   const [compared, setCompared] = useState(false);
   return (
     <Stack className="briefing" gap={3} hAlign="start">
-      <small>Early demo recreated with fictional records</small>
+      <small>Recreated with fictional property records</small>
       <h3>Which file needs a follow-up?</h3>
-      <p>Two apartment buildings, one check. Can we verify the occupied units against the rent roll?</p>
+      <p>Check the occupied units in each building against its rent roll.</p>
       <table aria-label="Sample properties">
         <thead><tr><th>Property</th><th>Occupied</th><th>Rent roll</th></tr></thead>
         <tbody>

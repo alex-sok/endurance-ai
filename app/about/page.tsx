@@ -71,9 +71,8 @@ export default function AboutPage() {
     <main id="main" className="about-page">
       <section className="about-opening" aria-labelledby="about-title">
         <Stack className="wrap" gap={6} hAlign="start">
-          <p className="about-location">Endurance AI Labs · San Francisco</p>
           <h1 id="about-title">We build for the <br/>day after the demo.</h1>
-          <p className="about-intro">In 2024, Ramzy Azar built an AI tool to review real estate deals. It worked when he ran it. Could his team use it without him in the room?</p>
+          <p className="about-intro">In 2024, Ramzy Azar built an AI tool to review real estate deals. Could his team use it without him in the room?</p>
           <Stack direction="horizontal" vAlign="center" wrap="wrap" gap={3} className="about-actions">
             <a className="btn" href="#team">Meet the founders <ArrowDown size={16} strokeWidth={1.6} aria-hidden="true"/></a>
             <PrototypeButton/>
@@ -97,8 +96,8 @@ export default function AboutPage() {
           <Stack className="about-section-body" gap={0}>
             <Stack className="about-origin" gap={0}>
               <h3>How that question shaped brainOS</h3>
-              <p>Ramzy brought his prototype to Alex. Together with Sid, they started Endurance to build AI that people could use on their own, in the systems they already knew.</p>
-              <p>Today, our research and engineering team starts with a job you’ve already finished. We give brainOS the same records and ask you to check its work. If we have to be there to explain it, we have more work to do.</p>
+              <p>Ramzy brought his prototype to Alex. Together with Sid, they built a research and engineering team in San Francisco.</p>
+              <p>We still run the same test. We give brainOS a job you’ve already finished and ask you to check its work. If we have to be there to explain it, we have more work to do.</p>
             </Stack>
             <Stack className="about-team-list" gap={0}>
               {founders.map(({ name, role, bio, linkedIn: profile }) => (

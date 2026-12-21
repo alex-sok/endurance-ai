@@ -533,18 +533,20 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
   min-height:clamp(34rem,46.5vw,52rem);
 }
 .about-opening .wrap {position:relative; z-index:1}
-.about-location {font-size:.96rem; letter-spacing:-.012em; color:var(--soft)}
 .about-opening h1 {
   font-size:clamp(2.375rem,4.65vw,4.75rem); font-weight:485; letter-spacing:-.054em;
   line-height:1.045; text-wrap:balance;
 }
-.about-opening .about-intro {max-width:min(46%,46ch); text-wrap:pretty}
-.about-opening .about-actions {gap:var(--spacing-2) var(--spacing-3); margin-top:var(--spacing-2)}
+.about-opening .about-intro {max-width:min(43%,43ch); text-wrap:balance}
+.about-opening .about-actions {gap:var(--spacing-2) var(--spacing-6); margin-top:var(--spacing-2)}
 .about-opening .about-actions :is(a,button) {min-height:var(--site-hit); font-size:.94rem; white-space:nowrap}
+.about-actions > button {text-decoration:underline; text-decoration-color:var(--bp-border); text-underline-offset:.3em}
+.about-actions > button:hover {text-decoration-color:currentColor}
+.about-actions :is(a,button):active {opacity:.8}
 .about-building {
   position:absolute; inset:0; pointer-events:none; mix-blend-mode:lighten;
   mask-image:linear-gradient(transparent,var(--ink) 12% 89%,transparent),
-    linear-gradient(to right,transparent 30%,var(--ink) 55% 93%,transparent);
+    linear-gradient(to right,transparent 38%,var(--ink) 54% 93%,transparent);
   mask-composite:intersect;
 }
 .about-building img {width:100%; height:100%; object-fit:cover; object-position:62% 50%}
@@ -560,13 +562,15 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
   .about-opening .about-intro {max-width:45ch}
   .about-opening h1 {font-size:clamp(1.95rem,9.7vw,3.6rem)}
   .about-building {
-    position:relative; width:min(100%,36rem); margin:0 auto; aspect-ratio:1168 / 855;
+    position:relative; width:100%; aspect-ratio:1168 / 855; margin-top:var(--spacing-3);
     mask-image:linear-gradient(transparent,var(--ink) 12% 89%,transparent);
   }
-  .about-opening .about-actions {gap:var(--spacing-2)}
+  .about-opening .about-actions {gap:var(--spacing-5)}
 }
-@media (width <= 24rem) {
-  .about-opening .about-actions :is(a,button) {font-size:.875rem; padding-inline:var(--spacing-3)}
+@media (width <= 25rem) {
+  .about-opening .about-actions {gap:var(--spacing-4)}
+  .about-opening .about-actions :is(a,button) {font-size:.875rem}
+  .about-opening .about-actions .btn {padding-inline:var(--spacing-3)}
   .about-opening .about-actions .btn svg {display:none}
 }
 @media (scripting:none) {
@@ -574,6 +578,8 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 }
 
 /* Both the founder story and the About dialog use these same sample files. */
+.prototype-dialog h2 {font-size:1.25rem; letter-spacing:-.025em; line-height:1.25}
+.prototype-dialog .briefing :is(th,td) {padding:var(--spacing-2) 0}
 .briefing small,.briefing p {color:var(--brand-text)}
 .briefing small {font-size:.875rem}
 .briefing p {font-size:1rem; line-height:1.5; text-wrap:pretty}
@@ -584,6 +590,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .briefing th {font-weight:550}
 .briefing .quiet {background:var(--brand-ink); color:var(--brand-paper); min-height:var(--site-hit,2.75rem)}
 .briefing .quiet:hover {background:var(--brand-text)}
+.briefing .quiet:focus-visible {outline:var(--spacing-px,.125rem) solid var(--brand-ink); outline-offset:var(--spacing-1)}
 .briefing [role=status]:empty {display:none}
 
 .missing-page {padding-block:var(--section-space); display:grid; align-items:center; gap:var(--site-gap); grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
