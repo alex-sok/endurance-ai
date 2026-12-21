@@ -423,6 +423,8 @@ def check_evidence(pages):
     main = {p: doc.section_links["main"] for p, doc in pages.items()}
     featured = ("freight-brokerage", "manufacturing", "construction", "energy",
                 "architecture-firms", "real-estate", "golf-courses", "auto-dealerships")
+    directory_order = (*featured, "facilities", "wealth-management", "hospitality", "legal-services")
+    assert set(directory_order) == {"freight-brokerage", *industries.values()}
     kits = ["/pilots/" + slug for slug in featured]
     assert pages["/pilots"].pilot_links == kits, "Featured pilot kit order"
     assert pages["/pilots"].titles == [f"{len(kits)} AI Workflow Pilot Kits by Industry | brainOS"], "Pilot kit count"
@@ -456,13 +458,13 @@ def check_evidence(pages):
         assert "practical-check" in pages[path].ids and phrase in copy[path], (path, phrase)
     directory = pages["/compatibility"]
     # Keep the original freight bookmark while matching the Use cases order.
-    anchors = ["freight", *featured[1:]]
+    anchors = ["freight", *directory_order[1:]]
     assert directory.main_options == ["", *anchors], "Compatibility filter order"
     assert directory.main_sections == [*anchors, "requirements"] and "scope" in directory.ids, "Compatibility sections"
     plans = {p for p in industry_articles if "/integrations/" in p}
-    featured_plans = {p for p in plans if p.split("/")[2] in featured}
-    assert len(plans) == 55 and len(featured_plans) == 5 * (len(featured) - 1)
-    assert plans & main["/compatibility"] == featured_plans, "Featured integration plans"
+    comparisons = {p for p in industry_articles if "/compare/" in p}
+    assert len(plans) == len(comparisons) == 55
+    assert plans | comparisons <= main["/compatibility"], "Missing read-only plan or cost comparison"
     cases, failures, responses = set(), set(), set()
     for path in plans:
         matched = re.search(r"What if a user lacks permission\? (.+?) Fail the test if this happens (.+?) Expected response (.+?) Keep writes disabled", copy[path])
@@ -477,9 +479,9 @@ def check_evidence(pages):
     ], "Compatibility industry list"
     systems = groups[0]["item"]["itemListElement"]
     assert len(systems) == 9 and all(row["name"].split(" · ")[0] in copy["/compatibility"] for row in systems)
-    for group, slug in zip(groups[1:], featured[1:]):
+    for group, slug in zip(groups[1:], directory_order[1:]):
         assert {row["url"] for row in group["item"]["itemListElement"]} == {
-            origin + path for path in featured_plans if path.startswith(f"/use-cases/{slug}/")
+            origin + path for path in plans if path.startswith(f"/use-cases/{slug}/")
         }, slug
     for phrase in ("In development", "Read and write", "Write, per user", "Proposed read-only tests",
                    "Internal use", "Finance illustrations", "September 22, 2026", "written quote"):
@@ -591,11 +593,11 @@ def check_evidence(pages):
     for fact in ("third live run", "$9,500", "$12,000", "written quote", "whether the credits can be combined"):
         assert fact in copy["/products"], fact
     directory = pages["/use-cases"]
-    hubs = ["/use-cases/" + slug for slug in featured]
+    hubs = ["/use-cases/" + slug for slug in directory_order]
     for section in ("workflows", "compare"):
         listing = pages["/" + section]
         targets = [hub + "#" + section for hub in hubs]
-        assert listing.main_sections == [*featured, "scope"], (section, "Industry order")
+        assert listing.main_sections == [*directory_order, "scope"], (section, "Industry order")
         assert [link for link in listing.industry_links if link not in industry_articles] == targets
         assert all(section in pages[hub].ids for hub in hubs), (section, "Industry targets")
         collection, = (item for item in listing.schema if item["@type"] == "CollectionPage")
@@ -624,9 +626,9 @@ def check_evidence(pages):
     assert all((Path(__file__).parent.parent / "public" / logo.lstrip("/")).is_file() for logo in logos)
     for path, doc in pages.items():
         if path != "/logistics/new/":
-            assert doc.footer_guides == hubs, (path, "Industry guides footer", doc.footer_guides)
-    assert directory.section_links["main"] & {*sector_paths, "/use-cases/freight-brokerage"} == set(hubs), "Featured industry guides"
-    assert {"industries", "logistics", *featured[1:]} <= directory.ids, "Industry bookmarks"
+            assert doc.footer_guides == hubs[:len(featured)], (path, "Industry guides footer", doc.footer_guides)
+    assert [href for href in directory.industry_links if href in hubs] == hubs, "All industry guides in order"
+    assert {"industries", "logistics", *directory_order[1:]} <= directory.ids, "Industry bookmarks"
     assert f"Explore {len(hubs)} industries" in copy["/use-cases"], "Industry count"
     assert len(directory.demos) == len(hubs) <= len(directory.walkthroughs), "Industry demo and booking links"
     for path, links in (("/use-cases", hubs), ("/pilots", kits), ("/tools", directory_tools)):
@@ -645,6 +647,10 @@ def check_evidence(pages):
             group, topic = path.split("/")[-2:]
             related = {f"{hub}/{section}/{topic}" for section in industry_sections} - {path}
             assert related | {hub, "/pricing", "/book"} <= doc.section_links["main"], (path, "related links")
+            other_topics = {p for p in paths if f"/{group}/" in p and p != path}
+            assert other_topics & main[path], (path, "missing contextual link to a different task")
+            source = "/workflows" if group == "workflows" else "/compatibility"
+            assert path in main[source], (path, "no direct directory link", source)
             assert "Workflow apps and onboarding are separate" in copy[path], (path, "quote scope")
             assert "By Endurance AI Labs" in copy[path] and "brainOS" in copy[path], (path, "attribution")
             assert "fictional" in copy[path].lower(), (path, "label the example")
@@ -908,11 +914,9 @@ if options.corpus:
               for p, doc in pages.items() if p != "/logistics/new/"}
     options.corpus.write_text(json.dumps(corpus, ensure_ascii=False), encoding="utf-8")
 
-# Guides outside the footer are reached through related industry pages.
-via_directory = {article for hub, articles in sector_paths.items() if hub not in pages["/"].footer_guides
-                 for article in articles}
-# Unlisted pilot kits and calculators remain linked from their industry guides.
-via_directory.update(pilot_pages - set(pages["/pilots"].pilot_links))
+# Every use case is at most two clicks from home, including industries outside
+# the footer. Only unlisted pilot kits and calculators can take a third click.
+via_directory = pilot_pages - set(pages["/pilots"].pilot_links)
 via_directory.update(calculators - set(pages["/tools"].calculator_links))
 
 

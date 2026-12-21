@@ -1,4 +1,4 @@
-import type { Section } from "@/lib/industry-pages";
+import type { Section, Topic } from "@/lib/industry-pages";
 
 export type Guide = {
   review?: Partial<Record<Section, { question: string; answer: string }>>;
@@ -17,8 +17,8 @@ export type Guide = {
   revised: string;
   keys: string;
   matchRule: string;
-  matchQuestion?: string;
-  choice?: [question: string, answer: string];
+  recommendation: string;
+  related: { slug: Topic["slug"]; reason: string };
   test: string;
   reviewer: string;
   sufficient: string;

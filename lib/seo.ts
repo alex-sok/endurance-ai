@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
 import { financePages } from "./finance-guides.ts";
 import { toolPages } from "./operations-tools.ts";
-import { featuredIndustries, industryPages } from "./industry-pages.ts";
+import { featuredIndustries, guideIndustries, industryPages } from "./industry-pages.ts";
 import { walkthroughPages } from "./walkthroughs.ts";
 import { releaseDates } from "./release-history.ts";
 import { pilotPages } from "./pilots.ts";
@@ -40,7 +40,7 @@ export const publicPages = {
   },
   "/use-cases": {
     title: "AI Workflow Examples by Industry | brainOS",
-    description: "Try brainOS workflows for eight industries, from freight billing to construction job costing. Review integration plans and compare ways to handle the work.",
+    description: `Try brainOS workflows across ${guideIndustries.length} industries. Check a freight receipt, a construction draw or a restaurant payout and see how a correction changes the result.`,
   },
   "/use-cases/freight-brokerage": {
     title: "AI for Freight Brokers | Dispatch and Billing with brainOS",

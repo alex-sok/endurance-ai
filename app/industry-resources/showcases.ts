@@ -38,7 +38,7 @@ export const showcases = {
       revised: { detail: "Revised from 68% to 60%", value: "$90,000", result: "$0" },
       metric: "Underbilled", action: "Revise to 60%",
     },
-    close: "Supercharge your construction ops",
+    close: "Review a draw before it goes out",
     prompt: "Bring your job costing system and a billing question from the field.",
   },
   manufacturing: {
@@ -59,7 +59,7 @@ export const showcases = {
       revised: { detail: "Both receipts matched", value: "500", result: "0" },
       metric: "Castings to verify", action: "Match 20 castings",
     },
-    close: "Supercharge your plant operations",
+    close: "Trace a discrepancy back to receiving",
     prompt: "Bring your ERP name and a mismatch your receiving team sees often.",
   },
   "real-estate": {
@@ -80,7 +80,7 @@ export const showcases = {
       revised: { detail: "Rent roll attached", value: "0", result: "1" },
       metric: "Awaiting screening", action: "Add rent roll",
     },
-    close: "Supercharge your real estate ops",
+    close: "Walk through a deal that stalled",
     prompt: "Bring your deal tracker and the first question you ask a broker.",
   },
   "auto-dealerships": {
@@ -101,7 +101,7 @@ export const showcases = {
       revised: { detail: "Ready for warranty review", value: "Attached", result: "Ready" },
       metric: "Resubmission review", action: "Attach notes",
     },
-    close: "Supercharge your dealership ops",
+    close: "Review a claim that came back short",
     prompt: "Bring your dealer management system and a recurring warranty delay.",
   },
   "architecture-firms": {
@@ -122,7 +122,7 @@ export const showcases = {
       revised: { detail: "Client addendum applied", value: "10 pages", result: "2" },
       metric: "Pages to cut", action: "Apply addendum",
     },
-    close: "Supercharge your studio operations",
+    close: "Plan a proposal around the page limit",
     prompt: "Bring a proposal requirement and tell us where your team keeps past work.",
   },
   energy: {
@@ -143,7 +143,7 @@ export const showcases = {
       revised: { detail: "Both photos matched", value: "2 of 2", result: "1" },
       metric: "Missing items", action: "Add both photos",
     },
-    close: "Supercharge your field operations",
+    close: "Find what’s holding up closeout",
     prompt: "Bring your inspection system and the evidence you need for closeout.",
   },
   facilities: {
@@ -164,7 +164,7 @@ export const showcases = {
       revised: { detail: "2 east and 1 west", value: "2 towers", result: "2" },
       metric: "Work orders", action: "Move west report",
     },
-    close: "Supercharge your facilities ops",
+    close: "Follow a work order across shifts",
     prompt: "Bring your work order system and a handoff that slows your team down.",
   },
   "golf-courses": {
@@ -185,7 +185,7 @@ export const showcases = {
       revised: { detail: "First group declined", value: "1 group", result: "Group 2" },
       metric: "Next in line", action: "Log decline",
     },
-    close: "Supercharge your golf operations",
+    close: "Walk through a last-minute cancellation",
     prompt: "Bring your tee sheet system and the way your staff handles cancellations.",
   },
   "wealth-management": {
@@ -206,7 +206,7 @@ export const showcases = {
       revised: { detail: "Date and account verified", value: "12 days", result: "0" },
       metric: "Stale statements", action: "Match statement",
     },
-    close: "Supercharge your client service",
+    close: "Check a household file before a meeting",
     prompt: "Bring your reporting system and a step that delays meeting prep.",
   },
   hospitality: {
@@ -227,7 +227,7 @@ export const showcases = {
       revised: { detail: "$25 refund matched", value: "$1,175", result: "$35" },
       metric: "Unexplained gap", action: "Match $25 refund",
     },
-    close: "Supercharge your restaurant ops",
+    close: "Reconcile a delivery payout with us",
     prompt: "Bring your point-of-sale system and a payout question from one location.",
   },
   "legal-services": {
@@ -248,7 +248,7 @@ export const showcases = {
       revised: { detail: "Amended from $50,000", value: "$57,500", result: "80%" },
       metric: "Budget used", action: "Apply $7,500 increase",
     },
-    close: "Supercharge your legal operations",
+    close: "Review a matter against its fee cap",
     prompt: "Bring your practice management system and a billing step to review.",
   },
 } satisfies { [S in Sector as S["slug"]]: Showcase & { topic: S["topics"][number]["slug"] } };

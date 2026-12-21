@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { Link } from "@astryxdesign/core/Link";
 import { ArrowUpRight, Search } from "lucide-react";
 import styles from "./finder.module.css";
 
 export type Group = {
   id: string; title: string; scope: string;
-  rows: { name: string; detail: string; access: string; href: string }[];
+  rows: {
+    name: string; detail: string; access: string; href: string; task?: string;
+    comparison?: { label: string; href: string };
+  }[];
 };
 
 export function Finder({ industries, examples }: { industries: Group[]; examples: Group }) {
@@ -15,7 +19,7 @@ export function Finder({ industries, examples }: { industries: Group[]; examples
   const terms = query.trim().toLowerCase().split(/\s+/);
   const matches = [...industries, examples].filter(group => !selected || selected === group.id).map(group => ({
     ...group, rows: group.rows.filter(row => {
-      const text = [group.title, group.scope, row.name, row.detail, row.access].join(" ").toLowerCase();
+      const text = [group.title, group.scope, row.name, row.detail, row.task, row.access, row.comparison?.label].join(" ").toLowerCase();
       return terms.every(term => text.includes(term));
     }),
   })).filter(group => group.rows.length);
@@ -34,10 +38,15 @@ export function Finder({ industries, examples }: { industries: Group[]; examples
       const Tag = group.id === examples.id ? "aside" : "section";
       return <Tag key={group.id} id={group.id} aria-labelledby={group.id + "-title"}>
         <h2 id={group.id + "-title"}>{group.title}</h2><p>{group.scope}</p>
-        <ul>{group.rows.map(row => <li key={row.name}><a href={row.href}>
-          <strong>{row.name}<small>{row.access}</small></strong>
-          <span>{row.detail}</span><ArrowUpRight size={18} aria-hidden="true"/>
-        </a></li>)}</ul>
+        <ul>{group.rows.map(row => <li key={row.name} className={row.comparison && styles.plan}>
+          <a href={row.href} className={styles.record}>
+            <strong>{row.name}<small>{row.access}</small></strong>
+            <p>{row.detail}</p><ArrowUpRight size={18} aria-hidden="true"/>
+          </a>
+          {row.comparison && <Link href={row.comparison.href} className="inline" color="secondary" hasUnderline>
+            {row.comparison.label}&nbsp;<ArrowUpRight className="inline-block!" size="1em" aria-hidden="true"/>
+          </Link>}
+        </li>)}</ul>
       </Tag>;
     })}
   </div>;

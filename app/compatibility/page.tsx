@@ -4,14 +4,14 @@ import { Frame } from "@/app/experience/frame";
 import { TOOLS } from "@/app/brain-os/technical/content";
 import { integrations } from "@/app/buyer-resources/integrations";
 import { StructuredData } from "@/app/structured-data";
-import { featuredIndustries, topicPath } from "@/lib/industry-pages";
+import { guideIndustries, headline, topicPath } from "@/lib/industry-pages";
 import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { Finder, type Group } from "./finder";
 import ui from "@/app/evidence/pages.module.css";
 
 export const metadata = pageMetadata("/compatibility");
 
-const industries: Group[] = featuredIndustries.map(({ slug, name, sector }) => {
+const industries: Group[] = guideIndustries.map(({ slug, name, sector }) => {
   if (slug === "freight-brokerage") {
     return {
       id: "freight", title: name,
@@ -25,7 +25,9 @@ const industries: Group[] = featuredIndustries.map(({ slug, name, sector }) => {
   return {
     id: slug, title: name, scope: "Proposed read-only tests · Confirm availability before a pilot",
     rows: sector.topics.map(topic => ({
-      name: topic.title, access: topic.system, detail: topic.question, href: topicPath(sector, "integrations", topic),
+      name: topic.title, access: topic.system, detail: topic.matchQuestion, task: topic.question,
+      href: topicPath(sector, "integrations", topic),
+      comparison: { label: headline("compare", topic), href: topicPath(sector, "compare", topic) },
     })),
   };
 });
@@ -66,7 +68,7 @@ export default function Compatibility() {
     <main id="main" className={ui.page}>
       <DirectoryIntro path="/compatibility">
         <h1>{title}</h1>
-        <p className="lead">You can run an AI agent alongside your existing software without replacing your ERP or TMS if the system supports the required actions. Check what brainOS could read or change at one freight brokerage and which connections are still proposals.</p>
+        <p className="lead">See how to test brainOS without replacing your ERP or TMS. Find your task or software, check which records need to match and compare costs with your current method.</p>
         <nav className={ui.links} aria-label="Plan an integration">
           <a href="#requirements">How do I check a legacy system?</a>
           <GuideLink href="/pilots">Download a read-only pilot exercise</GuideLink>

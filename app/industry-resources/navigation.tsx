@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { featuredIndustries, headline, topicPath, type Section } from "@/lib/industry-pages";
+import { guideIndustries, topicPath, type Section } from "@/lib/industry-pages";
 import ui from "./directory.module.css";
 
 export const labels: Record<Section, string> = {
@@ -9,12 +9,12 @@ export const labels: Record<Section, string> = {
 type Guide = { path: string; label: string; description: string };
 
 export function industryGroups(section: "workflows" | "compare", freight: Guide[]) {
-  return featuredIndustries.map(({ slug, name, href, sector }) => ({
+  return guideIndustries.map(({ slug, name, href, sector }) => ({
     slug, name, href: href + "#" + section,
     guides: slug === "freight-brokerage" ? freight : sector.topics.map(topic => ({
       path: topicPath(sector, section, topic),
       label: section === "compare" ? topic.alternative : topic.title,
-      description: section === "compare" ? headline(section, topic) + " · " + topic.title : topic.question,
+      description: section === "compare" ? topic.compareQuestion : topic.question,
     })),
   }));
 }
