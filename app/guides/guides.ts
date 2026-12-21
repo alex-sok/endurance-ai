@@ -25,7 +25,7 @@ export const guides: Guide[] = [
     desk: "Dispatch",
     illustration: "truck",
     headline: "McLeod order entry from Microsoft Teams",
-    answer: "At one brokerage, a dispatcher sends a load sheet to brainOS in Microsoft Teams. brainOS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. After approval, the McLeod write tool requires a separate confirmation call. It cannot independently verify human approval.",
+    answer: "At one brokerage, a dispatcher can enter an order in McLeod from a load sheet shared in Microsoft Teams. brainOS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. After approval, the McLeod write tool requires a separate confirmation call. It cannot independently verify human approval.",
     sample: {
       title: "Pickup appointment",
       rows: [
@@ -53,7 +53,7 @@ export const guides: Guide[] = [
       ["Dispatch activity and voids", "/brain-os/use-cases#order-counts"],
     ],
     pilot: "Test a familiar lane",
-    invitation: "Choose a repeat lane, one changed appointment and one order already on file. Ask dispatch to verify both outcomes in a read-only test.",
+    invitation: "Choose a repeat lane, one changed appointment and one order already on file. In a read-only test, a dispatcher should verify the new appointment and stop the duplicate order.",
   },
   {
     path: "/guides/unbilled-loads",

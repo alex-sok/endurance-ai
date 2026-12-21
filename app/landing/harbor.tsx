@@ -1,8 +1,4 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { asset } from "@/lib/asset";
-import { ArrowRight, Pause, Play, Plus } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 // Attachment points in the original 1774 × 887 port artwork. The trolley
 // stays on the beam while the four lines wind in at their own angles.
@@ -13,9 +9,10 @@ const cables = [
   [1182, 264, 1206, 397],
 ];
 
-function Rigging() {
+export function Rigging({ playing }: { playing: boolean }) {
+  const crane = useCraneMotion(playing);
   return (
-    <svg className="hoist" viewBox="1030 245 220 320" aria-hidden="true" focusable="false">
+    <svg ref={crane} className="hoist" viewBox="1030 245 220 320" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id="load-outline">
           <path d="M1068 443L1072 441V431H1074V422H1081V413L1084 408H1089L1091 415L1094 420L1117 416L1119 409H1125L1127 414L1163 407L1165 398L1169 397V391H1175V397H1178V405L1200 404L1202 395H1209L1211 403V407H1217L1219 423L1225 424V482L1121 510L1068 506Z"/>
@@ -50,14 +47,14 @@ function Rigging() {
   );
 }
 
-export function Harbor() {
-  const scene = useRef<HTMLDivElement>(null);
+function useCraneMotion(playing: boolean) {
+  const crane = useRef<SVGSVGElement>(null);
   const elapsed = useRef(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const quay = scene.current!;
-    const rig = quay.querySelector<SVGSVGElement>(".hoist")!;
+    if (!playing) return;
+    const rig = crane.current!;
+    const quay = rig.parentElement!;
     const spreader = rig.querySelector<SVGGElement>("[data-spreader]")!;
     const photo = quay.querySelector<HTMLImageElement>("picture img")!;
     const overlay = spreader.querySelector("image")!;
@@ -69,8 +66,6 @@ export function Harbor() {
     const shadow = rig.querySelector<SVGPathElement>("[data-shadow]")!;
     const lines = rig.querySelectorAll("line");
     const label = quay.querySelector<HTMLAnchorElement>(".load")!;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
     let frame = 0;
     let last = 0;
 
@@ -93,63 +88,13 @@ export function Harbor() {
       rig.style.visibility = "visible";
       frame = requestAnimationFrame(move);
     }
-    function sync() {
-      cancelAnimationFrame(frame);
-      last = 0;
-      if (reduced.matches) {
-        rig.style.visibility = "hidden";
-        label.style.transform = "";
-      } else if (visible && !paused && !document.hidden && !label.matches(":hover,:focus-visible")) {
-        frame = requestAnimationFrame(move);
-      }
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(quay);
-    const events = ["mouseenter","mouseleave","focus","blur"];
-    for (const name of events) label.addEventListener(name, sync);
-    reduced.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      photo.removeEventListener("load",matchImage);
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      for (const name of events) label.removeEventListener(name, sync);
-      reduced.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, [paused]);
 
-  return (
-    <section className="hero" aria-labelledby="headline">
-      <div className="hero-caption wrap">
-        <h1 id="headline">brainOS</h1>
-        <p className="harbor-intro">
-          <strong className="tagline">An AI operating system for industrial groups.</strong>{" "}
-          AI agents match receipts to invoices, flag missing paperwork and draft orders for approval in the tools you already use.
-        </p>
-        <div className="hero-demo">
-          <a className="btn" href="/demos">Try a demo <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
-          <small>No account needed</small>
-        </div>
-      </div>
-      <div className="quay" ref={scene}>
-        <picture>
-          <source media="(max-width: 680px)" srcSet={asset("/assets/port-compact.webp")} />
-          <img src={asset("/assets/port.webp")} width="1774" height="887" fetchPriority="high" alt="A crane lifts a single orange container from a ship at the quay."/>
-        </picture>
-        <Rigging/>
-        <a className="load" href="#how-it-works" aria-label="Ready to bill? Inspect load 608 in a sample billing review">
-          <span className="identify">Ready to bill?<Plus size={16} strokeWidth={1.5} aria-hidden="true"/></span>
-          <span className="thread" aria-hidden="true"/>
-        </a>
-      </div>
-      <button type="button" className="port-motion" onClick={() => setPaused(!paused)}
-        aria-label={paused ? "Play crane animation" : "Pause crane animation"}>
-        {paused ? <Play size={16} fill="currentColor" aria-hidden="true"/> : <Pause size={16} fill="currentColor" aria-hidden="true"/>}
-      </button>
-    </section>
-  );
+    frame = requestAnimationFrame(move);
+    return () => {
+      photo.removeEventListener("load", matchImage);
+      cancelAnimationFrame(frame);
+    };
+  }, [playing]);
+
+  return crane;
 }

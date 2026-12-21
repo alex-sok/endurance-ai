@@ -35,8 +35,8 @@ type Page = {
 // use the same paths, independent of the deployment URL or tracking parameters.
 export const publicPages = {
   "/": {
-    title: "AI Agents for Industrial Operations | brainOS by Endurance",
-    description: "Use brainOS AI agents to match receipts, check invoices and prepare orders in your existing systems. Try a sample workflow and measure cost per completed task.",
+    title: "brainOS by Endurance | AI for Your Back Office",
+    description: "Endurance helps industrial groups, logistics operators and architecture firms use AI for quoting, scheduling and billing. Try a brainOS demo or book a walkthrough.",
   },
   "/use-cases": {
     title: "AI Workflow Examples by Industry | brainOS",
@@ -44,7 +44,7 @@ export const publicPages = {
   },
   "/use-cases/freight-brokerage": {
     title: "AI for Freight Brokers | Dispatch and Billing with brainOS",
-    description: "Use brainOS with your TMS to draft orders, find unbilled loads and match delivery paperwork. Try a freight billing example and see one brokerage’s results.",
+    description: "Explore open-deck load planning and missing POD reports with brainOS. See how Margins checks weekly broker commissions for duplicates and legitimate splits.",
   },
   "/compatibility": {
     title: "AI Agent Integrations and Software Compatibility | brainOS",
@@ -68,8 +68,8 @@ export const publicPages = {
     description: "Compare a truckload plan with a planner’s count, trace 94 dispatch orders and see how one brokerage caught duplicate commissions across 20 weekly pay runs.",
   },
   "/case-studies/freight-load-planning": {
-    title: "AI Truckload Planning from a Packing List | brainOS Case Study",
-    description: "A freight planner counted 14 trucks. The first AI plan proposed 16. A repeat test matched the planner’s 14. See the counts, review process and limits.",
+    title: "Open-Deck Load Planning from a Packing List | brainOS",
+    description: "See how a freight brokerage uses brainOS to draft a trailer plan from a packing list. Compare 16 trucks with a planner’s 14 and check a sample load by piece.",
     type: "article",
   },
   "/guides": {
@@ -93,7 +93,7 @@ export const publicPages = {
   },
   "/brain-os/use-cases": {
     title: "Freight Dispatch Automation Case Study | brainOS",
-    description: "Follow one brokerage through a week of load planning, order entry and billing. See what dispatchers approved and estimate time savings for your team.",
+    description: "See how one freight brokerage uses brainOS to plan open-deck loads, prepare orders in McLeod and find missing proof of delivery before invoicing.",
     type: "article",
   },
   "/pricing": {
@@ -132,7 +132,7 @@ export const publicPages = {
   },
   "/margins": {
     title: "Freight Broker Commission Software | Margins by Endurance",
-    description: "Calculate broker splits from your TMS, flag duplicate loads before payday and trace each commission statement back to the loads behind it.",
+    description: "Calculate freight broker commissions from TMS data. Margins checks for duplicates across weekly pay runs, handles shared loads and flags rebills for review.",
     image: margins,
   },
   "/margins/pricing": {
@@ -141,25 +141,35 @@ export const publicPages = {
     image: margins,
   },
   "/margins/proof": {
-    title: "Freight Commission Case Study | 20 Pay Runs with Margins",
-    description: "See how one brokerage applied pay rules across 24,299 loads. Follow exceptions, approvals and commission statements through 20 weekly pay runs.",
+    title: "Duplicate Freight Broker Commissions | Margins Case Study",
+    description: "One brokerage stopped 20 duplicate loads across 24,299 priced loads. See how Margins checked prior commissions, valid splits and rebills over 20 pay runs.",
     type: "article",
     image: margins,
   },
   "/about": {
-    title: "About Endurance AI Labs | The Team Behind brainOS",
-    description: "Meet the San Francisco research and engineering team behind brainOS. Learn how Endurance works with operators to connect their systems and automate tasks.",
+    title: "About Endurance AI Labs | brainOS, Margins and Our Team",
+    description: "Meet the San Francisco team behind brainOS, Financial Ops, Margins, Endurance CRM and Looking Glass. See what each product does and who uses it.",
   },
   "/values": {
     title: "Our Values | Endurance AI Labs",
     description: "Be less dumb. Be of service. Get the job done. Read the three core values that guide our team at Endurance AI Labs.",
   },
   "/book": {
-    title: "Book a 30-Minute brainOS Demo | Endurance AI Labs",
-    description: "Book a live brainOS demo with an Endurance co-founder. Walk through one task, the tools you use and which steps your team needs to approve.",
+    title: "Book a 30-Minute brainOS Walkthrough | Endurance AI Labs",
+    description: "Walk through one back-office task with Alex or Ramzy. See how brainOS could help, which steps need your approval and what to test first.",
   },
   ...buyerPages,
   ...industryPages,
+  "/enterprise": {
+    title: "Enterprise AI buying guide and RFP templates | Endurance",
+    description: "Price an AI rollout across locations, compare an internal build with a partner, score vendors and test adoption. Download three editable decision templates.",
+    type: "article",
+  },
+  "/research/workflow-costs": {
+    title: "What changes the amount under review? | Endurance Research",
+    description: "Reproduce 12 fictional invoice, WIP, warranty and design fee calculations. See how a single changed input affects each result. Download the four datasets.",
+    type: "article",
+  },
   "/research/freight-operations": {
     title: "Freight dispatch and commission benchmarks | Endurance",
     description: "Reproduce ten freight calculations from dispatch logs, weekly usage and 20 commission runs. Check source records, periods and limits. Download the data.",
@@ -175,7 +185,7 @@ export const publicPages = {
   },
   "/tools/ai-agent-roi": {
     title: "Free AI Agent ROI Calculator | Cost per Verified Task | Endurance",
-    description: "Compare human review and rework costs before and after an AI pilot. Calculate cost per verified task, first-year ROI, payback and three-year cost. Save a CSV.",
+    description: "Model review rates, rework and cost per verified task. Find the break-even review rate, first-year ROI, payback and three-year cost. Export a free CSV.",
   },
   ...financePages,
   "/products": {

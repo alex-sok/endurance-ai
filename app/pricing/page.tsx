@@ -1,3 +1,5 @@
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 import { ComparisonTable } from "@/app/products/comparison";
 import { PriceGuide, PlanFlow } from "@/app/experience/price-guide";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -100,6 +102,11 @@ return <Frame current="/pricing">
   <ComparisonTable/>
   <h3 id="task-cost">Does brainOS charge per seat or per completed task?</h3>
   <p>We don’t publish a flat rate per seat or per completed task. Endurance bases the monthly price of a brainOS Business subscription on usage and integrations. Workflow apps and onboarding are separate.</p>
+  <article id="quote">
+    <Heading level={3}>What inputs do we need for a monthly brainOS quote?</Heading>
+    <Text as="p" display="block">A monthly brainOS quote depends on usage and integrations. Send a description of one task, normal and peak monthly volume, the systems involved and which records the team needs to read or change. Name the person who approves each change. Use counts and fictional examples here.</Text>
+    <Text as="p" display="block">For dispatch, specify how many orders need a lookup and how many need a draft saved in the TMS. Ask for separate amounts for onboarding, workflow apps, recurring fees and overages. <GuideLink href="/pilots">Get an industry quote brief</GuideLink> or <GuideLink href="/book">discuss your workflow</GuideLink>.</Text>
+  </article>
   <h3>How can we limit AI spending?</h3>
   <p>One freight brokerage ran Claude with a <a href="/brain-os/technical#runs">spending cap per message</a>. For your own quote, ask for costs at normal and peak volume. Check whether your agreement limits total spend and how it treats retries and overages.</p>
   <h3>How much does a completed task cost?</h3>
@@ -107,6 +114,7 @@ return <Frame current="/pricing">
   <h3>Can brainOS update orders in my TMS?</h3>
   <p>brainOS answers questions with sources. To update an order, you also need a workflow and a connection to your transportation management system (TMS). We quote these separately. <a href="/brain-os/technical#tools">See how the integrations work</a>.</p>
   <p><GuideLink href="/products">Compare products and implementation steps</GuideLink></p>
+  <p><GuideLink href="/enterprise">Estimate rollout costs and build an executive business case</GuideLink></p>
   <p><GuideLink href="/compare">Compare brainOS and Margins with your current process</GuideLink></p>
   <p><GuideLink href="/trust">Check permissions, rollout steps and pilot terms</GuideLink></p>
 </section>

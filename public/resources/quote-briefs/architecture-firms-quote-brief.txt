@@ -1,0 +1,26 @@
+Architectural design fees pilot kit | Request for a comparable quote
+
+Compare architecture software quotes for additional services by checking one revision against the approved phase budget. When an architect revises two design phases, changes outside the original authorization need owner approval.
+
+How do architecture firms compare quotes for tracking additional services?
+Compare the cost of one requested revision checked against the approved phase budget.
+Price one active phase across staff roles. Include the time needed to map the fee budget, review revisions and prepare a scope request for the principal.
+
+Review owner — Project architect
+Source records — Client request, approved phase budget, role rate and additional hours
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+Can a revision span two design phases?
+Split the hours by role and phase. Work outside the agreed scope needs the owner’s written authorization. The architect should list the extra design work by phase for the owner to approve.
+Pause the pilot if the following occurs
+An internal estimate appears as a fee the client already approved.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/architecture-firms#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

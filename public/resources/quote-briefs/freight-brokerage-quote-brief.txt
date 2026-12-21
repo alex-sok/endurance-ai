@@ -1,0 +1,26 @@
+Freight billing pilot kit | Request for a comparable quote
+
+A freight broker should compare billing software bids per load checked against the invoice register. If a shipper already paid an unloading receipt, the draft should stay unchanged.
+
+What should a freight billing quote cover?
+Compare the cost of one load checked against the invoice register.
+Price a month of delivered loads, including waived charges and missing receipts. Separate the cost of reading the TMS from the cost of preparing a draft invoice.
+
+Review owner — Brokerage billing lead
+Source records — Signed rate confirmation, gate log, approved waivers and shipper invoice lines
+
+Provide expected monthly volume and peak volume ____ / ____
+Quote setup and connector work ____   Monthly fees ____   Usage and overages ____
+Estimate reviewer minutes per case ____   Correction minutes per exception ____
+List contract term, minimum spend, renewal terms and exclusions ____
+
+Show this with fictional records and no live writes
+What if the same unloading receipt comes through twice?
+Leave the draft unchanged if the shipper was already billed. Replay the paid receipt and have the reviewer show the charge on the original invoice.
+Pause the pilot if the following occurs
+A waiver appears as missed revenue or a paid charge appears twice.
+
+Name the decision maker ____   Evidence required ____   Decision date ____
+
+Endurance AI Labs | https://endurancelabs.ai/pilots/freight-brokerage#quote
+Cost model | https://endurancelabs.ai/tools/ai-agent-roi

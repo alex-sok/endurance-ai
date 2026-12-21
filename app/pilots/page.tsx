@@ -26,7 +26,7 @@ export default function Pilots() {
     <main id="main" className={ui.page}>
       <DirectoryIntro path="/pilots">
         <h1>{title}</h1>
-        <p className="lead">Pick one workflow. Run four fictional records through your current process and compare the results with the answer key. Each kit includes a CSV and six checks before you connect real data.</p>
+        <p className="lead">Pick one workflow. Run four fictional records through your current process and compare the results with the answer key. Each kit includes a CSV and six checks before you connect real data. Download a quote brief for the same workflow to compare fees and review time.</p>
         <nav className={ui.links} aria-label="Plan a workflow pilot">
           <a href="#baseline">Check production readiness</a>
           <a href="/compatibility">Check software compatibility</a>

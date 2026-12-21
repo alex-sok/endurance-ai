@@ -83,7 +83,8 @@ export const CHAPTERS: MarginsChapter[] = [
     frameCaption: "The same load in the product. Every share names its rule.",
     receipts: [
       { value: "13", label: "pay mechanisms in force" },
-      { value: "343", label: "changes filed and reviewed: 311 approved, 29 rejected" },
+      { value: "311", label: "configuration changes approved" },
+      { value: "29", label: "configuration changes rejected" },
     ],
   },
   {
@@ -157,7 +158,7 @@ export const LEDGER = {
       qualifier: "about $5,491 that would have paid twice",
       figure: "20",
     },
-    { label: "Configuration changes filed and reviewed", figure: "343" },
+    { label: "Configuration changes filed", qualifier: "In the commission study, the approved and rejected counts were 311 and 29 respectively. The report leaves three outcomes unspecified.", figure: "343" },
     {
       label: "Finance hours returned each week",
       qualifier: "the team's estimate rather than a queried figure",

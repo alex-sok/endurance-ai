@@ -34,7 +34,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
   "/workflows/proof-of-delivery": {
     kind: "workflow",
     label: "Proof of delivery collection",
-    headline: "How can AI find missing proof of delivery?",
+    headline: "Find missing proof of delivery before invoicing",
     answer: "At one freight brokerage, brainOS by Endurance AI Labs flags loads delivered more than three days ago that still lack proof of delivery (POD). The morning report lists each load and the carrier to contact. On request, brainOS drafts an email, sends it after approval and files the reply against the load.",
     record: "Load 611 · Delivered",
     example: "The customer requires a signed proof of delivery (POD). A driver sent the first page of the delivery record, but the signature is on page two. The right follow-up is a request for that page, with the load number and delivery date.",
@@ -64,8 +64,8 @@ export const workflows: Record<WorkflowPath, Workflow> = {
   "/workflows/commission-reconciliation": {
     kind: "workflow",
     label: "Commission reconciliation",
-    headline: "Why did a broker’s commission change?",
-    answer: "Margins is the application for weekly broker commissions at a freight brokerage. The software calculates what each broker earned from load revenue, carrier cost and the applicable split. Margins checks prior runs, blocks exact duplicates and flags changed amounts for payroll review. The brokerage approves payment.",
+    headline: "Check broker commissions across weekly pay runs",
+    answer: "Margins by Endurance AI Labs calculates freight broker commissions from load revenue, carrier cost and each broker’s split. It checks prior pay runs, blocks exact duplicates and flags changed amounts for payroll review. Two brokers can earn separate shares of the same load.",
     record: "Load 804 · Correction",
     example: "The revised broker commission is $158, a $26 decrease from $184. The original load earned $4,100 against $3,180 in carrier cost. A $130 increase in cost leaves $790 of margin. At a 20% split, check the corrected commission against the amount paid before applying the difference.",
     steps: [
@@ -74,6 +74,6 @@ export const workflows: Record<WorkflowPath, Workflow> = {
       ["Record the difference once", "Send the correction and its source to the person who approves adjustments. Keep the earlier statement intact and link the approved adjustment to the affected run."],
     ],
     decision: ["How do you distinguish a duplicate from a correction?", "The same load and earner with unchanged amounts can repeat a payment. A changed bill calls for review of the difference. Across 20 closed weekly runs at one brokerage, Margins stopped 20 duplicate loads that would have paid about $5,491 twice."],
-    sources: [["See how the brokerage counted duplicates", "/margins/proof#counting"], ["Download the commission worksheet", "/guides/freight-commission-audit#worksheet"], ["Compare Margins with spreadsheets", "/compare/margins-vs-spreadsheets"], ["Compare brainOS and Margins by Endurance AI Labs", "/products"]],
+    sources: [["See how the brokerage counted duplicates", "/margins/proof#counting"], ["Test duplicates, corrections and splits across weeks", "/guides/freight-commission-audit#prior-runs"], ["Download the commission worksheet", "/guides/freight-commission-audit#worksheet"], ["Compare Margins with spreadsheets", "/compare/margins-vs-spreadsheets"], ["Compare brainOS and Margins by Endurance AI Labs", "/products"]],
   },
 };

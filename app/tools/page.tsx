@@ -30,6 +30,7 @@ export default function Tools() {
         <p className="lead">Try a fictional record or enter your own numbers. Each calculator runs in your browser. The Excel workbook includes one worksheet for each featured industry.</p>
         <a className={ui.source} href={featuredWorkbook} download data-worksheet=""><Download size={18}/>Download {featuredTools.length} Excel worksheets</a>
         <GuideLink className={ui.source} href="/pilots">Test a workflow with a pilot kit<ArrowUpRight size={18}/></GuideLink>
+        <GuideLink className={ui.source} href="/research/workflow-costs">See how four amounts change with new evidence<ArrowUpRight size={18}/></GuideLink>
       </DirectoryIntro>
       <nav className={`wrap ${styles.directory}`} aria-label="Calculators">
         <GuideLink href="/tools/ai-agent-roi">

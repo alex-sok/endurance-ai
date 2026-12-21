@@ -1,3 +1,5 @@
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -23,9 +25,9 @@ export default function Products() {
     <main id="main" className={ui.page}>
       <DirectoryIntro path="/products">
         <h1>Which Endurance product fits your team?</h1>
-        <p className="lead">Find answers in company records with brainOS. Financial Ops uses brainOS to reconcile payments. Margins handles freight broker commissions. Endurance CRM tracks sales follow-ups. Looking Glass is an outer-loop IDE for teams working with coding agents.</p>
+        <p className="lead">Endurance AI Labs builds brainOS, Margins, Financial Ops, Endurance CRM and Looking Glass. Use brainOS to find answers in company records. Financial Ops uses brainOS to reconcile payments. Margins handles freight broker commissions. Endurance CRM tracks sales follow-ups. Looking Glass is an outer-loop IDE for teams working with coding agents.</p>
         <nav className={ui.links} aria-label="On this page">
-          <a href="#pricing">Pricing</a>{choices.map(c => <a key={c.name} href={"#" + c.path.slice(1)}>{c.name}</a>)}
+          <a href="#pricing">Pricing</a><a href="#first-year-cost">Compare quotes</a>{choices.map(c => <a key={c.name} href={"#" + c.path.slice(1)}>{c.name}</a>)}
         </nav>
       </DirectoryIntro>
       <section className={`wrap ${styles.compare} ${styles.summary}`} id="pricing">
@@ -58,6 +60,17 @@ export default function Products() {
             <GuideLink href="/trust">Check access and rollout</GuideLink>
           </nav>
         </div>
+      </section>
+      <section className="wrap chapter ledger" id="first-year-cost">
+        <Heading level={2}>Which cost items belong in first-year software quotes?</Heading>
+        <article className="ledger-text">
+          <Text as="p" display="block" size="lg">When comparing first-year software quotes, ask vendors for setup costs, minimum fees, usage at peak volume, integration work, training and support. Give each vendor the same monthly volume and the same exception. Check which cost items the subscription already covers.</Text>
+          <Text as="p" display="block" size="lg">For a dispatch trial, count an order only after you can verify it in the TMS. Include time spent on failed attempts and corrections. Compare the full first-year cost per verified order with the process you use today.</Text>
+          <nav className={ui.links} aria-label="Compare a written offer">
+            <GuideLink href="/pilots">Get an industry quote brief</GuideLink>
+            <GuideLink href="/tools/ai-agent-roi">Check the break-even review rate</GuideLink>
+          </nav>
+        </article>
       </section>
       <section className="wrap contact"><h2>Bring one task to compare.</h2>
         <a className="btn" data-workflow="Product comparison" href="/book">Book a walkthrough</a>

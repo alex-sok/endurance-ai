@@ -21,7 +21,7 @@ export const PRICING_HERO = {
   kicker: "Margins · Pricing",
   h1: "One number a month,",
   h1Em: "fixed for twelve months.",
-  lede: `Margins costs ${BANDS[0].monthly} per month (${BANDS[0].annual} per year) for ${BANDS[0].range} weekly payees. For ${BANDS[1].range} payees, the monthly price is ${BANDS[1].monthly}. Closed runs determine the band at signature. That price holds for twelve months.`,
+  lede: `For ${BANDS[0].range} weekly payees, Margins costs ${BANDS[0].monthly} per month (${BANDS[0].annual} per year). For ${BANDS[1].range} payees, including a brokerage with 60 earners, the monthly price is ${BANDS[1].monthly}. Closed runs determine the band at signature. That price holds for twelve months.`,
   fillLabel: "Open the live demo",
   fillHref: "/margins/app/commissions",
   lineLabel: "Book a call",
@@ -101,6 +101,10 @@ export const FAQ = {
       q: "Our TMS already reports commissions.",
       related: { href: "/compare/margins-vs-tms" as const, label: "Check whether your TMS can handle commissions" },
       a: "Compare how it handles effective dates, approvals, duplicate loads, and locked statements. Ask your team to trace a split from the load to the final statement before deciding whether to change systems.",
+    },
+    {
+      q: "How much does weekly broker commission software cost for 60 earners?",
+      a: `For a brokerage paying 60 people in a typical closed run, Margins costs ${BANDS[1].monthly} per month, or ${BANDS[1].annual} per year. That is the ${BANDS[1].range} payee band. Add the ${PRICE.implementation} implementation fee before credits. Check your written quote for both credit provisions and whether they can be combined.`,
     },
     {
       q: "How much should a brokerage budget for its first year?",

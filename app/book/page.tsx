@@ -14,9 +14,9 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
     <Frame current="/book">
       <main id="main" className={styles.main}>
         <div className={styles.intro}>
-          <h1>{app ? "Try a brainOS workflow" : "Book a brainOS demo"}<span>.</span></h1>
+          <h1>{app ? "Try a brainOS workflow" : "Book a brainOS walkthrough"}</h1>
           <p>
-            Bring one recurring task. In 30 minutes, we’ll map the systems it touches, who approves changes and how you’ll know the work is complete.
+            Bring a task that takes hours each week. We’ll look at how you do it today and show you where AI could save time.
           </p>
         </div>
         <div className={styles.layout}>

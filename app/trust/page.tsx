@@ -23,7 +23,7 @@ const sections = [
   },
   {
     id: "audit", label: "Audit and pause", title: "Does brainOS have an audit log and a kill switch?",
-    evidence: "At one freight brokerage, the brainOS audit log linked each requested action to the person who asked for it. Any operator could say “pause writes” to stop record changes, driver texts and load board posts, including scheduled work. The pause switch does not cover email. Only leadership or a maintainer could resume writes. A financial warning does not block an outgoing message.",
+    evidence: "Any operator could shut off automated writes if an agent made a bad change. The command “pause writes” stopped record changes, driver texts and load board posts, including scheduled work. The brainOS audit log linked each requested action to the person who asked for it. The pause switch does not cover email. Only leadership or a maintainer could resume writes. A financial warning does not block an outgoing message.",
     verify: "Test the pause control with a queued change in a sandbox. Check the original record while paused, inspect the audit log and have an authorized person resume. Confirm what happens to queued work and which channels need a separate stop procedure.",
     links: [["Approval, audit and pause behavior", "/brain-os/technical#guard"], ["Dispatcher activity records", "/brain-os/use-cases#actions"]],
   },
@@ -67,7 +67,7 @@ export default function TrustCenter() {
       <DirectoryIntro path="/trust">
         <h1>Buyer trust center</h1>
         <p className="source-line">Endurance AI Labs, <time dateTime="2026-12-17">December 17, 2026</time></p>
-        <p className="lead">Evaluating enterprise AI agents? See how one freight team controlled access, approved orders and paused writes. Use the checklist to test those controls in your own workflow.</p>
+        <p className="lead">At one freight brokerage, the control that paused writes was available to any operator. Only leadership or a maintainer could turn writes back on. Use the checklist to test those controls in your own workflow.</p>
         <a className={ui.source} href="/resources/buyer-review.txt" download><Download size={18}/>Download the buyer checklist</a>
         <nav className={ui.links} aria-label="Review topics">
           {sections.map(({ id, label }) => <a href={"#" + id} key={id}>{label}</a>)}

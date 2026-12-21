@@ -7,6 +7,11 @@ import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { calculatorFor, industries, reading } from "@/lib/industry-reading";
 import { kitPath, pilotPath } from "@/lib/pilots";
 import { toolPath } from "@/lib/operations-tools";
+import { Stack } from "@astryxdesign/core/Stack";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Link } from "@astryxdesign/core/Link";
+import { buying } from "../buying";
 import { Checklist } from "../checklist";
 import { planFor } from "../plan";
 import ui from "../pilots.module.css";
@@ -27,6 +32,7 @@ export default async function Pilot(props: Props) {
   const slug = await find(props);
   const plan = planFor(slug);
   const page = pilotPath(slug);
+  const brief = buying[slug];
   const calculator = calculatorFor(slug);
   const { tool } = reading[slug];
   return <Frame current="/pilots">
@@ -41,9 +47,11 @@ export default async function Pilot(props: Props) {
         <GuideLink className="eyebrow" href="/pilots"><ArrowLeft size={16}/> Industry pilot kits · {plan.industry}</GuideLink>
         <h1>{plan.title}</h1>
         <p className="lead">{plan.goal}</p>
+        <Text as="p" display="block" size="lg">{brief.summary}</Text>
         <div className="actions">
           <a className="btn" href={kitPath(slug)} data-pilot-kit="" download><Download size={17}/>Download pilot kit</a>
           <a className="inline" href="#checklist">Run the six checks</a>
+          <Link hasUnderline href="#quote">Compare vendor quotes</Link>
         </div>
         <p className="source-line">ZIP · Four fictional records, a separate CSV answer key and an implementation checklist</p>
       </header>
@@ -87,8 +95,23 @@ export default async function Pilot(props: Props) {
           </ul>
         </div>
       </section>
+      <section id="quote" className="wrap chapter ledger">
+        <Stack gap={3} hAlign="start">
+          <Heading level={2}>{brief.question}</Heading>
+          <Text as="p" size="lg">Compare the cost of {brief.unit}. {brief.compare}</Text>
+          <a className="btn" href={"/resources/quote-briefs/" + slug + "-quote-brief.txt"} data-quote-brief={tool} download><Download aria-hidden="true"/>Download quote brief (TXT)</a>
+        </Stack>
+        <Stack gap={3} className="ledger-text">
+          <Heading level={3}>How do we calculate cost per check?</Heading>
+          <Text as="p">Add setup, twelve months of fees, usage and staff time, including corrections. Divide by the number of completed checks in that year. Count each result once, even if it took two attempts.</Text>
+          <Heading level={3}>{brief.scenario}</Heading>
+          <Text as="p">{brief.test}</Text>
+          <Text as="p"><strong>Pause the test if this happens.</strong> {brief.stop}</Text>
+          <Link hasUnderline href="/tools/ai-agent-roi#review-rate">Calculate the cost of review and corrections</Link>
+        </Stack>
+      </section>
       <section className="wrap contact"><h2>Compare your findings.</h2>
-        <a className="btn" href="/book" data-workflow={plan.title}>Book a walkthrough</a>
+        <a className="btn" href="/book" data-workflow={plan.title}>Review a pilot with us</a>
       </section>
     </main>
   </Frame>;

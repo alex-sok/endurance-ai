@@ -108,6 +108,7 @@ export function ResourceDirectory({ group, children }: { group: Directory; child
             <li><GuideLink href="/guides">Freight guides and worksheets<ArrowRight size={18}/></GuideLink></li>
             {group === "/workflows" && <li><GuideLink href="/compare">Compare options by industry<ArrowRight size={18}/></GuideLink></li>}
             {group === "/compare" && <li><GuideLink href="/workflows">Try a sample workflow<ArrowRight size={18}/></GuideLink></li>}
+            {group === "/compare" && <li><GuideLink href="/enterprise">Compare a build with a partner and score vendors<ArrowRight size={18}/></GuideLink></li>}
             <li><a href="/case-studies">Read freight case studies<ArrowRight size={18}/></a></li>
             <li><a href="/pricing#compare">Compare products and pricing<ArrowRight size={18}/></a></li>
           </ul>

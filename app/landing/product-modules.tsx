@@ -77,24 +77,24 @@ function Payout() {
 }
 
 const apps = [
-  { id: "cn-wip-close", art: <JobCost/>, title: "Catch underbilling", copy: "Compare completed work with progress billings to find $12,000 in unbilled revenue." },
-  { id: "supplier-match", art: <IncomingParts/>, title: "Flag a short shipment", copy: "The supplier billed for 500 castings. Receiving counted 480. Flag the 20 missing parts before paying." },
-  { id: "commissions", art: <Payout/>, title: "Calculate broker pay", copy: "Apply each broker’s split to eligible freight margin and trace adjustments back to the load." },
+  { id: "cn-wip-close", art: <JobCost/>, title: "Spot unbilled work", copy: "The job is 68% complete and 60% billed. That leaves $12,000 to review." },
+  { id: "supplier-match", art: <IncomingParts/>, title: "Flag a short shipment", copy: "The supplier billed for 500 castings. The warehouse received 480. Check the difference before paying." },
+  { id: "commissions", art: <Payout/>, title: "Check a commission", copy: "A $50 adjustment brings the broker’s payout from $1,200 to $1,150." },
 ];
 const examples = [
-  ["freight", "loads", "Logistics"],
-  ["construction", "wip", "Construction"],
-  ["realEstate", "pipeline", "Real estate"],
-  ["dealer", "operations", "Dealerships"],
+  { label: "Manufacturing", "data-app": "shortages" },
+  { label: "Logistics", "data-demo": "freight", "data-page": "loads" },
+  { label: "Architecture", "data-app": "drawing-review" },
+  { label: "Construction", "data-demo": "construction", "data-page": "wip" },
 ];
 
 export function IndustryDemos() {
   return (
     <section className="pm-demos" id="demos" aria-labelledby="demos-title">
       <div className="pm-width">
-        <h2 id="demos-title">Try brainOS in your industry</h2>
-        {examples.map(([id, page, label]) =>
-          <button type="button" data-demo={id} data-page={page} key={id}>
+        <h2 id="demos-title">Try a brainOS example</h2>
+        {examples.map(({label, ...target}) =>
+          <button type="button" {...target} key={label} aria-haspopup="dialog">
             {label}<ArrowUpRight aria-hidden="true"/>
           </button>)}
         <GuideLink href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></GuideLink>
@@ -107,8 +107,8 @@ export function LastMile() {
   return (
     <section className="pm-section" id="work" aria-labelledby="work-title">
       <div className="pm-width">
-        <h2 id="work-title">Where would you start?</h2>
-        <p className="pm-intro">Try a billing, receiving or payroll workflow with sample records.</p>
+        <h2 id="work-title">Numbers worth a second look</h2>
+        <p className="pm-intro">Try a billing, receiving or payroll check with sample records.</p>
         <div className="pm-grid pm-apps" id="apps">
           {apps.map(({id, art, title, copy}) => <article key={id}>
             <div className="pm-art" aria-hidden="true">{art}</div>
@@ -132,7 +132,7 @@ export function LastMile() {
 const capabilities = [
   [MessagesSquare, [14, 2], "Connected systems", "Dispatchers worked in Microsoft Teams while brainOS looked up live orders in McLeod."],
   [UserRoundCheck, [14, 5], "Order approvals", "Dispatchers reviewed drafts in Teams. Saving an order in McLeod required a separate confirmation call."],
-  [FileSearch, [17.5, 4.5], "Cited sources", "Reviewers could check the delivery record, invoice or customer instructions behind each answer."],
+  [FileSearch, [17.5, 4.5], "Cited sources", "Reviewers could check answers against delivery records, invoices and customer instructions."],
   [Database, [19, 3], "Audit logs", "The log linked each action to the person who requested it."],
   [KeyRound, [19, 3], "Role-based access", "Dispatch saw shipment details. Billing and leadership could also see financial records."],
   [ShieldCheck, [18, 5], "Pause controls", "The team could pause order changes, driver texts and load board posts while keeping email active."],
@@ -142,12 +142,12 @@ export function Enterprise() {
   return (
     <section className="pm-section pm-enterprise" id="trust" aria-labelledby="trust-title">
       <div className="pm-width">
-        <h2 id="trust-title">Who can change an order?</h2>
-        <p className="pm-intro">How one freight brokerage kept dispatchers in control of AI agents.</p>
+        <h2 id="trust-title">Who approves the order?</h2>
+        <p className="pm-intro">At one freight brokerage, brainOS drafted the order and a dispatcher reviewed it before saving.</p>
         <div className="pm-specs">
           <div className="pm-spec-nav">
             <h3>From a load sheet to a saved order</h3>
-            <p>brainOS by Endurance AI Labs prepared an order from the customer’s instructions. A dispatcher checked the draft and could verify the saved appointment in McLeod.</p>
+            <p>brainOS by Endurance AI Labs used the customer’s load sheet to prepare the draft. Dispatchers could verify the saved appointment in McLeod.</p>
             <Relay className="pm-relay" theme="dark" intensity={0.35} label="A shared system routes an order through connected records and approvals."/>
             <GuideLink className="inline" href="/guides/mcleod-order-entry">Follow an order</GuideLink>
             <a className="inline" href="/trust">AI agent controls</a>
