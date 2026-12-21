@@ -2,7 +2,7 @@ import { GuideLink } from "@/app/guides/guide-link";
 import { Relay } from "@lucasmarkes/hairline/react";
 import type { CSSProperties } from "react";
 import {
-  ArrowRight, ArrowUpRight, Building2, Calculator, Check, Database, FileSearch, KeyRound,
+  ArrowUpRight, Building2, Calculator, Check, Database, FileSearch, KeyRound,
   MessagesSquare, ShieldCheck, UserRoundCheck,
 } from "lucide-react";
 
@@ -81,28 +81,6 @@ const apps = [
   { id: "supplier-match", art: <IncomingParts/>, title: "Flag a short shipment", copy: "The supplier billed for 500 castings. Receiving counted 480. Flag the 20 missing parts before paying." },
   { id: "commissions", art: <Payout/>, title: "Calculate broker pay", copy: "Apply each broker’s split to eligible freight margin and trace adjustments back to the load." },
 ];
-const examples = [
-  ["freight", "loads", "Logistics"],
-  ["construction", "wip", "Construction"],
-  ["realEstate", "pipeline", "Real estate"],
-  ["dealer", "operations", "Dealerships"],
-];
-
-export function IndustryDemos() {
-  return (
-    <section className="pm-demos" id="demos" aria-labelledby="demos-title">
-      <div className="pm-width">
-        <h2 id="demos-title">Try brainOS in your industry</h2>
-        {examples.map(([id, page, label]) =>
-          <button type="button" data-demo={id} data-page={page} key={id}>
-            {label}<ArrowUpRight aria-hidden="true"/>
-          </button>)}
-        <GuideLink href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></GuideLink>
-      </div>
-    </section>
-  );
-}
-
 export function LastMile() {
   return (
     <section className="pm-section" id="work" aria-labelledby="work-title">
