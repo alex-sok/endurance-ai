@@ -35,8 +35,8 @@ type Page = {
 // use the same paths, independent of the deployment URL or tracking parameters.
 export const publicPages = {
   "/": {
-    title: "AI Agents for Industrial Operations | brainOS by Endurance",
-    description: "Use brainOS AI agents to match receipts, check invoices and prepare orders in your existing systems. Try a sample workflow and measure cost per completed task.",
+    title: "brainOS by Endurance | AI for Your Back Office",
+    description: "Endurance helps industrial groups, logistics operators and architecture firms use AI for quoting, scheduling and billing. Try a brainOS demo or book a walkthrough.",
   },
   "/use-cases": {
     title: "AI Workflow Examples by Industry | brainOS",
@@ -155,8 +155,8 @@ export const publicPages = {
     description: "Be less dumb. Be of service. Get the job done. Read the three core values that guide our team at Endurance AI Labs.",
   },
   "/book": {
-    title: "Book a 30-Minute brainOS Demo | Endurance AI Labs",
-    description: "Book a live brainOS demo with an Endurance co-founder. Walk through one task, the tools you use and which steps your team needs to approve.",
+    title: "Book a 30-Minute brainOS Walkthrough | Endurance AI Labs",
+    description: "Walk through one back-office task with Alex or Ramzy. See how brainOS could help, which steps need your approval and what to test first.",
   },
   ...buyerPages,
   ...industryPages,

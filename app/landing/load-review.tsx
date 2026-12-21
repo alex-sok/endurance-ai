@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
+import { Stack } from "@astryxdesign/core/Stack";
 import { GuideLink } from "@/app/guides/guide-link";
 import {
   ArrowRight, ArrowUpRight, ChartNoAxesCombined, Check, CircleDashed, FileCheck2,
@@ -87,10 +88,10 @@ function Thread({ matched }: { matched: boolean }) {
 }
 
 const views = [
-  { title: "Ask across systems", short: "Ask", copy: "Check a shipment against dispatch and accounting records." },
-  { title: "Trace the answer", short: "Proof", copy: "See who signed for the delivery and when." },
-  { title: "Verify the unloading fee", short: "Match", copy: "Match a receipt from the driver to the right load." },
-  { title: "Prepare the invoice", short: "Invoice", copy: "Bring verified charges into a draft for billing to review." },
+  { title: "Check the load", short: "Ask", copy: "Compare dispatch and billing records for load 608." },
+  { title: "Confirm delivery", short: "Proof", copy: "See who signed for the delivery and when." },
+  { title: "Verify the fee", short: "Match", copy: "Match the driver’s receipt to the load." },
+  { title: "Review the invoice", short: "Invoice", copy: "Check which charges made it onto the draft." },
 ];
 
 function Manifest({ matched, step, select, toggle }: {
@@ -176,20 +177,29 @@ export function LoadReview() {
     <>
       <section className="pm-section" id="brain" aria-labelledby="brain-title">
         <div className="pm-width">
-          <h2 id="brain-title">One receipt changes the bill.</h2>
-          <p className="pm-intro">Match the $200 unloading receipt to load 608 and watch the billing total change.</p>
+          <h2 id="brain-title">Dispatch has the receipt. Billing needs it.</h2>
+          <p className="pm-intro">In this example, brainOS flags a $200 unloading fee. Match the driver’s receipt to load 608 and see the bill change.</p>
           <div className="pm-grid" role="group" aria-label="Interactive example with sample data">
             <article>
               <div className="pm-art"><Report matched={matched}/></div>
-              <div className="pm-caption"><h3>Finance</h3><p>See how much is ready to bill and which charges still need proof.</p></div>
+              <Stack className="pm-caption" gap={0}>
+                <h3>Finance</h3>
+                <p>The daily total rises by $200 once billing verifies the fee.</p>
+              </Stack>
             </article>
             <article>
               <div className="pm-art"><Checklist matched={matched} toggle={toggle}/></div>
-              <div className="pm-caption"><h3>Billing</h3><p>Check proof of delivery and match the driver’s receipt to load 608.</p></div>
+              <Stack className="pm-caption" gap={0}>
+                <h3>Billing</h3>
+                <p>A signature confirms delivery. The receipt confirms the unloading fee.</p>
+              </Stack>
             </article>
             <article>
               <div className="pm-art"><Thread matched={matched}/></div>
-              <div className="pm-caption"><h3>Dispatch</h3><p>Send the receipt to billing with the load number and the reason for the charge.</p></div>
+              <Stack className="pm-caption" gap={0}>
+                <h3>Dispatch</h3>
+                <p>Maya shares the receipt in the chat about load 608.</p>
+              </Stack>
             </article>
           </div>
           <p className="sr-only" role="status">{matched ? "Receipt matched. The team can review load 608. Total ready to bill is now $42,880." : "Sample load 608 has a $200 charge on hold."}</p>
@@ -197,8 +207,8 @@ export function LoadReview() {
       </section>
       <section className="pm-section" id="product" aria-labelledby="connections-title">
         <div className="pm-width">
-          <h2 id="connections-title">Can we bill load 608?</h2>
-          <p className="pm-intro">Match the $200 unloading receipt to bring the draft invoice from $2,400 to $2,600.</p>
+          <h2 id="connections-title">What belongs on the invoice?</h2>
+          <p className="pm-intro">Check the records behind each charge. Matching the receipt takes the draft invoice from $2,400 to $2,600.</p>
           <div className="pm-connect" id="how-it-works" tabIndex={-1}>
             <div className="pm-tabs" role="tablist" aria-label="Review load 608">
               {views.map(({title, copy, short}, i) =>
@@ -225,7 +235,7 @@ export function LoadReview() {
             </div>
           </div>
           <p className="pm-billing-guide">
-            <GuideLink className="inline" href="/guides/unbilled-loads">Report unbilled loads <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
+            <GuideLink className="inline" href="/guides/unbilled-loads">Get the unbilled loads checklist <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
           </p>
         </div>
       </section>

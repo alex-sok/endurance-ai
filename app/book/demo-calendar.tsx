@@ -66,7 +66,7 @@ export function DemoCalendar({ name, minutes, slots, chosen, nativeUrl, state, r
               <ArrowLeft size={16} aria-hidden /> Change time
             </button>
           )}
-          <h3 aria-live="polite">{done ? `You’re booked with ${name}.` : "Review your demo"}</h3>
+          <h3 aria-live="polite">{done ? `You’re booked with ${name}.` : "Review your booking"}</h3>
           <p className={styles.summary}>
             {new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeZone: zone }).format(new Date(chosen.start))}
             {" · "}<span>{time.format(new Date(chosen.start))} – {time.format(new Date(chosen.end))}</span>
@@ -76,7 +76,7 @@ export function DemoCalendar({ name, minutes, slots, chosen, nativeUrl, state, r
             <p role="status" className={styles.receipt}>Check your email for the calendar invitation.</p>
           ) : (
             <button className={styles.primary} type="button" disabled={busy} onClick={confirm}>
-              {busy ? "Booking…" : "Confirm demo"}
+              {busy ? "Booking…" : "Confirm booking"}
               {busy ? <LoaderCircle className={styles.spin} aria-hidden /> : <ArrowRight size={17} aria-hidden />}
             </button>
           )}

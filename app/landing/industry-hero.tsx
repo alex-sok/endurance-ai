@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "@astryxdesign/core/Stack";
 import { ArrowRight, Pause, Play, Plus } from "lucide-react";
-import { GuideLink } from "@/app/guides/guide-link";
 import { asset } from "@/lib/asset";
 import { Rigging } from "./harbor";
 import { heroArtwork, heroScenes } from "./hero-scenes";
@@ -86,12 +85,12 @@ export function IndustryHero() {
       <Stack as="header" className="hero-caption wrap" gap={0}>
         <h1 id="headline">brainOS</h1>
         <p className="harbor-intro">
-          <strong className="tagline">You did the work. Bill for all of it.</strong>{" "}
-          AI agents flag charges missing from your invoices and show you the proof, from signed change orders to repair tickets.
+          <strong className="tagline">AI for your back office</strong>{" "}
+          Show us how you quote jobs or check invoices. We’ll show you where AI can save time, then build it into the tools you already use.
         </p>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
-          <a className="btn" href="/demos">Try a demo <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
-          <GuideLink className="inline" href="/tools/ai-agent-roi">Estimate ROI</GuideLink>
+          <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
+          <a className="inline" href="/demos">Try a demo</a>
         </Stack>
       </Stack>
 

@@ -70,8 +70,8 @@ export function CityAtWork() {
   return (
     <section className={styles.city} id="city" aria-labelledby="city-title">
       <header className={styles.heading}>
-        <h2 id="city-title">A city at work.</h2>
-        <p>Choose a location to try a brainOS workflow.</p>
+        <h2 id="city-title">A city at work</h2>
+        <p>Choose a location to compare drawings, check a production schedule or review a change order.</p>
       </header>
       {/* Scope the figure around its controls. Hairline's default flat palette
           targets direct SVG children, while this scene lights each face. */}

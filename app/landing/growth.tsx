@@ -107,13 +107,13 @@ export function Growth() {
     <section className="pm-section pm-growth" id="growth" aria-labelledby="growth-title">
       <div className="pm-width">
         <div className="story">
-          <h2 id="growth-title">What’s one workflow worth?</h2>
-          <p className="lead">Start with the time you save after review and corrections. Then check whether it covers setup and monthly fees.</p>
+          <h2 id="growth-title">How much time could you save?</h2>
+          <p className="lead">Pick a task like updating a schedule or preparing a report. Count only the minutes you’d save after review and corrections.</p>
           <button type="button" className="quiet pm-estimate" aria-haspopup="dialog" aria-controls="savings-dialog"
             onClick={openCalculator}>
             <Calculator aria-hidden="true"/>Estimate time savings
           </button>
-          <GuideLink className="inline" href="/tools/ai-agent-roi">Free AI agent ROI calculator <ArrowRight aria-hidden="true"/></GuideLink>
+          <GuideLink className="inline" href="/tools/ai-agent-roi">Compare savings with costs <ArrowRight aria-hidden="true"/></GuideLink>
         </div>
         <figure className="pm-weekly">
           <button type="button" className="pm-clock" aria-haspopup="dialog" aria-controls="savings-dialog"

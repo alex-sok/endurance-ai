@@ -16,7 +16,7 @@ const modes = {
   "waitlist-page": ["Multiplayer Developer Tool", "Join the waitlist", "Join the waitlist"],
   "app-store": ["brainOS · App Store", "Try this workflow", "Request access"],
   advisor: ["Meet Endurance", "Talk to the team", "Send request"],
-  meeting: ["brainOS", "Book a live demo", "Choose a time"],
+  meeting: ["brainOS", "Book a walkthrough", "Choose a time"],
 } as const;
 // The booking page is server-rendered. Only enable submission once the
 // JSON handler can run, even on a slow connection.
@@ -139,7 +139,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
       </h2>
       <p className="el-help">
         {demo
-          ? onClose ? "Next, choose a 30-minute slot with Alex or Ramzy." : "Next, pick a time with Alex or Ramzy."
+          ? "In 30 minutes, Alex or Ramzy will help you decide where to try AI first."
           : "Tell us about your team. You can pick a time to talk next."}
       </p>
       <noscript>
@@ -187,7 +187,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
             rows={2}
             name="message"
             placeholder={demo
-              ? "Which tools do you use, and where does work get stuck?"
+              ? "We copy order details from emails into our billing system."
               : "A workflow, a bottleneck, or a question for our team…"}
           />
         </label>
