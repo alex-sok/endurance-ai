@@ -2,7 +2,7 @@ import { Stack } from "@astryxdesign/core/Stack";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { GraceChat } from "../artfield/grace-chat";
-import { Harbor } from "./harbor";
+import { IndustryHero } from "./industry-hero";
 import { LoadReview } from "./load-review";
 import { Growth } from "./growth";
 import { CityAtWork } from "./city-at-work";
@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <Frame current="/">
       <main id="main" className="pm-home">
-        <Harbor/>
+        <IndustryHero/>
         <IndustryDemos/>
         <LoadReview/>
         <section className="pm-study" aria-labelledby="assess">
