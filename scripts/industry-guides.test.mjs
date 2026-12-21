@@ -4,6 +4,7 @@ import sharp from "sharp";
 import { stat } from "node:fs/promises";
 import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
 import { showcases } from "../app/industry-resources/showcases.ts";
+import { heroArtwork, heroScenes } from "../app/landing/hero-scenes.ts";
 import { sectors, sections, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
 import { apps } from "../public/assets/catalog.js";
 import { policies } from "../public/assets/workflow-review-policies.js";
@@ -43,6 +44,29 @@ test("each industry features a working example from its own guides and distinct 
     assert.deepEqual([scene.width, scene.height], [image.width, image.height], sector.slug);
     const model = await sharp("public/assets/industry/" + sector.slug + "-model.webp").metadata();
     assert.deepEqual([model.width, model.height], [modelWidth, modelWidth], sector.slug);
+  }
+});
+
+test("homepage scenes preserve pin alignment and open the matching workflow", async () => {
+  for (const { id, href, app } of heroScenes) {
+    const source = "public" + heroArtwork(id);
+    const pictures = [
+      [source + ".webp", 1774],
+      [source + "-compact.webp", 1200],
+      [`public/assets/home/${id}-thumb.webp`, 256],
+    ];
+    for (const [file, width] of pictures) {
+      const image = await sharp(file).metadata();
+      assert.deepEqual([image.width, image.height], [width, width / 2], file);
+    }
+    if (id === "port") {
+      assert.equal(href, "#how-it-works");
+      continue;
+    }
+    assert.equal(industryPages[href]?.type, "article", href);
+    const [, , sector, , topic] = href.split("/");
+    const { guides } = await import(`../app/industry-resources/content/${sector}.ts`);
+    assert.equal(app, guides[topic].app, id);
   }
 });
 

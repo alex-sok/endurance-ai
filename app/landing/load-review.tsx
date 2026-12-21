@@ -166,7 +166,7 @@ export function LoadReview() {
   };
 
   useEffect(() => {
-    const heroLink = document.querySelector(".quay .load");
+    const heroLink = document.querySelector('.quay a[href="#how-it-works"]');
     const showAnswer = () => setStep(0);
     heroLink?.addEventListener("click", showAnswer);
     return () => heroLink?.removeEventListener("click", showAnswer);

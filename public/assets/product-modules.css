@@ -62,8 +62,15 @@
 .pm-width, .endurance-site .hero-caption, .endurance-site .pm-home .wrap {
   width:var(--site-width); margin-inline:auto; max-width:none;
 }
-/* Keep the copy to port. The hit area, crane and rigging still move together. */
+/* Each picture and its workflow link share the same 2:1 coordinate system. */
 .pm-home .hero {--dock:clamp(2.5rem,4vw,4rem)}
+.hero .quay {transition:opacity .65s ease-in-out}
+.hero .quay[inert] {opacity:0; pointer-events:none}
+.hero .quay picture {display:block}
+.quay[data-scene="construction"] .load {left:55.5%; top:31%}
+.quay[data-scene="real-estate"] .load {left:55%; top:40%}
+.quay[data-scene="manufacturing"] .load {left:59.5%; top:36%}
+.quay[data-scene="dealerships"] .load {left:56%; top:56%}
 .hero-caption h1 {width:fit-content}
 .hero-caption .harbor-intro {
   max-width:26em; margin-top:1.5rem; font-size:clamp(1rem,1.22vw,1.125rem);
@@ -106,13 +113,43 @@
   }
   .hero-caption .harbor-intro {margin-top:1rem; max-width:25rem}
 }
-.port-motion {
-  display:grid; place-items:center; position:absolute;
+.hero .scene-picker {
+  position:absolute;
   bottom:var(--dock); right:calc((100% - var(--site-width)) / 2);
-  width:2.75rem; height:2.75rem; border-radius:50%; border:1px solid var(--pm-rim);
+  max-width:var(--site-width);
+}
+.scene-choice {
+  width:calc(var(--site-hit) + var(--spacing-6)); height:var(--site-hit);
+  position:relative; overflow:hidden; border-radius:var(--radius-element);
+  background:var(--panel); color:var(--pm-rim);
+}
+.scene-choice::after {
+  content:""; position:absolute; inset:0; border:var(--border-width) solid;
+  border-radius:inherit; pointer-events:none;
+}
+.scene-choice img {
+  position:absolute; height:135%; width:100%; inset:-17.5% 0;
+  object-fit:cover; object-position:83% center; opacity:.86;
+  transition:opacity var(--pm-fast) var(--pm-ease);
+}
+.scene-choice:hover {color:var(--pm-steel)}
+.scene-choice[aria-pressed="true"] {color:var(--ink)}
+.scene-choice:is(:hover,:focus-visible,[aria-pressed="true"]) img {opacity:1}
+.port-motion {
+  display:grid; place-items:center; flex:none;
+  width:var(--site-hit); height:var(--site-hit); border-radius:50%; border:var(--border-width) solid var(--pm-rim);
   color:var(--pm-soft); background:var(--panel);
 }
 .port-motion:hover {background:var(--pm-control); color:var(--ink)}
+@media (scripting:none) {
+  .hero .scene-picker {display:none}
+}
+@media (width > 120rem) {
+  .hero .quay picture {mask-image:linear-gradient(to right,black 85%,transparent)}
+}
+@media (47.5rem < width <= 60rem) {
+  .scene-choice {width:calc(var(--site-hit) + var(--spacing-3))}
+}
 .hoist {
   position:absolute; visibility:hidden; pointer-events:none;
   left:calc(1030 / 1774 * 100%); top:calc(245 / 887 * 100%);
@@ -493,6 +530,7 @@
   html {scroll-behavior:auto}
   .pm-relay {pointer-events:none}
   .pm-home .port-motion,.pm-home .hoist {display:none}
+  .pm-home .load {transform:none!important}
   .pm-home * {transition:none!important}
 }
 @media (max-width:1100px) {
@@ -536,8 +574,12 @@
 }
 @media (max-width:760px) {
   .pm-home {--pm-space:4.25rem; --pm-inset:1.25rem; --pm-title:clamp(1.875rem,6.6vw,2.25rem)}
-  .pm-home .hero {--dock:clamp(2rem,5svh,3rem); min-height:max(40rem,100svh); padding-bottom:var(--dock)}
-  .hero .quay {top:36.5%; left:59%}
+  .pm-home .hero {
+    --dock:clamp(2rem,5svh,3rem); min-height:max(40rem,100svh); padding-bottom:var(--dock);
+    flex-direction:column-reverse; align-items:center;
+  }
+  .hero .scene-picker {position:static; margin-bottom:var(--spacing-6)}
+  .hero .quay {top:32%; left:59%}
   .hero .quay::after {background:linear-gradient(var(--page),transparent 25%,transparent 61%,var(--page) 97%)}
   .hero .identify {font-size:.8125rem; min-height:2.25rem; padding-inline:.625rem; gap:.5rem}
   .hero-caption .harbor-intro {font-size:1rem; margin-top:1rem; line-height:1.5; max-width:28rem; text-wrap:pretty}
@@ -567,7 +609,8 @@
   .hero-caption h1 {font-size:clamp(2.45rem,12vw,3rem)}
   .hero-caption .harbor-intro {margin-top:.75rem; line-height:1.42}
   .hero-demo {margin-top:1.125rem}
-  .hero .quay {top:34%}
+  .hero .scene-picker {margin-bottom:var(--spacing-4)}
+  .hero .quay {top:30%}
   .hero .quay::after {background:linear-gradient(var(--page),transparent 26%,transparent 57%,var(--page) 88%)}
 }
 @media (max-width:389px) {
@@ -575,15 +618,42 @@
   .hero .identify {padding-inline:.5rem; gap:.375rem}
 }
 @media (max-width:359px) {
+  .hero-caption .harbor-intro {font-size:var(--font-size-base)}
   .hero-demo {gap:.5rem}
   .hero-demo .btn {font-size:.875rem; padding-inline:.75rem; gap:.375rem}
   .hero-demo small {font-size:.75rem}
 }
-/* Short landscape screens can put the crane beside the copy. */
+/* Leave the machinery visible on phones by pointing down from the label. */
+@media (width < 40.625rem), (width <= 47.5rem) and (height > 33.75rem) {
+  .hero .quay:not([data-scene="port"]) {
+    width:min(202%,clamp(31rem,130svh - 12rem,100svh)); left:50%;
+    mask-image:linear-gradient(to right,transparent,black 15% 86%,transparent);
+  }
+  .hero .quay[data-scene="construction"] {left:56%}
+  .hero .quay[data-scene="dealerships"] {left:45%}
+  .hero .quay[data-scene="construction"] .load {left:55.5%; top:36%}
+  .hero .quay[data-scene="real-estate"] .load {left:62.5%; top:41%}
+  .hero .quay[data-scene="manufacturing"] .load {left:69%; top:32%}
+  .hero .quay[data-scene="dealerships"] .load {left:68%; top:47%}
+  .quay:not([data-scene="port"]) .load {
+    width:max-content; height:auto; flex-direction:column; translate:-50% -100%;
+  }
+  .quay:not([data-scene="port"]) .load::before {width:100%; height:100%; right:auto}
+  .quay:not([data-scene="port"]) .identify {position:relative; right:auto}
+  .quay:not([data-scene="port"]) .thread {
+    position:static; width:var(--border-width); height:clamp(var(--spacing-4),3svh,var(--spacing-8));
+    background:linear-gradient(var(--pm-rim),var(--pm-marker));
+  }
+  .quay:not([data-scene="port"]) .load::after {right:auto; bottom:0; translate:0 50%}
+}
+/* Short landscape screens can put the scene beside the copy. */
 @media (min-width:650px) and (max-width:960px) and (max-height:540px) {
-  .pm-home .hero {--dock:1.25rem; min-height:100svh; padding-block:calc(var(--nav) + 1rem) var(--dock); align-items:center}
-  .hero .quay {width:100%; top:55%; left:68%; transform:translate(-50%,-50%)}
-  .hero .quay::after {background:linear-gradient(90deg,var(--page) 4%,var(--pm-scrim) 23%,transparent 48%)}
+  .pm-home .hero {--dock:1.25rem; min-height:100svh; padding-block:calc(var(--nav) + 1rem) var(--dock); flex-direction:row; align-items:center}
+  .hero .scene-picker {position:absolute; margin:0}
+  .scene-choice {width:var(--site-hit)}
+  .hero .quay[data-scene] {width:94%; top:49%; left:67%; transform:translate(-50%,-50%)}
+  .hero .quay::after {background:linear-gradient(90deg,var(--page) 4%,var(--pm-scrim) 23%,transparent 48%),
+    linear-gradient(transparent 70%,var(--page) 98%)}
   .hero .identify {right:140%; font-size:.8125rem; padding-inline:.5rem; gap:.5rem}
   .hero .thread {width:40%}
   .hero-caption h1 {font-size:2.875rem}
