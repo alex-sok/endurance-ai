@@ -28,6 +28,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
   --site-width:min(100% - 2 * var(--gutter),80rem);
   --site-secondary:color-mix(in srgb,var(--muted) 75%,var(--soft));
   --site-hit:var(--spacing-11,2.75rem);
+  --index-height:3.5rem;
   --site-film:clamp(14rem,42svh,34rem);
   --site-title:clamp(2.625rem,4.375vw,3.75rem);
   --site-heading:clamp(2.125rem,4vw,3.75rem);
@@ -199,18 +200,21 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .guide-index a {display:block;flex:none;padding:1.1rem 0 1.04rem;border-bottom:1px solid transparent;font-size:.9rem;color:var(--muted);font-weight:450}
 .guide-index a:is([aria-current],:hover) {color:var(--ink);border-color:var(--soft)}
 .guide-index a:focus-visible {outline-offset:-.1875rem}
-.endurance-site .guide-index {--index-height:3.5rem}
 .endurance-site .guide-index .wrap {width:var(--site-width);gap:var(--site-gap);overscroll-behavior-inline:contain}
 .endurance-site .guide-index a {display:flex;align-items:center;min-height:var(--index-height);padding-block:var(--spacing-2)}
-.endurance-site article:has(> .guide-index) :is(section[id],#related,#permissions) {scroll-margin-top:3rem}
+@media (height > 32rem) {
+  .endurance-site article:has(> .guide-index) :is(section[id],#related,#permissions),
+  .endurance-site main:has(.guide-index) :is(.bp-section[id],#product-review,#rate-variance,.ledger[id]) {
+    scroll-margin-top:var(--index-height);
+  }
+}
 @media(max-width:760px) {
   .endurance-site .guide-index .wrap {gap:var(--spacing-5)}
-  .endurance-site .guide-index {--index-height:3rem}
+  .endurance-site {--index-height:3rem}
 }
 @media (max-height:32rem) {
   .endurance-site .guide-index {position:relative;top:auto}
 }
-.endurance-site :is(.bp-section[id],#product-review,.ledger[id]) {scroll-margin-top:2.45rem}
 .endurance-site .directory-intro {padding:var(--site-intro-space) 0 var(--site-gap)}
 .directory-intro .lead {max-width:62ch;margin-top:var(--spacing-4)}
 .directory-intro > .actions {margin-top:var(--spacing-6);gap:var(--spacing-3) var(--spacing-6)}
@@ -272,7 +276,10 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .endurance-site .bp-tile {border:0;padding:0}
 .endurance-site .bp-tile-value {font-weight:500}
 .endurance-site .bp-tile-value.is-accent {color:var(--orange)}
-.endurance-site .bp-product-story,.endurance-site .bp-product-detail {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7%;align-items:center}
+/* Keep the single-column layout from records.css below its desktop breakpoint. */
+@media (width > 62.5rem) {
+  .endurance-site :is(.bp-product-story,.bp-product-detail) {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7%;align-items:center}
+}
 .endurance-site :is(.bp-product-story,.bp-product-detail,.bp-context-heading) .bp-heading {display:block}
 .endurance-site :is(.bp-product-story,.bp-context-heading) .bp-heading>p {margin-top:1rem}
 .endurance-site .bp-context-heading .model {margin:0 auto;max-width:18rem}
@@ -299,7 +306,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .endurance-site .bp-arch-col,.endurance-site .bp-chart,.endurance-site .bp-calc-in,.endurance-site .bp-calc-out {min-width:0}
 .endurance-site .model:not(.depot,.core) {background-image:url('/assets/models.webp')}
 .endurance-site .model.city {background-image:url('/assets/studio.webp')}
-.endurance-site .variance-figure {margin:2.6rem 0 0;font-size:.94rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.endurance-site .variance-figure {margin:0;font-size:.94rem;color:var(--soft);font-variant-numeric:tabular-nums}
 .variance-label,.variance-body,.variance-records>div {display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .variance-label,.variance-note,.variance-figure figcaption {font-variant-numeric:tabular-nums;font-size:.845rem;color:var(--muted);padding:1rem 1.6rem;border-top:1px solid var(--line)}
 .variance-label {flex-wrap:wrap;gap:var(--spacing-2);letter-spacing:normal;border:none;border-bottom:1px solid var(--line)}
