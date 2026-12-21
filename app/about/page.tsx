@@ -1,3 +1,6 @@
+import { ArrowDown } from "lucide-react";
+import { asset } from "@/lib/asset";
+import { PrototypeButton } from "./prototype-button";
 import { CompanyReference } from "./company-reference";
 import { Stack } from "@astryxdesign/core/Stack";
 import { plan } from "@/app/case-studies/freight-load-planning/records";
@@ -64,17 +67,22 @@ const faqPage = {
 
 export default function AboutPage() {
   return <Frame current="/about">
-    <link rel="preload" as="image" href="/assets/studio-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
-    <link rel="preload" as="image" href="/assets/studio.webp" media="(width > 720px)" fetchPriority="high" />
     <StructuredData graph={[organization, aboutPage, faqPage]} />
     <main id="main" className="about-page">
-      <section className="about-hero wrap" aria-labelledby="about-title">
-        <Stack className="about-hero-copy" gap={0} hAlign="start">
-          <h1 id="about-title">We’re Endurance.</h1>
-          <p className="about-intro">Endurance AI Labs is a research and engineering team in San Francisco. We build brainOS around the things your team knows by heart and your software leaves out.</p>
-          <a className="about-text-link" href="#team">Meet the founders</a>
+      <section className="about-opening" aria-labelledby="about-title">
+        <Stack className="wrap" gap={6} hAlign="start">
+          <p className="about-location">Endurance AI Labs · San Francisco</p>
+          <h1 id="about-title">We build for the <br/>day after the demo.</h1>
+          <p className="about-intro">In 2024, Ramzy Azar built an AI tool to review real estate deals. It worked when he ran it. Could his team use it without him in the room?</p>
+          <Stack direction="horizontal" vAlign="center" wrap="wrap" gap={3} className="about-actions">
+            <a className="btn" href="#team">Meet the founders <ArrowDown size={16} strokeWidth={1.6} aria-hidden="true"/></a>
+            <PrototypeButton/>
+          </Stack>
         </Stack>
-        <Stack className="model city" role="img" aria-label="Model of the San Francisco skyline"/>
+        <picture className="about-building">
+          <source media="(width <= 51rem)" srcSet={asset("/assets/home/first-building-compact.webp")}/>
+          <img src={asset("/assets/home/first-building.webp")} alt="A scale model of a San Francisco apartment building on a set of floor plans." width="1840" height="855" fetchPriority="high"/>
+        </picture>
       </section>
       <Stack className="about-sections wrap" gap={0}>
         <section id="team" className="about-section" aria-labelledby="team-title">
@@ -88,9 +96,9 @@ export default function AboutPage() {
           </Stack>
           <Stack className="about-section-body" gap={0}>
             <Stack className="about-origin" gap={0}>
-              <h3>What happens when the builder leaves the room?</h3>
-              <p>In 2024, Ramzy built an AI prototype for his real estate firm. He could make it work. Could someone else on his team use it the next morning?</p>
-              <p>We still use that test. We give brainOS a job your team has already finished and ask the person who did it to check the answer. If we have to be there to explain it, we have more work to do.</p>
+              <h3>How that question shaped brainOS</h3>
+              <p>Ramzy brought his prototype to Alex. Together with Sid, they started Endurance to build AI that people could use on their own, in the systems they already knew.</p>
+              <p>Today, our research and engineering team starts with a job you’ve already finished. We give brainOS the same records and ask you to check its work. If we have to be there to explain it, we have more work to do.</p>
             </Stack>
             <Stack className="about-team-list" gap={0}>
               {founders.map(({ name, role, bio, linkedIn: profile }) => (

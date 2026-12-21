@@ -855,22 +855,15 @@
 .pm-home .founder-spread {grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); align-items:start}
 .founder-spread img {display:block; width:100%; height:auto; border-radius:var(--radius-element)}
 .founder-spread figcaption {margin-top:var(--spacing-5); display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--spacing-4)}
-.pm-home .founder-spread h3 {font-size:clamp(1.65rem,2.4vw,2.25rem); line-height:1.15; letter-spacing:-.04em; text-wrap:balance}
+.pm-home .founder-spread > * > h3 {font-size:clamp(1.65rem,2.4vw,2.25rem); line-height:1.15; letter-spacing:-.04em; text-wrap:balance}
 .early-demo {width:100%; border-block:var(--border-width) solid var(--line)}
 .early-demo summary {min-height:calc(var(--site-hit) + var(--spacing-3)); justify-content:space-between; width:100%; color:var(--ink)}
 .early-demo .briefing {
   background:var(--brand-inset); color:var(--brand-ink); margin-bottom:var(--spacing-5);
   padding:var(--pm-inset); border-radius:var(--radius-element);
 }
-.briefing small,.briefing p {color:var(--brand-text)}
-.briefing p {font-size:1rem}
-.pm-home .briefing h3 {font-size:1.35rem; color:inherit}
-.pm-home .briefing h4 {color:var(--brand-ink); font-weight:550; margin-block:var(--spacing-3) var(--spacing-1)}
-.briefing :is(td,th) {padding-block:var(--spacing-2); font-size:.875rem; border-bottom:var(--border-width) solid var(--brand-rule)}
-.briefing th {font-weight:550}
-.briefing .quiet {background:var(--brand-ink); color:var(--brand-paper); min-height:var(--site-hit)}
-.briefing .quiet:hover {background:var(--brand-text)}
-.briefing [role=status]:empty {display:none}
+.early-demo .briefing :is(p,small) {color:var(--brand-text)}
+.early-demo .briefing h3 {color:inherit; font-size:1.35rem}
 .pm-home .contact .actions {flex-shrink:0; grid-template-columns:repeat(2,max-content); align-items:center}
 .pm-home .contact .btn {white-space:nowrap}
 .pm-home .contact h2 {max-width:24ch; text-wrap:balance}

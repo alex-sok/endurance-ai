@@ -525,17 +525,66 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 }
 .endurance-site .foot:has(.bay-dusk) {border-top:none}
 .endurance-site .bay-dusk + .wrap .foot-top {padding-top:var(--site-gap)}
-.endurance-site .about-hero .model.city {position:relative; isolation:isolate}
-.about-hero .model.city::after {
-  content:""; position:absolute; pointer-events:none; inset:12% 0 20%; opacity:.55;
-  background:radial-gradient(ellipse 48% 15% at 42% 50%,color-mix(in srgb,var(--soft) 22%,transparent), transparent),
-    radial-gradient(ellipse 42% 10% at 66% 67%,color-mix(in srgb,var(--soft) 26%,transparent),transparent);
+
+/* The studio model sits on the same drafting table as the headline. */
+.about-opening {
+  position:relative; isolation:isolate; display:grid; align-items:center;
+  width:min(100%,112rem); margin-inline:auto; padding-block:var(--section-space);
+  min-height:clamp(34rem,46.5vw,52rem);
 }
+.about-opening .wrap {position:relative; z-index:1}
+.about-location {font-size:.96rem; letter-spacing:-.012em; color:var(--soft)}
+.about-opening h1 {
+  font-size:clamp(2.375rem,4.65vw,4.75rem); font-weight:485; letter-spacing:-.054em;
+  line-height:1.045; text-wrap:balance;
+}
+.about-opening .about-intro {max-width:min(46%,46ch); text-wrap:pretty}
+.about-opening .about-actions {gap:var(--spacing-2) var(--spacing-3); margin-top:var(--spacing-2)}
+.about-opening .about-actions :is(a,button) {min-height:var(--site-hit); font-size:.94rem; white-space:nowrap}
+.about-building {
+  position:absolute; inset:0; pointer-events:none; mix-blend-mode:lighten;
+  mask-image:linear-gradient(transparent,var(--ink) 12% 89%,transparent),
+    linear-gradient(to right,transparent 30%,var(--ink) 55% 93%,transparent);
+  mask-composite:intersect;
+}
+.about-building img {width:100%; height:100%; object-fit:cover; object-position:62% 50%}
 @media (prefers-reduced-motion:no-preference) {
-  .about-hero .model.city::after {animation:bay-mist 4s ease-out both}
-  @keyframes bay-mist {from {transform:translateX(-7%); opacity:.95}}
+  .about-building {animation:morning-light 1.4s ease-out both}
+  @keyframes morning-light {from {opacity:.7}}
+  .about-actions .btn svg {transition:translate .2s ease-out}
+  .about-actions .btn:hover svg {translate:0 12%}
+}
+@media (width <= 51rem) {
+  .about-opening {min-height:auto; padding:var(--site-intro-space) 0 0}
+  .about-opening .wrap {gap:var(--spacing-4)}
+  .about-opening .about-intro {max-width:45ch}
+  .about-opening h1 {font-size:clamp(1.95rem,9.7vw,3.6rem)}
+  .about-building {
+    position:relative; width:min(100%,36rem); margin:0 auto; aspect-ratio:1168 / 855;
+    mask-image:linear-gradient(transparent,var(--ink) 12% 89%,transparent);
+  }
+  .about-opening .about-actions {gap:var(--spacing-2)}
+}
+@media (width <= 24rem) {
+  .about-opening .about-actions :is(a,button) {font-size:.875rem; padding-inline:var(--spacing-3)}
+  .about-opening .about-actions .btn svg {display:none}
+}
+@media (scripting:none) {
+  .about-actions button {display:none}
 }
 
+/* Both the founder story and the About dialog use these same sample files. */
+.briefing small,.briefing p {color:var(--brand-text)}
+.briefing small {font-size:.875rem}
+.briefing p {font-size:1rem; line-height:1.5; text-wrap:pretty}
+.briefing h3 {font-size:1.35rem; color:inherit; letter-spacing:-.025em; line-height:1.2; font-weight:520}
+.briefing h4 {color:var(--brand-ink); font-weight:550; margin-block:var(--spacing-3) var(--spacing-1)}
+.briefing table {width:100%; text-align:left; border-collapse:collapse; font-variant-numeric:tabular-nums}
+.briefing :is(td,th) {padding-block:var(--spacing-2); font-size:.875rem; border-bottom:var(--border-width) solid var(--brand-rule)}
+.briefing th {font-weight:550}
+.briefing .quiet {background:var(--brand-ink); color:var(--brand-paper); min-height:var(--site-hit,2.75rem)}
+.briefing .quiet:hover {background:var(--brand-text)}
+.briefing [role=status]:empty {display:none}
 
 .missing-page {padding-block:var(--section-space); display:grid; align-items:center; gap:var(--site-gap); grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
 .missing-page h1 {font-size:var(--site-heading)}
