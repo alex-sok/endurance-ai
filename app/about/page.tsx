@@ -1,19 +1,16 @@
+import { Stack } from "@astryxdesign/core/Stack";
 import { GuideLink } from "@/app/guides/guide-link";
 import { coreValues } from "@/lib/core-values";
 import { Frame } from "@/app/experience/frame";
 import type { ReactNode } from 'react';
 import { CALENDLY_URL as callUrl, CONTACT_EMAIL } from '@/lib/conversation-flows';
-import { alexLinkedIn, companyLinkedIn as linkedIn, organization, StructuredData } from "@/app/structured-data";
+import { alexLinkedIn, founderNames, founders, foundingStory } from "@/lib/founders";
+import { companyLinkedIn as linkedIn, organization, StructuredData } from "@/app/structured-data";
 import { pageMetadata, publicPages, SITE_URL as companyUrl } from "@/lib/seo";
 
 const proofUrl = '/margins/proof';
 
 export const metadata = pageMetadata("/about");
-
-const people = [
-  { name: 'Alex Sok', role: 'Co-founder & CEO', bio: 'Alex is a three-time founder and angel investor with AI experience at Tetration and Cisco. He also held product leadership roles at Prospera.', social: alexLinkedIn },
-  { name: 'Ramzy Azar', role: 'Co-founder & COO', bio: 'Ramzy brings a UC Berkeley background and experience in finance and investment. He leads operations, finance, and AI strategy.' },
-];
 
 const faqs = [
   { question: 'What is Endurance AI Labs?', answer: 'Endurance AI Labs is an AI research and engineering company based in San Francisco. It builds brainOS, Financial Ops, Margins, Endurance CRM and Looking Glass. The team also builds custom workflows with operators.' },
@@ -28,8 +25,8 @@ const faqs = [
 const facts: { label: string; value: ReactNode }[] = [
   { label: 'Company Name', value: 'Endurance AI Labs' },
   { label: 'Type', value: 'Privately held AI research and engineering company' },
-  { label: 'Founded', value: <a href={linkedIn}>2025 · company LinkedIn profile</a> },
-  { label: 'Founders', value: 'Alex Sok and Ramzy Azar' },
+  { label: 'Founded', value: <a href={linkedIn}>{foundingStory.year} · company LinkedIn profile</a> },
+  { label: 'Founders', value: founderNames },
   { label: 'Headquarters', value: 'San Francisco, California, United States' },
   { label: 'Website', value: <a href={companyUrl}>endurancelabs.ai</a> },
   { label: 'Core Offering', value: 'brainOS by Endurance AI Labs connects company knowledge with operational workflows in existing systems.' },
@@ -68,15 +65,44 @@ export default function AboutPage() {
     <StructuredData graph={[organization, aboutPage, faqPage]} />
     <main id="main" className="about-page">
       <section className="about-hero wrap" aria-labelledby="about-title">
-        <div className="about-hero-copy">
+        <Stack className="about-hero-copy" gap={0} hAlign="start">
           <h1 id="about-title">We’re Endurance.</h1>
-          <p className="about-intro">Endurance AI Labs is a research and engineering team in San Francisco. We build brainOS for industrial operations, Financial Ops for finance teams and Margins for freight brokerages. We also build Endurance CRM for sales teams and Looking Glass for software developers.</p>
-          <a className="about-text-link" href="#team">Meet the team</a>
-        </div>
-        <div className="model city" role="img" aria-label="Model of the San Francisco skyline"/>
-        <dl className="about-at-a-glance"><div><dt>Founded</dt><dd>2025</dd></div><div><dt>Based in</dt><dd>San Francisco</dd></div><div><dt>Built around</dt><dd>People’s time</dd></div></dl>
+          <p className="about-intro">Endurance AI Labs is a research and engineering team in San Francisco. We build brainOS around the things your team knows by heart and your software leaves out.</p>
+          <a className="about-text-link" href="#team">Meet the founders</a>
+        </Stack>
+        <Stack className="model city" role="img" aria-label="Model of the San Francisco skyline"/>
       </section>
-      <div className="about-sections wrap">
+      <Stack className="about-sections wrap" gap={0}>
+        <section id="team" className="about-section" aria-labelledby="team-title">
+          <Stack className="about-section-heading" gap={0}>
+            <h2 id="team-title">Our founders</h2>
+            <p className="about-heading-note">{founderNames} founded Endurance AI Labs in {foundingStory.year}.</p>
+          </Stack>
+          <Stack className="about-section-body" gap={0}>
+            <Stack className="about-origin" gap={0}>
+              <h3>{foundingStory.title}</h3>
+              <p>{foundingStory.opening}</p>
+              <p>That question still shapes how we build brainOS. We ask your team to bring us a job you’ve already finished. You know which detail changed the answer. Can brainOS find it, too?</p>
+            </Stack>
+            <Stack className="about-team-list" gap={0}>
+              {founders.map(({ name, role, bio, linkedIn: profile }) => (
+                <article key={name}>
+                  <Stack className="about-person-heading" direction="horizontal" wrap="wrap">
+                    <h3>{name}</h3>
+                    <Stack as="span" gap={0}>{role}</Stack>
+                  </Stack>
+                  <p>{bio}</p>
+                  {profile && <a className="inline" href={profile}>{name} on LinkedIn ↗</a>}
+                </article>
+              ))}
+            </Stack>
+            <Stack className="about-origin about-values" id="values" gap={0} hAlign="start">
+              <h3>Our core values</h3>
+              {coreValues.map(value => <p key={value.id}><strong>{value.name}.</strong> {value.meaning}</p>)}
+              <a className="about-text-link" href="/values">Our values in practice ↗</a>
+            </Stack>
+          </Stack>
+        </section>
         <section id="services" className="about-section" aria-labelledby="services-title">
           <div className="about-section-heading"><h2 id="services-title">What Endurance does</h2></div>
           <div className="about-section-body about-service-list">
@@ -115,19 +141,6 @@ export default function AboutPage() {
             <p className="about-source-note">Explore the <a href="/brain-os">brainOS industry workflows</a> and <a href="/margins">how Margins works</a>. These segments describe product fit, not a named client roster.</p>
           </div>
         </section>
-        <section id="team" className="about-section" aria-labelledby="team-title">
-          <div className="about-section-heading"><h2 id="team-title">The team behind Endurance</h2><p className="about-heading-note">Research, engineering, strategy, and the operating reality of the industries we build for.</p></div>
-          <div className="about-section-body">
-            <div className="about-origin"><h3>Why we started</h3><p>Founded in 2025, Endurance works on a practical question: how much of a working day could people reclaim if their tools helped them find and use what the business already knows? We pursue that question through research, engineering, and close work with the people who use the systems.</p><a className="about-text-link" href={linkedIn}>Our company story on LinkedIn ↗</a></div>
-            <div className="about-team-list">{people.map(person => <article key={person.name}><div className="about-person-heading"><h3>{person.name}</h3><span>{person.role}</span></div><p>{person.bio}</p>{person.social && <a className="about-text-link" href={person.social}>Connect with Alex on LinkedIn ↗</a>}</article>)}</div>
-            <div className="about-origin about-values" id="values">
-              <h3>Our core values</h3>
-              {coreValues.map(value => <p key={value.id}><strong>{value.name}.</strong> {value.meaning}</p>)}
-              <a className="about-text-link" href="/values">Our values in practice ↗</a>
-            </div>
-            <p className="about-source-note">Backgrounds and roles: <a href="#team">Endurance’s published team profiles</a>.</p>
-          </div>
-        </section>
         <section id="process" className="about-section" aria-labelledby="process-title">
           <div className="about-section-heading"><h2 id="process-title">How Endurance works</h2></div>
           <div className="about-section-body about-service-list">
@@ -139,13 +152,13 @@ export default function AboutPage() {
         </section>
         <section id="facts" className="about-section about-facts-section" aria-labelledby="facts-title">
           <div className="about-section-heading"><h2 id="facts-title">Key facts</h2><p className="about-heading-note">Company information in one place, with product-specific details kept in context.</p></div>
-          <div className="about-section-body"><table className="about-facts-table" aria-labelledby="facts-title"><caption>Company details reviewed September 26, 2026. Product descriptions reviewed December 19, 2026.</caption><tbody>{facts.map(fact => <tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody></table></div>
+          <div className="about-section-body"><table className="about-facts-table" aria-labelledby="facts-title"><caption>Founder profiles updated December 21, 2026. Company details reviewed September 26, 2026. Product descriptions reviewed December 19, 2026.</caption><tbody>{facts.map(fact => <tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody></table></div>
         </section>
         <section id="faq" className="about-section about-faq-section" aria-labelledby="faq-title">
           <div className="about-section-heading"><h2 id="faq-title">Frequently asked questions</h2></div>
           <div className="about-section-body about-faq-list">{faqs.map(faq => <article key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p>{faq.source && <a className="about-text-link" href={faq.source.href}>{faq.source.label} ↗</a>}</article>)}</div>
         </section>
-      </div>
+      </Stack>
     </main>
     </Frame>;
 }

@@ -136,7 +136,7 @@ const december19 = new Set([
 ]);
 
 const december21 = new Set([
-  "/use-cases", "/workflows", "/integrations", "/compare", "/compatibility",
+  "/about", "/use-cases", "/workflows", "/integrations", "/compare", "/compatibility",
   ...Array.from(decemberRelease).filter(path => path.startsWith("/use-cases/") && path !== "/use-cases/freight-brokerage"),
 ]);
 

@@ -5,6 +5,7 @@ import {
   FileSearch, KeyRound, ListChecks, ShieldCheck, UserRoundCheck,
 } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
+import { founders, foundingStory } from "@/lib/founders";
 
 const examples = [
   { label: "Manufacturing", app: "shortages" },
@@ -29,36 +30,20 @@ export function Founders() {
   return (
     <section id="belief" className="pm-section" aria-labelledby="mission-title">
       <Stack className="pm-width" gap={0}>
-        <h2 id="mission-title">The morning after the demo</h2>
-        <p className="pm-intro">In 2024, Ramzy built an AI prototype at his real estate firm. Getting it to work once raised a harder question. Could his team use it the next morning without him in the room?</p>
+        <h2 id="mission-title">{foundingStory.title}</h2>
+        <p className="pm-intro">{foundingStory.opening}</p>
         <Stack className="pm-grid" gap={0}>
-          <article>
-            <Stack paddingInline={6} paddingBlockStart={6} gap={1}>
-              <h3>Ramzy Azar</h3>
-              <p>Co-founder &amp; COO</p>
-            </Stack>
-            <Stack className="pm-caption">
-              <p>Ramzy took his prototype to Alex. He now leads operations and finance at Endurance, drawing on his years in real estate investing.</p>
-            </Stack>
-          </article>
-          <article>
-            <Stack paddingInline={6} paddingBlockStart={6} gap={1}>
-              <h3>Alex Sok</h3>
-              <p>Co-founder &amp; CEO</p>
-            </Stack>
-            <Stack className="pm-caption">
-              <p>Alex started in an AI research lab in 2018. He went on to lead AI product teams in wealth management and legal services.</p>
-            </Stack>
-          </article>
-          <article>
-            <Stack paddingInline={6} paddingBlockStart={6} gap={1}>
-              <h3>Sid Bhambhani</h3>
-              <p>Co-founder &amp; CTO</p>
-            </Stack>
-            <Stack className="pm-caption">
-              <p>Sid leads engineering at Endurance. Over 25 years in software, he’s built and sold a company of his own.</p>
-            </Stack>
-          </article>
+          {founders.map(({ name, role, summary }) => (
+            <article key={name}>
+              <Stack paddingInline={6} paddingBlockStart={6} gap={1}>
+                <h3>{name}</h3>
+                <p>{role}</p>
+              </Stack>
+              <Stack className="pm-caption">
+                <p>{summary}</p>
+              </Stack>
+            </article>
+          ))}
         </Stack>
         <Stack as="nav" direction="horizontal" className="pm-explore" aria-label="About Endurance">
           <a className="inline" href="/about">Meet Endurance</a>

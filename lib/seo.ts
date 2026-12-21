@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
 import { financePages } from "./finance-guides.ts";
+import { founderNames } from "./founders.ts";
 import { toolPages } from "./operations-tools.ts";
 import { featuredIndustries, guideIndustries, industryPages } from "./industry-pages.ts";
 import { walkthroughPages } from "./walkthroughs.ts";
@@ -147,8 +148,8 @@ export const publicPages = {
     image: margins,
   },
   "/about": {
-    title: "About Endurance AI Labs | brainOS, Margins and Our Team",
-    description: "Meet the San Francisco team behind brainOS, Financial Ops, Margins, Endurance CRM and Looking Glass. See what each product does and who uses it.",
+    title: "About Endurance AI Labs | Our Founders and the Story of brainOS",
+    description: `Meet ${founderNames}, the founders of Endurance AI Labs. See how a prototype at a real estate firm shaped the way we build brainOS.`,
   },
   "/values": {
     title: "Our Values | Endurance AI Labs",

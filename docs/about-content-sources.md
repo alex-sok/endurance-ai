@@ -4,7 +4,8 @@ Added September 23, 2026 at https://endurancelabs.ai/about. The page uses crawla
 
 ## Sources used
 
-- `app/about/page.tsx` — company-approved team and founder listings identify Alex Sok and Ramzy Azar. Keep the visible facts and Organization metadata aligned with the approved website roster.
+- `lib/founders.ts` — the December 21, 2026 founder update identifies Ramzy Azar (co-founder and COO), Alex Sok (co-founder and CEO) and Sid Bhambhani (co-founder and CTO). The homepage, About page and Organization metadata use this shared list.
+- The December 21 homepage draft describes Ramzy’s 2024 prototype, Alex’s AI product background and Sid’s 25 years in software. The prototype preceded the company’s founding in 2025.
 
 - https://endurancelabs.ai/ — mission, team roles and backstories, email and booking link, and the customer-reported two-hour to 30-second truck-planning result. The timing is a single workflow result, not a guarantee or competitor benchmark.
 - https://www.linkedin.com/company/endurance-ai-labs — founded in 2025, privately held, San Francisco, founding rationale, workshops, process mapping, training, and investment work.
