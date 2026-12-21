@@ -101,7 +101,7 @@ export default function TechnicalPage() {
             <p><GuideLink className="inline" href="/integrations#freight">Explore freight integrations and their access limits</GuideLink></p>
             <div className="bp-callout" id="teams-mcleod">
               <h3 className="small-label">How does Microsoft Teams connect to McLeod?</h3>
-              <p>In the September 2026 deployment, Teams carries the request and the reply. brainOS checks the sender’s role, then its McLeod connector retrieves the live order. A change starts with a preview. The connector writes only after a separate confirmation request.</p>
+              <p>In the September 2026 deployment, <GuideLink className="bp-quiet-link" href="/integrations/microsoft-teams">Teams</GuideLink> carries the request and the reply. brainOS checks the sender’s role, then its <GuideLink className="bp-quiet-link" href="/integrations/mcleod">McLeod connector</GuideLink> retrieves the live order. A change starts with a preview. The connector writes only after a separate confirmation request.</p>
               <GuideLink className="bp-quiet-link" href="/guides/mcleod-order-entry">Check a dispatcher’s access and approval steps</GuideLink>
             </div>
             <div id="product-review" className="bp-product-detail">

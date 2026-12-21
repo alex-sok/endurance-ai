@@ -8,6 +8,7 @@ import { Context } from "@/app/evidence/context";
 import { pageMetadata } from "@/lib/seo";
 import { guides } from "../guides";
 import { CommissionCheck } from "../commission-check";
+import { FreightReplay } from "../freight-replay";
 import { Practice } from "../practice";
 import styles from "../guides.module.css";
 
@@ -77,6 +78,7 @@ export default async function GuidePage(props: Props) {
           </section>
           <Practice path={path} />
           {path === "/guides/freight-commission-audit" && <CommissionCheck/>}
+          <FreightReplay check={path === "/guides/mcleod-order-entry" ? "dispatch" : path === "/guides/unbilled-loads" ? "billing" : "commissions"}/>
           <section className="wrap chapter ledger" id="evidence">
             <div><h2>{guide.question}</h2></div>
             <div className="ledger-text">
@@ -85,6 +87,9 @@ export default async function GuidePage(props: Props) {
               <Context source={reference}/>
               <ul className={styles.sources}>
                 {path === "/guides/unbilled-loads" && <li><GuideLink href="/tools/accessorial-revenue">Accessorial revenue leakage calculator<ArrowUpRight size={16}/></GuideLink></li>}
+                {path === "/guides/unbilled-loads" && <li><GuideLink href="/pilots/freight-brokerage#quote">Price a check for missed and repeated charges<ArrowUpRight size={16}/></GuideLink></li>}
+                {path === "/guides/freight-commission-audit" && <li><GuideLink href="/compare/margins-vs-spreadsheets">When does a weekly spreadsheet need a second check?<ArrowUpRight size={16}/></GuideLink></li>}
+                {path === "/guides/mcleod-order-entry" && <li><GuideLink href="/compare/brain-os-vs-ai-assistants">Compare a draft with a verified order<ArrowUpRight size={16}/></GuideLink></li>}
                 {sources.map(([label, href]) => (
                   <li key={href}><a href={href}>{label}<ArrowUpRight size={16} aria-hidden="true"/></a></li>
                 ))}
@@ -94,7 +99,7 @@ export default async function GuidePage(props: Props) {
           <section className="wrap contact" id="contact">
             <div><h2>{guide.pilot}</h2><p className="lead">{guide.invitation}</p></div>
             <div className="actions">
-              <a className="btn" href="/book">Book a walkthrough</a>
+              <a className="btn" href="/book">{path === "/guides/freight-commission-audit" ? "Review a pay run" : path === "/guides/unbilled-loads" ? "Review a freight bill" : "Check an order together"}</a>
               <a className="btn ghost" href={pricing}>See pricing</a>
             </div>
           </section>

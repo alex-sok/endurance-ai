@@ -1,3 +1,4 @@
+import { ReviewTests } from "./review-tests";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
 import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
@@ -40,7 +41,7 @@ export default function FreightResearch() {
             <a href="#dispatch">Dispatch</a><a href="#payroll">Commissions</a>
             <a href="#workload">Review workload</a><a href="#adoption">Participation</a><a href="#usage">Questions</a>
             <a href="#cite">Cite the findings</a><a href="#duplicate-loads-chart">Download chart</a>
-            <a href="#observations">Methods and disclosure</a>
+            <a href="#observations">Methods and disclosure</a><a href="#tests">Four fictional tests</a>
             <a href={download} download><Download size={17}/>Download the data · CSV</a>
           </nav>
         </DirectoryIntro>
@@ -102,11 +103,12 @@ export default function FreightResearch() {
             <p>The download contains aggregate figures and all ten calculations. Multiply each numerator by its multiplier and divide by its denominator before rounding. The original commission exposure was approximate.</p>
             <h3>How did a draft compare with a human plan?</h3>
             <p>In a separate December 2026 test, a freight planner counted 14 trucks for a shipment. The original brainOS draft called for 16 and a repeat test returned 14. The <GuideLink href="/case-studies/freight-load-planning" className="inline">packing list case study</GuideLink> includes the counts and explains what the comparison can establish.</p>
-            <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
+            <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/margins/pricing">Price a weekly run</GuideLink><GuideLink href="/compare/margins-vs-tms">Test your TMS against a repeat</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
           </div>
         </section>
+        <ReviewTests/>
       </article>
-      <section className="wrap contact"><h2>Compare a closed week.</h2><a className="btn" href="/book" data-workflow="Freight research">Book a walkthrough</a></section>
+      <section className="wrap contact"><h2>Compare a closed week.</h2><a className="btn" href="/book" data-workflow="Margins commission review">Review a pay run</a></section>
     </main>
   </Frame>;
 }
