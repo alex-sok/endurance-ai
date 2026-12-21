@@ -1,6 +1,7 @@
 import { Stack } from "@astryxdesign/core/Stack";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
+import { plan } from "../case-studies/freight-load-planning/records";
 import { GraceChat } from "../artfield/grace-chat";
 import { IndustryHero } from "./industry-hero";
 import { LoadReview } from "./load-review";
@@ -14,42 +15,39 @@ export default function Home() {
       <main id="main" className="pm-home">
         <IndustryHero/>
         <IndustryDemos/>
-        <LoadReview/>
         <section className="pm-study" aria-labelledby="assess">
           <Stack className="pm-width" hAlign="start" gap={4}>
-            <h3 id="assess">Where should you start with AI?</h3>
-            <p>We work with industrial groups, logistics operators and architecture firms. In 30 minutes, we’ll walk through one task with you. You’ll see what AI can handle, what needs your judgment and what’s worth testing before you commit.</p>
+            <h3 id="assess">Start with a job you’ve finished</h3>
+            <p>Think of a quote you corrected or a drawing you sent back. <strong>You know what the AI ought to catch.</strong> We’ll show you how to test it before you commit.</p>
             <nav aria-label="Plan your first project">
-              <a className="inline" href="/book" data-workflow="Workflow assessment">Meet with Alex or Ramzy</a>
-              <GuideLink className="inline" href="/tools">Find your industry calculator</GuideLink>
-              <GuideLink className="inline" href="/research/workflow-costs">See four cost examples</GuideLink>
-              <GuideLink className="inline" href="/enterprise">Plan a rollout</GuideLink>
+              <a className="inline" href="/book" data-workflow="Workflow assessment">Book 30 minutes with Alex or Ramzy</a>
+              <GuideLink className="inline" href="/enterprise">How we work with your team</GuideLink>
             </nav>
           </Stack>
         </section>
+        <LoadReview/>
+        <aside className="pm-study" aria-labelledby="study-title">
+          <Stack className="pm-width" hAlign="start" gap={4}>
+            <h3 id="study-title">We were two trucks apart</h3>
+            <Stack className="pm-findings" gap={4}>
+              <p>Given the same packing list, a freight planner called for <strong>{plan.reference} trucks</strong> and brainOS proposed <strong>{plan.initial}</strong>. The planner spotted two incorrect trailer deck heights.</p>
+              <p>We corrected the heights, revised the instructions and changed the model. On the same list, brainOS proposed <strong>{plan.repeat}</strong>. The planner still had to check what fit on each truck.</p>
+            </Stack>
+            <nav aria-label="Freight case studies">
+              <a className="inline" href="/case-studies/freight-load-planning">See the test and its limits</a>
+              <a className="inline" href="/brain-os/use-cases">Read the dispatch study</a>
+              <a className="inline" href="/research/freight-operations">Check the freight data</a>
+            </nav>
+          </Stack>
+        </aside>
         <LastMile/>
         <Growth/>
         <Enterprise/>
         <CityAtWork/>
-        <aside className="pm-study" aria-label="Customer story">
-          <div className="pm-width">
-            <h3>Results from freight operations</h3>
-            <div className="pm-findings">
-              <p>One customer reported that drafting a truckload plan from a packing list took <strong>30 seconds with brainOS</strong>, down from about two hours by hand.</p>
-              <p>In a separate audit of 24,299 priced loads, one brokerage used Margins to catch <strong>20 duplicate loads</strong> before payment.</p>
-            </div>
-            <nav aria-label="Freight evidence">
-              <a className="inline" href="/brain-os/use-cases">Read the dispatch study</a>
-              <a className="inline" href="/case-studies/freight-load-planning">See the truckload planning test</a>
-              <a className="inline" href="/margins/proof">See the Margins audit</a>
-              <a className="inline" href="/research/freight-operations">Explore the freight data</a>
-            </nav>
-          </div>
-        </aside>
         <section id="belief" className="mission wrap" aria-labelledby="mission-title">
           <Stack className="story" gap={0}>
-            <h2 id="mission-title">Give people time back</h2>
-            <p className="lead">An AI model can read a receipt. Your team needs the right charge on the right invoice. We built brainOS to get it there without an afternoon of chasing paperwork.</p>
+            <h2 id="mission-title">The morning after the demo</h2>
+            <p className="lead">An AI model can read a receipt. Your billing team knows which customer will send the invoice back without it. At Endurance, we build that knowledge into the tools you already use so you can run your morning without us in the room.</p>
             <nav className="actions" aria-label="About Endurance">
               <a className="inline" href="/about">Meet Endurance</a>
               <a className="inline" href="/values">Our core values</a>
@@ -57,12 +55,12 @@ export default function Home() {
           </Stack>
         </section>
         <section className="wrap contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">What takes your team hours every week?</h2>
-          <div className="actions">
-            <a className="btn" href="/book" data-workflow="Workflow assessment">Book a 30-minute walkthrough</a>
-            <button className="btn ghost" data-signup="">Get early access</button>
+          <h2 id="contact-title">What did you have to chase down today?</h2>
+          <Stack className="actions" direction="horizontal" vAlign="center">
+            <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough</a>
+            <a className="btn ghost" href="/demos">Try a demo</a>
             <GraceChat/>
-          </div>
+          </Stack>
         </section>
       </main>
     </Frame>

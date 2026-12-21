@@ -139,7 +139,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
       </h2>
       <p className="el-help">
         {demo
-          ? "In 30 minutes, Alex or Ramzy will help you decide where to try AI first."
+          ? "In 30 minutes, Alex or Ramzy will show you how to test AI on one task your team knows well."
           : "Tell us about your team. You can pick a time to talk next."}
       </p>
       <noscript>
@@ -180,14 +180,14 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
         {!demo && details}
         <label>
           <span>
-            {demo ? "What should we walk through?" : "What would you like to improve?"} <em>Optional</em>
+            {demo ? "Where does the work slow down?" : "What would you like to improve?"} <em>Optional</em>
           </span>
           <textarea
             maxLength={1000}
             rows={2}
             name="message"
             placeholder={demo
-              ? "We copy order details from emails into our billing system."
+              ? "We spend Fridays chasing signed change orders so we can bill."
               : "A workflow, a bottleneck, or a question for our team…"}
           />
         </label>

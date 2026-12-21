@@ -78,9 +78,11 @@ function Thread({ matched }: { matched: boolean }) {
           <div><strong>Jon</strong><small>Billing</small><p>Can we bill the unloading fee on 608?</p></div>
         </div>
         <div><span className="pm-face">MA</span>
-          <div><strong>Maya</strong><small>Dispatch</small><p>{matched ? "Matched it to the load. Ready for your review." : "The driver just sent the receipt."}</p>
+          <Stack gap={0} hAlign="start">
+            <Stack as="header" direction="horizontal" gap={0} vAlign="center"><strong>Maya</strong><small>Dispatch</small></Stack>
+            <p>{matched ? "It’s on 608 now. Take a look." : "The driver sent it to me. Here it is."}</p>
             <span className="pm-attachment"><FileText/>Receipt_608.pdf{matched && <Check/>}</span>
-          </div>
+          </Stack>
         </div>
       </div>
     </div>
@@ -88,10 +90,10 @@ function Thread({ matched }: { matched: boolean }) {
 }
 
 const views = [
-  { title: "Check the load", short: "Ask", copy: "Compare dispatch and billing records for load 608." },
-  { title: "Confirm delivery", short: "Proof", copy: "See who signed for the delivery and when." },
-  { title: "Verify the fee", short: "Match", copy: "Match the driver’s receipt to the load." },
-  { title: "Review the invoice", short: "Invoice", copy: "Check which charges made it onto the draft." },
+  { title: "Ask brainOS", short: "Ask", copy: "Which charges can we bill today?" },
+  { title: "Check the signature", short: "Proof", copy: "Who accepted the delivery in Reno?" },
+  { title: "Read the receipt", short: "Receipt", copy: "Does the load number match?" },
+  { title: "Review the invoice", short: "Invoice", copy: "Did the unloading fee make it onto the bill?" },
 ];
 
 function Manifest({ matched, step, select, toggle }: {
@@ -110,7 +112,7 @@ function Manifest({ matched, step, select, toggle }: {
           <span className="pm-answer-name ribbon-label">brainOS</span>{" "}
           {matched ? "All $2,600 is ready to bill." : "Bill the freight. Hold the $200 fee."}
         </h3>
-        <p>The customer signed for delivery. {matched ? "The driver’s receipt matches the unloading fee on this load." : "Match the driver’s receipt to load 608 before adding the unloading fee."}</p>
+        <p>{matched ? "A. Rivera signed for delivery. The $200 unloading receipt matches load 608." : "A. Rivera signed for delivery. We still need to match the unloading receipt to load 608."}</p>
         <div className="pm-sources">
           <button onClick={() => select(1)}><FileCheck2/>Proof of delivery</button>
           <button onClick={() => select(2)}><ReceiptText/>Unloading receipt</button>
@@ -177,28 +179,28 @@ export function LoadReview() {
     <>
       <section className="pm-section" id="brain" aria-labelledby="brain-title">
         <div className="pm-width">
-          <h2 id="brain-title">Dispatch has the receipt. Billing needs it.</h2>
-          <p className="pm-intro">In this example, brainOS flags a $200 unloading fee. Match the driver’s receipt to load 608 and see the bill change.</p>
+          <h2 id="brain-title">How can a receipt be missing if you have it?</h2>
+          <p className="pm-intro">Dispatch has it in a message. Billing needs it on load 608. Match the receipt to see the day’s total change.</p>
           <div className="pm-grid" role="group" aria-label="Interactive example with sample data">
             <article>
-              <div className="pm-art"><Report matched={matched}/></div>
+              <Stack className="pm-art" hAlign="center" vAlign="center" gap={0}><Thread matched={matched}/></Stack>
               <Stack className="pm-caption" gap={0}>
-                <h3>Finance</h3>
-                <p>The daily total rises by $200 once billing verifies the fee.</p>
+                <h3>Dispatch</h3>
+                <p>Maya has the driver’s $200 unloading receipt.</p>
               </Stack>
             </article>
             <article>
               <div className="pm-art"><Checklist matched={matched} toggle={toggle}/></div>
               <Stack className="pm-caption" gap={0}>
                 <h3>Billing</h3>
-                <p>A signature confirms delivery. The receipt confirms the unloading fee.</p>
+                <p>{matched ? "The load numbers match. Jon can bill the $200." : "Jon can bill the freight. The $200 is on hold."}</p>
               </Stack>
             </article>
             <article>
-              <div className="pm-art"><Thread matched={matched}/></div>
+              <Stack className="pm-art" hAlign="center" vAlign="center" gap={0}><Report matched={matched}/></Stack>
               <Stack className="pm-caption" gap={0}>
-                <h3>Dispatch</h3>
-                <p>Maya shares the receipt in the chat about load 608.</p>
+                <h3>Finance</h3>
+                <p>{matched ? "The day’s total now includes the $200 fee." : "Today’s $42,680 excludes the unloading fee."}</p>
               </Stack>
             </article>
           </div>
@@ -207,8 +209,8 @@ export function LoadReview() {
       </section>
       <section className="pm-section" id="product" aria-labelledby="connections-title">
         <div className="pm-width">
-          <h2 id="connections-title">What belongs on the invoice?</h2>
-          <p className="pm-intro">Check the records behind each charge. Matching the receipt takes the draft invoice from $2,400 to $2,600.</p>
+          <h2 id="connections-title">Two charges, two kinds of proof</h2>
+          <p className="pm-intro">The signature confirms delivery. Matching the unloading receipt takes the draft invoice from $2,400 to $2,600.</p>
           <div className="pm-connect" id="how-it-works" tabIndex={-1}>
             <div className="pm-tabs" role="tablist" aria-label="Review load 608">
               {views.map(({title, copy, short}, i) =>

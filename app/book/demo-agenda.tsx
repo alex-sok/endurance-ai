@@ -8,9 +8,9 @@ export function DemoAgenda() {
       <div className={styles.topics}>
         <h2>What we’ll cover</h2>
         <ul>
-          <li><CircleCheck aria-hidden />Walk through one task your team does by hand.</li>
-          <li><CircleCheck aria-hidden />See what brainOS can handle and what needs your approval.</li>
-          <li><CircleCheck aria-hidden />Pick one step to test in the tools you already use.</li>
+          <li><CircleCheck aria-hidden />What did your team have to check by hand?</li>
+          <li><CircleCheck aria-hidden />What could AI handle in the tools you use?</li>
+          <li><CircleCheck aria-hidden />How would you check the result?</li>
         </ul>
       </div>
     </aside>

@@ -36,7 +36,7 @@ type Page = {
 export const publicPages = {
   "/": {
     title: "brainOS by Endurance | AI for Your Back Office",
-    description: "Endurance helps industrial groups, logistics operators and architecture firms use AI for quoting, scheduling and billing. Try a brainOS demo or book a walkthrough.",
+    description: "Did every charge make it onto the invoice? See how Endurance connects brainOS to job records so your team can catch missing fees before billing.",
   },
   "/use-cases": {
     title: "AI Workflow Examples by Industry | brainOS",
@@ -156,7 +156,7 @@ export const publicPages = {
   },
   "/book": {
     title: "Book a 30-Minute brainOS Walkthrough | Endurance AI Labs",
-    description: "Walk through one back-office task with Alex or Ramzy. See how brainOS could help, which steps need your approval and what to test first.",
+    description: "Spend 30 minutes with Alex or Ramzy from Endurance. Walk through a job you’ve finished and learn where AI could help and how to check its work.",
   },
   ...buyerPages,
   ...industryPages,

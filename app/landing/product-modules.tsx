@@ -77,9 +77,9 @@ function Payout() {
 }
 
 const apps = [
-  { id: "cn-wip-close", art: <JobCost/>, title: "Spot unbilled work", copy: "The job is 68% complete and 60% billed. That leaves $12,000 to review." },
-  { id: "supplier-match", art: <IncomingParts/>, title: "Flag a short shipment", copy: "The supplier billed for 500 castings. The warehouse received 480. Check the difference before paying." },
-  { id: "commissions", art: <Payout/>, title: "Check a commission", copy: "A $50 adjustment brings the broker’s payout from $1,200 to $1,150." },
+  { id: "cn-wip-close", art: <JobCost/>, title: "Check the progress bill", copy: "The job is 68% complete and 60% billed. Is the $12,000 difference due yet?" },
+  { id: "supplier-match", art: <IncomingParts/>, title: "Check a shipment", copy: "The supplier billed for 500 castings. The warehouse counted 480." },
+  { id: "commissions", art: <Payout/>, title: "Trace a commission", copy: "The broker expects $1,200. Payroll has $1,150. Find the adjustment." },
 ];
 const examples = [
   { label: "Manufacturing", "data-app": "shortages" },
@@ -92,9 +92,9 @@ export function IndustryDemos() {
   return (
     <section className="pm-demos" id="demos" aria-labelledby="demos-title">
       <div className="pm-width">
-        <h2 id="demos-title">Try a brainOS example</h2>
+        <h2 id="demos-title">Try it in your industry</h2>
         {examples.map(({label, ...target}) =>
-          <button type="button" {...target} key={label} aria-haspopup="dialog">
+          <button key={label} type="button" {...target} aria-haspopup="dialog">
             {label}<ArrowUpRight aria-hidden="true"/>
           </button>)}
         <GuideLink href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></GuideLink>
@@ -107,8 +107,8 @@ export function LastMile() {
   return (
     <section className="pm-section" id="work" aria-labelledby="work-title">
       <div className="pm-width">
-        <h2 id="work-title">Numbers worth a second look</h2>
-        <p className="pm-intro">Try a billing, receiving or payroll check with sample records.</p>
+        <h2 id="work-title">When two good records disagree</h2>
+        <p className="pm-intro">A crew measures progress. A customer may pay by milestone. Try reconciling these sample records.</p>
         <div className="pm-grid pm-apps" id="apps">
           {apps.map(({id, art, title, copy}) => <article key={id}>
             <div className="pm-art" aria-hidden="true">{art}</div>
@@ -119,9 +119,9 @@ export function LastMile() {
           </article>)}
         </div>
         <div className="pm-explore">
-          <button data-catalog="" className="inline">Browse all 192 apps</button>
+          <button data-catalog="" className="inline">Browse all apps</button>
           <GuideLink className="inline" href="/use-cases">Explore all industries</GuideLink>
-          <GuideLink className="inline" href="/use-cases/freight-brokerage">AI for freight brokers</GuideLink>
+          <a className="inline" href="/margins/proof">How Margins caught 20 duplicate loads before payday</a>
         </div>
       </div>
     </section>
@@ -130,27 +130,27 @@ export function LastMile() {
 
 // Each highlight sits on the lit edge of its icon in Lucide's 24 × 24 viewBox.
 const capabilities = [
-  [MessagesSquare, [14, 2], "Connected systems", "Dispatchers worked in Microsoft Teams while brainOS looked up live orders in McLeod."],
-  [UserRoundCheck, [14, 5], "Order approvals", "Dispatchers reviewed drafts in Teams. Saving an order in McLeod required a separate confirmation call."],
-  [FileSearch, [17.5, 4.5], "Cited sources", "Reviewers could check answers against delivery records, invoices and customer instructions."],
-  [Database, [19, 3], "Audit logs", "The log linked each action to the person who requested it."],
-  [KeyRound, [19, 3], "Role-based access", "Dispatch saw shipment details. Billing and leadership could also see financial records."],
-  [ShieldCheck, [18, 5], "Pause controls", "The team could pause order changes, driver texts and load board posts while keeping email active."],
+  [MessagesSquare, [14, 2], "Draft", "Dispatch shared a load sheet in Microsoft Teams and reviewed the draft there."],
+  [UserRoundCheck, [14, 5], "Confirmation", "Saving took a separate confirmation step. The software couldn’t verify who approved the draft."],
+  [FileSearch, [17.5, 4.5], "Sources", "Reviewers could check the original instructions, delivery records and invoices."],
+  [Database, [19, 3], "Audit log", "Each entry named the person who requested the action."],
+  [KeyRound, [19, 3], "Access", "Dispatch saw shipments. Billing and leadership could also see financial records."],
+  [ShieldCheck, [18, 5], "Pause controls", "The team could pause order changes, driver texts and load board posts while keeping email running."],
 ] as const;
 
 export function Enterprise() {
   return (
     <section className="pm-section pm-enterprise" id="trust" aria-labelledby="trust-title">
       <div className="pm-width">
-        <h2 id="trust-title">Who approves the order?</h2>
-        <p className="pm-intro">At one freight brokerage, brainOS drafted the order and a dispatcher reviewed it before saving.</p>
+        <h2 id="trust-title">From a message to a saved order</h2>
+        <p className="pm-intro">A pickup time can be right in the chat and wrong in the dispatch system.</p>
         <div className="pm-specs">
           <div className="pm-spec-nav">
-            <h3>From a load sheet to a saved order</h3>
-            <p>brainOS by Endurance AI Labs used the customer’s load sheet to prepare the draft. Dispatchers could verify the saved appointment in McLeod.</p>
+            <h3>What time will the driver see?</h3>
+            <p>At one freight brokerage, brainOS by Endurance AI Labs drafted the order. Dispatch could check the saved time in McLeod against the customer’s request.</p>
             <Relay className="pm-relay" theme="dark" intensity={0.35} label="A shared system routes an order through connected records and approvals."/>
             <GuideLink className="inline" href="/guides/mcleod-order-entry">Follow an order</GuideLink>
-            <a className="inline" href="/trust">AI agent controls</a>
+            <a className="inline" href="/trust">How approvals work</a>
             <a className="inline" href="/brain-os/technical">Technical guide</a>
             <a className="inline" href="/products">Compare products</a>
           </div>

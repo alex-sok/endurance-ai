@@ -16,7 +16,7 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
         <div className={styles.intro}>
           <h1>{app ? "Try a brainOS workflow" : "Book a brainOS walkthrough"}</h1>
           <p>
-            Bring a task that takes hours each week. We’ll look at how you do it today and show you where AI could save time.
+            Think of a job that took longer than it should have. A description is enough.
           </p>
         </div>
         <div className={styles.layout}>

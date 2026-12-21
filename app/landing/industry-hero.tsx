@@ -86,7 +86,8 @@ export function IndustryHero() {
         <h1 id="headline">brainOS</h1>
         <p className="harbor-intro">
           <strong className="tagline">AI for your back office</strong>{" "}
-          Show us how you quote jobs or check invoices. We’ll show you where AI can save time, then build it into the tools you already use.
+          The job is complete. Is the invoice?<br/>
+          brainOS checks your bill against signed orders and receipts to flag missing charges.
         </p>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
           <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
