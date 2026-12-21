@@ -88,7 +88,7 @@ export function IndustryHero() {
           <strong className="tagline">AI for the way your business runs.</strong>{" "}
           An AI model knows a great deal about the world. It’s never worked a day at your company.
           <Stack as="span" gap={0} paddingBlockStart={2}>
-            brainOS learns every function, role, and task and supports your team in getting the work done collaboratively.
+            brainOS learns what each of you does and helps you do it together.
           </Stack>
         </p>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
