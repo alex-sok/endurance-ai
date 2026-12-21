@@ -15,17 +15,20 @@ export default function Home() {
       <main id="main" className="pm-home">
         <IndustryHero/>
         <IndustryDemos/>
-        <section className="pm-study" aria-labelledby="assess">
+        <LoadReview/>
+        <section className="pm-study" id="approach" aria-labelledby="assess">
           <Stack className="pm-width" hAlign="start" gap={4}>
-            <h3 id="assess">Start with a job you’ve finished</h3>
-            <p>Think of a quote you corrected or a drawing you sent back. <strong>You know what the AI ought to catch.</strong> We’ll show you how to test it before you commit.</p>
+            <h2 id="assess">A practical way to put AI to work.</h2>
+            <Stack className="pm-findings" gap={4}>
+              <p><strong>The best way to find out what AI can do tomorrow is to give it a job you finished yesterday.</strong></p>
+              <p>We’ll show you what it gets right, what it misses and where it can make a measurable difference.</p>
+            </Stack>
             <nav aria-label="Plan your first project">
               <a className="inline" href="/book" data-workflow="Workflow assessment">Book 30 minutes with Alex or Ramzy</a>
               <GuideLink className="inline" href="/enterprise">How we work with your team</GuideLink>
             </nav>
           </Stack>
         </section>
-        <LoadReview/>
         <aside className="pm-study" aria-labelledby="study-title">
           <Stack className="pm-width" hAlign="start" gap={4}>
             <h3 id="study-title">We were two trucks apart</h3>

@@ -35,7 +35,9 @@ function Report({ matched }: { matched: boolean }) {
             <circle cx="294" cy={last} r="6" fill="var(--pm-rim)"/><circle cx="294" cy={last} r="3.1" fill="var(--ink)"/>
           </g>
         </svg>
-        <div className="pm-dates"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+        <Stack className="pm-dates" direction="horizontal" hAlign="between" gap={0}>
+          {["Tue", "Wed", "Thu", "Fri", "Mon"].map(day => <Stack as="span" key={day} gap={0}>{day}</Stack>)}
+        </Stack>
       </div>
     </div>
   );
@@ -179,21 +181,24 @@ export function LoadReview() {
     <>
       <section className="pm-section" id="brain" aria-labelledby="brain-title">
         <div className="pm-width">
-          <h2 id="brain-title">How can a receipt be missing if you have it?</h2>
-          <p className="pm-intro">Dispatch has it in a message. Billing needs it on load 608. Match the receipt to see the day’s total change.</p>
+          <h2 id="brain-title">AI for everyday operations.</h2>
+          <Stack className="pm-intro" gap={2}>
+            <p>How much of Monday morning goes into finding out what changed on Friday?</p>
+            <p>brainOS brings together the information scattered across your business so your team knows what needs attention.</p>
+          </Stack>
           <div className="pm-grid" role="group" aria-label="Interactive example with sample data">
             <article>
               <Stack className="pm-art" hAlign="center" vAlign="center" gap={0}><Thread matched={matched}/></Stack>
               <Stack className="pm-caption" gap={0}>
                 <h3>Dispatch</h3>
-                <p>Maya has the driver’s $200 unloading receipt.</p>
+                <p>On Friday, the driver sent Maya a $200 unloading receipt.</p>
               </Stack>
             </article>
             <article>
               <div className="pm-art"><Checklist matched={matched} toggle={toggle}/></div>
               <Stack className="pm-caption" gap={0}>
                 <h3>Billing</h3>
-                <p>{matched ? "The load numbers match. Jon can bill the $200." : "Jon can bill the freight. The $200 is on hold."}</p>
+                <p>{matched ? "The load numbers match. Jon can bill the $200." : "On Monday, Jon needs the receipt to bill the fee. Match it to load 608."}</p>
               </Stack>
             </article>
             <article>

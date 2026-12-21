@@ -85,9 +85,11 @@ export function IndustryHero() {
       <Stack as="header" className="hero-caption wrap" gap={0}>
         <h1 id="headline">brainOS</h1>
         <p className="harbor-intro">
-          <strong className="tagline">AI for your back office</strong>{" "}
-          The job is complete. Is the invoice?<br/>
-          brainOS checks your bill against signed orders and receipts to flag missing charges.
+          <strong className="tagline">AI for the way your business runs.</strong>{" "}
+          An AI model knows a great deal about the world. It’s never worked a day at your company.
+          <Stack as="span" gap={0} paddingBlockStart={2}>
+            We connect it to your systems and teach it the rules your team works by.
+          </Stack>
         </p>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
           <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>

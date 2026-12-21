@@ -35,8 +35,8 @@ type Page = {
 // use the same paths, independent of the deployment URL or tracking parameters.
 export const publicPages = {
   "/": {
-    title: "brainOS by Endurance | AI for Your Back Office",
-    description: "Did every charge make it onto the invoice? See how Endurance connects brainOS to job records so your team can catch missing fees before billing.",
+    title: "brainOS by Endurance | AI for the Way Your Business Runs",
+    description: "Endurance connects AI to your systems and teaches it the rules your team works by. See how brainOS helps your team know what needs attention.",
   },
   "/use-cases": {
     title: "AI Workflow Examples by Industry | brainOS",
