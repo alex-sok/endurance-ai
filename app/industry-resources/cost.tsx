@@ -14,8 +14,8 @@ const costs = ["Setup", "Monthly fees", "Staff cost / month"];
 const empty = ["", "", "", "", "", ""];
 const initialRange = 20;
 
-export function Cost({ alternative, intro, children, sample }: {
-  alternative: string; intro: ReactNode; children: ReactNode; sample: [number, number];
+export function Cost({ alternative, intro, scene, children, sample }: {
+  alternative: string; intro: ReactNode; scene: ReactNode; children: ReactNode; sample: [number, number];
 }) {
   const [values, setValues] = useState(empty);
   const [variation, setVariation] = useState<Variation>(initialRange);
@@ -42,7 +42,7 @@ export function Cost({ alternative, intro, children, sample }: {
             setVariation(initialRange);
           }}><RotateCcw size={17}/></button>
         </header>
-        {children}
+        {scene}
         <div className={ui.matrix}>
           <span/>{choices.map(name => <strong key={name}>{name}</strong>)}
           {costs.map((cost, row) => <div key={cost} className={ui.row}>
@@ -80,11 +80,12 @@ export function Cost({ alternative, intro, children, sample }: {
         </div>
       </div>
     </header>
+    {children}
     <section className={`wrap chapter ${ui.returns}`} id="payback" aria-labelledby="payback-title">
       <p className="eyebrow">First-year comparison · USD</p>
       <h2 id="payback-title">When would brainOS pay for itself?</h2>
       <div className={ui.assumptions}>
-        <p>Compare brainOS with your current method over twelve months. Only the monthly cost of staff time for brainOS changes between scenarios. Setup, fees and workload stay fixed.</p>
+        <p>Vary the monthly staff cost for brainOS to see how much review time affects the decision. The workload, fees and setup costs stay fixed.</p>
         <label>Staff cost range
           <select value={variation} onChange={event => {
             const next = variations.find(v => v === Number(event.target.value));
@@ -122,9 +123,9 @@ export function Cost({ alternative, intro, children, sample }: {
       </div>
       <details>
         <summary>How break-even, payback and ROI work</summary>
-        <p><b>Break-even fee.</b> Subtract brainOS setup and a year of its staff costs from the other option’s first-year total. Divide by twelve and round down to the cent. This is the highest monthly fee that keeps brainOS within the same first-year budget.</p>
-        <p><b>Setup payback.</b> Divide any extra setup cost by monthly savings on fees and staff, rounding up to a full month. With higher monthly costs, an initial advantage can run out. A projection beyond month twelve assumes unchanged costs.</p>
-        <p><b>First-year ROI.</b> Subtract the full brainOS cost from the other option’s cost. Divide this net saving by the extra setup and subscription spending over twelve months. The percentage applies only when the extra spending is positive.</p>
+        <p><b>Break-even fee.</b> From the current annual budget, subtract brainOS setup and a year of staff time. Divide the remainder by 12 and round down to the cent for the monthly fee limit.</p>
+        <p><b>Setup payback.</b> Divide extra setup cost by monthly savings and round up to a whole month. Higher monthly costs can erase an initial saving. Projections assume costs stay fixed.</p>
+        <p><b>First-year ROI.</b> Divide net annual savings by the extra first-year spending on setup and fees. ROI applies only when that spending increases.</p>
       </details>
     </section>
   </>;

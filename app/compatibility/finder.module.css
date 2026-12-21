@@ -1,8 +1,9 @@
 .finder { max-width: 76rem }
 .finder :is(section, aside) { margin: clamp(3rem,6vw,6rem) auto; scroll-margin-top: 7rem }
 .finder h2 { font-size: clamp(1.65rem,3.2vw,2.8rem); letter-spacing: -.045em; font-weight: 470; line-height: 1.12 }
-.finder p,.finder small,.finder span { color: #b8bfc7; line-height: 1.55; text-wrap: pretty }
+.finder p,.finder small { color: #b8bfc7; line-height: 1.55; text-wrap: pretty }
 .finder p { margin: .6rem 0 1.6rem }
+.record p { margin: 0 }
 .filters { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.2rem }
 .filters label,.filters select { display: flex; align-items: center; gap: .8rem; color-scheme: dark; background: #1b1f24; color: white; padding: 0 1rem; min-height: 3.3rem; max-width: 100%; border-radius: .6rem; font: inherit; border: 0 }
 .filters label { flex: 1 1 16rem }
@@ -22,12 +23,24 @@
 .filters button { min-height: 44px }
 .finder ul { padding: 0; margin: 0; list-style: none }
 .finder li { border-top: 1px solid #ffffff26 }
-.finder li a { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr) auto; gap: 1rem 2.5rem; padding: 1.35rem 0; align-items: start }
+.record { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr) auto; gap: 1rem 2.5rem; padding: 1.35rem 0; align-items: start }
+.plan {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  column-gap: var(--spacing-8);
+  align-items: baseline;
+}
+.plan > :last-child { justify-self: start; padding-block: var(--spacing-3); text-wrap: pretty }
+.plan :focus-visible { outline: medium solid var(--ink); outline-offset: var(--spacing-1) }
+@media (max-width: 52rem) {
+  .plan { grid-template-columns: minmax(0, 1fr); padding-bottom: var(--spacing-2) }
+  .plan .record { padding-bottom: 0 }
+}
 .finder strong { font-size: 1.16rem; letter-spacing: -.02em; font-weight: 520; line-height: 1.28 }
 .finder small { display: block; margin-top: .35rem; font-size: .92rem; letter-spacing: 0; font-weight: 400 }
 .finder li a:hover strong { text-decoration: underline; text-underline-offset: .2em }
 @media (max-width: 660px) {
-  .finder li a { grid-template-columns: 1fr auto; gap: .65rem 1rem }
-  .finder li span { grid-area: 2/1/3/3 }
+  .record { grid-template-columns: minmax(0,1fr) auto; gap: .65rem 1rem }
+  .record p { grid-area: 2/1/3/3 }
   .filters label,.filters select { width: 100%; flex-basis: 100% }
 }

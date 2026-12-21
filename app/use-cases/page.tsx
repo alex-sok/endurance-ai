@@ -6,7 +6,7 @@ import { recordFor } from "@/app/industry-resources/records";
 import { showcases } from "@/app/industry-resources/showcases";
 import { StructuredData } from "@/app/structured-data";
 import { asset } from "@/lib/asset";
-import { featuredIndustries, topicPath } from "@/lib/industry-pages";
+import { guideIndustries, topicPath } from "@/lib/industry-pages";
 import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
 import { DirectoryArtwork } from "./directory-artwork";
 import { IndustryDirectory } from "./industry-directory";
@@ -15,7 +15,7 @@ import styles from "./directory.module.css";
 const path = "/use-cases";
 export const metadata = pageMetadata(path);
 
-type FeaturedIndustry = (typeof featuredIndustries)[number];
+type Industry = (typeof guideIndustries)[number];
 
 const examples = {
   "freight-brokerage": "Match a $200 unloading receipt to a delivered load and see what’s ready to bill.",
@@ -26,9 +26,13 @@ const examples = {
   "real-estate": "Sort 14 broker emails into distinct deals and flag the property missing a rent roll.",
   "golf-courses": "Find the next group on the waitlist when a foursome cancels its Saturday tee time.",
   "auto-dealerships": "Check which warranty claim needs technician notes and which came back $80 short.",
-} satisfies Record<FeaturedIndustry["slug"], string>;
+  facilities: "Sort three lobby leak reports into work orders when one report comes from a different tower.",
+  "wealth-management": "Find a 42-day-old balance in a meeting file and check the date on its replacement.",
+  hospitality: "Trace a $60 delivery payout gap to a $25 refund and the $35 that still needs explaining.",
+  "legal-services": "See how a signed budget amendment changes the share of a matter’s fee cap already used.",
+} satisfies Record<Industry["slug"], string>;
 
-function industry(guide: FeaturedIndustry) {
+function industry(guide: Industry) {
   const { slug } = guide;
   if (slug === "freight-brokerage") return {
     ...guide, id: "logistics",
@@ -45,7 +49,7 @@ function industry(guide: FeaturedIndustry) {
   };
 }
 
-const industries = featuredIndustries.map(industry);
+const industries = guideIndustries.map(industry);
 const heroImage = asset("/assets/industry/use-cases.webp");
 const compactImage = asset("/assets/industry/use-cases-compact.webp");
 

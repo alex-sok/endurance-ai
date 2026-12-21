@@ -85,8 +85,8 @@ export function IndustryHub({ sector }: { sector: Sector }) {
           <h2 id="example-question">{feature.question}</h2>
           <p>{feature.setup}</p>
           <p>{feature.change}</p>
-          <a className="inline" href={featured.href}>See the workflow step by step</a>
-          <a className="inline" href={topicPath(sector, "integrations", featured.topic)}>Explore the integration plan</a>
+          <a className="inline" href={featured.href}>{featured.topic.title} workflow</a>
+          <a className="inline" href={topicPath(sector, "integrations", featured.topic)}>{featured.topic.system} integration plan</a>
         </div>
         <SampleRecord id="example" sample={feature.sample} context={feature.context}
           icons={{
@@ -107,7 +107,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
           {items.filter(item => item.section === section).map(({ guide, name, href, topic }) =>
             <a key={href} href={href}>
               <div><h3>{name}</h3>
-                <p>{section === "workflows" ? topic.question : section === "integrations" ? guide.demo.systems : topic.title}</p>
+                <p>{section === "workflows" ? topic.example : section === "integrations" ? topic.matchQuestion : topic.compareQuestion}</p>
                 {section === "workflows" && ["warranty-claim-follow-up", "work-order-triage", "delivery-payout-checks", "tee-time-cancellations", "billing-lockup-review"].includes(topic.slug) &&
                   <p>{guide.answer}</p>}</div>
               <ArrowUpRight size={20} aria-hidden="true"/>

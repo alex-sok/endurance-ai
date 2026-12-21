@@ -1,4 +1,7 @@
 import { GuideIndex } from "@/app/experience/guide-index";
+import { Link } from "@astryxdesign/core/Link";
+import { Stack } from "@astryxdesign/core/Stack";
+import { Text } from "@astryxdesign/core/Text";
 import { ArrowLeft, ArrowUpRight, FileText, Plug, Plus } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "./industry-main";
@@ -19,6 +22,17 @@ import styles from "../buyer-resources/resources.module.css";
 import ui from "./industry.module.css";
 
 type RecordData = ReturnType<typeof recordFor>;
+
+function NextCheck({ sector, section, guide }: { sector: Sector; section: Section; guide: RecordData }) {
+  const related = sector.topics.find(item => item.slug === guide.related.slug);
+  if (!related) throw new Error("Missing related topic in " + sector.slug + " for " + guide.app);
+  return <Stack gap={2} paddingBlockStart={6} hAlign="start">
+    <Text as="p" color="secondary">{guide.related.reason}</Text>
+    <Link hasUnderline className="inline" href={topicPath(sector, section, related)}>
+      {headline(section, related)}&nbsp;<ArrowUpRight className="inline-block!" size="1em" aria-hidden="true"/>
+    </Link>
+  </Stack>;
+}
 
 function Scenario({ guide, sector }: { guide: RecordData; sector: Sector }) {
   return <div id="scenario" className={`${styles.exercise} ${ui.sample}`}>
@@ -63,7 +77,7 @@ function FieldMapping({ guide, topic, sector }: { guide: RecordData; topic: Topi
         <div><dt>Expected result</dt><dd>{expected}</dd></div>
       </dl>
       <h3>How should the {sector.name.toLowerCase()} team test for incorrect matches and outdated records?</h3>
-      <p><strong>{topic.system} integration</strong> · Use read-only access to check {guide.keys}.</p>
+      <p><strong>{topic.system} integration</strong> · Use read-only access to check {guide.keys}. Confirm the connection with Endurance before using live data.</p>
       <p><strong>Exception test</strong> · {guide.test}</p>
       {["reconditioning-delays", "outage-documentation"].includes(topic.slug) &&
         <p><strong>Fictional example</strong> · {guide.change}. {guide.revised}</p>}
@@ -79,6 +93,7 @@ function FieldMapping({ guide, topic, sector }: { guide: RecordData; topic: Topi
       </div>
       {guide.limit && <p><strong>Decision limits</strong> · {guide.limit}</p>}
       <p><strong>Measure</strong> · Track {topic.metric}.</p>
+      <NextCheck sector={sector} section="integrations" guide={guide}/>
     </div>
   </section>;
 }
@@ -130,7 +145,7 @@ function Comparison({ guide, topic, sector }: Example) {
     count + " × " + minutes + " minutes = " + count * minutes + " minutes monthly. " +
     dollars(cost) + " monthly, " + dollars(cost * 12) + " annually.";
   const rows = [
-    ...(guide.choice ? [["When it fits", guide.sufficient, "Consider a brainOS pilot when " + guide.pilotWhen + "."]] : []),
+    ["When it fits", guide.sufficient, "Consider a brainOS pilot when " + guide.pilotWhen + "."],
     ["Review method", guide.manual, guide.trial],
     ["Staff time and cost", estimate(current, left), estimate(pilot, right)],
   ];
@@ -159,6 +174,7 @@ function Comparison({ guide, topic, sector }: Example) {
       <p className={ui.hint}><strong>Expected result</strong> · {guide.revised}</p>}
     {topic.slug === "change-order-billing" &&
       <p className={ui.hint}>For a construction draw, match the change order register to the signed revision. Keep a proposed revision separate until it is authorized.</p>}
+    <NextCheck sector={sector} section="compare" guide={guide}/>
   </section>;
 }
 
@@ -173,13 +189,8 @@ type Props = { sector: Sector; topic: Topic; section: Section; path: TopicPath }
 
 function introduction(section: Section, topic: Topic, guide: RecordData) {
   if (section === "workflows") return [topic.question, guide.answer];
-  if (section === "integrations") {
-    return [guide.matchQuestion ?? topic.title, guide.matchRule + " Confirm the connection with Endurance before using live data."];
-  }
-  if (guide.choice) return guide.choice;
-  const alternative = topic.alternative.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
-  const condition = guide.sufficient[0].toLowerCase() + guide.sufficient.slice(1);
-  return [topic.title, "Your existing " + alternative + " may be enough when " + condition];
+  if (section === "integrations") return [topic.matchQuestion, guide.matchRule];
+  return [topic.compareQuestion, guide.recommendation];
 }
 
 export function IndustryGuide({ sector, topic, section, path }: Props) {
@@ -204,7 +215,6 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
     <h1>{title}</h1>
     <p className={ui.question}>{question}</p>
     <p className="lead">{lead}</p>
-    {comparison && !guide.choice && <p className={ui.hint}>Consider a brainOS pilot when {guide.pilotWhen}.</p>}
     <ArticleByline path={path}/>
     <div className="actions">
       <a className="btn" href={comparison ? "#evaluation" : "#example"}>
@@ -214,50 +224,58 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
     </div>
   </div>;
 
+  const index = <GuideIndex>
+    {workflow ? <a href="#example">Workflow steps</a> : comparison ? (
+      <>
+        <a href="#evaluation">Compare costs</a>
+        <a href="#worked-return">Worked example</a>
+        <a href="#payback">Payback</a>
+      </>
+    ) : (
+      <>
+        <a href="#example">Match fields</a>
+        <a href="#permissions">Permissions</a>
+      </>
+    )}
+    <a href="#scope">Evidence</a>
+    <a href="#related">Related guides</a>
+  </GuideIndex>;
+
   return <Frame current="/use-cases">
     <ArticleData path={path} headline={title} product="/" industry={{ name: sector.name, path: hub }} sources={[reference.url, ...sources.map(([, href]) => href)]}/>
     <IndustryMain>
       <article className={styles.resources}>
         {comparison ? (
-          <Cost intro={intro} alternative={topic.alternative} sample={staffCosts(guide.workload)}><Scene sector={sector}/></Cost>
+          <Cost intro={intro} alternative={topic.alternative} sample={staffCosts(guide.workload)} scene={<Scene sector={sector}/>}>
+            {index}
+            <Comparison guide={guide} topic={topic} sector={sector}/>
+          </Cost>
         ) : (
           <header className={`wrap guide-intro ${styles.hero}`}>
             {intro}
             {workflow ? <Scenario guide={guide} sector={sector}/> : <Pilot guide={guide} sector={sector}/>}
           </header>
         )}
-        <GuideIndex>
-          {workflow ? <a href="#example">Workflow steps</a> : comparison ? (
-            <>
-              <a href="#evaluation">Compare costs</a>
-              <a href="#worked-return">Worked example</a>
-            </>
-          ) : (
-            <>
-              <a href="#example">Match fields</a>
-              <a href="#permissions">Permissions</a>
-            </>
-          )}
-          <a href="#scope">Evidence</a>
-          <a href="#related">Related guides</a>
-        </GuideIndex>
+        {!comparison && index}
         {workflow && <PracticalCheck subject={topic.slug}/>}
-        {workflow ? (
+        {workflow && (
           <section className="wrap chapter ledger" id="example">
             <div>
               <p className="eyebrow">Workflow steps</p>
               <h2>{guide.demo.name}</h2>
             </div>
             <div className="ledger-text">
-              <p><strong>Who checks the inputs in this worked example?</strong> {guide.reviewer}. Start with the original inputs, then test the correction separately.</p>
+              <p><strong>Review owner</strong> · {guide.reviewer}</p>
               <p><strong>Records to check</strong> · {guide.demo.systems}</p>
               <ol className={styles.steps}>{guide.demo.steps.map((step, i) =>
                 <li key={step}><span aria-hidden="true">0{i+1}</span><p>{step}</p></li>)}</ol>
               <p className={ui.follow}>Before closing the review, check {guide.keys}.</p>
               {guide.limit && <p><strong>Decision limits</strong> · {guide.limit}</p>}
+              <NextCheck sector={sector} section="workflows" guide={guide}/>
             </div>
           </section>
-        ) : comparison ? <Comparison guide={guide} topic={topic} sector={sector}/> : <FieldMapping guide={guide} topic={topic} sector={sector}/>}
+        )}
+        {section === "integrations" && <FieldMapping guide={guide} topic={topic} sector={sector}/>}
         <section className="wrap chapter ledger" id="scope">
           <div>
             <p className="eyebrow">Scope and evidence</p>
@@ -270,7 +288,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
             <p>brainOS pricing depends on usage and integrations. Workflow apps and onboarding are separate. Ask for a written quote covering {guide.demo.systems}.</p>
             <ul className={styles.links} id="related">
               {(workflow || comparison) && <li>
-                <a href={topicPath(sector, "integrations", topic) + "#permissions"}>Check pilot permissions<ArrowUpRight size={18}/></a>
+                <a href={topicPath(sector, "integrations", topic) + "#permissions"}>{topic.title} pilot permissions<ArrowUpRight size={18}/></a>
               </li>}
               {tool && <li><a href={toolPath(tool)}>{toolIndex[tool].title}<ArrowUpRight size={18}/></a></li>}
               {workflow && <WorkflowReading path={path}/>}

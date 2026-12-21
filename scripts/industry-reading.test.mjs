@@ -41,6 +41,13 @@ test("release history preserves publication dates and never dates a new staging 
   assert.equal(releaseDates("/brain-os/technical").published, "2026-09-26");
   assert.equal(releaseDates("/tools/construction-wip").published, "2026-12-17");
   assert.equal(releaseDates("/tools/ai-agent-roi").published, "2026-12-17");
+  for (const path of ["/use-cases", "/compatibility", "/compare", "/workflows", "/integrations",
+    "/use-cases/hospitality", "/use-cases/hospitality/workflows/delivery-payout-checks",
+    "/use-cases/legal-services/integrations/matter-budget-tracking", "/use-cases/wealth-management/compare/advisory-fee-exceptions"]) {
+    const { published, modified } = releaseDates(path);
+    assert.equal(published, "2026-12-17", path);
+    assert.ok(modified >= "2026-12-21", path);
+  }
   for (const path of ["/pilots", ...industries.map(slug => "/pilots/" + slug)]) {
     assert.deepEqual(releaseDates(path), { published: "2026-12-17", modified: "2026-12-19" });
   }

@@ -2,7 +2,7 @@
 export const buyerPages = {
   "/workflows": {
     title: "AI Workflows by Industry | Endurance AI Labs",
-    description: "Try sample workflows across eight industries. Audit a freight invoice, trace a production shortage, review a change order or check an inspection record.",
+    description: "Try sample workflows by industry. Audit a freight invoice, trace a production shortage, review a change order or check a restaurant payout.",
   },
   "/workflows/carrier-invoice-audit": {
     title: "AI Carrier Invoice Audit for Freight Brokers | brainOS",
@@ -31,7 +31,7 @@ export const buyerPages = {
   },
   "/integrations": {
     title: "brainOS Software Integrations by Industry | Endurance",
-    description: "Explore integration plans for eight industries, find API and MCP documentation for your software and see how one brokerage connected brainOS to its tools.",
+    description: "Explore proposed read-only integration tests, find API and MCP documentation for your software and see how one brokerage connected brainOS to its tools.",
   },
   "/integrations/mcleod": {
     title: "McLeod TMS Integration for Freight Dispatch | brainOS",
@@ -60,7 +60,7 @@ export const buyerPages = {
   },
   "/compare": {
     title: "Compare Software Options by Industry | Endurance AI Labs",
-    description: "Compare brainOS with existing tools across eight industries. Evaluate the costs of a pilot and compare Margins with spreadsheets and TMS commission reports.",
+    description: "Compare brainOS with the tools you use today. Test a correction, estimate staff time and see what a pilot would have to save to cover its fees.",
   },
   "/compare/brain-os-vs-workflow-automation": {
     title: "brainOS vs. Rules-Based Workflow Automation | Endurance",
