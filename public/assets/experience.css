@@ -163,6 +163,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 @media(max-width:440px) {
   .foot .foot-top {grid-template-columns:1fr 1fr}
   .foot .foot-top nav:nth-of-type(2) {grid-area:3/1/4/-1}
+  .foot .industry-links a {width:max-content; max-width:100%}
 }
 .endurance-site :where(.guide-intro,.directory-intro,.about-hero,.subhero,.plan-intro) h1 {font-size:var(--site-heading);font-weight:500;letter-spacing:-.044em;line-height:1.1}
 .endurance-site .eyebrow {font-size:.9rem;color:var(--muted);letter-spacing:normal;font-weight:450}

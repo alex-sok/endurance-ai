@@ -1,6 +1,6 @@
 #store-root :is(.os-sheet,.os-viewer) {
   --pad:clamp(22px,4vw,38px);position:fixed;inset:0;margin:auto;
-  background:radial-gradient(ellipse at 25% -15%,#252838,transparent 460px),#111217;
+  background:var(--os-panel);
   border:1px solid var(--os-edge);border-radius:23px;padding:0;color:var(--os-fg);font:inherit;
   width:min(880px,calc(100vw - 40px));max-width:none;max-height:calc(100dvh - 64px);
   overscroll-behavior:contain;overflow:auto;scrollbar-width:thin;box-shadow:0 25px 110px #000a
@@ -11,7 +11,7 @@
 #store-root .os-sheet-top,#store-root .os-viewer-bar {
   display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;
   font-size:13px;font-weight:590;color:var(--os-text);padding:12px var(--pad);
-  background:#14151aeb;backdrop-filter:blur(18px);border-bottom:1px solid var(--os-line)
+  background:var(--os-header);backdrop-filter:blur(18px);border-bottom:1px solid var(--os-line)
 }
 #store-root .os-sheet-top span,#store-root .os-viewer-bar strong {margin-right:auto}
 #store-root .os-sheet-body {padding:26px var(--pad) 32px;min-width:0;container:sheet / inline-size}
@@ -23,7 +23,7 @@
 #store-root .os-actions {display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 #store-root .os-app-header .os-actions button {border-radius:32px;min-height:36px}
 #store-root .os-save {height:36px;width:36px}
-#store-root .os-save[aria-pressed=true] {color:var(--os-lilac);background:var(--os-wash)}
+#store-root .os-save[aria-pressed=true] {color:var(--os-accent);background:var(--os-wash)}
 #store-root .os-save[aria-pressed=true] svg {fill:currentColor}
 #store-root .os-run-error:empty {display:none}
 #store-root .os-facts {
@@ -35,17 +35,15 @@
 #store-root .os-facts dt,#store-root .os-window-body>small {color:var(--os-muted);font-size:12px;text-transform:uppercase;letter-spacing:.075em;font-weight:620}
 #store-root .os-facts dd {display:flex;align-items:center;gap:5px;font-weight:600;font-size:15px;line-height:1.25;letter-spacing:-.025em;color:#e0e2ec}
 #store-root .os-facts small {font-size:12px;color:var(--os-muted);line-height:1.1}
-#store-root .os-facts svg {color:var(--os-lilac)}
+#store-root .os-facts svg {color:var(--os-accent)}
 #store-root .os-screens {margin:0}
 #store-root .os-screens .os-track {grid-auto-columns:43%;--gap:14px}
 #store-root .os-portrait .os-track {grid-auto-columns:27%}
 #store-root .os-tile {
   position:relative;overflow:hidden;border:1px solid var(--os-line);border-radius:15px;
-  background:radial-gradient(ellipse at top left,#3e4567,transparent 91%),linear-gradient(135deg,#1d2238,#202132);
+  background:linear-gradient(137deg,var(--os-edge),var(--os-row));
   transition:border-color .18s
 }
-#store-root .os-tile:nth-child(2n) {background:linear-gradient(137deg,#373851,#2a223c)}
-#store-root .os-tile:nth-child(3n) {background:linear-gradient(137deg,#243b4e,#162434)}
 #store-root .os-screen {width:100%;aspect-ratio:var(--ratio);position:relative;overflow:hidden}
 #store-root .os-tile .os-screen {width:91%;margin:4.5% auto 42px;border-radius:7px;box-shadow:0 4px 20px #0004}
 #store-root .os-canvas {position:absolute;inset:0;transform-origin:0 0;background:#121319;pointer-events:none}
@@ -54,26 +52,26 @@
   position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;display:flex;align-items:flex-end;justify-content:space-between;
   padding:0 15px 12px;color:#f5f6fb;font-weight:540;font-size:12px
 }
-#store-root .os-tile:hover {border-color:#9da5d873}
+#store-root .os-tile:hover {border-color:var(--os-muted)}
 #store-root .os-tile .os-symbol {width:15px;height:15px}
-#store-root .os-window {height:100%;padding:0 23px;background:linear-gradient(175deg,#191b23,#0d0e13)}
+#store-root .os-window {height:100%;padding:0 23px;background:linear-gradient(175deg,var(--os-row),var(--os-bg))}
 #store-root .os-window-top {display:flex;align-items:center;gap:11px;height:63px;border-bottom:1px solid var(--os-line);font-size:16px}
 #store-root .os-window-top .os-app-icon {--size:33px}
 #store-root .os-window-top>span:last-child {margin-left:auto;color:var(--os-muted);font-size:13px}
 #store-root .os-window-body {padding-top:19px}
-#store-root .os-window-body>small {color:var(--os-lilac);font-size:12px}
+#store-root .os-window-body>small {color:var(--os-accent);font-size:12px}
 #store-root .os-window-body strong {display:block;font-size:24px;margin:3px 0 12px;letter-spacing:-.035em}
 #store-root .os-window-body ol {list-style:none}
 #store-root .os-window-body li {display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--os-line);font-size:15px;line-height:1.38;margin:0}
 #store-root .os-window-body .os-dense li {font-size:13px;padding:6px 0;line-height:1.28}
 #store-root .os-window-body .os-dense:has(li:nth-child(4)) li {font-size:12px;padding:5px 0}
-#store-root .os-window-body li b {width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--os-wash);color:var(--os-lilac);font-size:14px}
-#store-root .os-window-body p {padding:13px 16px;font-size:15px;line-height:1.42;background:#9ba7ff10;border:1px solid #a4adff28;border-radius:10px;color:#dde0f7}
+#store-root .os-window-body li b {width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--os-wash);color:var(--os-accent);font-size:14px}
+#store-root .os-window-body p {padding:13px 16px;font-size:15px;line-height:1.42;background:var(--os-row);border:1px solid var(--os-line);border-radius:10px;color:var(--os-fg)}
 #store-root .os-screen-row {display:grid;grid-template-columns:30% 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--os-line);color:#ecedf4;font:480 15px/1.38 var(--os-font)}
 #store-root .os-window-body:has(>.os-screen-row:nth-child(5)) .os-screen-row {grid-template-columns:65% 1fr}
 #store-root .os-screen-row small {color:var(--os-muted);font:460 14px/1.4 var(--os-font)}
 #store-root .os-screen-row span {text-align:right}
-#store-root .os-viewer {width:min(1058px,calc(100vw - 36px));background:#17181f;max-height:calc(100dvh - 32px)}
+#store-root .os-viewer {width:min(1058px,calc(100vw - 36px));max-height:calc(100dvh - 32px)}
 #store-root .os-viewer.os-portrait {width:min(818px,calc(100vw - 36px))}
 #store-root .os-viewer-bar {padding-inline:18px}
 #store-root .os-viewer-bar span {white-space:nowrap;color:var(--os-muted)}
@@ -82,7 +80,7 @@
 #store-root .os-text h4:not(:first-child) {margin-top:20px}
 #store-root .os-text :is(p,ol) {font-size:16px;line-height:1.6}
 #store-root .os-text ol {padding-left:20px}
-#store-root .os-text li::marker {color:var(--os-lilac)}
+#store-root .os-text li::marker {color:var(--os-accent)}
 #store-root .os-example {margin-top:16px}
 #store-root .os-example p {margin-top:6px}
 #store-root .os-info div {display:flex;justify-content:space-between;gap:26px;border-bottom:1px solid var(--os-line);padding:13px 0;font-size:13px}
@@ -102,7 +100,7 @@
 #store-root .os-policy-groups legend {padding:0 5px;font-weight:580}
 #store-root .os-run-form label {min-width:0;display:grid;align-content:start;gap:6px;color:var(--os-text);font-size:13px}
 #store-root .os-run-form label small {color:var(--os-muted);font-size:12px}
-#store-root .os-run-form :is(input,select) {appearance:auto;display:block;width:100%;max-width:100%;border:1px solid var(--os-edge);background:#0e0f14;padding:9px;color:var(--os-fg)}
+#store-root .os-run-form :is(input,select) {appearance:auto;display:block;width:100%;max-width:100%;border:1px solid var(--os-edge);background:var(--os-bg);padding:9px;color:var(--os-fg)}
 #store-root .os-run-form input {cursor:text}
 #store-root .os-run-form-actions,#store-root .os-run-report .os-actions {display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:16px}
 #store-root .os-run-form .os-run-error {color:#ffb9bb}

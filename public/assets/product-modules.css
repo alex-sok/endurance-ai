@@ -1,7 +1,7 @@
 /* Hallmark · checked: 2026-12-17 · genre: modern-minimal (inferred)
  * floor: 0 FAIL · fixed: 48, 54, 67 · layout retained: 44c, 58, 59, 77, 79
  * built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · waive 3 · The three sample windows share a receipt · A billing change updates finance and dispatch together on this page. */
+/* Hallmark · waive 3 · These three samples are working comparisons · The corresponding actions and records align across each industry, with one sample at a time on mobile. */
 /* Hallmark · waive 39b · The split-flap clock opens the calculator · The full clock face opens the same estimate as the smaller button on the page. */
 
 /* This sheet loads only for the harbor homepage. Keep the shared shell and
@@ -58,7 +58,7 @@
 .pm-home {font:400 1rem/1.52 var(--demo-font); color:var(--ink)}
 .pm-home :is(a,button):focus-visible, .foot a:focus-visible {outline:2px solid var(--orange); outline-offset:.25rem}
 .pm-home :is(button,a):active {opacity:.82}
-.pm-home button:disabled {cursor:default; opacity:.54}
+.pm-home button:disabled {cursor:not-allowed; background:var(--pm-sheet); color:var(--pm-secondary); border-color:var(--pm-hairline)}
 .pm-home .btn:active {transform:translateY(1px)}
 .pm-width, .endurance-site .hero-caption, .endurance-site .pm-home .wrap {
   width:var(--site-width); margin-inline:auto; max-width:none;
@@ -903,14 +903,13 @@
   :is(.pm-estimate,.yard button,.briefing button):active {transform:scale(.975)}
 }
 
-
 /* Leave the object in view while its records are checked. */
 #example-picker {display:none}
-.example-art {height:clamp(17rem,24vw,22rem); width:100%; position:relative; isolation:isolate}
+.example-art {height:clamp(17rem,24vw,22rem); width:100%; position:relative; background:var(--pm-base); isolation:isolate}
 .example-art .pm-parts {
   position:absolute; inset:0; margin:auto; width:auto; height:96%; max-width:94%; object-fit:contain;
-  mask-image:linear-gradient(transparent,var(--ink) 12% 88%,transparent),linear-gradient(to right,transparent,var(--ink) 10% 90%,transparent);
-  mask-composite:intersect;
+  /* Let the cutout’s black matte fall away against the surrounding graphite. */
+  mix-blend-mode:lighten; filter:none;
 }
 [data-checked=true] .example-art img {transform:translateY(-19%) scale(.6)}
 .sample-diagram {
@@ -925,7 +924,7 @@
 .stock-free {fill:var(--pm-steel)}
 .stock-held {fill:var(--orange)}
 .stock-missing {stroke:var(--pm-track); fill:none}
-.sample-diagram circle:not(.door-overlay circle) {fill:var(--pm-base)}
+.sample-diagram :is(.stock-held,.stock-free) circle {fill:var(--pm-base)}
 #apps .finding {color:var(--pm-pending); font-size:.9rem; font-weight:510; text-align:right}
 #apps .proof-sheet summary {display:flex; min-height:var(--site-hit); gap:var(--spacing-2); align-items:center; color:var(--pm-soft); font-size:.9rem}
 .proof-sheet summary::after {content:"+"; margin-left:auto}
