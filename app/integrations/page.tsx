@@ -1,6 +1,6 @@
 import { ResourceDirectory } from "@/app/buyer-resources/directory";
 import { ArrowUpRight } from "lucide-react";
-import { featuredIndustries } from "@/lib/industry-pages";
+import { guideIndustries } from "@/lib/industry-pages";
 import { pageMetadata } from "@/lib/seo";
 import { SoftwareDirectory } from "./software-directory";
 import ui from "./integrations.module.css";
@@ -12,7 +12,7 @@ export default function Page() {
     <section className={`wrap ${ui.industries}`} id="industries">
       <h2 className={ui.heading}>Browse by industry</h2>
       <nav aria-label="Integrations by industry">
-        {featuredIndustries.map(({ slug, name, href }) =>
+        {guideIndustries.map(({ slug, name, href }) =>
           <a key={slug} href={href + "#integrations"}>{name}<ArrowUpRight size={17} aria-hidden="true"/></a>)}
       </nav>
     </section>

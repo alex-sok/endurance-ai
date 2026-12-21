@@ -5,7 +5,7 @@ import { stat } from "node:fs/promises";
 import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
 import { showcases } from "../app/industry-resources/showcases.ts";
 import { heroArtwork, heroScenes } from "../app/landing/hero-scenes.ts";
-import { sectors, sections, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
+import { sectors, sections, guideIndustries, featuredIndustries, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
 import { apps } from "../public/assets/catalog.js";
 import { policies } from "../public/assets/workflow-review-policies.js";
 
@@ -28,6 +28,42 @@ test("industry directories list every guide under one public URL", () => {
   assert.deepEqual(Object.keys(industryPages).sort(), expected.sort());
   for (const field of ["title", "description"]) {
     assert.equal(new Set(Object.values(industryPages).map(page => page[field])).size, expected.length, field);
+  }
+});
+
+test("the full directory preserves the featured order and covers every industry exactly once", () => {
+  const slugs = guideIndustries.map(({ slug }) => slug);
+  assert.deepEqual(slugs.slice(0, featuredIndustries.length), featuredIndustries.map(item => item.slug));
+  assert.deepEqual(slugs.sort(), ["freight-brokerage", ...sectors.map(s => s.slug)].sort());
+  for (const { slug, href } of guideIndustries) assert.equal(href, "/use-cases/" + slug);
+});
+
+test("each task has distinct questions, a decision test and a relevant next task in the same industry", async () => {
+  const questions = new Set();
+  const summaries = new Set();
+  for (const sector of sectors) {
+    const { guides } = await import(`../app/industry-resources/content/${sector.slug}.ts`);
+    const linked = new Set();
+    for (const topic of sector.topics) {
+      const { recommendation, related } = guides[topic.slug];
+      const next = sector.topics.find(item => item.slug === related.slug);
+      assert.ok(next && next !== topic && related.reason.trim(), topic.slug);
+      linked.add(next.slug);
+      for (const text of [topic.example, recommendation, related.reason]) {
+        assert.ok(text.trim() && !summaries.has(text), topic.slug);
+        summaries.add(text);
+      }
+      const prompts = { workflows: topic.question, integrations: topic.matchQuestion, compare: topic.compareQuestion };
+      for (const section of sections) {
+        const path = topicPath(sector, section, topic);
+        const prompt = prompts[section];
+        assert.ok(prompt.endsWith("?") && !questions.has(prompt), path);
+        questions.add(prompt);
+        assert.ok(industryPages[path].description.startsWith(prompt), path);
+        assert.ok(industryPages[topicPath(sector, section, next)], path);
+      }
+    }
+    assert.equal(linked.size, sector.topics.length, sector.slug);
   }
 });
 
