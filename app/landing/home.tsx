@@ -32,6 +32,7 @@ export default function Home() {
             <Stack className="pm-findings" gap={4}>
               <p>Given the same packing list, a freight planner called for <strong>{plan.reference} trucks</strong> and brainOS proposed <strong>{plan.initial}</strong>. The planner spotted two incorrect trailer deck heights.</p>
               <p>We corrected the heights, revised the instructions and changed the model. On the same list, brainOS proposed <strong>{plan.repeat}</strong>. The planner still had to check what fit on each truck.</p>
+              <p>Separately, one customer reported drafting a truckload plan in <strong>30 seconds</strong> with brainOS, down from about two hours by hand. We don’t have a time for the review.</p>
             </Stack>
             <nav aria-label="Freight case studies">
               <a className="inline" href="/case-studies/freight-load-planning">See the test and its limits</a>
