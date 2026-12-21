@@ -62,7 +62,7 @@ export const sectors = [
       {
         slug: "production-shortages", title: "Production shortages", system: "Inventory reservations", alternative: "Materials planning report",
         question: "Which parts could leave a scheduled run short?",
-        example: "Friday’s run is 28 housings short. Recheck the count when another job reserves 12.",
+        example: "Monday’s run is 28 housings short. Recheck the count when another job reserves 12.",
         matchQuestion: "When does the part have to arrive?",
         compareQuestion: "Can the planning report spot a delivery that arrives too late?",
         metric: "uncovered requirements first discovered on the run date",

@@ -1,42 +1,42 @@
 import { Stack } from "@astryxdesign/core/Stack";
+import { plan } from "@/app/case-studies/freight-load-planning/records";
 import { GuideLink } from "@/app/guides/guide-link";
 import { coreValues } from "@/lib/core-values";
 import { Frame } from "@/app/experience/frame";
-import type { ReactNode } from 'react';
-import { CALENDLY_URL as callUrl, CONTACT_EMAIL } from '@/lib/conversation-flows';
-import { alexLinkedIn, founderNames, founders, foundingStory } from "@/lib/founders";
+import type { ReactNode } from "react";
+import { CALENDLY_URL as callUrl, CONTACT_EMAIL } from "@/lib/conversation-flows";
+import { founderNames, founders, foundingStory } from "@/lib/founders";
 import { companyLinkedIn as linkedIn, organization, StructuredData } from "@/app/structured-data";
 import { pageMetadata, publicPages, SITE_URL as companyUrl } from "@/lib/seo";
-
-const proofUrl = '/margins/proof';
 
 export const metadata = pageMetadata("/about");
 
 const faqs = [
-  { question: 'What is Endurance AI Labs?', answer: 'Endurance AI Labs is an AI research and engineering company based in San Francisco. It builds brainOS, Financial Ops, Margins, Endurance CRM and Looking Glass. The team also builds custom workflows with operators.' },
-  { question: 'How does brainOS use company knowledge?', answer: 'brainOS finds answers in company documents, messages and meeting notes. Your team can check the original source and use it to prepare an order or review an invoice in the systems you already run.' },
-  { question: 'How is Endurance different from Zapier or n8n?', answer: 'Zapier and n8n provide platforms for building automations, and both offer access to implementation partners. Endurance combines its own products with a research and engineering team that works alongside operators to build the system around their workflows.', source: { href: 'https://n8n.io/expert-partners/', label: 'n8n partner program' } },
-  { question: 'How long does it take to get started?', answer: 'The published Margins pilot runs for two to three days using your own load data, alongside the existing pay process. That is a product-specific pilot window; brainOS and custom project delivery dates depend on the agreed scope.', source: { href: '/margins', label: 'How the Margins pilot works' } },
-  { question: 'Do we need to replace our existing systems?', answer: 'No. brainOS connects to the ERP or system of record your business already runs. Each system gets its own connector, and the rest of brainOS carries over. Margins works with your transportation management system and existing payment process. The integrations for other projects are defined with your team.' },
-  { question: 'How are data access and AI decisions controlled?', answer: 'We define which systems connect, what information each person can access, and which actions require approval. We also agree on data location, model providers, retention, and the responsibilities of your team and ours.' },
-  { question: 'How do we contact the team?', answer: 'Email hello@endurancelabs.ai or book an introductory call with our team. A standard response-time guarantee is not publicly listed, so confirm support coverage and escalation arrangements when discussing your project.' },
+  {
+    question: "How long does it take to get started?",
+    answer: "Start with a 30-minute walkthrough. We’ll work out what your team needs to check and which systems hold the records. We agree on a schedule with you before the build.",
+  },
+  {
+    question: "Can we keep our existing systems?",
+    answer: "We start with the tools you use. We check which records brainOS can read, where it can prepare a draft and what it can change. If a live connection is unavailable, we can discuss a read-only export and how current it needs to be.",
+  },
+  {
+    question: "How do we contact the team?",
+    answer: "Think of one thing your team had to check twice this week. A description is enough.",
+    links: [
+      { href: callUrl, label: "Book 30 minutes with Alex or Ramzy" },
+      { href: `mailto:${CONTACT_EMAIL}`, label: `Email ${CONTACT_EMAIL}` },
+    ],
+  },
 ];
 
 const facts: { label: string; value: ReactNode }[] = [
-  { label: 'Company Name', value: 'Endurance AI Labs' },
-  { label: 'Type', value: 'Privately held AI research and engineering company' },
-  { label: 'Founded', value: <a href={linkedIn}>{foundingStory.year} · company LinkedIn profile</a> },
-  { label: 'Founders', value: founderNames },
-  { label: 'Headquarters', value: 'San Francisco, California, United States' },
-  { label: 'Website', value: <a href={companyUrl}>endurancelabs.ai</a> },
-  { label: 'Core Offering', value: 'brainOS by Endurance AI Labs connects company knowledge with operational workflows in existing systems.' },
-  { label: 'Services', value: 'brainOS implementation; institutional memory; freight commission operations; custom AI engineering; process mapping, workshops, and training' },
-  { label: 'Communication', value: <><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and <a href={callUrl}>booked introductory calls</a>. Project channels and response commitments: confirm with the team.</> },
-  { label: 'Notable Clients', value: 'Client names are not publicly disclosed in the case study cited here.' },
-  { label: 'Customers Served', value: <>Company-wide total not publicly disclosed. The <a href={proofUrl}>Margins case study</a> covers one brokerage.</> },
-  { label: 'Projects Delivered', value: 'Company-wide total not publicly disclosed.' },
-  { label: 'Competitors', value: <><a href="https://zapier.com/pricing">Zapier</a> and <a href="https://n8n.io/pricing/">n8n</a> are alternatives for workflow automation; product scope and implementation services differ.</> },
-  { label: 'Social', value: <><a href={linkedIn}>Endurance on LinkedIn</a> · <a href={alexLinkedIn}>Alex Sok on LinkedIn</a></> },
+  { label: "Company", value: "Endurance AI Labs" },
+  { label: "Founded", value: <a href={linkedIn}>{foundingStory.year} · Company LinkedIn profile</a> },
+  { label: "Founders", value: founderNames },
+  { label: "Based in", value: "San Francisco, California" },
+  { label: "Website", value: <a href={companyUrl}>endurancelabs.ai</a> },
+  { label: "Contact", value: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> },
 ];
 
 const aboutUrl = companyUrl + "/about";
@@ -51,10 +51,13 @@ const aboutPage = {
 const faqPage = {
   "@type": "FAQPage",
   "@id": aboutUrl + "#faq",
-  mainEntity: faqs.map(({ question, answer }) => ({
+  mainEntity: faqs.map(({ question, answer, links }) => ({
     "@type": "Question",
     name: question,
-    acceptedAnswer: { "@type": "Answer", text: answer },
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: links ? answer + " " + links.map(link => link.label).join(" or ") + "." : answer,
+    },
   })),
 };
 
@@ -77,11 +80,15 @@ export default function AboutPage() {
           <Stack className="about-section-heading" gap={0}>
             <h2 id="team-title">Our founders</h2>
             <p className="about-heading-note">{founderNames} founded Endurance AI Labs in {foundingStory.year}.</p>
+            <Stack as="nav" aria-label="Company details" direction="horizontal" gap={5} paddingBlockStart={4}>
+              <a className="inline" href="#facts">Key facts</a>
+              <a className="inline" href="#faq">FAQ</a>
+            </Stack>
           </Stack>
           <Stack className="about-section-body" gap={0}>
             <Stack className="about-origin" gap={0}>
-              <h3>{foundingStory.title}</h3>
-              <p>{foundingStory.opening}</p>
+              <h3>What happens when the builder leaves the room?</h3>
+              <p>In 2024, Ramzy built an AI prototype for his real estate firm. He could make it work. Could someone else on his team use it the next morning?</p>
               <p>We still use that test. We give brainOS a job your team has already finished and ask the person who did it to check the answer. If we have to be there to explain it, we have more work to do.</p>
             </Stack>
             <Stack className="about-team-list" gap={0}>
@@ -104,66 +111,73 @@ export default function AboutPage() {
           </Stack>
         </section>
         <section id="services" className="about-section" aria-labelledby="services-title">
-          <div className="about-section-heading"><h2 id="services-title">What Endurance does</h2></div>
-          <div className="about-section-body about-service-list">
-            <article><h3>Company knowledge and workflows in brainOS</h3><p>brainOS by Endurance AI Labs connects company documents, messages, meetings and code to the ERP or system of record where work happens. For example, operations staff can compare invoices with supporting records and prepare a change for review in the same conversation.</p><a className="about-text-link" href="/brain-os">Explore brainOS →</a></article>
-            <article><h3>Margins: freight commission operations</h3><p>Freight brokers use Margins to check commissions against the original load records. It reads the brokerage’s transportation management system records, calculates each split and links every statement back to the original loads.</p><a className="about-text-link" href="/margins">Explore Margins →</a></article>
-            <article><h3>Financial Ops for accounting teams</h3><p>Financial Ops uses brainOS to check an invoice against a purchase order and a receipt. A reviewer can trace a discrepancy back to the source records.</p><GuideLink className="about-text-link" href="/financial-ops">Try invoice matching →</GuideLink></article>
-            <article><h3>Endurance CRM for sales teams</h3><p>Review a deal update suggested from call notes, edit a follow-up and check which accounts need attention.</p><GuideLink className="about-text-link" href="/crm">Review a sample deal →</GuideLink></article>
-            <article><h3>Looking Glass for engineering teams</h3><p>Track coding agents across repositories. Compare a local change with the commit that passed checks before accepting a handoff.</p><GuideLink className="about-text-link" href="/looking-glass">Check a sample handoff →</GuideLink></article>
-            <article><h3>Custom AI engineering and adoption</h3><p>We learn how a process works from the people who run it, then build and test the software with them. Workshops and training help the system become part of daily work.</p></article>
-          </div>
+          <Stack className="about-section-heading" gap={0}><h2 id="services-title">What Endurance does</h2></Stack>
+          <Stack className="about-section-body" gap={0}>
+            <h3>How many can we use?</h3>
+            <p>A planner counts 92 housings. Another job reserves 12. Nobody touches the shelf. The answer to “How many are there?” stays at 92. The answer to “How many can we use?” falls to 80. brainOS shows the planner both records.</p>
+            <p>We build that kind of check into the software your team already uses. We start with the person who knows when the usual rule has an exception.</p>
+            <Stack direction="horizontal" gap={5} wrap="wrap">
+              <a href="/brain-os">Explore brainOS</a>
+              <a href="/products">See all products</a>
+            </Stack>
+          </Stack>
         </section>
         <section id="difference" className="about-section" aria-labelledby="difference-title">
-          <div className="about-section-heading"><h2 id="difference-title">What makes Endurance different</h2></div>
-          <div className="about-section-body about-differentiators">
-            <article><span className="about-proof-number">01</span><div><h3>One workflow first, built with your operators</h3><p>We start with one workflow and the systems involved, then build alongside the people doing the work. <a href="https://zapier.com/pricing">Zapier</a> offers a do-it-yourself automation platform and <a href="https://n8n.io/expert-partners/">n8n</a> connects buyers with expert partners; Endurance brings its products and engineering team into the engagement.</p></div></article>
-            <article><span className="about-proof-number">02</span><div><h3>Truck planning: two hours to 30 seconds</h3><p>A brainOS customer reported reducing truckload planning from two hours to 30 seconds while accounting for load limits. That result belongs to one workflow; the effect on another needs to be measured in its own setting.</p><a className="about-text-link" href="/brain-os/use-cases#before-after">Read the customer-reported result ↗</a></div></article>
-            <article><span className="about-proof-number">03</span><div><h3>24,299 loads with an auditable record</h3><p>At one brokerage, Margins processed 24,299 loads across 20 closed weekly runs, backed by 38,015 audit lines. These figures cover March 29–August 16, 2026 and were queried on August 24, so the evidence has a clear scope and date.</p><a className="about-text-link" href={proofUrl}>See the production record ↗</a></div></article>
-            <article><span className="about-proof-number">04</span><div><h3>A two-to-three-day Margins pilot</h3><p>The Margins pilot uses your own loads and runs alongside your existing spreadsheet, giving you a direct comparison before a rollout. This published pilot applies to Margins; custom brainOS projects are scoped separately.</p><a className="about-text-link" href="/margins#pilot">See how the pilot works ↗</a></div></article>
-          </div>
+          <Stack className="about-section-heading" gap={0}><h2 id="difference-title">What we’ve learned</h2></Stack>
+          <Stack className="about-section-body" gap={0} hAlign="start">
+            <h3>The count was right. Was the plan?</h3>
+            <p>A planner and brainOS eventually agreed on {plan.repeat} trucks for one shipment. Two plans can use the same number of trucks and put different pieces on each one. The planner still had to check what went where.</p>
+            <a className="about-text-link" href="/case-studies/freight-load-planning#truck-count">Read the test and its limits</a>
+          </Stack>
         </section>
         <section id="customers" className="about-section" aria-labelledby="customers-title">
-          <div className="about-section-heading"><h2 id="customers-title">Who uses Endurance</h2></div>
-          <div className="about-section-body">
-            <p className="about-body-intro">We build for teams whose work crosses systems of record, documents, and conversations. Logistics is where brainOS has run longest in production. A construction deployment is in build.</p>
-            <ul className="about-segments">
-              <li><strong>Construction contractors and project teams</strong> working across job costing, project records, field service and contracts, with one brainOS deployment in build for autumn 2026.</li>
-              <li><strong>Manufacturers</strong> whose orders, inventory, purchasing and maintenance live in an ERP and whose operating rules live in a few people’s heads.</li>
-              <li><strong>Logistics operations: freight brokerages, third-party logistics firms and asset carriers</strong> with 25–140 people working in Microsoft Teams, the deployment described in our <a href="/brain-os/use-cases">brainOS use cases</a>.</li>
-              <li><strong>Freight brokerage owners and finance teams</strong> managing complex commissions, including brokerages paying 25–275 people per week.</li>
-              <li><strong>Energy operators and service companies</strong> coordinating field crews, work orders, assets and inspections across the systems they already run.</li>
-              <li><strong>Auto dealerships</strong> connecting vehicle inventory, lead follow-up, and handoffs between sales and service.</li>
-              <li><strong>Architecture firms</strong> keeping drawings, specifications, and decisions in sync across clients, consultants, and project teams.</li>
-              <li><strong>Golf courses and clubs</strong> across the United States that need <GuideLink href="/use-cases#golf-courses">specialized golf operations software</GuideLink> to coordinate tee times, caddie work, and member and guest service.</li>
-              <li><strong>Professional services, hospitality, real estate and wealth management teams</strong>, where the <a href="/brain-os">brainOS console</a> shows the same pattern applied to matters, units, listings and portfolios.</li>
-            </ul>
-            <p className="about-source-note">Explore the <a href="/brain-os">brainOS industry workflows</a> and <a href="/margins">how Margins works</a>. These segments describe product fit, not a named client roster.</p>
-          </div>
+          <Stack className="about-section-heading" gap={0}><h2 id="customers-title">Where this works</h2></Stack>
+          <Stack className="about-section-body" gap={0}>
+            <p className="about-body-intro">A planner checks a reservation. An estimator checks a revised bid. An architect checks a drawing against a specification. In each case, the answer depends on a second record.</p>
+            <p>Try these three examples with sample records. To see what happened in daily use, follow our study of one freight brokerage.</p>
+            <Stack direction="horizontal" gap={5} wrap="wrap">
+              <GuideLink href="/#brain">Try the examples</GuideLink>
+              <a href="/brain-os/use-cases">Read the deployment study</a>
+              <GuideLink href="/use-cases">All industries</GuideLink>
+            </Stack>
+          </Stack>
         </section>
         <section id="process" className="about-section" aria-labelledby="process-title">
-          <div className="about-section-heading"><h2 id="process-title">How Endurance works</h2></div>
-          <div className="about-section-body about-service-list">
-            <article><h3>Start with the work</h3><p>We begin with one workflow and the people who know it. Together, we look at the systems, decisions, and exceptions involved, then choose a useful first step.</p></article>
-            <article><h3>Meet the team and define the boundaries</h3><p>You will work with people from our engineering, strategy, operations, and client partnership team as the project requires. At the outset, agree on your day-to-day lead, required integrations, access rules, and approval points.</p></article>
-            <article><h3>Build, compare, and put it to work</h3><p>The reference brainOS rollout took nine weeks from initial read access to company access. The Margins pilot takes two to three days to compare one pay run with your current process. We scope your schedule around the workflow, data and integrations.</p></article>
-            <article><h3>Stay in direct contact</h3><p>Reach us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or through a <a href={callUrl}>booked call</a>. Agree on project channels, update cadence, support hours, and response times with your delivery lead so everyone knows how to stay in touch.</p></article>
-          </div>
+          <Stack className="about-section-heading" gap={0}><h2 id="process-title">How we work</h2></Stack>
+          <Stack className="about-section-body" gap={0}>
+            <h3>Bring a job you know well.</h3>
+            <p>In 30 minutes, Alex or Ramzy will walk through it with you. Where did someone stop to check? Which detail changed the answer? How would you know if brainOS got it right?</p>
+            <p>If we work together, we spend two weeks on site with the people doing the work. You see an eight-step plan with the cost and expected savings for each step before you commit to a build.</p>
+            <p>Our goal is to show a return on one task in 90 days, including setup, software and the time your team spends checking and correcting the work.</p>
+            <Stack direction="horizontal" gap={5} wrap="wrap">
+              <a href={callUrl}>Book a walkthrough</a>
+              <GuideLink href="/#work">See the delivery plan</GuideLink>
+            </Stack>
+          </Stack>
         </section>
         <section id="facts" className="about-section about-facts-section" aria-labelledby="facts-title">
-          <div className="about-section-heading"><h2 id="facts-title">Key facts</h2><p className="about-heading-note">Company information in one place, with product-specific details kept in context.</p></div>
+          <Stack className="about-section-heading" gap={0}><h2 id="facts-title">Key facts</h2></Stack>
           <Stack className="about-section-body" gap={0}>
             <table className="about-facts-table" aria-labelledby="facts-title">
-              <caption>Founder profiles updated December 21, 2026. Product descriptions reviewed December 19, 2026. Other company details reviewed September 26, 2026.</caption>
               <tbody>{facts.map(fact => <tr key={fact.label}><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody>
             </table>
           </Stack>
         </section>
         <section id="faq" className="about-section about-faq-section" aria-labelledby="faq-title">
-          <div className="about-section-heading"><h2 id="faq-title">Frequently asked questions</h2></div>
-          <div className="about-section-body about-faq-list">{faqs.map(faq => <article key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p>{faq.source && <a className="about-text-link" href={faq.source.href}>{faq.source.label} ↗</a>}</article>)}</div>
+          <Stack className="about-section-heading" gap={0}><h2 id="faq-title">Frequently asked questions</h2></Stack>
+          <Stack className="about-section-body about-faq-list" gap={0}>
+            {faqs.map(({ question, answer, links }) => (
+              <article key={question}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+                {links && <Stack gap={2} hAlign="start">
+                  {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
+                </Stack>}
+              </article>
+            ))}
+          </Stack>
         </section>
       </Stack>
     </main>
-    </Frame>;
+  </Frame>;
 }

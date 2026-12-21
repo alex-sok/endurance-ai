@@ -22,12 +22,10 @@
 #store-root .os-workflow-heading p {margin:6px 0 15px;color:#b4b7c5}
 #store-root .os-actions {display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 #store-root .os-app-header .os-actions button {border-radius:32px;min-height:36px}
-#store-root .os-app-header .os-trial-pill {font-size:12px;margin-left:4px}
 #store-root .os-save {height:36px;width:36px}
 #store-root .os-save[aria-pressed=true] {color:var(--os-lilac);background:var(--os-wash)}
 #store-root .os-save[aria-pressed=true] svg {fill:currentColor}
-#store-root .os-trial-status:empty,#store-root .os-run-error:empty {display:none}
-#store-root .os-trial-status {color:var(--os-lilac);margin-top:14px;font-size:13px}
+#store-root .os-run-error:empty {display:none}
 #store-root .os-facts {
   display:flex;border-block:1px solid var(--os-line);padding:19px 0;margin:26px 0;overflow-x:auto
 }
@@ -112,6 +110,7 @@
 #store-root .os-decision-summary li {background:var(--os-wash);font-size:12px;padding:5px 11px;border-radius:9px;margin:0}
 #store-root .os-report-scroll {width:100%;overflow:auto;max-height:50dvh;margin:16px 0;border:1px solid var(--os-edge);border-radius:11px}
 #store-root .os-report-scroll table {min-width:580px;width:100%;border-collapse:collapse;background:#111218;box-shadow:none;font:430 13px/1.46 var(--os-font)}
+#store-root .os-report-scroll table:has(th:nth-child(2):last-child) {min-width:0}
 #store-root .os-report-scroll :is(th,td) {padding:9px 11px;text-align:left;vertical-align:top;font-variant-numeric:tabular-nums;color:var(--os-text);background:#111218;border-bottom:1px solid var(--os-line)}
 #store-root .os-report-scroll th {position:sticky;top:0;background:#20212c;color:var(--os-fg);font-weight:590}
 #store-root .os-report-scroll tr:hover td {background:var(--os-row)}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { publicPages } from "@/lib/seo";
 import type { TopicPath } from "@/lib/industry-pages";
 
-type GuidePath = keyof typeof publicPages | "/#how-it-works" | `${TopicPath}#scenario`
+type GuidePath = keyof typeof publicPages | "/#brain" | "/#work" | "/#how-it-works" | `${TopicPath}#scenario`
   | "/use-cases#industries" | "/use-cases#golf-courses" | "/integrations#freight" | "/workflows#freight-brokerage"
   | "/compare#freight-brokerage" | "/guides/freight-commission-audit#worksheet" | "/guides/freight-commission-audit#prior-runs"
   | "/workflows/commission-reconciliation#pay-run-test"

@@ -29,7 +29,7 @@ async function openCatalog(trigger) {
     }
   }
   catalog.showModal();
-  if (trigger.dataset.app) store.openWorkflow(trigger.dataset.app);
+  if (trigger.dataset.app) store.openWorkflow(trigger.dataset.app, trigger.hasAttribute('data-edit-sample'));
   else store.open('app-store', trigger.dataset.catalog || 'All apps');
   viewport.scrollTop = 0;
 }

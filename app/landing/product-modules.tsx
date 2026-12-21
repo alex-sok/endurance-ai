@@ -8,9 +8,9 @@ import { GuideLink } from "@/app/guides/guide-link";
 import { founders, foundingStory } from "@/lib/founders";
 
 const examples = [
-  { label: "Manufacturing", app: "shortages" },
-  { label: "Construction", app: "cn-addenda" },
-  { label: "Architecture", app: "drawing-review" },
+  { label: "Manufacturing", id: "manufacturing" },
+  { label: "Construction", id: "construction" },
+  { label: "Architecture", id: "architecture-firms" },
 ];
 
 export function IndustryDemos() {
@@ -18,8 +18,8 @@ export function IndustryDemos() {
     <section className="pm-demos" id="demos" aria-labelledby="demos-title">
       <Stack className="pm-width" direction="horizontal" vAlign="center" hAlign="between">
         <h2 id="demos-title">Try a sample in your industry</h2>
-        {examples.map(({label, app}) =>
-          <button type="button" key={app} data-app={app} aria-haspopup="dialog">{label}<ArrowUpRight aria-hidden="true"/></button>)}
+        {examples.map(({label, id}) =>
+          <a key={id} href={`#${id}`}>{label}<ArrowUpRight aria-hidden="true"/></a>)}
         <GuideLink href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></GuideLink>
       </Stack>
     </section>

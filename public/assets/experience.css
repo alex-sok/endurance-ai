@@ -394,7 +394,8 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
  .flow-controls button {font-size:.84rem;padding:1rem .6rem}
  .flow-controls svg {width:16px}
  .guide-intro .actions {align-items:center;gap:var(--spacing-2) var(--spacing-4)}
- .endurance-site .about-facts-table {overflow-wrap:anywhere}
+ .endurance-site .about-facts-table th {white-space:nowrap}
+ .endurance-site .about-facts-table td {overflow-wrap:anywhere}
 }
 .endurance-site .ledger dl {margin:0;font-size:.985rem;font-variant-numeric:tabular-nums}
 .endurance-site .ledger dl>div {display:flex;align-items:baseline;justify-content:space-between;gap:1.35rem;padding:1.22rem 0;border-bottom:1px solid var(--line)}

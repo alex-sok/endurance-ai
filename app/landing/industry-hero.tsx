@@ -93,7 +93,7 @@ export function IndustryHero() {
         </p>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
           <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
-          <a className="inline" href="/demos">Try a demo</a>
+          <a className="inline" href="#brain">Try a demo</a>
         </Stack>
       </Stack>
 

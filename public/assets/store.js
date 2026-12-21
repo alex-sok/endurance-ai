@@ -1,6 +1,6 @@
 import { appIcon, storeSymbol } from './store-art.js';
 import { subtitle } from './store-subtitles.js';
-import { category, chartPosition, listing, monitorShelves, shelfObserver, slide, storefront, trialButton, trialPill } from './store-shelves.js';
+import { category, chartPosition, listing, monitorShelves, shelfObserver, slide, storefront, sampleButton } from './store-shelves.js';
 import { enlarge, fitScreens, screenObserver, screenshots } from './store-screens.js';
 import { canonicalWorkflowId } from './workflow-consolidation.js';
 import { apps } from './catalog.js';
@@ -31,24 +31,21 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
   root.id = 'store-root';
   root.innerHTML = `<div class="os-shell os-workspace"><div class="os-main"></div></div>
     <dialog class="os-sheet" aria-labelledby="os-title"></dialog>
-    <dialog class="os-viewer" aria-labelledby="os-shot-title"></dialog>
-    <div class="os-toast" role="status"></div>`;
+    <dialog class="os-viewer" aria-labelledby="os-shot-title"></dialog>`;
   const main = root.querySelector('.os-main');
   const sheet = root.querySelector('.os-sheet');
   const viewer = root.querySelector('.os-viewer');
-  const toast = root.querySelector('.os-toast');
   const connected = new Set();
   const saved = new Set();
-  const trials = new Set();
   const runs = [];
   const shelves=shelfObserver(), shots=shelfObserver();
   const thumbnails=screenObserver(), enlarged=screenObserver();
   let industry='Logistics', team='', view='App Store', query='', showAll=false, listView=false, connectorQuery='';
-  let lastResult, activeApp, toastTimer;
+  let lastResult, activeApp;
   let playbookIndustry='Real estate';
   const findApp = id=>apps.find(app=>app.id===canonicalWorkflowId(id));
   const sampleFor=id=>workspaceSamples[id]||workflowSamples[id];
-  const card=app=>listing(app,trials.has(app.id));
+  const card=app=>listing(app,sampleFor(app.id));
 
   function matchingApps() {
     const terms=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -76,7 +73,7 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
     grid.setAttribute('aria-label',label);
     grid.innerHTML=storeSymbol(asList&&!listView?'list':'App Store');
     if(!filtering && !showAll) {
-      results.innerHTML=storefront(industry,matches,trials);
+      results.innerHTML=storefront(industry,matches,sampleFor);
       monitorShelves(results,shelves);
       return;
     }
@@ -179,7 +176,6 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
     const route=routes[app.id]||industryDemo[app.industry];
     const linksToCurrent=route?.startsWith('/demos/freight.html#')&&logisticsWorkspace;
     const rank=chartPosition(app);
-    const trial=trials.has(app.id);
     const info=[
       ['Industry',app.industry],
       ['Trigger',app.trigger||'When a record is ready for review'],
@@ -187,26 +183,25 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
       ['Review',app.approval||'Reviewer confirms before acting on the result.']
     ];
     sheet.innerHTML=`<div class="os-sheet-top">
-      <span>BrainOS App Store</span>
+      <span>brainOS App Store</span>
       <button type="button" data-dismiss aria-label="Close app details" autofocus>${storeSymbol('close')}</button></div>
       <div class="os-sheet-body">
         <div class="os-app-header">${appIcon(app.id)}<div class="os-workflow-heading">
           <h3 id="os-title">${safe(app.name)}</h3><p>${safe(subtitle(app))}</p>
           <div class="os-actions">
-            ${trialButton(app,trial)}
-            <button type="button" data-sample>${storeSymbol('play')}${!sample?'View sample':sample.book?'Generate sample':'Try sample'}</button>
-            ${trialPill}
+            ${sampleButton(app,sample)}
+            <a class="os-action-link" href="/book" data-workflow="${safe(app.name)}" target="_blank" rel="noopener">Book a walkthrough</a>
           </div>
         </div>
         <button type="button" class="os-save" data-toggle="${app.id}" aria-pressed="${saved.has(app.id)}"
           aria-label="${saved.has(app.id)?'Remove from saved workflows':'Save workflow'}" title="${saved.has(app.id)?'Remove from saved workflows':'Save workflow'}">${storeSymbol('Saved workflows')}</button></div>
-        <p class="os-trial-status" role="status">${trial?'Demo trial started. No signup or payment required.':''}</p>
+        <p class="os-note">These are sample records. Your changes clear when you reload.</p>
         <dl class="os-facts">
           ${rank?`<div><dt>Top Apps</dt><dd>${storeSymbol('chart')} #${rank}</dd><small>${safe(app.industry)}</small></div>`:''}
           <div><dt>Ratings</dt><dd>${storeSymbol('star')} No reviews yet</dd></div>
           <div><dt>Category</dt><dd>${safe(category(app))}</dd></div>
           <div><dt>Developer</dt><dd>endurance</dd></div>
-          <div><dt>Works with</dt><dd>BrainOS</dd></div>
+          <div><dt>Works with</dt><dd>brainOS</dd></div>
         </dl>
         ${screenshots(app,sample)}
         ${sample?.book?'<p class="os-book-summary"></p>':''}
@@ -223,7 +218,8 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
         <p>${safe(run.output.summary)}</p><div class="os-actions"><button type="button" data-open-book>Open book</button>
         <button data-view="Runs">View run history</button></div></section>`:
       run?`<section class="os-run-report" aria-label="Sample run result"><b>Sample run</b>${resultMarkup(run.output)}${appliedCriteria(sample,run.values)}
-        <div class="os-actions"><button data-download="audit">Download run and criteria</button>${typeof run.output!=='string'?'<button data-download="csv">Download result CSV</button>':''}
+        <div class="os-actions">${sample.fields.length?'<button type="button" data-edit-sample>Change the inputs</button>':''}
+        <button data-download="audit">Download run and criteria</button>${typeof run.output!=='string'?'<button data-download="csv">Download result CSV</button>':''}
         ${run.output.calendar?.length?'<button data-download="calendar">Download calendar (.ics)</button>':''}
         <button data-view="Runs">View run history</button></div></section>`:''}
         <section class="os-text"><h4>Workflow steps</h4>
@@ -235,7 +231,6 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
           <button type="button" data-view="Connectors">Browse connectors</button>
           ${route?`<a class="os-action-link" href="${linksToCurrent?route.slice('/demos/freight.html'.length):route}">Open demo workspace</a>`:''}
         </div>
-        <p class="os-note">Sample records only. Changes clear on reload.</p>
       </div>`;
     if(!sheet.open) sheet.showModal();
     sheet.scrollTop=0;
@@ -275,20 +270,10 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
       }
     });
   }
-  function startTrial(id) {
-    const app=findApp(id);
-    trials.add(id);
-    root.querySelectorAll(`[data-trial="${id}"]`).forEach(button=>{
-      button.textContent='Trial started';
-      button.disabled=true;
-      button.setAttribute('aria-label','Trial started for '+app.name);
-    });
-    if(sheet.open) sheet.querySelector('.os-trial-status').textContent='Demo trial started. No signup or payment required.';
-    else {
-      toast.textContent=app.name+' · Demo trial started. No signup or payment required.';
-      clearTimeout(toastTimer);
-      toastTimer=setTimeout(()=>{toast.textContent='';},4500);
-    }
+  function editSample() {
+    const sample=sheet.querySelector('.os-sample');
+    sample?.scrollIntoView({block:'start'});
+    sample?.querySelector('input,select,button')?.focus({preventScroll:true});
   }
 
   function zoom(index) {
@@ -380,21 +365,21 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
   root.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button) {
-      if(event.target.closest('.os-action-link')) closeDetail();
+      if(event.target.closest('.os-action-link:not([href="/book"])')) closeDetail();
       return;
     }
     const action=button.dataset;
     if('dismiss' in action) {
       button.closest('dialog').close();
       return;
-    } else if('sample' in action) {
+    } else if(action.sample) {
+      if(!sheet.open) preview(findApp(action.sample));
       const form=sheet.querySelector('.os-run-form');
-      if(!form) zoom(2);
-      else if(sampleFor(activeApp.id).book) form.requestSubmit();
-      else {
-        sheet.querySelector('.os-sample').scrollIntoView({block:'start'});
-        form.querySelector('input,select,button')?.focus({preventScroll:true});
-      }
+      if(form) form.requestSubmit();
+      else zoom(2);
+      return;
+    } else if('editSample' in action) {
+      editSample();
       return;
     } else if(action.slide) {
       slide(button.closest('.os-shelf').querySelector('.os-track'),Number(action.slide));
@@ -455,9 +440,6 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
       else if(action.download==='audit') saveRunAudit(lastResult,sampleFor(lastResult.app.id));
       else if(action.download==='calendar') saveCalendar(lastResult.output);
       return;
-    } else if(action.trial) {
-      startTrial(action.trial);
-      return;
     } else if(action.toggle) {
       if(saved.has(action.toggle)) saved.delete(action.toggle);
       else saved.add(action.toggle);
@@ -473,10 +455,13 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
   });
   return {
     root,
-    openWorkflow(id) {
+    openWorkflow(id, edit=false) {
       const app=findApp(id);
       selectIndustry(app?.industry||'All apps');
-      if(app) preview(app);
+      if(app) {
+        preview(app);
+        if(edit) editSample();
+      }
     },
     open(route,sector) {
       root.scrollTop=0;
@@ -490,7 +475,6 @@ export function createStore({ workspaceSamples = {}, logisticsWorkspace = false 
     reset() {
       closeDetail();
       saved.clear();
-      trials.clear();
       connected.clear();
       runs.length=0;
       lastResult=undefined;

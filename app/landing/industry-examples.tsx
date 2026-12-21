@@ -8,17 +8,19 @@ import { Stack } from "@astryxdesign/core/Stack";
 import { ArrowRight, Boxes, DraftingCompass, HardHat, RotateCcw } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { asset } from "@/lib/asset";
+import { addenda, drawingReview, shortages } from "@/public/assets/industry-samples.js";
 
-const run = 120, onHand = 92, reserved = 12;
-const available = onHand - reserved;
-const original = 42, issued = 48, counted = 48;
+const stock = shortages.run();
+const bid = addenda.run();
+const drawing = drawingReview.run();
+const { requirement: run, onHand, reserved, available, short } = stock.counts;
 
 const examples = [
   {
-    id: "manufacturing", name: "Manufacturing", icon: Boxes,
+    id: "manufacturing", app: "shortages", name: "Manufacturing", icon: Boxes,
     question: "How can a shortage grow when nothing leaves the shelf?",
     setup: `Monday’s run needs ${run} housings. On Friday morning the planner counted ${onHand}. That left a shortage of ${run - onHand}.`,
-    action: "Check reservations",
+    action: shortages.label,
     source: "Production plan",
     records: [
       ["Next run", `${run} housings`],
@@ -26,42 +28,32 @@ const examples = [
       ["Reserved for another job", reserved],
       ["Available for this run", available],
     ],
-    finding: `${run - available} short`,
-    answer: `Another job reserved ${reserved} on Friday afternoon. All ${onHand} are still there, but only ${available} are free. Can the planner get ${run - available} more in time?`,
+    finding: `${short} short`,
+    answer: `Another job reserved ${reserved} on Friday afternoon. ${stock.summary}`,
     path: "/use-cases/manufacturing/workflows/production-shortages",
     link: "Follow the parts count",
   },
   {
-    id: "construction", name: "Construction", icon: HardHat,
+    id: "construction", app: "cn-addenda", name: "Construction", icon: HardHat,
     question: "Six more sets of hardware. Should you add six to the bid?",
-    setup: `Friday’s addendum raises the count from ${original} to ${issued}. Which number is in the estimator’s latest takeoff?`,
-    action: "Check the takeoff",
+    setup: addenda.policy,
+    action: addenda.label,
     source: "Bid review",
-    records: [
-      ["Original schedule", `${original} sets`],
-      ["Addendum 3", `${issued} sets`],
-      ["Latest takeoff", `${counted} sets`],
-      ["Sets still to add", issued - counted],
-    ],
+    records: bid.rows.map(([label, value]) => [label, `${value} sets`]),
     finding: "Already counted",
-    answer: `The estimator’s latest takeoff already includes all ${counted} sets. Applying the change again would put ${counted + issued - original} in the bid.`,
+    answer: bid.summary,
     path: "/use-cases/construction/workflows/bid-addenda",
     link: "Trace the addendum",
   },
   {
-    id: "architecture-firms", name: "Architecture", icon: DraftingCompass,
-    question: "Does the new drawing settle the question about door D14?",
-    setup: "The door schedule gives one rating. The specification gives another. A revised sheet came in on Friday.",
-    action: "Compare the revision",
+    id: "architecture-firms", app: "drawing-review", name: "Architecture", icon: DraftingCompass,
+    question: "The sheets agree. Can we close the comment on D14?",
+    setup: "Friday’s revision changed the door schedule. Check it against the specification.",
+    action: drawingReview.label,
     source: "Drawing review",
-    records: [
-      ["Door mark", "D14"],
-      ["Earlier rating", "Differs from spec"],
-      ["Revised rating", "Matches spec"],
-      ["Review comment", "Open"],
-    ],
+    records: drawing.rows,
     finding: "Ready for review",
-    answer: "The ratings now agree. brainOS shows the design lead both references. The comment stays open until the lead checks them.",
+    answer: drawing.summary,
     path: "/use-cases/architecture-firms/workflows/drawing-revision-review",
     link: "Follow the drawing review",
   },
@@ -69,7 +61,7 @@ const examples = [
 
 function Example({ example }: { example: typeof examples[number] }) {
   const [checked, setChecked] = useState(false);
-  const { id, name, icon: Symbol, question, setup, action, source, records, finding, answer, path, link } = example;
+  const { id, app, name, icon: Symbol, question, setup, action, source, records, finding, answer, path, link } = example;
   const resultId = id + "-result";
   return (
     <article id={id} aria-labelledby={id + "-title"}>
@@ -109,7 +101,10 @@ function Example({ example }: { example: typeof examples[number] }) {
             icon={<Icon icon={checked ? RotateCcw : ArrowRight} size="sm"/>}
             aria-controls={resultId} aria-label={checked ? "Reset " + name.toLowerCase() + " example" : action}
             onClick={() => setChecked(previous => !previous)}/>
-          <GuideLink className="inline" href={path}>{link}</GuideLink>
+          <Stack direction="horizontal" vAlign="center" wrap="wrap" gap={4}>
+            <GuideLink className="inline" href={path}>{link}</GuideLink>
+            {checked && <button type="button" className="inline" data-app={app} data-edit-sample="" aria-haspopup="dialog">Change the inputs</button>}
+          </Stack>
         </Stack>
       </Stack>
     </article>
@@ -131,6 +126,7 @@ export function IndustryExamples() {
         <Stack as="nav" className="pm-explore" direction="horizontal" vAlign="center" wrap="wrap" aria-label="Explore more workflows">
           <button data-catalog="" className="inline">Browse all apps</button>
           <GuideLink className="inline" href="/use-cases">Explore all industries</GuideLink>
+          <GuideLink className="inline" href="/demos">Explore all demos</GuideLink>
         </Stack>
       </Stack>
     </section>

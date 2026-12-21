@@ -56,7 +56,7 @@ export default function Home() {
           <h2 id="contact-title">What did your team have to check twice this week?</h2>
           <Stack className="actions" direction="horizontal" vAlign="center">
             <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough</a>
-            <a className="btn ghost" href="/demos">Try a demo</a>
+            <a className="btn ghost" href="#brain">Try a demo</a>
             <GraceChat/>
           </Stack>
         </section>

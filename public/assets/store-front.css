@@ -106,11 +106,6 @@
 #store-root :is(.os-get,.os-primary):not(:disabled):hover {filter:brightness(1.1);box-shadow:0 0 22px #7d85ff36}
 #store-root .os-compact {background:#242632;color:var(--os-lilac);min-width:64px;min-height:31px;padding:0 16px;box-shadow:none}
 #store-root .os-compact:not(:disabled):hover {background:#31354a;color:#d9dfff}
-#store-root .os-get:disabled {background:#ffffff12;color:#cbcdd9;box-shadow:none;font-size:12px;padding:0 10px}
-#store-root .os-trial-pill {
-  color:#b5bde9;display:inline-flex;align-items:center;font:480 12px/1.45 var(--os-font);
-  letter-spacing:.003em;white-space:nowrap;flex:none;border-radius:99px
-}
 
 /* A single editorial lead keeps the first-ranked app in view. */
 #store-root .os-feature {
@@ -146,7 +141,6 @@
 #store-root .os-feature-actions button {position:relative;z-index:1;border-radius:100px}
 #store-root .os-feature-actions [data-preview] {color:white;font-size:14px;font-weight:580;padding:8px 2px}
 #store-root .os-feature-actions [data-preview]:hover {text-decoration:underline;text-underline-offset:4px}
-#store-root .os-feature-actions .os-trial-pill {color:#d6dcee;border:1px solid #ffffff29;background:#13172659;font-size:12px;padding:4px 9px}
 @media (hover:hover) {
   #store-root .os-feature:hover img {transform:scale(1.025)}
   #store-root .os-listing:hover .os-app-icon {transform:translateY(-2px) scale(1.03)}
@@ -192,8 +186,6 @@
 #store-root .os-copy strong {font-size:15px;font-weight:610;letter-spacing:-.022em}
 #store-root .os-subtitle {font-weight:410;font-size:13px;line-height:1.37;color:#b2b5c1}
 #store-root .os-card-meta {display:flex;align-items:center;gap:7px;color:var(--os-muted);font-size:12px;font-weight:440}
-#store-root .os-card-meta .os-trial-pill {gap:7px}
-#store-root .os-card-meta .os-trial-pill::before {content:"";display:block;width:3px;height:3px;border-radius:50%;background:#747989}
 #store-root .os-rank {flex:none;width:19px;font-variant-numeric:tabular-nums;color:#b1b5c2;font-size:16px;font-weight:560;text-align:center}
 #store-root .os-picks .os-track {--gap:16px;grid-auto-columns:clamp(265px,30%,345px)}
 #store-root .os-essential {
@@ -211,11 +203,6 @@
 #store-root .os-essential .os-compact {position:absolute;top:32px;right:19px;background:#ffffff10}
 #store-root .os-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
 #store-root .os-cards .os-listing {border-bottom:1px solid var(--os-line)}
-#store-root .os-toast:not(:empty) {
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:50;
-  padding:12px 18px;max-width:calc(100vw - 36px);width:max-content;background:#262732;border:1px solid var(--os-edge);
-  border-radius:12px;box-shadow:0 12px 42px #0008;color:white;font-size:13px
-}
 @container store (min-width:1280px) {
   #store-root .os-track {--gap:32px;grid-auto-columns:calc((100% - 2 * var(--gap))/3)}
   #store-root .os-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -235,7 +222,6 @@
   #store-root .os-compact {min-width:55px;padding:0 12px}
   #store-root .os-feature-content {width:73%}
   #store-root .os-card-meta {gap:4px}
-  #store-root .os-card-meta .os-trial-pill {gap:4px}
 }
 @container store (max-width:795px) {
   #store-root .os-store-filters .os-industries {display:none}
@@ -268,7 +254,6 @@
   #store-root .os-feature h4 {font-size:clamp(26px,7.7cqw,35px);margin:19px 0 8px}
   #store-root .os-main .os-feature p {font-size:15px}
   #store-root .os-feature-actions {margin-top:18px;gap:9px 16px}
-  #store-root .os-feature-actions .os-trial-pill {display:flex;flex-basis:100%;border:none;background:none;padding:0}
   #store-root .os-shelf {margin-top:24px}
   #store-root .os-shelf-title {margin-bottom:8px}
   #store-root .os-shelf-title h4 {font-size:19px}
@@ -280,13 +265,10 @@
   #store-root :is(.os-cards,.os-picks,.os-category) .os-copy strong {white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   #store-root .os-subtitle {font-size:12px}
   #store-root .os-card-meta {gap:5px}
-  #store-root .os-card-meta .os-trial-pill {gap:5px}
   #store-root .os-compact {font-size:12px;min-width:52px;min-height:33px}
-  #store-root .os-compact:disabled {white-space:normal;width:58px;font-size:10px}
 }
 @container store (max-width:390px) {
   #store-root .os-listing:not(.os-essential) .os-card-meta {display:grid;gap:0}
-  #store-root .os-listing:not(.os-essential) .os-trial-pill::before {display:none}
   #store-root .os-listing:not(.os-essential) .os-open {gap:8px}
   #store-root .os-listing:not(.os-essential) .os-copy {gap:2px}
 }

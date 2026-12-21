@@ -15,7 +15,6 @@ export function chartPosition(app) {
   if(index>=0 && index<6) return index+1;
 }
 export const category = app=>app.team||app.industry;
-export const trialPill = '<span class="os-trial-pill">Free 30-day trial</span>';
 
 const headlines = {
   're-bov-generator':'Turn a T12, rent roll and comparable sales into a 17-page broker opinion of value.',
@@ -58,20 +57,20 @@ function categoryRows(industry,list) {
   else if(other.length) rows.push(['More in '+industry,other]);
   return rows;
 }
-export function trialButton(app,started,compact=false) {
-  const label=started?'Trial started':compact?'Get':'Start free trial';
-  return `<button type="button" class="os-get${compact?' os-compact':''}" data-trial="${app.id}"
-    aria-label="${started?'Trial started for':'Start free trial for'} ${safe(app.name)}" ${started?'disabled':''}>${label}</button>`;
+export function sampleButton(app,sample,compact=false) {
+  const label=!sample?'View sample':sample.book?'Generate sample':'Try sample';
+  return `<button type="button" class="os-get${compact?' os-compact':''}" data-sample="${app.id}"
+    aria-label="${label} for ${safe(app.name)}">${compact?(sample?'Try':'View'):label}</button>`;
 }
-export function listing(app,started,rank,editorial=false) {
+export function listing(app,sample,rank,editorial=false) {
   return `<article class="os-listing${editorial?' os-essential':''}">
     <button type="button" class="os-open" data-preview="${app.id}" title="${safe(app.name)}">
       ${rank?`<span class="os-rank">${rank}</span>`:''}${appIcon(app.id)}
       <span class="os-copy"><strong>${safe(app.name)}</strong>
         <span class="os-subtitle">${safe(subtitle(app))}</span>
-        <span class="os-card-meta"><span>${safe(category(app))}</span>${trialPill}</span>
+        <span class="os-card-meta"><span>${safe(category(app))}</span></span>
       </span>
-    </button>${trialButton(app,started,true)}
+    </button>${sampleButton(app,sample,true)}
   </article>`;
 }
 export function shelf(title,items,style='') {
@@ -85,7 +84,7 @@ export function shelf(title,items,style='') {
     <div class="os-track" tabindex="0" role="group" aria-label="${safe(title)} carousel">${items}</div>
   </section>`;
 }
-function feature(app,started) {
+function feature(app,sample) {
   const image=charts[app.industry]||'folio';
   return `<article class="os-feature">
     <img src="/assets/store/${image}.webp" alt="" fetchpriority="high">
@@ -93,20 +92,20 @@ function feature(app,started) {
       <div class="os-byline">${appIcon(app.id)}<div><b>App of the day</b><span>${safe(category(app))}</span></div></div>
       <h4><button type="button" data-feature="${app.id}">${safe(app.name)}</button></h4>
       <p>${safe(headlines[app.id]||app.description)}</p>
-      <div class="os-feature-actions">${trialButton(app,started)}
-        <button type="button" data-preview="${app.id}">View app</button>${trialPill}
+      <div class="os-feature-actions">${sampleButton(app,sample)}
+        <button type="button" data-preview="${app.id}">View app</button>
       </div>
     </div>
   </article>`;
 }
-export function storefront(industry,list,trials) {
+export function storefront(industry,list,sampleFor) {
   const all=industry==='All apps';
   const top=all?leaders:list.slice(0,6);
   const picks=all?Object.values(byIndustry).flatMap(group=>group.slice(6,8)):list.slice(6,14);
   const essentials=picks.length>=3?picks:list.slice(-3);
   const render=(items,chart=false,editorial=false)=>items.map((app,i)=>
-    listing(app,trials.has(app.id),chart?i+1:0,editorial)).join('');
-  return feature(top[0],trials.has(top[0].id))
+    listing(app,sampleFor(app.id),chart?i+1:0,editorial)).join('');
+  return feature(top[0],sampleFor(top[0].id))
     +shelf('Top Apps',render(top,true),'os-chart')
     +shelf('Essentials',render(essentials,false,true),'os-picks')
     +categoryRows(industry,list).map(([title,items])=>shelf(title,render(items),'os-category')).join('');

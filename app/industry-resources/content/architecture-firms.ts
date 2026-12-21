@@ -142,7 +142,7 @@ export const guides = {
     manual: "Overlay the issued sheets and pin each comment to a door mark, building and specification section before assigning it.",
     workload: [24, "drawing revisions", 20, 15],
     app: "drawing-review",
-    finding: "Coordinate the rating for door D14 before resubmission. Confirm that both documents refer to the same building and door.",
+    finding: "On the original schedule the ratings conflict. Leave the comment open for the design lead.",
     answer: "Record the door mark, both source references and the open review comment. Send the conflict to the design lead without choosing a technical rating.",
     change: "A corrected sheet is uploaded",
     revised: "Compare D14 again against the current specification. Keep the comment open until the design lead verifies the coordinated documents.",

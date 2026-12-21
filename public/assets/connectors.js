@@ -62,7 +62,7 @@ export function connectorDetails(item, connected) {
     <h3 tabindex="-1">${item.name}</h3>
     <div class="os-detail"><div><p>${item.description}</p>
       <b>Sample permissions</b><ul><li>Read fictional records for the workspace.</li>
-      <li>Prepare drafts for review inside BrainOS.</li></ul></div>
+      <li>Prepare drafts for review inside brainOS.</li></ul></div>
     <div class="os-output"><b>${icon('plug')} ${connected ? 'Sample account connected' : 'Connect sample account'}</b>
       <p>${connected ? 'This connection is active for this demo session.' : 'Use the fictional Logistics Brokerage account to try setup.'}</p>
       ${connected ? `<button class="os-back" data-disconnect="${item.id}">Disconnect</button>` :
