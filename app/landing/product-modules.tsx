@@ -38,7 +38,7 @@ export function Founders() {
               <p>Co-founder &amp; COO</p>
             </Stack>
             <Stack className="pm-caption">
-              <p>Ramzy brought the problem to Alex. Today he draws on his experience as a real estate private equity principal to lead operations and finance at Endurance.</p>
+              <p>Ramzy took his prototype to Alex. He now leads operations and finance at Endurance, drawing on his years in real estate investing.</p>
             </Stack>
           </article>
           <article>
@@ -56,7 +56,7 @@ export function Founders() {
               <p>Co-founder &amp; CTO</p>
             </Stack>
             <Stack className="pm-caption">
-              <p>Sid has spent 25 years building software. He founded and sold a software company and now leads engineering at Endurance.</p>
+              <p>Sid leads engineering at Endurance. Over 25 years in software, he’s built and sold a company of his own.</p>
             </Stack>
           </article>
         </Stack>
@@ -73,7 +73,7 @@ const steps = [
   [CalendarDays, "The first 30 minutes", "Walk Alex or Ramzy through a job you finished. Where did someone have to stop and check?"],
   [FileSearch, "Two weeks on site", "If we work together, we sit with your team and follow the job across screens, emails and conversations. We measure what it takes today."],
   [ClipboardList, "An eight-step roadmap", "Back in the lab, we rank the opportunities by expected return. You see the cost and projected savings for each step before you commit to a build."],
-  [ListChecks, "The first build", "We build the first step and run it against finished jobs. Your team checks the result. Does it still save time once you’ve made the corrections?"],
+  [ListChecks, "The first build", "We take the top task and try it on jobs you’ve finished. Does it still save time once your team has checked the work and made corrections?"],
 ] as const;
 
 export function Delivery() {

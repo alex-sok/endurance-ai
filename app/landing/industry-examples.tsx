@@ -27,14 +27,14 @@ const examples = [
       ["Available for this run", available],
     ],
     finding: `${run - available} short`,
-    answer: `On Friday afternoon another job reserved ${reserved}. All ${onHand} are still there, but only ${available} are free. Can the planner get ${run - available} more in time?`,
+    answer: `Another job reserved ${reserved} on Friday afternoon. All ${onHand} are still there, but only ${available} are free. Can the planner get ${run - available} more in time?`,
     path: "/use-cases/manufacturing/workflows/production-shortages",
     link: "Follow the parts count",
   },
   {
     id: "construction", name: "Construction", icon: HardHat,
     question: "Six more sets of hardware. Should you add six to the bid?",
-    setup: `Friday’s addendum raises the count from ${original} to ${issued}. Which number did the estimator use?`,
+    setup: `Friday’s addendum raises the count from ${original} to ${issued}. Which number is in the estimator’s latest takeoff?`,
     action: "Check the takeoff",
     source: "Bid review",
     records: [
@@ -91,8 +91,10 @@ function Example({ example }: { example: typeof examples[number] }) {
             </Stack>
           </Stack>
         ) : (
-          <Image src={asset(`/assets/industry/directory/${id}-model-400.webp`)} className="pm-parts"
-            width={400} height={400} unoptimized alt=""/>
+          <Stack hAlign="center" paddingInline={6} gap={0}>
+            <Image src={asset(`/assets/industry/directory/${id}-model-400.webp`)} className="pm-parts"
+              width={400} height={400} unoptimized alt=""/>
+          </Stack>
         )}
       </Stack>
       <Stack className="pm-caption" gap={4} hAlign="start" vAlign="between">
