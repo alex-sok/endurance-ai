@@ -11,10 +11,10 @@ const records = [
 export function RateVarianceMockup() {
   return (
     <figure id="rate-variance" className="variance-figure" aria-label="Illustrative brainOS invoice review">
-      <div className="variance-label">
-        <span>brainOS / INVOICE REVIEW</span>
-        <span>ILLUSTRATIVE SCREEN</span>
-      </div>
+      <header className="variance-label">
+        <p>brainOS / Invoice review</p>
+        <p>Illustrative screen</p>
+      </header>
       <div className="variance-screen">
         <header className="variance-header">
           <h4>Rate variance check</h4>
