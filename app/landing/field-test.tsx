@@ -53,7 +53,7 @@ export function FieldTest() {
             <Fleet key={String(revised)} label={revised ? "Revised draft" : "First draft"} count={revised ? plan.repeat : plan.initial}/>
           </Stack>
           <figcaption>
-            <button type="button" aria-pressed={revised} className="quiet" onClick={() => setRevised(!revised)}>
+            <button type="button" className="quiet" onClick={() => setRevised(!revised)}>
               {revised ? "Show first draft" : "Show revised draft"}
             </button>
             <small>One shipment, same packing list</small>

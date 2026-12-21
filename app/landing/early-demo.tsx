@@ -9,9 +9,9 @@ export function EarlyDemo() {
   const [compared, setCompared] = useState(false);
   return (
     <details className="early-demo">
-      <summary>Try the early underwriting demo</summary>
+      <summary>Try Ramzy’s underwriting example</summary>
       <Stack className="briefing" gap={3} hAlign="start">
-        <small>Recreated with fictional records</small>
+        <small>Early demo recreated with fictional records</small>
         <h3>Which file needs a follow-up?</h3>
         <p>Two apartment buildings, one check. Can we verify the occupied units against the rent roll?</p>
         <table aria-label="Sample properties">

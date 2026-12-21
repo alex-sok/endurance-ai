@@ -58,6 +58,7 @@
 .pm-home {font:400 1rem/1.52 var(--demo-font); color:var(--ink)}
 .pm-home :is(a,button):focus-visible, .foot a:focus-visible {outline:2px solid var(--orange); outline-offset:.25rem}
 .pm-home :is(button,a):active {opacity:.82}
+.pm-home button:disabled {cursor:default; opacity:.54}
 .pm-home .btn:active {transform:translateY(1px)}
 .pm-width, .endurance-site .hero-caption, .endurance-site .pm-home .wrap {
   width:var(--site-width); margin-inline:auto; max-width:none;
@@ -864,7 +865,7 @@
 .briefing small,.briefing p {color:var(--brand-text)}
 .briefing p {font-size:1rem}
 .pm-home .briefing h3 {font-size:1.35rem; color:inherit}
-.briefing h4 {font-weight:550; margin-block:var(--spacing-3) var(--spacing-1)}
+.pm-home .briefing h4 {color:var(--brand-ink); font-weight:550; margin-block:var(--spacing-3) var(--spacing-1)}
 .briefing :is(td,th) {padding-block:var(--spacing-2); font-size:.875rem; border-bottom:var(--border-width) solid var(--brand-rule)}
 .briefing th {font-weight:550}
 .briefing .quiet {background:var(--brand-ink); color:var(--brand-paper); min-height:var(--site-hit)}
@@ -873,6 +874,14 @@
 .pm-home .contact .actions {flex-shrink:0; grid-template-columns:repeat(2,max-content); align-items:center}
 .pm-home .contact .btn {white-space:nowrap}
 .pm-home .contact h2 {max-width:24ch; text-wrap:balance}
+.pm-home #apps .pm-caption> :last-child {min-width:0; width:100%}
+.pm-home #apps [data-checked=true] .pm-caption> :last-child > :last-child {gap:var(--spacing-2) var(--spacing-4)}
+.pm-home #apps .pm-caption> :last-child .inline {font-size:.875rem}
+.pm-home :is(#brain,#field-test,#belief) {scroll-margin-top:calc(-.65 * var(--pm-space))}
+@media (width >= 60.063rem) {
+  .founder-spread figure {position:sticky; top:calc(var(--nav) + var(--spacing-5))}
+  #apps .pm-caption> :last-child > :last-child {min-height:var(--site-hit)}
+}
 @media (width <= 60rem) {
   .pm-home .field-story {grid-template-columns:minmax(0,1fr); gap:var(--pm-chapter)}
   .founder-spread figure,.yard {max-width:40rem; width:100%; margin-inline:auto}
@@ -900,10 +909,12 @@
 .example-art {height:clamp(17rem,24vw,22rem); width:100%; position:relative; isolation:isolate}
 .example-art .pm-parts {
   position:absolute; inset:0; margin:auto; width:auto; height:96%; max-width:94%; object-fit:contain;
-  mask-image:linear-gradient(transparent,currentColor 12% 88%,transparent),linear-gradient(to right,transparent,currentColor 10% 90%,transparent); mask-composite:intersect}
+  mask-image:linear-gradient(transparent,var(--ink) 12% 88%,transparent),linear-gradient(to right,transparent,var(--ink) 10% 90%,transparent);
+  mask-composite:intersect;
+}
 [data-checked=true] .example-art img {transform:translateY(-19%) scale(.6)}
 .sample-diagram {
-  position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:min(88%,20rem); max-height:41%;
+  position:absolute; bottom:0; inset-inline:0; margin-inline:auto; width:min(88%,20rem); max-height:41%;
   color:var(--pm-soft); font-size:.875rem; font-variant-numeric:tabular-nums; overflow:visible;
 }
 .sample-diagram text {fill:currentColor}
@@ -936,10 +947,12 @@
   #apps article+article {border:0}
   #brain .pm-intro {margin-bottom:var(--spacing-5)}
   #apps .example-art {height:clamp(14rem,64vw,19rem)}
+  #apps {scroll-margin-top:calc(var(--site-hit) + var(--spacing-4))}
   #apps .pm-caption {padding-top:var(--spacing-3)}
 }
 @media (prefers-reduced-motion:no-preference) {
   .example-art img {transition:transform .48s var(--pm-ease)}
+  .proof-sheet summary:hover {color:var(--ink)}
   .sample-diagram {animation:pm-fade .35s .14s both}
   .stock-held {animation:stock-count .48s .36s both}
   .schedule-match {animation:align-sheets .65s .24s var(--pm-ease) both}

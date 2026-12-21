@@ -261,7 +261,7 @@ export function LoadReview() {
             <GuideLink className="inline" href="/guides/unbilled-loads">Get the unbilled loads checklist <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
           </p>
           <p className="pm-billing-guide">
-            <GuideLink className="inline" href="/guides/mcleod-order-entry">See how dispatchers check orders in McLeod <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
+            <GuideLink className="inline" href="/guides/mcleod-order-entry">Check orders in McLeod <ArrowUpRight size={16} aria-hidden="true"/></GuideLink>
           </p>
         </div>
       </section>

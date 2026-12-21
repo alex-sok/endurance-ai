@@ -113,10 +113,10 @@ dialog.os-book-dialog {width:100%;height:100dvh;max-width:none;max-height:none;p
 
 /* Match the finish of the public site in both full and embedded catalogs. */
 #store-root, dialog.demo-market {
-  --os-bg:var(--page, var(--brand-ink)); --os-row:color-mix(in srgb,var(--os-bg),var(--brand-paper) 6%);
-  --os-lilac:var(--orange, var(--brand-selected));
+  --os-row:color-mix(in srgb,var(--os-bg),var(--os-fg) 6%);
+  --os-lilac:var(--orange,var(--bp-warm,var(--os-fg)));
   --os-wash:color-mix(in srgb,var(--os-lilac) 10%,transparent);
-  --os-panel:color-mix(in srgb,var(--os-bg),var(--brand-paper) 4%);
+  --os-panel:color-mix(in srgb,var(--os-bg),var(--os-fg) 4%);
   --os-header:color-mix(in srgb,var(--os-panel),transparent 4%);
 }
 #store-root :is(.os-sheet,.os-viewer) {background:var(--os-panel)}

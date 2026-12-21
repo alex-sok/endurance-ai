@@ -78,7 +78,7 @@ export function Delivery() {
             <h3 id="approach">One job from start to finish</h3>
             <p>The best way to find out what AI can do tomorrow is to give it a job you finished yesterday.</p>
             <Relay className="pm-relay" theme="dark" intensity={0.35} label="One job connects several people and records."/>
-            <a className="inline" href="/book" data-workflow="Workflow assessment">Book 30 minutes with Alex or Ramzy</a>
+            <a className="inline" href="/book" data-workflow="Workflow assessment">Meet Alex or Ramzy</a>
             <GuideLink className="inline" href="/enterprise">Plan a rollout</GuideLink>
           </Stack>
           <ul>
