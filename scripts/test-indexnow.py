@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 from urllib.error import HTTPError, URLError
 
 import indexnow as idx
@@ -33,6 +34,7 @@ class DeploymentTests(unittest.TestCase):
         self.mock("sys.argv", argv)
         self.mock("builtins.print")
         self.head = self.mock("indexnow.subprocess.check_output", return_value=REVISION)
+        self.delay = self.mock("indexnow.production_delay", return_value=0)
         self.sleep = self.mock("indexnow.time.sleep")
         self.fetch = self.mock("indexnow.fetch")
         self.notify = self.mock("indexnow.notify")
@@ -41,6 +43,30 @@ class DeploymentTests(unittest.TestCase):
         p = patch(*args, **kwargs)
         self.addCleanup(p.stop)
         return p.start()
+
+    def test_no_public_requests_until_promoted_and_settled(self):
+        self.delay.side_effect = [None, None, 10]
+        self.sleep.side_effect = lambda seconds: self.fetch.assert_not_called()
+        self.fetch.side_effect = [page(), SITEMAP, page("/tools"), page()]
+        idx.main()
+        self.assertEqual(self.sleep.call_args_list, [call(8), call(8), call(10)])
+        self.notify.assert_called_once_with(["/", "/tools"])
+
+    def test_superseded_while_waiting_never_scans(self):
+        self.delay.return_value = None
+        self.head.side_effect = [REVISION, OLD]
+        idx.main()
+        self.fetch.assert_not_called()
+        self.notify.assert_not_called()
+        self.assertFalse(self.output.exists())
+
+    @patch("indexnow.time.monotonic", side_effect=[0, 60])
+    def test_missing_deployment_status_still_requires_public_verification(self, clock):
+        self.delay.return_value = None
+        self.fetch.return_value = b'<meta name="robots" content="noindex">' + page()
+        with self.assertRaisesRegex(ValueError, "Excluded page"):
+            idx.main()
+        self.notify.assert_not_called()
 
     def test_waits_for_one_consistent_snapshot_then_sends_once(self):
         self.fetch.side_effect = [
@@ -100,6 +126,23 @@ class DeploymentTests(unittest.TestCase):
 
 
 class PublicationTests(unittest.TestCase):
+    @patch("indexnow.time.time", return_value=100)
+    @patch("indexnow.subprocess.check_output")
+    def test_production_status_for_this_revision(self, gh, now):
+        gh.side_effect = ["", "42", "", "42", "94", "42", "50"]
+        self.assertIsNone(idx.production_delay("owner/repo", REVISION))
+        endpoint = gh.call_args.args[0][2]
+        self.assertIn(f"sha={REVISION}&environment=Production", endpoint)
+        self.assertIsNone(idx.production_delay("owner/repo", REVISION))
+        self.assertIn("deployments/42/statuses", gh.call_args.args[0][2])
+        self.assertEqual(idx.production_delay("owner/repo", REVISION), 10)
+        self.assertEqual(idx.production_delay("owner/repo", REVISION), 0)
+
+    @patch("builtins.print")
+    @patch("indexnow.subprocess.check_output", side_effect=subprocess.TimeoutExpired("gh", 10))
+    def test_status_timeout_falls_back_to_direct_scan(self, gh, log):
+        self.assertEqual(idx.production_delay("owner/repo", REVISION), 0)
+
     @patch("builtins.print")
     @patch("indexnow.build_opener")
     def test_only_get_timeouts_get_a_second_attempt(self, opener, log):

@@ -21,6 +21,9 @@ KEY = "3f9f076ac90383e4a230b171b2400caf"
 PUBLIC_PATH = re.compile(r"/(?:[a-z0-9-]+(?:/[a-z0-9-]+)*)?")
 PRIVATE = {"admin", "api", "mission", "portal", "system", "test", "staging", "investments", "logistics", "copperline", "proposals"}
 RELEASE = re.compile(rb"assets/landing\.js\?v=([0-9a-f]{12})(?![0-9a-f])")
+POLL_SECONDS = 8
+# A route still served the prior build eight seconds after production promotion.
+SETTLE_SECONDS = 2 * POLL_SECONDS
 
 
 class RevisionPending(Exception):
@@ -138,6 +141,32 @@ def snapshot(revision):
     return {"revision": revision, "pages": pages}
 
 
+def production_delay(repository, revision):
+    """Seconds remaining after Vercel promotion, or None if still pending."""
+    deployments = f"repos/{repository}/deployments"
+
+    def lookup(endpoint, query):
+        return subprocess.check_output(["gh", "api", endpoint, "--jq", query], text=True, timeout=10).strip()
+
+    try:
+        deployment = lookup(
+            f"{deployments}?sha={revision}&environment=Production&per_page=1",
+            '.[0] | select(.creator.login == "vercel[bot]") | .id',
+        )
+        if not deployment:
+            return None
+        promoted = lookup(
+            f"{deployments}/{deployment}/statuses?per_page=1",
+            '.[0] | select(.creator.login == "vercel[bot]" and .state == "success") | .created_at | fromdateiso8601',
+        )
+    except subprocess.SubprocessError:
+        print("Deployment status unavailable. Checking the public site directly.", file=sys.stderr)
+        return 0
+    if not promoted:
+        return None
+    return max(0, min(SETTLE_SECONDS, int(promoted) + SETTLE_SECONDS - time.time()))
+
+
 def wait_for_main(revision, repository):
     def still_current():
         head = subprocess.check_output(
@@ -148,17 +177,33 @@ def wait_for_main(revision, repository):
         return head == revision
 
     # Only the read-only scan can repeat. Never replay a submission.
-    deadline = time.monotonic() + 360
+    started = time.monotonic()
+    deadline = started + 360
+    waiting_for_vercel = True
     while still_current():
+        # Deployment metadata only schedules the first read. The public pages
+        # remain authoritative even if GitHub never receives a status.
+        if waiting_for_vercel:
+            delay = production_delay(repository, revision)
+            if delay is None and time.monotonic() - started < 60:
+                print("Waiting for Vercel to publish this revision.", file=sys.stderr)
+                time.sleep(POLL_SECONDS)
+                continue
+            waiting_for_vercel = False
+            if delay:
+                print(f"Vercel published this revision. Waiting {delay:.1f}s before scanning.", file=sys.stderr)
+                time.sleep(delay)
+                continue
+
         try:
             current = snapshot(revision)
         except (RevisionPending, HTTPError) as exc:
             if isinstance(exc, HTTPError) and exc.code not in (502, 503, 504):
                 raise
-            if time.monotonic() + 8 > deadline:
+            if time.monotonic() + POLL_SECONDS > deadline:
                 raise
             print(f"{exc}. Waiting for production to settle.", file=sys.stderr)
-            time.sleep(8)
+            time.sleep(POLL_SECONDS)
         else:
             if still_current():
                 return current
