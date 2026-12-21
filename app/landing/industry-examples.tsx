@@ -77,7 +77,7 @@ function Example({ example, selected }: { example: typeof examples[number]; sele
       <Stack className="pm-caption" gap={4} hAlign="start" vAlign="between">
         <Stack gap={2}>
           <Stack direction="horizontal" hAlign="between" vAlign="center" gap={2}>
-            <h3 id={id + "-title"}>{name}</h3>
+            <h3 id={id + "-title"}>{name} sample</h3>
             {checked && <strong className="finding">{finding}</strong>}
           </Stack>
           <strong>{question}</strong>
@@ -125,11 +125,8 @@ export function IndustryExamples() {
   return (
     <section className="pm-section" id="brain" aria-labelledby="brain-title">
       <Stack className="pm-width" gap={0}>
-        <h2 id="brain-title">AI for everyday operations.</h2>
-        <Stack className="pm-intro" gap={2}>
-          <p>How much of Monday morning goes into finding out what changed on Friday?</p>
-          <p>brainOS brings together the information scattered across your business so your team knows what needs attention.</p>
-        </Stack>
+        <h2 id="brain-title">How much of Monday morning goes into finding out what changed on Friday?</h2>
+        <p className="pm-intro">Suppose a planner teaches brainOS to check reservations. Now it can tell the crew how many parts are on the shelf and how many they can use.</p>
         <Stack id="example-picker" direction="horizontal" gap={0} role="group" aria-label="Choose an industry sample">
           {examples.map(({id, name}) =>
             <button type="button" key={id} aria-pressed={choice === id} aria-controls={id}

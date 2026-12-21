@@ -11,7 +11,7 @@ export const founders = [
     name: "Ramzy Azar",
     role: "Co-founder & COO",
     summary: "Ramzy took his prototype to Alex. He now leads operations and finance at Endurance, drawing on his years in real estate investing.",
-    bio: "Ramzy built the prototype as a principal at a real estate investment firm and brought it to Alex. He leads operations and finance at Endurance.",
+    bio: "Ramzy was a principal at a real estate investment firm. He now leads operations and finance at Endurance.",
   },
   {
     name: "Alex Sok",

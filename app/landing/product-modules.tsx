@@ -46,7 +46,7 @@ export function Founders() {
           <Stack gap={4} hAlign="start">
             <h3>{foundingStory.title}</h3>
             <p>{foundingStory.opening}</p>
-            <p>Ramzy brought the prototype to Alex. In {foundingStory.year}, they founded Endurance with Sid. We still give brainOS a job your team has finished and ask the person who did it to check the answer.</p>
+            <p>Ramzy brought the prototype to Alex. In {foundingStory.year}, they founded Endurance AI Labs with Sid.</p>
             <p><strong>If we have to be there to explain it, we have more work to do.</strong></p>
             <EarlyDemo/>
             <Stack as="nav" aria-label="About Endurance" direction="horizontal" wrap="wrap" gap={5}>
@@ -106,7 +106,7 @@ export function Enterprise() {
     <section className="pm-section pm-enterprise" id="trust" aria-labelledby="trust-title">
       <Stack className="pm-width" gap={0}>
         <h2 id="trust-title">Who gets the last word?</h2>
-        <p className="pm-intro">Before you let brainOS by Endurance AI Labs change a record, ask it to show you why.</p>
+        <p className="pm-intro">Can you see which record brainOS would change, why, and how to stop it?</p>
         <Stack className="pm-specs" gap={0}>
           <Stack className="pm-spec-nav" gap={0} hAlign="start">
             <h3>Try one exception</h3>

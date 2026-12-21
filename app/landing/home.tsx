@@ -26,7 +26,7 @@ export default function Home() {
         <section className="wrap contact" id="contact" aria-labelledby="contact-title">
           <Stack gap={4} hAlign="start">
             <h2 id="contact-title">What did your team have to check twice this week?</h2>
-            <p className="host-invite">Bring one example. Alex or Ramzy will walk through it with you.</p>
+            <p className="host-invite">Describe the job to Alex or Ramzy. In 30 minutes, we’ll show you where to try AI and how to tell if it got the answer right.</p>
           </Stack>
           <Stack className="actions" direction="horizontal" vAlign="center">
             <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough</a>

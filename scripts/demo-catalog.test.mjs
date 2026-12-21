@@ -65,8 +65,13 @@ test("the same addendum can require six sets or none depending on the takeoff", 
 
 test("reservations affect available stock and a matching rating still requires review", () => {
   const parts = workflowSamples.shortages;
-  assert.deepEqual(parts.run({ reserved: 0 }).rows.map(row => row[1]), [120, 92, 0, 92, 28]);
-  assert.deepEqual(parts.run(defaultParameters(parts)).rows.map(row => row[1]), [120, 92, 12, 80, 40]);
+  const unreserved = parts.run({ reserved: 0 });
+  const planned = parts.run(defaultParameters(parts));
+  assert.deepEqual(unreserved.rows.map(row => row[1]), [120, 92, 0, 92, 28]);
+  assert.match(unreserved.summary, /All 92 housings are available.*needs 28 more/);
+  assert.deepEqual(planned.rows.map(row => row[1]), [120, 92, 12, 80, 40]);
+  assert.match(planned.summary, /80 of the 120 it needs, so the shortage has grown from 28 to 40/);
+  assert.match(parts.run({ reserved: 20 }).summary, /72 of the 120 it needs, so the shortage has grown from 28 to 48/);
   const door = workflowSamples["drawing-review"];
   assert.deepEqual(door.run({ schedule: "Original" }).rows.slice(2).map(row => row[1]), ["Differs from spec", "Open"]);
   assert.deepEqual(door.run(defaultParameters(door)).rows.slice(2).map(row => row[1]), ["Matches spec", "Open"]);

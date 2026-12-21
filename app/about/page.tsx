@@ -97,7 +97,7 @@ export default function AboutPage() {
             <Stack className="about-origin" gap={0}>
               <h3>How that question shaped brainOS</h3>
               <p>Ramzy brought his prototype to Alex. Together with Sid, they built a research and engineering team in San Francisco.</p>
-              <p>We still run the same test. We give brainOS a job you’ve already finished and ask you to check its work. If we have to be there to explain it, we have more work to do.</p>
+              <p>The person who did yesterday’s job can tell us what brainOS missed. Once we’ve fixed it, can a colleague do the next job without us in the room?</p>
             </Stack>
             <Stack className="about-team-list" gap={0}>
               {founders.map(({ name, role, bio, linkedIn: profile }) => (
@@ -113,7 +113,7 @@ export default function AboutPage() {
             </Stack>
             <Stack className="about-origin about-values" id="values" gap={0} hAlign="start">
               <h3>Our core values</h3>
-              {coreValues.map(value => <p key={value.id}><strong>{value.name}.</strong> {value.meaning}</p>)}
+              {coreValues.map(value => <p key={value.id}><strong>{value.name}.</strong> {value.example}</p>)}
               <a className="about-text-link" href="/values">Our values in practice ↗</a>
             </Stack>
           </Stack>
@@ -131,7 +131,7 @@ export default function AboutPage() {
         </CompanyReference>
         <CompanyReference id="difference" title="What we’ve learned">
           <Stack className="about-section-body" gap={0} hAlign="start">
-            <h3>The count was right. Was the plan?</h3>
+            <h3>We agreed on {plan.repeat} trucks. Would we load them the same way?</h3>
             <p>A planner and brainOS eventually agreed on {plan.repeat} trucks for one shipment. Two plans can use the same number of trucks and put different pieces on each one. The planner still had to check what went where.</p>
             <a className="about-text-link" href="/case-studies/freight-load-planning#truck-count">Read the test and its limits</a>
           </Stack>

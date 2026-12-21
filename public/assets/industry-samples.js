@@ -19,7 +19,9 @@ export const shortages = {
     return {
       title: 'Monday’s production run',
       counts: { requirement, onHand, reserved, available, short },
-      summary: `The shelf still holds ${onHand}. Monday’s crew can use ${available}. They’re ${short} short.`,
+      summary: reserved > 0
+        ? `The shelf still holds ${onHand}. Monday’s crew can use ${available} of the ${requirement} it needs, so the shortage has grown from ${requirement - onHand} to ${short}.`
+        : `All ${onHand} housings are available for Monday’s run. The crew still needs ${short} more.`,
       headers: ['Record', 'Housings'],
       rows: [
         ['Monday’s run', requirement],
