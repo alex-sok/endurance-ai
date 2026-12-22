@@ -207,7 +207,10 @@ export function IndustryShowcase() {
       <IndustryReview scene={heroScenes[selected]} step={step}
         onStep={step => dispatch({ step })} onInteract={() => setPinned(true)}/>
       <FieldTest/>
-      <WorkflowExamples choice={sample} onSelect={select}/>
+      <WorkflowExamples choice={sample} onSelect={id => {
+        setPinned(true);
+        dispatch({ sample: id });
+      }}/>
     </>
   );
 }

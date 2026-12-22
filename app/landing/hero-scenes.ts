@@ -74,7 +74,7 @@ type Showcase = {
   sample: SampleId;
 };
 
-type Action = { select: IndustryId } | { loaded: number } | { step: number };
+type Action = { select: IndustryId } | { sample: SampleId } | { loaded: number } | { step: number };
 
 export function updateShowcase(state: Showcase, action: Action): Showcase {
   if ("step" in action) return { ...state, step: action.step };
@@ -85,11 +85,15 @@ export function updateShowcase(state: Showcase, action: Action): Showcase {
     return { ...state, loaded: [...state.loaded, action.loaded], displayed };
   }
 
-  // Only manufacturing and construction occur in both pickers. Leave the other
-  // picker alone when there is no matching option (e.g. the architecture sample).
-  const sample = sampleIds.find(id => id === action.select) ?? state.sample;
-  const selected = heroScenes.findIndex(scene => scene.id === action.select);
-  if (selected < 0) return { ...state, sample };
+  // A retained sample can be visible while the walkthrough shows another industry.
+  const fromSample = "sample" in action;
+  const id = fromSample ? action.sample : action.select;
+  const sample = sampleIds.find(item => item === id) ?? state.sample;
+  const selected = heroScenes.findIndex(scene => scene.id === id);
+  // Architecture has no walkthrough. Reusing the current walkthrough keeps its step.
+  if (selected < 0 || (fromSample && selected === state.selected)) {
+    return sample === state.sample ? state : { ...state, sample };
+  }
   const displayed = state.loaded.includes(selected) ? selected : state.displayed;
   return { ...state, selected, displayed, step: 0, sample };
 }
