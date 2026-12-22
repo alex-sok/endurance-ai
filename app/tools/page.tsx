@@ -3,23 +3,25 @@ import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { StructuredData } from "@/app/structured-data";
-import { featuredTools } from "@/lib/industry-reading";
+import { reading } from "@/lib/industry-reading";
+import { guideIndustries } from "@/lib/industry-pages";
 import { toolIndex, toolPath } from "@/lib/operations-tools";
 import { pageMetadata, SITE_URL, publicPages } from "@/lib/seo";
-import { featuredWorkbook, worksheets } from "./calculations";
+import { fullWorkbook, worksheets } from "./calculations";
 import styles from "../buyer-resources/resources.module.css";
 import ui from "../evidence/pages.module.css";
 
 export const metadata = pageMetadata("/tools");
 
 export default function Tools() {
+  const tools = guideIndustries.map(({ slug }) => reading[slug].tool);
   const title = "Operations calculators and worksheets";
   return <Frame current="/tools">
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/tools", name: title, description: publicPages["/tools"].description,
       mainEntity: { "@type": "ItemList", itemListElement: [
         { "@type": "ListItem", position: 1, url: SITE_URL + "/tools/ai-agent-roi", name: "AI agent ROI calculator" },
-        ...featuredTools.map((tool, i) => ({
+        ...tools.map((tool, i) => ({
           "@type": "ListItem", position: i + 2, url: SITE_URL + toolPath(tool), name: toolIndex[tool].title,
         })),
       ] },
@@ -27,8 +29,8 @@ export default function Tools() {
     <main id="main" className={ui.page}>
       <DirectoryIntro path="/tools">
         <h1>{title}</h1>
-        <p className="lead">Try a fictional record or enter your own numbers. Each calculator runs in your browser. The Excel workbook includes one worksheet for each featured industry.</p>
-        <a className={ui.source} href={featuredWorkbook} download data-worksheet=""><Download size={18}/>Download {featuredTools.length} Excel worksheets</a>
+        <p className="lead">Try a fictional record or enter your own numbers. Each calculator runs in your browser. The Excel workbook includes one worksheet for each industry.</p>
+        <a className={ui.source} href={fullWorkbook} download data-worksheet=""><Download size={18}/>Download {tools.length} Excel worksheets</a>
         <GuideLink className={ui.source} href="/pilots">Test a workflow with a pilot kit<ArrowUpRight size={18}/></GuideLink>
         <GuideLink className={ui.source} href="/research/workflow-costs">See how four amounts change with new evidence<ArrowUpRight size={18}/></GuideLink>
       </DirectoryIntro>
@@ -38,7 +40,7 @@ export default function Tools() {
           <div><h2>AI agent ROI calculator</h2><p>Compare cost per verified task, first-year ROI and three-year cost after human review and rework.</p></div>
           <ArrowUpRight size={20}/>
         </GuideLink>
-        {featuredTools.map(tool => <a key={tool} href={toolPath(tool)}>
+        {tools.map(tool => <a key={tool} href={toolPath(tool)}>
           <span>{toolIndex[tool].industry}</span>
           <div><h2>{toolIndex[tool].title}</h2><p>{worksheets[tool].question}</p></div>
           <ArrowUpRight size={20}/>

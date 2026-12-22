@@ -1,3 +1,4 @@
+import { Text } from "@astryxdesign/core/Text";
 import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
@@ -314,6 +315,13 @@ export default function FinancialOps() {
             {financeGuides.map(slug => <GuideLink key={slug} href={financePath(slug)}>
               <span>{financeIndex[slug].label}</span>{financeIndex[slug].title}<ArrowUpRight size={20}/>
             </GuideLink>)}
+          </nav>
+          <h2>Try a reconciliation with sample records</h2>
+          <nav aria-label="Industry reconciliation tests">
+            <GuideLink href="/pilots/facilities"><Text type="supporting">Facilities</Text>Match a vendor charge to a completed visit<ArrowUpRight size={20}/></GuideLink>
+            <GuideLink href="/pilots/wealth-management"><Text type="supporting">Wealth management</Text>Check a capital call against the right entity’s cash<ArrowUpRight size={20}/></GuideLink>
+            <GuideLink href="/pilots/hospitality"><Text type="supporting">Hospitality</Text>Reconcile a delivery payout with a deposit<ArrowUpRight size={20}/></GuideLink>
+            <GuideLink href="/pilots/legal-services"><Text type="supporting">Legal services</Text>Trace time on a matter to the issued invoice<ArrowUpRight size={20}/></GuideLink>
           </nav>
         </section>
         <section className="fo-contact fo-wrap">

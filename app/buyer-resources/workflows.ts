@@ -44,7 +44,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
       ["Check the returned copy", "Match the reference, delivery date and signature. Route shortages or damage notes to the person handling exceptions. Close the paperwork task when the evidence is complete."],
     ],
     decision: ["Does a signed POD mean a load can be billed?", "A signature can clear the delivery requirement. Billing still needs to check for an existing invoice, a matching rate and any separate receipts. For load 608 in the billing guide, the base freight and unloading fee have different evidence requirements."],
-    sources: [["Read the brokerage’s morning workflow", "/brain-os/use-cases#before-after"], ["See the three-day rule and email steps under Back office", "/brain-os/use-cases#roles"], ["Check the four billing decisions", "/guides/unbilled-loads"], ["Review how a shared mailbox works", "/integrations/microsoft-365"]],
+    sources: [["Test a paid receipt against an existing invoice", "/pilots/freight-brokerage#quote"], ["Compare a fixed rule with a document review", "/compare/brain-os-vs-workflow-automation"], ["Read the brokerage’s morning workflow", "/brain-os/use-cases#before-after"], ["See the three-day rule and email steps under Back office", "/brain-os/use-cases#roles"], ["Check the four billing decisions", "/guides/unbilled-loads"], ["Review how a shared mailbox works", "/integrations/microsoft-365"]],
   },
   "/workflows/rate-confirmation": {
     kind: "workflow",
@@ -74,6 +74,6 @@ export const workflows: Record<WorkflowPath, Workflow> = {
       ["Record the difference once", "Send the correction and its source to the person who approves adjustments. Keep the earlier statement intact and link the approved adjustment to the affected run."],
     ],
     decision: ["How do you distinguish a duplicate from a correction?", "The same load and earner with unchanged amounts can repeat a payment. A changed bill calls for review of the difference. Across 20 closed weekly runs at one brokerage, Margins stopped 20 duplicate loads that would have paid about $5,491 twice."],
-    sources: [["See how the brokerage counted duplicates", "/margins/proof#counting"], ["Test duplicates, corrections and splits across weeks", "/guides/freight-commission-audit#prior-runs"], ["Download the commission worksheet", "/guides/freight-commission-audit#worksheet"], ["Compare Margins with spreadsheets", "/compare/margins-vs-spreadsheets"], ["Compare brainOS and Margins by Endurance AI Labs", "/products"]],
+    sources: [["See how the brokerage counted duplicates", "/margins/proof#counting"], ["Test duplicates, corrections and splits across weeks", "/guides/freight-commission-audit#prior-runs"], ["Download the commission worksheet", "/guides/freight-commission-audit#worksheet"], ["Check closed periods in your TMS", "/compare/margins-vs-tms"], ["Compare Margins with spreadsheets", "/compare/margins-vs-spreadsheets"], ["Compare brainOS and Margins by Endurance AI Labs", "/products"]],
   },
 };

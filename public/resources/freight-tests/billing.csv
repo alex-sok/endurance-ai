@@ -1,0 +1,5 @@
+"fictional_load","delivered","bill_date","signed_page_on_file","invoice_match","base_usd","fee_usd","receipt","split_allowed"
+"608","true","","true","false","2400","200","missing","true"
+"609","true","","true","true","1800","0","none","false"
+"610","true","","true","false","2100","150","wrong load","false"
+"611","true","","false","false","1950","0","none","false"

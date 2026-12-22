@@ -1,0 +1,44 @@
+Freight decision checks | Endurance AI Labs | December 21, 2026
+https://endurancelabs.ai/research/freight-operations#tests
+
+All inputs are fictional. These exercises use structured fields. They do not
+read document images, test a production integration or estimate a failure rate.
+No outside message, order, invoice or payment is needed. Disable writes.
+
+Run each check before opening results.csv. Save a decision for each record.
+Change the single field or record indicated below, then run the check again.
+Use the original records for the next check. All dollar amounts are US dollars.
+
+1. Signature status and 2. Unbilled loads
+https://endurancelabs.ai/resources/freight-tests/billing.csv
+All four loads are delivered with blank bill dates. A person has already
+classified the signature page. Request a page only if the signed copy is missing.
+For billing, first reconcile matches in the invoice register. Hold for missing
+signatures. If a fee lacks a matching receipt, send just the base to review
+when split billing is allowed, otherwise hold the bill. Add the signed page
+to 611 and rerun both checks. Each check should change only one decision.
+
+3. Closed commissions
+https://endurancelabs.ai/resources/freight-tests/commissions.csv
+Group by load, broker and agreement. Add paid dollars across W1 and W2.
+Subtract that total from margin times share divided by 100 plus adjustment.
+Flag a repeat of a previously paid entitlement, review only the difference
+for a changed total, and verify separate earners individually. Increase
+the margin on 702 from 2400 to 2500. Leave its earlier payment unchanged.
+The online commission checker accepts the first five columns for closed
+rows and the three IDs followed by margin, share and adjustment for drafts.
+
+4. Order verification
+https://endurancelabs.ai/resources/freight-tests/dispatch.csv
+Treat A through D as independent cases. Group saved rows by case. Check
+approval and confirmation separately. Accept exactly one saved order with
+an order number, matching reference, stop and pickup time. Local times
+refer to the same fictional day. Clear the four saved fields in case C to
+simulate a missing read-back. Look up the record before attempting a retry.
+
+Compare with the original and changed results
+https://endurancelabs.ai/resources/freight-tests/results.csv
+
+If testing a vendor, give it only the inputs. Keep its output, software
+version, exceptions, manual corrections and elapsed time separate. Do
+not apply these sample outcomes to an entire brokerage.

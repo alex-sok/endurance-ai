@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
 import { financePages } from "./finance-guides.ts";
 import { toolPages } from "./operations-tools.ts";
-import { featuredIndustries, guideIndustries, industryPages } from "./industry-pages.ts";
+import { guideIndustries, industryPages } from "./industry-pages.ts";
 import { walkthroughPages } from "./walkthroughs.ts";
 import { releaseDates } from "./release-history.ts";
 import { pilotPages } from "./pilots.ts";
@@ -155,8 +155,8 @@ export const publicPages = {
     description: "Be less dumb. Be of service. Get the job done. Read the three core values that guide our team at Endurance AI Labs.",
   },
   "/book": {
-    title: "Book a 30-Minute brainOS Demo | Endurance AI Labs",
-    description: "Book a live brainOS demo with an Endurance co-founder. Walk through one task, the tools you use and which steps your team needs to approve.",
+    title: "Book a 30-Minute Workflow Assessment | Endurance AI Labs",
+    description: "Walk through a Margins pay run, freight billing, dispatch or an AI pilot budget with Endurance. Choose a task and agree on a test in 30 minutes.",
   },
   ...buyerPages,
   ...industryPages,
@@ -181,7 +181,7 @@ export const publicPages = {
   },
   "/tools": {
     title: "Free operations calculators and Excel worksheets | Endurance",
-    description: `Estimate AI agent ROI or try ${featuredIndustries.length} industry calculators for billing, invoices and payments. Download the Excel workbook with sample industry records.`,
+    description: `Estimate AI agent ROI or try ${guideIndustries.length} industry calculators for billing, invoices and payments. Download the Excel workbook with sample industry records.`,
   },
   "/tools/ai-agent-roi": {
     title: "Free AI Agent ROI Calculator | Cost per Verified Task | Endurance",
@@ -195,7 +195,7 @@ export const publicPages = {
   ...toolPages,
   ...walkthroughPages,
   "/pilots": {
-    title: `${featuredIndustries.length} AI Workflow Pilot Kits by Industry | brainOS`,
+    title: `${guideIndustries.length} AI Workflow Pilot Kits by Industry | brainOS`,
     description: "Run an AI workflow pilot with fictional records, an answer key and a checklist. Test how your team handles missing data and corrections before connecting systems.",
   },
   ...pilotPages,

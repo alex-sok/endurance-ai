@@ -52,7 +52,7 @@ export default function Research() {
       </Chapter>;
     })}
     <Chapter id="method" label="Method and limits" title="How were the cases chosen?"
-      links={{"/research/freight-operations": "Review observed freight data", "/enterprise": "Plan a controlled pilot"}}>
+      links={{"/research/freight-operations": "Review observed freight data", "/enterprise": "Plan a controlled pilot", "/resources/research-review.zip": "Download the review files for all 12 industries (ZIP)"}}>
       <Copy>We started with four sample records from the Endurance calculators. For each record we selected three values for a single input, including the calculator default. We held every other value constant. Each chart starts at zero and uses its own largest amount as the upper bound.</Copy>
       <Copy>To check a result, enter one CSV row into the linked calculator in column order, skipping the record type, output and URL. Enter percentages as whole percentage points. The calculators retain cents. Every example here produces a whole dollar amount.</Copy>
       <Copy>These cases test arithmetic and decision rules. They cannot tell you how common errors are or how much a company could recover. Estimate those separately by reviewing a complete period of your own records and recording the final disposition of every flagged item.</Copy>
