@@ -38,7 +38,7 @@ export function industryMeeting(sector: Sector, section: Section, topic: Topic):
     ],
   };
   return {
-    href: "/book?assessment=" + [sector.slug, section, topic.slug].join("."),
+    href: `/book?assessment=${sector.slug}.${section}.${topic.slug}`,
     workflow: [sector.name, topic.title, labels[section]].join(" · "),
     plan,
   };

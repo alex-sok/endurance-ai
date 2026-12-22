@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { ComponentChecks } from "./component-checks";
 import { ReviewTests } from "./review-tests";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
@@ -21,7 +22,8 @@ export default function FreightResearch() {
   const url = SITE_URL + path;
   const [creations, voids] = observations[0].measures;
   const [frequency, exposure] = observations[1].measures;
-  return <Frame current="/case-studies">
+  const focus = commercialMeeting("/research/freight-operations");
+  return <Frame focus={focus} current="/case-studies">
     <ArticleData path={path} product="/" alsoAbout="/margins" headline={title} sources={studySources}/>
     <StructuredData graph={[{
       "@type": "Dataset", "@id": url + "#observations", name: title, url,
@@ -76,7 +78,8 @@ export default function FreightResearch() {
           <div className="ledger-text">
             <h3><a className="inline" href="#dispatch">Dispatch activity at one brokerage</a></h3>
             <p>Endurance AI Labs recorded {fmt(creations[1])} new orders among {fmt(creations[2])} changes at one freight brokerage from September 21 through 11:09 a.m. Eastern on September 25, 2026. The team later voided {fmt(voids[1])} of those orders through brainOS.</p>
-            <h3><a className="inline" href="#payroll">Duplicate commission payments</a></h3>
+            <h3><a className="inline" href="#payroll">Potential duplicate payments</a></h3>
+            <p>The brokerage flagged these loads before payment. The amount measures exposure when the run was checked. It cannot establish money recovered, net savings or an annual return.</p>
             <p>In a separate study of 20 closed weekly pay runs from March 29 through August 16, 2026, Endurance AI Labs found {fmt(frequency[1])} duplicate loads among {fmt(frequency[2])} loads priced at one brokerage. Potential duplicate payouts totaled approximately {"$" + fmt(exposure[1])}.</p>
             <figure id="duplicate-loads-chart" className={ui.figure}>
               <a href={chart} aria-label="View the full-size duplicate loads chart">
@@ -110,7 +113,7 @@ export default function FreightResearch() {
         <ComponentChecks/>
         <ReviewTests/>
       </article>
-      <section className="wrap contact"><h2>Compare a closed week.</h2><a className="btn" href="/book" data-workflow="Margins commission review">Review a pay run</a></section>
+      <section className="wrap contact"><h2>Compare a closed week.</h2><a className="btn" href={focus.href} data-workflow="Margins commission review">Review a pay run</a></section>
     </main>
   </Frame>;
 }

@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { Citation } from "@/app/evidence/citation";
 import { ArrowUpRight, Download, ShieldCheck } from "lucide-react";
@@ -54,7 +55,8 @@ const sections = [
 ];
 
 export default function TrustCenter() {
-  return <Frame current="/trust">
+  const focus = commercialMeeting("/trust");
+  return <Frame focus={focus} current="/trust">
     <StructuredData graph={[{
       ...productPage("/trust", "/"),
       "@type": "FAQPage",
@@ -87,7 +89,7 @@ export default function TrustCenter() {
       </section>)}
       <section className="wrap contact">
         <div><h2>Plan a review with your team.</h2><GuideLink href="/tools" className="inline">Try the sample worksheets</GuideLink></div>
-        <a className="btn" href="/book" data-workflow="Access and implementation review">Book a walkthrough</a>
+        <a className="btn" href={focus.href} data-workflow="Access and implementation review">{focus.plan.title}</a>
       </section>
     </main>
   </Frame>;

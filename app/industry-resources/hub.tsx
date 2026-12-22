@@ -1,3 +1,6 @@
+import { EvaluationCase } from "@/app/enterprise/evaluation";
+import { evaluationMeeting } from "@/app/enterprise/evaluations";
+import { DecisionCheck } from "@/app/buyer-resources/decision-check";
 import { industryMeeting } from "@/app/book/industry-meetings";
 import {
   ArrowDown, ArrowUpRight, Banknote, Building2, CalendarDays, Camera, ClipboardCheck, Clock,
@@ -58,7 +61,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
     })) },
   };
   const focus = industryMeeting(sector, "workflows", featured.topic);
-  return <Frame current="/use-cases" focus={focus}>
+  return <Frame current="/use-cases" focus={focus} choices={sector.slug === "architecture-firms" ? [evaluationMeeting("rfq-review")] : undefined}>
     <StructuredData graph={[collection]}/>
     <IndustryMain>
       <header className="wrap guide-intro">
@@ -116,6 +119,8 @@ export function IndustryHub({ sector }: { sector: Sector }) {
             </a>)}
         </nav>
       </section>)}
+      {sector.slug === "construction" && <DecisionCheck name="construction"/>}
+      {sector.slug === "architecture-firms" && <EvaluationCase name="rfq-review"/>}
       <IndustryReading industry={sector.slug}/>
       <section className="wrap contact" id="contact">
         <div><h2>{feature.close}</h2><p className="lead">{feature.prompt}</p></div>

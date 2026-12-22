@@ -1,3 +1,4 @@
+import type { MeetingFocus } from "@/app/book/review-plan";
 import { BANDS, PRICE } from "@/components/margins/pricing-content";
 import { GuideLink } from "@/app/guides/guide-link";
 
@@ -44,14 +45,14 @@ export const choices = [
   },
 ] as const;
 
-export function ComparisonTable() {
+export function ComparisonTable({ quotes = [] }: { quotes?: MeetingFocus[] }) {
   return <table aria-label="Endurance product comparison">
     <thead><tr><th scope="col">Product</th><th scope="col">What your team can do</th><th scope="col">Monthly pricing</th></tr></thead>
     <tbody>{choices.map(item => <tr key={item.name}>
       <th scope="row"><GuideLink href={item.path}>{item.name}</GuideLink></th>
       <td>{item.task}</td>
       <td>
-        <GuideLink href={item.pricing} data-workflow={item.name} aria-label={item.price + " for " + item.name}>
+        <GuideLink href={quotes.find(q => q.workflow === item.name + " quote")?.href ?? item.pricing} data-workflow={item.name} aria-label={item.price + " for " + item.name}>
           {item.price}
         </GuideLink>
         <span>{item.terms}</span>

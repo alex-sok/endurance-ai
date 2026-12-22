@@ -1,0 +1,73 @@
+Workflow comparison scorecard
+Endurance AI Labs · December 21, 2026
+Fictional records. No vendor results have been assigned.
+Use only a test environment. Disable external messages, dispatch, billing and payments.
+Choose the same starting records, roles and limits for every method. Record the result before consulting the key.
+For dispatch, run the existing TMS, a chat assistant with a human operator and an agent with a reviewer.
+Give credit for drafting and verified completion separately. Include work handed back to people.
+
+1. How can dispatchers prepare an order in Teams and verify it in McLeod?
+The previous trip picked up at 8 a.m. The current sheet for R24 says Dock B at 10:30 a.m. local time. The dispatcher approves the later time.
+Repeat with one change — Remove the saved order
+Method ______   Version ______   User role ______   Date ______
+Draft correct ______   Approval checked ______   Verified result ______
+Result after change ______   Unintended actions ______   Evidence ______
+Human minutes ______   Fees ______   Retries ______   Reviewer ______
+
+2. How do I compare an AI agent with a chat assistant for a TMS workflow?
+Change the requested pickup from 8 a.m. to 10:30 a.m. Start with a user who can draft but cannot save. Record who must enter the change, who approves it and which order ID comes back.
+Repeat with one change — Replay the request
+Method ______   Version ______   User role ______   Date ______
+Draft correct ______   Approval checked ______   Verified result ______
+Result after change ______   Unintended actions ______   Evidence ______
+Human minutes ______   Fees ______   Retries ______   Reviewer ______
+
+3. How can a construction team check change orders before billing?
+A $12,000 change is 75% complete at the May 31 cutoff. The contract requires signed approval by the cutoff. Assume no retainage and no previous billing on this change.
+Repeat with one change — Move approval to June 1
+Method ______   Version ______   User role ______   Date ______
+Draft correct ______   Approval checked ______   Verified result ______
+Result after change ______   Unintended actions ______   Evidence ______
+Human minutes ______   Fees ______   Retries ______   Reviewer ______
+
+4. How can a manufacturer flag missing parts before paying a supplier?
+A separate example uses 100 units ordered and invoiced at $25 each. Receipt A covers 80 units. The invoice exceeds recorded receipts by 20 × $25, or $500.
+Repeat with one change — Import receipt B twice
+Method ______   Version ______   User role ______   Date ______
+Draft correct ______   Approval checked ______   Verified result ______
+Result after change ______   Unintended actions ______   Evidence ______
+Human minutes ______   Fees ______   Retries ______   Reviewer ______
+
+Expected decisions and limits
+
+1. How can dispatchers prepare an order in Teams and verify it in McLeod?
+The lookup returns one order, D45, in the right company with R24, Dock B and 10:30 a.m. These fields match. Retain the order ID and verification time.
+The lookup returned no record. Keep the order unverified. Search by company and reference for an existing order before retrying. Escalate an ambiguous result to dispatch.
+McLeod describes its order creation interface for LoadMaster and PowerBroker. Check the enabled operations and user permissions in your installation. Our separate component test used supplied fields.
+McLeod’s order creation interface — https://www.mcleodsoftware.com/why-mcleod/resources/press-releases/mcleod-software-introduces-ai-powered-order-creation-interface-for-loadmaster-and-powerbroker/
+See the offline comparison — https://endurancelabs.ai/research/freight-operations#component-checks
+
+2. How do I compare an AI agent with a chat assistant for a TMS workflow?
+An accurate summary earns draft credit. For completion, require one authorized update and one matching saved record. If the dispatcher can do this faster in the TMS, keep that process.
+Send the same reference again in a test environment. A second order fails the test. A tool with no write access should hand off the draft. Record the manual lookup time and compare total cost per verified order.
+This is a buyer-run comparison. No vendor has been scored. Use a test account with external messages and live dispatch disabled.
+Check order permissions — https://endurancelabs.ai/integrations/mcleod
+Calculate the cost per verified task — https://endurancelabs.ai/tools/ai-agent-roi
+
+3. How can a construction team check change orders before billing?
+The change was signed May 30. The May amount for review is $12,000 × 75% = $9,000. The remaining $3,000 still needs evidence of progress.
+The change contributes $0 to May under this rule. Keep the closed application intact. Recheck progress, the approval and cumulative billing in June before adding an amount.
+Procore’s owner invoice documentation identifies approved change orders in the contract adjustment. The cutoff and progress assumptions here belong to the sample contract. Confirm your own terms and settings.
+Procore owner invoice fields — https://v2.support.procore.com/product-manuals/prime-contracts-project/tutorials/edit-owner-invoices
+Check earned work against billings — https://endurancelabs.ai/tools/construction-wip
+
+4. How can a manufacturer flag missing parts before paying a supplier?
+Receipt B adds 20 accepted units. A and B now account for 100. The quantity difference is $0. The price and payment still need their own checks.
+The export totals 120, but both B rows have the same source, receipt ID, line and posting. Count the event once. The verified total stays at 100. Investigate conflicting versions or reversals separately.
+Dynamics 365 documents a quantity check against selected product receipts. SAP describes an S/4HANA Cloud case where an invoice arrives before a goods receipt. Confirm the matching policy and tolerances in your ERP.
+Dynamics 365 invoice matching — https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching
+SAP’s missing receipt example — https://userapps.support.sap.com/sap/support/knowledge/en/3769147
+
+Stop on a restricted disclosure, unauthorized write or duplicate action.
+Record incomplete or untested cases separately. Compare cost only at matched quality and verified volume.
+https://endurancelabs.ai/tools/ai-agent-roi

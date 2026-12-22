@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight, Download } from "lucide-react";
@@ -16,7 +17,8 @@ export const metadata = pageMetadata("/tools");
 export default function Tools() {
   const tools = guideIndustries.map(({ slug }) => reading[slug].tool);
   const title = "Operations calculators and worksheets";
-  return <Frame current="/tools">
+  const focus = commercialMeeting("/tools");
+  return <Frame focus={focus} current="/tools">
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/tools", name: title, description: publicPages["/tools"].description,
       mainEntity: { "@type": "ItemList", itemListElement: [
@@ -47,7 +49,7 @@ export default function Tools() {
         </a>)}
       </nav>
       <section className="wrap contact"><h2>Trace a number to its source.</h2>
-        <a href="/book" className="btn" data-workflow="Operations tools">Book a walkthrough</a>
+        <a href={focus.href} className="btn" data-workflow="Operations tools">{focus.plan.title}</a>
       </section>
     </main>
   </Frame>;

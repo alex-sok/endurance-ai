@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DeliveryOptions, deliverySources } from "./delivery-options";
 import { FreightReplay } from "@/app/guides/freight-replay";
 import { VendorCheck, vendorSource } from "./vendor-check";
@@ -97,7 +98,8 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   const action = delivery ? "Try the morning report" : commissions ? "Test three pay decisions"
     : compare ? "Compare side by side" : technical ? "See an example" : "See the steps";
   const label = directories[group].label;
-  return <Frame current={path}>
+  const focus = path.startsWith("/workflows") ? undefined : commercialMeeting(path);
+  return <Frame focus={focus} current={path}>
     <ArticleData path={path} product={margins ? "/margins" : "/"} headline={entry.headline}
       sources={[...new Set([reference.url, ...sources.map(([, href]) => href),
         ...(delivery ? deliverySources : []), ...vendorSource(path)])]}/>
@@ -153,6 +155,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
           <div><h2>{entry.decision[0]}</h2></div>
           <div className="ledger-text">
             <p>{entry.decision[1]}</p>
+            {path === "/compare/brain-os-vs-ai-assistants" && <GuideLink className="inline" href="/use-cases/freight-brokerage#tms-test">Score the same pickup change in three workflows</GuideLink>}
             <Context source={reference}/>
             {technical && <p className={styles.scope}>These capabilities describe one September 2026 deployment. Confirm access, permissions and availability for your own systems.</p>}
             <ul className={styles.links} id="related">
@@ -169,7 +172,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             <p className="lead">{margins ? "Bring a split rule and an anonymized statement." : technical ? "Choose a task and the systems your team uses to finish it." : "Bring a sample record and the decision your team needs to make."}</p>
           </div>
           <div className="actions">
-            <a className="btn" href="/book" data-workflow={entry.label}>{margins ? "Review a pay run" : delivery ? "Review a freight bill" : "Book a walkthrough"}</a>
+            <a className="btn" href={focus?.href ?? "/book"} data-workflow={entry.label}>{focus?.plan.title ?? (margins ? "Review a pay run" : delivery ? "Review a freight bill" : "Book a walkthrough")}</a>
             <a className="inline" href={group}>{label}<ArrowRight size={16} aria-hidden="true"/></a>
           </div>
         </section>

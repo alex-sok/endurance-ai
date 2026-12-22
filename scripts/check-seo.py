@@ -265,15 +265,26 @@ practical_checks = {
     "daypart-labor-review": "slow lunch",
     "billing-lockup-review": "issued bills",
 }
+def commercial_booking(path):
+    if path == agent_roi:
+        return "/book?assessment=roi"
+    if path in calculators or path.startswith(("/guides/", "/integrations/", "/compare/")) or path in {
+        "/compare", "/integrations", "/tools", "/trust", "/pilots", "/pricing",
+        "/enterprise", "/margins", "/margins/proof", "/margins/pricing", research, "/research/workflow-costs"
+    }:
+        return "/book?assessment=page." + path[1:].replace("/", ".")
+    return "/book"
+
+
 # Require contextual links in the rendered article, even if a footer links to the same URL.
 next_steps = {
     "/integrations": {"/compatibility"},
     "/workflows": {"/pilots", "/integrations", "/compare"},
     "/compare": {"/enterprise", "/workflows", "/integrations", "/products", "/pricing#compare"},
     "/demos": set(walkthroughs),
-    "/enterprise": {"/research/workflow-costs", "/trust", "/pilots", agent_roi, "/book",
+    "/enterprise": {"/research/workflow-costs", "/trust", "/pilots", agent_roi, commercial_booking("/enterprise"),
                     "/resources/executive-business-case.txt", "/resources/vendor-scorecard.txt", "/resources/implementation-plan.txt"},
-    "/research/workflow-costs": {"/enterprise", "/book", research},
+    "/research/workflow-costs": {"/enterprise", commercial_booking("/research/workflow-costs"), research},
     "/": {"/enterprise", "/research/workflow-costs", "/tools", "/guides/unbilled-loads", "/guides/mcleod-order-entry", "/trust", agent_roi},
     "/brain-os": {"/compatibility", agent_roi},
     "/trust": {agent_roi, "/pilots", "/guides/mcleod-order-entry"},
@@ -281,7 +292,7 @@ next_steps = {
     "/pilots": {agent_roi, "/trust#recovery"},
     "/tools": {agent_roi},
     "/compare/brain-os-vs-ai-assistants": {agent_roi},
-    agent_roi: {"/pricing", "/pilots", "/trust#recovery", research + "#dispatch", "/book",
+    agent_roi: {"/pricing", "/pilots", "/trust#recovery", research + "#dispatch", commercial_booking(agent_roi),
                 "/#how-it-works", "/guides/unbilled-loads"},
     "/guides/unbilled-loads": {"/workflows/proof-of-delivery", "/compare/brain-os-vs-workflow-automation", "/tools/accessorial-revenue"},
     "/guides/mcleod-order-entry": {"/integrations/mcleod"},
@@ -519,6 +530,28 @@ def check_evidence(pages):
     for path, targets in next_steps.items():
         missing = targets - pages[path].section_links["main"]
         assert not missing, (path, "missing related reading", missing)
+    for path, doc in pages.items():
+        booking = commercial_booking(path)
+        if booking == "/book":
+            continue
+        assert doc.booking_links == [booking] and booking in doc.section_links["footer"], path
+        assert booking in main[path] and "/book" not in main[path], (path, "lost booking context")
+    for path, key in (("/use-cases/architecture-firms", "rfq-review"), ("/financial-ops", "location-close"),
+                      ("/enterprise", "wholesale-match")):
+        assert key in pages[path].ids and {"/resources/scopes/" + key + ".txt",
+            "/book?assessment=evaluation." + key} <= main[path], (path, "first-year scope")
+    for path, anchor in (("/brain-os/use-cases", "dispatch-check"), ("/use-cases/freight-brokerage", "tms-test"),
+                         ("/use-cases/construction", "change-order-check"), ("/tools/supplier-invoice", "receipt-check")):
+        assert anchor in pages[path].ids and "/resources/workflow-scorecard.txt" in main[path], path
+    for path in ("/pricing", "/enterprise"):
+        assert "/resources/first-90-days.txt" in main[path] and "90 days" in copy[path], path
+    for path in ("/brain-os/use-cases", "/case-studies", "/guides/freight-commission-audit", "/margins",
+                 "/margins/proof", "/margins/pricing", "/workflows/commission-reconciliation", research):
+        assert "$5,491" in copy[path] and "potential duplicate payments" in copy[path].lower(), path
+        assert ("#payroll" if path == research else research + "#payroll") in main[path], path
+        assert not re.search(r"would have paid twice|duplicate pay blocked|preventing about \$5,491", copy[path], re.I), path
+    for product in ("brain-os", "financial-ops", "crm", "looking-glass"):
+        assert "/book?assessment=quote." + product in main["/pricing"], product
     headings = {}
     for path, doc in pages.items():
         heading, = doc.h1
@@ -579,7 +612,7 @@ def check_evidence(pages):
     assert f"Download {len(tools)} Excel worksheets" in copy["/tools"]
     for path in calculators:
         workbook = featured_workbook if path in tools[:len(featured)] else full_workbook
-        assert {workbook, "/book", "/tools"} <= main[path], path
+        assert {workbook, commercial_booking(path), "/tools"} <= main[path], path
         assert f"Open the {calculator_examples[path][0]} tab" in copy[path], path
         assert "Fictional example" in copy[path] and "Calculated in this tab" in copy[path]
         assert "Original example" in copy[path] and "Before you act" in copy[path]
@@ -887,7 +920,7 @@ for url, path, headers, doc in documents:
     for section in ("header", "footer"):
         assert {"/brain-os", "/margins", "/financial-ops", "/crm", "/looking-glass", "/use-cases", "/pricing", "/#belief", "/values"} <= doc.section_links[section], (path, section)
     # A footer link alone can mask a missing or misdirected primary CTA.
-    booking = "#booking" if path == "/book" else "/book"
+    booking = "#booking" if path == "/book" else commercial_booking(path)
     if path in industry_articles:
         booking = "/book?assessment=" + ".".join(path.split("/")[2:])
     elif path in pilot_pages:
@@ -908,7 +941,7 @@ assert booking_page.form_methods == ["post"], "Booking details must never appear
 assert booking_page.required == {"name", "company", "email"}, booking_page.required
 assert "mailto:hello@endurancelabs.ai" in booking_page.section_links["main"]
 for path in ("/pricing", "/demos", "/case-studies", "/use-cases", "/use-cases/freight-brokerage"):
-    assert "/book" in pages[path].section_links["main"], (path, "missing in-page booking path")
+    assert commercial_booking(path) in pages[path].section_links["main"], (path, "missing in-page booking path")
 
 for image in images:
     assert fetch(image)[0].get_content_type().startswith("image/"), image
@@ -974,7 +1007,7 @@ for directory in directories:
     assert {x["url"] for x in entries} == {origin + p for p in children}
     for child in children:
         assert distance[child] <= 2 and directory in pages[child].section_links["main"]
-        assert "/book" in pages[child].section_links["main"]
+        assert commercial_booking(child) in pages[child].section_links["main"]
         assert ("/margins/pricing" if "margins-" in child or "commission-" in child else "/pricing") in pages[child].section_links["main"]
     resources.update(children)
 assert resources <= {row["path"] for row in questions}
@@ -1044,7 +1077,8 @@ assert all(phrase in buyer_review for phrase in ("Pilot decision", "Failure reco
 for pilot in sorted(pilot_pages):
     kit = "/resources" + pilot + ".zip"
     assert fetch(kit)[1] == (Path(__file__).parent.parent / "public" / kit.lstrip("/")).read_bytes(), kit
-files = ["freight-excel/unbilled-loads.pq", "freight-excel/commission-splits.pq",
+files = ["first-90-days.txt", "workflow-scorecard.txt", "scopes/rfq-review.txt",
+         "scopes/location-close.txt", "scopes/wholesale-match.txt", "freight-excel/unbilled-loads.pq", "freight-excel/commission-splits.pq",
          "freight-excel/formulas.txt", "freight-components.csv", "freight-method.txt"]
 files.extend("approvals/" + pilot.split("/")[-1] + ".txt" for pilot in sorted(pilot_pages))
 for name in files:

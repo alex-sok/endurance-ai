@@ -1,0 +1,116 @@
+import { evaluationMeeting, evaluations, type Evaluation } from "../enterprise/evaluations.ts";
+import { toolIndex, type Tool } from "../../lib/operations-tools.ts";
+import { reviewPlan, type MeetingFocus, type Plan } from "./review-plan.ts";
+
+// Keep the published topic separate from the visitor's inputs. The link alone
+// must reproduce the exact agenda, even in a new browser with storage disabled.
+type Review = [title: string, question: string, test: string, exception: string];
+const calculators: Record<Tool, Review> = {
+  "accessorial-revenue": ["Check an unbilled freight fee", "Which fee, waiver or invoice line should we check?",
+    "Match one fee to its signed rate and receipt.", "Test a waiver and a second copy of the same charge."],
+  "construction-wip": ["Check a WIP cutoff", "Which job and billing period should the change affect?",
+    "Reconcile earned work with cumulative billing on a sample job.", "Move the approval date past close and check both periods."],
+  "supplier-invoice": ["Review a partial receipt", "Which quantity differs between the order, receipt and invoice?",
+    "Match 100 invoiced units to 80 received.", "Post the last 20 twice and check that the replay cannot clear another invoice."],
+  "capital-draw": ["Reconcile a capital draw", "Which draw or prior payment needs checking?",
+    "Match one draw to approved work and the remaining balance.", "Check that a prior payment is deducted just once."],
+  "warranty-recovery": ["Trace a warranty payment", "Which claim or adjustment is still unpaid?",
+    "Match one repair order to the claim and deposit.", "Resubmit the claim and check the remaining balance."],
+  "design-fee": ["Check a design fee", "Which revision may fall outside the agreed fee?",
+    "Compare approved scope with the hours for one revision.", "Move a revision between phases and check for a duplicate charge."],
+  "field-ticket": ["Reconcile a field ticket", "Which signed hours or equipment charges need review?",
+    "Check a ticket against the rate sheet and invoice.", "Separate an unsigned adjustment from approved work."],
+  "vendor-visits": ["Verify a service visit", "Which site, visit or service charge is in dispute?",
+    "Compare a work order with the visit log and bill.", "Check two invoices for the same visit."],
+  "golf-outing": ["Check an outing balance", "Which deposit or event charge needs tracing?",
+    "Reconcile the event terms, receipts and final bill.", "Replay a sponsor deposit from two sources and credit it once."],
+  "capital-call": ["Check a capital call", "Which commitment or prior contribution affects this call?",
+    "Trace a sample allocation to the remaining commitment.", "Test a contribution recorded after the cutoff."],
+  "delivery-payout": ["Reconcile a delivery payout", "Which platform settlement or adjustment should we trace?",
+    "Match sample orders and fees to a deposit.", "Check a refund that appears in two settlement periods."],
+  "fee-realization": ["Trace a fee adjustment", "Which fee reduction or late payment should we check?",
+    "Follow recorded time through billing and collection.", "Separate a write-down from a balance still outstanding."],
+};
+
+function plan([title, prompt, first, second]: Review, decision: string): Plan {
+  return { title, prompt, steps: [first, second, decision] };
+}
+
+const pages = new Map<string, MeetingFocus>();
+function add(path: string, workflow: string, agenda = reviewPlan(workflow)) {
+  const key = "page." + path.slice(1).replaceAll("/", ".");
+  pages.set(path, { href: `/book?assessment=${key}`, workflow, plan: agenda });
+}
+
+for (const tool of Object.keys(calculators) as Tool[]) {
+  add("/tools/" + tool, toolIndex[tool].title, plan(calculators[tool], "Choose the source of truth and who can clear the difference."));
+}
+
+const reviews: Record<string, [string, ...Review]> = {
+  "/pricing": ["brainOS pricing", "Scope a brainOS quote", "Which workflow, systems and monthly volume should the quote cover?",
+    "Walk through one task at normal and peak volume.", "Separate setup, workflow apps, recurring charges and overages."],
+  "/trust": ["Access and implementation review", "Review access and controls", "Which record or action needs restricted access?",
+    "Choose a role and the records it must never see.", "Test revoked access, approval and how to pause a change."],
+  "/integrations": ["Software integrations", "Check a connection", "Which system, edition and action should we verify?",
+    "Identify the source record and how fresh it must be.", "Test a missing permission before considering writes."],
+  "/integrations/highway": ["Highway", "Check a Highway lookup", "Which carrier detail needs independent verification?",
+    "Trace a carrier match to the source record.", "Test a conflicting identifier and a stale result."],
+  "/integrations/truckstop": ["Truckstop", "Review a Truckstop posting", "Who can post or change a load on your load board?",
+    "Compare a sample load with a draft posting.", "Check a changed rate and an unauthorized update."],
+  "/integrations/microsoft-365": ["Microsoft 365 mail", "Review mailbox permissions", "Which mailbox and attachments can the reviewer read?",
+    "Trace a request to a message in a shared mailbox.", "Test a restricted attachment and a draft awaiting approval."],
+  "/compare": ["Software comparison", "Compare two options", "Which tools should we test on the same task?",
+    "Set one expected result for both options.", "Compare a missing record and the cost of a correction."],
+  "/compare/brain-os-vs-workflow-automation": ["brainOS vs. workflow automation", "Test an automation rule", "Where does your current rule need a judgment call?",
+    "Follow one case through the existing rule.", "Compare how a conflicting instruction reaches a human reviewer."],
+  "/tools": ["Operations tools", "Choose a calculation", "Which cost or balance should we verify?",
+    "Pick a worksheet and the records needed for one row.", "Change one assumption and explain the difference."],
+  "/pilots": ["Industry pilot kits", "Choose a pilot", "Which industry and decision should the sample test cover?",
+    "Choose one workflow and a record with a known answer.", "Try a difficult exception and agree when to stop."],
+  "/research/workflow-costs": ["Financial workflow assessment", "Test a cost assumption", "Which example should we repeat with a different assumption?",
+    "Reproduce the starting amount from the sample records.", "Vary one input and separate the amount at risk from actual savings."],
+};
+for (const [path, [topic, ...review]] of Object.entries(reviews)) {
+  add(path, topic, plan(review, "Name the reviewer, the evidence needed and the next decision."));
+}
+
+const named = {
+  "/guides/freight-commission-audit": "Margins commissions", "/guides/unbilled-loads": "Freight billing",
+  "/guides/mcleod-order-entry": "McLeod order entry", "/research/freight-operations": "Margins commission review",
+  "/integrations/mcleod": "McLeod TMS", "/integrations/microsoft-teams": "Microsoft Teams",
+  "/compare/brain-os-vs-ai-assistants": "brainOS vs. general AI assistants",
+  "/compare/brain-os-vs-in-house": "brainOS vs. an internal build",
+  "/compare/margins-vs-spreadsheets": "Margins vs. spreadsheets", "/compare/margins-vs-tms": "Margins vs. TMS reports",
+  "/enterprise": "Enterprise rollout and business case",
+  "/margins": "Margins", "/margins/pricing": "Margins pricing", "/margins/proof": "Margins commission evidence",
+};
+for (const [path, topic] of Object.entries(named)) add(path, topic);
+
+export function commercialMeeting(path: string) {
+  const focus = pages.get(path);
+  if (!focus) throw new Error("Missing commercial meeting for " + path);
+  return focus;
+}
+
+function quote(product: string, slug: string, prompt: string, task: string): MeetingFocus {
+  return {
+    href: `/book?assessment=quote.${slug}`,
+    workflow: product + " quote",
+    plan: {
+      title: "Review pricing for " + product, prompt,
+      steps: [task, "Compare normal and peak volume, system access and review effort.", "Identify the approver and request a written breakdown of first-year charges."],
+    },
+  };
+}
+export const quoteChoices = [
+  quote("brainOS", "brain-os", "Which workflow and integrations should we price?", "Separate a lookup, a draft and an approved change."),
+  quote("Financial Ops", "financial-ops", "Which ledger, deposit or invoice should we reconcile?", "Trace a sale through fees to the bank deposit."),
+  quote("Endurance CRM", "crm", "Which deal updates should your team review?", "Compare a suggested change with the original conversation."),
+  quote("Looking Glass", "looking-glass", "Which engineering handoff should we evaluate?", "Walk a sample change from a review request to acceptance."),
+];
+const buying = (Object.keys(evaluations) as Evaluation[]).map(evaluationMeeting);
+const byKey = new Map([...pages.values(), ...quoteChoices, ...buying].map(focus => [focus.href.split("=")[1], focus]));
+
+export function commercialForKey(key: unknown) {
+  return typeof key === "string" ? byKey.get(key) : undefined;
+}
