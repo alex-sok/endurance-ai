@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sections, sectors } from "../lib/industry-pages.ts";
+import { guideIndustries, sections, sectors } from "../lib/industry-pages.ts";
+import { industries } from "../lib/booking-intake.ts";
 import { industryMeeting, meetingForKey } from "../app/book/industry-meetings.ts";
 import { reviewPlan } from "../app/book/review-plan.ts";
+
+test("visitors can select every industry in the guides when booking", () => {
+  for (const { name } of guideIndustries) assert.ok(industries.includes(name), name);
+});
 
 test("165 guide routes preserve the same agenda on a direct visit", () => {
   const seen = new Set();

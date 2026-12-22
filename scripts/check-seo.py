@@ -938,7 +938,7 @@ for url, path, headers, doc in documents:
 
 booking_page = pages["/book"]
 assert booking_page.form_methods == ["post"], "Booking details must never appear in a GET URL"
-assert booking_page.required == {"name", "company", "email"}, booking_page.required
+assert booking_page.required == {"name", "company", "email", "title", "industry", "message"}, booking_page.required
 assert "mailto:hello@endurancelabs.ai" in booking_page.section_links["main"]
 for path in ("/pricing", "/demos", "/case-studies", "/use-cases", "/use-cases/freight-brokerage"):
     assert commercial_booking(path) in pages[path].section_links["main"], (path, "missing in-page booking path")

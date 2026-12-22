@@ -7,6 +7,8 @@ import { reviewPlan, type Plan, type MeetingFocus } from "../book/review-plan";
 import { DemoAgenda } from "../book/demo-agenda";
 import styles from "../book/demo.module.css";
 import { discoveryOptions, rememberSearchEntry, searchEntry } from "@/lib/search-referral";
+import { companySizes, industries, monthlyBudgets, startTimes } from "@/lib/booking-intake";
+import { HStack, Stack } from "@astryxdesign/core/Stack";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { agendaSuggestion, selectedWorkflow } from "./assessment";
 import { analyticsEnabled, watchDiscovery, trackDiscovery } from "./discovery";
@@ -52,6 +54,8 @@ type Context = {
 export function ContactForm({ source, workflow, messages, onClose, plan: agenda }: Context & { onClose?: () => void }) {
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
   const demo = source === "meeting";
+  const booking = demo || (source === "app-store" && !onClose);
+  const [choices, setChoices] = useState({ industry: "", team: "", budget: "", timeline: "", discovery: "" });
   const [selected, setSelected] = useState("");
   const suggestion = useSyncExternalStore(subscribe,
     () => demo ? agendaSuggestion(analyticsEnabled(), workflow) : "", () => "");
@@ -79,7 +83,9 @@ export function ContactForm({ source, workflow, messages, onClose, plan: agenda 
           ...(source === "advisor" ? { type: "lead-capture", messages: messages?.slice(-8).map(m => ({role:m.role,content:m.content.slice(0,2000)})) } : {}),
         }),
       });
-      if (response.status === 400) return setError("Check your name, company and work email.");
+      if (response.status === 400) return setError(booking
+        ? "Check your contact details, industry, role and description."
+        : "Check your name, company and work email.");
       if (response.status === 429) return setError("Too many attempts. Please try again in a minute.");
       if (!response.ok) throw new Error();
       const result = await response.json();
@@ -94,48 +100,30 @@ export function ContactForm({ source, workflow, messages, onClose, plan: agenda 
   }
   if (meeting)
     return <Booking meeting={meeting} onClose={onClose} dialog={!!onClose && source !== "advisor"}
-      expanded={demo || (source === "app-store" && !onClose)} />;
-  const role = (
-    <label>
-      <span>
-        Your role <em>Optional</em>
-      </span>
-      <input
-        name="title"
-        autoComplete="organization-title"
-        maxLength={100}
-        placeholder="Operations"
-      />
-    </label>
-  );
-  const details = (
-    <div className="el-pair">
+      expanded={booking} />;
+
+  function selectField(name: keyof typeof choices, label: string, placeholder: string, options: readonly string[]) {
+    const required = name === "industry";
+    return (
       <label>
-        <span>Company size <em>Optional</em></span>
-        <span className="el-select">
-          <select name="team" defaultValue="">
-            <option value="">Select a range</option>
-            {["1–10", "11–50", "51–200", "201–1,000", "1,001+"].map((size) => (
-              <option key={size}>{size} people</option>
-            ))}
+        <HStack as="span" className={styles.caption} vAlign="center" wrap="wrap" gap={1.5}>
+          {label}{!required && <em>Optional</em>}
+        </HStack>
+        <Stack as="span" className="el-select" gap={0}>
+          <select name={name} required={required} value={choices[name]}
+            onChange={event => setChoices({ ...choices, [name]: event.target.value })}>
+            <option value="">{placeholder}</option>
+            {options.map(option => <option key={option}>{option}</option>)}
           </select>
-          <ChevronDown size={16} />
-        </span>
+          <ChevronDown size={16} aria-hidden />
+        </Stack>
       </label>
-      <label>
-        <span>How did you find us? <em>Optional</em></span>
-        <span className="el-select">
-          <select name="discovery" defaultValue="">
-            <option value="">Select a source</option>
-            {discoveryOptions.map((option) => <option key={option}>{option}</option>)}
-          </select>
-          <ChevronDown size={16} />
-        </span>
-      </label>
-    </div>
-  );
+    );
+  }
+  const size = selectField("team", "Company size", "Select a range", companySizes);
+  const discovery = selectField("discovery", "How did you find us?", "Select a source", discoveryOptions);
   return (
-    <div className="el-inquiry">
+    <Stack className="el-inquiry" gap={0}>
       {(!demo || onClose) && <p className="el-kicker">{demo && workflow ? workflow : label}</p>}
       <h2 id={onClose && source !== "advisor" ? "inquiry-heading" : undefined}>
         {demo && !onClose ? "Your details" : plan?.title ?? title}
@@ -149,7 +137,7 @@ export function ContactForm({ source, workflow, messages, onClose, plan: agenda 
         <p>To schedule without JavaScript, email <a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai</a>.</p>
       </noscript>
       <form method="post" onSubmit={submit}>
-        <div className="el-pair">
+        <Stack className="el-pair" gap={0}>
           <label>
             Full name
             <input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={120} placeholder="Jordan Lee" />
@@ -165,8 +153,8 @@ export function ContactForm({ source, workflow, messages, onClose, plan: agenda 
               placeholder="you@work.com"
             />
           </label>
-        </div>
-        <div className={demo ? undefined : "el-pair"}>
+        </Stack>
+        <Stack className="el-pair" gap={0}>
           <label>
             Company
             <input
@@ -178,30 +166,50 @@ export function ContactForm({ source, workflow, messages, onClose, plan: agenda 
               placeholder="Company name"
             />
           </label>
-          {!demo && role}
-        </div>
-        {!demo && details}
+          <label>
+            <HStack as="span" vAlign="center" gap={1.5}>
+              Your role{!booking && <em>Optional</em>}
+            </HStack>
+            <input name="title" autoComplete="organization-title" required={booking}
+              pattern=".*\S.*" maxLength={100} placeholder="Operations manager" />
+          </label>
+        </Stack>
+        <Stack className="el-pair" gap={0}>
+          {booking ? selectField("industry", "Industry", "Select your industry", industries) : size}
+          {booking ? size : discovery}
+        </Stack>
+        {booking && choices.industry === "Other" && (
+          <label>
+            Which industry are you in?
+            <input name="otherIndustry" required pattern=".*\S.*" maxLength={100} placeholder="Industry name" />
+          </label>
+        )}
         <label>
-          <span>
-            {demo ? "Where does the work slow down?" : "What would you like to improve?"} <em>Optional</em>
-          </span>
+          <HStack as="span" vAlign="center" wrap="wrap" gap={1.5}>
+            {booking ? "Where does the work slow down?" : "What would you like to improve?"}
+            {!booking && <em>Optional</em>}
+          </HStack>
           <textarea
             maxLength={1000}
             rows={2}
             name="message"
+            required={booking}
+            onChange={({ currentTarget }) => currentTarget.setCustomValidity(
+              booking && !currentTarget.value.trim() ? "Briefly describe the problem you’d like to solve." : ""
+            )}
             placeholder={plan?.prompt ?? "A workflow, a bottleneck, or a question for our team…"}
           />
         </label>
+        {booking && (
+          <Stack className={"el-pair " + styles.planning} gap={0}>
+            {selectField("budget", "Monthly budget (USD)", "Select a range", monthlyBudgets)}
+            {selectField("timeline", "Project start", "Select timing", startTimes)}
+            {discovery}
+          </Stack>
+        )}
         {suggestion && <CheckboxInput label={"Add to my meeting request · " + suggestion}
           description="Only the topic names will be shared. Your figures stay in this tab."
           value={selected === suggestion} onChange={checked => setSelected(checked ? suggestion : "")}/>}
-        {demo && (
-          <details className="el-more">
-            <summary>More about your team <em>(optional)</em></summary>
-            {role}
-            {details}
-          </details>
-        )}
         <input hidden aria-hidden="true" name="website" autoComplete="off" tabIndex={-1} />
         {error && (
           <p role="alert" className="el-error">
@@ -224,7 +232,7 @@ export function ContactForm({ source, workflow, messages, onClose, plan: agenda 
           Skip for now
         </button>
       )}
-    </div>
+    </Stack>
   );
 }
 

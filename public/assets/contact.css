@@ -34,9 +34,6 @@ html:has(#contact-dialog[open]) {overflow:hidden}
 .el-inquiry .el-pair label {grid-template-rows:1fr auto}
 .el-inquiry label {display:grid;min-width:0;gap:.35rem;color:#dfe0e3;font-size:.835rem;font-weight:480}
 .el-inquiry :is(label,summary) em {font-size:.77rem;font-style:normal;color:#9a9da6;font-weight:400}
-.el-inquiry .el-more summary {display:list-item;list-style:revert;cursor:pointer;color:#c4c7cc;font-size:.83rem;padding-block:.3rem}
-.el-inquiry .el-more summary:hover {color:white}
-.el-inquiry .el-more > :not(summary) {margin-top:.8rem}
 .el-inquiry :is(input,textarea,select,.el-times button) {
   margin:0;padding:.6rem .76rem;border-radius:.55rem;border:1px solid #ffffff22;
   min-height:2.56rem;min-width:0;width:100%;background:#0e0f11;color:#f1f2f3;
