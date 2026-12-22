@@ -483,3 +483,30 @@ test("a missing sender leaves the calendar receipt intact and never tries a fall
     }
   });
 });
+
+test("production walkthrough sends the site design and link once, without a preview label", async () => {
+  const guest = lead("walkthrough.test", { name: "Casey Rivera" });
+  const { ticket, host } = await (await send(submit, guest)).json();
+  const before = emails.length;
+  await inEnvironment("production", "production", async () => {
+    const confirm = { ticket, action: "confirm", start: slot.start, timeZone: "America/Los_Angeles" };
+    assert.equal((await send(schedule, confirm)).status, 200);
+    assert.equal((await send(schedule, confirm)).status, 200);
+    assert.equal(emails.length, before + 1);
+    const { body } = emails.at(-1);
+    assert.equal(body.from, "Endurance <notifications@endurancelabs.ai>");
+    assert.equal(body.subject, "Your Endurance walkthrough is confirmed");
+    assert.equal(body.reply_to, host + "@endurancelabs.ai");
+    assert.deepEqual(body.to, [guest.email]);
+    for (const path of ["endurance-logo-white.png", "home/waterfront.webp"]) {
+      assert.ok(body.html.includes('src="https://endurancelabs.ai/assets/' + path + '"'));
+    }
+    assert.ok(body.html.includes('href="' + meetLink + '"'));
+    for (const part of [body.html, body.text]) {
+      assert.ok(part.includes("Hi Casey,"));
+      assert.ok(part.includes("Pacific Time"));
+      assert.ok(part.includes("Join Google Meet"));
+      assert.doesNotMatch(part, /test\.endurancelabs|preview|staging|Jamie/i);
+    }
+  });
+});
