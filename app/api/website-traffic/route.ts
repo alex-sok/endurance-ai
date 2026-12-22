@@ -23,6 +23,8 @@ export const POST = handleSchedule(async (run) => {
     server = await readServerTraffic(store(), period.day);
   } catch { /* A missing or invalid snapshot must not suppress the report. */ }
   console.info("Website traffic server counts",period.day,server ? "ready" : "unavailable");
+  if (server) console.info("Website traffic breakdowns", "pages", server.pages ? "ready" : "unavailable",
+    "referrers", server.sources ? "ready" : "unavailable");
   const summary = renderServerTraffic(server);
   let report;
   try {

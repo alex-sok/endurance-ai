@@ -14,7 +14,16 @@ The existing website database keeps a short-lived delivery receipt per day. An u
 
 The server section covers public page requests with or without an analytics opt-in. The 7 AM Pacific desktop refresh queries [Vercel Observability](https://vercel.com/docs/cli/metrics) through the existing CLI session. It counts successful HTML GETs for the production hostname and public page inventory. It requires an HTML Accept header and excludes prefetches, all [bot signals](https://vercel.com/docs/bot-management) including the unknown category, and common automated clients such as the site's publishing checks. Some automation can pass these filters. Some genuine visitors can be missed, including navigations served entirely from the browser cache.
 
-Vercel computes the distinct IP count once over each full Pacific day across all included pages. This estimates reach. Multiple people can share an address and one person can use several. Refreshes and repeat visits can generate multiple requests. The query returns aggregate numbers only. No individual addresses or user agents are exported. The desktop stores only dates and filtered totals in a separate cache entry for that day, which expires after two days.
+Vercel computes the distinct IP count once over each full Pacific day across all included pages. This estimates reach. Multiple people can share an address and one person can use several. Refreshes and repeat visits can generate multiple requests.
+
+The top five public pages and traffic sources use the same day, public paths and filters as the server request count. Both breakdowns count requests. A visit that starts on Google and continues through three other pages can contribute one Google referral and three internal requests.
+
+- **Top pages** ranks the public paths by request count. Home is the root path. Ties use alphabetical path order.
+- **External** counts requests with an off-site referrer. The report lists up to five leading sources. Vercel matches recognized search, social and AI hosts. Remaining external requests appear under Other sites.
+- **Direct or unknown** covers missing referrers. A browser or app can omit the referrer even when a link led to the site.
+- **Internal** covers referrals from the site and its subdomains.
+
+Each breakdown must reconcile to the daily total before publication. A failed breakdown appears as unavailable and leaves valid totals intact. The refresh returns no individual IP addresses, user agents or raw referral URLs. Its two-day cache holds dates, aggregate counts, approved public paths and fixed source labels.
 
 The [project Web Analytics API](https://vercel.com/docs/analytics/web-analytics-api) supplies the opt-in section, including visitors, page views, top pages, referrals and events. An empty day means no opted-in views were recorded. The two sections overlap and should never be added together. If either source fails, the other can still be delivered. A missing server refresh shows unavailable for that day. An unavailable previous week omits the comparison.
 
@@ -41,7 +50,7 @@ Omit a Google flag if its data is unavailable. To update the private cache, appe
 
 ## Checking delivery
 
-At 7 AM Pacific, run `node scripts/sync-server-traffic.mjs --project "$WEBSITE_NEON_PROJECT" --publish` before collecting search rankings. It uses the existing signed-in Vercel and Neon CLIs, verifies the stored counts and never calls Slack. Run this refresh independently so Search Console issues cannot block it. The Mac must be awake with Codex running for the refresh. Vercel delivers the report independently.
+At 7 AM Pacific, run `node scripts/sync-server-traffic.mjs --project "$WEBSITE_NEON_PROJECT" --publish` before collecting search rankings. It uses the existing signed-in Vercel and Neon CLIs, verifies the stored counts and never calls Slack. Exit code 2 means a page or referral breakdown was unavailable. A retry can retain a verified breakdown only for the same day and identical server totals. Run this refresh independently so Search Console issues cannot block it. The Mac must be awake with Codex running for the refresh. Vercel delivers the report independently.
 
 Omit `--publish` for a read-only preview of the server totals. Run `node scripts/preview-traffic.mjs` to preview opt-in counts locally. Use Node 24 and run `node --test scripts/website-traffic.test.mjs scripts/server-traffic.test.mjs scripts/traffic-rankings.test.mjs scripts/site-metrics.test.mjs` for fixture tests.
 

@@ -9,11 +9,21 @@ import { api, websiteDB, websiteScope } from "./traffic-sources.mjs";
 
 export async function saveServerTraffic(sql,input,day) {
   const value = validateServerTraffic(input,day);
+  // If a retry loses one breakdown, reuse it only for the exact same day
+  // and filtered totals. Never mix counts from different days.
+  if (!value.pages || !value.sources) {
+    const prior = await readServerTraffic(sql,day).catch(() => null);
+    if (prior && isDeepStrictEqual(prior.current,value.current)) {
+      if (prior.pages) value.pages ??= prior.pages;
+      if (prior.sources) value.sources ??= prior.sources;
+    }
+  }
   await sql`insert into web.receipts (id,payload,expires)
     values (${serverTrafficId(day)},${JSON.stringify(value)},now() + interval '2 days')
     on conflict (id) do update set payload=excluded.payload, expires=excluded.expires`;
   const stored = await readServerTraffic(sql,day);
   if (!isDeepStrictEqual(stored,value)) throw new Error("Readback mismatch");
+  return stored;
 }
 
 async function run() {
@@ -25,8 +35,13 @@ async function run() {
   if (!values.publish) return;
   const sql = websiteDB(values.project);
   try {
-    await saveServerTraffic(sql,data,day);
+    const stored = await saveServerTraffic(sql,data,day);
     console.log("Verified server traffic",day);
+    if (stored.pages && stored.sources) console.log("Verified public page and referral counts");
+    else {
+      console.warn("Partial server refresh. Check the unavailable breakdown.");
+      process.exitCode = 2;
+    }
   } finally { await sql.end({timeout:5}); }
 }
 
