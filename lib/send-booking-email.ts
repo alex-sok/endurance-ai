@@ -24,7 +24,6 @@ export async function sendBookingEmail(booking: Confirmation) {
   try {
     const resend = new Resend(key);
     const email = bookingEmail(booking);
-    if (!email.attachments) console.warn("[booking] Calendar UID unavailable, sending confirmation only");
     if (staging) email.subject = "[Staging] " + email.subject;
     const idempotencyKey = "booking-confirmation/" + booking.bookingId;
     // Bound the wait, including a single safe retry for a transient failure.
