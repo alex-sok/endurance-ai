@@ -9,11 +9,11 @@ export function stagingEmail() {
 
 // No outbound email from local development or arbitrary branch deployments.
 // The recipient is the guest from the signed ticket, never a client override.
-export async function sendBookingEmail(booking: Confirmation, sample = false) {
+export async function sendBookingEmail(booking: Confirmation) {
   const staging = stagingEmail();
   if (staging) {
     if (!/^(alex|ramzy)(\+[a-z0-9._-]+)?@endurancelabs\.ai$/i.test(booking.email)) return;
-  } else if (sample || process.env.VERCEL_ENV !== "production" || process.env.VERCEL_TARGET_ENV !== "production") {
+  } else if (process.env.VERCEL_ENV !== "production" || process.env.VERCEL_TARGET_ENV !== "production") {
     return;
   }
   const key = process.env.BOOKING_RESEND_API_KEY;
@@ -23,8 +23,8 @@ export async function sendBookingEmail(booking: Confirmation, sample = false) {
   }
   try {
     const resend = new Resend(key);
-    const email = bookingEmail(booking, sample ? "email" : undefined);
-    if (staging) email.subject = (sample ? "[Staging sample · No meeting booked] " : "[Staging] ") + email.subject;
+    const email = bookingEmail(booking);
+    if (staging) email.subject = "[Staging] " + email.subject;
     const idempotencyKey = "booking-confirmation/" + booking.bookingId;
     // Bound the wait, including a single safe retry for a transient failure.
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -32,7 +32,7 @@ export async function sendBookingEmail(booking: Confirmation, sample = false) {
         { ...email, to: [booking.email] },
         { idempotencyKey, signal: AbortSignal.timeout(2500) },
       );
-      if (data?.id) return true;
+      if (data?.id) return;
       if (error?.statusCode && error.statusCode < 500) break;
     }
     console.error("[booking] Confirmation email not accepted");

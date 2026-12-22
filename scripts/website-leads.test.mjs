@@ -467,26 +467,19 @@ test("only staging serves the read-only sample and downloadable multipart email"
   assert.deepEqual([emails.length, meetings.length], before);
 });
 
-test("the optional delivery check is authenticated, staging only and cannot send to a supplied address", async () => {
-  const { POST: check } = await import("../app/book/confirmation-preview/route.ts");
-  const key = randomUUID();
-  const trigger = (value) => check(new Request("https://test.endurancelabs.ai/book/confirmation-preview?to=out@example.com", {
-    method: "POST", headers: { authorization: "Bearer " + value },
-  }));
+test("a missing sender leaves the calendar receipt intact and never tries a fallback provider", async () => {
+  const { ticket } = await (await send(submit, lead("missing-sender.test"))).json();
   const before = emails.length, invites = meetings.length;
-  process.env.BOOKING_EMAIL_TEST_SECRET = key;
-  try {
-    await inEnvironment("production", "production", async () => assert.equal((await trigger(key)).status, 404));
-    await inEnvironment("preview", "staging", async () => {
-      assert.equal((await trigger("wrong")).status, 404);
-      assert.equal((await trigger(key)).status, 204);
-      delete process.env.BOOKING_EMAIL_TEST_SECRET;
-      assert.equal((await trigger(key)).status, 404);
-    });
-    assert.equal(meetings.length, invites);
-    assert.equal(emails.length, before + 1);
-    assert.deepEqual(emails.at(-1).body.to, ["alex@endurancelabs.ai"]);
-    assert.match(emails.at(-1).body.subject, /No meeting booked/);
-    assert.doesNotMatch(emails.at(-1).body.html, /out@example.com/);
-  } finally { delete process.env.BOOKING_EMAIL_TEST_SECRET; }
+  await inEnvironment("production", "production", async () => {
+    const key = process.env.BOOKING_RESEND_API_KEY;
+    delete process.env.BOOKING_RESEND_API_KEY;
+    try {
+      const result = await send(schedule, { ticket, action: "confirm", start: slot.start });
+      assert.deepEqual(await result.json(), { ok: true, ...slot });
+      assert.equal(meetings.length, invites + 1);
+      assert.equal(emails.length, before);
+    } finally {
+      process.env.BOOKING_RESEND_API_KEY = key;
+    }
+  });
 });

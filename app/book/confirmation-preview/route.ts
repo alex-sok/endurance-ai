@@ -1,6 +1,5 @@
 import { bookingEmail } from "@/lib/booking-email";
-import { sendBookingEmail, stagingEmail } from "@/lib/send-booking-email";
-import { equal } from "@/lib/security-store";
+import { stagingEmail } from "@/lib/send-booking-email";
 
 export const dynamic = "force-dynamic";
 
@@ -54,28 +53,13 @@ export function GET(request: Request) {
     return new Response(exampleFile(message), { headers });
   }
   const other = host === "alex" ? "Ramzy" : "Alex";
-  const review = `<nav style="padding:1em;text-align:center;font:10.5pt/1.8 Arial,sans-serif">
+  const review = `<nav style="padding:1.2em 0.75em;text-align:center;font:10.5pt/1.8 Arial,sans-serif">
     <strong>Staging preview · No meeting booked</strong><br>
     ${message.subject}<br>
-    <a href="?host=${other.toLowerCase()}">View ${other}’s version</a> ·
-    <a href="?host=${host}&amp;format=text">Plain text</a> ·
-    <a href="?host=${host}&amp;format=eml">Download email</a>
+    <a style="color:inherit;text-underline-offset:0.2em" href="?host=${other.toLowerCase()}">View ${other}’s version</a> ·
+    <a style="color:inherit;text-underline-offset:0.2em" href="?host=${host}&amp;format=text">Plain text</a> ·
+    <a style="color:inherit;text-underline-offset:0.2em" href="?host=${host}&amp;format=eml">Download email</a>
   </nav>`;
   headers.set("Content-Type", "text/html; charset=utf-8");
   return new Response(message.html.replace(/<body[^>]*>/, tag => tag + review), { headers });
-}
-
-// Opt-in delivery check for an operator. A fixed internal recipient, sample
-// and idempotency key keep this separate from visitor bookings.
-export async function POST(request: Request) {
-  const token = process.env.BOOKING_EMAIL_TEST_SECRET;
-  if (!stagingEmail() || !token || token.length < 32 ||
-      !equal(request.headers.get("authorization") || "", "Bearer " + token)) {
-    return new Response(null, { status: 404 });
-  }
-  const ok = await sendBookingEmail({
-    ...example, host: "ramzy", email: "alex@endurancelabs.ai",
-    bookingId: "sample-" + process.env.VERCEL_GIT_COMMIT_SHA,
-  }, true);
-  return new Response(null, { status: ok ? 204 : 502 });
 }
