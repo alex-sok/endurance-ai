@@ -2,6 +2,8 @@
 import argparse
 import concurrent.futures
 import datetime as dt
+import gzip
+from io import BytesIO
 import hashlib
 import json
 from html.parser import HTMLParser
@@ -101,6 +103,12 @@ def inspect(url):
         raw = response.read(limit + 1)
         if len(raw) > limit:
             raise ValueError("Review large file")
+        if response.headers.get("Content-Encoding", "").lower() == "gzip":
+            # Some documentation sites return gzip even for identity requests.
+            with gzip.GzipFile(fileobj=BytesIO(raw)) as stream:
+                raw = stream.read(limit + 1)
+            if len(raw) > limit:
+                raise ValueError("Review large file")
         dest = response.geturl().split("?")[0].split("#")[0]
         if clio:
             if response.headers.get_content_type() != "application/json":
@@ -160,7 +168,7 @@ def check(row, previous):
                 message += " (Cloudflare browser challenge)"
             elif exc.headers.get("Server") == "AkamaiGHost":
                 message += " (Akamai access denied)"
-    except (URLError, OSError, LookupError, ValueError, subprocess.SubprocessError) as exc:
+    except (URLError, OSError, EOFError, LookupError, ValueError, subprocess.SubprocessError) as exc:
         state, message = "unverified", type(exc).__name__ if not isinstance(exc, ValueError) else str(exc)
     return dict(key=key, label=label, status=state, reason=message, **result)
 

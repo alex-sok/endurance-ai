@@ -640,6 +640,24 @@ def check_evidence(pages):
     pod = "/workflows/proof-of-delivery"
     assert "pod-software" in pages[pod].ids and all(v in copy[pod] for v in ("Shipwell", "ReadyTMS", "LoadStop")), pod
     assert "tests" in pages[research].ids
+    freight_hub = "/use-cases/freight-brokerage"
+    assert {"provider-workflows", "shipment-941"} <= pages[freight_hub].ids
+    assert "provider-study" in pages[research].ids
+    decisions = {
+        "commissions": "/workflows/commission-reconciliation",
+        "billing": "/guides/unbilled-loads",
+        "invoices": "/workflows/carrier-invoice-audit",
+        "delivery": pod,
+        "dispatch": "/guides/mcleod-order-entry",
+    }
+    for topic, route in decisions.items():
+        assert {"freight-test", "provider-review"} <= pages[route].ids
+        assert all(term in copy[route] for term in ("Freight broker", "3PL operator", "4PL coordinator", "Case 1 of 8")), topic
+        assert route + "#freight-test" in main[freight_hub] & main[research]
+        assert {research + "#provider-study", freight_hub + "#provider-workflows",
+                "/resources/freight-decisions/" + topic + ".csv", commercial_booking(route)} <= main[route], route
+    assert "commission-budget" in pages[decisions["commissions"]].ids
+    assert "Load two provider books" in copy["/guides/freight-commission-audit"]
     for replay in (pod, "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"):
         assert "replay" in pages[replay].ids and replay + "#replay" in main[research], replay
         assert {research + "#tests", "/resources/freight-tests/results.csv"} <= main[replay], replay
@@ -1140,7 +1158,14 @@ for name in files:
         outcomes = list(csv.DictReader(StringIO(payload.decode("utf-8-sig"))))
         assert len(outcomes) == len({(r["Component"], r["Fictional test case"]) for r in outcomes}) == 29
         assert all(r["Expected outcome"] and r["Expected outcome"] == r["Observed outcome"] for r in outcomes)
-print(f"Verified {len(files)} freight and purchasing files, including 29 controlled outcomes")
+for name in ("commissions.csv", "billing.csv", "invoices.csv", "delivery.csv",
+             "dispatch.csv", "answers.csv", "method.txt"):
+    asset = "resources/freight-decisions/" + name
+    assert "/" + asset in pages[research].links
+    headers, content = fetch("/" + asset)
+    assert headers.get_content_type() != "text/html"
+    assert content == (Path(__file__).resolve().parents[1] / "public" / asset).read_bytes(), asset
+print(f"Verified {len(files) + 7} freight and purchasing files, including 29 controlled outcomes and 40 logistics cases")
 review_file = "/resources/research-review.zip"
 published_pack = fetch(review_file)[1]
 assert published_pack == (Path(__file__).parent.parent / "public" / review_file.lstrip("/")).read_bytes()

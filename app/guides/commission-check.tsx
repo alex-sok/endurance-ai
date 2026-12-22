@@ -7,7 +7,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Link } from "@astryxdesign/core/Link";
-import { reviewRuns, sampleHistory, sampleDraft } from "./commission-review";
+import { bookDraft, bookHistory, reviewRuns, sampleHistory, sampleDraft } from "./commission-review";
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const usd = (amount: number) => dollars.format(amount / 100);
@@ -15,7 +15,14 @@ const usd = (amount: number) => dollars.format(amount / 100);
 export function CommissionCheck({ booking }: { booking: string }) {
   const [history, setHistory] = useState(sampleHistory);
   const [draft, setDraft] = useState(sampleDraft);
-  const { error, results } = reviewRuns(history, draft);
+  const [books, setBooks] = useState(false);
+  function example(multiple: boolean) {
+    setBooks(multiple);
+    setHistory(multiple ? bookHistory : sampleHistory);
+    setDraft(multiple ? bookDraft : sampleDraft);
+  }
+  const { error, results } = reviewRuns(history, draft, books);
+  const prefix = books ? "book, " : "";
   return <section id="prior-runs" className="wrap chapter ledger">
     <Stack gap={4} hAlign="start">
       <Heading level={2}>Did we already pay this broker?</Heading>
@@ -27,19 +34,26 @@ export function CommissionCheck({ booking }: { booking: string }) {
     <Stack gap={4}>
       <Stack direction="horizontal" hAlign="between" vAlign="center" gap={2} wrap="wrap">
         <Heading level={3}>{history === sampleHistory && draft === sampleDraft ? "Two sample weeks" : "Your comparison"}</Heading>
-        <Button className="inline" label="Reset example" size="sm" onClick={() => { setHistory(sampleHistory); setDraft(sampleDraft); }}/>
+        <Button className="inline" label="Reset example" size="sm" onClick={() => example(false)}/>
       </Stack>
+      <Text as="p">Two 3PLs can both call a load 807. Give each payer and client ledger a stable book ID. A 4PL reviewer should check each provider’s totals separately and send exceptions back to the payroll owner.</Text>
+      <Stack gap={2} hAlign="start">
+        <Button className="btn ghost" label={books ? "Restore the two books" : "Load two provider books"} onClick={() => example(true)}/>
+        <Text as="p" type="supporting">Loading either example replaces both lists. Book IDs group sample rows. They provide no access controls.</Text>
+      </Stack>
+      {books && history === bookHistory && draft === bookDraft && <Text as="p">In the example, EAST already paid $480. WEST paid $400 and reversed $20. Review a $20 difference for B1 and a separate $200 share for B2. Use a complete history per book.</Text>}
       <Text as="p" color="secondary">Use fictional IDs. Edit up to 250 rows per list in this tab. Separate fields with commas or tabs. Omit headers, currency signs and thousands separators.</Text>
-      <TextArea label="Closed runs · week, load, broker, deal, net paid ($)" value={history} onChange={setHistory} rows={3} hasSpellCheck={false}/>
-      <TextArea label="Draft · load, broker, deal, margin ($), share (%), adjustment ($)" value={draft} onChange={setDraft} rows={5} hasSpellCheck={false}/>
+      <TextArea label={"Closed runs · " + prefix + "week, load, broker, deal, net paid ($)"} value={history} onChange={setHistory} rows={3} hasSpellCheck={false}/>
+      <TextArea label={"Draft · " + prefix + "load, broker, deal, margin ($), share (%), adjustment ($)"} value={draft} onChange={setDraft} rows={5} hasSpellCheck={false}/>
       <Text as="p" type="supporting">Enter 15 for 15%. Use the full eligible margin on each split line and include every earner on the load. Enter one net payment per week, load, broker and deal.</Text>
       <output aria-live="polite">{error || (results?.length + " draft lines checked")}</output>
       {results?.map((row, index) => <Stack as="article" gap={1} key={index}>
-        <Text weight="semibold">{row.load} · {row.broker} · {row.label}</Text>
+        <Text weight="semibold">{row.book && row.book + " · "}{row.load} · {row.broker} · {row.label}</Text>
         <Text as="p" color="secondary">Calculated {usd(row.amount)} · Matched {usd(row.prior)}{row.weeks.length > 0 && " (" + row.weeks.length + (row.weeks.length === 1 ? " week)" : " weeks)")}</Text>
         <Text>{row.difference === null ? "Resolve the exception before comparing amounts." : "Difference " + usd(row.difference)}</Text>
       </Stack>)}
       <Text as="p" type="supporting" color="secondary">Checks are limited to the rows entered. Confirm deal terms, missing weeks, corrections and split approvals with payroll. This exercise cannot authorize a payment.</Text>
+      <Link hasUnderline href="/workflows/commission-reconciliation#freight-test">Check which records should stop a pay run</Link>
     </Stack>
   </section>;
 }

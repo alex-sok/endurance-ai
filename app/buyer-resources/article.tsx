@@ -1,3 +1,5 @@
+import { FreightTest } from "@/app/freight-review/section";
+import { topicFor, studySourcesFor } from "@/app/freight-review/briefs";
 import { Finding } from "@/app/research/freight-operations/finding";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DeliveryOptions, deliverySources } from "./delivery-options";
@@ -94,6 +96,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   const sources = [...entry.sources];
   if (technical) sources.unshift(["Check documented systems and permissions", "/brain-os/technical#tools"]);
   const delivery = path === "/workflows/proof-of-delivery";
+  const test = topicFor(path);
   const commissions = path === "/workflows/commission-reconciliation";
   const destination = delivery ? "#morning-report" : commissions ? "#pay-run-test" : compare ? "#comparison" : "#example";
   const action = delivery ? "Try the morning report" : commissions ? "Test three pay decisions"
@@ -103,7 +106,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   return <Frame focus={focus} current={path}>
     <ArticleData path={path} product={margins ? "/margins" : "/"} headline={entry.headline}
       sources={[...new Set([reference.url, ...sources.map(([, href]) => href),
-        ...(delivery ? deliverySources : []), ...vendorSource(path)])]}/>
+        ...(delivery ? deliverySources : []), ...vendorSource(path), ...studySourcesFor(path)])]}/>
     <main id="main">
       <article className={styles.resources}>
         <header className={`wrap guide-intro ${styles.hero}`}>
@@ -127,6 +130,8 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
           {compare && <a href="#comparison">Comparison</a>}
           {delivery && <a href="#morning-report">Morning report</a>}
           {commissions && <a href="#pay-run-test">Pay run test</a>}
+          {test && <a href="#freight-test">3PL and 4PL test</a>}
+          {commissions && <a href="#commission-budget">Payroll costs</a>}
           <a href="#example">{compare ? "Test both options" : technical ? "Example" : "Steps"}</a>
           {delivery && <><a href="#pod-software">Compare tools</a><a href="#pilot-check">Pilot check</a></>}
           <a href="#evidence">Evidence</a>
@@ -135,6 +140,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
         {commissions && <><CommissionCases/><PracticalCheck subject="commission-reconciliation"/></>}
         {path === "/workflows/carrier-invoice-audit" && <Finding topic="carrier"/>}
         {delivery && <MorningReport/>}
+        {test && <FreightTest topic={test} booking={focus.href}/>}
         {compare && <ComparisonTable entry={entry} product={product}/>}
         {compare && <VendorCheck path={path}/>}
         <section className="wrap chapter ledger" id="example">
