@@ -687,6 +687,7 @@
   .hero-caption .harbor-intro {line-height:1.4; margin-top:.75rem}
   .hero-caption .hero-industry {margin-bottom:var(--spacing-2)}
   .hero-demo {margin-top:1rem}
+  .hero-demo .btn {padding-inline:var(--spacing-3)}
 }
 /* Keep the low scene labels above their pins when the intro sits beside the picture. */
 @media (width > 47.5rem), (width >= 40.625rem) and (height <= 33.75rem) {
