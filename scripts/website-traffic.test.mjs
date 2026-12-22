@@ -95,6 +95,7 @@ test("a website token without team metrics uses the production Web Analytics API
   for (const [url,options] of requests) {
     assert.equal(url.origin,"https://api.vercel.com");
     assert.equal(url.searchParams.get("projectId"),scope.projectIds[0]);
+    assert.equal(url.searchParams.get("teamId"),scope.ownerId);
     assert.equal(options.redirect,"error");
     if (options.method === "GET") {
       assert.match(url.pathname,/^\/v1\/query\/web-analytics\/(visits|events)\/aggregate$/);
@@ -107,7 +108,8 @@ test("a website token without team metrics uses the production Web Analytics API
 test("do not post false zeroes on missing opt-ins, incomplete days or rejected credentials", async t => {
   let mode = "empty";
   t.mock.method(globalThis,"fetch",async (url,options) => {
-    if (mode === "denied" || options.method === "POST") return new Response("secret details",{status:403});
+    if (options.method === "POST") return Response.json({error:{message:"Bad parameter: secret details"}},{status:400});
+    if (mode === "denied") return Response.json({error:{message:"Permission denied: secret details"}},{status:403});
     const {by,since,until} = Object.fromEntries(url.searchParams);
     return Response.json({version:1,query:{since,until:mode==="partial"?since:new Date(Date.parse(until)+1),groupBy:[by]},data:[]});
   });
@@ -117,7 +119,7 @@ test("do not post false zeroes on missing opt-ins, incomplete days or rejected c
   mode = "partial";
   await assert.rejects(scheduledTraffic(now,scope,"fixture"),/Incomplete Web Analytics day/);
   mode = "denied";
-  await assert.rejects(scheduledTraffic(now,scope,"fixture"),/^Error: Web Analytics rejected query \(403\)$/);
+  await assert.rejects(scheduledTraffic(now,scope,"fixture"),/^Error: Web Analytics rejected query \(403\) access$/);
 });
 
 test("Slack gets a single post per date and no fallback to lead alerts", async t => {
