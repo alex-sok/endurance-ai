@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, X } from "lucide-react";
 import { Booking, type Meeting } from "./booking";
+import { reviewPlan } from "../book/review-plan";
 import { DemoAgenda } from "../book/demo-agenda";
 import styles from "../book/demo.module.css";
 import { discoveryOptions, rememberSearchEntry, searchEntry } from "@/lib/search-referral";
@@ -57,6 +58,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [label, title, action] = modes[source];
+  const plan = demo ? reviewPlan(workflow) : undefined;
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!ready || busy) return;
@@ -135,7 +137,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
     <div className="el-inquiry">
       {(!demo || onClose) && <p className="el-kicker">{demo && workflow ? workflow : label}</p>}
       <h2 id={onClose && source !== "advisor" ? "inquiry-heading" : undefined}>
-        {demo && !onClose ? "Your details" : title}
+        {demo && !onClose ? "Your details" : plan?.title ?? title}
       </h2>
       <p className="el-help">
         {demo
@@ -186,9 +188,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
             maxLength={1000}
             rows={2}
             name="message"
-            placeholder={demo
-              ? "We check every revised drawing by hand before we send it to the field."
-              : "A workflow, a bottleneck, or a question for our team…"}
+            placeholder={plan?.prompt ?? "A workflow, a bottleneck, or a question for our team…"}
           />
         </label>
         {suggestion && <CheckboxInput label={"Add to my meeting request · " + suggestion}
@@ -287,7 +287,7 @@ export function ContactDialog() {
       {context?.source === "meeting" ? (
         <div className={styles.layout}>
           <div className={styles.panel}><ContactForm {...context} onClose={close} /></div>
-          <DemoAgenda />
+          <DemoAgenda workflow={context.workflow} />
         </div>
       ) : context && <ContactForm {...context} onClose={close} />}
       <button className="el-close" type="button" aria-label="Close contact form" onClick={close}>

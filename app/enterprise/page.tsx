@@ -26,7 +26,7 @@ export default function EnterpriseGuide() {
       <Copy>For a three-year comparison, add initial work, three years of operating costs and the switch-off cost. If a build costs $36,000 more up front but saves $1,200 per month, the difference takes 30 months to recover before financing or exit costs. A one-year contract alone cannot establish that result.</Copy>
     </Chapter>
     <Chapter id="rfp" label="03 · Request for proposals" title="What should an AI vendor prove in an RFP?"
-      links={{"/resources/vendor-scorecard.txt": "Download the vendor scorecard (TXT)", "/pilots": "Choose a test and quote brief", "/trust": "Check approval and pause controls"}}>
+      links={{"/resources/vendor-scorecard.txt": "Download the vendor scorecard (TXT)", "/pilots": "Choose a test and quote brief", "/compare": "Compare workflows by industry", "/trust": "Check approval and pause controls"}}>
       <Copy>Require a demonstration with the same fictional records for every bidder. A restricted user must learn nothing from a protected document. Replaying an invoice must leave the balance unchanged. Rejecting a draft must leave the source untouched. Record the resulting IDs and timestamps and ask someone outside the demo team to reproduce the checks.</Copy>
       <Copy>Hold any bid that fails a required control or lacks evidence. For the rest, score verified accuracy out of 40, operating cost out of 25, integration effort out of 20 and support and exit out of 15. A bidder scoring 4 out of 5 for accuracy earns 32 of those 40 points. Keep the underlying evidence beside each score.</Copy>
     </Chapter>

@@ -6,6 +6,7 @@ type GuidePath = keyof typeof publicPages | "/#brain" | "/#work" | "/#how-it-wor
   | "/use-cases#industries" | "/use-cases#golf-courses" | "/integrations#freight" | "/workflows#freight-brokerage"
   | "/compare#freight-brokerage" | "/guides/freight-commission-audit#worksheet" | "/guides/freight-commission-audit#prior-runs"
   | "/workflows/commission-reconciliation#pay-run-test"
+  | "/pilots/freight-brokerage#quote" | "/compare/brain-os-vs-in-house#review-costs"
   | "/crm#example" | "/looking-glass#example";
 
 // Keep the full document navigation used by Frame. Its dialogs and standalone

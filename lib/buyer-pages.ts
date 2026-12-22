@@ -16,7 +16,7 @@ export const buyerPages = {
   },
   "/workflows/proof-of-delivery": {
     title: "Find Missing Proof of Delivery Before Invoicing | brainOS",
-    description: "See how brainOS flags delivered loads missing a POD and prepares carrier emails for approval. Try a freight brokerage’s three-day rule on a sample report.",
+    description: "Compare missing POD checks in ReadyTMS, Shipwell and brainOS. Review a missing signature, a document count and a carrier follow-up before billing.",
     type: "article",
   },
   "/workflows/rate-confirmation": {
@@ -84,7 +84,7 @@ export const buyerPages = {
   },
   "/compare/margins-vs-tms": {
     title: "Margins vs. TMS Commission Reports | Endurance",
-    description: "Evaluate native TMS commission reporting against Margins. Test split changes, blocked exceptions and statement history using a closed pay run.",
+    description: "Compare TMS commission reports, Strong Tower CheckPoint and Margins. Check split rules, pricing and duplicate payments across closed pay runs.",
     type: "article",
   },
 } as const;

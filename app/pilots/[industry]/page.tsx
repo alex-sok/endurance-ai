@@ -102,16 +102,19 @@ export default async function Pilot(props: Props) {
           <a className="btn" href={"/resources/quote-briefs/" + slug + "-quote-brief.txt"} data-quote-brief={tool} download><Download aria-hidden="true"/>Download quote brief (TXT)</a>
         </Stack>
         <Stack gap={3} className="ledger-text">
+          <Heading level={3}>Who signs off on the pilot?</Heading>
+          <Text as="p">Ask the {plan.owner.toLowerCase()} to review any differences. Bring the monthly count, the busiest week and time spent on corrections. Agree on a maximum cost per check before requesting a quote.</Text>
           <Heading level={3}>How do we calculate cost per check?</Heading>
           <Text as="p">Add setup, twelve months of fees, usage and staff time, including corrections. Divide by the number of completed checks in that year. Count each result once, even if it took two attempts.</Text>
           <Heading level={3}>{brief.scenario}</Heading>
           <Text as="p">{brief.test}</Text>
           <Text as="p"><strong>Pause the test if this happens.</strong> {brief.stop}</Text>
+          <Link hasUnderline href="/enterprise#rfp">Download the vendor scorecard and compare bids</Link>
           <Link hasUnderline href="/tools/ai-agent-roi#review-rate">Calculate the cost of review and corrections</Link>
         </Stack>
       </section>
       <section className="wrap contact"><h2>Compare your findings.</h2>
-        <a className="btn" href="/book" data-workflow={plan.title}>Review a pilot with us</a>
+        <a className="btn" href="/book" data-workflow={plan.title}>Review the pilot and quote</a>
       </section>
     </main>
   </Frame>;

@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
 import { StructuredData } from "@/app/structured-data";
-import { featuredIndustries } from "@/lib/industry-pages";
+import { guideIndustries } from "@/lib/industry-pages";
 import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
 import { pilotPath } from "@/lib/pilots";
 import { planFor } from "./plan";
@@ -14,7 +14,7 @@ export const metadata = pageMetadata("/pilots");
 
 export default function Pilots() {
   const title = "AI workflow pilot kits by industry";
-  const plans = featuredIndustries.map(({ slug }) => planFor(slug));
+  const plans = guideIndustries.map(({ slug }) => planFor(slug));
   return <Frame current="/pilots">
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/pilots", name: title,
@@ -46,6 +46,9 @@ export default function Pilots() {
           <p>Keep production writes disabled if a restricted user can change a record, a failed save goes unnoticed or a retry creates a duplicate.</p>
           <nav className={ui.links} aria-label="Evaluate a pilot">
             <GuideLink href="/tools/ai-agent-roi">Calculate AI agent ROI</GuideLink>
+            <a href="/resources/research-review.zip" download>Download all 12 exercise sets and answer keys (ZIP)</a>
+            <a href="/enterprise#rfp">Score vendors against your requirements</a>
+            <GuideLink href="/compare">Compare tools by workflow</GuideLink>
             <a href="/trust#recovery">Test failure recovery</a>
           </nav>
         </div>

@@ -3,7 +3,7 @@ import { buyerPages } from "./buyer-pages.ts";
 import { financePages } from "./finance-guides.ts";
 import { founderNames } from "./founders.ts";
 import { toolPages } from "./operations-tools.ts";
-import { featuredIndustries, guideIndustries, industryPages } from "./industry-pages.ts";
+import { guideIndustries, industryPages } from "./industry-pages.ts";
 import { walkthroughPages } from "./walkthroughs.ts";
 import { releaseDates } from "./release-history.ts";
 import { pilotPages } from "./pilots.ts";
@@ -157,7 +157,7 @@ export const publicPages = {
   },
   "/book": {
     title: "Book a 30-Minute brainOS Walkthrough | Endurance AI Labs",
-    description: "Spend 30 minutes with Alex or Ramzy from Endurance. Walk through a job you’ve finished and learn where AI could help and how to check its work.",
+    description: "Walk through a pay run, freight bill, dispatch order or pilot budget with Alex or Ramzy. In 30 minutes, agree on one test and who should check the result.",
   },
   ...buyerPages,
   ...industryPages,
@@ -182,7 +182,7 @@ export const publicPages = {
   },
   "/tools": {
     title: "Free operations calculators and Excel worksheets | Endurance",
-    description: `Estimate AI agent ROI or try ${featuredIndustries.length} industry calculators for billing, invoices and payments. Download the Excel workbook with sample industry records.`,
+    description: `Estimate AI agent ROI or try ${guideIndustries.length} industry calculators for billing, invoices and payments. Download the Excel workbook with sample industry records.`,
   },
   "/tools/ai-agent-roi": {
     title: "Free AI Agent ROI Calculator | Cost per Verified Task | Endurance",
@@ -196,7 +196,7 @@ export const publicPages = {
   ...toolPages,
   ...walkthroughPages,
   "/pilots": {
-    title: `${featuredIndustries.length} AI Workflow Pilot Kits by Industry | brainOS`,
+    title: `${guideIndustries.length} AI Workflow Pilot Kits by Industry | brainOS`,
     description: "Run an AI workflow pilot with fictional records, an answer key and a checklist. Test how your team handles missing data and corrections before connecting systems.",
   },
   ...pilotPages,

@@ -1,0 +1,6 @@
+"fictional_case","approved","confirmed","expected_ref","expected_stop","expected_pickup","order","saved_ref","saved_stop","saved_pickup"
+"A","false","false","R24","Dock B","10:30","","","",""
+"B","true","true","R24","Dock B","10:30","D45","R24","Dock B","08:00"
+"C","true","true","R24","Dock B","10:30","D45","R24","Dock B","10:30"
+"D","true","true","R24","Dock B","10:30","D45","R24","Dock B","10:30"
+"D","true","true","R24","Dock B","10:30","D46","R24","Dock B","10:30"

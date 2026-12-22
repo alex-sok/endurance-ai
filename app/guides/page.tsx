@@ -54,15 +54,15 @@ export default function Guides() {
           <div className="ledger-text">
             <article>
               <h3>Find a rule</h3>
-              <p><a className="inline" href="/brain-os#answers">brainOS</a> looks up the customer’s written instructions and links to the source so the team can check the wording.</p>
+              <p><a className="inline" href="/brain-os#answers">brainOS</a> looks up the customer’s written instructions and links to the source so the team can check the wording. <GuideLink className="inline" href="/compare/brain-os-vs-ai-assistants">When is an assistant enough?</GuideLink></p>
             </article>
             <article>
               <h3>Work with a live order</h3>
-              <p><GuideLink className="inline" href="/use-cases/freight-brokerage">brainOS by Endurance AI Labs</GuideLink> connects those instructions with the brokerage’s TMS. Dispatch can review an order and billing can find missing documents.</p>
+              <p><GuideLink className="inline" href="/use-cases/freight-brokerage">brainOS by Endurance AI Labs</GuideLink> connects those instructions with the brokerage’s TMS. Dispatch can review an order and billing can find missing documents. <GuideLink className="inline" href="/pilots/freight-brokerage">Try four billing exceptions</GuideLink>.</p>
             </article>
             <article>
               <h3>Calculate a payout</h3>
-              <p><a className="inline" href="/margins">Margins</a> applies commission rules to load records, checks for duplicates and shows how a broker’s statement adds up.</p>
+              <p><a className="inline" href="/margins">Margins</a> applies commission rules to load records, checks for duplicates and shows how a broker’s statement adds up. <GuideLink className="inline" href="/compare/margins-vs-tms">Check what your TMS already covers</GuideLink>.</p>
             </article>
           </div>
         </section>

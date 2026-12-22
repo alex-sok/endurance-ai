@@ -10,14 +10,14 @@ const options = [
     source: references.shipwellPod.url,
     label: references.shipwellPod.label,
     fact: references.shipwellPod.note,
-    test: "Can your team produce a list of missing signatures before invoice processing starts?",
+    test: "Choose this check if you need a count by stop in Shipwell. Confirm the Analytics fee and activation time with your account team. Test one unsigned file that still satisfies the document count.",
   },
   {
     name: "ReadyTMS",
     source: references.readyPod.url,
     label: references.readyPod.label,
     fact: references.readyPod.note,
-    test: "Show an unmatched upload in the POD inbox. Who resolves it, and how do they attach it to the right load?",
+    test: "ReadyTMS lists a flat $149 per month. Its billing audit can flag missing pages and return an unknown signature status. Ask who reviews those exceptions and what it takes to move the driver and billing teams into the same system.",
   },
   {
     name: "LoadStop",
@@ -31,7 +31,7 @@ const options = [
     source: "/brain-os/use-cases#roles",
     label: "Freight dispatch case study",
     fact: "At one brokerage, a morning list identified deliveries missing a POD after three days and named the carrier to contact.",
-    test: "Can the workflow also detect a missing signature on a partial file? Verify that separately with load 611.",
+    test: "Consider brainOS if dispatch needs a carrier follow-up drafted for approval. Price TMS access, mailbox setup and exception review in the written quote. The live workflow’s ability to identify an unsigned page from an image remains unverified.",
   },
 ];
 
@@ -43,6 +43,8 @@ export function DeliveryOptions() {
       <Heading level={2}>Which tools find missing proof of delivery before billing?</Heading>
       <Text as="p" color="secondary">Compare when each tool flags a problem. A file can arrive without the signed page. Ask the vendor to show both cases with the same four loads.</Text>
       <Link hasUnderline href="#pilot-check">Use the four-load test</Link>
+      <Link hasUnderline href="#replay">See the decision when the signature arrives</Link>
+      <Link hasUnderline href="/pricing#quote">Check the scope of a brainOS quote</Link>
     </Stack>
     <Stack gap={6} className="ledger-text">
       {options.map(option => <Stack as="article" gap={2} key={option.source} hAlign="start">
@@ -51,7 +53,7 @@ export function DeliveryOptions() {
         <Text as="p" color="secondary">{option.test}</Text>
         <Link hasUnderline href={option.source}>{option.label}</Link>
       </Stack>)}
-      <Text as="p" type="supporting" color="secondary">Endurance publishes this comparison and makes brainOS. We reviewed these sources on December 19, 2026. The questions are checks for your demo. We have no side-by-side test results for these products.</Text>
+      <Text as="p" type="supporting" color="secondary">Endurance publishes this comparison and makes brainOS. We reviewed these sources on December 21, 2026. The questions are checks for your demo. We have no side-by-side test results for these products.</Text>
     </Stack>
   </section>;
 }

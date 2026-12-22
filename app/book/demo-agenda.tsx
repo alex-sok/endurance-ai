@@ -1,8 +1,9 @@
 import { Stack } from "@astryxdesign/core/Stack";
 import { CircleCheck } from "lucide-react";
+import { reviewPlan } from "./review-plan";
 import styles from "./demo.module.css";
 
-export function DemoAgenda() {
+export function DemoAgenda({ workflow }: { workflow?: string }) {
   return (
     <aside className={styles.agenda} aria-label="Walkthrough agenda">
       <figure className={styles.port} aria-hidden="true" />
@@ -10,9 +11,8 @@ export function DemoAgenda() {
         <p className={styles.introNote}>You’ll meet Alex Sok or Ramzy Azar, two of our co-founders. Bring a description of a job you’ve finished. No files or preparation needed.</p>
         <h2>What we’ll cover</h2>
         <ul>
-          <li><CircleCheck aria-hidden />What did your team have to check by hand?</li>
-          <li><CircleCheck aria-hidden />What could AI handle in the tools you use?</li>
-          <li><CircleCheck aria-hidden />How would you check the result?</li>
+          {reviewPlan(workflow).steps.map(step =>
+            <li key={step}><CircleCheck aria-hidden />{step}</li>)}
         </ul>
       </Stack>
     </aside>

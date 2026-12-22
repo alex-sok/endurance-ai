@@ -136,13 +136,19 @@ const december19 = new Set([
 ]);
 
 const december21 = new Set([
+  "/financial-ops", "/book", "/brain-os/technical", "/guides", "/guides/mcleod-order-entry",
+  "/guides/unbilled-loads", "/guides/freight-commission-audit",
+  "/research/freight-operations", "/tools", "/tools/ai-agent-roi",
+  "/workflows/proof-of-delivery", "/workflows/commission-reconciliation",
+  "/compare/margins-vs-spreadsheets", "/compare/margins-vs-tms", "/compare/brain-os-vs-in-house", "/compare/brain-os-vs-ai-assistants",
+  "/pilots", ...Array.from(decemberRelease).filter(path => path.startsWith("/pilots/")),
   "/about", "/use-cases", "/workflows", "/integrations", "/compare", "/compatibility",
   ...Array.from(decemberRelease).filter(path => path.startsWith("/use-cases/") && path !== "/use-cases/freight-brokerage"),
 ]);
 
 export function releaseDates(path: string) {
   if (path === "/enterprise" || path === "/research/workflow-costs") {
-    return { published: "2026-12-19", modified: "2026-12-19" };
+    return { published: "2026-12-19", modified: "2026-12-21" };
   }
   if (!decemberRelease.has(path)) return undefined;
   const published = earlier.get(path) ?? "2026-12-17";

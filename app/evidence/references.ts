@@ -5,6 +5,16 @@ import type { publicPages } from "@/lib/seo";
 // External publications explain record types and methods. Deployment claims
 // come solely from the linked Endurance studies and technical guide.
 export const references = {
+  checkpointSplits: {
+    label: "Strong Tower CheckPoint commission guide",
+    url: "https://strongtoweronline.com/insights/strong-tower-checkpoint-automated-broker-commission-split-radar",
+    note: "Strong Tower describes calculating margin from freight records before applying tiered rates and separate shares for multiple earners.",
+  },
+  netrayStaffing: {
+    label: "Netray human review staffing calculator",
+    url: "https://netray.co/tools/ai-agent-human-review-queue-staffing-calculator",
+    note: "Netray estimates review and rework hours and staffing from task volume, the auto-approval share and available hours per reviewer. Its model leaves build cost to a separate calculation.",
+  },
   shipwellPod: {
     label: "Shipwell help center",
     url: "https://intercom.help/shipwell/en/articles/18811196-how-to-find-shipments-missing-a-pod-proof-of-delivery",

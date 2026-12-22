@@ -52,7 +52,7 @@ export const comparisons: Record<ComparisonPath, Comparison> = {
       ["Cost", "Check existing seats, usage limits, connector fees and any custom development.", "Include usage, integrations, apps and onboarding. Compare cost per completed order after review and rework."],
     ],
     decision: ["What if the current assistant passes the test?", "Keep it for that job. A separate workflow is worth testing when the team still switches systems to verify a source, enforce a permission or complete an approved change. Repeat the test with a restricted user."],
-    sources: [["Inspect the confirmation step", "/brain-os/technical#guard"], ["Follow a Teams request", "/integrations/microsoft-teams"], ["Compare Endurance subscriptions", "/pricing#compare"], ["Measure cost per verified task", "/tools/ai-agent-roi"]],
+    sources: [["Replay four saved-order checks", "/guides/mcleod-order-entry#replay"], ["Inspect the confirmation step", "/brain-os/technical#guard"], ["Follow a Teams request", "/integrations/microsoft-teams"], ["Compare Endurance subscriptions", "/pricing#compare"], ["Measure cost per verified task", "/tools/ai-agent-roi"]],
   },
   "/compare/margins-vs-spreadsheets": {
     kind: "comparison",

@@ -425,8 +425,9 @@ def check_evidence(pages):
                 "architecture-firms", "real-estate", "golf-courses", "auto-dealerships")
     directory_order = (*featured, "facilities", "wealth-management", "hospitality", "legal-services")
     assert set(directory_order) == {"freight-brokerage", *industries.values()}
-    kits = ["/pilots/" + slug for slug in featured]
-    assert pages["/pilots"].pilot_links == kits, "Featured pilot kit order"
+    kits = ["/pilots/" + slug for slug in directory_order]
+    assert set(kits) == pilot_pages
+    assert pages["/pilots"].pilot_links == kits, "All pilot kits in industry order"
     assert pages["/pilots"].titles == [f"{len(kits)} AI Workflow Pilot Kits by Industry | brainOS"], "Pilot kit count"
     kit_tools = {}
     for pilot in pilot_pages:
@@ -544,6 +545,11 @@ def check_evidence(pages):
     assert cited == references, ("unused references", references - cited)
     pod = "/workflows/proof-of-delivery"
     assert "pod-software" in pages[pod].ids and all(v in copy[pod] for v in ("Shipwell", "ReadyTMS", "LoadStop")), pod
+    assert "tests" in pages[research].ids
+    for replay in (pod, "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"):
+        assert "replay" in pages[replay].ids and replay + "#replay" in main[research], replay
+        assert {research + "#tests", "/resources/freight-tests/results.csv"} <= main[replay], replay
+    assert "CheckPoint" in copy["/compare/margins-vs-tms"] and "Netray" in copy[agent_roi]
     assert "prior-runs" in pages["/guides/freight-commission-audit"].ids
     assert "first-year-cost" in pages["/products"].ids
     assert "quote" in pages["/pricing"].ids and "/pilots" in main["/pricing"]
@@ -557,12 +563,13 @@ def check_evidence(pages):
         assert phrase in copy["/trust"], ("trust center", phrase)
     assert checklist in pages["/trust"].section_links["main"]
     tools = [kit_tools[kit] for kit in kits]
+    assert set(tools) == calculators
     directory_tools = [agent_roi, *tools]
-    assert pages["/tools"].calculator_links == directory_tools, "Featured calculator order"
-    assert featured_workbook in main["/tools"] and full_workbook not in main["/tools"]
+    assert pages["/tools"].calculator_links == directory_tools, "All calculators in industry order"
+    assert full_workbook in main["/tools"] and featured_workbook not in main["/tools"]
     assert f"Download {len(tools)} Excel worksheets" in copy["/tools"]
     for path in calculators:
-        workbook = featured_workbook if path in tools else full_workbook
+        workbook = featured_workbook if path in tools[:len(featured)] else full_workbook
         assert {workbook, "/book", "/tools"} <= main[path], path
         assert f"Open the {calculator_examples[path][0]} tab" in copy[path], path
         assert "Fictional example" in copy[path] and "Calculated in this tab" in copy[path]
@@ -641,7 +648,7 @@ def check_evidence(pages):
         items = collection["mainEntity"]["itemListElement"]
         assert [(item["position"], item["url"]) for item in items] == [
             (position, origin + link) for position, link in enumerate(links, 1)
-        ], (path, "Featured industry list")
+        ], (path, "Complete industry list")
     for hub, paths in sector_paths.items():
         collection, = (item for item in pages[hub].schema if item["@type"] == "CollectionPage")
         items = collection["mainEntity"]["itemListElement"]
@@ -1017,7 +1024,23 @@ assert all(phrase in buyer_review for phrase in ("Pilot decision", "Failure reco
 for pilot in sorted(pilot_pages):
     kit = "/resources" + pilot + ".zip"
     assert fetch(kit)[1] == (Path(__file__).parent.parent / "public" / kit.lstrip("/")).read_bytes(), kit
-featured_calculators = [path for path in pages["/tools"].calculator_links if path in calculators]
+review_file = "/resources/research-review.zip"
+published_pack = fetch(review_file)[1]
+assert published_pack == (Path(__file__).parent.parent / "public" / review_file.lstrip("/")).read_bytes()
+with ZipFile(BytesIO(published_pack)) as pack:
+    assert pack.testzip() is None
+    assert pack.read("observations/freight.csv") == fetch(research + "/observations.csv")[1]
+    for pilot in pilot_pages:
+        slug = pilot.split("/")[-1]
+        with ZipFile(Path(__file__).parent.parent / "public/resources/pilots" / (slug + ".zip")) as kit:
+            for name in ("01-records.csv", "02-answer-key.csv", "03-checklist.txt"):
+                assert pack.read("examples/industries/" + slug + "/" + name) == kit.read(name)
+    for sample in ("scenarios", "freight-tests"):
+        for source in (Path(__file__).parent.parent / "public/resources" / sample).glob("*"):
+            if source.suffix in {".txt", ".csv"}:
+                assert pack.read("examples/" + sample + "/" + source.name) == source.read_bytes()
+featured_calculators = [path for path in pages["/tools"].calculator_links if path in calculators and featured_workbook in pages[path].section_links["main"]]
+assert len(featured_calculators) == 8
 for path, tools in ((full_workbook, calculator_examples), (featured_workbook, featured_calculators)):
     with ZipFile(BytesIO(fetch(path)[1])) as workbook:
         tabs = ElementTree.fromstring(workbook.read("xl/workbook.xml")).findall(".//{*}sheet")

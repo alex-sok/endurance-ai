@@ -1,4 +1,6 @@
 import { DeliveryOptions, deliverySources } from "./delivery-options";
+import { FreightReplay } from "@/app/guides/freight-replay";
+import { VendorCheck, vendorSource } from "./vendor-check";
 import { MorningReport } from "./morning-report";
 import { CommissionCases } from "./commission-cases";
 import { GuideIndex } from "@/app/experience/guide-index";
@@ -98,7 +100,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   return <Frame current={path}>
     <ArticleData path={path} product={margins ? "/margins" : "/"} headline={entry.headline}
       sources={[...new Set([reference.url, ...sources.map(([, href]) => href),
-        ...(delivery ? deliverySources : [])])]}/>
+        ...(delivery ? deliverySources : []), ...vendorSource(path)])]}/>
     <main id="main">
       <article className={styles.resources}>
         <header className={`wrap guide-intro ${styles.hero}`}>
@@ -130,6 +132,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
         {commissions && <><CommissionCases/><PracticalCheck subject="commission-reconciliation"/></>}
         {delivery && <MorningReport/>}
         {compare && <ComparisonTable entry={entry} product={product}/>}
+        {compare && <VendorCheck path={path}/>}
         <section className="wrap chapter ledger" id="example">
           <div>
             <p className="eyebrow">{compare ? "Buyer evaluation" : "Fictional example"}</p>
@@ -145,7 +148,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             </ol>}
           </div>
         </section>
-        {delivery && <><DeliveryOptions/><DeliveryCheck/></>}
+        {delivery && <><DeliveryOptions/><DeliveryCheck/><FreightReplay check="signatures"/></>}
         <section className="wrap chapter ledger" id="evidence">
           <div><h2>{entry.decision[0]}</h2></div>
           <div className="ledger-text">
@@ -166,7 +169,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             <p className="lead">{margins ? "Bring a split rule and an anonymized statement." : technical ? "Choose a task and the systems your team uses to finish it." : "Bring a sample record and the decision your team needs to make."}</p>
           </div>
           <div className="actions">
-            <a className="btn" href="/book" data-workflow={entry.label}>Book a walkthrough</a>
+            <a className="btn" href="/book" data-workflow={entry.label}>{margins ? "Review a pay run" : delivery ? "Review a freight bill" : "Book a walkthrough"}</a>
             <a className="inline" href={group}>{label}<ArrowRight size={16} aria-hidden="true"/></a>
           </div>
         </section>

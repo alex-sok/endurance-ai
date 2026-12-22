@@ -1,3 +1,4 @@
+import { references } from "@/app/evidence/references";
 import { ArrowLeft } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -57,6 +58,9 @@ export default function AgentROI() {
             <p>Choose <b>Review rates</b>. In this fictional pilot, reviewing 30% of 100 tasks at six minutes each takes three hours. Reworking 20% of those 30 at ten minutes each adds one hour. Six hours of processing brings the total to ten hours.</p>
             <p>At $50 per hour, the monthly staff budget of $600 allows six hours for checks and corrections after processing. Each reviewed task averages eight extra minutes including rework. The pilot breaks even at 45 reviews out of 100. If the required review rate is higher, include that cost in the decision.</p>
             <p>For this estimate, every submitted task eventually finishes. Use actual hours when some cases remain open. Count all attempts and compare equal completed volumes.</p>
+            <h3 id="staffing">Should I use Netray or the Endurance ROI calculator?</h3>
+            <p>Use the free <a className="inline" href={references.netrayStaffing.url}>Netray staffing calculator</a> to size a review queue. Use this free calculator to include implementation, monthly fees and setup payback. Neither figure is a vendor quote.</p>
+            <p>For the same 100 tasks, enter 70% auto-approval in Netray or 30% review here. Keep the six review minutes, 20% rework rate and ten correction minutes the same. Compare the four hours of review and correction before adding other staff work. <GuideLink className="inline" href="/compare/brain-os-vs-in-house#review-costs">Compare operating and build costs</GuideLink>.</p>
             <h3>What goes into the total cost of ownership?</h3>
             <p>Count setup, integration and training once. Add monthly software, usage, support and staff costs for 12 months. Include time spent reviewing drafts, handling failures and maintaining the connection. The three-year total uses 36 months at the same rates and volume. Saved hours may free up staff time while payroll stays the same.</p>
             <h3>What is the cost per verified task?</h3>
@@ -88,6 +92,8 @@ export default function AgentROI() {
             <nav className={ui.links} aria-label="Pilot evidence">
               <a href="/research/freight-operations#dispatch">Check the dispatch figures</a>
               <GuideLink href="/pilots">Try a pilot kit</GuideLink>
+              <a href="/enterprise#cost">Price a two-site rollout</a>
+              <GuideLink href="/compare/brain-os-vs-in-house">Compare build and support costs</GuideLink>
               <a href="/trust#recovery">Test failure recovery</a>
             </nav>
           </div>
