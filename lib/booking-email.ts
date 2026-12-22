@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { hosts, type Host } from "@/lib/website-leads";
+import { calendarAttachment } from "@/lib/booking-calendar";
 import { clock, zoneLabel } from "@/app/book/dates";
 
 export type Booking = {
@@ -12,6 +13,8 @@ export type Booking = {
   timeZone?: unknown;
   timezone?: unknown; // CRM host time zone, used by clients without a zone picker.
   meetLink?: unknown;
+  iCalUID?: unknown;
+  calendarSummary?: unknown;
 };
 
 // Email clients cannot load the site's stylesheet. Resolve its palette once
@@ -66,9 +69,12 @@ export function bookingEmail(booking: Booking, sample?: "browser" | "email") {
   const meet = sample ? "https://meet.google.com/" : typeof booking.meetLink === "string" &&
     /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(booking.meetLink)
     ? booking.meetLink : null;
-  const calendar = meet
-    ? "You’ll also find this link in your calendar invitation."
-    : "Look for a separate calendar invitation with the meeting details.";
+  const file = calendarAttachment(booking, host, meet);
+  const calendar = file
+    ? "If the meeting isn’t on your calendar, open the attached .ics file."
+    : meet
+      ? "You’ll also find this link in your calendar invitation."
+      : "Look for a separate calendar invitation with the meeting details.";
   const paragraphs = booking.walkthrough ? [
     "A finished job gives us a small advantage. We know how it turned out.",
     "Let’s go back to a decision your team made along the way. Given only what you knew then, what could brainOS have done? How would you check its work?",
@@ -141,5 +147,8 @@ ${paragraphs.map(line => `<p style="margin:0 0 1em;text-wrap:pretty">${line}</p>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr></table></body></html>`;
-  return { from: "Endurance <notifications@endurancelabs.ai>", replyTo, subject, html, text };
+  return {
+    from: "Endurance <notifications@endurancelabs.ai>", replyTo, subject, html, text,
+    attachments: file ? [file] : undefined,
+  };
 }
