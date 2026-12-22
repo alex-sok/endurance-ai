@@ -88,8 +88,6 @@ export async function POST(request: Request) {
       timeZone: body.timeZone,
       timezone: event.timezone,
       meetLink: event.meetLink,
-      iCalUID: event.iCalUID,
-      calendarSummary: event.calendarSummary,
     });
     return Response.json(confirmed,options);
   } catch {

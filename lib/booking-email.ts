@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { hosts, type Host } from "@/lib/website-leads";
-import { calendarAttachment } from "@/lib/booking-calendar";
 import { clock, zoneLabel } from "@/app/book/dates";
 
 export type Booking = {
@@ -13,8 +12,6 @@ export type Booking = {
   timeZone?: unknown;
   timezone?: unknown; // CRM host time zone, used by clients without a zone picker.
   meetLink?: unknown;
-  iCalUID?: unknown;
-  calendarSummary?: unknown;
 };
 
 // Email clients cannot load the site's stylesheet. Resolve its palette once
@@ -69,12 +66,9 @@ export function bookingEmail(booking: Booking, sample?: "browser" | "email") {
   const meet = sample ? "https://meet.google.com/" : typeof booking.meetLink === "string" &&
     /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/.test(booking.meetLink)
     ? booking.meetLink : null;
-  const file = calendarAttachment(booking, host, meet);
-  const calendar = file
-    ? "If the meeting isn’t on your calendar, open the attached .ics file."
-    : meet
-      ? "You’ll also find this link in your calendar invitation."
-      : "Look for a separate calendar invitation with the meeting details.";
+  // Google sends the only invitation. Importing a second copy can change the Meet room.
+  const calendar = "Accept the separate Google Calendar invitation to save our meeting." +
+    (meet ? " The link below opens the same room." : " You’ll find the meeting details there.");
   const paragraphs = booking.walkthrough ? [
     "A finished job gives us a small advantage. We know how it turned out.",
     "Let’s go back to a decision your team made along the way. Given only what you knew then, what could brainOS have done? How would you check its work?",
@@ -86,8 +80,8 @@ export function bookingEmail(booking: Booking, sample?: "browser" | "email") {
   const change = "Need a different time? Reply to this email and I’ll help you find one.";
   const signature = "Co-founder, Endurance";
   const text = [
-    title, `${day}\n${range}\n${zone}`, meet && "Join Google Meet\n" + meet,
-    calendar, greeting, ...paragraphs, host + "\n" + signature, change,
+    title, `${day}\n${range}\n${zone}`, calendar, meet && "Join Google Meet\n" + meet,
+    greeting, ...paragraphs, host + "\n" + signature, change,
   ].filter(Boolean).join("\n\n");
   const page = brand("page", "black"), ink = brand("ink", "white");
   const panel = brand("panel", "black"), sheet = brand("pm-sheet", "dimgray");
@@ -124,11 +118,11 @@ export function bookingEmail(booking: Booking, sample?: "browser" | "email") {
 <td valign="middle" style="padding-left:4%;font:12pt/1.5 ${font};color:${soft}">
 <strong style="display:inline-block;text-wrap:balance;color:${ink};font-weight:600;letter-spacing:-0.02em">${day}</strong><br>${range}<br><small style="${small}">${zone}</small>
 </td></tr></table>
-${meet ? `<table ${table}><tr><td style="padding-top:1.55em">
+<p style="margin:1.2em 0 0;line-height:1.5;color:${soft}">${calendar}</p>
+${meet ? `<table ${table}><tr><td style="padding-top:1em">
 <table ${table}><tr><td bgcolor="${ink}" align="center" style="border-radius:3em;mso-padding-alt:11pt 18pt">
 <a href="${meet}" style="display:inline-block;white-space:nowrap;padding:0.85em 1.5em;border-radius:3em;background-color:${ink};color:${page};font:600 11.5pt/1.35 ${font};letter-spacing:-0.015em;text-decoration:none">Join Google Meet&nbsp;&nbsp;↗</a>
 </td></tr></table></td></tr></table>` : ""}
-<p style="${small};margin:1em 0 0">${calendar}</p>
 </td></tr>
 <tr><td style="padding:0 7%">
 <table ${table} width="100%"><tr><td style="padding:6% 0 0;border-top:1pt solid ${rule};font:12pt/1.6 ${font};letter-spacing:-0.01em;color:${soft}">
@@ -147,8 +141,5 @@ ${paragraphs.map(line => `<p style="margin:0 0 1em;text-wrap:pretty">${line}</p>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr></table></body></html>`;
-  return {
-    from: "Endurance <notifications@endurancelabs.ai>", replyTo, subject, html, text,
-    attachments: file ? [file] : undefined,
-  };
+  return { from: "Endurance <notifications@endurancelabs.ai>", replyTo, subject, html, text };
 }

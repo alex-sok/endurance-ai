@@ -135,7 +135,7 @@ export function Booking({
           <strong>
             {day} · {timeLabel.format(new Date(chosen.start))} – {timeLabel.format(new Date(chosen.end))}
           </strong>
-          <p>Check your email for the calendar invitation.</p>
+          <p>Check your email for the Google Calendar invitation.</p>
         </div>
       ) : (
         <>

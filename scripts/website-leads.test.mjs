@@ -2,7 +2,6 @@
 // Real request handlers and Supabase client, isolated HTTP fixtures. Nothing
 // can reach a real CRM, waitlist or calendar from these tests.
 import { PGlite } from "@electric-sql/pglite";
-import ICAL from "ical.js";
 import { drizzle } from "drizzle-orm/pglite";
 import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
@@ -66,36 +65,23 @@ const meetLink = "https://meet.google.com/abc-defg-hij";
 const iCalUID = "original-event-123@google.com";
 const calendarSummary = "Design review, manufacturing; discussion with Endurance";
 
-function readCalendar(raw) {
-  assert.match(raw, /^BEGIN:VCALENDAR\r\n/);
-  assert.match(raw, /\r\nEND:VCALENDAR\r\n$/);
-  assert.doesNotMatch(raw, /^(?:METHOD|ATTENDEE|ORGANIZER)[:;]/im);
-  const calendar = new ICAL.Component(ICAL.parse(raw));
-  assert.equal(calendar.getFirstPropertyValue("version"), "2.0");
-  assert.equal(calendar.getAllSubcomponents("vevent").length, 1);
-  const event = new ICAL.Event(calendar.getFirstSubcomponent("vevent"));
-  assert.equal(event.component.getFirstPropertyValue("status"), "CONFIRMED");
-  assert.equal(event.component.getFirstPropertyValue("dtstamp").zone.tzid, "UTC");
-  return event;
-}
-
-function checkSentCalendar(body) {
-  assert.equal(body.attachments.length, 1);
-  const [file] = body.attachments;
-  assert.equal(file.filename, "endurance.ics");
-  assert.equal(file.content_type, "text/calendar");
-  const event = readCalendar(Buffer.from(file.content, "base64").toString("utf8"));
-  assert.equal(event.uid, iCalUID);
-  assert.equal(event.summary, calendarSummary);
-  assert.equal(event.location, meetLink);
-  assert.equal(event.component.getFirstPropertyValue("url"), meetLink);
-  assert.ok(event.description.includes(meetLink));
-  for (const field of ["start", "end"]) {
-    const instant = event[field + "Date"];
-    assert.equal(instant.zone.tzid, "UTC");
-    assert.equal(instant.toJSDate().getTime(), Math.floor(Date.parse(slot[field])/1000)*1000);
+function checkConfirmation(body, link = meetLink) {
+  assert.equal(body.attachments, undefined);
+  for (const part of [body.text, body.html]) {
+    assert.doesNotMatch(part, /\.ics\b|attached|add to calendar|calendar\.google\.com|BEGIN:VCALENDAR|text\/calendar/i);
+    const invite = part.indexOf("Google Calendar invitation");
+    assert.ok(invite >= 0);
+    if (link) {
+      assert.ok(invite < part.indexOf("Join Google Meet"));
+      assert.equal(part.split(link).length, 2);
+    } else {
+      assert.doesNotMatch(part, /Join Google Meet|meet\.google|link below/i);
+    }
   }
-  for (const part of [body.text, body.html]) assert.match(part, /attached \.ics file/);
+  if (link) {
+    assert.ok(body.html.includes('href="' + link + '"'));
+    assert.ok(body.text.includes("Join Google Meet\n" + link));
+  }
 }
 
 function storage(method, { pathname }, body) {
@@ -429,7 +415,7 @@ test("only the first confirmed meeting emails the signed guest, using the CRM li
     assert.equal(emails.length, 1);
     const { body, key } = emails[0];
     assert.equal(key, "booking-confirmation/" + bookingId);
-    checkSentCalendar(body);
+    checkConfirmation(body);
     assert.deepEqual(body.to, [input.email]);
     assert.equal(body.reply_to, host + "@endurancelabs.ai");
     assert.match(body.subject, /^\[Staging\] Your Endurance walkthrough is confirmed$/);
@@ -466,7 +452,7 @@ test("mail failures leave the confirmed booking intact and only retry mail with 
     assert.equal(emails.length, before + 2);
     assert.deepEqual(emails.at(-1), emails.at(-2));
     assert.equal(emails.at(-1).body.subject, "Your meeting with Endurance is confirmed");
-    checkSentCalendar(emails.at(-1).body);
+    checkConfirmation(emails.at(-1).body);
   });
 });
 
@@ -480,30 +466,35 @@ test("a safe time and invitation fallback survive missing Meet details, overnigh
     assert.match(body, /December 31, 2026/);
     assert.match(body, /January 1, 2027/);
     assert.match(body, /UTC-05:00/);
-    assert.match(body, /calendar invitation/);
+    assert.match(body, /Google Calendar invitation/);
     assert.doesNotMatch(body, /onerror|evil|Join Google Meet|Bogus/);
   }
   assert.match(bookingEmail({ ...sample, startsAt: "2027-06-01T13:00:00Z", endsAt: "2027-06-01T13:30:00Z" }).text, /UTC-04:00/);
 });
 
-test("a calendar copy uses safe CRM fields, handles overnight meetings and never invents a UID", () => {
-  const details = {
-    name: "Avery", host: "alex", timeZone: "America/New_York",
-    startsAt: "2027-01-01T04:45:00Z", endsAt: "2027-01-01T05:15:00Z",
-    meetLink: "https://meet.google.com.evil.test/", calendarSummary: "Review\r\nATTENDEE:mailto:fake@example.com",
-  };
-  for (const uid of [undefined, "", "bad\r\nATTENDEE:mailto:fake@example.com", 123]) {
-    const email = bookingEmail({ ...details, iCalUID: uid });
-    assert.equal(email.attachments, undefined);
-    assert.doesNotMatch(email.text + email.html, /attached|\.ics/);
+test("the original Google invitation is the only calendar event for either host", () => {
+  for (const host of ["alex", "ramzy"]) {
+    for (const walkthrough of [true, false]) {
+      const details = {
+        name: "Avery", host, walkthrough, timeZone: "America/Los_Angeles",
+        startsAt: "2027-01-13T22:00:00Z", endsAt: "2027-01-13T22:30:00Z",
+        iCalUID, calendarSummary,
+      };
+      const winter = bookingEmail({ ...details, meetLink });
+      checkConfirmation(winter);
+      assert.match(winter.text, /2:00 PM – 2:30 PM\nPacific Time \(UTC-08:00\)/);
+      assert.ok(!winter.text.includes(iCalUID) && !winter.html.includes(calendarSummary));
+      const summer = bookingEmail({
+        ...details, startsAt: "2027-07-14T21:00:00Z", endsAt: "2027-07-14T21:30:00Z",
+        timeZone: "America/New_York", meetLink,
+      });
+      checkConfirmation(summer);
+      assert.match(summer.text, /5:00 PM – 5:30 PM\nEastern Time \(UTC-04:00\)/);
+      for (const invalid of [undefined, null, "", "https://meet.google.com/", meetLink + "?x=1", "https://meet.google.com.evil.test/"]) {
+        checkConfirmation(bookingEmail({ ...details, meetLink: invalid }), null);
+      }
+    }
   }
-  const email = bookingEmail({ ...details, iCalUID });
-  const raw = email.attachments[0].content.toString("utf8");
-  const event = readCalendar(raw);
-  assert.equal(event.summary, "Meeting with Alex Sok");
-  assert.equal(event.startDate.toJSDate().toISOString(), "2027-01-01T04:45:00.000Z");
-  assert.equal(event.endDate.toJSDate().toISOString(), "2027-01-01T05:15:00.000Z");
-  assert.doesNotMatch(raw, /evil|fake|Avery|URL:|LOCATION:/);
 });
 
 test("only staging serves the read-only sample and downloadable multipart email", async () => {
@@ -519,24 +510,21 @@ test("only staging serves the read-only sample and downloadable multipart email"
     assert.doesNotMatch(html, /outsider|https:\/\/meet.google.com\/[a-z]/);
     assert.match(await view("format=text").text(), /Ramzy Azar/);
     const message = await view("format=eml").text();
-    assert.match(message, /multipart\/mixed/);
     assert.match(message, /multipart\/alternative/);
     assert.match(message, /Reply-To: ramzy@endurancelabs.ai/);
-    assert.match(message, /text\/plain/);
-    assert.match(message, /text\/html/);
-    assert.match(message, /text\/calendar/);
-    assert.match(message, /Content-Disposition: attachment; filename="endurance.ics"/);
-    const encoded = message.split('filename="endurance.ics"')[1].split("\r\n\r\n")[1].split("\r\n--")[0];
-    const copy = readCalendar(Buffer.from(encoded, "base64").toString("utf8"));
-    assert.equal(copy.uid, "endurance-preview-ramzy-20270113@example.com");
-    assert.match(copy.summary, /\[Preview\].*Ramzy Azar/);
-    const file = view("format=ics&host=alex");
-    assert.match(file.headers.get("content-type"), /text\/calendar/);
-    assert.match(file.headers.get("content-disposition"), /attachment;.*\.ics/);
-    const event = readCalendar(await file.text());
-    assert.match(event.summary, /\[Preview\].*Alex Sok/);
-    assert.notEqual(event.uid, copy.uid);
-    assert.equal(event.location, "https://meet.google.com/");
+    assert.doesNotMatch(message, /multipart\/mixed|text\/calendar|application\/ics|Content-Disposition: attachment/i);
+    const parts = [...message.matchAll(/Content-Type: text\/(plain|html);[^\r]+\r\nContent-Transfer-Encoding: base64\r\n\r\n([a-z0-9+/=\r\n]+)/gi)];
+    assert.deepEqual(parts.map(m => m[1]), ["plain", "html"]);
+    const decoded = Object.fromEntries(parts.map(([, type, data]) => [
+      type === "plain" ? "text" : type, Buffer.from(data, "base64").toString("utf8").replaceAll("\r\n", "\n"),
+    ]));
+    checkConfirmation(decoded, "https://meet.google.com/");
+    assert.doesNotMatch(html, /format=ics|Calendar file|\.ics\b/i);
+    for (const host of ["alex", "ramzy"]) {
+      const file = view("format=ics&host=" + host);
+      assert.equal(file.status, 404);
+      assert.equal(file.headers.get("content-disposition"), null);
+    }
   });
   assert.deepEqual([emails.length, meetings.length], before);
 });
@@ -570,7 +558,7 @@ test("production walkthrough sends the site design and link once, without a prev
     const { body } = emails.at(-1);
     assert.equal(body.from, "Endurance <notifications@endurancelabs.ai>");
     assert.equal(body.subject, "Your Endurance walkthrough is confirmed");
-    checkSentCalendar(body);
+    checkConfirmation(body);
     assert.equal(body.reply_to, host + "@endurancelabs.ai");
     assert.deepEqual(body.to, [guest.email]);
     for (const path of ["endurance-logo-white.png", "home/waterfront.webp"]) {

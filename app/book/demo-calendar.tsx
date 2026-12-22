@@ -73,7 +73,7 @@ export function DemoCalendar({ name, minutes, slots, chosen, nativeUrl, state, r
             <br />{zoneLabel(zone, Date.parse(chosen.start))}
           </p>
           {done ? (
-            <p role="status" className={styles.receipt}>Check your email for the calendar invitation.</p>
+            <p role="status" className={styles.receipt}>Check your email for the Google Calendar invitation.</p>
           ) : (
             <button className={styles.primary} type="button" disabled={busy} onClick={() => confirm(zone)}>
               {busy ? "Booking…" : "Confirm booking"}
