@@ -12,7 +12,7 @@ import { reviewRuns, sampleHistory, sampleDraft } from "./commission-review";
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const usd = (amount: number) => dollars.format(amount / 100);
 
-export function CommissionCheck() {
+export function CommissionCheck({ booking }: { booking: string }) {
   const [history, setHistory] = useState(sampleHistory);
   const [draft, setDraft] = useState(sampleDraft);
   const { error, results } = reviewRuns(history, draft);
@@ -22,7 +22,7 @@ export function CommissionCheck() {
       <Text as="p" size="lg">Match each load, broker and deal across closed weeks. Add the payments and corrections already made. Compare that sum with the full commission due on the revised load.</Text>
       <Text as="p">Payroll should review $50 for fictional load 703. The broker already received $560 in week one and $40 in week two. Subtract that $600 from the revised $650 commission. Load 702 repeats a payment, while 704 pays two brokers.</Text>
       <Link hasUnderline href="/margins/proof#counting">See how one brokerage checked 20 weeks</Link>
-      <Link hasUnderline href="/book">Walk through a closed pay run with us</Link>
+      <Link hasUnderline href={booking}>Walk through a closed pay run with us</Link>
     </Stack>
     <Stack gap={4}>
       <Stack direction="horizontal" hAlign="between" vAlign="center" gap={2} wrap="wrap">

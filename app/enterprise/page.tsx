@@ -1,4 +1,8 @@
+import { EvaluationCase } from "./evaluation";
 import Link from "next/link";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Stack } from "@astryxdesign/core/Stack";
+import { timeline, returnExample } from "./timeline";
 import { pageMetadata } from "@/lib/seo";
 import { industries, calculatorFor, type Industry } from "@/lib/industry-reading";
 import { Chapter, Copy, Reading } from "./reading";
@@ -8,6 +12,7 @@ export const metadata = pageMetadata(path);
 const topics = {
   cost: "Implementation cost", build: "Build or partner", rfp: "Vendor selection",
   rollout: "Rollout plan", adoption: "Adoption and return", purchasing: "Industry approvals",
+  implementation: "First 90 days", "wholesale-match": "Wholesale example",
 };
 
 const first: Industry[] = ["freight-brokerage", "architecture-firms", "auto-dealerships", "construction", "manufacturing"];
@@ -51,7 +56,20 @@ export default function EnterpriseGuide() {
       links={Object.fromEntries(ordered.map(slug => ["/pilots/" + slug + "#approval", calculatorFor(slug).industry]))}>
       <Copy>Give the signer a written scope for one location, a spending limit and an acceptance test. Separate setup, integration and support fees from optional expansion. Ask who can stop the work if a restricted record appears or a charge repeats.</Copy>
       <Copy>Choose an industry below for a 15-business-day planning example, a test record and an editable approval brief. Set dates with your team and vendor before committing.</Copy>
+      <Copy>For an evaluation tied to a specific purchase, try an <Link className="inline" href="/use-cases/architecture-firms#rfq-review">architecture RFQ review</Link>, a <Link className="inline" href="/financial-ops#location-close">two-location close</Link> or a <Link className="inline" href="#wholesale-match">wholesale invoice match</Link>. Each includes sample records and a first-year scope worksheet.</Copy>
       <Copy>Include the <Link className="inline" href="/tools/ai-agent-roi#rollout">first-year cost comparison</Link> with missed errors and a delayed rollout. Agree on which expense will actually fall and who will check it.</Copy>
     </Chapter>
+    <Chapter id="implementation" label="07 · Implementation" title="What happens in the first 90 days with brainOS?"
+      links={{"/resources/first-90-days.txt": "Download the 90-day review plan (TXT)", "/tools/ai-agent-roi#rollout": "Model first-year costs", "/trust#recovery": "Check how to pause a workflow", "/pricing#quote": "Prepare a written quote"}}>
+      <Copy>Start with one task. Agree on the baseline, test read access, run the workflow alongside your current process and take measured results to finance. The aim is to show a return within 90 days. Agree on dates, deliverables and fees in writing. Delays in access or approval can move the review date.</Copy>
+      <Copy>The 15-business-day purchasing example helps a team decide whether to start. The timeline below illustrates an implementation after authorization. The weeks overlap as the team moves from discovery to testing.</Copy>
+      {timeline.map(phase => <Stack key={phase.when} gap={2}>
+        <Heading level={3}>{phase.when} · {phase.title}</Heading>
+        <Copy>{phase.body}</Copy>
+        <Copy>{phase.result}</Copy>
+      </Stack>)}
+      <Copy>{returnExample}</Copy>
+    </Chapter>
+    <EvaluationCase name="wholesale-match"/>
   </Reading>;
 }

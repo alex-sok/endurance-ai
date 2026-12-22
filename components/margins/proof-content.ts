@@ -104,7 +104,7 @@ export const CHAPTERS: MarginsChapter[] = [
       "The same week in the product. One blocker holds the pay step; the run will not release until a person clears it.",
     receipts: [
       { value: "605", label: "exceptions raised and worked in twenty weeks" },
-      { value: "$5,491", label: "that would have paid twice, stopped across 20 duplicate loads" },
+      { value: "≈ $5,491", label: "in potential duplicate payments across 20 flagged loads" },
     ],
     note: {
       title: "Caught before it paid.",
@@ -155,7 +155,7 @@ export const LEDGER = {
     { label: "Exceptions raised and worked", figure: "605" },
     {
       label: "Duplicate loads stopped before payment",
-      qualifier: "about $5,491 that would have paid twice",
+      qualifier: "about $5,491 in potential duplicate payments",
       figure: "20",
     },
     { label: "Configuration changes filed", qualifier: "In the commission study, the approved and rejected counts were 311 and 29 respectively. The report leaves three outcomes unspecified.", figure: "343" },

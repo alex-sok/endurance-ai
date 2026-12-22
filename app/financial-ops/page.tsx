@@ -1,3 +1,5 @@
+import { EvaluationCase } from "@/app/enterprise/evaluation";
+import { evaluationMeeting } from "@/app/enterprise/evaluations";
 import { Text } from "@astryxdesign/core/Text";
 import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
@@ -196,7 +198,7 @@ function Examples() {
 
 export default function FinancialOps() {
   return (
-    <Frame current="/financial-ops">
+    <Frame current="/financial-ops" choices={[evaluationMeeting("location-close")]}>
       <StructuredData graph={[productPage("/financial-ops", "/financial-ops")]} />
       <main id="main" className="financial-ops">
         <section className="fo-hero" aria-labelledby="fo-title">
@@ -292,6 +294,7 @@ export default function FinancialOps() {
 
         <Examples />
 
+        <EvaluationCase name="location-close"/>
         <section className="fo-specs fo-wrap" aria-labelledby="fo-specs-title">
           <div>
             <h2 id="fo-specs-title">Tech specs</h2>
@@ -311,6 +314,7 @@ export default function FinancialOps() {
         </section>
         <section className={`fo-wrap ${guideStyles.index}`} aria-labelledby="fo-guides">
           <h2 id="fo-guides">Financial Ops review guides</h2>
+          <p><a className="inline" href="/enterprise#wholesale-match">Match a wholesale invoice to the receiving ticket and agreed price</a></p>
           <nav aria-label="Finance workflows">
             {financeGuides.map(slug => <GuideLink key={slug} href={financePath(slug)}>
               <span>{financeIndex[slug].label}</span>{financeIndex[slug].title}<ArrowUpRight size={20}/>

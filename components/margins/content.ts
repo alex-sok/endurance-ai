@@ -84,7 +84,7 @@ export const BEATS: MarginsBeat[] = [
     ],
     receipts: [
       { value: "605", label: "exceptions raised and worked in twenty weeks" },
-      { value: "$5,491", label: "that would have paid twice, stopped across 20 duplicate loads" },
+      { value: "≈ $5,491", label: "in potential duplicate payments across 20 flagged loads" },
     ],
     demo: { label: "Open the exceptions worklist", href: "/margins/app/exceptions" },
   },

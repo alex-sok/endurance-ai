@@ -1,3 +1,4 @@
+import { reviewPlan, assessments, type MeetingFocus } from "@/app/book/review-plan";
 import { references } from "@/app/evidence/references";
 import { ArrowLeft } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -13,7 +14,8 @@ const title = "AI agent ROI calculator";
 export const metadata = pageMetadata(path);
 
 export default function AgentROI() {
-  return <Frame current="/tools">
+  const focus: MeetingFocus = { href: "/book?assessment=roi", workflow: assessments.roi, plan: reviewPlan(assessments.roi) };
+  return <Frame current="/tools" focus={focus}>
     <StructuredData graph={[{
       ...productPage(path, "/"),
       mainEntity: {
@@ -100,7 +102,7 @@ export default function AgentROI() {
         </section>
         <section className="wrap contact">
           <h2>Check your break-even point with us.</h2>
-          <a className="btn" href="/book" data-workflow="AI agent ROI">Review a pilot budget</a>
+          <a className="btn" href={focus.href} data-workflow="AI agent ROI">Review a pilot budget</a>
         </section>
       </div>
     </main>

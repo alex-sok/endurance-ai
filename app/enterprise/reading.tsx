@@ -1,3 +1,5 @@
+import { evaluationMeeting } from "./evaluations";
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import type { ReactNode } from "react";
 import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
 import { VStack, HStack } from "@astryxdesign/core/Stack";
@@ -19,7 +21,8 @@ export function Reading({ path, title, lead, topics, sources, children, workflow
   children: ReactNode;
   workflow: string;
 }) {
-  return <Frame current={path === "/enterprise" ? "/compare" : "/case-studies"}>
+  const focus = commercialMeeting(path);
+  return <Frame focus={focus} choices={path === "/enterprise" ? [evaluationMeeting("wholesale-match")] : undefined} current={path === "/enterprise" ? "/compare" : "/case-studies"}>
     <ArticleData path={path} product="/" headline={title} sources={sources}/>
     <main id="main" className={ui.page}>
       <article>
@@ -41,7 +44,7 @@ export function Reading({ path, title, lead, topics, sources, children, workflow
             <h2>Bring one workflow.</h2>
             <p>Walk through the volume, exceptions and approval steps with Alex or Ramzy. Use a fictional example.</p>
           </VStack>
-          <a className="btn" href="/book" data-workflow={workflow}>Book a 30-minute assessment</a>
+          <a className="btn" href={focus.href} data-workflow={workflow}>Book a 30-minute assessment</a>
         </section>
       </article>
     </main>

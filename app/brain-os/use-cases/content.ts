@@ -305,7 +305,7 @@ export const REVENUE = {
     body: "Margins calculates commissions from defined rules at the same operation. Its production ledger records the amounts below. These are Margins results and should be assessed separately from brainOS.",
     rows: [
       { label: "Commission settled through Margins", sub: "20 closed weekly runs, 29 March to 16 August 2026", figure: "$4,015,094" },
-      { label: "Duplicate payments stopped", sub: "about, across 20 loads that would have paid twice, caught before payday", figure: "$5,491" },
+      { label: "Potential duplicate payments", sub: "20 duplicate loads flagged before payment out of 24,299 priced loads", figure: "≈ $5,491" },
       { label: "A misrouted book, caught", sub: "about, before a dollar moved, back to the person who earned it", figure: "$39,400" },
     ],
     link: { label: "Read the Margins ledger", href: "/margins/proof" },

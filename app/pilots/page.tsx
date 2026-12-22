@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -15,7 +16,8 @@ export const metadata = pageMetadata("/pilots");
 export default function Pilots() {
   const title = "AI workflow pilot kits by industry";
   const plans = guideIndustries.map(({ slug }) => planFor(slug));
-  return <Frame current="/pilots">
+  const focus = commercialMeeting("/pilots");
+  return <Frame focus={focus} current="/pilots">
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/pilots", name: title,
       description: publicPages["/pilots"].description,
@@ -54,7 +56,7 @@ export default function Pilots() {
         </div>
       </section>
       <section className="wrap contact"><h2>Choose a test with your team.</h2>
-        <a className="btn" href="/book" data-workflow="Industry pilot kits">Book a walkthrough</a>
+        <a className="btn" href={focus.href} data-workflow="Industry pilot kits">{focus.plan.title}</a>
       </section>
     </main>
   </Frame>;

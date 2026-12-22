@@ -144,11 +144,11 @@ export function Frame({ current, children, focus, choices }: { current: string; 
   </PageMotion></SiteTheme>;
 }
 
-export function EndSection({title = "Start with one workflow.", signup = false}:{title?:string; signup?:boolean}) {
+export function EndSection({title = "Start with one workflow.", signup = false, booking = CALENDLY_URL}:{title?:string; signup?:boolean; booking?:string}) {
   return <section className="wrap contact" id="contact">
     <h2>{title}</h2>
     <div className="actions">
-      <a className="btn" href={CALENDLY_URL}>Book a walkthrough</a>
+      <a className="btn" href={booking}>Book a walkthrough</a>
       {signup ? <button data-signup="" className="btn ghost">Get early access</button> : <a href="/demos" className="btn ghost">Explore demos</a>}
     </div>
   </section>;

@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
 import { CalendarDays, Check, CircleAlert, Layers3, Plus, ReceiptText, ShieldCheck } from "lucide-react";
 import { BAND, BEATS, CHAMPION, HERO, PILOT, REFUSALS, type MarginsBeat } from "@/components/margins/content";
@@ -138,7 +139,7 @@ export function LedgerArt({ kind }: { kind: string }) {
           ))}
         </div>
         <div>
-          Duplicate pay blocked <strong>$5,491</strong>
+          Potential duplicate pay <strong>≈ $5,491</strong>
         </div>
       </div>
     );
@@ -316,6 +317,7 @@ export function Commissions() {
         <div className="story-callout">
           <div>
             <p>{BAND.note}</p>
+            <p>One brokerage flagged 20 duplicate loads before payment across 24,299 priced loads in 20 closed weekly runs. The figure estimates potential duplicate payments. <a className="inline" href="/research/freight-operations#payroll">Check the rate and method</a>.</p>
             <nav className="actions" aria-label="Commission checks">
               <GuideLink className="story-link" href="/guides/freight-commission-audit">Audit a freight commission</GuideLink>
               <GuideLink className="story-link" href="/workflows/commission-reconciliation#pay-run-test">Compare a repeat, a correction and a split</GuideLink>
@@ -357,7 +359,7 @@ export function Commissions() {
         <div className="story-callout">
           <p>{PILOT.note}</p>
           <div className="actions">
-            <a className="btn" href={PILOT.primary.href}>
+            <a className="btn" href={commercialMeeting("/margins").href}>
               {PILOT.primary.label}
             </a>
             <a className="story-link" href={PILOT.secondary.href}>
@@ -366,7 +368,7 @@ export function Commissions() {
           </div>
         </div>
       </section>
-      <StoryClose title="Start with one workflow.">
+      <StoryClose booking={commercialMeeting("/margins").href} title="Start with one workflow.">
         <GraceChat />
       </StoryClose>
     </ProductStory>

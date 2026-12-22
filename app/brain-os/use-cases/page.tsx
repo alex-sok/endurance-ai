@@ -1,3 +1,4 @@
+import { DecisionCheck } from "@/app/buyer-resources/decision-check";
 import { GuideLink } from "@/app/guides/guide-link";
 import { path as planningPath, planningSummary } from "@/app/case-studies/freight-load-planning/records";
 import { pageMetadata } from "@/lib/seo";
@@ -23,7 +24,7 @@ export default function UseCasesPage() {
       <ArticleData path="/brain-os/use-cases" headline={headline} product="/" sources={[planningPath, "/workflows/proof-of-delivery"]}/>
       <main id="main">
         <BrainPageHero hero={HERO} kind="use-cases" headline={headline}
-          sections={[{ href: '#product', label: 'Product view' }, { href: '#before-after', label: 'Workflows' }, { href: '#adoption', label: 'Adoption' }, { href: '#roles', label: 'By role' }, { href: '#calculator', label: 'Impact calculator' }, { href: '#rollout', label: 'Rollout' }]}
+          sections={[{ href: '#product', label: 'Product view' }, { href: '#before-after', label: 'Workflows' }, { href: '#dispatch-check', label: 'Verify an order' }, { href: '#adoption', label: 'Adoption' }, { href: '#roles', label: 'By role' }, { href: '#calculator', label: 'Impact calculator' }, { href: '#rollout', label: 'Rollout' }]}
         />
 
         <section className="bp-section" aria-label="The headline figures">
@@ -96,6 +97,7 @@ export default function UseCasesPage() {
           <GuideLink href="/guides/unbilled-loads">Build the morning list of unbilled loads</GuideLink>
           {" · "}<GuideLink href="/guides/mcleod-order-entry">Review a draft order in McLeod</GuideLink>
         </p>
+        <DecisionCheck name="dispatch"/>
         <section id="adoption" className="bp-section" aria-labelledby="adoption-title">
           <div className="wrap">
             <Heading kicker={ADOPTION.kicker} title={ADOPTION.title} lede={ADOPTION.lede} id="adoption-title" />
@@ -248,7 +250,7 @@ export default function UseCasesPage() {
                     <li key={r.label}><p>{r.label}<small>{r.sub}</small></p><b>{r.figure}</b></li>
                   ))}
                 </ul>
-                <p className="bp-source">{REVENUE.aside.source}</p>
+                <p className="bp-source">{REVENUE.aside.source} <a className="inline" href="/research/freight-operations#payroll">Check the exposure calculation</a></p>
               </div>
             </div>
           </div>

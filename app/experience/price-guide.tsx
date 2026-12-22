@@ -4,7 +4,7 @@ import type { publicPages } from "@/lib/seo";
 import { Plus } from "lucide-react";
 import { Citation } from "@/app/evidence/citation";
 import { PRICE } from "@/components/margins/pricing-content";
-import { CALENDLY_URL } from "@/lib/conversation-flows";
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 
 export function PriceGuide({ children }: { children: ReactNode }) {
   // Keep the product typography inside the guide, below the existing intro.
@@ -126,7 +126,7 @@ export function RateTable({
             {monthly === "Quoted" ? (
               <>
                 <p className="rate-figure">Custom quote</p>
-                <a className="story-link" href={CALENDLY_URL} target="_blank" rel="noreferrer">
+                <a className="story-link" href={commercialMeeting("/margins/pricing").href}>
                   Book a meeting with sales
                 </a>
               </>

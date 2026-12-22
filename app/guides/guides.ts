@@ -114,7 +114,7 @@ export const guides: Guide[] = [
     ],
     question: "Is a second bill a duplicate or a correction?",
     explanation: "Compare the original and revised charges, carrier cost and prior payout. Margins blocks duplicate loads before payment and sends a rebilled load with changed amounts for review. A correction should show the difference owed and the reason for it, while preserving the original statement.",
-    evidence: "One brokerage used Margins to price 24,299 loads across 20 closed weekly pay runs from March 29 through August 16, 2026. It stopped 20 duplicate loads before payment, preventing about $5,491 in duplicate payouts. The $1,150 statement above is a worked example.",
+    evidence: "One brokerage used Margins to price 24,299 loads across 20 closed weekly pay runs from March 29 through August 16, 2026. It stopped 20 duplicate loads before payment, with about $5,491 in potential duplicate payments. The $1,150 statement above is a worked example.",
     sources: [
       ["Pay runs and source figures", "/margins/proof#ledger"],
       ["How to count a shared load", "/margins/proof#counting"],

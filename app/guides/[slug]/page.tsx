@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
 import { notFound } from "next/navigation";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
@@ -33,9 +34,10 @@ export default async function GuidePage(props: Props) {
   const guide = await getGuide(props);
   const { path, product, desk, headline, answer, sample, sources } = guide;
   const reference = referenceFor(path);
+  const focus = commercialMeeting(path);
   const pricing = product === "/margins" ? "/margins/pricing" : "/pricing";
   return (
-    <Frame current={path}>
+    <Frame current={path} focus={focus}>
       <ArticleData path={path} product={product} headline={headline}
         sources={[reference.url, ...sources.map(([, href]) => href)]} />
       <main id="main">
@@ -79,7 +81,7 @@ export default async function GuidePage(props: Props) {
           </section>
           {path !== "/guides/mcleod-order-entry" && <ExcelReview billing={path === "/guides/unbilled-loads"}/>}
           <Practice path={path} />
-          {path === "/guides/freight-commission-audit" && <CommissionCheck/>}
+          {path === "/guides/freight-commission-audit" && <CommissionCheck booking={focus.href}/>}
           <FreightReplay check={path === "/guides/mcleod-order-entry" ? "dispatch" : path === "/guides/unbilled-loads" ? "billing" : "commissions"}/>
           <section className="wrap chapter ledger" id="evidence">
             <div><h2>{guide.question}</h2></div>
@@ -87,6 +89,7 @@ export default async function GuidePage(props: Props) {
               <p>{guide.explanation}</p>
               <p>{guide.evidence}</p>
               <Context source={reference}/>
+              {path === "/guides/mcleod-order-entry" && <a className="inline" href="/brain-os/use-cases#dispatch-check">What if the saved order cannot be found?</a>}
               <a className="inline" href="/research/freight-operations#component-checks">See the 29 controlled freight checks and their limits</a>
               <ul className={styles.sources}>
                 {path === "/guides/unbilled-loads" && <li><GuideLink href="/tools/accessorial-revenue">Accessorial revenue leakage calculator<ArrowUpRight size={16}/></GuideLink></li>}
@@ -102,7 +105,7 @@ export default async function GuidePage(props: Props) {
           <section className="wrap contact" id="contact">
             <div><h2>{guide.pilot}</h2><p className="lead">{guide.invitation}</p></div>
             <div className="actions">
-              <a className="btn" href="/book">{path === "/guides/freight-commission-audit" ? "Review a pay run" : path === "/guides/unbilled-loads" ? "Review a freight bill" : "Check an order together"}</a>
+              <a className="btn" href={focus.href}>{path === "/guides/freight-commission-audit" ? "Review a pay run" : path === "/guides/unbilled-loads" ? "Review a freight bill" : "Check an order together"}</a>
               <a className="btn ghost" href={pricing}>See pricing</a>
             </div>
           </section>

@@ -45,7 +45,7 @@ export const publicPages = {
   },
   "/use-cases/freight-brokerage": {
     title: "AI for Freight Brokers | Dispatch and Billing with brainOS",
-    description: "Explore open-deck load planning and missing POD reports with brainOS. See how Margins checks weekly broker commissions for duplicates and legitimate splits.",
+    description: "Compare a chat assistant, an AI agent and your TMS on a pickup change. See how one freight broker handles missing paperwork and duplicate commissions.",
   },
   "/compatibility": {
     title: "AI Agent Integrations and Software Compatibility | brainOS",
@@ -94,16 +94,16 @@ export const publicPages = {
   },
   "/brain-os/use-cases": {
     title: "Freight Dispatch Automation Case Study | brainOS",
-    description: "See how one freight brokerage uses brainOS to plan open-deck loads, prepare orders in McLeod and find missing proof of delivery before invoicing.",
+    description: "See how one brokerage uses brainOS in Teams. Check a McLeod order against a new pickup time, review dispatch records and find missing proof of delivery.",
     type: "article",
   },
   "/pricing": {
     title: "brainOS Pricing and AI Workflow Costs | Endurance AI Labs",
-    description: "See how usage and integrations affect brainOS pricing. Compare costs and access for Financial Ops, Margins, Endurance CRM and Looking Glass.",
+    description: "See how usage and integrations affect brainOS pricing. Compare product costs, scope a quote and download a 90-day implementation plan for one workflow.",
   },
   "/financial-ops": {
     title: "AI Invoice Matching and Reconciliation | Financial Ops",
-    description: "See how brainOS matches invoices, checks deposits against the ledger and prepares payment reminders for your finance team.",
+    description: "Trace a deposit to its source, check a $200 difference across two locations and download a first-year scope for a read-only reconciliation pilot.",
     image: {
       url: "/assets/financial-ops.webp",
       width: 1920,
@@ -163,7 +163,7 @@ export const publicPages = {
   ...industryPages,
   "/enterprise": {
     title: "Enterprise AI buying guide and RFP templates | Endurance",
-    description: "Price an AI rollout across locations, score vendors and compare an internal build with a partner. Download a pilot approval brief for your industry.",
+    description: "Price an AI rollout across locations, score vendors and review a 90-day implementation plan. Download sample tests, first-year scopes and approval briefs.",
     type: "article",
   },
   "/research/workflow-costs": {

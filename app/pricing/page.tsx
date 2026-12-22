@@ -1,3 +1,5 @@
+import { Link } from "@astryxdesign/core/Link";
+import { commercialMeeting, quoteChoices } from "@/app/book/commercial-meetings";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { ComparisonTable } from "@/app/products/comparison";
@@ -12,7 +14,8 @@ import styles from "./comparison.module.css";
 export const metadata = pageMetadata("/pricing");
 
 export default function Page(){
-return <Frame current="/pricing">
+  const focus = commercialMeeting("/pricing");
+  return <Frame current="/pricing" focus={focus} choices={quoteChoices}>
     <StructuredData graph={[productPage("/pricing", "/")]} />
 <main id="main" className="plans">
 <div className="plan-intro wrap">
@@ -70,7 +73,7 @@ return <Frame current="/pricing">
   <div className="story-wrap">
     <div className="sales-row">
       <p>No payment required to sign up. Onboarding is quoted separately.</p>
-      <a className="story-link" target="_blank" rel="noopener noreferrer" href="/book">
+      <a className="story-link" href={focus.href}>
         Book a meeting with sales
       </a>
     </div>
@@ -99,13 +102,18 @@ return <Frame current="/pricing">
 <section className={`wrap ${styles.compare}`} id="compare" aria-labelledby="compare-title">
   <p className="eyebrow">Compare products</p>
   <h2 id="compare-title">Which Endurance product do I need?</h2>
-  <ComparisonTable/>
+  <ComparisonTable quotes={quoteChoices}/>
   <h3 id="task-cost">Does brainOS charge per seat or per completed task?</h3>
   <p>We don’t publish a flat rate per seat or per completed task. Endurance bases the monthly price of a brainOS Business subscription on usage and integrations. Workflow apps and onboarding are separate.</p>
   <article id="quote">
     <Heading level={3}>What inputs do we need for a monthly brainOS quote?</Heading>
     <Text as="p" display="block">A monthly brainOS quote depends on usage and integrations. Send a description of one task, normal and peak monthly volume, the systems involved and which records the team needs to read or change. Name the person who approves each change. Use counts and fictional examples here.</Text>
-    <Text as="p" display="block">For dispatch, specify how many orders need a lookup and how many need a draft saved in the TMS. Ask for separate amounts for onboarding, workflow apps, recurring fees and overages. <GuideLink href="/pilots">Get an industry quote brief</GuideLink> or <GuideLink href="/book">discuss your workflow</GuideLink>.</Text>
+    <Text as="p" display="block">For dispatch, specify how many orders need a lookup and how many need a draft saved in the TMS. Ask for separate amounts for onboarding, workflow apps, recurring fees and overages. <GuideLink href="/pilots">Get an industry quote brief</GuideLink> or <Link className="inline" hasUnderline href={focus.href}>discuss your workflow</Link>.</Text>
+  </article>
+  <article id="first-90-days">
+    <Heading level={3}>What does a 90-day brainOS implementation cover?</Heading>
+    <Text as="p" display="block">Our goal is to show a return on one task in 90 days. In this planning example, weeks 1–2 establish the baseline, weeks 2–3 confirm read access and scope, and weeks 3–12 cover a parallel trial with weekly reviews. By day 90, finance compares verified results, time, fees and errors. The sponsor decides whether to stop, revise or expand.</Text>
+    <Text as="p" display="block">Confirm access dates, setup costs, milestones and the decision to proceed in the written quote. A separate Margins pilot compares a pay run over two to three days. <Link className="inline" hasUnderline href="/enterprise#implementation">See the proposed schedule and cost example</Link> or <Link className="inline" hasUnderline download href="/resources/first-90-days.txt">download the review plan (TXT)</Link>.</Text>
   </article>
   <h3>How can we limit AI spending?</h3>
   <p>One freight brokerage ran Claude with a <a href="/brain-os/technical#runs">spending cap per message</a>. For your own quote, ask for costs at normal and peak volume. Check whether your agreement limits total spend and how it treats retries and overages.</p>

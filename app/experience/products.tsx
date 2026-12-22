@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { FileText, Library, MessagesSquare, NotebookText, Play, Plus, ScrollText } from "lucide-react";
 import { LedgerArt } from "./commissions";
 import { PriceGuide, PricingFAQ, RateTable } from "./price-guide";
@@ -197,7 +198,7 @@ export function Knowledge() {
 
 export function CommissionPricing() {
   return (
-    <Frame current="/pricing">
+    <Frame current="/pricing" focus={commercialMeeting("/margins/pricing")}>
       <main id="main">
         <div className="wrap directory-intro">
           <p className="eyebrow">Freight commissions</p>
@@ -209,7 +210,7 @@ export function CommissionPricing() {
           <aside className="story-wrap rate-notes">
             <p>{PRICE_BLOCK.note}</p>
             <p className="price-source">{PRICE_BLOCK.colophon}</p>
-            <p>At one brokerage, Margins stopped 20 duplicate loads before payment across 20 weekly runs, preventing about $5,491 in duplicate commissions. <a className="inline" href="/margins/proof#counting">See how the brokerage counted them</a>.</p>
+            <p>At one brokerage, Margins flagged 20 duplicate loads before payment across 20 weekly runs covering 24,299 priced loads. Potential duplicate payments totaled about $5,491. <a className="inline" href="/margins/proof#counting">See how the brokerage counted them</a> or <a className="inline" href="/research/freight-operations#payroll">check the calculation</a>.</p>
           </aside>
           <section className="story-wrap story-section" id="year">
             <StoryIntro title={YEAR_BLOCK.title}>
@@ -257,7 +258,7 @@ export function CommissionPricing() {
               <p>Margins pricing depends on weekly payees. <a className="inline" href="/pricing">brainOS pricing</a> depends on usage and integrations. Workflow apps are separate, and onboarding is quoted separately. Ask for a written quote.</p>
             </StoryIntro>
           </section>
-          <StoryClose title="Start with one workflow." />
+          <StoryClose booking={commercialMeeting("/margins/pricing").href} title="Start with one workflow." />
         </PriceGuide>
       </main>
     </Frame>
