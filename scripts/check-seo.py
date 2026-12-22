@@ -37,6 +37,7 @@ class Document(HTMLParser):
         self.industry_links, self.software_logos = [], []
         self.pilot_links = []
         self.calculator_links = []
+        self.main_meetings = []
         self.main_options, self.main_sections = [], []
         self.demos, self.walkthroughs = set(), set()
         self.booking_links, self.form_methods, self.required = [], [], set()
@@ -85,6 +86,8 @@ class Document(HTMLParser):
                     self.calculator_links.append(attrs["href"])
                 if attrs.get("data-app"):
                     self.demos.add(attrs["data-app"])
+                if urlsplit(attrs["href"]).path == "/book":
+                    self.main_meetings.append(attrs["href"])
                 if urlsplit(attrs["href"]).path == "/book" and attrs.get("data-workflow"):
                     self.walkthroughs.add(attrs["data-workflow"])
             if "nav-cta" in attrs.get("class", "").split():
@@ -447,7 +450,27 @@ def check_evidence(pages):
     assert pages["/pilots"].pilot_links == kits, "All pilot kits in industry order"
     assert pages["/pilots"].titles == [f"{len(kits)} AI Workflow Pilot Kits by Industry | brainOS"], "Pilot kit count"
     assert "rollout" in pages[agent_roi].ids and "Download CFO business case" in copy[agent_roi]
-    assert "component-checks" in pages[research].ids
+    assert {"component-checks", "document-tests"} <= pages[research].ids
+    assert {"/resources/document-decisions.csv", "/resources/document-review.zip"} <= main[research]
+    assert "quotes" in pages[agent_roi].ids and "Download CFO comparison" in copy[agent_roi]
+    for p in ["/enterprise", *kits]:
+        assert "decision-date" in pages[p].ids and "Download purchase plan" in copy[p], p
+        assert agent_roi + "#quotes" in main[p] and "Technical validation" in copy[p], p
+    assert {agent_roi + "#quotes", "/enterprise#decision-date"} <= main["/pricing"]
+    # The five permanent examples remain reachable in HTML, before the hero rotates.
+    for scene, key in {
+        "construction": "construction.workflows.change-order-billing",
+        "real-estate": "real-estate.workflows.property-diligence",
+        "manufacturing": "manufacturing.workflows.supplier-invoice-matching",
+        "dealerships": "auto-dealerships.workflows.warranty-claim-follow-up",
+        "port": "page.guides.unbilled-loads",
+    }.items():
+        assert "decision-" + scene in pages["/"].ids and "/book?assessment=" + key in main["/"], scene
+    assert {commercial_booking("/about"), commercial_booking(agent_roi)} <= main["/"]
+    assert pages["/"].main_meetings.count("/book?assessment=construction.workflows.change-order-billing") >= 2
+    for p, n in (("/crm", 2), ("/looking-glass", 2), ("/brain-os/use-cases", 2), ("/about", 3)):
+        assert pages[p].main_meetings.count(commercial_booking(p)) >= n, p
+    assert commercial_booking("/brain-os/use-cases") in main["/use-cases/freight-brokerage"]
     assert {"/resources/freight-components.csv", "/resources/freight-method.txt"} <= main[research]
     for topic, query in (("unbilled-loads", "unbilled-loads"), ("freight-commission-audit", "commission-splits")):
         path = "/guides/" + topic
@@ -557,7 +580,7 @@ def check_evidence(pages):
         assert ("#payroll" if path == research else research + "#payroll") in main[path], path
         assert not re.search(r"would have paid twice|duplicate pay blocked|preventing about \$5,491", copy[path], re.I), path
     for product in ("brain-os", "financial-ops", "crm", "looking-glass"):
-        assert "/book?assessment=quote." + product in main["/pricing"], product
+        assert "/book?assessment=quote." + product in main["/pricing"] & main["/products"], product
     headings = {}
     for path, doc in pages.items():
         heading, = doc.h1
