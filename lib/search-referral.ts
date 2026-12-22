@@ -14,7 +14,7 @@ export const aiHosts = {
   "copilot.microsoft.com": "Copilot",
   "grok.com": "Grok",
 } as const;
-const searchHosts = {
+export const searchHosts = {
   "google.com": "Google", "google.ca": "Google", "google.co.uk": "Google",
   "google.com.au": "Google", "bing.com": "Bing", "duckduckgo.com": "DuckDuckGo",
   "search.yahoo.com": "Yahoo", "search.brave.com": "Brave",

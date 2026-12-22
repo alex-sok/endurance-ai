@@ -1,3 +1,4 @@
+import { recordPublicAction } from "@/lib/site-metrics";
 import { forgetAgenda, rememberTopic } from "./assessment";
 import { activityFor, allowed, attributedAction, eventPath, type DiscoveryAction } from "@/lib/discovery-events";
 import { clearActivities, rememberActivity, searchSignal } from "@/lib/search-referral";
@@ -22,6 +23,7 @@ export function trackDiscovery(action: DiscoveryAction) {
     forgetAgenda();
     return;
   }
+  recordPublicAction(action);
   const signal = searchSignal();
   if (!signal) return;
   const path = eventPath(signal.engine, attributedAction(action, signal.prior), signal.tagged);
