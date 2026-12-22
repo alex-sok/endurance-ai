@@ -89,7 +89,7 @@ export default async function ToolPage(props: Props) {
             <nav className={ui.links} aria-label="Related guidance">
               {studies.some(s => s.tool === tool) && <a href={"/research/workflow-costs#" + tool}>See three fictional cases and download the data</a>}
               <GuideLink href={meta.guide}>{meta.label}</GuideLink>
-              <GuideLink href={pilotPath(industryFor(tool))}>{pilotTitle(industryFor(tool))}</GuideLink>
+              <GuideLink href={pilotPath(industryFor(tool))}>{tool === "accessorial-revenue" ? "Run a freight revenue leakage audit" : pilotTitle(industryFor(tool))}</GuideLink>
               <a href={pilotPath(industryFor(tool)) + "#quote"}>Compare vendor quotes for {title.toLowerCase()}</a>
               {walkthrough && <GuideLink href={walkthroughPath(walkthrough)}>Walkthrough · {walkthroughs[walkthrough].title}</GuideLink>}
               <GuideLink href={financePath(finance)}>{financeIndex[finance].label} guide</GuideLink>

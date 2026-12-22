@@ -38,6 +38,9 @@ function comparisonFor(path: Detail) {
 
 export function vendorSource(path: Detail) {
   const row = comparisonFor(path);
+  if (path === "/compare/margins-vs-tms") {
+    return [references.checkpointSplits, references.coreFreight, references.revenovaPay, references.taiCommission].map(source => source.url);
+  }
   return row ? [row.evidence.url] : [];
 }
 
