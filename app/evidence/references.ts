@@ -5,6 +5,36 @@ import type { publicPages } from "@/lib/seo";
 // External publications explain record types and methods. Deployment claims
 // come solely from the linked Endurance studies and technical guide.
 export const references = {
+  taiCommission: {
+    label: "Tai · Commission Search",
+    url: "https://learn.tai-software.com/migration/knowledge/commission-search",
+    note: "Tai’s commission report includes paid dates, rates and amounts. It supports an Excel export filtered by organization, customer or representative.",
+  },
+  taiBilling: {
+    label: "Tai · Accounts receivable",
+    url: "https://learn.tai-software.com/knowledge/accounting-accounts-receivable",
+    note: "Tai documents a queue for delivered shipments, a warning for missing required documents and a separate list for items that need review.",
+  },
+  freightMatch: {
+    label: "Microsoft · Freight reconciliation",
+    url: "https://learn.microsoft.com/en-us/dynamics365/supply-chain/transportation/reconcile-freight-transportation-management",
+    note: "Dynamics 365 Supply Chain Management matches carrier invoices to expected freight costs. Reviewers can assign reasons to variances at the line level.",
+  },
+  podSignatures: {
+    label: "Shipwell · Document AI signatures",
+    url: "https://docs.shipwell.com/docs/ai/document-ai/signatures/",
+    note: "Shipwell separates detection of a mark from the expected signer’s role and status. Role results depend on extraction settings. A mark alone cannot identify the signer.",
+  },
+  mcleodCreation: {
+    label: "McLeod · AI order creation interface",
+    url: "https://www.mcleodsoftware.com/why-mcleod/resources/press-releases/mcleod-software-introduces-ai-powered-order-creation-interface-for-loadmaster-and-powerbroker/",
+    note: "McLeod documents a way for third-party services to create orders from incoming communications in LoadMaster and PowerBroker. Confirm which interface your installation uses.",
+  },
+  logisticsRoles: {
+    label: "Maersk · Third-party and fourth-party logistics",
+    url: "https://www.maersk.com/insights/growth/2023/09/26/3pl-vs-4pl",
+    note: "A third-party logistics provider (3PL) handles contracted logistics work. A fourth-party logistics provider (4PL) can coordinate several providers.",
+  },
   checkpointSplits: {
     label: "Strong Tower CheckPoint commission guide",
     url: "https://strongtoweronline.com/insights/strong-tower-checkpoint-automated-broker-commission-split-radar",

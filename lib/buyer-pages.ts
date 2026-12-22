@@ -6,7 +6,7 @@ export const buyerPages = {
   },
   "/workflows/carrier-invoice-audit": {
     title: "AI Carrier Invoice Audit for Freight Brokers | brainOS",
-    description: "Compare a carrier invoice with a signed rate confirmation and a receipt. Try a $130 exception and see which charges a reviewer can support.",
+    description: "Audit carrier invoices across suppliers and 3PLs. Check rate changes, duplicate bills and unsupported fees. Compare eight cases and two recorded misses.",
     type: "article",
   },
   "/workflows/detention-recovery": {
@@ -16,7 +16,7 @@ export const buyerPages = {
   },
   "/workflows/proof-of-delivery": {
     title: "Find Missing Proof of Delivery Before Invoicing | brainOS",
-    description: "Compare missing POD checks in ReadyTMS, Shipwell and brainOS. Review a missing signature, a document count and a carrier follow-up before billing.",
+    description: "Compare Shipwell, ReadyTMS and brainOS. Test missing signatures, multi-stop deliveries and 3PL carrier follow-up before sending a second request.",
     type: "article",
   },
   "/workflows/rate-confirmation": {
@@ -26,7 +26,7 @@ export const buyerPages = {
   },
   "/workflows/commission-reconciliation": {
     title: "Duplicate Freight Broker Commissions and Splits | Margins",
-    description: "Check weekly pay runs for duplicate broker commissions. See how Margins handles a shared load, a repeat payment and a revised bill at a freight brokerage.",
+    description: "Reconcile freight broker commissions across pay runs and 3PL ledgers. Test splits, reversals and duplicate payments. Estimate when Margins covers its cost.",
     type: "article",
   },
   "/integrations": {

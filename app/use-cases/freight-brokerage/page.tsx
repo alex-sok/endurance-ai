@@ -1,3 +1,6 @@
+import { Link } from "@astryxdesign/core/Link";
+import { ShipmentDemo } from "@/app/freight-review/shipment-demo";
+import { FreightOverview } from "@/app/freight-review/section";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DecisionCheck } from "@/app/buyer-resources/decision-check";
 import { ArrowDown } from "lucide-react";
@@ -71,6 +74,7 @@ export default function FreightBrokeragePage() {
               <button className="btn" data-demo="freight" data-page="loads">Try the freight demo</button>
               <a className="inline" href={commercialMeeting(path).href}>Book a walkthrough</a>
             </div>
+            <p><Link className="inline" hasUnderline href="#provider-workflows">Explore five checks for brokers, 3PLs and 4PLs</Link></p>
           </div>
           <a className={styles.illustration} href="#load-608">
             <span className="model depot" aria-hidden="true" />
@@ -97,6 +101,8 @@ export default function FreightBrokeragePage() {
           <BillingExample />
         </section>
 
+        <FreightOverview/>
+        <ShipmentDemo/>
         <section className="wrap chapter ledger" id="integrations">
           <div>
             <h2>Where dispatch uses AI</h2>
