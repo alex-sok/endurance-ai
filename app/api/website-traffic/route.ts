@@ -1,6 +1,8 @@
 import { handleSchedule } from "@vercel/schedules";
-import { isReportTime, scheduledTraffic } from "@/lib/website-traffic";
+import { isReportTime, reportDay, scheduledTraffic } from "@/lib/website-traffic";
 import { checkTrafficHook, postTraffic } from "@/lib/traffic-delivery";
+import { store } from "@/lib/security-store";
+import { readRankings, renderRankings } from "@/lib/traffic-rankings";
 
 export const maxDuration = 90;
 
@@ -16,6 +18,15 @@ export const POST = handleSchedule(async (run) => {
   checkTrafficHook(hook);
   const report = await scheduledTraffic(run.scheduledAt, {ownerId,projectIds:[project]},
     process.env.WEBSITE_TRAFFIC_METRICS_TOKEN?.trim() ?? "");
+  const today = reportDay(run.scheduledAt, 0).day;
+  try {
+    const rankings = await readRankings(store(), today);
+    report.text += "\n\n" + renderRankings(rankings, today);
+    console.info("Website traffic rankings", rankings.length, "sources");
+  } catch {
+    console.warn("Website traffic rankings unavailable");
+    report.text += "\n\nSEO and AEO/GEO rankings unavailable.";
+  }
   // An off-hour manual run verifies metrics access without posting to Slack.
   if (!isReportTime(run.scheduledAt)) {
     console.info("Website traffic", report.day, "preview completed");
