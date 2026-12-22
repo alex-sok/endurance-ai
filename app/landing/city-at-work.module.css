@@ -112,7 +112,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--pm-marker);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--orange) 20%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--site-accent) 20%, transparent);
 }
 
 :is(.studio, .showroom, .factory) .place {
@@ -174,7 +174,7 @@
 .place:is(:hover, :focus-visible) svg { color: var(--ink); transform: rotate(90deg); }
 .place:is(:hover, :focus-visible) .pointer::after {
   background: var(--ink);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--orange) 35%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--site-accent) 35%, transparent);
 }
 
 .motion {

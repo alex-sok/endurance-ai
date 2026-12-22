@@ -14,15 +14,12 @@
   --pm-raised: #303136;
   --pm-secondary: #b2b5bd;
   --pm-soft: #e3e4e8;
-  --pm-check: #add5ba;
-  --pm-pending: #f2b786;
   --pm-overlay: #ffffff0a;
   --pm-wash: #ffffff05;
   --pm-scrim: #090a0bd6;
   --pm-shadow: #0006;
   --pm-shadow-deep: #000b;
   --pm-rim: #ffffff28;
-  --pm-graph: #9faec4;
   --pm-track: #414349;
   --pm-steel: #747882;
   --pm-inset: clamp(1.25rem, 2.4vw, 2rem);
@@ -32,8 +29,6 @@
   --pm-radius: .875rem;
   --pm-ease: cubic-bezier(.22,1,.36,1);
   --pm-fast: .18s;
-  --pm-chart-line: #bcc9dc;
-  --pm-marker: #ffcf9e;
 
   /* Materials for the split-flap clock illustration, scaled with its housing. */
   --pm-clock-shell: linear-gradient(158deg,#414244,#26272a 35%,#18191b 80%,#212225);
@@ -52,11 +47,17 @@
   --pm-flap-top-depth: inset 0 .05em .07em -.02em #000a;
   --pm-flap-bottom: linear-gradient(#393a3c 51%,#27282a 52%,#303133);
   --pm-flap-bottom-depth: inset 0 -.014em .004em #161719,inset 0 -.023em .005em #ffffff20;
-  --pm-clock-led: radial-gradient(circle at 42% 35%,#ffb278,#f98132 65%,#98421c);
   --pm-clock-led-rim: 0 0 0 .35em #0d0d0e,0 .42em .2em #fff5;
 }
-.pm-home {font:400 1rem/1.52 var(--demo-font); color:var(--ink)}
-.pm-home :is(a,button):focus-visible, .foot a:focus-visible {outline:2px solid var(--orange); outline-offset:.25rem}
+.pm-home {
+  --pm-graph: var(--muted);
+  --pm-chart-line: var(--soft);
+  --pm-pending: var(--site-accent);
+  --pm-marker: var(--ink);
+  --pm-clock-led: radial-gradient(circle at 42% 35%, var(--ink), var(--soft) 65%, var(--pm-steel));
+  font:400 1rem/1.52 var(--demo-font); color:var(--ink);
+}
+.pm-home :is(a,button):focus-visible, .foot a:focus-visible {outline:2px solid var(--site-accent); outline-offset:.25rem}
 .pm-home :is(button,a):active {opacity:.82}
 .pm-home button:disabled {cursor:not-allowed; background:var(--pm-sheet); color:var(--pm-secondary); border-color:var(--pm-hairline)}
 .pm-home .btn:active {transform:translateY(1px)}
@@ -68,6 +69,15 @@
 .hero .quay {transition:opacity .65s ease-in-out}
 .hero .quay[inert] {opacity:0; pointer-events:none}
 .hero .quay picture {display:block; position:relative; z-index:-1}
+/* Match each still, motion layer and thumbnail without tinting the controls. */
+.hero :is(.quay img, .scene-motion, .hoist, .scene-choice img),
+.founder-spread img {filter:var(--site-artwork)}
+/* Only the point on the photograph takes the industry's color. */
+.quay[data-scene="construction"] {--scene-pin:var(--color-data-yellow-2)}
+.quay[data-scene="real-estate"] {--scene-pin:var(--color-data-purple-2)}
+.quay[data-scene="manufacturing"] {--scene-pin:var(--color-data-teal-2)}
+.quay[data-scene="dealerships"] {--scene-pin:var(--color-data-red-2)}
+.quay[data-scene="port"] {--scene-pin:var(--color-data-blue-2)}
 /* Only the right two thirds of the photograph contain motion. */
 .hero .scene-motion {
   position:absolute; z-index:-1; top:0; right:0; width:calc(200% / 3); height:100%; pointer-events:none;
@@ -97,7 +107,7 @@
 .hero-demo small {font-size:.875rem; color:var(--pm-secondary); letter-spacing:0}
 .hero .identify {min-height:2.5rem; background:var(--pm-sheet); color:var(--ink); letter-spacing:0; border-color:var(--pm-rim); backdrop-filter:none}
 .hero .load:is(:hover,:focus-visible) .identify {background:var(--pm-control)}
-.hero .load:focus-visible .identify {outline:2px solid var(--orange); outline-offset:.25rem}
+.hero .load:focus-visible .identify {outline:2px solid var(--site-accent); outline-offset:.25rem}
 @media (min-width:961px) {
   .pm-home .hero {
     min-height:clamp(40rem,100svh - 7rem,min(66vw,61rem));
@@ -142,7 +152,7 @@
   transition:opacity var(--pm-fast) var(--pm-ease);
 }
 .scene-choice:hover {color:var(--pm-steel)}
-.scene-choice[aria-pressed="true"] {color:var(--ink)}
+.scene-choice[aria-pressed="true"] {color:var(--site-accent)}
 .scene-choice:is(:hover,:focus-visible,[aria-pressed="true"]) img {opacity:1}
 .port-motion {
   display:grid; place-items:center; flex:none;
@@ -214,7 +224,7 @@
 .pm-amount {font-size:clamp(1.9rem, 2.3vw, 2.25rem); color:var(--ink); font-weight:500; line-height:1.3; letter-spacing:-.048em}
 .pm-delta {
   display:inline-block; vertical-align:middle; margin-left:.7rem; font-size:.79rem;
-  font-weight:470; letter-spacing:-.018em; color:var(--pm-check);
+  font-weight:470; letter-spacing:-.018em; color:var(--soft);
 }
 .pm-graph {display:block; width:100%; margin:1rem 0 .4rem; overflow:visible}
 .pm-dates {justify-content:space-between; font-size:.75rem; letter-spacing:0}
@@ -230,8 +240,10 @@
 }
 .pm-checklist ul {display:grid; gap:.84rem; padding:1.2rem 1.25rem; list-style:none}
 .pm-checklist li {display:flex; align-items:center; gap:.7rem; color:var(--soft)}
-.pm-checklist li svg,.pm-payout dt svg,.pm-attachment svg:last-child:not(:only-child) {color:var(--pm-check)}
-.pm-checklist li .pm-hold {color:var(--pm-pending)}
+.pm-checklist li svg,.pm-payout dt svg,.pm-attachment svg:last-child:not(:only-child) {
+  color:color-mix(in srgb, var(--color-data-categorical-green) 65%, var(--soft));
+}
+.pm-checklist li .pm-hold {color:var(--color-data-yellow-2)}
 .pm-sources button {
   background:var(--pm-control); color:var(--pm-soft); border:1px solid var(--pm-hairline);
   min-height:2.75rem; padding:.5rem .75rem; border-radius:.5rem; gap:.34rem; font-size:.875rem; line-height:1.3;
@@ -246,7 +258,7 @@
 .pm-home .pm-match svg {stroke:currentColor; color:inherit; filter:none}
 .pm-checklist .pm-match {margin:0 1.25rem 1.25rem; width:calc(100% - 2.5rem)}
 .pm-checklist small.pm-pending {color:var(--pm-pending)}
-.pm-checklist small.pm-cleared {color:var(--pm-check)}
+.pm-checklist small.pm-cleared {color:var(--soft)}
 .pm-thread {padding-bottom:1.5rem}
 .pm-conversation {display:grid; gap:1.06rem; padding:1.15rem}
 .pm-conversation > div {display:grid; grid-template-columns:auto minmax(0,1fr); gap:.62rem}
@@ -315,7 +327,7 @@
 .pm-apps article:is(:hover,:focus-within) {background:var(--pm-wash)}
 .pm-apps h3 button {text-align:left; color:inherit; min-height:2.75rem}
 .pm-apps h3 button::after {content:""; position:absolute; inset:0}
-.pm-apps article:has(:focus-visible) {outline:2px solid var(--orange); outline-offset:-3px}
+.pm-apps article:has(:focus-visible) {outline:2px solid var(--site-accent); outline-offset:-3px}
 .pm-home .pm-apps h3 button:focus-visible {outline:none}
 .pm-apps button:hover svg,.pm-demos button:hover svg {color:var(--ink); transform:translate(2px,-2px)}
 .pm-apps .pm-art {aspect-ratio:1.2; min-height:19rem}
@@ -340,7 +352,7 @@
   font-size:.975rem; color:var(--pm-secondary); white-space:nowrap;
 }
 .pm-demos :is(button,a):hover {color:var(--ink)}
-.pm-demos button[aria-pressed="true"] {color:var(--ink); text-decoration:underline; text-underline-offset:var(--spacing-2)}
+.pm-demos button[aria-pressed="true"] {color:var(--site-accent); text-decoration:underline; text-underline-offset:var(--spacing-2)}
 .pm-demos .pm-width svg {width:.92rem}
 .pm-demos a:hover svg {color:var(--ink); transform:translateX(2px)}
 
@@ -425,7 +437,7 @@
 .pm-weekly strong {white-space:nowrap; color:var(--ink); font-weight:490}
 .pm-walkthrough p:first-child {color:var(--ink); font-size:1.06rem; font-weight:480; line-height:1.35; letter-spacing:-.017em; text-wrap:balance}
 .pm-walkthrough p + p {margin-top:.35rem; font-size:.91rem; line-height:1.45; color:var(--pm-secondary); text-wrap:pretty}
-.pm-walkthrough strong {color:var(--orange); font-weight:520; white-space:normal}
+.pm-walkthrough strong {color:var(--site-accent); font-weight:520; white-space:normal}
 .pm-walkthrough .inline {display:inline-flex; gap:.4rem; align-items:center; min-height:2.75rem; margin-top:.28rem}
 .pm-weekly:has(.pm-walkthrough) figcaption {width:100%}
 .pm-estimator .pm-walkthrough {margin-top:1.15rem; padding-top:1.25rem; border-top:1px solid var(--line)}
@@ -449,7 +461,7 @@
 }
 .pm-estimate-results dt {max-width:12ch; text-wrap:balance; font-size:.875rem; color:var(--pm-secondary); line-height:1.35}
 .pm-estimate-results dd {font-size:clamp(1.25rem,4.3vw,1.5rem); font-weight:510; letter-spacing:-.046em; line-height:1.15; margin:.52rem 0 0}
-.pm-estimate-results div:first-child dd {color:var(--orange)}
+.pm-estimate-results div:first-child dd {color:var(--site-accent)}
 .pm-slider {
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline;
   column-gap:.75rem; font-size:.94rem; color:var(--pm-soft);
@@ -855,7 +867,7 @@
 .yard>svg {position:absolute}
 .yard-mark {fill:none; stroke:var(--pm-track); stroke-dasharray:3 3}
 .yard-truck {color:var(--pm-graph)}
-.yard-extra {color:var(--orange)}
+.yard-extra {color:var(--site-accent)}
 .field-fleet svg {width:100%; height:auto}
 .field-fleet p {font-size:1rem}
 .yard figcaption {display:flex; flex-wrap:wrap; align-items:center; gap:var(--spacing-3) var(--spacing-5)}
@@ -866,7 +878,7 @@
 .field-notes summary::after,.early-demo summary::after {content:"+"; color:var(--pm-secondary); font-size:1.2em}
 .field-notes[open] summary::after,.early-demo[open] summary::after {content:"−"}
 .field-notes p {margin-block:var(--spacing-3); max-width:64ch}
-.field-notes summary:focus-visible,.early-demo summary:focus-visible {outline:var(--border-width) solid var(--orange); outline-offset:var(--spacing-1)}
+.field-notes summary:focus-visible,.early-demo summary:focus-visible {outline:var(--border-width) solid var(--site-accent); outline-offset:var(--spacing-1)}
 .pm-home .founding-line {
   max-width:32ch; margin:0 auto var(--pm-space); text-align:center; text-wrap:balance;
   font-size:clamp(1.8rem,3.5vw,3.625rem); line-height:1.16; letter-spacing:-.041em; font-weight:460;
@@ -927,7 +939,7 @@
 .example-art .pm-parts {
   position:absolute; inset:0; margin:auto; width:auto; height:96%; max-width:94%; object-fit:contain;
   /* Let the cutout’s black matte fall away against the surrounding graphite. */
-  mix-blend-mode:lighten; filter:none;
+  mix-blend-mode:lighten; filter:var(--site-artwork);
 }
 [data-checked=true] .example-art img {transform:translateY(-19%) scale(.6)}
 .sample-diagram {
@@ -938,9 +950,9 @@
 .sample-diagram .proof-ink {fill:var(--pm-pending)}
 .proof-guides {color:var(--pm-secondary)}
 .proof-rule {stroke:var(--pm-track)}
-.proof-pencil {stroke:var(--orange); stroke-width:1.8; fill:none}
+.proof-pencil {stroke:var(--site-accent); stroke-width:1.8; fill:none}
 .stock-free {fill:var(--pm-steel)}
-.stock-held {fill:var(--orange)}
+.stock-held {fill:var(--site-accent)}
 .stock-missing {stroke:var(--pm-track); fill:none}
 .sample-diagram :is(.stock-held,.stock-free) circle {fill:var(--pm-base)}
 #apps .finding {color:var(--pm-pending); font-size:.9rem; font-weight:510; text-align:right}
@@ -958,7 +970,7 @@
     flex:1 1 auto; min-height:var(--site-hit); color:var(--pm-secondary);
     font-size:clamp(.78rem,3.5vw,.975rem); overflow-wrap:anywhere;
   }
-  #example-picker button[aria-pressed=true] {color:var(--ink); box-shadow:inset 0 -.125rem currentColor}
+  #example-picker button[aria-pressed=true] {color:var(--site-accent); box-shadow:inset 0 -.125rem currentColor}
   #apps article[aria-current=false] {display:none}
   #apps article+article {border:0}
   #workflow-examples .pm-intro {margin-bottom:var(--spacing-5)}

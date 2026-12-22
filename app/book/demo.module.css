@@ -50,7 +50,7 @@
   line-height: 1.1;
   letter-spacing: -.055em;
 }
-.intro h1 span { color: var(--orange); }
+.intro h1 span { color: var(--site-accent); }
 .intro p {
   max-width: 72ch;
   text-wrap: pretty;
@@ -89,7 +89,7 @@
 .person span { font-size: 13px; color: var(--muted); }
 .meta { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--soft); }
 .meta svg { color: var(--muted); }
-.timezone:focus-within { outline: 2px solid var(--orange); outline-offset: 3px; }
+.timezone:focus-within { outline: 2px solid var(--site-accent); outline-offset: 3px; }
 
 .picker { flex: 1; display: grid; grid-template-columns: 56% 44%; }
 .calendar, .times { min-width: 0; padding: 26px var(--pad) 24px; }
@@ -130,10 +130,10 @@
   left: calc(50% - 2px);
   width: 4px;
   height: 4px;
-  background: var(--orange);
+  background: var(--site-accent);
   border-radius: 50%;
 }
-.dates button[aria-pressed=true], .dates button[aria-pressed=true]:hover:enabled { background: var(--orange); color: #17120e; font-weight: 620; }
+.dates button[aria-pressed=true], .dates button[aria-pressed=true]:hover:enabled { background: var(--site-accent); color: #17120e; font-weight: 620; }
 .dates button[aria-pressed=true]::after { background: currentColor; }
 .timezone {
   margin-top: auto;
@@ -214,6 +214,7 @@
 .port {
   flex: 1;
   min-height: 190px;
+  filter: var(--site-artwork);
   background: linear-gradient(to bottom, transparent 65%, var(--panel) 100%),
     url(/assets/home/drafting-table.webp) 42% 43% / cover no-repeat;
 }
@@ -221,7 +222,7 @@
 .topics h2, .details h3 { font-weight: 520; font-size: 26px; line-height: 1.18; letter-spacing: -.04em; }
 .topics ul { margin: 21px 0 0; padding: 0; display: grid; gap: 16px; list-style: none; }
 .topics li { color: #c3c5ca; display: flex; gap: 12px; font-size: 15px; line-height: 1.48; text-wrap: pretty; }
-.topics svg { margin-top: 3px; width: 17px; height: 17px; color: var(--orange); }
+.topics svg { margin-top: 3px; width: 17px; height: 17px; color: var(--site-accent); }
 
 .status, .details { flex: 1; min-height: 422px; padding: var(--pad); display: flex; flex-direction: column; justify-content: center; }
 .status { gap: 18px; align-items: center; text-align: center; color: var(--muted); }
@@ -233,7 +234,7 @@
 .summary, .receipt { margin-top: 12px; color: var(--soft); font-size: 15px; line-height: 1.65; }
 .summary span { display: inline-block; }
 .receipt { max-width: 30em; overflow-wrap: anywhere; }
-.confirmIcon { color: var(--orange); width: 36px; height: 36px; margin-bottom: 24px; }
+.confirmIcon { color: var(--site-accent); width: 36px; height: 36px; margin-bottom: 24px; }
 .primary {
   display: inline-flex;
   align-items: center;

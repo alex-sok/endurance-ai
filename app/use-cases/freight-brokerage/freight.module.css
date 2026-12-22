@@ -23,7 +23,7 @@ div.truck {
 .chart strong { color: var(--ink); font-weight: 540; font-variant-numeric: tabular-nums }
 .chart li div { grid-column: 1/-1; background: #1e2023; border-radius: 2px }
 .chart li div span { display: block; height: .5rem; border-radius: inherit; background: #8c9099 }
-.chart .orders div span { background: var(--orange) }
+.chart .orders div span { background: var(--site-accent) }
 .chart p { color: var(--muted); font-size: .85rem; line-height: 1.5 }
 .chart p a { display: inline-block; margin-top: 0 }
 

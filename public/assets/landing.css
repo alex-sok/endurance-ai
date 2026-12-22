@@ -17,7 +17,6 @@
   --muted:#a1a4ab;
   --line:#ffffff19;
   --panel:#101113;
-  --orange:#f49355;
   --gutter:clamp(1.25rem,5vw,5rem);
   --space:clamp(4.75rem,9vw,9rem);
   --nav:4.5rem;
@@ -45,8 +44,8 @@ iframe {border:0;width:100%}
 [data-icon] svg {width:1.25em;height:1.25em}
 summary {list-style:none}
 summary::-webkit-details-marker {display:none}
-:focus-visible {outline:2px solid var(--orange);outline-offset:4px}
-::selection {color:#fff;background:#7a4227}
+:focus-visible {outline:2px solid var(--site-accent);outline-offset:4px}
+.endurance-site ::selection {color:var(--page);background:var(--site-accent)}
 .wrap {width:var(--site-width);margin-inline:auto}
 .skip {position:fixed;top:-8rem;left:1rem;padding:.8rem 1.5rem;background:var(--panel);z-index:30}
 .skip:focus {top:1rem}
@@ -126,13 +125,18 @@ h2 span {display:block}
   linear-gradient(to bottom,var(--page) 0%,#090a0b92 10%,transparent 31%,transparent 62%,#090a0ba8 88%,var(--page) 100%),
   radial-gradient(ellipse 58% 43% at 0 95%,var(--page) 37%,transparent)}
 .load {position:absolute;left:60.25%;top:47.3%;width:8.8%;height:10%;z-index:1;display:flex;align-items:center;justify-content:flex-end;outline-offset:6px;border-radius:.5rem}
-.load::after {position:absolute;right:calc(100% - .23rem);content:"";width:.42rem;height:.42rem;border-radius:50%;background:#ffe3c9;box-shadow:0 0 0 4px #f29c552e,0 1px 4px #45170170;transition:box-shadow .32s}
-.thread {position:absolute;right:100%;width:72%;height:1px;background:linear-gradient(90deg,#ffffff3b,#ffdab7ab)}
+.load::after {position:absolute;right:calc(100% - .23rem);content:"";width:.42rem;height:.42rem;border-radius:50%;
+  background:color-mix(in srgb,var(--scene-pin,var(--ink)) 78%,var(--ink));
+  box-shadow:0 0 0 var(--spacing-1) var(--pm-rim);transition:box-shadow .32s}
+.thread {position:absolute;right:100%;width:72%;height:1px;background:linear-gradient(90deg,var(--pm-rim),var(--soft))}
 .identify {position:absolute;right:172%;display:flex;align-items:center;gap:.8rem;white-space:nowrap;color:#dbdbde;font-size:.875rem;font-weight:450;letter-spacing:-.01em;padding:.48rem .72rem .48rem .85rem;line-height:1.2;background:#15161adb;backdrop-filter:blur(12px);border:1px solid #ffffff26;border-radius:.62rem;box-shadow:0 4px 14px #0004;transition:background-color .2s,border-color .2s}
 .identify svg {color:#a5a7ad;transition:transform .35s,color .3s}
 .load:is(:focus-visible,:hover) .identify {background:#232427;border-color:#ffffff40}
 .load:is(:focus-visible,:hover) .identify svg {transform:rotate(90deg);color:#fff}
-.load:is(:focus-visible,:hover)::after {box-shadow:0 0 0 7px #f29c5533,0 0 14px 4px #e7793560}
+.load:is(:focus-visible,:hover)::after {
+  box-shadow:0 0 0 var(--spacing-2) color-mix(in srgb,var(--site-accent) 25%,transparent),
+    0 0 var(--spacing-4) var(--spacing-1) color-mix(in srgb,var(--site-accent) 40%,transparent);
+}
 .load::before {content:"";position:absolute;right:95%;width:calc(78% + 7.4rem);height:max(3rem,100%)}
 @media (min-aspect-ratio:2/1) and (min-width:900px) {
   .hero {min-height:max(34rem,100svh)}
@@ -189,7 +193,7 @@ h2 span {display:block}
 .sample dl {margin:1.2rem 0 1.6rem;font-size:.93rem}
 .sample dl div {display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--muted);padding:.78rem 0;border-bottom:1px solid var(--line)}
 .sample dd {text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
-.sample:not([data-workflow=commissions]) dl div:last-child dd {color:var(--orange)}
+.sample:not([data-workflow=commissions]) dl div:last-child dd {color:var(--site-accent)}
 .sectors {grid-template-columns:repeat(4,minmax(0,1fr))}
 .sectors button {display:flex;flex-direction:column;align-items:start;justify-content:end;padding:1.6rem clamp(1.2rem,2.15vw,2.18rem) 2rem}
 .sectors button+button {border-left:1px solid var(--line)}
@@ -378,7 +382,7 @@ dialog::backdrop {background:#020204bf;backdrop-filter:blur(5px)}
 #modal .sales-info .eyebrow:before {width:1.05rem}
 #modal .sales-info label,#modal .sales-info .extra-fields summary {font-size:.9rem}
 #modal .sales-info .extra-fields label {margin-top:.75rem}
-#modal .sales-info :is(input,select,textarea) {font-size:1rem;border-radius:.6rem;background:#191a1c;outline-color:var(--orange)}
+#modal .sales-info :is(input,select,textarea) {font-size:1rem;border-radius:.6rem;background:#191a1c;outline-color:var(--site-accent)}
 #modal .sales-info textarea {resize:vertical}
 #modal .sales-info .button {font-size:1rem;letter-spacing:-.01em;border-radius:5rem;color:#101112;background:#eee;margin-bottom:.45rem}
 #modal .sales-info .button:hover {background:white}

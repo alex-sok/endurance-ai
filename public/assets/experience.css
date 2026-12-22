@@ -7,6 +7,10 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 :where(.endurance-site p,.endurance-site small) {font:inherit;color:inherit}
 :where(.endurance-site h1,.endurance-site h2,.endurance-site h3) {font-family:inherit;color:inherit}
 .endurance-site {
+  /* A trace of the original warmth keeps the silver photographs distinct from the UI. */
+  --site-accent:var(--color-accent);
+  --site-artwork:saturate(.09) brightness(1.06);
+  accent-color:var(--site-accent);
   /* Derive the guide and demo surfaces from the shared landing palette. */
   --site-control:color-mix(in srgb,var(--panel),var(--muted) 3%);
   --site-raised:color-mix(in srgb,var(--panel),var(--muted) 7%);
@@ -20,8 +24,8 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
   --bp-surface:color-mix(in srgb,var(--panel),var(--muted) 5%);
   --bp-accent:color-mix(in srgb,var(--ink) 60%,var(--soft));
   --bp-accent-light:color-mix(in srgb,var(--muted) 70%,var(--panel));
-  --bp-warm:var(--orange);--bp-heading:var(--ink);
-  --warm-accent:var(--orange);--secondary:var(--panel);--background:var(--page);
+  --bp-warm:var(--site-accent);--bp-heading:var(--ink);
+  --warm-accent:var(--site-accent);--secondary:var(--panel);--background:var(--page);
   --section-space:clamp(4.2rem,7.2vw,7.5rem);--column-gap:clamp(2.4rem,6vw,6.5rem);
   --font-family-body:var(--demo-font);
   --font-family-heading:var(--demo-font);
@@ -37,7 +41,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
   --site-intro-space:clamp(3rem,6vw,6rem);
   --site-radius:var(--radius-container,1rem);
   --site-gap:clamp(2rem,4vw,4rem);
-  --site-focus:var(--orange);
+  --site-focus:var(--site-accent);
   font:400 1rem/1.52 var(--demo-font);letter-spacing:normal;
   background:var(--page);color:var(--ink);min-height:100svh;
 }
@@ -243,7 +247,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .flow-screen {padding:clamp(1.8rem,4vw,4.2rem);display:grid;place-items:center;background:radial-gradient(ellipse at 57% 34%,var(--bp-surface),transparent 69%)}
 .flow-screen .sample {width:min(100%,32rem)}
 .flow-screen .sample dd,.ledger-case .sample dd {color:var(--soft)!important}
-.flow-screen .sample-head strong::before {content:"";display:inline-block;border:1.5px solid var(--orange);width:.78rem;height:.78rem;border-radius:4px;vertical-align:-.06rem;margin-right:.7rem}
+.flow-screen .sample-head strong::before {content:"";display:inline-block;border:1.5px solid var(--site-accent);width:.78rem;height:.78rem;border-radius:4px;vertical-align:-.06rem;margin-right:.7rem}
 .flow-screen .sample-content p {min-height:4.8em}
 .endurance-site .bp-source a {text-decoration:underline;text-underline-offset:.18em}
 .source-line {margin-top:var(--spacing-4);color:var(--muted);font-size:.875rem;line-height:1.6;letter-spacing:normal}
@@ -259,7 +263,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .mini-table {margin:1.4rem 0 1.8rem}
 .mini-table>div {display:grid;font-variant-numeric:tabular-nums;grid-template-columns:1fr 2fr 1.65fr;border-bottom:1px solid var(--line);padding:.8rem 0;gap:.7rem;font-size:.92rem}
 .mini-table>div:first-child {color:var(--muted)}
-.mini-table>div:nth-child(2) span:last-child {color:var(--orange)}
+.mini-table>div:nth-child(2) span:last-child {color:var(--site-accent)}
 .endurance-site .bp-heading {max-width:none;display:grid;grid-template-columns:1fr 1.04fr;gap:6%;align-items:start;margin-bottom:clamp(2.25rem,4.2vw,4rem)}
 .endurance-site .bp-heading h2,.endurance-site .bp-product-copy .bp-heading h2 {font-size:clamp(1.82rem,2.68vw,2.54rem);letter-spacing:-.043em;line-height:1.15;margin:0;font-weight:520}
 .endurance-site .bp-heading>p {margin:0;color:var(--site-secondary);font-size:1.04rem;line-height:1.62;text-wrap:pretty}
@@ -275,7 +279,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .endurance-site .bp-section ul,.endurance-site .bp-section ol {list-style:none}
 .endurance-site .bp-tile {border:0;padding:0}
 .endurance-site .bp-tile-value {font-weight:500}
-.endurance-site .bp-tile-value.is-accent {color:var(--orange)}
+.endurance-site .bp-tile-value.is-accent {color:var(--site-accent)}
 /* Keep the single-column layout from records.css below its desktop breakpoint. */
 @media (width > 62.5rem) {
   .endurance-site :is(.bp-product-story,.bp-product-detail) {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7%;align-items:center}
@@ -296,7 +300,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .endurance-site .bp-role-nav button[aria-selected=true] {color:var(--ink)}
 .endurance-site .bp-window {max-width:56rem;margin:auto}
 .endurance-site .bp-window .person-initial {display:grid;place-items:center;border-radius:50%;width:1.74rem;height:1.74rem;flex:none;font-size:.9rem;background:var(--site-inset)}
-.endurance-site .bp-field input {width:100%;accent-color:var(--orange)}
+.endurance-site .bp-field input {width:100%;accent-color:var(--site-accent)}
 .endurance-site .bp-close h2 {font-weight:500}
 .endurance-site .bp-close .eyebrow {display:none}
 .endurance-site .bp-close .primary-button {margin-top:1.65rem}
@@ -518,7 +522,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .illustrated h1 + .lead {margin-top:var(--spacing-4)}
 .directory-drawing {
   --hairline-plate:var(--page);
-  --hairline-hi:var(--orange);
+  --hairline-hi:var(--site-accent);
   --hairline-edge:var(--soft);
   --hairline-mid:var(--bp-accent-light);
   --hairline-lo:var(--bp-border);
@@ -538,6 +542,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 
 /* End of the working day, below the last call to action. */
 .endurance-site .bay-dusk {margin:0 auto; width:min(100%,120rem); pointer-events:none}
+.bay-dusk img, .about-building img, .model {filter:var(--site-artwork)}
 .bay-dusk img {
   display:block; width:100%; height:clamp(10rem,24vw,30rem);
   object-fit:cover; object-position:50% 55%;

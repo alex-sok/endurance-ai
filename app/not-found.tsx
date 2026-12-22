@@ -19,8 +19,8 @@ export default function NotFound() {
             <path d="M0 171 230 109 400 159M0 191 230 126 400 174M0 214 230 145 400 196M10 236 230 168 395 226"/>
             {Array.from({length:11},(_,i)=><path d={`M${50+i*27} 143l140 50`} key={i}/>)}
           </g>
-          <g stroke="var(--orange)" strokeWidth="1.2" strokeLinejoin="round">
-            <path d="M64 80 229 41 326 65 160 108Z" fill="var(--orange)"/>
+          <g stroke="var(--site-accent)" strokeWidth="1.2" strokeLinejoin="round">
+            <path d="M64 80 229 41 326 65 160 108Z" fill="var(--site-accent)"/>
             <path d="M160 108 326 65v82l-166 47Z" fill="var(--brand-deep)"/>
             <path d="M64 80 160 108v86l-96-32Z" fill="var(--secondary)"/>
             <path d="M69 87 154 112v75l-85-28ZM111 100v72M79 90v71M99 98v70M124 105v70M145 110v73" fill="none"/>

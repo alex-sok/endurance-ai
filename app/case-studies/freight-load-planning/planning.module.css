@@ -21,7 +21,7 @@
 .figure dd { font-size: 1.55rem; line-height: 1.1; font-weight: 550 }
 .figure .units { display: flex; flex-basis: 100%; gap: clamp(3px, .3vw, 6px) }
 .units span { flex: 1; height: 1.85rem; border-radius: 3px; background: #dddfe3 }
-.units .extra { background: var(--orange) }
+.units .extra { background: var(--site-accent) }
 .units .empty { background: #ffffff12 }
 @media (max-width: 850px) {
   .intro { grid-template-columns: minmax(0, 1fr); gap: 2rem }

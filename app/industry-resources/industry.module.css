@@ -1,6 +1,4 @@
-/* Keep shared control accents neutral inside Use Cases only. */
 .industry {
-  --orange: #d0d2d8;
   --ink: #f0f1f3;
   --muted: #a1a3ab;
 }
