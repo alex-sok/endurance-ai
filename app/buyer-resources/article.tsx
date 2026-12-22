@@ -1,3 +1,5 @@
+import { FieldForm } from "@/app/freight-review/field-forms";
+import { CommissionCalculator } from "@/app/freight-review/commission-calculator";
 import { FreightTest } from "@/app/freight-review/section";
 import { topicFor, studySourcesFor } from "@/app/freight-review/briefs";
 import { Finding } from "@/app/research/freight-operations/finding";
@@ -95,11 +97,12 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   const compare = entry.kind === "comparison";
   const sources = [...entry.sources];
   if (technical) sources.unshift(["Check documented systems and permissions", "/brain-os/technical#tools"]);
+  const invoices = path === "/workflows/carrier-invoice-audit";
   const delivery = path === "/workflows/proof-of-delivery";
   const test = topicFor(path);
   const commissions = path === "/workflows/commission-reconciliation";
-  const destination = delivery ? "#morning-report" : commissions ? "#pay-run-test" : compare ? "#comparison" : "#example";
-  const action = delivery ? "Try the morning report" : commissions ? "Test three pay decisions"
+  const destination = delivery ? "#morning-report" : commissions ? "#commission-calculator" : invoices ? "#invoice-dispute" : compare ? "#comparison" : "#example";
+  const action = delivery ? "Try the morning report" : commissions ? "Calculate a commission" : invoices ? "Get the dispute template"
     : compare ? "Compare side by side" : technical ? "See an example" : "See the steps";
   const label = directories[group].label;
   const focus = commercialMeeting(path);
@@ -129,6 +132,9 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
         <GuideIndex>
           {compare && <a href="#comparison">Comparison</a>}
           {delivery && <a href="#morning-report">Morning report</a>}
+          {delivery && <a href="#pod-request">POD email template</a>}
+          {invoices && <a href="#invoice-dispute">Dispute template</a>}
+          {commissions && <a href="#commission-calculator">Commission calculator</a>}
           {commissions && <a href="#pay-run-test">Pay run test</a>}
           {test && <a href="#freight-test">3PL and 4PL test</a>}
           {commissions && <a href="#commission-budget">Payroll costs</a>}
@@ -137,9 +143,9 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
           <a href="#evidence">Evidence</a>
           <a href="#related">Related guides</a>
         </GuideIndex>
-        {commissions && <><CommissionCases/><PracticalCheck subject="commission-reconciliation"/></>}
-        {path === "/workflows/carrier-invoice-audit" && <Finding topic="carrier"/>}
-        {delivery && <MorningReport/>}
+        {commissions && <><CommissionCalculator booking={focus.href}/><CommissionCases/><PracticalCheck subject="commission-reconciliation"/></>}
+        {invoices && <><FieldForm name="invoice-dispute"/><Finding topic="carrier"/></>}
+        {delivery && <><MorningReport/><FieldForm name="pod-request"/></>}
         {test && <FreightTest topic={test} booking={focus.href}/>}
         {compare && <ComparisonTable entry={entry} product={product}/>}
         {compare && <VendorCheck path={path}/>}

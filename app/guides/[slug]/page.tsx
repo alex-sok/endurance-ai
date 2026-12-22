@@ -1,3 +1,5 @@
+import { UnbilledReport } from "@/app/freight-review/unbilled-report";
+import { FieldForm } from "@/app/freight-review/field-forms";
 import { FreightTest } from "@/app/freight-review/section";
 import { topicFor, studySourcesFor } from "@/app/freight-review/briefs";
 import { Link } from "@astryxdesign/core/Link";
@@ -54,11 +56,13 @@ export default async function GuidePage(props: Props) {
               <h1>{headline}</h1>
               <p className="lead">{answer}</p>
               <ArticleByline path={path} />
-              {test && <p><Link className="inline" hasUnderline href="#freight-test">Test eight broker, 3PL and 4PL decisions</Link></p>}
-              {path === "/guides/freight-commission-audit" && <p><a className="inline" href="#prior-runs">Compare closed pay runs online</a></p>}
+              {path === "/guides/unbilled-loads" && <p><Link className="inline" hasUnderline href="#unbilled-report">Run the unbilled loads report</Link></p>}
+              {path === "/guides/mcleod-order-entry" && <p><Link className="inline" hasUnderline href="#order-verification">Get the duplicate order checklist</Link></p>}
               {path === "/guides/mcleod-order-entry"
-                ? <a className="inline" href="#permissions">Check permissions by role</a>
-                : <a className="inline" href="#worksheet">Preview and download the Excel worksheet</a>}
+                ? <Link className="inline" hasUnderline href="#permissions">Check permissions by role</Link>
+                : <Link className="inline" hasUnderline href="#worksheet">Preview and download the Excel worksheet</Link>}
+              {path === "/guides/freight-commission-audit" && <p><Link className="inline" hasUnderline href="#prior-runs">Compare closed pay runs online</Link></p>}
+              {test && <p><Link className="inline" hasUnderline href="#freight-test">Test eight broker, 3PL and 4PL decisions</Link></p>}
             </div>
             <figure className={styles.record}>
               <figcaption>
@@ -84,6 +88,8 @@ export default async function GuidePage(props: Props) {
               ))}
             </ol>
           </section>
+          {path === "/guides/unbilled-loads" && <UnbilledReport booking={focus.href}/>}
+          {path === "/guides/mcleod-order-entry" && <FieldForm name="order-verification"/>}
           {path !== "/guides/mcleod-order-entry" && <ExcelReview billing={path === "/guides/unbilled-loads"}/>}
           {test && <FreightTest topic={test} booking={focus.href}/>}
           <Practice path={path} />
@@ -100,6 +106,7 @@ export default async function GuidePage(props: Props) {
               <ul className={styles.sources}>
                 {path === "/guides/unbilled-loads" && <li><GuideLink href="/tools/accessorial-revenue">Accessorial revenue leakage calculator<ArrowUpRight size={16}/></GuideLink></li>}
                 {path === "/guides/unbilled-loads" && <li><GuideLink href="/pilots/freight-brokerage#quote">Price a check for missed and repeated charges<ArrowUpRight size={16}/></GuideLink></li>}
+                {path === "/guides/freight-commission-audit" && <li><GuideLink href="/workflows/commission-reconciliation#commission-calculator">Calculate a single load and check each broker’s split<ArrowUpRight size={16}/></GuideLink></li>}
                 {path === "/guides/freight-commission-audit" && <li><GuideLink href="/compare/margins-vs-spreadsheets">When does a weekly spreadsheet need a second check?<ArrowUpRight size={16}/></GuideLink></li>}
                 {path === "/guides/mcleod-order-entry" && <li><GuideLink href="/compare/brain-os-vs-ai-assistants">Compare a draft with a verified order<ArrowUpRight size={16}/></GuideLink></li>}
                 {sources.map(([label, href]) => (

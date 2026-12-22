@@ -97,7 +97,7 @@ export default function UseCasesPage() {
 
         <p className="wrap bp-source">
           <GuideLink href="/guides/unbilled-loads">Build the morning list of unbilled loads</GuideLink>
-          {" · "}<GuideLink href="/guides/mcleod-order-entry">Review a draft order in McLeod</GuideLink>
+          {" · "}<GuideLink href="/guides/mcleod-order-entry">Verify a McLeod order after a timeout</GuideLink>
         </p>
         <DecisionCheck name="dispatch"/>
         <Finding topic="dispatch"/>

@@ -24,7 +24,7 @@ export const guides: Guide[] = [
     product: "/",
     desk: "Dispatch",
     illustration: "truck",
-    headline: "McLeod order entry from Microsoft Teams",
+    headline: "McLeod order entry automation from Microsoft Teams",
     answer: "At one brokerage, a dispatcher can enter an order in McLeod from a load sheet shared in Microsoft Teams. brainOS checks the last trip in McLeod and applies the customer’s rules. The dispatcher reviews the draft in Teams. After approval, the McLeod write tool requires a separate confirmation call. It cannot independently verify human approval.",
     sample: {
       title: "Pickup appointment",
@@ -61,7 +61,7 @@ export const guides: Guide[] = [
     desk: "Billing",
     illustration: "depot",
     headline: "Delivered but unbilled loads checklist",
-    answer: "Filter your transportation management system (TMS) for delivered loads with no bill date. Check each load against the invoice register, the customer’s terms and the signed proof of delivery. For each missing document, assign an owner. brainOS can flag a missing proof of delivery or a charge that needs a separate receipt.",
+    answer: "Export all delivered loads from your transportation management system (TMS), including loads with a bill date. Match each charge to invoices, credits and open drafts by provider, customer and load. Review unmatched charges against the agreement and delivery paperwork.",
     sample: {
       title: "Load 608",
       rows: [
@@ -75,9 +75,10 @@ export const guides: Guide[] = [
     task: "Build the morning billing list",
     steps: [
       ["Check for an existing invoice", "Match the load number and customer reference to the accounting ledger. An invoice can exist even when the TMS has a blank bill date. Resolve that discrepancy before drafting another invoice."],
-      ["Separate the missing paperwork", "If the customer requires signed proof of delivery (POD), check that the document names the right shipment and receiver. Send the carrier the load number and ask for the missing signature or page.",
+      ["Separate the missing paperwork", "At one brokerage, brainOS flags missing proof of delivery. If the customer requires signed proof of delivery (POD), check that the document names the right shipment and receiver. Send the carrier the load number and ask for the missing signature or page.",
         { href: "/workflows/proof-of-delivery", label: "Find loads missing proof of delivery" }],
-      ["Verify lumper receipts", "Freight brokers should match each unloading receipt to the facility, date, load reference and amount. Check the customer’s terms before adding a lumper fee to the shipper invoice."],
+      ["Verify lumper receipts", "Match each unloading receipt to the facility, date, load and amount. Check the customer’s terms before adding a fee. Reconcile the carrier’s bill separately.",
+        { href: "/workflows/carrier-invoice-audit", label: "Audit the carrier invoice against the signed rate" }],
     ],
     question: "Can the freight charge go out before the receipt arrives?",
     explanation: "It depends on the customer’s billing rules. In the sample, a signed POD clears the $2,400 base charge. If the receipt belongs to a different load, keep the $200 fee on hold. Once the reference and amount match, billing can review a $2,600 draft. A customer that requires a single complete invoice would wait for both documents.",
@@ -94,8 +95,8 @@ export const guides: Guide[] = [
     product: "/margins",
     desk: "Commissions",
     illustration: "core",
-    headline: "Freight broker commission audit for Excel",
-    answer: "Trace each statement line to the original load, the eligible margin and the deal in effect that week. Recalculate the split, account for adjustments and check earlier pay runs for the same load before releasing payment.",
+    headline: "Freight broker commission spreadsheet for Excel",
+    answer: "In Excel, multiply the eligible margin by the broker’s percentage, add approved adjustments and subtract prior payments for that load, broker and deal. Download the workbook to check split commissions, repeated loads and rebills across weeks.",
     sample: {
       title: "Weekly statement",
       rows: [

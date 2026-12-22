@@ -1,0 +1,35 @@
+Carrier invoice dispute template
+Endurance AI Labs | https://endurancelabs.ai/workflows/carrier-invoice-audit#invoice-dispute
+
+Internal check before sending
+Compare the latest signed rate, all versions of the carrier bill, credits,
+payments and receipts. Verify the payee, notice terms, timing, channel and
+reviewer. Check that the same charge is not already under review. Record
+the amount in question separately from any supported amount.
+
+Draft for the authorized reviewer
+
+Subject — Invoice [invoice and revision], load [reference], [charge] review
+
+Hello [billing contact],
+
+We received invoice [ID] for [currency and amount]. The signed rate
+confirmation [ID, revision and date] supports [amount]. The difference
+of [amount] appears on line [line] for [service] at [stop] on [date].
+
+Please send [specific receipt or authorization] showing [reference, date,
+facility and amount] through [approved channel]. If the charge was added
+in error, please send a correction that references the original invoice.
+Please include [case ID] in the reply so we can match both records.
+
+Thank you,
+[name and team]
+
+Internal follow-up
+Owner ______  Notice sent ______  Response due ______  Case ID ______
+Evidence received ______  Original linked to correction ______
+Remaining difference ______  AP reviewer and decision ______
+
+Example only — CF-8121 totals $3,310. The agreed $3,180 leaves $130
+to verify with a matching unloading receipt. These figures authorize
+neither a payment nor a deduction.

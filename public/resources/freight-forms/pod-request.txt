@@ -1,0 +1,36 @@
+Missing proof of delivery email template
+Endurance AI Labs | https://endurancelabs.ai/workflows/proof-of-delivery#pod-request
+
+Before contacting the carrier, check the customer’s proof requirement,
+approved inbox and portal. Verify the final carrier for the stop. Confirm
+who owns contact and whether a request is already open.
+
+Initial message
+
+Subject — Signed page needed for [load ID], [stop] on [delivery date]
+
+Hello [carrier contact],
+
+We have [document or page received] for [load ID] at [receiver and stop].
+We still need [specific page or approved evidence] showing the load
+reference, delivery date and receiver’s signature for that stop.
+Please return it through [approved channel] by [agreed deadline and time
+zone]. If you already sent it, please share the reference so we can match it.
+
+Thank you,
+[name and team]
+
+Follow-up in the same thread, after the agreed response window
+
+We are following up on [original request ID and date] for [load and stop].
+Has the signed page reached the terminal? Please let us know when we can
+expect it or who has the original.
+
+Internal log
+Owner ______  Carrier and stop ______  Approved recipient ______
+Initial request ______  Response due ______  Next action ______
+Received ______  Verified reference, date, stop and signature ______
+Exception notes ______  Billing handoff ______
+
+A 4PL with oversight access should send an internal task to the assigned
+provider. Check all open requests before contacting the carrier again.

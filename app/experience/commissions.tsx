@@ -252,7 +252,7 @@ export function Commissions() {
   return (
     <ProductStory
       product="margins"
-      title={["Freight commissions.", "From load to payday."]}
+      title={["Freight broker", "commission software."]}
       description="Margins calculates freight broker commissions from your TMS, checks for duplicate payments across weekly runs and tracks each broker’s share of a split load."
       actions={
         <>
@@ -269,7 +269,8 @@ export function Commissions() {
         <StoryIntro title="Trace a commission">
           <p>
             <strong>Start with a $2,905 load.</strong> Subtract the carrier cost, apply the agent’s split, and see
-            how $304 lands on the statement.
+            how $304 lands on the statement.{" "}
+            <GuideLink className="inline" href="/workflows/commission-reconciliation#commission-calculator">Calculate a different commission split</GuideLink>
           </p>
         </StoryIntro>
         <PayReview />

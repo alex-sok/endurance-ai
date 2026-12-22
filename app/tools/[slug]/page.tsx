@@ -1,3 +1,4 @@
+import { Text } from "@astryxdesign/core/Text";
 import { DecisionCheck } from "@/app/buyer-resources/decision-check";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { notFound } from "next/navigation";
@@ -71,6 +72,10 @@ export default async function ToolPage(props: Props) {
           <div><p className="eyebrow">Calculation method</p><h2>{sheet.question}</h2></div>
           <div className="ledger-text">
             <p>{sheet.method}</p>
+            {tool === "accessorial-revenue" && <Text as="p">
+              If the base freight was already billed, <Link className="inline" hasUnderline href="/guides/unbilled-loads#unbilled-report">check the invoice register for missing fees</Link>.
+              Before adjusting the broker’s split, <Link className="inline" hasUnderline href="/workflows/carrier-invoice-audit">verify the carrier’s invoice</Link>.
+            </Text>}
             {tool === "field-ticket" && <>
               <h3>What if the equipment fee lacks a receipt?</h3>
               <p>In a separate example, eight hours at $145 support $1,160 in labor. Set the $90 equipment line aside for backup before billing it.</p>
