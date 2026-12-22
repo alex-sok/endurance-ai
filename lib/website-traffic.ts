@@ -26,12 +26,12 @@ export function reportDay(scheduled: Date, ago = 1) {
 }
 
 type Period = ReturnType<typeof reportDay>;
-type Scope = { ownerId: string; projectIds: string[] };
+export type Scope = { ownerId: string; projectIds: string[] };
 type Row = { dimensions: Record<string, string | null>; values: Record<string, number | null> };
 type Query = {
   scope: Scope;
   timeRange: Period["timeRange"];
-  metrics: Record<string, {metric: string; aggregation: "count" | "unique"; dimensions?: string[]}>;
+  metrics: Record<string, {metric: string; aggregation: "count" | "unique"; dimensions?: string[]; filter?: string}>;
   filter: string;
   groupBy: string[];
   rowLimit: number;
@@ -71,7 +71,7 @@ async function readAPI(token: string, url: URL) {
 }
 
 // Reject incomplete responses instead of interpreting them as zero traffic.
-async function rows(read: Reader, query: Query) {
+export async function rows(read: Reader, query: Query) {
   const result: Row[] = [];
   for (let page = 0; page < 10; page++) {
     const data = await read(query) as {
@@ -129,14 +129,14 @@ export function publicTraffic(requests: Row[]) {
   return {total,known,unknown,unlabeled,ai,pages:top(pages),sources:top(sources)};
 }
 
-function comparison(now: number, prior?: number) {
+export function comparison(now: number, prior?: number) {
   if (prior === undefined) return "no baseline";
   const change = prior ? Math.round((now-prior)*100/prior) : null;
   return "vs " + num(prior) + " last week" + (change === null ? "" : " (" + (change>0 ? "+" : "") + num(change) + "%)");
 }
 
 const dashboard = "<https://vercel.com/endurance-ai-labs-17c7b906/endurance-ai/analytics|Open Web Analytics>";
-function heading(day: Period) {
+export function heading(day: Period) {
   const label = new Date(day.timeRange.start).toLocaleDateString("en-US",
     {timeZone:zone, weekday:"short", month:"short", day:"numeric", year:"numeric"});
   return "*Endurance website traffic*  ·  " + label + " PT";
@@ -238,14 +238,14 @@ async function aggregate(read: ProjectReader, scope: Scope, period: Period, by: 
   return data;
 }
 
-export function scheduledTraffic(scheduled: Date, scope: Scope, token: string) {
+export function scheduledTraffic(scheduled: Date, scope: Scope, token: string, server?: string) {
   if (!token) throw new Error("Traffic metrics credential missing");
-  return projectReport(scheduled, scope, url => readAPI(token, url));
+  return projectReport(scheduled, scope, url => readAPI(token, url), server);
 }
 
-// The scheduled job uses the project API exclusively. The optional local
-// request breakdown uses the developer's CLI session, never this credential.
-export async function projectReport(scheduled: Date, scope: Scope, read: ProjectReader) {
+// The website token stays scoped to Web Analytics. Server counts arrive
+// separately as a validated summary for this exact Pacific day.
+export async function projectReport(scheduled: Date, scope: Scope, read: ProjectReader, server?: string) {
   if (scope.projectIds.length !== 1 || !scope.projectIds[0]) throw new Error("Website project required");
   const day = reportDay(scheduled);
   const [totals, prior, pages, sources, actions] = await Promise.all([
@@ -262,6 +262,7 @@ export async function projectReport(scheduled: Date, scope: Scope, read: Project
   let ai = 0;
   for (const row of sources) ai += referral(referralCounts,row.referrerHostname ?? null,row.pageviews);
   const lines = [heading(day)];
+  if (server) lines.push(server, "", "*Opted-in Web Analytics*");
   if (totals[0]) {
     const {visitors,pageviews} = totals[0];
     lines.push("*" + num(visitors) + " opted-in visitors* · " + num(pageviews) + " page views · " +
@@ -269,14 +270,15 @@ export async function projectReport(scheduled: Date, scope: Scope, read: Project
     lines.push("*Top pages* · " + top(pageCounts));
     lines.push("*External referrals* · " + top(referralCounts) + " · " + num(ai) + " views from AI tools");
   } else {
-    lines.push("No opted-in page views recorded. Total site traffic is unknown.");
+    lines.push("No opted-in page views recorded.");
   }
   if (actions && (totals.length || actions.length)) {
     lines.push(activityLine(new Map(actions.map(row => [row.eventName ?? "",row.count]))));
   } else if (!actions) {
     lines.push("Demo and booking data unavailable.");
   }
-  lines.push("_Web Analytics covers opted-in visits only._",dashboard);
+  if (!server) lines.push("_Web Analytics covers opted-in visits only._");
+  lines.push(dashboard);
   console.info("Website traffic",day.day,"using project Web Analytics");
   return {day:day.day,text:lines.join("\n")};
 }

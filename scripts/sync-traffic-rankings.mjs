@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual, parseArgs } from "node:util";
-import postgres from "postgres";
+import { websiteDB } from "./traffic-sources.mjs";
 import { rankingId, readRankings, renderRankings, validRanking } from "../lib/traffic-rankings.ts";
 import { reportDay } from "../lib/website-traffic.ts";
 
@@ -55,12 +55,7 @@ async function run() {
     console.log(renderRankings(items,today));
     return;
   }
-  if (!values.project || !/^[a-z0-9-]+$/.test(values.project)) throw new Error("Project required");
-  const uri = execFileSync("neonctl", ["connection-string","main","--project-id",values.project,
-    "--role-name","website_runtime","--database-name","neondb"],
-    { encoding:"utf8", stdio:["ignore","pipe","pipe"], timeout: 20000 }).trim();
-  const sql = postgres(uri, { ssl:"verify-full", max:1, connect_timeout:9, prepare:false,
-    connection:{statement_timeout:5000} });
+  const sql = websiteDB(values.project);
   try {
     for (const item of items) await saveRanking(sql,item,today);
     const stored = await readRankings(sql,today);
