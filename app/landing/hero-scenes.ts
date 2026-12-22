@@ -62,6 +62,43 @@ export const heroScenes: HeroScene[] = [
   },
 ];
 
+export const sampleIds = ["manufacturing", "construction", "architecture-firms"] as const;
+export type SampleId = typeof sampleIds[number];
+export type IndustryId = HeroScene["id"] | SampleId;
+
+type Showcase = {
+  selected: number;
+  displayed: number;
+  loaded: number[];
+  step: number;
+  sample: SampleId;
+};
+
+type Action = { select: IndustryId } | { loaded: number } | { step: number };
+
+export function updateShowcase(state: Showcase, action: Action): Showcase {
+  if ("step" in action) return { ...state, step: action.step };
+  if ("loaded" in action) {
+    if (state.loaded.includes(action.loaded)) return state;
+    // A late image can finish loading without taking over a newer selection.
+    const displayed = state.selected === action.loaded ? action.loaded : state.displayed;
+    return { ...state, loaded: [...state.loaded, action.loaded], displayed };
+  }
+
+  // Only manufacturing and construction occur in both pickers. Leave the other
+  // picker alone when there is no matching option (e.g. the architecture sample).
+  const sample = sampleIds.find(id => id === action.select) ?? state.sample;
+  const selected = heroScenes.findIndex(scene => scene.id === action.select);
+  if (selected < 0) return { ...state, sample };
+  const displayed = state.loaded.includes(selected) ? selected : state.displayed;
+  return { ...state, selected, displayed, step: 0, sample };
+}
+
+export const initialShowcase = updateShowcase(
+  { selected: 0, displayed: 0, loaded: [], step: 0, sample: sampleIds[0] },
+  { select: heroScenes[0].id },
+);
+
 export function heroArtwork(id: string) {
   return id === "port" ? "/assets/port" : `/assets/home/${id}`;
 }

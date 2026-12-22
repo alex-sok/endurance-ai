@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { stat } from "node:fs/promises";
 import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
 import { showcases } from "../app/industry-resources/showcases.ts";
-import { heroArtwork, heroScenes } from "../app/landing/hero-scenes.ts";
+import { heroArtwork, heroScenes, initialShowcase, updateShowcase } from "../app/landing/hero-scenes.ts";
 import { examples } from "../app/landing/industry-examples.ts";
 import { sectors, sections, guideIndustries, featuredIndustries, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
 import { apps } from "../public/assets/catalog.js";
@@ -130,6 +130,37 @@ test("each homepage industry has a corresponding record, proof, and review outco
     assert.ok(document.file && proof.fields.length && document.fields.length, id);
     assert.equal(tabs.length, 4);
     assert.ok(demo || apps.some(item => item.id === app), id);
+  }
+});
+
+test("the hero, walkthrough and editable examples follow the latest industry choice", () => {
+  const index = id => heroScenes.findIndex(scene => scene.id === id);
+  let state = updateShowcase(initialShowcase, { loaded: index("construction") });
+  assert.equal(state.sample, "construction");
+  state = updateShowcase(state, { step: 2 });
+  state = updateShowcase(state, { select: "manufacturing" });
+  assert.equal(state.displayed, index("construction"));
+  assert.equal(examples[heroScenes[state.selected].id].record, "PO 92");
+  assert.equal(state.sample, "manufacturing");
+  assert.equal(state.step, 0);
+  state = updateShowcase(state, { select: "construction" });
+  state = updateShowcase(state, { loaded: index("manufacturing") });
+  assert.equal(state.displayed, index("construction"));
+  assert.equal(examples[heroScenes[state.selected].id].record, "CO-34");
+  assert.equal(state.sample, "construction");
+  state = updateShowcase(state, { select: "manufacturing" });
+  assert.equal(state.displayed, index("manufacturing"));
+});
+
+test("a choice unique to one picker leaves the other picker intact", () => {
+  let state = updateShowcase(initialShowcase, { step: 3 });
+  state = updateShowcase(state, { select: "architecture-firms" });
+  assert.equal(state.selected, initialShowcase.selected);
+  assert.equal(state.step, 3);
+  for (const select of ["real-estate", "dealerships", "port"]) {
+    state = updateShowcase(state, { select });
+    assert.equal(heroScenes[state.selected].id, select);
+    assert.equal(state.sample, "architecture-firms");
   }
 });
 

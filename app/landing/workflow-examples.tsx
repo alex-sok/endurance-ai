@@ -1,12 +1,11 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import Image from "next/image";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
 import { Stack } from "@astryxdesign/core/Stack";
 import { ArrowRight, Boxes, DraftingCompass, HardHat, RotateCcw } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
+import type { SampleId } from "./hero-scenes";
 import { SampleDiagram } from "./sample-diagrams";
 import { asset } from "@/lib/asset";
 import { addenda, drawingReview, shortages } from "@/public/assets/industry-samples.js";
@@ -63,12 +62,14 @@ const examples = [
   },
 ] as const;
 
-function Example({ example, selected }: { example: typeof examples[number]; selected: boolean }) {
+type PickerProps = { choice: SampleId; onSelect: (id: SampleId) => void };
+
+function Example({ example, choice, onSelect }: PickerProps & { example: typeof examples[number] }) {
   const [checked, setChecked] = useState(false);
   const { id, app, name, icon: Symbol, question, setup, action, source, records, finding, answer, path, link } = example;
   const resultId = id + "-result";
   return (
-    <article id={id} aria-labelledby={id + "-title"} data-chosen={selected} data-checked={checked}>
+    <article id={id} aria-labelledby={id + "-title"} data-chosen={choice === id} data-checked={checked}>
       <figure className="example-art">
         <Image src={asset(`/assets/industry/directory/${id}-model-400.webp`)} className="pm-parts"
           width={400} height={400} unoptimized alt=""/>
@@ -95,7 +96,10 @@ function Example({ example, selected }: { example: typeof examples[number]; sele
             label={checked ? "Reset example" : action}
             icon={<Icon icon={checked ? RotateCcw : ArrowRight} size="sm"/>}
             aria-controls={resultId} aria-label={checked ? "Reset " + name.toLowerCase() + " example" : action}
-            onClick={() => setChecked(previous => !previous)}/>
+            onClick={() => {
+              if (choice !== id) onSelect(id);
+              setChecked(previous => !previous);
+            }}/>
           <Stack direction="horizontal" vAlign="center" wrap="wrap" gap={4}>
             <GuideLink className="inline" href={path}>{link}</GuideLink>
             {checked && <button type="button" className="inline" data-app={app} data-edit-sample="" aria-haspopup="dialog">Change the inputs</button>}
@@ -106,13 +110,13 @@ function Example({ example, selected }: { example: typeof examples[number]; sele
   );
 }
 
-export function WorkflowExamples() {
-  const [choice, setChoice] = useState<string>(examples[0].id);
+export function WorkflowExamples({ choice, onSelect }: PickerProps) {
+  const selectLinked = useEffectEvent(onSelect);
   useEffect(() => {
     function followExample() {
       const item = examples.find(example => location.hash === "#" + example.id);
       if (!item) return;
-      setChoice(item.id);
+      selectLinked(item.id);
       // A deep link may target a panel hidden on small screens.
       if (matchMedia("(max-width: 60rem)").matches)
         document.getElementById("example-picker")?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -130,10 +134,10 @@ export function WorkflowExamples() {
         <Stack id="example-picker" direction="horizontal" gap={0} role="group" aria-label="Choose an industry sample">
           {examples.map(({id, name}) =>
             <button type="button" key={id} aria-pressed={choice === id} aria-controls={id}
-              onClick={() => setChoice(id)}>{name}</button>)}
+              onClick={() => onSelect(id)}>{name}</button>)}
         </Stack>
         <Stack id="apps" className="pm-grid" gap={0} role="group" aria-label="Try three examples with sample records">
-          {examples.map(example => <Example key={example.id} selected={example.id === choice} example={example}/>)}
+          {examples.map(example => <Example key={example.id} choice={choice} onSelect={onSelect} example={example}/>)}
         </Stack>
         <Stack as="nav" className="pm-explore" direction="horizontal" vAlign="center" wrap="wrap" aria-label="Explore more workflows">
           <button data-catalog="" className="inline">Browse all apps</button>

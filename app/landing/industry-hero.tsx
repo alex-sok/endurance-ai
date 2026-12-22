@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { Stack } from "@astryxdesign/core/Stack";
 import { ArrowRight, Pause, Play, Plus } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { asset } from "@/lib/asset";
 import { Rigging } from "./harbor";
-import { heroArtwork, heroScenes } from "./hero-scenes";
+import { heroArtwork, heroScenes, initialShowcase, updateShowcase, type IndustryId } from "./hero-scenes";
+import { FieldTest } from "./field-test";
+import { WorkflowExamples } from "./workflow-examples";
 import { IndustryReview } from "./industry-review";
 
 function SceneMotion({ source, playing }: { source: string; playing: boolean }) {
@@ -37,9 +39,7 @@ export function IndustryShowcase() {
   const [pinned, setPinned] = useState(false);
   const [canRotate, setCanRotate] = useState(false);
   // Update the example immediately, even when the selected photo is still loading.
-  const [{ index: selected, step }, setSelection] = useState({ index: 0, step: 0 });
-  const [displayed, setDisplayed] = useState(0);
-  const [loaded, setLoaded] = useState<number[]>([]);
+  const [{ selected, displayed, loaded, step, sample }, dispatch] = useReducer(updateShowcase, initialShowcase);
   const next = (selected + 1) % heroScenes.length;
   const playing = canAnimate && !paused && !inspecting;
   const ready = loaded.includes(displayed);
@@ -72,10 +72,8 @@ export function IndustryShowcase() {
     };
     const openFreight = () => {
       if (!freightTarget()) return;
-      const index = heroScenes.findIndex(scene => scene.id === "port");
       setPaused(true);
-      setSelection({ index, step: 0 });
-      setDisplayed(index);
+      dispatch({ select: "port" });
     };
     openFreight();
     // A direct visit may have scrolled to the shorter server-rendered example.
@@ -94,21 +92,14 @@ export function IndustryShowcase() {
   useEffect(() => {
     if (!playing || pinned || !canRotate || displayed !== selected || !loaded.includes(next)) return;
     const timer = window.setTimeout(() => {
-      setSelection({ index: next, step: 0 });
-      setDisplayed(next);
+      dispatch({ select: heroScenes[next].id });
     }, 6500);
     return () => clearTimeout(timer);
   }, [playing, pinned, canRotate, displayed, selected, loaded, next]);
 
-  function select(index: number) {
+  function select(id: IndustryId) {
     setPinned(true);
-    setSelection({ index, step: 0 });
-    if (loaded.includes(index)) setDisplayed(index);
-  }
-
-  function loadedImage(index: number) {
-    setLoaded(previous => previous.includes(index) ? previous : [...previous, index]);
-    if (index === selected) setDisplayed(index);
+    dispatch({ select: id });
   }
 
   const heroPanel = (
@@ -142,10 +133,10 @@ export function IndustryShowcase() {
               <picture>
                 <source media="(max-width: 42.5rem)" srcSet={asset(source + "-compact.webp")} />
                 <img src={asset(source + ".webp")} width="1774" height="887" alt={alt}
-                  fetchPriority={index === selected ? "high" : "low"} onLoad={() => loadedImage(index)}
+                  fetchPriority={index === selected ? "high" : "low"} onLoad={() => dispatch({ loaded: index })}
                   ref={image => {
                     // The opening image can finish before React attaches the load handler.
-                    if (image?.complete && image.naturalWidth && !loaded.includes(index)) loadedImage(index);
+                    if (image?.complete && image.naturalWidth && !loaded.includes(index)) dispatch({ loaded: index });
                   }} />
               </picture>
             )}
@@ -157,7 +148,7 @@ export function IndustryShowcase() {
               onMouseEnter={() => setInspecting(true)} onMouseLeave={() => setInspecting(false)}
               onClick={event => {
                 setPaused(true);
-                if (!app) select(index);
+                if (!app) select(id);
                 event.currentTarget.focus({ preventScroll: true });
               }}>
               <Stack as="span" className="identify" direction="horizontal" vAlign="center">
@@ -173,14 +164,14 @@ export function IndustryShowcase() {
         direction="horizontal" vAlign="center" gap={2}>
         {heroScenes.map(({id, name}, index) => (
           <button key={id} className="scene-choice" type="button" aria-label={name}
-            aria-pressed={selected === index} title={name} onClick={() => select(index)}
+            aria-pressed={selected === index} title={name} onClick={() => select(id)}
             onKeyDown={event => {
               if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
               event.preventDefault();
               const offset = event.key === "ArrowRight" ? 1 : -1;
               const choice = (index + offset + heroScenes.length) % heroScenes.length;
               hero.current?.querySelectorAll<HTMLButtonElement>(".scene-choice")[choice].focus();
-              select(choice);
+              select(heroScenes[choice].id);
             }}>
             <picture>
               <img src={asset(`/assets/home/${id}-thumb.webp`)} width="256" height="128" alt="" />
@@ -206,7 +197,7 @@ export function IndustryShowcase() {
           <h2 id="demos-title">Try brainOS in your industry</h2>
           {heroScenes.map(({ id, name }, index) => (
             <button type="button" key={id} aria-pressed={index === selected}
-              aria-controls="brain product" onClick={() => select(index)}>
+              aria-controls="brain product workflow-examples" onClick={() => select(id)}>
               {name}
             </button>
           ))}
@@ -214,7 +205,9 @@ export function IndustryShowcase() {
         </Stack>
       </section>
       <IndustryReview scene={heroScenes[selected]} step={step}
-        onStep={index => setSelection({ index: selected, step: index })} onInteract={() => setPinned(true)}/>
+        onStep={step => dispatch({ step })} onInteract={() => setPinned(true)}/>
+      <FieldTest/>
+      <WorkflowExamples choice={sample} onSelect={select}/>
     </>
   );
 }

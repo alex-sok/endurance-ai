@@ -1,11 +1,9 @@
 import { Stack } from "@astryxdesign/core/Stack";
 import { Frame } from "@/app/experience/frame";
-import { FieldTest } from "./field-test";
 import { GraceChat } from "../artfield/grace-chat";
 import { IndustryShowcase } from "./industry-hero";
 import { Growth } from "./growth";
 import { CityAtWork } from "./city-at-work";
-import { WorkflowExamples } from "./workflow-examples";
 import { Delivery, Enterprise, Founders } from "./product-modules";
 
 export default function Home() {
@@ -13,8 +11,6 @@ export default function Home() {
     <Frame current="/">
       <main id="main" className="pm-home">
         <IndustryShowcase/>
-        <FieldTest/>
-        <WorkflowExamples/>
         <Founders/>
         <Delivery/>
         <Growth/>
