@@ -50,8 +50,12 @@ export function IndustryAnswers() {
                 <Text as="p" className="eyebrow">{name}</Text>
                 <Heading level={3} id={"answer-" + id}>{question}</Heading>
                 <Text as="p">{answer}</Text>
+                {id === "port" && <Text as="p">
+                  Before approving the fee, <Link hasUnderline className="inline" href="/workflows/carrier-invoice-audit">check the carrier invoice</Link>.
+                  If the cost changes, <Link hasUnderline className="inline" href="/workflows/commission-reconciliation#commission-calculator">recalculate the broker’s commission</Link>.
+                </Text>}
                 <Stack direction="horizontal" wrap="wrap" gap={4}>
-                  <Link hasUnderline className="inline" href={guide}>{name} guide</Link>
+                  <Link hasUnderline className="inline" href={guide}>{id === "port" ? "Find unbilled loads" : name + " guide"}</Link>
                   <Link hasUnderline className="inline" href={proof}>{label}</Link>
                   <Link hasUnderline className="inline" href={focus.href}>Review this example</Link>
                 </Stack>

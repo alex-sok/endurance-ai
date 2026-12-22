@@ -5,8 +5,8 @@ export const buyerPages = {
     description: "Try sample workflows by industry. Audit a freight invoice, trace a production shortage, review a change order or check a restaurant payout.",
   },
   "/workflows/carrier-invoice-audit": {
-    title: "AI Carrier Invoice Audit for Freight Brokers | brainOS",
-    description: "Audit carrier invoices across suppliers and 3PLs. Check rate changes, duplicate bills and unsupported fees. Compare eight cases and two recorded misses.",
+    title: "Carrier Invoice Audit and Freight Dispute Template | brainOS",
+    description: "Audit a freight bill against the signed rate confirmation. Try a $130 unloading charge, check prior payments and download a carrier invoice dispute template.",
     type: "article",
   },
   "/workflows/detention-recovery": {
@@ -15,8 +15,8 @@ export const buyerPages = {
     type: "article",
   },
   "/workflows/proof-of-delivery": {
-    title: "Find Missing Proof of Delivery Before Invoicing | brainOS",
-    description: "Compare Shipwell, ReadyTMS and brainOS. Test missing signatures, multi-stop deliveries and 3PL carrier follow-up before sending a second request.",
+    title: "Proof of Delivery Collection for Freight Brokers | brainOS",
+    description: "Automate the missing POD list, check signatures by stop and approve each carrier request. Try the report and download a missing POD email template.",
     type: "article",
   },
   "/workflows/rate-confirmation": {
@@ -25,8 +25,8 @@ export const buyerPages = {
     type: "article",
   },
   "/workflows/commission-reconciliation": {
-    title: "Duplicate Freight Broker Commissions and Splits | Margins",
-    description: "Reconcile freight broker commissions across pay runs and 3PL ledgers. Test splits, reversals and duplicate payments. Estimate when Margins covers its cost.",
+    title: "Freight Broker Commission Calculator and Reconciliation",
+    description: "Calculate two brokers’ shares of a freight load, subtract prior payments and check a rebill. Try the free calculator or reconcile a week in Excel.",
     type: "article",
   },
   "/integrations": {

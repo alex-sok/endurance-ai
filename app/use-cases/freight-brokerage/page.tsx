@@ -96,6 +96,7 @@ export default function FreightBrokeragePage() {
             {/* The shared Frame binds dialogs and controls on a full document load. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a className="inline" href="/#how-it-works">Inspect the documents for load 608</a>
+            <Link className="inline" hasUnderline href="/guides/unbilled-loads#unbilled-report">Check delivered loads against invoices and credits</Link>
             <a className="inline" href="/brain-os/use-cases#before-after">See the brokerage’s daily workflow</a>
           </div>
           <BillingExample />
@@ -117,7 +118,7 @@ export default function FreightBrokeragePage() {
                 brainOS checks the previous trip in McLeod and applies the customer’s rules.
                 The dispatcher reviews the draft in Teams before confirming the order.
               </p>
-              <GuideLink className="inline" href="/guides/mcleod-order-entry">See order approval in McLeod</GuideLink>
+              <GuideLink className="inline" href="/guides/mcleod-order-entry">Check McLeod order entry and duplicate orders</GuideLink>
             </article>
             <article>
               <h3>Find a carrier for a lane</h3>

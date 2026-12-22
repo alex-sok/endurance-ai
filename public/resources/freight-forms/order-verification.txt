@@ -1,0 +1,33 @@
+McLeod order entry verification checklist
+Endurance AI Labs | https://endurancelabs.ai/guides/mcleod-order-entry#order-verification
+
+For a dispatcher reviewing one order. Use an approved test environment
+for a simulation. This is a worksheet, not a description of every McLeod
+installation or an instruction to create a live order.
+
+Before entry
+Provider / client account ______  Customer reference ______
+Existing matching orders and IDs ______   New order or change ______
+Approved source revision ______  Reviewer ______  Approval time ______
+Origin / dock ______  Stops in sequence ______  Destination ______
+Pickup date and time ______  Facility time zone ______  UTC instant ______
+Delivery appointment and time zone ______  Equipment ______  Rate ______
+
+Confirmation
+Operator ______  Submit time ______  Request ID ______  Response ______
+Latest queue status and time ______  Saved order IDs ______
+
+Read back from the authorized system
+Check the client, revision, reference, stop sequence, dock, equipment,
+rate and pickup instant. Record the values that differ from approval.
+
+One exact record — keep its ID and read-back time. Do not resubmit.
+Multiple matches — hold and ask dispatch to resolve the duplicate risk.
+One mismatch — hold for revision review. Do not create another order.
+No match — check the pending queue and the original request. Escalate
+unknown status. Only the authorized owner can decide whether to retry
+after ruling out an earlier save and checking the latest instructions.
+
+Outcome ______  Unresolved fields ______  Owner ______  Recheck time ______
+For a 4PL coordinating providers, request the verified status and provider
+order ID through the agreed channel. Respect the provider’s write permissions.

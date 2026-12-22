@@ -79,16 +79,16 @@ export const publicPages = {
   },
   "/guides/unbilled-loads": {
     title: "Delivered but Unbilled Loads Checklist and Excel Template",
-    description: "Find delivered but unbilled loads. Check pending drafts, credits and missing fees across 3PLs. Download an Excel worksheet and eight billing cases.",
+    description: "Match delivered loads to invoices, credits and drafts. Run a free unbilled loads report, find missed fees on billed loads and download the Excel checklist.",
     type: "article",
   },
   "/guides/mcleod-order-entry": {
-    title: "McLeod Order Entry from Microsoft Teams with brainOS",
-    description: "Follow one brokerage from a Teams draft to a saved McLeod order. Test 3PL and 4PL handoffs, time zones and retries after a timeout.",
+    title: "McLeod Order Entry Automation from Microsoft Teams",
+    description: "Follow a dispatcher from a Teams draft to a saved McLeod order. Download the checklist for duplicate orders, appointment changes and retries after a timeout.",
     type: "article",
   },
   "/guides/freight-commission-audit": {
-    title: "Freight Broker Commission Audit Template for Excel",
+    title: "Freight Broker Commission Spreadsheet and Excel Formulas",
     description: "Audit freight broker splits, adjustments and rebills. Use free Excel formulas and a Power Query example to compare payments against two agreements.",
     type: "article",
   },

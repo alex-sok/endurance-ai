@@ -4,8 +4,8 @@ export const workflows: Record<WorkflowPath, Workflow> = {
   "/workflows/carrier-invoice-audit": {
     kind: "workflow",
     label: "Carrier invoice audit",
-    headline: "How do you audit a carrier invoice with AI?",
-    answer: "Use brainOS to compare the carrier’s bill with the signed rate confirmation, delivery record and receipts. Give the reviewer a list of differences with the document behind each amount. Leave the payment decision with accounts payable.",
+    headline: "Carrier invoice audit for freight brokers",
+    answer: "Match each carrier invoice to the load and latest signed rate confirmation. Check prior payments and credits, then verify each accessorial against the delivery record and receipts. Use brainOS to flag differences for accounts payable to review.",
     record: "Invoice CF-8121",
     example: "The carrier bills $3,310 on load MF-1059. The signed rate supports $3,180. The carrier must supply an unloading receipt for the extra $130 under this agreement. Check the load ID before releasing that charge.",
     steps: [
@@ -34,7 +34,7 @@ export const workflows: Record<WorkflowPath, Workflow> = {
   "/workflows/proof-of-delivery": {
     kind: "workflow",
     label: "Proof of delivery collection",
-    headline: "Find missing proof of delivery before invoicing",
+    headline: "Proof of delivery collection for freight brokers",
     answer: "At one freight brokerage, brainOS by Endurance AI Labs flags loads delivered more than three days ago that still lack proof of delivery (POD). The morning report lists each load and the carrier to contact. On request, brainOS drafts an email, sends it after approval and files the reply against the load.",
     record: "Load 611 · Delivered",
     example: "The customer requires a signed proof of delivery (POD). A driver sent the first page of the delivery record, but the signature is on page two. The right follow-up is a request for that page, with the load number and delivery date.",
@@ -64,8 +64,8 @@ export const workflows: Record<WorkflowPath, Workflow> = {
   "/workflows/commission-reconciliation": {
     kind: "workflow",
     label: "Commission reconciliation",
-    headline: "Check broker commissions across weekly pay runs",
-    answer: "Margins by Endurance AI Labs calculates freight broker commissions from load revenue, carrier cost and each broker’s split. It checks prior pay runs, blocks exact duplicates and flags changed amounts for payroll review. Two brokers can earn separate shares of the same load.",
+    headline: "Freight broker commission reconciliation",
+    answer: "Reconcile each broker’s share of a load against prior pay runs under the same agreement. A second broker may have a valid split. Margins by Endurance AI Labs blocks exact duplicates and flags changed amounts for payroll review.",
     record: "Load 804 · Correction",
     example: "The revised broker commission is $158, a $26 decrease from $184. The original load earned $4,100 against $3,180 in carrier cost. A $130 increase in cost leaves $790 of margin. At a 20% split, check the corrected commission against the amount paid before applying the difference.",
     steps: [
