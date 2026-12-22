@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { pageMetadata } from "@/lib/seo";
 import { Frame, EndSection } from "../experience/frame";
 import { Maximize2 } from "lucide-react";
@@ -13,7 +14,7 @@ const desks = [
   {name:"Dealerships", key:"dealer", model:"car", company:"Suncrest Motor Group", file:"dealership.html", task:"operations", title:"Find a funding delay.", copy:"See which deals are waiting on paperwork and identify the next person who needs to follow up.", app:"ad-warranty", label:"Warranty recovery"}
 ];
 export default function DemoLibrary(){
-  return <Frame current="/demos">
+  return <Frame current="/demos" focus={commercialMeeting("/demos")}>
     <link rel="preload" as="image" href="/assets/models-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
     <link rel="preload" as="image" href="/assets/models.webp" media="(width > 720px)" fetchPriority="high" />
     <main id="main">
@@ -56,7 +57,7 @@ export default function DemoLibrary(){
         </div>
       </section>
       <section className="wrap chapter app-invite"><p>Prefer to explore one task at a time?</p><button className="btn ghost" data-catalog="">Browse all workflows</button></section>
-      <EndSection title="Try it with your team." signup/>
+      <EndSection booking={commercialMeeting("/demos").href} title="Try it with your team." signup/>
     </main>
   </Frame>;
 }

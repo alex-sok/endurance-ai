@@ -1,4 +1,5 @@
 import { commercialMeeting } from "@/app/book/commercial-meetings";
+import { DocumentTests } from "./document-tests";
 import { ComponentChecks } from "./component-checks";
 import { ReviewTests } from "./review-tests";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
@@ -45,6 +46,7 @@ export default function FreightResearch() {
             <a href="#workload">Review workload</a><a href="#adoption">Participation</a><a href="#usage">Questions</a>
             <a href="#cite">Cite the findings</a><a href="#duplicate-loads-chart">Download chart</a>
             <a href="#observations">Methods and disclosure</a><a href="#tests">Four fictional tests</a>
+            <a href="#document-tests">16 document images</a>
             <a href={download} download><Download size={17}/>Download the data · CSV</a>
           </nav>
         </DirectoryIntro>
@@ -110,6 +112,7 @@ export default function FreightResearch() {
             <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/margins/pricing">Price a weekly run</GuideLink><GuideLink href="/compare/margins-vs-tms">Test your TMS against a repeat</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
           </div>
         </section>
+        <DocumentTests/>
         <ComponentChecks/>
         <ReviewTests/>
       </article>

@@ -29,7 +29,7 @@ export function ProductStory({
 }) {
   const { href, name, scene } = products[product];
   return (
-    <Frame current={href} focus={product === "margins" ? commercialMeeting("/margins") : undefined}>
+    <Frame current={href} focus={commercialMeeting(href)}>
       <main className={"product-story story-" + product} id="main">
         <section className="story-hero" aria-labelledby="product-title">
           <div className="story-film">

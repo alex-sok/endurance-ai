@@ -98,7 +98,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
   const action = delivery ? "Try the morning report" : commissions ? "Test three pay decisions"
     : compare ? "Compare side by side" : technical ? "See an example" : "See the steps";
   const label = directories[group].label;
-  const focus = path.startsWith("/workflows") ? undefined : commercialMeeting(path);
+  const focus = commercialMeeting(path);
   return <Frame focus={focus} current={path}>
     <ArticleData path={path} product={margins ? "/margins" : "/"} headline={entry.headline}
       sources={[...new Set([reference.url, ...sources.map(([, href]) => href),
@@ -172,7 +172,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
             <p className="lead">{margins ? "Bring a split rule and an anonymized statement." : technical ? "Choose a task and the systems your team uses to finish it." : "Bring a sample record and the decision your team needs to make."}</p>
           </div>
           <div className="actions">
-            <a className="btn" href={focus?.href ?? "/book"} data-workflow={entry.label}>{focus?.plan.title ?? (margins ? "Review a pay run" : delivery ? "Review a freight bill" : "Book a walkthrough")}</a>
+            <a className="btn" href={focus.href} data-workflow={entry.label}>{focus.plan.title}</a>
             <a className="inline" href={group}>{label}<ArrowRight size={16} aria-hidden="true"/></a>
           </div>
         </section>

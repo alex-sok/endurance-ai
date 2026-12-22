@@ -5,6 +5,8 @@ import { Calculator, Download, RotateCcw } from "lucide-react";
 import { maxCost } from "@/app/industry-resources/cost-model";
 import { Button } from "@astryxdesign/core/Button";
 import { estimate, example, rateComparison, validField, type Field } from "./estimate";
+import { QuoteReview } from "./quote-review";
+import { secondBid } from "./quotes";
 import { RolloutReview } from "./rollout-review";
 import { assumptions } from "./rollout";
 import ui from "../../evidence/pages.module.css";
@@ -26,6 +28,7 @@ const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFracti
 const money = (cents: number | null) => cents === null ? "N/A" : cents > 0 && cents < 1 ? "<$0.01" : usd.format(cents / 100);
 
 export function WorkflowCalculator({ children, hero }: { children: ReactNode; hero: string }) {
+  const [other, changeBid] = useState(secondBid);
   const [values, change] = useState(assumptions);
   const [inputs, setInputs] = useState(example);
   const [mode, setMode] = useState<"totals" | "hours" | "rates">("totals");
@@ -78,7 +81,7 @@ export function WorkflowCalculator({ children, hero }: { children: ReactNode; he
     <section className={ui.calculator} aria-label="Compare workflow costs in USD" id="calculator" data-calculator="ai-agent-roi">
     <header>
       <span><Calculator size={18} aria-hidden="true"/>{sample ? "Fictional example" : "Your estimates"}</span>
-      <button type="button" onClick={() => { setInputs(example); setMode("totals"); change(assumptions); }}><RotateCcw size={15} aria-hidden="true"/>Reset</button>
+      <button type="button" onClick={() => { setInputs(example); setMode("totals"); change(assumptions); changeBid(secondBid); }}><RotateCcw size={15} aria-hidden="true"/>Reset</button>
     </header>
     <div role="group" aria-label="Staff cost method" className={styles.mode}>
       <button type="button" aria-pressed={mode === "totals"} onClick={() => setMode("totals")}>Monthly totals</button>
@@ -144,5 +147,6 @@ export function WorkflowCalculator({ children, hero }: { children: ReactNode; he
     </section>
     </header>
     <RolloutReview inputs={inputs} result={result ?? null} mode={mode} sample={sample} values={values} change={change}/>
+    <QuoteReview inputs={inputs} result={result ?? null} values={values} other={other} change={changeBid} sample={sample}/>
   </>;
 }

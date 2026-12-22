@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { ArrowLeft, Download } from "lucide-react";
 import { Citation } from "@/app/evidence/citation";
 import { Frame } from "@/app/experience/frame";
@@ -30,7 +31,7 @@ function TruckCounts() {
 }
 
 export default function FreightLoadPlanning() {
-  return <Frame current="/case-studies">
+  return <Frame current="/case-studies" focus={commercialMeeting("/case-studies/freight-load-planning")}>
     <ArticleData path={path} product="/" headline={title} sources={[timing, dispatch]}/>
     <StructuredData graph={[{
       "@type": "Dataset", "@id": url + "#results", name: title, url,
@@ -101,7 +102,7 @@ export default function FreightLoadPlanning() {
       </article>
       <section className="wrap contact">
         <h2>Review a sample packing list.</h2>
-        <a className="btn" href="/book" data-workflow="Freight load planning">Book a walkthrough</a>
+        <a className="btn" href={commercialMeeting("/case-studies/freight-load-planning").href} data-workflow="Freight load planning">Book a walkthrough</a>
       </section>
     </main>
   </Frame>;

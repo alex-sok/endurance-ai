@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "../guides/guide-link";
 import { pageMetadata } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
@@ -5,7 +6,7 @@ import { Frame } from "@/app/experience/frame";
 export const metadata = pageMetadata("/case-studies");
 
 export default function Page(){
-return <Frame current="/case-studies">
+return <Frame current="/case-studies" focus={commercialMeeting("/case-studies")}>
 <link rel="preload" as="image" href="/assets/models-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
     <link rel="preload" as="image" href="/assets/models.webp" media="(width > 720px)" fetchPriority="high" />
 <main id="main">
@@ -67,7 +68,7 @@ return <Frame current="/case-studies">
   <section className="wrap contact">
     <h2>How would this work at your brokerage?</h2>
     <div className="actions">
-      <a className="btn" href="/book" data-workflow="Freight brokerage">Book a walkthrough</a>
+      <a className="btn" href={commercialMeeting("/case-studies").href} data-workflow="Freight brokerage">Book a walkthrough</a>
       <GuideLink className="inline" href="/use-cases/freight-brokerage">Explore freight workflows</GuideLink>
     </div>
   </section>

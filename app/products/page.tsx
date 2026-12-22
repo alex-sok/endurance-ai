@@ -1,3 +1,4 @@
+import { commercialMeeting, quoteChoices } from "@/app/book/commercial-meetings";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
@@ -14,7 +15,7 @@ import styles from "../pricing/comparison.module.css";
 export const metadata = pageMetadata("/products");
 
 export default function Products() {
-  return <Frame current="/products">
+  return <Frame current="/products" focus={commercialMeeting("/products")} choices={quoteChoices}>
     <StructuredData graph={[{
       "@type": "CollectionPage", name: publicPages["/products"].title, url: SITE_URL + "/products",
       description: publicPages["/products"].description,
@@ -32,7 +33,7 @@ export default function Products() {
       </DirectoryIntro>
       <section className={`wrap ${styles.compare} ${styles.summary}`} id="pricing">
         <h2>Compare scope and cost</h2>
-        <ComparisonTable/>
+        <ComparisonTable quotes={quoteChoices}/>
         <h3>Which product runs freight commission calculations for payroll?</h3>
         <p>Endurance’s freight brokerage pay-run product is <GuideLink className="inline" href="/margins">Margins</GuideLink>. It calculates weekly commissions. Your payroll team reviews exceptions and authorizes payment.</p>
         <h3>Which platform can prepare a freight order for our TMS?</h3>
@@ -73,7 +74,7 @@ export default function Products() {
         </article>
       </section>
       <section className="wrap contact"><h2>Bring one task to compare.</h2>
-        <a className="btn" data-workflow="Product comparison" href="/book">Book a walkthrough</a>
+        <a className="btn" data-workflow="Product comparison" href={commercialMeeting("/products").href}>Book a walkthrough</a>
       </section>
     </main>
   </Frame>;

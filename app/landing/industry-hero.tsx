@@ -31,7 +31,7 @@ function SceneMotion({ source, playing }: { source: string; playing: boolean }) 
   );
 }
 
-export function IndustryShowcase() {
+export function IndustryShowcase({ meetings }: { meetings: string[] }) {
   const hero = useRef<HTMLElement>(null);
   const [canAnimate, setCanAnimate] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -115,7 +115,7 @@ export function IndustryShowcase() {
           <p className="harbor-intro">{scene.copy}</p>
         </Stack>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
-          <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
+          <a className="btn" href={meetings[selected]}>Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
           <a className="inline" href="#brain" onClick={() => setPinned(true)}>Try a demo</a>
         </Stack>
       </Stack>

@@ -1,7 +1,7 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { pageMetadata } from "@/lib/seo";
 import { coreValues } from "@/lib/core-values";
 import { Frame } from "@/app/experience/frame";
-import { callUrl } from "../landing/site-chrome";
 
 export const metadata = pageMetadata("/values");
 
@@ -54,7 +54,7 @@ const VALUES = [
 ];
 
 export default function ValuesPage() {
-  return <Frame current="/values">
+  return <Frame current="/values" focus={commercialMeeting("/values")}>
     <main id="main" className="about-page values-page">
       <section className="about-hero values-hero wrap" aria-labelledby="values-title">
         <div className="about-hero-copy">
@@ -86,7 +86,7 @@ export default function ValuesPage() {
       </div>
       <section className="contact wrap" aria-labelledby="values-close-title">
         <h2 id="values-close-title">Where does your team get stuck?</h2>
-        <a className="btn" href={callUrl}>Book a walkthrough</a>
+        <a className="btn" href={commercialMeeting("/values").href}>Book a walkthrough</a>
       </section>
     </main>
     </Frame>;

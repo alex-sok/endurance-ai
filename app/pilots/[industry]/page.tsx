@@ -12,6 +12,7 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Link } from "@astryxdesign/core/Link";
 import { buying } from "../buying";
+import { DecisionDate } from "../../enterprise/decision-date";
 import { Checklist } from "../checklist";
 import { pilotMeeting, purchaseFile, schedule, scopes } from "../purchasing";
 import { planFor } from "../plan";
@@ -55,6 +56,7 @@ export default async function Pilot(props: Props) {
           <a className="inline" href="#checklist">Run the six checks</a>
           <Link hasUnderline href="#quote">Compare vendor quotes</Link>
           <Link hasUnderline href="#approval">Plan the approval</Link>
+          <Link hasUnderline href="#decision-date">Set a signature date</Link>
         </div>
         <p className="source-line">ZIP · Four fictional records, a separate CSV answer key and an implementation checklist</p>
       </header>
@@ -134,6 +136,10 @@ export default async function Pilot(props: Props) {
           <Text as="p">Keep the existing process in place until all six checks pass. If a check fails, document the exception and repeat it after correction. Agree separately on any rollout.</Text>
         </Stack>
       </section>
+      <DecisionDate standalone context={{
+        title: plan.industry, reviewer: plan.owner, sponsor: scopes[slug].sponsor,
+        test: scopes[slug].proof, meeting: focus.href,
+      }}/>
       <section className="wrap contact"><h2>Compare your findings.</h2>
         <a className="btn" href={focus.href} data-workflow={focus.workflow}>Review the pilot and quote</a>
       </section>

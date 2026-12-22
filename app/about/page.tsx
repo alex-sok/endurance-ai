@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { ArrowDown } from "lucide-react";
 import { asset } from "@/lib/asset";
 import { PrototypeButton } from "./prototype-button";
@@ -8,7 +9,7 @@ import { GuideLink } from "@/app/guides/guide-link";
 import { coreValues } from "@/lib/core-values";
 import { Frame } from "@/app/experience/frame";
 import type { ReactNode } from "react";
-import { CALENDLY_URL as callUrl, CONTACT_EMAIL } from "@/lib/conversation-flows";
+import { CONTACT_EMAIL } from "@/lib/conversation-flows";
 import { founderNames, founders, foundingStory } from "@/lib/founders";
 import { companyLinkedIn as linkedIn, organization, StructuredData } from "@/app/structured-data";
 import { pageMetadata, publicPages, SITE_URL as companyUrl } from "@/lib/seo";
@@ -28,7 +29,7 @@ const faqs = [
     question: "How do we contact the team?",
     answer: "Think of one thing your team had to check twice this week. A description is enough.",
     links: [
-      { href: callUrl, label: "Book 30 minutes with Alex or Ramzy" },
+      { href: commercialMeeting("/about").href, label: "Book 30 minutes with Alex or Ramzy" },
       { href: `mailto:${CONTACT_EMAIL}`, label: `Email ${CONTACT_EMAIL}` },
     ],
   },
@@ -66,7 +67,7 @@ const faqPage = {
 };
 
 export default function AboutPage() {
-  return <Frame current="/about">
+  return <Frame current="/about" focus={commercialMeeting("/about")}>
     <StructuredData graph={[organization, aboutPage, faqPage]} />
     <main id="main" className="about-page">
       <section className="about-opening" aria-labelledby="about-title">
@@ -154,7 +155,7 @@ export default function AboutPage() {
             <p>If we work together, we spend two weeks on site with the people doing the work. You see an eight-step plan with the cost and expected savings for each step before you commit to a build.</p>
             <p>Our goal is to show a return on one task in 90 days, including setup, software and the time your team spends checking and correcting the work.</p>
             <Stack direction="horizontal" gap={5} wrap="wrap">
-              <a href={callUrl}>Book a walkthrough</a>
+              <a href={commercialMeeting("/about").href}>Book a walkthrough</a>
               <GuideLink href="/#work">See the delivery plan</GuideLink>
             </Stack>
           </Stack>
@@ -182,7 +183,7 @@ export default function AboutPage() {
         <Stack as="section" className="founder-note" gap={5} hAlign="start" aria-label="A note from the founders">
           <p>The person who catches a mistake can usually tell you where to look for it. That’s who we sit with first.</p>
           <p>Ramzy, Alex and Sid</p>
-          <a className="inline" href="/book">Walk us through one job</a>
+          <a className="inline" href={commercialMeeting("/about").href}>Walk us through one job</a>
         </Stack>
       </Stack>
     </main>

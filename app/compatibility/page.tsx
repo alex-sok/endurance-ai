@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
@@ -47,7 +48,7 @@ const examples: Group = {
 
 export default function Compatibility() {
   const title = "Can AI agents connect to my existing software?";
-  return <Frame current="/compatibility">
+  return <Frame current="/compatibility" focus={commercialMeeting("/compatibility")}>
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/compatibility", name: title,
       description: publicPages["/compatibility"].description,
@@ -85,7 +86,7 @@ export default function Compatibility() {
         </div>
       </section>
       <section className="wrap contact"><h2>Check your setup.</h2>
-        <a href="/book" className="btn" data-workflow="Software compatibility">Book a walkthrough</a>
+        <a href={commercialMeeting("/compatibility").href} className="btn" data-workflow="Software compatibility">Book a walkthrough</a>
       </section>
     </main>
   </Frame>;

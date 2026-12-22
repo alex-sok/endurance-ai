@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
@@ -24,7 +25,7 @@ export default async function WalkthroughPage({params}: Props) {
   const slug = findSlug((await params).slug);
   const path = walkthroughPath(slug);
   const guide = walkthroughs[slug];
-  return <Frame current="/demos">
+  return <Frame current="/demos" focus={commercialMeeting(path)}>
     <ArticleData path={path} headline={guide.title} product="/" sources={["/demos", guide.next]}/>
     <main id="main" className={styles.article}>
       <article>
@@ -68,7 +69,7 @@ export default async function WalkthroughPage({params}: Props) {
       </article>
       <section className="wrap contact">
         <h2>Try a workflow with your team.</h2>
-        <a className="btn" href="/book" data-workflow={guide.name}>Book a walkthrough</a>
+        <a className="btn" href={commercialMeeting(path).href} data-workflow={guide.name}>Book a walkthrough</a>
       </section>
     </main>
   </Frame>;

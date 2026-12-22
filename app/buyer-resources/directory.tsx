@@ -73,7 +73,7 @@ export function ResourceDirectory({ group, children }: { group: Directory; child
       })) : guideList(freight),
     },
   };
-  const focus = group.startsWith("/workflows") ? undefined : commercialMeeting(group);
+  const focus = commercialMeeting(group);
   return <Frame focus={focus} current={group}>
     <StructuredData graph={[collection]}/>
     <main id="main" className={styles.resources}>
@@ -118,7 +118,7 @@ export function ResourceDirectory({ group, children }: { group: Directory; child
       </section>
       <section className="wrap contact">
         <h2>{info.closing}</h2>
-        <a href={focus?.href ?? "/book"} className="btn" data-workflow={info.workflow}>{focus?.plan.title ?? "Book a walkthrough"}</a>
+        <a href={focus.href} className="btn" data-workflow={info.workflow}>{focus.plan.title}</a>
       </section>
     </main>
   </Frame>;

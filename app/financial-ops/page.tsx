@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { EvaluationCase } from "@/app/enterprise/evaluation";
 import { evaluationMeeting } from "@/app/enterprise/evaluations";
 import { Text } from "@astryxdesign/core/Text";
@@ -11,7 +12,6 @@ import { ArrowUpRight, Landmark, Mail, Pause, Play, Plus, ReceiptText, X } from 
 import { Frame } from "@/app/experience/frame";
 import { ProductFilm } from "@/app/experience/product-film";
 import { asset } from "@/lib/asset";
-import { CALENDLY_URL } from "@/lib/conversation-flows";
 import { DepositGuide } from "./guide";
 import { Dashboard, InvoiceTable, Overview, PaymentHistory, Permissions } from "./report";
 
@@ -198,7 +198,7 @@ function Examples() {
 
 export default function FinancialOps() {
   return (
-    <Frame current="/financial-ops" choices={[evaluationMeeting("location-close")]}>
+    <Frame current="/financial-ops" focus={commercialMeeting("/financial-ops")} choices={[evaluationMeeting("location-close")]}>
       <StructuredData graph={[productPage("/financial-ops", "/financial-ops")]} />
       <main id="main" className="financial-ops">
         <section className="fo-hero" aria-labelledby="fo-title">
@@ -337,7 +337,7 @@ export default function FinancialOps() {
             <button className="btn" data-signup="">
               Get started
             </button>
-            <a className="btn ghost" href={CALENDLY_URL} target="_blank" rel="noreferrer">
+            <a className="btn ghost" href={commercialMeeting("/financial-ops").href} target="_blank" rel="noreferrer">
               Book a meeting
             </a>
           </div>

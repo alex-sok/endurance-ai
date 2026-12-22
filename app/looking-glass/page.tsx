@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { ProductStory, StoryClose, StoryIntro } from "@/app/experience/product-story";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
@@ -14,7 +15,7 @@ export default function LookingGlassPage() {
       actions={
         <>
           <a className="btn" href="#example">Review a handoff</a>
-          <a className="story-link" href="/book">Book a demo</a>
+          <a className="story-link" href={commercialMeeting("/looking-glass").href}>Book a demo</a>
         </>
       }
     >
@@ -47,7 +48,7 @@ export default function LookingGlassPage() {
           </article>
         </div>
       </section>
-      <StoryClose title="Walk through an agent handoff with us." compare />
+      <StoryClose booking={commercialMeeting("/looking-glass").href} title="Walk through an agent handoff with us." compare />
       <StructuredData graph={[productPage("/looking-glass", "/looking-glass")]} />
     </ProductStory>
   );

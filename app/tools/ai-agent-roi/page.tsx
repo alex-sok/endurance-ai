@@ -44,6 +44,7 @@ export default function AgentROI() {
             <p className="lead">Compare cost per verified task before and after an AI pilot. Include human review and rework to see first-year ROI, setup payback and three-year cost.</p>
             <div className="actions">
               <a className="inline" href="#rollout">Model missed errors and rollout costs</a>
+              <a className="inline" href="#quotes">Compare two quotes and find the maximum fee</a>
               <a className="inline" href="#method">Check the math</a>
               <a className="inline" href="#scorecard">Measure a pilot</a>
             </div>

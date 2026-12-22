@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DecisionCheck } from "@/app/buyer-resources/decision-check";
 import { GuideLink } from "@/app/guides/guide-link";
 import { path as planningPath, planningSummary } from "@/app/case-studies/freight-load-planning/records";
@@ -20,7 +21,7 @@ const headline = "Freight dispatch with brainOS";
 export default function UseCasesPage() {
   const weekdayRows = ADOPTION.weekdays.labels.map((d, i) => [d, ADOPTION.weekdays.lastWeek[i], ADOPTION.weekdays.thisWeek[i]]);
   return (
-    <Frame current="/brain-os/use-cases">
+    <Frame current="/brain-os/use-cases" focus={commercialMeeting("/brain-os/use-cases")}>
       <ArticleData path="/brain-os/use-cases" headline={headline} product="/" sources={[planningPath, "/workflows/proof-of-delivery"]}/>
       <main id="main">
         <BrainPageHero hero={HERO} kind="use-cases" headline={headline}
@@ -219,7 +220,7 @@ export default function UseCasesPage() {
         <section id="calculator" className="bp-section" aria-labelledby="calc-title">
           <div className="wrap">
             <Heading kicker={CALC.kicker} title={CALC.title} lede={CALC.lede} id="calc-title" />
-            <div id="impact-tool"><ImpactCalculator /></div>
+            <div id="impact-tool"><ImpactCalculator booking={commercialMeeting("/brain-os/use-cases").href} /></div>
             <p className="bp-calc-foot">{CALC.foot} <a className="bp-quiet-link" href="/pricing">Compare brainOS plans</a></p>
           </div>
         </section>
@@ -309,7 +310,7 @@ export default function UseCasesPage() {
             <p className="eyebrow">{CLOSE.kicker}</p>
             <h2 id="close-title">{CLOSE.title[0]}<br />{CLOSE.title[1]}<br /><span className="text-accent">{CLOSE.title[2]}</span></h2>
             <p>{CLOSE.body}</p>
-            <a className="primary-button" href={CLOSE.primary.href} target="_blank" rel="noreferrer"><span>{CLOSE.primary.label}</span></a>
+            <a className="primary-button" href={commercialMeeting("/brain-os/use-cases").href} target="_blank" rel="noreferrer"><span>{CLOSE.primary.label}</span></a>
             <div className="bp-close-links">
               {CLOSE.links.map(l => <a key={l.href} href={l.href}>{l.label} </a>)}
             </div>

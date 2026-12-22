@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
@@ -94,7 +95,7 @@ export default function BrainOSPage() {
             </nav>
           </StoryIntro>
         </section>
-        <StoryClose title="Start with one workflow." />
+        <StoryClose booking={commercialMeeting("/brain-os").href} title="Start with one workflow." />
       </ProductStory>
     </>
   );

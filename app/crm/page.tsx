@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { ProductStory, StoryClose, StoryIntro } from "@/app/experience/product-story";
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
@@ -14,7 +15,7 @@ export default function CrmPage() {
       actions={
         <>
           <a className="btn" href="#example">Review a follow-up</a>
-          <a className="story-link" href="/book">Book a demo</a>
+          <a className="story-link" href={commercialMeeting("/crm").href}>Book a demo</a>
         </>
       }
     >
@@ -47,7 +48,7 @@ export default function CrmPage() {
           </article>
         </div>
       </section>
-      <StoryClose title="Walk through a deal with us." compare />
+      <StoryClose booking={commercialMeeting("/crm").href} title="Walk through a deal with us." compare />
       <StructuredData graph={[productPage("/crm", "/crm")]} />
     </ProductStory>
   );
