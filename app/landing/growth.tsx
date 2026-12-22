@@ -35,7 +35,7 @@ function Walkthrough({ savings, inDialog = false }: { savings: ReturnType<typeof
         ? <>What would your team do with <strong>{timeBack(savings)}</strong> a week?</>
         : "Which tasks take up the most time each week?"}</p>
       <p>We’ll help you check the estimate against a job you’ve finished.</p>
-      <a className={inDialog ? "btn" : "inline"} href="/book" data-workflow="Time savings estimate" onClick={event => {
+      <a className={inDialog ? "btn" : "inline"} href="/book?assessment=roi" onClick={event => {
         if (inDialog && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
           event.currentTarget.closest("dialog")?.close();
         }

@@ -288,6 +288,7 @@ export function IndustryReview({ scene, step, onStep, onInteract }: {
             <GuideLink className="inline" href={href === "#how-it-works" ? "/guides/unbilled-loads" : href}>
               {example.result.guide} <ArrowUpRight size={16} aria-hidden="true"/>
             </GuideLink>
+            {" · "}<a className="inline" href={"#decision-" + id}>Check the answer</a>
           </p>
         </Stack>
       </section>

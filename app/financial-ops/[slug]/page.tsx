@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, FileText, Plus } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -28,7 +29,7 @@ export default async function FinanceReview(props: Props) {
   const slug = await find(props);
   const path = financePath(slug), entry = financeIndex[slug], check = checks[slug];
   const reference = references[check.reference];
-  return <Frame current="/financial-ops">
+  return <Frame current="/financial-ops" focus={commercialMeeting(path)}>
     <ArticleData path={path} product="/financial-ops" headline={entry.title}
       sources={["/financial-ops", reference.url, "/trust"]}/>
     <main id="main">
@@ -83,7 +84,7 @@ export default async function FinanceReview(props: Props) {
         </section>
       </article>
       <section className="wrap contact"><h2>Review one closed example.</h2>
-        <a className="btn" href="/book" data-workflow={entry.label}>Book a walkthrough</a>
+        <a className="btn" href={commercialMeeting(path).href} data-workflow={entry.label}>Book a walkthrough</a>
       </section>
     </main>
   </Frame>;

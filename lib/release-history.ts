@@ -136,6 +136,9 @@ const december19 = new Set([
 ]);
 
 const december21 = new Set([
+  "/", "/products", "/demos", "/brain-os", "/crm", "/looking-glass", "/values",
+  "/case-studies/freight-load-planning",
+  ...Array.from(decemberRelease).filter(path => ["/workflows/", "/financial-ops/", "/walkthroughs/"].some(prefix => path.startsWith(prefix))),
   "/pricing", "/margins", "/margins/proof", "/margins/pricing", "/brain-os/use-cases",
   "/case-studies", "/tools/supplier-invoice", "/use-cases/freight-brokerage", "/trust",
   "/financial-ops", "/book", "/brain-os/technical", "/guides", "/guides/mcleod-order-entry",

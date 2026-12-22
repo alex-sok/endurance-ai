@@ -22,7 +22,7 @@ function Field({ label, note, value, display, min, max, step, onChange }: {
   );
 }
 
-export function ImpactCalculator() {
+export function ImpactCalculator({ booking }: { booking: string }) {
   const [people, setPeople] = useState(33);
   const [perDay, setPerDay] = useState(4.8);
   const [minutes, setMinutes] = useState(5);
@@ -71,7 +71,7 @@ export function ImpactCalculator() {
           This estimates the value of the hours saved before software and implementation costs.
         </p>
         <p>
-          <a className="inline" href="/book" data-workflow="Freight dispatch time estimate">
+          <a className="inline" href={booking} data-workflow="Freight dispatch time estimate">
             Book a walkthrough to review your estimate
           </a>
         </p>

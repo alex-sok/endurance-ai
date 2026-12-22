@@ -268,8 +268,14 @@ practical_checks = {
 def commercial_booking(path):
     if path == agent_roi:
         return "/book?assessment=roi"
-    if path in calculators or path.startswith(("/guides/", "/integrations/", "/compare/")) or path in {
+    if path == "/":
+        return "/book?assessment=page.home"
+    if path in calculators or path.startswith(("/guides/", "/integrations/", "/compare/", "/workflows/")) or path in {
         "/compare", "/integrations", "/tools", "/trust", "/pilots", "/pricing",
+        "/products", "/about", "/values", "/demos", "/compatibility", "/use-cases",
+        "/brain-os", "/brain-os/technical", "/brain-os/use-cases", "/crm", "/looking-glass",
+        "/case-studies", "/case-studies/freight-load-planning", "/use-cases/freight-brokerage",
+        "/financial-ops", "/workflows", *finance_examples, *walkthroughs,
         "/enterprise", "/margins", "/margins/proof", "/margins/pricing", research, "/research/workflow-costs"
     }:
         return "/book?assessment=page." + path[1:].replace("/", ".")
@@ -509,7 +515,7 @@ def check_evidence(pages):
         assert phrase in copy["/compatibility"], phrase
     for path, record in walkthroughs.items():
         assert record in copy[path] and "transcript" in pages[path].ids, path
-        assert {path + "-1.webp", path + "-2.webp", path + "/transcript", "/demos", "/book"} <= pages[path].section_links["main"], path
+        assert {path + "-1.webp", path + "-2.webp", path + "/transcript", "/demos", commercial_booking(path)} <= pages[path].section_links["main"], path
     for alternate, original in (
         ("/guides/unbilled-loads", "/use-cases/freight-brokerage"),
         ("/guides/mcleod-order-entry", "/brain-os/technical"),
@@ -618,12 +624,12 @@ def check_evidence(pages):
         assert "Original example" in copy[path] and "Before you act" in copy[path]
     assert finance_examples.keys() <= pages["/financial-ops"].section_links["main"]
     for target, facts in finance_examples.items():
-        assert {"/trust", "/products", "/pricing", "/book", "/financial-ops"} <= pages[target].section_links["main"]
+        assert {"/trust", "/products", "/pricing", commercial_booking(target), "/financial-ops"} <= pages[target].section_links["main"]
         for fact in (*facts, "Fictional example", "Separate scenario", "Review owner", "read-only"):
             assert fact in copy[target], (target, fact)
     for path in ("/crm", "/looking-glass"):
         assert "example" in pages[path].ids and path + "#example" in pages["/products"].section_links["main"]
-        assert {"/products", "/book"} <= pages[path].section_links["main"]
+        assert {"/products", commercial_booking(path)} <= pages[path].section_links["main"]
     product_list, = (o for o in pages["/products"].schema if o["@type"] == "CollectionPage")
     expected_urls = {origin + url for url in ("/brain-os", "/margins", "/financial-ops", "/crm", "/looking-glass")}
     assert {o["url"] for o in product_list["mainEntity"]["itemListElement"]} == expected_urls
@@ -1077,7 +1083,7 @@ assert all(phrase in buyer_review for phrase in ("Pilot decision", "Failure reco
 for pilot in sorted(pilot_pages):
     kit = "/resources" + pilot + ".zip"
     assert fetch(kit)[1] == (Path(__file__).parent.parent / "public" / kit.lstrip("/")).read_bytes(), kit
-files = ["first-90-days.txt", "workflow-scorecard.txt", "scopes/rfq-review.txt",
+files = ["document-review.zip", "document-decisions.csv", "first-90-days.txt", "workflow-scorecard.txt", "scopes/rfq-review.txt",
          "scopes/location-close.txt", "scopes/wholesale-match.txt", "freight-excel/unbilled-loads.pq", "freight-excel/commission-splits.pq",
          "freight-excel/formulas.txt", "freight-components.csv", "freight-method.txt"]
 files.extend("approvals/" + pilot.split("/")[-1] + ".txt" for pilot in sorted(pilot_pages))

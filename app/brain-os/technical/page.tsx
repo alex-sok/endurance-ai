@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleData } from "@/app/structured-data";
@@ -19,7 +20,7 @@ const jobIcons = { eye: Eye, clock: Clock, file: FileText, inbox: Inbox, receipt
 
 export default function TechnicalPage() {
   return (
-    <Frame current="/brain-os/technical">
+    <Frame current="/brain-os/technical" focus={commercialMeeting("/brain-os/technical")}>
       <ArticleData path="/brain-os/technical" headline={headline} product="/" />
       <main id="main">
         <BrainPageHero hero={HERO} kind="technical" headline={headline}
@@ -229,7 +230,7 @@ export default function TechnicalPage() {
             <p className="eyebrow">{CLOSE.kicker}</p>
             <h2 id="close-title">{CLOSE.title[0]}<br /><span className="text-accent">{CLOSE.title[1]}</span></h2>
             <p>{CLOSE.body}</p>
-            <a className="primary-button" href={CLOSE.primary.href} target="_blank" rel="noreferrer"><span>{CLOSE.primary.label}</span></a>
+            <a className="primary-button" href={commercialMeeting("/brain-os/technical").href} target="_blank" rel="noreferrer"><span>{CLOSE.primary.label}</span></a>
             <div className="bp-close-links">
               {CLOSE.links.map(l => <a key={l.href} href={l.href}>{l.label} </a>)}
             </div>

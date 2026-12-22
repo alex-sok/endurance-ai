@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DecisionCheck } from "@/app/buyer-resources/decision-check";
 import { ArrowDown } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -51,7 +52,7 @@ function DispatchChart() {
 
 export default function FreightBrokeragePage() {
   return (
-    <Frame current="/use-cases">
+    <Frame current="/use-cases" focus={commercialMeeting(path)} choices={[commercialMeeting("/brain-os/use-cases")]}>
       <StructuredData graph={[productPage(path, "/"), breadcrumbs]} />
       <IndustryMain>
         <section className="wrap guide-intro">
@@ -68,7 +69,7 @@ export default function FreightBrokeragePage() {
             </p>
             <div className="actions">
               <button className="btn" data-demo="freight" data-page="loads">Try the freight demo</button>
-              <a className="inline" href="/book">Book a walkthrough</a>
+              <a className="inline" href={commercialMeeting(path).href}>Book a walkthrough</a>
             </div>
           </div>
           <a className={styles.illustration} href="#load-608">
@@ -197,7 +198,7 @@ export default function FreightBrokeragePage() {
             <p className="lead">Bring your TMS name and the step that holds up billing.</p>
           </div>
           <div className="actions">
-            <a className="btn" href="/book">Book a brainOS demo</a>
+            <a className="btn" href={commercialMeeting("/brain-os/use-cases").href}>Check a dispatch order</a>
             <a className="btn ghost" href="/pricing#compare">Compare products</a>
           </div>
         </section>

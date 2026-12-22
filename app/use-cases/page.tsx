@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { industryMeeting } from "@/app/book/industry-meetings";
 import { ArrowDown, ArrowRight, ArrowUpRight, CirclePlay, Layers, ReceiptText, Truck } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -66,7 +67,7 @@ const collection = {
 };
 
 export default function UseCases() {
-  return <Frame current={path} choices={industries.flatMap(item => item.focus ? [item.focus] : [])}>
+  return <Frame current={path} focus={commercialMeeting(path)} choices={industries.flatMap(item => item.focus ? [item.focus] : [])}>
     <StructuredData graph={[collection]}/>
     <IndustryMain>
       <header className={styles.hero}>
@@ -127,7 +128,7 @@ export default function UseCases() {
           <p className="lead">Bring the tools you use and one task that slows your team down.</p>
         </div>
         <div className="actions">
-          <a className="btn" href="/book" data-workflow="brainOS use cases">Book a brainOS demo</a>
+          <a className="btn" href={commercialMeeting(path).href} data-workflow="brainOS use cases">Book a brainOS demo</a>
           <a className="btn ghost" href="/demos">Explore demos</a>
         </div>
       </section>
