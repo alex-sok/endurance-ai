@@ -18,8 +18,16 @@
   box-shadow: none;
 }
 .panel :global(.el-inquiry) :is(input, textarea, select) { background: #ffffff08; }
-.panel :global(.el-inquiry) option { background: #191a1c; }
+.panel :global(.el-inquiry) option { background: var(--panel); color: var(--ink); }
 .panel :global(.el-inquiry) label { font-size: 14px; }
+.panel :global(.el-inquiry) .planning {
+  container-type: inline-size;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@container (30rem < width < 39rem) {
+  .planning .caption { flex-direction: column; align-items: start; gap: 0; }
+}
+.panel :global(.el-inquiry) select:has(option[value=""]:checked) { color: var(--muted); }
 .demoDialog:global(#contact-dialog) { width: min(72rem, 94vw); background: var(--panel); }
 .demoDialog:global(#contact-dialog) :global(.el-close) { background: #111215bc; color: #fff; }
 .demoDialog:global(#contact-dialog) :global(.el-close:hover) { background: #33353a; }
@@ -299,7 +307,7 @@
 @media (max-width: 700px) {
   .layout { --pad: clamp(16px, 5vw, 24px); }
   .main { --gutter: clamp(14px, 4.8vw, 25px); max-width: 505px; padding-block: 29px 36px; }
-  .panel :global(.el-inquiry) :global(.el-pair) { grid-template-columns: 1fr; }
+  .panel :global(.el-inquiry) :global(.el-pair) { grid-template-columns: minmax(0, 1fr); }
   .intro { margin-bottom: 23px; }
   .intro h1 { font-size: clamp(40px, 11vw, 48px); }
   .intro p { font-size: 16px; margin-top: 9px; text-wrap: pretty; }

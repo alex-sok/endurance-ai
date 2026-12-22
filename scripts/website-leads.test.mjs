@@ -145,7 +145,11 @@ function send(handler, body, origin = "https://" + site) {
   );
 }
 function lead(domain, extra = {}) {
-  return { name: "Jamie Jones", company: domain, email: "jamie@" + domain, source: "meeting", ...extra };
+  const source = extra.source ?? "meeting";
+  const details = source === "meeting"
+    ? { title: "Owner", industry: "Construction", message: "We check each change order by hand." }
+    : {};
+  return { name: "Jamie Jones", company: domain, email: "jamie@" + domain, source, ...details, ...extra };
 }
 
 test("origin, field and type validation precede all writes", async () => {
@@ -154,6 +158,27 @@ test("origin, field and type validation precede all writes", async () => {
   assert.equal((await send(advisor, { type: "web:alex" })).status, 400);
   assert.equal((await send(submit, lead("a.test", { website: "trap" }))).status, 200);
   assert.equal(accounts.size,0);
+});
+
+test("booking requires a role, industry and problem before any CRM write or calendar access", async () => {
+  const before = [accounts.size, contacts.size, notes.length];
+  for (const missing of [
+    { title: undefined }, { title: "  " }, { industry: undefined }, { industry: "" },
+    { industry: "Other", otherIndustry: " " }, { industry: "Other", otherIndustry: "A".repeat(101) },
+    { message: undefined }, { message: " \n " }, { message: "x".repeat(1001) },
+    { industry: "unknown" }, { budget: "$10\nRole: Director" }, { timeline: "sometime" },
+    { source: "app-store", page: "/book" },
+  ]) {
+    const result = await send(submit, lead("incomplete.test", missing));
+    assert.equal(result.status, 400);
+  }
+  assert.deepEqual([accounts.size, contacts.size, notes.length], before);
+});
+
+test("early access, waitlist and advisor requests keep the short form", () => {
+  for (const source of ["brain-os-business", "brain-os-enterprise", "app-store", "waitlist-page", "advisor"]) {
+    assert.ok(leadSchema.safeParse(lead("short.test", { source })).success, source);
+  }
 });
 test("alternate new companies, retain existing owners and dedupe repeated requests", async () => {
   accounts.set("existing.test", { accountId: randomUUID(), on_behalf_of: "existing" });
@@ -509,4 +534,41 @@ test("production walkthrough sends the site design and link once, without a prev
       assert.doesNotMatch(part, /test\.endurancelabs|preview|staging|Jamie/i);
     }
   });
+});
+
+test("booking qualification is attached to the contact and stays out of the calendar request", async () => {
+  const input = lead("qualified.test", {
+    title: " Operations manager ", industry: "Manufacturing", team: "51–200 people",
+    message: "Supplier invoices take a day to check.", budget: "$2,500–$4,999",
+    timeline: "In 2–3 months", workflow: "Supplier matching", discovery: "A referral",
+  });
+  const result = await send(submit, input);
+  assert.equal(result.status, 200);
+  const { ticket } = await result.json();
+  const note = notes.at(-1);
+  assert.equal(note.targetId, contacts.get(input.email).contactId);
+  assert.equal(contacts.get(input.email).title, "Operations manager");
+  for (const line of [
+    "Role: Operations manager", "Industry: Manufacturing", "Team size: 51–200 people",
+    "Monthly budget (USD): $2,500–$4,999", "Preferred start: In 2–3 months",
+    "Request: " + input.message, "Workflow: Supplier matching", "Self-reported discovery: A referral",
+  ]) assert.ok(note.body.split("\n").includes(line), line);
+  assert.equal((await send(schedule, { action: "confirm", ticket, start: slot.start })).status, 200);
+  assert.equal(meetings.at(-1).contactId, note.targetId);
+  for (const field of ["title", "industry", "team", "budget", "timeline", "message"]) {
+    assert.ok(!Object.hasOwn(openTicket(ticket), field));
+    assert.ok(!JSON.stringify(meetings.at(-1)).includes(input[field].trim()));
+  }
+});
+
+test("a custom industry and blank optional answers work on the workflow booking page", async () => {
+  const result = await send(submit, lead("other.test", {
+    source: "app-store", page: "/book", workflow: "review", title: "Director",
+    industry: "Other", otherIndustry: " Veterinary care ", message: "Repeated patient data entry",
+    team: "", budget: "", timeline: "", discovery: "",
+  }));
+  assert.equal(result.status, 200);
+  assert.ok((await result.json()).ticket);
+  assert.match(notes.at(-1).body, /Industry: Veterinary care\n/);
+  assert.doesNotMatch(notes.at(-1).body, /Team size:|Monthly budget|Preferred start:|Self-reported/);
 });

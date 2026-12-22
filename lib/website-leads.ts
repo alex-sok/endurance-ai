@@ -7,6 +7,7 @@ import { runRouting } from "@/lib/routing-db";
 import { rateLimit } from "@/lib/rate-limit";
 import { publicPages } from "@/lib/seo";
 import { discoveryOptions, referralLabel, searchEngines } from "@/lib/search-referral";
+import { companySizes, industries, monthlyBudgets, startTimes } from "@/lib/booking-intake";
 
 export const CRM = "https://crm.endurancelabs.ai";
 export const hosts = { alex: "Alex Sok", ramzy: "Ramzy Azar" } as const;
@@ -23,7 +24,11 @@ export const leadSchema = z.object({
   email: z.string().trim().toLowerCase().max(254).email(),
   company: text(160).refine((s) => !!s),
   title: text(100).optional(),
-  team: text(40).optional(),
+  industry: z.enum(industries).optional(),
+  otherIndustry: text(100).optional(),
+  team: z.enum(["", ...companySizes]).optional(),
+  budget: z.enum(["", ...monthlyBudgets]).optional(),
+  timeline: z.enum(["", ...startTimes]).optional(),
   workflow: text(100).optional(),
   message: z.string().trim().max(1000).optional(),
   source: z.enum([
@@ -44,6 +49,11 @@ export const leadSchema = z.object({
     .string()
     .regex(/^\/[a-zA-Z0-9/_\-.]{0,128}$/)
     .optional(),
+}).refine((lead) => {
+  // The app store also has a short access request outside the booking page.
+  if (lead.source !== "meeting" && !(lead.source === "app-store" && lead.page === "/book")) return true;
+  return !!(lead.title && lead.industry && lead.message &&
+    (lead.industry !== "Other" || lead.otherIndustry));
 });
 export type Lead = z.infer<typeof leadSchema>;
 
@@ -204,6 +214,7 @@ export async function recordLead(lead: Lead) {
   };
   const contact = await write("crm_create_contact", input, JSON.stringify(input));
   const contactId = z.string().uuid().parse(contact.contactId);
+  const industry = lead.industry === "Other" ? lead.otherIndustry : lead.industry;
   const body = [
     "Website inquiry · " + lead.source,
     lead.page && "Page: " + lead.page,
@@ -212,7 +223,10 @@ export async function recordLead(lead: Lead) {
     "Company: " + lead.company,
     "Name: " + lead.name,
     lead.title && "Role: " + lead.title,
+    industry && "Industry: " + industry,
     lead.team && "Team size: " + lead.team,
+    lead.budget && "Monthly budget (USD): " + lead.budget,
+    lead.timeline && "Preferred start: " + lead.timeline,
     lead.workflow && "Workflow: " + lead.workflow,
     lead.message && "Request: " + lead.message,
   ]
