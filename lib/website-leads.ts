@@ -80,12 +80,13 @@ const ticketSchema = z.object({
   contactId: z.string().uuid(),
   name: z.string().max(120),
   email: z.string().email(),
+  walkthrough: z.boolean().optional(),
   expires: z.number(),
 });
-export function makeTicket(host: Host, contactId: string, { name, email }: Lead) {
+export function makeTicket(host: Host, contactId: string, { name, email, source }: Lead) {
   const nonce = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", ticketKey(), nonce);
-  const value = JSON.stringify({ host, contactId, name, email, expires: Date.now() + 60 * 60_000 });
+  const value = JSON.stringify({ host, contactId, name, email, walkthrough: source === "meeting", expires: Date.now() + 60 * 60_000 });
   return Buffer.concat([nonce, cipher.update(value), cipher.final(), cipher.getAuthTag()]).toString(
     "base64url",
   );

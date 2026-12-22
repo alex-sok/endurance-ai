@@ -70,14 +70,14 @@ export function Booking({
     return () => controller.abort();
   }, [meeting.ticket, refresh]);
 
-  async function confirm() {
+  async function confirm(timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone) {
     if (!selected || state !== "ready") return;
     setState("confirming");
     try {
       const res = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "confirm", ticket: meeting.ticket, start: selected }),
+        body: JSON.stringify({ action: "confirm", ticket: meeting.ticket, start: selected, timeZone }),
       });
       if (res.status === 409) {
         select("");
@@ -181,7 +181,7 @@ export function Booking({
                   </button>
                 ))}
               </div>
-              <button className="el-submit" type="button" disabled={busy || !selected} onClick={confirm}>
+              <button className="el-submit" type="button" disabled={busy || !selected} onClick={() => confirm()}>
                 {busy
                   ? "Booking…"
                   : selected
