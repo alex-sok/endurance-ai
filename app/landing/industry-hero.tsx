@@ -40,6 +40,7 @@ export function IndustryShowcase() {
   const [canRotate, setCanRotate] = useState(false);
   // Update the example immediately, even when the selected photo is still loading.
   const [{ selected, displayed, loaded, step, sample }, dispatch] = useReducer(updateShowcase, initialShowcase);
+  const scene = heroScenes[selected];
   const next = (selected + 1) % heroScenes.length;
   const playing = canAnimate && !paused && !inspecting;
   const ready = loaded.includes(displayed);
@@ -108,14 +109,11 @@ export function IndustryShowcase() {
         if (event.target.matches(":focus-visible:not(.port-motion)")) setPaused(true);
       }}>
       <Stack as="header" className="hero-caption wrap" gap={0}>
-        <h1 id="headline">brainOS</h1>
-        <p className="harbor-intro">
-          <strong className="tagline">AI for the way your business runs.</strong>{" "}
-          An AI model knows a great deal about the world. It’s never worked a day at your company.
-          <Stack as="span" gap={0} paddingBlockStart={2}>
-            brainOS learns what each of you does and helps you do it together.
-          </Stack>
-        </p>
+        <Stack key={scene.id} className="scene-copy" gap={0}>
+          <p className="hero-industry"><strong>brainOS</strong> for {scene.name.toLowerCase()}</p>
+          <h1 id="headline">{scene.headline}</h1>
+          <p className="harbor-intro">{scene.copy}</p>
+        </Stack>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
           <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
           <a className="inline" href="#brain" onClick={() => setPinned(true)}>Try a demo</a>
@@ -204,7 +202,7 @@ export function IndustryShowcase() {
           <GuideLink href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></GuideLink>
         </Stack>
       </section>
-      <IndustryReview scene={heroScenes[selected]} step={step}
+      <IndustryReview scene={scene} step={step}
         onStep={step => dispatch({ step })} onInteract={() => setPinned(true)}/>
       <FieldTest/>
       <WorkflowExamples choice={sample} onSelect={id => {

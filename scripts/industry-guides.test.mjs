@@ -109,6 +109,14 @@ test("homepage scenes preserve pin alignment and open the matching workflow", as
   }
 });
 
+test("each industry has its own hero headline and supporting copy", () => {
+  for (const field of ["headline", "copy"]) {
+    const messages = heroScenes.map(scene => scene[field].trim());
+    assert.ok(messages.every(Boolean), field);
+    assert.equal(new Set(messages).size, heroScenes.length, field);
+  }
+});
+
 test("each homepage industry has a corresponding record, proof, and review outcome", () => {
   const cases = {
     construction: ["CO-34", 20000, 54000, "$34,000", "cn-change-orders"],
