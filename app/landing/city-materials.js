@@ -3,9 +3,9 @@ import { HL } from "./vendor/hairline-kernel";
 const { mk, open, poly } = HL;
 
 // Stops are percentages of reflected light between the page and the site's
-// light metal tone. The container uses the same ramp with the harbor orange.
+// light metal tone. The container follows the public accent.
 export const steel = light => `color-mix(in srgb, var(--pm-soft) ${light}%, var(--page))`;
-const copper = light => `color-mix(in srgb, var(--orange) ${light}%, var(--page))`;
+const paintedSteel = light => `color-mix(in srgb, var(--site-accent) ${light}%, var(--page))`;
 const paint = value => typeof value === "number" ? steel(value) : value;
 
 export function cityMaterials(svg) {
@@ -30,8 +30,8 @@ export function cityMaterials(svg) {
   const pavement = finish("paving", [[0,22], [.4,13], [.74,8], [1,4]], .86, .42);
   const tube = finish("tube", [[0,17], [.16,58], [.32,39], [.69,8], [.88,2], [1,13]]);
   const blade = finish("blade", [[0,96], [.4,74], [1,32]], .22, .93);
-  const cargo = finish("cargo", [[0,100], [.3,86], [.8,54], [1,40]], .87, .36, copper);
-  const doors = finish("doors", [[0,100], [.5,84], [1,53]], .25, 1, copper);
+  const cargo = finish("cargo", [[0,100], [.3,86], [.8,54], [1,40]], .87, .36, paintedSteel);
+  const doors = finish("doors", [[0,100], [.5,84], [1,53]], .25, 1, paintedSteel);
 
   // Materials list the upward, left and right facing planes in that order.
   return {
@@ -40,7 +40,7 @@ export function cityMaterials(svg) {
     windows: [deck, glass, darkGlass],
     slab: [roof, trim, wall],
     curb: [pavement, 6, 2],
-    container: [copper(98), doors, cargo],
+    container: [paintedSteel(98), doors, cargo],
     trim, tube, blade, glass, darkGlass, roof, deck, pavement,
   };
 }

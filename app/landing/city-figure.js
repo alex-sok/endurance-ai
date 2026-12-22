@@ -104,15 +104,15 @@ function skyline(pen, m, district) {
 }
 
 // The freight yard echoes the stacks of steel containers at the quay.
-function container(pen, m, x, y, z, w, d, h, orange = false) {
+function container(pen, m, x, y, z, w, d, h, highlighted = false) {
   const { box, lines, line } = pen;
-  box(x, y, w, d, z, h, orange ? m.container : m.metal, false);
+  box(x, y, w, d, z, h, highlighted ? m.container : m.metal, false);
   const ribs = repeat(Math.floor(d)-1, i => [[x+w,y+i+1,z+.55], [x+w,y+i+1,z+h-.55]]);
-  lines(ribs, "var(--pm-shadow-deep)", orange ? .37 : .54);
+  lines(ribs, "var(--pm-shadow-deep)", highlighted ? .37 : .54);
   lines(repeat(3, i => [[x+w*(i+1)/4,y+d,z+.2], [x+w*(i+1)/4,y+d,z+h-.2]]), "var(--pm-shadow-deep)", .43);
-  line([[x,y+d,z], [x,y+d,z+h], [x+w,y+d,z+h], [x+w,y,z+h]], orange ? "var(--pm-marker)" : 41, .32);
-  if (orange) {
-    line([[x,y+d,z], [x+w,y+d,z], [x+w,y,z]], "var(--orange)", .35);
+  line([[x,y+d,z], [x,y+d,z+h], [x+w,y+d,z+h], [x+w,y,z+h]], highlighted ? "var(--pm-marker)" : 41, .32);
+  if (highlighted) {
+    line([[x,y+d,z], [x+w,y+d,z], [x+w,y,z]], "var(--site-accent)", .35);
     line([[x+w,y+d,z], [x+w,y+d,z+h]], "var(--pm-marker)", .38, true);
     lines(repeat(2, i => [[x+1+w*i/2,y+d,z+.4], [x+1+w*i/2,y+d,z+h-.4]]), "var(--pm-marker)", .28);
   }
@@ -192,7 +192,7 @@ function construction({ group, P, pen }, m) {
   lines(repeat(16, i => [[-7,29-i*4,52.55], [-7,29-i*4,54.3]]), 40, .24);
 
   // Four live cables connect the traveling trolley to a rigid spreader. The
-  // orange container and spreader move as one, just as in the harbor hero.
+  // highlighted container and spreader move as one, just as in the harbor hero.
   const trolley = mk("g", { "data-trolley": "" }, group);
   brush(trolley, P).box(-12.5, 14, 5, 8, 47, 2, m.metal);
   const cables = [];

@@ -110,7 +110,7 @@
 }
 .rate-table tbody button::after {content:"";position:absolute;inset:0;border-radius:.52rem}
 .rate-table tbody button:focus-visible {outline:none}
-.rate-table tbody button:focus-visible::after {outline:2px solid var(--orange);outline-offset:1px}
+.rate-table tbody button:focus-visible::after {outline:2px solid var(--site-accent);outline-offset:1px}
 .rate-table tbody tr:hover {color:white}
 .rate-table tbody tr:hover button::after {background:#ffffff06}
 .rate-table tbody tr:has([aria-pressed=true]) {color:#fff}

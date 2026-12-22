@@ -18,7 +18,7 @@
 .source { margin-top: var(--spacing-4); min-height: var(--site-hit); width: fit-content; color: var(--ink); font-size: 1rem }
 .reading { list-style: none; padding: 0; margin: 1.5rem 0 0 }
 .reading a { justify-content: space-between; padding: .95rem 0; border-top: 1px solid var(--line); color: var(--soft); font-size: 1rem }
-.page svg { color: var(--orange); flex-shrink: 0 }
+.page svg { color: var(--site-accent); flex-shrink: 0 }
 .source:hover, .reading a:hover { text-decoration: underline; text-underline-offset: .2rem; color: white }
 .stats { margin: 1.8rem 0; padding: 0; font-variant-numeric: tabular-nums }
 .stats > div { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); gap: 1rem; padding: 1.5rem 0 }

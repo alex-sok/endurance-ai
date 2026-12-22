@@ -28,7 +28,7 @@ nav.directory { max-width: var(--site-width) }
 .directory span { font-size: .95rem; color: var(--muted) }
 .directory :is(h2,h3) { font-size: clamp(1.42rem, 2.45vw, 2.25rem); font-weight: 490; letter-spacing: -.043em; line-height: 1.14 }
 .directory p { margin: .55rem 0 0; color: var(--muted); text-wrap: pretty }
-.directory svg, .links svg, .exercise header svg, .brief a svg { color: var(--orange); flex-shrink: 0 }
+.directory svg, .links svg, .exercise header svg, .brief a svg { color: var(--site-accent); flex-shrink: 0 }
 .directory a:hover p { color: var(--ink) }
 .directory a:hover svg { transform: translate(2px,-2px) }
 .steps, .links { list-style: none; padding: 0; margin: 1.6rem 0 0 }
@@ -96,10 +96,10 @@ nav.directory { max-width: var(--site-width) }
 }
 .exercise fieldset input:hover + span { background: #ffffff1f }
 .exercise fieldset input:checked + span { background: #eff0f2; color: #101113 }
-.exercise fieldset input:focus-visible + span, .resources :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px }
+.exercise fieldset input:focus-visible + span, .resources :focus-visible { outline: 2px solid var(--site-accent); outline-offset: 3px }
 .range { display: block; margin-bottom: 1rem }
 .range strong { font-weight: 500 }
-.range input { width: 100%; accent-color: var(--orange); height: 1.75rem; cursor: pointer; display: block; margin-top: .45rem }
+.range input { width: 100%; accent-color: var(--site-accent); height: 1.75rem; cursor: pointer; display: block; margin-top: .45rem }
 .range input:disabled { cursor: default }
 .result { margin-top: 1.4rem; padding-top: 1.25rem; border-top: 1px solid var(--line) }
 .result strong { display: block; font-size: clamp(1.8rem,3vw,2.55rem); font-weight: 500; letter-spacing: -.046em; line-height: 1.13; margin: .2rem 0 .55rem }
