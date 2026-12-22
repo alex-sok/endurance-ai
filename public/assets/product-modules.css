@@ -911,9 +911,12 @@
 }
 
 /* Leave the object in view while its records are checked. */
+#workflow-examples .pm-intro {max-width:62ch; text-wrap:balance}
 #example-picker {display:none}
 @media (width > 60rem) {
-  #apps [data-chosen=true] h3 {text-decoration:underline; text-underline-offset:var(--spacing-2)}
+  #apps article[aria-current=true],
+  #apps article[aria-current=true] .example-art {background:var(--pm-sheet)}
+  #apps article[aria-current=true] h3 {font-weight:600}
 }
 .example-art {height:clamp(17rem,24vw,22rem); width:100%; position:relative; background:var(--pm-base); isolation:isolate}
 .example-art .pm-parts {
@@ -951,7 +954,7 @@
     font-size:clamp(.78rem,3.5vw,.975rem); overflow-wrap:anywhere;
   }
   #example-picker button[aria-pressed=true] {color:var(--ink); box-shadow:inset 0 -.125rem currentColor}
-  #apps article[data-chosen=false] {display:none}
+  #apps article[aria-current=false] {display:none}
   #apps article+article {border:0}
   #workflow-examples .pm-intro {margin-bottom:var(--spacing-5)}
   #apps .example-art {height:clamp(14rem,64vw,19rem)}

@@ -152,9 +152,27 @@ test("the hero, walkthrough and editable examples follow the latest industry cho
   assert.equal(state.displayed, index("manufacturing"));
 });
 
+test("using a retained sample restores its walkthrough without losing work on repeat actions", () => {
+  for (const sample of ["manufacturing", "construction"]) {
+    for (const select of ["port", "real-estate", "dealerships"]) {
+      let state = updateShowcase(initialShowcase, { select: sample });
+      state = updateShowcase(state, { select });
+      state = updateShowcase(state, { step: 3 });
+      assert.equal(state.sample, sample);
+      assert.equal(heroScenes[state.selected].id, select);
+
+      state = updateShowcase(state, { sample });
+      assert.equal(heroScenes[state.selected].id, sample);
+      assert.equal(state.step, 0);
+      state = updateShowcase(state, { step: 2 });
+      assert.equal(updateShowcase(state, { sample }).step, 2);
+    }
+  }
+});
+
 test("a choice unique to one picker leaves the other picker intact", () => {
   let state = updateShowcase(initialShowcase, { step: 3 });
-  state = updateShowcase(state, { select: "architecture-firms" });
+  state = updateShowcase(state, { sample: "architecture-firms" });
   assert.equal(state.selected, initialShowcase.selected);
   assert.equal(state.step, 3);
   for (const select of ["real-estate", "dealerships", "port"]) {
