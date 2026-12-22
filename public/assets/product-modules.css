@@ -912,6 +912,9 @@
 
 /* Leave the object in view while its records are checked. */
 #example-picker {display:none}
+@media (width > 60rem) {
+  #apps [data-chosen=true] h3 {text-decoration:underline; text-underline-offset:var(--spacing-2)}
+}
 .example-art {height:clamp(17rem,24vw,22rem); width:100%; position:relative; background:var(--pm-base); isolation:isolate}
 .example-art .pm-parts {
   position:absolute; inset:0; margin:auto; width:auto; height:96%; max-width:94%; object-fit:contain;
