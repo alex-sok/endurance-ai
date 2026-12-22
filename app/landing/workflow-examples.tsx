@@ -106,7 +106,7 @@ function Example({ example, selected }: { example: typeof examples[number]; sele
   );
 }
 
-export function IndustryExamples() {
+export function WorkflowExamples() {
   const [choice, setChoice] = useState<string>(examples[0].id);
   useEffect(() => {
     function followExample() {
@@ -123,9 +123,9 @@ export function IndustryExamples() {
   }, []);
 
   return (
-    <section className="pm-section" id="brain" aria-labelledby="brain-title">
+    <section className="pm-section" id="workflow-examples" aria-labelledby="workflow-examples-title">
       <Stack className="pm-width" gap={0}>
-        <h2 id="brain-title">How much of Monday morning goes into finding out what changed on Friday?</h2>
+        <h2 id="workflow-examples-title">How much of Monday morning goes into finding out what changed on Friday?</h2>
         <p className="pm-intro">Suppose a planner teaches brainOS to check reservations. Now it can tell the crew how many parts are on the shelf and how many they can use.</p>
         <Stack id="example-picker" direction="horizontal" gap={0} role="group" aria-label="Choose an industry sample">
           {examples.map(({id, name}) =>

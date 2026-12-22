@@ -2,22 +2,19 @@ import { Stack } from "@astryxdesign/core/Stack";
 import { Frame } from "@/app/experience/frame";
 import { FieldTest } from "./field-test";
 import { GraceChat } from "../artfield/grace-chat";
-import { IndustryHero } from "./industry-hero";
-import { LoadReview } from "./load-review";
+import { IndustryShowcase } from "./industry-hero";
 import { Growth } from "./growth";
 import { CityAtWork } from "./city-at-work";
-import { IndustryExamples } from "./industry-examples";
-import { Delivery, Enterprise, Founders, IndustryDemos } from "./product-modules";
+import { WorkflowExamples } from "./workflow-examples";
+import { Delivery, Enterprise, Founders } from "./product-modules";
 
 export default function Home() {
   return (
     <Frame current="/">
       <main id="main" className="pm-home">
-        <IndustryHero/>
-        <IndustryDemos/>
-        <IndustryExamples/>
+        <IndustryShowcase/>
         <FieldTest/>
-        <LoadReview/>
+        <WorkflowExamples/>
         <Founders/>
         <Delivery/>
         <Growth/>

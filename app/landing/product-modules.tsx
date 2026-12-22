@@ -1,7 +1,7 @@
 import { Stack } from "@astryxdesign/core/Stack";
 import { Relay } from "@lucasmarkes/hairline/react";
 import {
-  ArrowRight, ArrowUpRight, CalendarDays, ClipboardList, Database,
+  CalendarDays, ClipboardList, Database,
   FileSearch, KeyRound, ListChecks, ShieldCheck, UserRoundCheck,
 } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -9,25 +9,6 @@ import { founders, foundingStory } from "@/lib/founders";
 import { EarlyDemo } from "./early-demo";
 import { asset } from "@/lib/asset";
 import Image from "next/image";
-
-const examples = [
-  { label: "Manufacturing", id: "manufacturing" },
-  { label: "Construction", id: "construction" },
-  { label: "Architecture", id: "architecture-firms" },
-];
-
-export function IndustryDemos() {
-  return (
-    <section className="pm-demos" id="demos" aria-labelledby="demos-title">
-      <Stack className="pm-width" direction="horizontal" vAlign="center" hAlign="between">
-        <h2 id="demos-title">Try a sample in your industry</h2>
-        {examples.map(({label, id}) =>
-          <a key={id} href={`#${id}`}>{label}<ArrowUpRight aria-hidden="true"/></a>)}
-        <GuideLink href="/use-cases" aria-label="Explore all industries">Explore all<ArrowRight aria-hidden="true"/></GuideLink>
-      </Stack>
-    </section>
-  );
-}
 
 export function Founders() {
   return (

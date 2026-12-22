@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Stack } from "@astryxdesign/core/Stack";
+import { GuideLink } from "@/app/guides/guide-link";
 import { plan } from "../case-studies/freight-load-planning/records";
 
 // One parking space per truck. The planner’s count stays fixed between trials.
@@ -63,9 +64,11 @@ export function FieldTest() {
       <details className="pm-width field-notes">
         <summary>More from the brokerage</summary>
         <p>Separately, one customer reported drafting a truckload plan in <strong>30 seconds</strong> with brainOS, down from about two hours by hand. We don’t have a time for the review.</p>
+        <p>On <GuideLink href="/guides/unbilled-loads">sample load 608</GuideLink>, dispatch has a $200 receipt in a message. The person preparing invoices needs it on the load. Matching it raises the draft invoice from $2,400 to $2,600.</p>
         <Stack as="nav" aria-label="Freight case studies" direction="horizontal" gap={5} wrap="wrap">
           <a className="inline" href="/brain-os/use-cases">Read the dispatch study</a>
           <a className="inline" href="/research/freight-operations">Check the freight data</a>
+          <GuideLink className="inline" href="/guides/mcleod-order-entry">Check orders in McLeod</GuideLink>
           <a className="inline" href="/margins/proof">Read the Margins audit</a>
         </Stack>
       </details>

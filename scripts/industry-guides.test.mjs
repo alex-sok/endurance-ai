@@ -5,6 +5,7 @@ import { stat } from "node:fs/promises";
 import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
 import { showcases } from "../app/industry-resources/showcases.ts";
 import { heroArtwork, heroScenes } from "../app/landing/hero-scenes.ts";
+import { examples } from "../app/landing/industry-examples.ts";
 import { sectors, sections, guideIndustries, featuredIndustries, industryPages, hubPath, topicPath } from "../lib/industry-pages.ts";
 import { apps } from "../public/assets/catalog.js";
 import { policies } from "../public/assets/workflow-review-policies.js";
@@ -105,6 +106,30 @@ test("homepage scenes preserve pin alignment and open the matching workflow", as
     const [, , sector, , topic] = href.split("/");
     const { guides } = await import(`../app/industry-resources/content/${sector}.ts`);
     assert.equal(app, guides[topic].app, id);
+  }
+});
+
+test("each homepage industry has a corresponding record, proof, and review outcome", () => {
+  const cases = {
+    construction: ["CO-34", 20000, 54000, "$34,000", "cn-change-orders"],
+    "real-estate": ["Cedar Row", 2, 3, "Received", "re-diligence"],
+    manufacturing: ["PO 92", 480, 500, "0 castings", "supplier-match"],
+    dealerships: ["Claim C9", 0, 610, "$80", "ad-warranty"],
+    port: ["Load 608", 42680, 42880, "$2,600", undefined],
+  };
+  assert.deepEqual(Object.keys(examples).sort(), heroScenes.map(scene => scene.id).sort());
+  for (const { id, app, demo } of heroScenes) {
+    const { record, report, result, proof, document, tabs } = examples[id];
+    const [expected, before, after, outcome, workflow] = cases[id];
+    assert.equal(app, workflow, `${record} must open its matching workflow`);
+    assert.equal(record, expected);
+    assert.equal(report.initial, before, id);
+    assert.equal(report.initial + report.increase, after, id);
+    assert.ok(!report.total || report.total >= after, id);
+    assert.ok(result.rows.some(([, , value]) => value === outcome), id);
+    assert.ok(document.file && proof.fields.length && document.fields.length, id);
+    assert.equal(tabs.length, 4);
+    assert.ok(demo || apps.some(item => item.id === app), id);
   }
 });
 

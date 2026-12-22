@@ -1,12 +1,13 @@
 import type { TopicPath } from "@/lib/industry-pages";
 
-type HeroScene = {
-  id: string;
+export type HeroScene = {
+  id: "construction" | "real-estate" | "manufacturing" | "dealerships" | "port";
   name: string;
   alt: string;
   question: string;
   action: string;
   app?: string;
+  demo?: { id: string; page: string };
   href: TopicPath | "#how-it-works";
 };
 
@@ -15,10 +16,11 @@ export const heroScenes: HeroScene[] = [
     id: "construction",
     name: "Construction",
     alt: "An orange excavator breaks ground beside a building under construction.",
-    question: "Already in the bid?",
-    action: "Check Addendum 3 against the latest takeoff",
-    app: "cn-addenda",
-    href: "/use-cases/construction/workflows/bid-addenda",
+    question: "Extra work billed?",
+    action: "Check a signed change order against the bill",
+    app: "cn-change-orders",
+    demo: { id: "construction", page: "wip" },
+    href: "/use-cases/construction/workflows/change-order-billing",
   },
   {
     id: "real-estate",
@@ -27,16 +29,17 @@ export const heroScenes: HeroScene[] = [
     question: "Ready to close?",
     action: "Find missing documents in a property deal",
     app: "re-diligence",
+    demo: { id: "realEstate", page: "diligence" },
     href: "/use-cases/real-estate/workflows/property-diligence",
   },
   {
     id: "manufacturing",
     name: "Manufacturing",
     alt: "An orange robotic arm machines an engine block on a production line.",
-    question: "Enough for Monday?",
-    action: "Check how many housings are reserved for another job",
-    app: "shortages",
-    href: "/use-cases/manufacturing/workflows/production-shortages",
+    question: "Parts missing?",
+    action: "Compare a supplier invoice with the parts received",
+    app: "supplier-match",
+    href: "/use-cases/manufacturing/workflows/supplier-invoice-matching",
   },
   {
     id: "dealerships",
@@ -45,6 +48,7 @@ export const heroScenes: HeroScene[] = [
     question: "Claim paid?",
     action: "Check the manufacturer's payment on a warranty claim",
     app: "ad-warranty",
+    demo: { id: "dealer", page: "operations" },
     href: "/use-cases/auto-dealerships/workflows/warranty-claim-follow-up",
   },
   {
@@ -53,6 +57,7 @@ export const heroScenes: HeroScene[] = [
     alt: "A crane lifts a single orange container from a ship at the quay.",
     question: "Ready to bill?",
     action: "Inspect load 608 in a sample billing review",
+    demo: { id: "freight", page: "loads" },
     href: "#how-it-works",
   },
 ];
