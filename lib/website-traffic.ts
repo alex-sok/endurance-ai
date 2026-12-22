@@ -39,7 +39,21 @@ type Query = {
 };
 export type Reader = (query: Query) => Promise<unknown>;
 
-class ProjectMetricsDenied extends Error {}
+class ProjectMetricsUnavailable extends Error {}
+
+// Only report fixed categories. API diagnostics can include team or token data.
+async function rejectionReason(response: Response) {
+  const body = await response.json().catch(() => null);
+  const reason = String(body?.error?.message ?? "");
+  if (/invalid token|token is not valid|token has expired/i.test(reason)) return "invalid credential";
+  if (/project.scoped|scope.*project|project.*scope/i.test(reason)) return "project scope";
+  if (/teamId|team is required|team not found/i.test(reason)) return "team selection";
+  if (/plan|upgrade|subscription/i.test(reason)) return "plan";
+  if (/permission|forbidden|access/i.test(reason)) return "access";
+  if (/parameter|query|argument|filter|validation/i.test(reason)) return "query";
+  return "unspecified";
+}
+
 async function readAPI(token: string, url: URL, query?: Query) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const response = await fetch(url, {
@@ -49,9 +63,14 @@ async function readAPI(token: string, url: URL, query?: Query) {
     }).catch(() => null);
     if (response?.ok) return response.json();
     if (response && response.status < 500 && response.status !== 429) {
-      if (query && response.status === 403) throw new ProjectMetricsDenied("Metrics rejected query (403)");
+      const reason = await rejectionReason(response);
+      // Vercel may reject project selection as a bad request or deny access
+      // to team-level metrics. Only the separate project API can supply visits.
+      if (query && [400,403,404,422].includes(response.status)) {
+        throw new ProjectMetricsUnavailable("Metrics rejected query (" + response.status + ")", {cause:reason});
+      }
       // Never include upstream response bodies, query strings or credentials.
-      throw new Error((query ? "Metrics" : "Web Analytics") + " rejected query (" + response.status + ")");
+      throw new Error((query ? "Metrics" : "Web Analytics") + " rejected query (" + response.status + ") " + reason);
     }
     if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
   }
@@ -62,6 +81,7 @@ export function metricsReader(token: string): Reader {
   if (!token) throw new Error("Traffic metrics credential missing");
   return async query => {
     const url = new URL("https://api.vercel.com/v1/observability/metrics");
+    url.searchParams.set("teamId", query.scope.ownerId);
     url.searchParams.set("projectId", query.scope.projectIds[0]);
     return readAPI(token, url, query);
   };
@@ -235,7 +255,8 @@ export async function scheduledTraffic(scheduled: Date, scope: Scope, token: str
   try {
     return await trafficReport(scheduled, scope, metricsReader(token));
   } catch (error) {
-    if (!(error instanceof ProjectMetricsDenied)) throw error;
+    if (!(error instanceof ProjectMetricsUnavailable)) throw error;
+    console.info("Website traffic switching to project Web Analytics",error.message,error.cause);
   }
   const day = reportDay(scheduled);
   const [totals, prior, pages, sources, actions] = await Promise.all([
