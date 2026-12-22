@@ -108,6 +108,12 @@ test("runtime SQL isolates the four ranking slots, daily server counts and deliv
   const server = {current:{day:today,requests:9,addresses:2},previous:null};
   await saveServerTraffic(sql,server,today);
   assert.deepEqual(await readServerTraffic(sql,today),server);
+  const full = {...server,pages:[["/demos",6],["/",3]],
+    sources:{direct:4,internal:3,external:[["Google",2]]}};
+  await saveServerTraffic(sql,full,today);
+  assert.deepEqual(await saveServerTraffic(sql,server,today),full);
+  const revised = {...server,current:{...server.current,requests:11}};
+  assert.deepEqual(await saveServerTraffic(sql,revised,today),revised);
   assert.equal(await readServerTraffic(sql,"2026-05-10"),null);
   await assert.rejects(saveServerTraffic(sql,{...server,private:"hidden"},today));
   await sql`update web.receipts set expires=now() where id=${serverTrafficId(today)}`;
