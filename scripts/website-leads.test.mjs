@@ -20,7 +20,7 @@ registerHooks({
     if (specifier === "@/lib/routing-db") {
       return {url:"data:text/javascript,export const runRouting=globalThis.runFixture", shortCircuit:true};
     }
-    if (specifier.startsWith("@/lib/")) {
+    if (specifier.startsWith("@/lib/") || specifier === "@/app/book/dates") {
       return { url: new URL("../" + specifier.slice(2) + ".ts", import.meta.url).href, shortCircuit: true };
     }
     if (specifier === "next/server") {
@@ -35,6 +35,8 @@ Object.assign(process.env, {
   WEBSITE_ROUTING_SECRET: randomUUID(),
   WEBSITE_SESSION_SECRET: randomUUID(),
   WEBSITE_DATABASE_URL: "",
+  BOOKING_RESEND_API_KEY: "fixture",
+  VERCEL_TARGET_ENV: "",
   VERCEL: "",
   VERCEL_ENV: "",
   SUPABASE_SERVICE_ROLE_KEY: "fixture",
@@ -56,6 +58,10 @@ let contactFailures = 0;
 const contactAttempts = [];
 let conflict = false;
 let lostResponse = false;
+const emails = [];
+let mailStatus = 200;
+let bookingId;
+const meetLink = "https://meet.google.com/abc-defg-hij";
 
 function storage(method, { pathname }, body) {
   if (pathname.endsWith("/waitlist")) {
@@ -100,6 +106,14 @@ function crm(tool, headers, body) {
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(input.url || input);
   const body = init.body ? JSON.parse(init.body) : null;
+  if (url.origin === "https://api.resend.com") {
+    const headers = new Headers(init.headers);
+    assert.equal(url.pathname, "/emails");
+    assert.equal(headers.get("authorization"), "Bearer fixture");
+    emails.push({ body, key: headers.get("idempotency-key") });
+    return mailStatus === 200 ? Response.json({ id: randomUUID() }) :
+      Response.json({ name: "application_error", statusCode: mailStatus }, { status: mailStatus });
+  }
   if (url.hostname === "website.invalid") return storage(init.method, url, body);
   assert.equal(url.origin, "https://crm.endurancelabs.ai");
   const headers = new Headers(init.headers);
@@ -110,13 +124,16 @@ globalThis.fetch = async (input, init = {}) => {
   if (conflict) return new Response(null, { status: 409 });
   meetings.push({ host: url.pathname.split("/").at(-1), ...body });
   if (lostResponse) throw new Error("Synthetic connection loss after calendar write");
-  return Response.json({ ok: true, bookingId: randomUUID(), startsAt: slot.start, endsAt: slot.end });
+  bookingId = randomUUID();
+  return Response.json({ ok: true, bookingId, startsAt: slot.start, endsAt: slot.end, meetLink, timezone: "UTC" });
 };
 
 const { POST: submit } = await import("../app/api/waitlist/route.ts");
 const { POST: schedule } = await import("../app/api/booking/route.ts");
 const { POST: advisor } = await import("../app/api/notify/route.ts");
 const { openTicket, leadSchema } = await import("../lib/website-leads.ts");
+const { bookingEmail } = await import("../lib/booking-email.ts");
+const { GET: preview } = await import("../app/book/confirmation-preview/route.ts");
 const site = "test.endurancelabs.ai";
 function send(handler, body, origin = "https://" + site) {
   return handler(
@@ -338,4 +355,158 @@ test("a production inquiry reaches the CRM without a second copy in the portal d
   } finally {
     process.env.VERCEL_ENV = prior;
   }
+});
+
+async function inEnvironment(env, target, check) {
+  const prior = { VERCEL_ENV: process.env.VERCEL_ENV, VERCEL_TARGET_ENV: process.env.VERCEL_TARGET_ENV };
+  Object.assign(process.env, { VERCEL_ENV: env, VERCEL_TARGET_ENV: target });
+  try {
+    await check();
+  } finally {
+    Object.assign(process.env, prior);
+    mailStatus = 200;
+  }
+}
+
+test("only the first confirmed meeting emails the signed guest, using the CRM link and visitor's time zone", async () => {
+  const input = lead("testing.test", { email: "alex+walkthrough@endurancelabs.ai" });
+  const { ticket, host } = await (await send(submit, input)).json();
+  await inEnvironment("preview", "staging", async () => {
+    const message = {
+      ticket, action: "confirm", start: slot.start, timeZone: "Asia/Tokyo",
+      email: "elsewhere@example.com", host: "bad", meetLink: "https://example.com/replace",
+    };
+    assert.equal((await send(schedule, { ticket, action: "slots" })).status, 200);
+    conflict = true;
+    try { assert.equal((await send(schedule, message)).status, 409); }
+    finally { conflict = false; }
+    assert.equal(emails.length, 0);
+    const before = meetings.length;
+    const results = await Promise.all([send(schedule, message), send(schedule, message)]);
+    assert.ok(results.some(r => r.status === 200));
+    const replay = await send(schedule, message);
+    assert.deepEqual(await replay.json(), { ok: true, ...slot });
+    assert.equal(meetings.length, before + 1);
+    assert.equal(emails.length, 1);
+    const { body, key } = emails[0];
+    assert.equal(key, "booking-confirmation/" + bookingId);
+    assert.deepEqual(body.to, [input.email]);
+    assert.equal(body.reply_to, host + "@endurancelabs.ai");
+    assert.match(body.subject, /^\[Staging\] Your Endurance walkthrough is confirmed$/);
+    for (const version of [body.html, body.text]) {
+      assert.ok(version.includes(meetLink));
+      assert.ok(version.includes("UTC+09:00"));
+      assert.ok(version.includes("Hi Jamie,"));
+      assert.ok(!version.includes("example.com/replace"));
+    }
+  });
+});
+
+test("staging email is restricted to reviewers and branch previews never send", async () => {
+  const before = emails.length;
+  for (const [target, email] of [["staging", "alex@endurancelabs.ai.example.com"],
+    ["staging", "visitor@example.com"], ["preview", "ramzy@endurancelabs.ai"]]) {
+    const { ticket } = await (await send(submit, lead("guest.test", { email }))).json();
+    await inEnvironment("preview", target, async () => {
+      assert.equal((await send(schedule, { ticket, action: "confirm", start: slot.start })).status, 200);
+    });
+  }
+  assert.equal(emails.length, before);
+});
+
+test("mail failures leave the confirmed booking intact and only retry mail with the same key", async () => {
+  const { ticket } = await (await send(submit, lead("confirmed.test", { source: "advisor" }))).json();
+  const before = emails.length, invites = meetings.length;
+  await inEnvironment("production", "production", async () => {
+    mailStatus = 503;
+    const message = { ticket, action: "confirm", start: slot.start };
+    assert.deepEqual(await (await send(schedule, message)).json(), { ok: true, ...slot });
+    assert.equal((await send(schedule, message)).status, 200);
+    assert.equal(meetings.length, invites + 1);
+    assert.equal(emails.length, before + 2);
+    assert.deepEqual(emails.at(-1), emails.at(-2));
+    assert.equal(emails.at(-1).body.subject, "Your meeting with Endurance is confirmed");
+  });
+});
+
+test("a safe time and invitation fallback survive missing Meet details, overnight meetings and untrusted input", () => {
+  const sample = {
+    host: "ramzy", name: "<img/onerror=alert(1)>", walkthrough: true,
+    timeZone: "Bogus/zone", timezone: "America/New_York", meetLink: "https://meet.google.com.evil.test/",
+    startsAt: "2027-01-01T04:45:00Z", endsAt: "2027-01-01T05:15:00Z",
+  };
+  for (const body of [bookingEmail(sample).text, bookingEmail(sample).html]) {
+    assert.match(body, /December 31, 2026/);
+    assert.match(body, /January 1, 2027/);
+    assert.match(body, /UTC-05:00/);
+    assert.match(body, /calendar invitation/);
+    assert.doesNotMatch(body, /onerror|evil|Join Google Meet|Bogus/);
+  }
+  assert.match(bookingEmail({ ...sample, startsAt: "2027-06-01T13:00:00Z", endsAt: "2027-06-01T13:30:00Z" }).text, /UTC-04:00/);
+});
+
+test("only staging serves the read-only sample and downloadable multipart email", async () => {
+  const view = query => preview(new Request("https://test.endurancelabs.ai/book/confirmation-preview?" + query));
+  const before = [emails.length, meetings.length];
+  await inEnvironment("production", "production", async () => assert.equal(view("").status, 404));
+  await inEnvironment("preview", "preview", async () => assert.equal(view("").status, 404));
+  await inEnvironment("preview", "staging", async () => {
+    const response = view("host=alex&email=outsider@example.com");
+    assert.match(response.headers.get("x-robots-tag"), /noindex/);
+    const html = await response.text();
+    assert.match(html, /Alex Sok/);
+    assert.doesNotMatch(html, /outsider|https:\/\/meet.google.com\/[a-z]/);
+    assert.match(await view("format=text").text(), /Ramzy Azar/);
+    const message = await view("format=eml").text();
+    assert.match(message, /multipart\/alternative/);
+    assert.match(message, /Reply-To: ramzy@endurancelabs.ai/);
+    assert.match(message, /text\/plain/);
+    assert.match(message, /text\/html/);
+    assert.doesNotMatch(message, /text\/calendar/);
+  });
+  assert.deepEqual([emails.length, meetings.length], before);
+});
+
+test("a missing sender leaves the calendar receipt intact and never tries a fallback provider", async () => {
+  const { ticket } = await (await send(submit, lead("missing-sender.test"))).json();
+  const before = emails.length, invites = meetings.length;
+  await inEnvironment("production", "production", async () => {
+    const key = process.env.BOOKING_RESEND_API_KEY;
+    delete process.env.BOOKING_RESEND_API_KEY;
+    try {
+      const result = await send(schedule, { ticket, action: "confirm", start: slot.start });
+      assert.deepEqual(await result.json(), { ok: true, ...slot });
+      assert.equal(meetings.length, invites + 1);
+      assert.equal(emails.length, before);
+    } finally {
+      process.env.BOOKING_RESEND_API_KEY = key;
+    }
+  });
+});
+
+test("production walkthrough sends the site design and link once, without a preview label", async () => {
+  const guest = lead("walkthrough.test", { name: "Casey Rivera" });
+  const { ticket, host } = await (await send(submit, guest)).json();
+  const before = emails.length;
+  await inEnvironment("production", "production", async () => {
+    const confirm = { ticket, action: "confirm", start: slot.start, timeZone: "America/Los_Angeles" };
+    assert.equal((await send(schedule, confirm)).status, 200);
+    assert.equal((await send(schedule, confirm)).status, 200);
+    assert.equal(emails.length, before + 1);
+    const { body } = emails.at(-1);
+    assert.equal(body.from, "Endurance <notifications@endurancelabs.ai>");
+    assert.equal(body.subject, "Your Endurance walkthrough is confirmed");
+    assert.equal(body.reply_to, host + "@endurancelabs.ai");
+    assert.deepEqual(body.to, [guest.email]);
+    for (const path of ["endurance-logo-white.png", "home/waterfront.webp"]) {
+      assert.ok(body.html.includes('src="https://endurancelabs.ai/assets/' + path + '"'));
+    }
+    assert.ok(body.html.includes('href="' + meetLink + '"'));
+    for (const part of [body.html, body.text]) {
+      assert.ok(part.includes("Hi Casey,"));
+      assert.ok(part.includes("Pacific Time"));
+      assert.ok(part.includes("Join Google Meet"));
+      assert.doesNotMatch(part, /test\.endurancelabs|preview|staging|Jamie/i);
+    }
+  });
 });

@@ -45,6 +45,14 @@ Production uses the existing Mission Control password, portal access codes, prop
 
 The public forms save inquiries in Endurance CRM. Booking and company routing use the dedicated website database. Production does not require an additional waitlist table in the portal database.
 
+### Booking confirmations
+
+The CRM owns the calendar invitation. After the website records a successful booking, Resend sends a separate HTML and plain-text confirmation from `notifications@endurancelabs.ai`. Replies go to the assigned host. The booking ID is the email idempotency key. An email failure leaves the booking intact. Check the provider before retrying an email, and never replay a booking to resend mail.
+
+Use [the staging preview](https://test.endurancelabs.ai/book/confirmation-preview) to review both hosts or download a sample email. The preview uses fictional details and opens the Google Meet home page. It creates no records. **Submitting the actual booking form on staging still writes to the live CRM and calendar.** Only Alex and Ramzy at endurancelabs.ai, including their plus addresses, can receive branded confirmations from staging.
+
+Set `BOOKING_RESEND_API_KEY` as a server-only secret for the target environment. Use separate sending-only keys restricted to endurancelabs.ai. A production release needs its own key to deliver the additional email. Branch previews and local development do not send.
+
 Run the release checks under Node 24 without production secrets loaded.
 
 ```sh
