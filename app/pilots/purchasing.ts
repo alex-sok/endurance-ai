@@ -87,7 +87,7 @@ export function pilotMeeting(key: unknown): MeetingFocus | undefined {
   if (!slug) return;
   const plan = planFor(slug);
   return {
-    href: "/book?assessment=pilot." + slug, workflow: plan.title,
+    href: `/book?assessment=pilot.${slug}`, workflow: plan.title,
     plan: {
       title: "Scope a pilot for " + plan.industry.toLowerCase(),
       prompt: plan.goal,

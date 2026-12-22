@@ -1,0 +1,42 @@
+Wholesale distribution | First-year scope worksheet
+Endurance AI Labs
+https://endurancelabs.ai/enterprise#wholesale-match
+
+Proposed first phase
+Review one supplier, one receiving site and one closed week. Match orders, scale tickets and invoices without changing payables. Compare disputed lines and review minutes. Quote other sites, automated credits and supplier messages separately.
+Suggested reviewers — Receiving supervisor and accounts payable lead
+Current process ______   Owner ______   Evidence to retain ______
+Systems and permitted reads ______   Revocation test ______
+Monthly volume ______   Peak volume ______   Review minutes per case ______
+Decision deadline ______   Budget ceiling ______   Authorized signer ______
+
+Fictional input records
+Purchase order W18 sets $4.00 per pound of accepted weight. The order is for 1,000 pounds.
+The signed receiving ticket records 980 pounds accepted. The invoice bills 1,000 pounds at $4.10.
+The sample contract has no freight, tax, substitutions or tolerance. Check those terms in a real order.
+
+Record the result before checking the answer
+Decision ______   Reason ______   Source references ______
+Minutes ______   Corrections ______   Unresolved exceptions ______
+
+Acceptance check
+Hold $180 for review. The invoice is $4,100 and the accepted weight supports $3,920. The 20-pound difference at $4.00 explains $80. The extra $0.10 on 1,000 invoiced pounds explains $100.
+Replace the invoice with 980 pounds at $4.10. The weight now agrees. A $98 price difference still needs approval. A repeated ticket must never add another 980 pounds.
+Stop if the unit of measure is missing, the ticket is counted twice or an approval can be bypassed.
+Allowed error threshold ______   Who pauses the trial ______   Retest date ______
+
+Written quote in USD for the first 12 months
+A. Committed setup and integration fees ______
+B. Committed recurring charges for the first year ______
+C. Other required first-year fees, counted once ______
+D. Written credits that apply to this scope ______
+Net first-year commitment A + B + C − D ______
+Optional sites, later work and uncommitted usage to price separately ______
+For operating cost, also model staff time, training, usage and residual errors separately.
+https://endurancelabs.ai/tools/ai-agent-roi#rollout
+
+Decision record
+Approve, revise or stop ______   Next step ______   Date ______
+This worksheet is a planning example. Prices, implementation dates and authority to act require a written agreement.
+Describe the task without sharing confidential records in a public form.
+https://endurancelabs.ai/book?assessment=evaluation.wholesale-match

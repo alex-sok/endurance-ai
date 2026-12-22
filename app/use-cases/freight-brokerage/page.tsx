@@ -1,3 +1,4 @@
+import { DecisionCheck } from "@/app/buyer-resources/decision-check";
 import { ArrowDown } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
@@ -188,6 +189,7 @@ export default function FreightBrokeragePage() {
           </div>
         </section>
 
+        <DecisionCheck name="comparison"/>
         <IndustryReading industry="freight-brokerage"/>
         <section className="wrap contact" id="contact">
           <div>

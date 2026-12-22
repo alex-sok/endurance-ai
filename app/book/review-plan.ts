@@ -4,7 +4,7 @@ export type Plan = {
   steps: readonly [string, string, string];
 };
 
-export type MeetingFocus = { href: string; workflow: string; plan: Plan };
+export type MeetingFocus = { href: `/book?assessment=${string}`; workflow: string; plan: Plan };
 
 export const assessments = {
   margins: "Margins",

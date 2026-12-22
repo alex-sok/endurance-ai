@@ -30,7 +30,7 @@ return <Frame current="/case-studies">
       <div className="model depot" aria-hidden="true"/>
       <div><p className="eyebrow ribbon-label">Margins · Commissions</p>
         <h2>Twenty pay runs</h2>
-        <p>One brokerage priced 24,299 loads over 20 closed weekly runs. Margins caught 20 duplicate loads worth about $5,491 in potential double payments.</p>
+        <p>One brokerage priced 24,299 loads over 20 closed weekly runs. Margins flagged 20 duplicate loads before payment, with about $5,491 in potential duplicate payments.</p>
         <span>Read the study ↗</span></div>
     </a>
   </nav>
@@ -56,7 +56,7 @@ return <Frame current="/case-studies">
       <p className="eyebrow">Margins</p><h2>From a closed load<span>to a commission.</span></h2>
       <p className="lead">Follow the payroll ledger from source records to a broker’s statement. The study documents one deployment and the adjustments behind each payout.</p>
       <a className="inline" href="/margins/proof">Read the Margins study</a>
-      <p><a className="inline" href="/margins/proof#counting">How the brokerage counted duplicates</a></p>
+      <p><a className="inline" href="/margins/proof#counting">How the brokerage counted duplicates</a> · <a className="inline" href="/research/freight-operations#payroll">See the exposure calculation</a></p>
     </div>
     <div className="sample-desk"><article className="sample"><div className="sample-head"><span data-icon="calc"></span><strong>Commission review</strong><small>Sample data</small></div><div className="sample-content">
       <h3>$1,150 payable</h3>

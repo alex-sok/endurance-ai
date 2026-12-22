@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { Pause, Play } from "lucide-react";
@@ -28,7 +29,7 @@ export function ProductStory({
 }) {
   const { href, name, scene } = products[product];
   return (
-    <Frame current={href}>
+    <Frame current={href} focus={product === "margins" ? commercialMeeting("/margins") : undefined}>
       <main className={"product-story story-" + product} id="main">
         <section className="story-hero" aria-labelledby="product-title">
           <div className="story-film">
@@ -63,10 +64,11 @@ export function StoryIntro({ title, children }: { title: string; children: React
   );
 }
 
-export function StoryClose({ title, children, compare = false }: {
+export function StoryClose({ title, children, compare = false, booking = CALENDLY_URL }: {
   title: string;
   children?: ReactNode;
   compare?: boolean;
+  booking?: string;
 }) {
   return (
     <section className="story-wrap story-close" id="contact">
@@ -78,7 +80,7 @@ export function StoryClose({ title, children, compare = false }: {
         <a className="btn" href={compare ? "/products" : "/demos"}>
           {compare ? "Compare products" : "Explore demos"}
         </a>
-        <a className="btn ghost" href={CALENDLY_URL}>
+        <a className="btn ghost" href={booking}>
           Book a walkthrough
         </a>
       </div>

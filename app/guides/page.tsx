@@ -1,3 +1,6 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
+import { Link } from "@astryxdesign/core/Link";
+import { Stack } from "@astryxdesign/core/Stack";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight } from "lucide-react";
@@ -22,9 +25,11 @@ const collection = {
   },
 };
 
+const guideMeetings = ["unbilled-loads", "freight-commission-audit", "mcleod-order-entry"].map(slug => commercialMeeting("/guides/" + slug));
+
 export default function Guides() {
   return (
-    <Frame current="/guides">
+    <Frame current="/guides" choices={guideMeetings}>
       <StructuredData graph={[collection]} />
       <main id="main">
         <DirectoryIntro path="/guides">
@@ -65,6 +70,14 @@ export default function Guides() {
               <p><a className="inline" href="/margins">Margins</a> applies commission rules to load records, checks for duplicates and shows how a broker’s statement adds up. <GuideLink className="inline" href="/compare/margins-vs-tms">Check what your TMS already covers</GuideLink>.</p>
             </article>
           </div>
+        </section>
+        <section className="wrap contact">
+          <h2>Which record should we check together?</h2>
+          <Stack gap={3} hAlign="start">
+            {guideMeetings.map(focus => {
+              return <Link className="inline" key={focus.href} href={focus.href} hasUnderline>{focus.plan.title}</Link>;
+            })}
+          </Stack>
         </section>
       </main>
     </Frame>

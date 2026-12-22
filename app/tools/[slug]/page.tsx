@@ -1,3 +1,5 @@
+import { DecisionCheck } from "@/app/buyer-resources/decision-check";
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
@@ -35,7 +37,8 @@ export default async function ToolPage(props: Props) {
   const meta = toolIndex[tool];
   const workbook = featuredTools.includes(tool) ? featuredWorkbook : fullWorkbook;
   const path = toolPath(tool), sheet = worksheets[tool], ref = references[meta.source];
-  return <Frame current="/tools">
+  const focus = commercialMeeting(path);
+  return <Frame focus={focus} current="/tools">
     <ArticleData path={path} product="/" headline={meta.title} sources={[ref.url, meta.guide, "/tools"]}/>
     <main id="main" className={ui.page}>
       <article className={styles.resources}>
@@ -80,8 +83,9 @@ export default async function ToolPage(props: Props) {
             </nav>
           </div>
         </section>
+        {tool === "supplier-invoice" && <DecisionCheck name="receiving"/>}
         <section className="wrap contact"><h2>Review a sample together.</h2>
-          <a href="/book" className="btn" data-workflow={meta.title}>Book a walkthrough</a>
+          <a href={focus.href} className="btn" data-workflow={meta.title}>{focus.plan.title}</a>
         </section>
       </article>
     </main>

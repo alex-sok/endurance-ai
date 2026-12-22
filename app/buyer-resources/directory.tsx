@@ -1,3 +1,4 @@
+import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import type { ReactNode } from "react";
@@ -72,7 +73,8 @@ export function ResourceDirectory({ group, children }: { group: Directory; child
       })) : guideList(freight),
     },
   };
-  return <Frame current={group}>
+  const focus = group.startsWith("/workflows") ? undefined : commercialMeeting(group);
+  return <Frame focus={focus} current={group}>
     <StructuredData graph={[collection]}/>
     <main id="main" className={styles.resources}>
       <DirectoryIntro path={group}>
@@ -116,7 +118,7 @@ export function ResourceDirectory({ group, children }: { group: Directory; child
       </section>
       <section className="wrap contact">
         <h2>{info.closing}</h2>
-        <a href="/book" className="btn" data-workflow={info.workflow}>Book a walkthrough</a>
+        <a href={focus?.href ?? "/book"} className="btn" data-workflow={info.workflow}>{focus?.plan.title ?? "Book a walkthrough"}</a>
       </section>
     </main>
   </Frame>;

@@ -1,3 +1,4 @@
+import { commercialForKey } from "./commercial-meetings";
 import { ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { Frame } from "../experience/frame";
@@ -15,7 +16,7 @@ export const metadata = pageMetadata("/book");
 export default async function Book({ searchParams }: { searchParams: Promise<{ workflow?: string; assessment?: string }> }) {
   const { workflow, assessment } = await searchParams;
   const app = typeof workflow === "string" && /^[\w-]{1,100}$/.test(workflow) ? workflow : undefined;
-  const focus = app ? undefined : meetingForKey(assessment) ?? pilotMeeting(assessment);
+  const focus = app ? undefined : commercialForKey(assessment) ?? meetingForKey(assessment) ?? pilotMeeting(assessment);
   const topic = app ? undefined : focus?.workflow ?? chosenAssessment(assessment);
   return (
     <Frame current="/book">

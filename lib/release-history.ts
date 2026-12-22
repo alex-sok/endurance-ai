@@ -136,6 +136,8 @@ const december19 = new Set([
 ]);
 
 const december21 = new Set([
+  "/pricing", "/margins", "/margins/proof", "/margins/pricing", "/brain-os/use-cases",
+  "/case-studies", "/tools/supplier-invoice", "/use-cases/freight-brokerage", "/trust",
   "/financial-ops", "/book", "/brain-os/technical", "/guides", "/guides/mcleod-order-entry",
   "/guides/unbilled-loads", "/guides/freight-commission-audit",
   "/research/freight-operations", "/tools", "/tools/ai-agent-roi",
