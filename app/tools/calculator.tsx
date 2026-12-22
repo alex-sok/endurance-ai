@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { ProposalBuilder } from "./proposal-builder";
+import type { ProposalContext } from "./proposal";
 import { Calculator as Icon, RotateCcw } from "lucide-react";
 import type { Tool } from "@/lib/operations-tools";
 import { worksheets, calculate, inputLimit } from "./calculations";
@@ -8,13 +10,15 @@ import ui from "../evidence/pages.module.css";
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-export function Calculator({ tool }: { tool: Tool }) {
+export function Calculator({ tool, context, children, hero }: {
+  tool: Tool; context: ProposalContext; children: ReactNode; hero: string;
+}) {
   const sheet = worksheets[tool];
   const example = sheet.fields.map(([, , initial]) => String(initial));
   const [inputs, setInputs] = useState(example);
   const result = calculate(tool, inputs);
   const sample = inputs.every((v, i) => v === example[i]);
-  return <section aria-label={sheet.tab + " calculator"} className={ui.calculator} data-calculator={tool}>
+  const sheetForm = <section aria-label={sheet.tab + " calculator"} className={ui.calculator} data-calculator={tool}>
     <header>
       <span><Icon size={18} aria-hidden="true"/>{sample ? "Fictional example" : "Your figures"}</span>
       <button type="button" onClick={() => setInputs(example)}><RotateCcw size={15}/>Reset</button>
@@ -35,4 +39,8 @@ export function Calculator({ tool }: { tool: Tool }) {
     </div>
     <footer>Calculated in this tab. Your figures stay in this browser.</footer>
   </section>;
+  return <>
+    <header className={hero}>{children}{sheetForm}</header>
+    <ProposalBuilder context={context} tool={tool} values={inputs}/>
+  </>;
 }

@@ -1,3 +1,4 @@
+import { Finding } from "@/app/research/freight-operations/finding";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, FileText, Plus } from "lucide-react";
@@ -63,6 +64,7 @@ export default async function FinanceReview(props: Props) {
           <ol className={styles.steps}>{check.steps.map(([title,body],i) => <li key={title}>
             <span aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
         </section>
+        {slug === "duplicate-invoices" && <Finding topic="duplicate"/>}
         <section className="wrap chapter ledger" id="scope">
           <div><p className="eyebrow">Scope and sources</p><h2>Before you connect the ledger</h2></div>
           <div className="ledger-text">

@@ -15,6 +15,19 @@ const labels = { security: "Security and access", purchasing: "Procurement", leg
 const format = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const day = (iso: string) => format.format(new Date(iso + "T00:00:00Z"));
 
+export function ScheduleFields({ input, set }: { input: typeof defaults; set: (value: typeof defaults) => void }) {
+  return <>
+    <DateInput label="Target signature date" presentation="native" value={(input.target || undefined) as ComponentProps<typeof DateInput>["value"]}
+      onChange={v => set({ ...input, target: v ?? "" })}/>
+    {durationKeys.map(k => <TextInput key={k} label={labels[k] + " (workdays)"} value={input[k]} inputMode="numeric"
+      onChange={v => set({ ...input, [k]: v })}
+      status={daysValid(input[k]) ? undefined : { type: "error", message: "Enter 1 to 60 whole workdays." }}/>)}
+    <TextInput label="Closures, if any (YYYY-MM-DD, separated by commas)" value={input.closed}
+      onChange={v => set({ ...input, closed: v })}
+      status={closedDates(input.closed) ? undefined : { type: "error", message: "Use up to 60 dates, such as 2027-03-26, 2027-03-29." }}/>
+  </>;
+}
+
 export function DecisionDate({ context, standalone = false }: { context: Context; standalone?: boolean }) {
   const [input, set] = useState(defaults);
   const plan = backwardSchedule(input, context);
@@ -27,14 +40,7 @@ export function DecisionDate({ context, standalone = false }: { context: Context
     <Heading level={2} id="decision-date-title">When should the review start?</Heading>
     <Text as="p">For a March 31, 2027 signature, start February 23 in this example. Allow three weekdays for access, 15 for the pilot decision, three for purchasing, five for legal and one for signing. Schedule implementation separately.</Text>
     <Text as="p">Choose the latest signature date. Steps run in sequence. The plan skips weekends and the closures you enter. Confirm local holidays and signer availability.</Text>
-    <DateInput label="Target signature date" presentation="native" value={(input.target || undefined) as ComponentProps<typeof DateInput>["value"]}
-      onChange={v => set({ ...input, target: v ?? "" })}/>
-    {durationKeys.map(k => <TextInput key={k} label={labels[k] + " (workdays)"} value={input[k]} inputMode="numeric"
-      onChange={v => set({ ...input, [k]: v })}
-      status={daysValid(input[k]) ? undefined : { type: "error", message: "Enter 1 to 60 whole workdays." }}/>)}
-    <TextInput label="Closures, if any (YYYY-MM-DD, separated by commas)" value={input.closed}
-      onChange={v => set({ ...input, closed: v })}
-      status={closedDates(input.closed) ? undefined : { type: "error", message: "Use up to 60 dates, such as 2027-03-26, 2027-03-29." }}/>
+    <ScheduleFields input={input} set={set}/>
     <Button className="btn ghost" label="Restore sample dates" onClick={() => set(defaults)}/>
   </Stack>;
   const calendar = <Stack gap={3} hAlign="start">
