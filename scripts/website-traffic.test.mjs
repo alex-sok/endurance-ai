@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { isReportTime, trafficReport, reportDay, metricsReader, zone } from "../lib/website-traffic.ts";
+import { isReportTime, trafficReport, reportDay, metricsReader, scheduledTraffic, zone } from "../lib/website-traffic.ts";
 import { postTraffic } from "../lib/traffic-delivery.ts";
 
 const scope = { ownerId:"team_example", projectIds:["prj_example"] };
@@ -66,6 +66,58 @@ test("reader only uses the Vercel metrics API and keeps credentials out of error
     return new Response("private error",{status:403});
   });
   await assert.rejects(metricsReader("test")({scope}),/^Error: Metrics rejected query \(403\)$/);
+});
+
+test("a website token without team metrics uses the production Web Analytics API", async t => {
+  const requests = [];
+  t.mock.method(globalThis,"fetch",async (url,options) => {
+    requests.push([url,options]);
+    if (options.method === "POST") return new Response("restricted",{status:403});
+    const {by,since,until} = Object.fromEntries(url.searchParams);
+    const old = since.startsWith("2026-12-13");
+    const data = {
+      environment:[{environment:"production",visitors:old?4:6,pageviews:9}],
+      requestPath:[{requestPath:"/book",pageviews:4,visitors:3},{requestPath:"/mission/private",pageviews:5,visitors:4}],
+      referrerHostname:[{referrerHostname:"chatgpt.com",pageviews:3,visitors:2},
+        {referrerHostname:"<!channel>",pageviews:1,visitors:1}],
+      eventName:[{eventName:"demo-use",count:2}],
+    }[by];
+    return Response.json({version:1,query:{since,until:new Date(Date.parse(until)+1),groupBy:[by]},data});
+  });
+  const {text} = await scheduledTraffic(now,scope,"fixture");
+  assert.match(text,/6 opted-in visitors.*9 page views.*vs 4 last week \(\+50%\)/);
+  assert.match(text,/\/book \(4\)/);
+  assert.match(text,/ChatGPT \(3\).*3 views from AI tools/);
+  assert.match(text,/2 demo interactions/);
+  assert.doesNotMatch(text,/private|mission|!channel|fixture/);
+  const gets = requests.filter(([,options])=>options.method==="GET");
+  assert.equal(gets.length,5);
+  for (const [url,options] of requests) {
+    assert.equal(url.origin,"https://api.vercel.com");
+    assert.equal(url.searchParams.get("projectId"),scope.projectIds[0]);
+    assert.equal(options.redirect,"error");
+    if (options.method === "GET") {
+      assert.match(url.pathname,/^\/v1\/query\/web-analytics\/(visits|events)\/aggregate$/);
+      assert.equal(url.searchParams.get("filter"),"environment eq 'production'");
+      assert.match(url.searchParams.get("until"),/T07:59:59.999Z$/);
+    }
+  }
+});
+
+test("do not post false zeroes on missing opt-ins, incomplete days or rejected credentials", async t => {
+  let mode = "empty";
+  t.mock.method(globalThis,"fetch",async (url,options) => {
+    if (mode === "denied" || options.method === "POST") return new Response("secret details",{status:403});
+    const {by,since,until} = Object.fromEntries(url.searchParams);
+    return Response.json({version:1,query:{since,until:mode==="partial"?since:new Date(Date.parse(until)+1),groupBy:[by]},data:[]});
+  });
+  const {text} = await scheduledTraffic(now,scope,"fixture");
+  assert.match(text,/No opted-in page views recorded/);
+  assert.doesNotMatch(text,/0 visitors|0 demo|0 booking|secret details/);
+  mode = "partial";
+  await assert.rejects(scheduledTraffic(now,scope,"fixture"),/Incomplete Web Analytics day/);
+  mode = "denied";
+  await assert.rejects(scheduledTraffic(now,scope,"fixture"),/^Error: Web Analytics rejected query \(403\)$/);
 });
 
 test("Slack gets a single post per date and no fallback to lead alerts", async t => {

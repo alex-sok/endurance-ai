@@ -1,5 +1,5 @@
 import { handleSchedule } from "@vercel/schedules";
-import { isReportTime, metricsReader, trafficReport } from "@/lib/website-traffic";
+import { isReportTime, scheduledTraffic } from "@/lib/website-traffic";
 import { postTraffic } from "@/lib/traffic-delivery";
 
 export const maxDuration = 90;
@@ -13,8 +13,8 @@ export const POST = handleSchedule(async (run) => {
   const project = process.env.VERCEL_PROJECT_ID;
   const hook = process.env.WEBSITE_TRAFFIC_SLACK_WEBHOOK;
   if (!ownerId || !project || !hook) throw new Error("Traffic report configuration incomplete");
-  const report = await trafficReport(run.scheduledAt, {ownerId,projectIds:[project]},
-    metricsReader(process.env.WEBSITE_TRAFFIC_METRICS_TOKEN ?? ""));
+  const report = await scheduledTraffic(run.scheduledAt, {ownerId,projectIds:[project]},
+    process.env.WEBSITE_TRAFFIC_METRICS_TOKEN ?? "");
   // An off-hour manual run verifies metrics access without posting to Slack.
   if (!isReportTime(run.scheduledAt)) {
     console.info("Website traffic", report.day, "preview completed");
