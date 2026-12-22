@@ -44,8 +44,8 @@ export const publicPages = {
     description: `Try brainOS workflows across ${guideIndustries.length} industries. Check a freight receipt, a construction draw or a restaurant payout and see how a correction changes the result.`,
   },
   "/use-cases/freight-brokerage": {
-    title: "AI for Freight Brokers | Dispatch and Billing with brainOS",
-    description: "Compare a chat assistant, an AI agent and your TMS on a pickup change. See how one freight broker handles missing paperwork and duplicate commissions.",
+    title: "Freight Broker, 3PL and 4PL Workflows | Endurance AI Labs",
+    description: "Explore commission reconciliation, unbilled loads, carrier invoices, delivery proof and dispatch. Compare freight broker, 3PL and 4PL responsibilities.",
   },
   "/compatibility": {
     title: "AI Agent Integrations and Software Compatibility | brainOS",
@@ -79,12 +79,12 @@ export const publicPages = {
   },
   "/guides/unbilled-loads": {
     title: "Delivered but Unbilled Loads Checklist and Excel Template",
-    description: "Find delivered loads missing a bill date. Download Excel formulas and a Power Query example to check invoices, signed delivery records and lumper receipts.",
+    description: "Find delivered but unbilled loads. Check pending drafts, credits and missing fees across 3PLs. Download an Excel worksheet and eight billing cases.",
     type: "article",
   },
   "/guides/mcleod-order-entry": {
     title: "McLeod Order Entry from Microsoft Teams with brainOS",
-    description: "Follow one brokerage’s dispatch process from a load sheet in Microsoft Teams to a saved McLeod order. Check appointment changes, permissions and approvals.",
+    description: "Follow one brokerage from a Teams draft to a saved McLeod order. Test 3PL and 4PL handoffs, time zones and retries after a timeout.",
     type: "article",
   },
   "/guides/freight-commission-audit": {

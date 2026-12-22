@@ -36,6 +36,7 @@ export default function Guides() {
           <h1>Freight brokerage guides</h1>
           <p className="lead">Follow an order through dispatch, billing and payday. For delivered loads with no bill date, check the invoice register before preparing a new bill. Use the worksheets to trace missing proof and commission adjustments.</p>
           <a className={`inline ${styles.download}`} href="/resources/freight-review.xlsx" download>Download both worksheets (Excel)</a>
+          <p><Link className="inline" hasUnderline href="/use-cases/freight-brokerage#provider-workflows">Choose a broker, 3PL or 4PL review</Link></p>
         </DirectoryIntro>
         <nav className={`wrap ${styles.directory}`} aria-label="Freight brokerage guides">
           {guides.map(guide => (

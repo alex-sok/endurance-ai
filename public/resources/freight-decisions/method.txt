@@ -1,0 +1,62 @@
+Endurance AI Labs | Freight and logistics | December 21, 2026
+https://endurancelabs.ai/research/freight-operations#provider-study
+
+Five exercises, eight decisions per exercise. We wrote fictional cases with a mix of ordinary work and exceptions. No customer records, vendor trials or production performance measurements are included.
+Give the case file to two people before showing the key. One can use an existing report and the other a proposed process. Keep external actions off. Record an answer and supporting evidence per ID. An unresolved case needs review. Leave it unscored and report the incomplete count separately.
+Join decisions to answers.csv by ID. Count one match for each identical decision. An omitted first option when the key selects it is a missed action. Choosing the first option when the key selects the second is an extra action. Record review minutes and any corrections separately.
+The example rule uses one signal per exercise. We calculated its results from the supplied records and compared them with our written key. Use the rule below to repeat the calculation. The counts depend on the mix of records we selected. Never extrapolate or combine the five scores into a product ranking.
+
+Commission reconciliation
+https://endurancelabs.ai/workflows/commission-reconciliation#freight-test
+Is this an exact repeat of a settled commission?
+Read the draft as book / load / earner / deal. Multiply margin by the share and add the signed adjustment. An unresolved agreement change goes to payroll under other review.
+First option · Flag exact repeat
+Second option · Other review
+Single rule · Flag a repeat whenever the load number appears in a closed week.
+Otherwise choose the second option.
+4 of 8 matched · 0 missed · 4 extra
+For a supervised pilot · Bring one closed pay run and two earlier runs to a parallel review. Record missed repeats, valid shares held, net corrections and payroll minutes. Stop if a book crosses accounts or an adjustment lacks a source. Payroll keeps control of payments.
+
+Revenue leakage
+https://endurancelabs.ai/guides/unbilled-loads#freight-test
+Should this team draft a charge now?
+Use only supported, authorized amounts. A draft already in progress blocks another draft. A verified credit can permit a replacement. No answer posts an invoice.
+First option · Prepare a draft
+Second option · No new draft
+Single rule · Prepare a draft for every delivered load with a blank bill date.
+Otherwise choose the second option.
+2 of 8 matched · 2 missed · 4 extra
+For a supervised pilot · Have billing replay a closed month with a known cutoff. Track confirmed omissions, duplicate drafts, disputed amounts and later cash receipts separately. Stop on a second bill or an unsupported fee.
+
+Carrier invoice auditing
+https://endurancelabs.ai/workflows/carrier-invoice-audit#freight-test
+Does this bill need a separate exception review?
+Flag a possible duplicate, unsupported charge or unclear payer. A cleared exception still goes through normal accounts payable approval.
+First option · Flag exception
+Second option · Normal review
+Single rule · Flag only invoice numbers that exactly repeat an earlier number.
+Otherwise choose the second option.
+3 of 8 matched · 4 missed · 1 extra
+For a supervised pilot · Have accounts payable select a settled batch with credits, rebills and valid repeats across carriers. Count missed duplicates, clean invoices held and unresolved dollars. Stop on an unauthorized release or a missing original.
+
+Proof of delivery
+https://endurancelabs.ai/workflows/proof-of-delivery#freight-test
+Should this desk draft a carrier request now?
+Assume the follow-up window has opened and this desk is authorized unless the record says otherwise. A person must check uncertainty and approve any message.
+First option · Draft request
+Second option · No new request
+Single rule · Draft a carrier request whenever a stop has zero local files.
+Otherwise choose the second option.
+3 of 8 matched · 2 missed · 3 extra
+For a supervised pilot · Replay a day of delivered stops with sending disabled. Count missed pages, unnecessary requests, unresolved readings and reviewer time. Stop if a document crosses customer accounts or a message leaves without approval.
+
+Dispatch automation
+https://endurancelabs.ai/guides/mcleod-order-entry#freight-test
+Can dispatch mark this order verified?
+Each case begins with an approved draft. Require a single saved order matching the latest approval. Compare the actual pickup instant. No case submits a load.
+First option · Mark verified
+Second option · Keep open
+Single rule · Accept a save acknowledgment as proof and leave every timeout open.
+Otherwise choose the second option.
+3 of 8 matched · 1 missed · 4 extra
+For a supervised pilot · Replay the last shift in a test environment. Count duplicate IDs, stale revisions, appointments with the wrong zone and corrections per order. Stop on an unapproved change or any customer mismatch.

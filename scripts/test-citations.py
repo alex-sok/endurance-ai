@@ -1,5 +1,6 @@
 """Exercise the review decisions without contacting publishers."""
 import datetime as dt
+import gzip
 import json
 from email.message import Message
 from io import BytesIO
@@ -39,6 +40,23 @@ class Citations(unittest.TestCase):
                 result = check(catalog[0], {})
             self.assertEqual(result["status"], "unverified")
             self.assertIn(provider, result["reason"])
+
+    def test_compressed_article(self):
+        url = "https://docs.example.org/checks"
+        headers = Message()
+        headers["Content-Type"] = "text/html"
+        headers["Content-Encoding"] = "gzip"
+        article = "<title>Delivery</title><main>" + "Expected signatures. " * 80 + "</main>"
+        opener = Mock()
+        opener.return_value.open.side_effect = lambda *_a, **_kw: addinfourl(
+            BytesIO(gzip.compress(article.encode())), headers, url)
+        with patch.dict(inspect.__globals__, build_opener=opener):
+            meta, body = inspect(url)
+            self.assertEqual(meta["title"], "Delivery")
+            self.assertIn("expected signatures", body)
+        with patch.dict(inspect.__globals__, build_opener=opener, limit=500):
+            with self.assertRaisesRegex(ValueError, "Review large"):
+                inspect(url)
 
     def test_public_article(self):
         url = "https://help.clio.com/hc/en-us/articles/123-Test-Article"

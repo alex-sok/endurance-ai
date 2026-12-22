@@ -1,3 +1,6 @@
+import { FreightTest } from "@/app/freight-review/section";
+import { topicFor, studySourcesFor } from "@/app/freight-review/briefs";
+import { Link } from "@astryxdesign/core/Link";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
 import { notFound } from "next/navigation";
@@ -33,13 +36,14 @@ export async function generateMetadata(props: Props) {
 export default async function GuidePage(props: Props) {
   const guide = await getGuide(props);
   const { path, product, desk, headline, answer, sample, sources } = guide;
+  const test = topicFor(path);
   const reference = referenceFor(path);
   const focus = commercialMeeting(path);
   const pricing = product === "/margins" ? "/margins/pricing" : "/pricing";
   return (
     <Frame current={path} focus={focus}>
       <ArticleData path={path} product={product} headline={headline}
-        sources={[reference.url, ...sources.map(([, href]) => href)]} />
+        sources={[reference.url, ...sources.map(([, href]) => href), ...studySourcesFor(path)]} />
       <main id="main">
         <article className={styles.guide}>
           <header className="wrap guide-intro">
@@ -50,6 +54,7 @@ export default async function GuidePage(props: Props) {
               <h1>{headline}</h1>
               <p className="lead">{answer}</p>
               <ArticleByline path={path} />
+              {test && <p><Link className="inline" hasUnderline href="#freight-test">Test eight broker, 3PL and 4PL decisions</Link></p>}
               {path === "/guides/freight-commission-audit" && <p><a className="inline" href="#prior-runs">Compare closed pay runs online</a></p>}
               {path === "/guides/mcleod-order-entry"
                 ? <a className="inline" href="#permissions">Check permissions by role</a>
@@ -80,6 +85,7 @@ export default async function GuidePage(props: Props) {
             </ol>
           </section>
           {path !== "/guides/mcleod-order-entry" && <ExcelReview billing={path === "/guides/unbilled-loads"}/>}
+          {test && <FreightTest topic={test} booking={focus.href}/>}
           <Practice path={path} />
           {path === "/guides/freight-commission-audit" && <CommissionCheck booking={focus.href}/>}
           <FreightReplay check={path === "/guides/mcleod-order-entry" ? "dispatch" : path === "/guides/unbilled-loads" ? "billing" : "commissions"}/>
