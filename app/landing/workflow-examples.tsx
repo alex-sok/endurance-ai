@@ -17,10 +17,9 @@ const { requirement: run, onHand, reserved, available, short } = stock.counts;
 
 const examples = {
   manufacturing: {
-    intro: `The crew counted ${onHand} housings on Friday. Ask brainOS how many are available for Monday’s run.`,
     app: "shortages", name: "Manufacturing", icon: Boxes,
-    question: "How can a shortage grow when nothing leaves the shelf?",
-    setup: `Monday’s run needs ${run} housings. On Friday morning the planner counted ${onHand}. That left a shortage of ${run - onHand}.`,
+    question: "How many more housings do we need for Monday?",
+    setup: `Monday’s run needs ${run} housings. Friday morning’s count put us ${run - onHand} short. Check the reservations before placing an order.`,
     action: shortages.label,
     values: [run, onHand, reserved],
     source: "Production plan",
@@ -31,12 +30,11 @@ const examples = {
       ["Available for this run", available],
     ],
     finding: `${short} short`,
-    answer: `Another job reserved ${reserved} on Friday afternoon. ${stock.summary}`,
+    answer: stock.summary,
     path: "/use-cases/manufacturing/workflows/production-shortages",
     link: "Follow the parts count",
   },
   construction: {
-    intro: "Friday’s addendum calls for more hardware. Ask brainOS if the estimator has already counted it.",
     app: "cn-addenda", name: "Construction", icon: HardHat,
     question: "Six more sets of hardware. Should you add six to the bid?",
     setup: addenda.policy,
@@ -50,7 +48,6 @@ const examples = {
     link: "Trace the addendum",
   },
   "architecture-firms": {
-    intro: "Friday’s drawings are in. Ask brainOS what changed for door D14 and what still needs review.",
     app: "drawing-review", name: "Architecture", icon: DraftingCompass,
     question: "The sheets agree. Can we close the comment on D14?",
     setup: "Friday’s revision changed the door schedule. Check it against the specification.",
@@ -117,7 +114,7 @@ function Example({ id, choice, onSelect }: PickerProps & { id: SampleId }) {
 
 export function WorkflowExamples({ choice, onSelect }: PickerProps) {
   function pickSample(id: SampleId, button: HTMLButtonElement) {
-    // Both the introduction and the walkthrough above can change height on phones.
+    // The walkthrough above can change height on phones.
     const top = button.getBoundingClientRect().top;
     onSelect(id);
     requestAnimationFrame(() => {
@@ -145,8 +142,12 @@ export function WorkflowExamples({ choice, onSelect }: PickerProps) {
   return (
     <section className="pm-section" id="workflow-examples" aria-labelledby="workflow-examples-title">
       <Stack className="pm-width" gap={0}>
-        <h2 id="workflow-examples-title">How much of Monday morning goes into finding out what changed on Friday?</h2>
-        <p className="pm-intro">{examples[choice].intro}</p>
+        <h2 id="workflow-examples-title">How can a shortage grow when nothing leaves the shelf?</h2>
+        <Stack className="pm-intro" gap={3}>
+          <p>On Friday morning, the warehouse counted {onHand} parts. By Friday afternoon, another job had reserved {reserved}.</p>
+          <p>The warehouse still had {onHand}. The production team could use {available}.</p>
+          <p>Much of what makes a business difficult to run lives in distinctions like this. brainOS learns where to look for them.</p>
+        </Stack>
         <Stack id="example-picker" direction="horizontal" gap={0} role="group" aria-label="Choose an industry sample">
           {sampleIds.map(id =>
             <button type="button" key={id} aria-pressed={choice === id} aria-controls={id}

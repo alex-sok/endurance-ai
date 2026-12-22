@@ -52,12 +52,14 @@ export function Delivery() {
   return (
     <section className="pm-section pm-enterprise" id="work" aria-labelledby="work-title">
       <Stack className="pm-width" gap={0}>
-        <h2 id="work-title">How we work with you</h2>
-        <p className="pm-intro">The person who catches a mistake can usually tell you where to look for it. That’s who we sit with first.</p>
+        <h2 id="work-title">Yesterday’s work makes a remarkably good test.</h2>
+        <Stack className="pm-intro" gap={3}>
+          <p>You know what happened. You know what mattered. You know where a less experienced colleague might have made a mistake.</p>
+          <p>That makes it an excellent place to begin teaching AI how your business works.</p>
+        </Stack>
         <Stack className="pm-specs" gap={0}>
           <Stack className="pm-spec-nav" gap={0} hAlign="start">
             <h3 id="approach">One job from start to finish</h3>
-            <p>The best way to find out what AI can do tomorrow is to give it a job you finished yesterday.</p>
             <Relay className="pm-relay" theme="dark" intensity={0.35} label="One job connects several people and records."/>
             <a className="inline" href="/book?assessment=page.about">Meet Alex or Ramzy</a>
             <GuideLink className="inline" href="/enterprise">Plan a rollout</GuideLink>

@@ -610,6 +610,11 @@ def check_evidence(pages):
         key = " ".join(heading.casefold().split())
         assert key and key not in headings, (path, "empty or repeated main heading", headings.get(key))
         headings[key] = path
+    assert pages["/"].h1 == ["brainOS"]
+    assert "AI for the way your business runs." in copy["/"]
+    assert pages["/"].main_sections[:4] == ["demos", "brain", "product", "workflow-examples"]
+    assert copy["/"].count("How can a shortage grow when nothing leaves the shelf?") == 1
+    assert "Yesterday’s work makes a remarkably good test." in copy["/"]
     assert "Explore all industries" in copy["/"]
     assert "We build brainOS" in copy["/"] and "founded Endurance AI Labs with Sid" in copy["/"]
     assert {"dispatch", "payroll", "cite"} <= pages[research].ids

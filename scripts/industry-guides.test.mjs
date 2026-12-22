@@ -109,8 +109,9 @@ test("homepage scenes preserve pin alignment and open the matching workflow", as
   }
 });
 
-test("each industry has its own hero headline and supporting copy", () => {
-  for (const field of ["headline", "copy"]) {
+test("the five industry walkthroughs retain distinct prompts and actions", () => {
+  assert.deepEqual(heroScenes.map(scene => scene.id), ["construction", "real-estate", "manufacturing", "dealerships", "port"]);
+  for (const field of ["question", "action"]) {
     const messages = heroScenes.map(scene => scene[field].trim());
     assert.ok(messages.every(Boolean), field);
     assert.equal(new Set(messages).size, heroScenes.length, field);

@@ -3,8 +3,6 @@ import type { TopicPath } from "@/lib/industry-pages";
 export type HeroScene = {
   id: "construction" | "real-estate" | "manufacturing" | "dealerships" | "port";
   name: string;
-  headline: string;
-  copy: string;
   alt: string;
   question: string;
   action: string;
@@ -17,8 +15,6 @@ export const heroScenes: HeroScene[] = [
   {
     id: "construction",
     name: "Construction",
-    headline: "Bill for every change order.",
-    copy: "AI agents compare signed change orders with past invoices to find what’s left to bill.",
     alt: "An excavator breaks ground beside a building under construction.",
     question: "Extra work billed?",
     action: "Check a signed change order against the bill",
@@ -29,8 +25,6 @@ export const heroScenes: HeroScene[] = [
   {
     id: "real-estate",
     name: "Real estate",
-    headline: "Spot gaps before closing.",
-    copy: "AI agents review the deal folder and list the documents you still need from the seller.",
     alt: "A canopy marks the entrance to a glass office building.",
     question: "Ready to close?",
     action: "Find missing documents in a property deal",
@@ -41,8 +35,6 @@ export const heroScenes: HeroScene[] = [
   {
     id: "manufacturing",
     name: "Manufacturing",
-    headline: "Pay for what you receive.",
-    copy: "AI agents flag short shipments by comparing supplier invoices with your receiving log.",
     alt: "A robotic arm machines an engine block on a production line.",
     question: "Parts missing?",
     action: "Compare a supplier invoice with the parts received",
@@ -52,8 +44,6 @@ export const heroScenes: HeroScene[] = [
   {
     id: "dealerships",
     name: "Dealerships",
-    headline: "Find underpaid warranty claims.",
-    copy: "AI agents match warranty payments to repair orders and show what the manufacturer still owes.",
     alt: "A coupe stands at the front of a dealership showroom.",
     question: "Claim paid?",
     action: "Check the manufacturer's payment on a warranty claim",
@@ -64,8 +54,6 @@ export const heroScenes: HeroScene[] = [
   {
     id: "port",
     name: "Logistics",
-    headline: "Catch unbilled freight fees.",
-    copy: "AI agents match unloading receipts to delivered loads and flag fees missing from the invoice.",
     alt: "A crane lifts a single container from a ship at the quay.",
     question: "Ready to bill?",
     action: "Inspect load 608 in a sample billing review",
