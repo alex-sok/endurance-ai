@@ -1,3 +1,4 @@
+import { industryMeeting } from "@/app/book/industry-meetings";
 import { ArrowDown, ArrowRight, ArrowUpRight, CirclePlay, Layers, ReceiptText, Truck } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
@@ -36,7 +37,7 @@ function industry(guide: Industry) {
   const { slug } = guide;
   if (slug === "freight-brokerage") return {
     ...guide, id: "logistics",
-    app: "billing", workflow: "Shipper Billing", fallback: guide.href + "#load-608",
+    app: "billing", focus: undefined, workflow: "Shipper Billing", fallback: guide.href + "#load-608",
   };
 
   const { sector } = guide;
@@ -45,7 +46,7 @@ function industry(guide: Industry) {
   const { app, demo } = recordFor(topic);
   return {
     ...guide, id: slug,
-    app, workflow: demo.name, fallback: topicPath(sector, "workflows", topic) + "#try-workflow",
+    app, focus: industryMeeting(sector, "workflows", topic), workflow: demo.name, fallback: topicPath(sector, "workflows", topic) + "#try-workflow",
   };
 }
 
@@ -65,7 +66,7 @@ const collection = {
 };
 
 export default function UseCases() {
-  return <Frame current={path}>
+  return <Frame current={path} choices={industries.flatMap(item => item.focus ? [item.focus] : [])}>
     <StructuredData graph={[collection]}/>
     <IndustryMain>
       <header className={styles.hero}>
@@ -90,7 +91,7 @@ export default function UseCases() {
       </header>
 
       <IndustryDirectory>
-        {industries.map(({ slug, id, name, href, app, workflow, fallback }) => (
+        {industries.map(({ slug, id, name, href, app, workflow, focus, fallback }) => (
           <li key={slug} id={id} className={styles.entry}>
             <a href={href} className={styles.guide} aria-label={name + " use cases"}>
               <div className={styles.landscape}><DirectoryArtwork slug={slug} view="grid"/></div>
@@ -104,7 +105,7 @@ export default function UseCases() {
               <a href={fallback} data-app={app} aria-haspopup="dialog" aria-label={"Try demo for " + name}>
                 <CirclePlay size={18} aria-hidden="true"/>Try demo
               </a>
-              <a href="/book" data-workflow={workflow} aria-label={"Book a walkthrough for " + name}>Book a walkthrough</a>
+              <a href={focus?.href ?? "/book?assessment=freight"} data-workflow={focus?.workflow ?? workflow} aria-label={"Book a walkthrough for " + name}>Book a walkthrough</a>
             </div>
           </li>
         ))}

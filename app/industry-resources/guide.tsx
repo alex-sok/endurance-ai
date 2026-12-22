@@ -1,3 +1,4 @@
+import { industryMeeting } from "@/app/book/industry-meetings";
 import { GuideIndex } from "@/app/experience/guide-index";
 import { Link } from "@astryxdesign/core/Link";
 import { Stack } from "@astryxdesign/core/Stack";
@@ -241,7 +242,8 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
     <a href="#related">Related guides</a>
   </GuideIndex>;
 
-  return <Frame current="/use-cases">
+  const focus = industryMeeting(sector, section, topic);
+  return <Frame current="/use-cases" focus={focus}>
     <ArticleData path={path} headline={title} product="/" industry={{ name: sector.name, path: hub }} sources={[reference.url, ...sources.map(([, href]) => href)]}/>
     <IndustryMain>
       <article className={styles.resources}>
@@ -299,8 +301,8 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
           </div>
         </section>
         <section className="wrap contact">
-          <h2>Walk through a sample with us.</h2>
-          <a className="btn" href="/book" data-workflow={sector.name + " · " + topic.title}>Book a walkthrough</a>
+          <h2>{focus.plan.prompt}</h2>
+          <a className="btn" href={focus.href} data-workflow={focus.workflow}>{focus.plan.title}</a>
         </section>
       </article>
     </IndustryMain>

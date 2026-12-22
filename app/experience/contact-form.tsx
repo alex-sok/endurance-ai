@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, X } from "lucide-react";
 import { Booking, type Meeting } from "./booking";
-import { reviewPlan } from "../book/review-plan";
+import { reviewPlan, type Plan, type MeetingFocus } from "../book/review-plan";
 import { DemoAgenda } from "../book/demo-agenda";
 import styles from "../book/demo.module.css";
 import { discoveryOptions, rememberSearchEntry, searchEntry } from "@/lib/search-referral";
@@ -45,10 +45,11 @@ const meetingTopics: Record<string, string> = {
 type Context = {
   source: keyof typeof modes;
   workflow?: string;
+  plan?: Plan;
   messages?: { role: string; content: string }[];
 };
 
-export function ContactForm({ source, workflow, messages, onClose }: Context & { onClose?: () => void }) {
+export function ContactForm({ source, workflow, messages, onClose, plan: agenda }: Context & { onClose?: () => void }) {
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
   const demo = source === "meeting";
   const [selected, setSelected] = useState("");
@@ -58,7 +59,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [label, title, action] = modes[source];
-  const plan = demo ? reviewPlan(workflow) : undefined;
+  const plan = demo ? agenda ?? reviewPlan(workflow) : undefined;
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!ready || busy) return;
@@ -227,7 +228,7 @@ export function ContactForm({ source, workflow, messages, onClose }: Context & {
   );
 }
 
-export function ContactDialog() {
+export function ContactDialog({ focus, choices }: { focus?: MeetingFocus; choices?: MeetingFocus[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [context, setContext] = useState<Context>();
   useEffect(() => {
@@ -245,8 +246,12 @@ export function ContactDialog() {
         return;
       const trigger =
         event.target instanceof Element &&
-        event.target.closest<HTMLElement>('[data-signup], a[href="/book"]');
+        event.target.closest<HTMLElement>('[data-signup], a[href="/book"], a[href^="/book?assessment="]');
       if (!trigger || !dialog.current) return;
+      const href = trigger.getAttribute("href");
+      const target = focus?.href === href ? focus : choices?.find(item => item.href === href);
+      // Let the browser handle other deep links, including modified clicks.
+      if (href?.startsWith("/book?") && !target) return;
       event.preventDefault();
       const workflow = trigger.dataset.signup;
       const source = trigger.matches("a")
@@ -259,8 +264,9 @@ export function ContactDialog() {
       setContext({
         source,
         workflow: source === "meeting"
-          ? trigger.dataset.workflow || meetingTopics[location.pathname]
+          ? target?.workflow || trigger.dataset.workflow || meetingTopics[location.pathname]
           : workflow,
+        plan: target?.plan,
       });
     }
     document.addEventListener("click", open);
@@ -268,7 +274,7 @@ export function ContactDialog() {
       dispose();
       document.removeEventListener("click", open);
     };
-  }, []);
+  }, [focus, choices]);
   useEffect(() => {
     if (context && !dialog.current?.open) dialog.current?.showModal();
   }, [context]);
@@ -287,7 +293,7 @@ export function ContactDialog() {
       {context?.source === "meeting" ? (
         <div className={styles.layout}>
           <div className={styles.panel}><ContactForm {...context} onClose={close} /></div>
-          <DemoAgenda workflow={context.workflow} />
+          <DemoAgenda workflow={context.workflow} plan={context.plan} />
         </div>
       ) : context && <ContactForm {...context} onClose={close} />}
       <button className="el-close" type="button" aria-label="Close contact form" onClick={close}>

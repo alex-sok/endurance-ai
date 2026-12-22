@@ -1,0 +1,51 @@
+Endurance AI Labs | Freight component checks | December 21, 2026
+https://endurancelabs.ai/research/freight-operations#component-checks
+
+We chose 29 fictional examples to check individual software decisions.
+We ran the original decision functions in isolation using Node.js 24.16
+and TypeScript, with only their calculation helpers. We supplied expected
+outcomes in the test harness, then compared each returned status or
+mismatched field with its expected result. The CSV reports every case once.
+No messages, database queries, system connections or writes were required.
+
+1. Proof of delivery
+Start with order 611 and movement M8. No earlier confirmation or bill of
+lading receipt is on file. Supply a readable, signed page that references
+611. Change one field per row, or remove the reading or file as indicated.
+A missing signature differs from an unknown reading. The fixture supplies
+the reading. This exercise does not measure OCR or signature recognition.
+
+2. Commission review
+Compare the same flagged load in two weeks. Both start with $4,400 gross
+and $2,000 carrier pay. Vary the customer label, gross, carrier pay or
+available weeks. Compare the money across weeks before someone decides
+whether to adjust a statement. The function does not detect every duplicate
+in a database or calculate a particular earner's commission.
+
+3. Funding review
+Start with one pending request on order 611 and another request received a
+day earlier. For each case, vary the prior outcome, receipt time or identity.
+The invoice-only case compares INV-8049 and INV8049. Check the duplicate
+classification and whether a proposed verification reply would be blocked
+with no manual override. A missing receipt time requires review. A clear
+result only clears this one check. No funding action was performed.
+
+4. McLeod order comparison
+Simulate the fields returned for a selected company against an order for
+$1,950 with reference R24. The pickup is at Dock B at 10:30 and delivery
+at Dock D at 15:00 on the same day. Keep both stops for the control.
+Change the pickup time, remove the delivery, change the dock, change the
+reference, increase the charge by one cent or change the company. The
+comparison reports a mismatched field group. This isolated function does
+not read an order from a live TMS or evaluate identity and permissions.
+
+Interpretation
+All 29 expected outcomes matched in this set. These are first-party
+software checks using selected inputs, separate from the brokerage study
+and the interactive website examples. They cannot establish a population
+error rate, end-to-end reliability, avoided losses or manual review time.
+Product source code is private. An evaluator can use the cases and CSV to
+compare outcomes with their own system in a controlled environment.
+
+Results
+https://endurancelabs.ai/resources/freight-components.csv

@@ -1,0 +1,53 @@
+Auto dealerships | Pilot approval brief
+Endurance AI Labs · December 21, 2026
+https://endurancelabs.ai/pilots/auto-dealerships#approval
+
+Which manufacturer remittances leave part of a repair claim unresolved?
+Proposed reviewer — Warranty administrator
+Budget decision — Dealer group controller
+Source records — Repair order, warranty claim, accepted adjustments and remittance lines
+
+Suggested business days after access approval. Replace these dates with your purchasing calendar.
+This is a planning worksheet. Only the signed agreement establishes a price or schedule.
+
+Days 1–3 · Agree on scope
+Start with one rooftop, one manufacturer and one closed remittance. Match repair orders, claim corrections and deposits with posting disabled.
+
+Days 4–8 · Test the exception
+Reopen a paid claim. Show its replacement beside the original and one remaining balance.
+
+Days 9–12 · Check costs and access
+Have the warranty administrator document corrections and time per check. Ask IT to test restricted access. Price setup, support and usage separately.
+
+Days 13–15 · Decide
+Ask the dealer group controller to approve, revise or decline the written scope. Price the data connection separately from the claims workflow. Reconcile a second store independently before combining reports.
+
+Acceptance test
+Fictional control RO-93 — Payment shortfall · $150.00
+Trace the unpaid labor line and ask the manufacturer for its disposition.
+All six checks must pass before review by the warranty administrator. If a check fails, pause and retest it after correction. A passing exercise does not authorize production access or a payment.
+Stop condition — A corrected claim and its original both appear collectible.
+
+Record who can pause the work. If a check fails, keep the original workflow in place, record the exception and require a retest before any expansion.
+
+First-year budget in USD
+Compare quotes for one warranty claim matched to its final remittance.
+Ask for the price by rooftop and manufacturer. Include one remittance covering several repair orders and the cost of reviewing revised claims.
+Monthly volume ______   Peak volume ______   Maximum cost per verified result ______
+Setup ______   Integrations ______   Training ______   Support ______
+Committed recurring charges in the first 12 months ______   Written credits ______
+Internal review cost ______   Residual losses ______   Total first-year operating cost ______
+Keep optional locations and later phases out of the commitment. Count each cost once.
+
+Approval record
+Start date ______   Review deadline ______   Budget decision date ______
+Operations owner ______   Security reviewer ______   Authorized signer ______
+Decision and changes required ________________________________________________
+Scope authorized for this phase _____________________________________________
+Next review date ______   Person authorized to pause ______
+
+Use fictional records in public tools. Do not enter confidential or identifying information.
+https://endurancelabs.ai/pilots/auto-dealerships#checklist
+https://endurancelabs.ai/tools/ai-agent-roi#rollout
+https://endurancelabs.ai/enterprise#rfp
+https://endurancelabs.ai/book?assessment=pilot.auto-dealerships

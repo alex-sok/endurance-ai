@@ -1,3 +1,4 @@
+import { industryMeeting } from "@/app/book/industry-meetings";
 import {
   ArrowDown, ArrowUpRight, Banknote, Building2, CalendarDays, Camera, ClipboardCheck, Clock,
   Coins, FileCheck2, FileText, Flag, FolderOpen, HardHat, Inbox, MapPin, PackageCheck,
@@ -56,7 +57,8 @@ export function IndustryHub({ sector }: { sector: Sector }) {
       "@type": "ListItem", position: index + 1, name, url: SITE_URL + href,
     })) },
   };
-  return <Frame current="/use-cases">
+  const focus = industryMeeting(sector, "workflows", featured.topic);
+  return <Frame current="/use-cases" focus={focus}>
     <StructuredData graph={[collection]}/>
     <IndustryMain>
       <header className="wrap guide-intro">
@@ -70,7 +72,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
             <a className="btn" id="try-workflow" href="#try-workflow" aria-haspopup="dialog" data-app={featured.guide.app}>
               {feature.demo}
             </a>
-            <a className="inline" href="/book" data-workflow={sector.name}>Book a walkthrough</a>
+            <a className="inline" href={focus.href} data-workflow={focus.workflow}>Book a walkthrough</a>
           </div>
         </div>
         <a className={styles.illustration} href="#example"
@@ -118,7 +120,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
       <section className="wrap contact" id="contact">
         <div><h2>{feature.close}</h2><p className="lead">{feature.prompt}</p></div>
         <div className="actions">
-          <a className="btn" href="/book" data-workflow={sector.name}>Book a brainOS demo</a>
+          <a className="btn" href={focus.href} data-workflow={focus.workflow}>{focus.plan.title}</a>
           <a className="btn ghost" href="/pricing#compare">Compare products</a>
         </div>
       </section>

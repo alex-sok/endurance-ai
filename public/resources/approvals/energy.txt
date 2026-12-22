@@ -1,0 +1,53 @@
+Energy | Pilot approval brief
+Endurance AI Labs · December 21, 2026
+https://endurancelabs.ai/pilots/energy#approval
+
+Which signed crew tickets still have supported work missing from the invoice?
+Proposed reviewer — Field billing coordinator
+Budget decision — Operations controller
+Source records — Signed job ticket, crew rate, equipment receipts and posted billing lines
+
+Suggested business days after access approval. Replace these dates with your purchasing calendar.
+This is a planning worksheet. Only the signed agreement establishes a price or schedule.
+
+Days 1–3 · Agree on scope
+Compare signed field tickets from one crew against a single invoice cycle. Leave invoice posting disabled.
+
+Days 4–8 · Test the exception
+Sync a corrected ticket twice. Retain one supported amount and show which version the supervisor signed.
+
+Days 9–12 · Check costs and access
+Have the field billing coordinator document corrections and time per check. Ask IT to test restricted access. Price setup, support and usage separately.
+
+Days 13–15 · Decide
+Ask the operations controller to approve, revise or decline the written scope. Verify a second crew’s equipment rates and offline process before expanding.
+
+Acceptance test
+Fictional control FT-64 — Potentially unbilled · $300.00
+Check whether the weekly invoice included the equipment receipt.
+All six checks must pass before review by the field billing coordinator. If a check fails, pause and retest it after correction. A passing exercise does not authorize production access or a payment.
+Stop condition — Both versions reach billing or an unsupported equipment line clears review.
+
+Record who can pause the work. If a check fails, keep the original workflow in place, record the exception and require a retest before any expansion.
+
+First-year budget in USD
+Compare quotes for one signed field ticket reconciled to billed lines.
+Include offline ticket capture, crew rate changes, equipment receipts and invoice matching in the same quote. Ask whether resubmitted tickets count toward usage.
+Monthly volume ______   Peak volume ______   Maximum cost per verified result ______
+Setup ______   Integrations ______   Training ______   Support ______
+Committed recurring charges in the first 12 months ______   Written credits ______
+Internal review cost ______   Residual losses ______   Total first-year operating cost ______
+Keep optional locations and later phases out of the commitment. Count each cost once.
+
+Approval record
+Start date ______   Review deadline ______   Budget decision date ______
+Operations owner ______   Security reviewer ______   Authorized signer ______
+Decision and changes required ________________________________________________
+Scope authorized for this phase _____________________________________________
+Next review date ______   Person authorized to pause ______
+
+Use fictional records in public tools. Do not enter confidential or identifying information.
+https://endurancelabs.ai/pilots/energy#checklist
+https://endurancelabs.ai/tools/ai-agent-roi#rollout
+https://endurancelabs.ai/enterprise#rfp
+https://endurancelabs.ai/book?assessment=pilot.energy

@@ -5,6 +5,8 @@ import { ContactForm } from "../experience/contact-form";
 import { HStack } from "@astryxdesign/core/Stack";
 import { Link } from "@astryxdesign/core/Link";
 import { chosenAssessment, reviewPlan } from "./review-plan";
+import { pilotMeeting } from "../pilots/purchasing";
+import { meetingForKey } from "./industry-meetings";
 import { DemoAgenda } from "./demo-agenda";
 import styles from "./demo.module.css";
 
@@ -13,12 +15,13 @@ export const metadata = pageMetadata("/book");
 export default async function Book({ searchParams }: { searchParams: Promise<{ workflow?: string; assessment?: string }> }) {
   const { workflow, assessment } = await searchParams;
   const app = typeof workflow === "string" && /^[\w-]{1,100}$/.test(workflow) ? workflow : undefined;
-  const topic = app ? undefined : chosenAssessment(assessment);
+  const focus = app ? undefined : meetingForKey(assessment) ?? pilotMeeting(assessment);
+  const topic = app ? undefined : focus?.workflow ?? chosenAssessment(assessment);
   return (
     <Frame current="/book">
       <main id="main" className={styles.main}>
         <header className={styles.intro}>
-          <h1>{app ? "Try a brainOS workflow" : topic ? reviewPlan(topic).title : "Book a brainOS walkthrough"}</h1>
+          <h1>{app ? "Try a brainOS workflow" : topic ? (focus?.plan ?? reviewPlan(topic)).title : "Book a brainOS walkthrough"}</h1>
           <p>
             {topic
               ? "In 30 minutes, we’ll agree on a test and who should review the result."
@@ -34,9 +37,9 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
         </header>
         <section className={styles.layout} aria-label="Walkthrough request">
           <section id="booking" tabIndex={-1} className={styles.panel}>
-            <ContactForm source={app ? "app-store" : "meeting"} workflow={app ?? topic} />
+            <ContactForm source={app ? "app-store" : "meeting"} workflow={app ?? topic} plan={focus?.plan} />
           </section>
-          <DemoAgenda workflow={topic} />
+          <DemoAgenda workflow={topic} plan={focus?.plan} />
         </section>
         <p className={styles.help}>
           Prefer email? <a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai <ArrowUpRight size={15} aria-hidden /></a>

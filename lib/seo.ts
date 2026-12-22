@@ -79,7 +79,7 @@ export const publicPages = {
   },
   "/guides/unbilled-loads": {
     title: "Delivered but Unbilled Loads Checklist and Excel Template",
-    description: "Find delivered loads missing a bill date. Use a free Excel checklist with four sample loads to check invoices, signed delivery records and lumper receipts.",
+    description: "Find delivered loads missing a bill date. Download Excel formulas and a Power Query example to check invoices, signed delivery records and lumper receipts.",
     type: "article",
   },
   "/guides/mcleod-order-entry": {
@@ -89,7 +89,7 @@ export const publicPages = {
   },
   "/guides/freight-commission-audit": {
     title: "Freight Broker Commission Audit Template for Excel",
-    description: "Download a free Excel worksheet to audit broker splits, adjustments and rebills. Check a shared load against two pay agreements and spot duplicate payments.",
+    description: "Audit freight broker splits, adjustments and rebills. Use free Excel formulas and a Power Query example to compare payments against two agreements.",
     type: "article",
   },
   "/brain-os/use-cases": {
@@ -163,7 +163,7 @@ export const publicPages = {
   ...industryPages,
   "/enterprise": {
     title: "Enterprise AI buying guide and RFP templates | Endurance",
-    description: "Price an AI rollout across locations, compare an internal build with a partner, score vendors and test adoption. Download three editable decision templates.",
+    description: "Price an AI rollout across locations, score vendors and compare an internal build with a partner. Download a pilot approval brief for your industry.",
     type: "article",
   },
   "/research/workflow-costs": {
@@ -173,7 +173,7 @@ export const publicPages = {
   },
   "/research/freight-operations": {
     title: "Freight dispatch and commission benchmarks | Endurance",
-    description: "Reproduce ten freight calculations from dispatch logs, weekly usage and 20 commission runs. Check source records, periods and limits. Download the data.",
+    description: "Reproduce ten freight calculations from dispatch logs, usage and 20 commission runs. Download results from 29 separate tests with fictional records.",
     type: "article",
   },
   "/trust": {
@@ -186,7 +186,7 @@ export const publicPages = {
   },
   "/tools/ai-agent-roi": {
     title: "Free AI Agent ROI Calculator | Cost per Verified Task | Endurance",
-    description: "Model review rates, rework and cost per verified task. Find the break-even review rate, first-year ROI, payback and three-year cost. Export a free CSV.",
+    description: "Model AI cost per verified task, missed errors and first-year ROI across locations. Compare a downside case and download a business case for your CFO.",
   },
   ...financePages,
   "/products": {
