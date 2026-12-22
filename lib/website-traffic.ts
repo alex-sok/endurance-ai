@@ -39,24 +39,31 @@ type Query = {
 };
 export type Reader = (query: Query) => Promise<unknown>;
 
+class ProjectMetricsDenied extends Error {}
+async function readAPI(token: string, url: URL, query?: Query) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const response = await fetch(url, {
+      method: query ? "POST" : "GET", cache: "no-store", redirect: "error",
+      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify(query), signal: AbortSignal.timeout(12_000),
+    }).catch(() => null);
+    if (response?.ok) return response.json();
+    if (response && response.status < 500 && response.status !== 429) {
+      if (query && response.status === 403) throw new ProjectMetricsDenied("Metrics rejected query (403)");
+      // Never include upstream response bodies, query strings or credentials.
+      throw new Error((query ? "Metrics" : "Web Analytics") + " rejected query (" + response.status + ")");
+    }
+    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+  }
+  throw new Error("Traffic metrics unavailable");
+}
+
 export function metricsReader(token: string): Reader {
   if (!token) throw new Error("Traffic metrics credential missing");
   return async query => {
     const url = new URL("https://api.vercel.com/v1/observability/metrics");
-    url.searchParams.set("teamId", query.scope.ownerId);
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const response = await fetch(url, {
-        method: "POST", cache: "no-store", redirect: "error",
-        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-        body: JSON.stringify(query), signal: AbortSignal.timeout(15_000),
-      }).catch(() => null);
-      if (response?.ok) return response.json();
-      if (response && response.status < 500 && response.status !== 429) {
-        throw new Error("Metrics rejected query (" + response.status + ")");
-      }
-      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
-    }
-    throw new Error("Traffic metrics unavailable");
+    url.searchParams.set("projectId", query.scope.projectIds[0]);
+    return readAPI(token, url, query);
   };
 }
 
@@ -94,6 +101,14 @@ function top(map: Map<string, number>) {
     .map(([name,n]) => name + " (" + num(n) + ")").join(" · ") || "None recorded";
 }
 
+function referral(sources: Map<string, number>, hostname: string | null, hits: number) {
+  const host = hostname?.toLowerCase().replace(/^www\./,"");
+  if (!host || host === "endurancelabs.ai" || host.endsWith(".endurancelabs.ai")) return 0;
+  // Never include untrusted referral text, URLs or query strings in Slack.
+  count(sources,domains.get(host) ?? "Other sites",hits);
+  return Object.hasOwn(aiHosts,host) ? hits : 0;
+}
+
 export function publicTraffic(requests: Row[]) {
   const pages = new Map<string,number>(), sources = new Map<string,number>();
   let total = 0, known = 0, unknown = 0, unlabeled = 0, ai = 0;
@@ -106,11 +121,7 @@ export function publicTraffic(requests: Row[]) {
     if (botCategory) { known += hits; continue; }
     unlabeled += hits;
     count(pages,requestPath,hits);
-    const host = referrerHostname?.toLowerCase().replace(/^www\./,"");
-    if (!host || host === "endurancelabs.ai" || host.endsWith(".endurancelabs.ai")) continue;
-    // Never include untrusted referral text, URLs or query strings in Slack.
-    count(sources,domains.get(host) ?? "Other sites",hits);
-    if (Object.hasOwn(aiHosts,host)) ai += hits;
+    ai += referral(sources,referrerHostname,hits);
   }
   return {total,known,unknown,unlabeled,ai,pages:top(pages),sources:top(sources)};
 }
@@ -119,6 +130,19 @@ function comparison(now: number, prior?: number) {
   if (prior === undefined) return "no baseline";
   const change = prior ? Math.round((now-prior)*100/prior) : null;
   return "vs " + num(prior) + " last week" + (change === null ? "" : " (" + (change>0 ? "+" : "") + num(change) + "%)");
+}
+
+const dashboard = "<https://vercel.com/endurance-ai-labs-17c7b906/endurance-ai/analytics|Open Web Analytics>";
+function heading(day: Period) {
+  const label = new Date(day.timeRange.start).toLocaleDateString("en-US",
+    {timeZone:zone, weekday:"short", month:"short", day:"numeric", year:"numeric"});
+  return "*Endurance website traffic*  ·  " + label + " PT";
+}
+
+function activityLine(activity: Map<string, number | null>) {
+  return "Opted-in activity · " + num(activity.get("demo-open") ?? 0) + " demo opens · " +
+    num(activity.get("demo-use") ?? 0) + " demo interactions · " +
+    num(activity.get("booking-confirmed") ?? 0) + " booking confirmations";
 }
 
 export async function trafficReport(scheduled: Date, scope: Scope, read: Reader) {
@@ -150,19 +174,15 @@ export async function trafficReport(scheduled: Date, scope: Scope, read: Reader)
   const now = publicTraffic(current);
   const last = prior?.length ? publicTraffic(prior) : null;
   const visitors = web?.[0]?.values.visitors;
-  const activity = new Map(actions?.map(r => [r.dimensions.eventName, r.values.total]));
-  const label = new Date(day.timeRange.start).toLocaleDateString("en-US",
-    {timeZone:zone, weekday:"short", month:"short", day:"numeric", year:"numeric"});
+  const activity = new Map(actions?.map(r => [r.dimensions.eventName ?? "", r.values.total]));
   const lines = [
-    "*Endurance website traffic*  ·  " + label + " PT",
+    heading(day),
     typeof visitors === "number"
       ? "*" + num(visitors) + " opted-in visitors* · " + num(Number(web?.[0].values.total)) + " views · " +
         comparison(visitors,priorWeb?.[0]?.values.visitors ?? undefined)
       : (web ? "No opted-in page views recorded. Visitor count unavailable." : "Visitor data unavailable."),
     actions && (web?.length || actions.length)
-      ? "Opted-in activity · " + num(activity.get("demo-open") ?? 0) + " demo opens · " +
-        num(activity.get("demo-use") ?? 0) + " demo interactions · " +
-        num(activity.get("booking-confirmed") ?? 0) + " booking confirmations"
+      ? activityLine(activity)
       : "No demo or booking data available.",
     "",
     "*Public page requests* · " + num(now.total) + " " + comparison(now.total,last?.total),
@@ -172,7 +192,81 @@ export async function trafficReport(scheduled: Date, scope: Scope, read: Reader)
     "*Top pages* · " + now.pages,
     "*External referrals* · " + now.sources + " · " + num(now.ai) + " from AI tools",
     "_Pages and referrals count requests without a bot label. Repeats and automation can be included._",
-    "<https://vercel.com/endurance-ai-labs-17c7b906/endurance-ai/analytics|Open Web Analytics>",
+    dashboard,
   ];
   return {day:day.day, text:lines.join("\n")};
+}
+
+// The project Web Analytics API is separate from team Observability. Group the
+// full Pacific day by environment to count distinct visitors only once, even
+// when that day spans two UTC dates. Only production public pages opt in.
+type Group = "environment" | "requestPath" | "referrerHostname" | "eventName";
+type Aggregate = Partial<Record<Group, string | null>> & {
+  pageviews: number; visitors: number; count: number;
+};
+
+async function aggregate(token: string, scope: Scope, period: Period, by: Group): Promise<Aggregate[]> {
+  const dataset = by === "eventName" ? "events" : "visits";
+  const url = new URL("https://api.vercel.com/v1/query/web-analytics/" + dataset + "/aggregate");
+  const { start, end } = period.timeRange;
+  // The API takes an inclusive upper bound, and echoes the normalized interval.
+  url.search = new URLSearchParams({
+    projectId: scope.projectIds[0], teamId: scope.ownerId, by, since: start,
+    until: new Date(Date.parse(end)-1).toISOString(), filter: "environment eq 'production'", limit: "100",
+  }).toString();
+  const {version, query, data} = await readAPI(token, url);
+  if (version !== 1 || query?.groupBy?.[0] !== by || !Array.isArray(data) ||
+      Date.parse(query.since) !== Date.parse(start) || Date.parse(query.until) !== Date.parse(end)) {
+    throw new Error("Incomplete Web Analytics day");
+  }
+  const valid = (n: number) => Number.isSafeInteger(n) && n >= 0;
+  for (const row of data) {
+    if ((row[by] != null && typeof row[by] !== "string") ||
+        (by === "environment" && (row.environment !== "production" || data.length !== 1)) ||
+        (by === "eventName" ? !valid(row.count) : !valid(row.pageviews) || !valid(row.visitors))) {
+      throw new Error("Incomplete Web Analytics row");
+    }
+  }
+  return data;
+}
+
+export async function scheduledTraffic(scheduled: Date, scope: Scope, token: string) {
+  if (scope.projectIds.length !== 1 || !scope.projectIds[0]) throw new Error("Website project required");
+  try {
+    return await trafficReport(scheduled, scope, metricsReader(token));
+  } catch (error) {
+    if (!(error instanceof ProjectMetricsDenied)) throw error;
+  }
+  const day = reportDay(scheduled);
+  const [totals, prior, pages, sources, actions] = await Promise.all([
+    aggregate(token,scope,day,"environment"),
+    aggregate(token,scope,reportDay(scheduled,8),"environment").catch(() => null),
+    aggregate(token,scope,day,"requestPath"),
+    aggregate(token,scope,day,"referrerHostname"),
+    aggregate(token,scope,day,"eventName").catch(() => null),
+  ]);
+  const pageCounts = new Map<string,number>(), referralCounts = new Map<string,number>();
+  for (const row of pages) {
+    if (row.requestPath && Object.hasOwn(publicPages,row.requestPath)) count(pageCounts,row.requestPath,row.pageviews);
+  }
+  let ai = 0;
+  for (const row of sources) ai += referral(referralCounts,row.referrerHostname ?? null,row.pageviews);
+  const lines = [heading(day)];
+  if (totals[0]) {
+    const {visitors,pageviews} = totals[0];
+    lines.push("*" + num(visitors) + " opted-in visitors* · " + num(pageviews) + " page views · " +
+      comparison(visitors,prior?.[0]?.visitors));
+    lines.push("*Top pages* · " + top(pageCounts));
+    lines.push("*External referrals* · " + top(referralCounts) + " · " + num(ai) + " views from AI tools");
+  } else {
+    lines.push("No opted-in page views recorded. Total site traffic is unknown.");
+  }
+  if (actions && (totals.length || actions.length)) {
+    lines.push(activityLine(new Map(actions.map(row => [row.eventName ?? "",row.count]))));
+  } else if (!actions) {
+    lines.push("Demo and booking data unavailable.");
+  }
+  lines.push("_Web Analytics covers opted-in visits only. Server requests and bot counts are unavailable._",dashboard);
+  console.info("Website traffic",day.day,"using project Web Analytics");
+  return {day:day.day,text:lines.join("\n")};
 }
