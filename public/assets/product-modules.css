@@ -911,7 +911,7 @@
 }
 
 /* Leave the object in view while its records are checked. */
-#workflow-examples .pm-intro {max-width:62ch; text-wrap:balance}
+#workflow-examples .pm-intro {max-width:48ch; text-wrap:balance}
 #example-picker {display:none}
 @media (width > 60rem) {
   #apps article[aria-current=true],
