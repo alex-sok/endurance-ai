@@ -1,3 +1,4 @@
+import { Finding } from "@/app/research/freight-operations/finding";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DeliveryOptions, deliverySources } from "./delivery-options";
 import { FreightReplay } from "@/app/guides/freight-replay";
@@ -132,6 +133,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
           <a href="#related">Related guides</a>
         </GuideIndex>
         {commissions && <><CommissionCases/><PracticalCheck subject="commission-reconciliation"/></>}
+        {path === "/workflows/carrier-invoice-audit" && <Finding topic="carrier"/>}
         {delivery && <MorningReport/>}
         {compare && <ComparisonTable entry={entry} product={product}/>}
         {compare && <VendorCheck path={path}/>}

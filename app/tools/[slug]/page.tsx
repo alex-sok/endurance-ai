@@ -16,6 +16,9 @@ import { toolNames, toolIndex, toolPath } from "@/lib/operations-tools";
 import { pageMetadata } from "@/lib/seo";
 import { worksheets, featuredWorkbook, fullWorkbook } from "../calculations";
 import { workedExample } from "../worked-example";
+import { Link } from "@astryxdesign/core/Link";
+import { planFor } from "../../pilots/plan";
+import { pilotMeeting, scopes } from "../../pilots/purchasing";
 import { Calculator } from "../calculator";
 import ui from "../../evidence/pages.module.css";
 import styles from "../../buyer-resources/resources.module.css";
@@ -38,11 +41,17 @@ export default async function ToolPage(props: Props) {
   const workbook = featuredTools.includes(tool) ? featuredWorkbook : fullWorkbook;
   const path = toolPath(tool), sheet = worksheets[tool], ref = references[meta.source];
   const focus = commercialMeeting(path);
+  const slug = industryFor(tool);
+  const plan = planFor(slug);
+  const context = {
+    title: plan.industry, reviewer: plan.owner, sponsor: scopes[slug].sponsor,
+    test: scopes[slug].proof, meeting: pilotMeeting("pilot." + slug)!.href, pilot: pilotPath(slug),
+  };
   return <Frame focus={focus} current="/tools">
     <ArticleData path={path} product="/" headline={meta.title} sources={[ref.url, meta.guide, "/tools"]}/>
     <main id="main" className={ui.page}>
       <article className={styles.resources}>
-        <header className={`wrap guide-intro ${styles.hero}`}>
+        <Calculator tool={tool} context={context} hero={`wrap guide-intro ${styles.hero}`}>
           <div>
             <nav className="eyebrow" aria-label="Breadcrumb">
               <GuideLink href="/tools"><ArrowLeft size={15}/>Calculators</GuideLink> / {meta.industry}
@@ -53,11 +62,11 @@ export default async function ToolPage(props: Props) {
             <div className="actions">
               <a className="btn" href={workbook} download data-worksheet=""><Download size={16}/>Excel worksheets</a>
               <a className="inline" href="#method">Check the math</a>
+              <Link className="inline" hasUnderline href="#proposal">Build a CFO proposal</Link>
             </div>
             <p className="source-line">Open the {sheet.tab} tab. The workbook starts with fictional examples and blank rows.</p>
           </div>
-          <Calculator tool={tool}/>
-        </header>
+        </Calculator>
         <section className="wrap chapter ledger" id="method">
           <div><p className="eyebrow">Calculation method</p><h2>{sheet.question}</h2></div>
           <div className="ledger-text">

@@ -16,6 +16,9 @@ import { ArticleByline, ArticleData } from "@/app/structured-data";
 import { headline, hubPath, sections, topicPath, type Sector, type Topic, type Section, type TopicPath } from "@/lib/industry-pages";
 import { Scene } from "./scene";
 import { Cost } from "./cost";
+import { trials } from "./pilot-cases";
+import { PilotTrial } from "./pilot-trial";
+import { VolumeReview } from "./volume-review";
 import { compareCosts } from "./cost-model";
 import { labels } from "./navigation";
 import { recordFor } from "./records";
@@ -196,6 +199,7 @@ function introduction(section: Section, topic: Topic, guide: RecordData) {
 
 export function IndustryGuide({ sector, topic, section, path }: Props) {
   const guide = recordFor(topic);
+  const trial = trials[topic.slug];
   const review = guide.review?.[section];
   const reference = referenceFor(topic.slug);
   const tool = toolForPage[topicPath(sector, "workflows", topic)];
@@ -231,6 +235,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
         <a href="#evaluation">Compare costs</a>
         <a href="#worked-return">Worked example</a>
         <a href="#payback">Payback</a>
+        <Link href="#break-even-volume">Volume</Link>
       </>
     ) : (
       <>
@@ -238,6 +243,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
         <a href="#permissions">Permissions</a>
       </>
     )}
+    {trial && <Link href="#pilot-decision">Pilot test</Link>}
     <a href="#scope">Evidence</a>
     <a href="#related">Related guides</a>
   </GuideIndex>;
@@ -258,6 +264,7 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
             {workflow ? <Scenario guide={guide} sector={sector}/> : <Pilot guide={guide} sector={sector}/>}
           </header>
         )}
+        {comparison && <VolumeReview workload={guide.workload} path={path} title={topic.title}/>}
         {!comparison && index}
         {workflow && <PracticalCheck subject={topic.slug}/>}
         {workflow && (
@@ -278,6 +285,11 @@ export function IndustryGuide({ sector, topic, section, path }: Props) {
           </section>
         )}
         {section === "integrations" && <FieldMapping guide={guide} topic={topic} sector={sector}/>}
+        {trial && <PilotTrial trial={trial} path={path} title={topic.title} reviewer={guide.reviewer}
+          meeting={focus.href} metric={topic.metric} kit={tool ? "/pilots/" + sector.slug : undefined}
+          method={workflow ? "Run the example twice. Keep the same source records and check that the decision stays consistent."
+            : comparison ? "Test " + topic.alternative + " and the proposed pilot on the same records. Include corrections in the time for each."
+            : "Use read-only access. Check " + guide.keys + ". Pause if a required field is hidden."}/>}
         <section className="wrap chapter ledger" id="scope">
           <div>
             <p className="eyebrow">Scope and evidence</p>

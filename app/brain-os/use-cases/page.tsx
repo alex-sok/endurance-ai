@@ -1,3 +1,4 @@
+import { Finding } from "@/app/research/freight-operations/finding";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { DecisionCheck } from "@/app/buyer-resources/decision-check";
 import { GuideLink } from "@/app/guides/guide-link";
@@ -99,6 +100,7 @@ export default function UseCasesPage() {
           {" · "}<GuideLink href="/guides/mcleod-order-entry">Review a draft order in McLeod</GuideLink>
         </p>
         <DecisionCheck name="dispatch"/>
+        <Finding topic="dispatch"/>
         <section id="adoption" className="bp-section" aria-labelledby="adoption-title">
           <div className="wrap">
             <Heading kicker={ADOPTION.kicker} title={ADOPTION.title} lede={ADOPTION.lede} id="adoption-title" />

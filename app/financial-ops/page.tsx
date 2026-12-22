@@ -1,3 +1,4 @@
+import { Finding } from "@/app/research/freight-operations/finding";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { EvaluationCase } from "@/app/enterprise/evaluation";
 import { evaluationMeeting } from "@/app/enterprise/evaluations";
@@ -295,6 +296,7 @@ export default function FinancialOps() {
         <Examples />
 
         <EvaluationCase name="location-close"/>
+        <Finding topic="ledger"/>
         <section className="fo-specs fo-wrap" aria-labelledby="fo-specs-title">
           <div>
             <h2 id="fo-specs-title">Tech specs</h2>

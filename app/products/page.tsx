@@ -1,3 +1,5 @@
+import { Link } from "@astryxdesign/core/Link";
+import { ScopeReview } from "../enterprise/scope-review";
 import { commercialMeeting, quoteChoices } from "@/app/book/commercial-meetings";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
@@ -15,7 +17,7 @@ import styles from "../pricing/comparison.module.css";
 export const metadata = pageMetadata("/products");
 
 export default function Products() {
-  return <Frame current="/products" focus={commercialMeeting("/products")} choices={quoteChoices}>
+  return <Frame current="/products" focus={commercialMeeting("/products")} choices={[...quoteChoices, commercialMeeting("/enterprise")]}>
     <StructuredData graph={[{
       "@type": "CollectionPage", name: publicPages["/products"].title, url: SITE_URL + "/products",
       description: publicPages["/products"].description,
@@ -28,7 +30,7 @@ export default function Products() {
         <h1>Which Endurance product fits your team?</h1>
         <p className="lead">Endurance AI Labs builds brainOS, Margins, Financial Ops, Endurance CRM and Looking Glass. Use brainOS to find answers in company records. Financial Ops uses brainOS to reconcile payments. Margins handles freight broker commissions. Endurance CRM tracks sales follow-ups. Looking Glass is an outer-loop IDE for teams working with coding agents.</p>
         <nav className={ui.links} aria-label="On this page">
-          <a href="#pricing">Pricing</a><a href="#first-year-cost">Compare quotes</a>{choices.map(c => <a key={c.name} href={"#" + c.path.slice(1)}>{c.name}</a>)}
+          <Link href="#enterprise-scope">Enterprise scope</Link><a href="#pricing">Pricing</a><a href="#first-year-cost">Compare quotes</a>{choices.map(c => <a key={c.name} href={"#" + c.path.slice(1)}>{c.name}</a>)}
         </nav>
       </DirectoryIntro>
       <section className={`wrap ${styles.compare} ${styles.summary}`} id="pricing">
@@ -73,6 +75,7 @@ export default function Products() {
           </nav>
         </article>
       </section>
+      <ScopeReview meeting={commercialMeeting("/enterprise").href}/>
       <section className="wrap contact"><h2>Bring one task to compare.</h2>
         <a className="btn" data-workflow="Product comparison" href={commercialMeeting("/products").href}>Book a walkthrough</a>
       </section>
