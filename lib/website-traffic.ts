@@ -39,8 +39,6 @@ type Query = {
 };
 export type Reader = (query: Query) => Promise<unknown>;
 
-class ProjectMetricsUnavailable extends Error {}
-
 // Only report fixed categories. API diagnostics can include team or token data.
 async function rejectionReason(response: Response) {
   const body = await response.json().catch(() => null);
@@ -54,37 +52,22 @@ async function rejectionReason(response: Response) {
   return "unspecified";
 }
 
-async function readAPI(token: string, url: URL, query?: Query) {
+async function readAPI(token: string, url: URL) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const response = await fetch(url, {
-      method: query ? "POST" : "GET", cache: "no-store", redirect: "error",
-      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-      body: JSON.stringify(query), signal: AbortSignal.timeout(12_000),
+      method: "GET", cache: "no-store", redirect: "error",
+      headers: { Authorization: "Bearer " + token },
+      signal: AbortSignal.timeout(12_000),
     }).catch(() => null);
     if (response?.ok) return response.json();
     if (response && response.status < 500 && response.status !== 429) {
       const reason = await rejectionReason(response);
-      // Vercel may reject project selection as a bad request or deny access
-      // to team-level metrics. Only the separate project API can supply visits.
-      if (query && [400,403,404,422].includes(response.status)) {
-        throw new ProjectMetricsUnavailable("Metrics rejected query (" + response.status + ")", {cause:reason});
-      }
       // Never include upstream response bodies, query strings or credentials.
-      throw new Error((query ? "Metrics" : "Web Analytics") + " rejected query (" + response.status + ") " + reason);
+      throw new Error("Web Analytics rejected query (" + response.status + ") " + reason);
     }
     if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
   }
   throw new Error("Traffic metrics unavailable");
-}
-
-export function metricsReader(token: string): Reader {
-  if (!token) throw new Error("Traffic metrics credential missing");
-  return async query => {
-    const url = new URL("https://api.vercel.com/v1/observability/metrics");
-    url.searchParams.set("teamId", query.scope.ownerId);
-    url.searchParams.set("projectId", query.scope.projectIds[0]);
-    return readAPI(token, url, query);
-  };
 }
 
 // Reject incomplete responses instead of interpreting them as zero traffic.
@@ -225,7 +208,8 @@ type Aggregate = Partial<Record<Group, string | null>> & {
   pageviews: number; visitors: number; count: number;
 };
 
-async function aggregate(token: string, scope: Scope, period: Period, by: Group): Promise<Aggregate[]> {
+type ProjectReader = (url: URL) => Promise<unknown>;
+async function aggregate(read: ProjectReader, scope: Scope, period: Period, by: Group): Promise<Aggregate[]> {
   const dataset = by === "eventName" ? "events" : "visits";
   const url = new URL("https://api.vercel.com/v1/query/web-analytics/" + dataset + "/aggregate");
   const { start, end } = period.timeRange;
@@ -234,7 +218,11 @@ async function aggregate(token: string, scope: Scope, period: Period, by: Group)
     projectId: scope.projectIds[0], teamId: scope.ownerId, by, since: start,
     until: new Date(Date.parse(end)-1).toISOString(), filter: "environment eq 'production'", limit: "100",
   }).toString();
-  const {version, query, data} = await readAPI(token, url);
+  const {version, query, data} = await read(url) as {
+    version: number;
+    query: {since: string; until: string; groupBy: string[]};
+    data: Aggregate[];
+  };
   if (version !== 1 || query?.groupBy?.[0] !== by || !Array.isArray(data) ||
       Date.parse(query.since) !== Date.parse(start) || Date.parse(query.until) !== Date.parse(end)) {
     throw new Error("Incomplete Web Analytics day");
@@ -250,21 +238,22 @@ async function aggregate(token: string, scope: Scope, period: Period, by: Group)
   return data;
 }
 
-export async function scheduledTraffic(scheduled: Date, scope: Scope, token: string) {
+export function scheduledTraffic(scheduled: Date, scope: Scope, token: string) {
+  if (!token) throw new Error("Traffic metrics credential missing");
+  return projectReport(scheduled, scope, url => readAPI(token, url));
+}
+
+// The scheduled job uses the project API exclusively. The optional local
+// request breakdown uses the developer's CLI session, never this credential.
+export async function projectReport(scheduled: Date, scope: Scope, read: ProjectReader) {
   if (scope.projectIds.length !== 1 || !scope.projectIds[0]) throw new Error("Website project required");
-  try {
-    return await trafficReport(scheduled, scope, metricsReader(token));
-  } catch (error) {
-    if (!(error instanceof ProjectMetricsUnavailable)) throw error;
-    console.info("Website traffic switching to project Web Analytics",error.message,error.cause);
-  }
   const day = reportDay(scheduled);
   const [totals, prior, pages, sources, actions] = await Promise.all([
-    aggregate(token,scope,day,"environment"),
-    aggregate(token,scope,reportDay(scheduled,8),"environment").catch(() => null),
-    aggregate(token,scope,day,"requestPath"),
-    aggregate(token,scope,day,"referrerHostname"),
-    aggregate(token,scope,day,"eventName").catch(() => null),
+    aggregate(read,scope,day,"environment"),
+    aggregate(read,scope,reportDay(scheduled,8),"environment").catch(() => null),
+    aggregate(read,scope,day,"requestPath"),
+    aggregate(read,scope,day,"referrerHostname"),
+    aggregate(read,scope,day,"eventName").catch(() => null),
   ]);
   const pageCounts = new Map<string,number>(), referralCounts = new Map<string,number>();
   for (const row of pages) {
@@ -287,7 +276,7 @@ export async function scheduledTraffic(scheduled: Date, scope: Scope, token: str
   } else if (!actions) {
     lines.push("Demo and booking data unavailable.");
   }
-  lines.push("_Web Analytics covers opted-in visits only. Server requests and bot counts are unavailable._",dashboard);
+  lines.push("_Web Analytics covers opted-in visits only._",dashboard);
   console.info("Website traffic",day.day,"using project Web Analytics");
   return {day:day.day,text:lines.join("\n")};
 }
