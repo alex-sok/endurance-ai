@@ -39,6 +39,7 @@ class Document(HTMLParser):
         self.calculator_links = []
         self.main_meetings = []
         self.main_options, self.main_sections = [], []
+        self.main_date_inputs = []
         self.demos, self.walkthroughs = set(), set()
         self.booking_links, self.form_methods, self.required = [], [], set()
         self.sections = []
@@ -67,6 +68,8 @@ class Document(HTMLParser):
             self.exclude_copy += 1
         if tag == "time" and "main" in self.sections and "datetime" in attrs:
             self.dates.append(attrs["datetime"])
+        if tag == "input" and attrs.get("type") == "date" and "main" in self.sections:
+            self.main_date_inputs.append(attrs.get("value"))
         if tag == "option" and "main" in self.sections:
             self.main_options.append(attrs.get("value"))
         if tag == "section" and "main" in self.sections and "id" in attrs:
@@ -455,6 +458,7 @@ def check_evidence(pages):
     assert "quotes" in pages[agent_roi].ids and "Download CFO comparison" in copy[agent_roi]
     for p in ["/enterprise", *kits]:
         assert "decision-date" in pages[p].ids and "Download purchase plan" in copy[p], p
+        assert "2027-03-31" in pages[p].main_date_inputs, (p, "Missing native signature date picker")
         assert agent_roi + "#quotes" in main[p] and "Technical validation" in copy[p], p
     assert {agent_roi + "#quotes", "/enterprise#decision-date"} <= main["/pricing"]
     # The five permanent examples remain reachable in HTML, before the hero rotates.

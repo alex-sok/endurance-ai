@@ -27,7 +27,7 @@ export function DecisionDate({ context, standalone = false }: { context: Context
     <Heading level={2} id="decision-date-title">When should the review start?</Heading>
     <Text as="p">For a March 31, 2027 signature, start February 23 in this example. Allow three weekdays for access, 15 for the pilot decision, three for purchasing, five for legal and one for signing. Schedule implementation separately.</Text>
     <Text as="p">Choose the latest signature date. Steps run in sequence. The plan skips weekends and the closures you enter. Confirm local holidays and signer availability.</Text>
-    <DateInput label="Target signature date" value={(input.target || undefined) as ComponentProps<typeof DateInput>["value"]}
+    <DateInput label="Target signature date" presentation="native" value={(input.target || undefined) as ComponentProps<typeof DateInput>["value"]}
       onChange={v => set({ ...input, target: v ?? "" })}/>
     {durationKeys.map(k => <TextInput key={k} label={labels[k] + " (workdays)"} value={input[k]} inputMode="numeric"
       onChange={v => set({ ...input, [k]: v })}
