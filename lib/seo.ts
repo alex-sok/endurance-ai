@@ -133,11 +133,11 @@ export const publicPages = {
   },
   "/margins": {
     title: "Freight Broker Commission Software | Margins by Endurance",
-    description: "Calculate freight broker commissions from TMS data. Margins checks for duplicates across weekly pay runs, handles shared loads and flags rebills for review.",
+    description: "Check freight broker splits, rebills and prior pay runs with Margins. Compare pricing and a 20-week study. Try a free two-to-three-day pilot.",
     image: margins,
   },
   "/margins/pricing": {
-    title: "Freight Commission Software Pricing | Margins",
+    title: "Freight Broker Commission Software Pricing | Margins",
     description: "Compare Margins pricing by weekly payee count. Review monthly and annual costs, implementation credits and the free pilot for freight brokerages.",
     image: margins,
   },

@@ -5,6 +5,16 @@ import type { publicPages } from "@/lib/seo";
 // External publications explain record types and methods. Deployment claims
 // come solely from the linked Endurance studies and technical guide.
 export const references = {
+  coreFreight: {
+    label: "Core Commissions · Freight and logistics",
+    url: "https://corecommissions.com/freight-logistics-commission-management-software/",
+    note: "Core describes sharing shipment commissions among agents and other roles, with variable or tiered rates and an online view of earnings.",
+  },
+  revenovaPay: {
+    label: "Revenova · PayIQ",
+    url: "https://revenova.com/payiq/",
+    note: "Revenova describes PayIQ using load margins for sales compensation, dividing a commission by role and applying tiers tied to performance.",
+  },
   taiCommission: {
     label: "Tai · Commission Search",
     url: "https://learn.tai-software.com/migration/knowledge/commission-search",

@@ -1,3 +1,4 @@
+import { CommissionOptions } from "./commission-options";
 import { FieldForm } from "@/app/freight-review/field-forms";
 import { CommissionCalculator } from "@/app/freight-review/commission-calculator";
 import { FreightTest } from "@/app/freight-review/section";
@@ -131,6 +132,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
         </header>
         <GuideIndex>
           {compare && <a href="#comparison">Comparison</a>}
+          {path === "/compare/margins-vs-tms" && <><a href="#software">Six options</a><a href="#closed-week">Test file</a></>}
           {delivery && <a href="#morning-report">Morning report</a>}
           {delivery && <a href="#pod-request">POD email template</a>}
           {invoices && <a href="#invoice-dispute">Dispute template</a>}
@@ -148,6 +150,7 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
         {delivery && <><MorningReport/><FieldForm name="pod-request"/></>}
         {test && <FreightTest topic={test} booking={focus.href}/>}
         {compare && <ComparisonTable entry={entry} product={product}/>}
+        {path === "/compare/margins-vs-tms" && <CommissionOptions className={`wrap chapter ${styles.compare}`}/>}
         {compare && <VendorCheck path={path}/>}
         <section className="wrap chapter ledger" id="example">
           <div>

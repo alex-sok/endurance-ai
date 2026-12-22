@@ -1,5 +1,6 @@
 "use client";
 
+import { trialFiles } from "../freight-review/payroll-trial";
 import { useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { Stack } from "@astryxdesign/core/Stack";
@@ -16,12 +17,21 @@ export function CommissionCheck({ booking }: { booking: string }) {
   const [history, setHistory] = useState(sampleHistory);
   const [draft, setDraft] = useState(sampleDraft);
   const [books, setBooks] = useState(false);
+  const [roster, setRoster] = useState<string | undefined>();
+  function sharedCode() {
+    const trial = trialFiles();
+    setBooks(true);
+    setDraft(trial.draft);
+    setHistory(trial.history);
+    setRoster(trial.roster);
+  }
   function example(multiple: boolean) {
     setBooks(multiple);
+    setRoster(undefined);
     setHistory(multiple ? bookHistory : sampleHistory);
     setDraft(multiple ? bookDraft : sampleDraft);
   }
-  const { error, results } = reviewRuns(history, draft, books);
+  const { error, results } = reviewRuns(history, draft, books, roster);
   const prefix = books ? "book, " : "";
   return <section id="prior-runs" className="wrap chapter ledger">
     <Stack gap={4} hAlign="start">
@@ -39,17 +49,23 @@ export function CommissionCheck({ booking }: { booking: string }) {
       <Text as="p">Two 3PLs can both call a load 807. Give each payer and client ledger a stable book ID. A 4PL reviewer should check each provider’s totals separately and send exceptions back to the payroll owner.</Text>
       <Stack gap={2} hAlign="start">
         <Button className="btn ghost" label={books ? "Restore the two books" : "Load two provider books"} onClick={() => example(true)}/>
-        <Text as="p" type="supporting">Loading either example replaces both lists. Book IDs group sample rows. They provide no access controls.</Text>
+        <Button className="btn ghost" label="Test a shared agent code" onClick={sharedCode}/>
+        <Text as="p" type="supporting">Each example replaces the inputs. Book IDs group sample rows. They provide no access controls.</Text>
+        <Link hasUnderline href="/research/freight-operations#payroll-study">Check the eight payroll decisions</Link>
       </Stack>
       {books && history === bookHistory && draft === bookDraft && <Text as="p">In the example, EAST already paid $480. WEST paid $400 and reversed $20. Review a $20 difference for B1 and a separate $200 share for B2. Use a complete history per book.</Text>}
       <Text as="p" color="secondary">Use fictional IDs. Edit up to 250 rows per list in this tab. Separate fields with commas or tabs. Omit headers, currency signs and thousands separators.</Text>
       <TextArea label={"Closed runs · " + prefix + "week, load, broker, deal, net paid ($)"} value={history} onChange={setHistory} rows={3} hasSpellCheck={false}/>
       <TextArea label={"Draft · " + prefix + "load, broker, deal, margin ($), share (%), adjustment ($)"} value={draft} onChange={setDraft} rows={5} hasSpellCheck={false}/>
       <Text as="p" type="supporting">Enter 15 for 15%. Use the full eligible margin on each split line and include every earner on the load. Enter one net payment per week, load, broker and deal.</Text>
+      {roster !== undefined ? <>
+        <TextArea label="Active assignments · book, broker code, person ID" value={roster} onChange={setRoster} rows={4} hasSpellCheck={false}/>
+        <Text as="p" type="supporting">Use the roster in force for this period. A missing code or one assigned to multiple people holds the line. Check changes of ownership across periods separately.</Text>
+      </> : <Text as="p" type="supporting">No roster supplied. Check the person behind each broker code before using these differences.</Text>}
       <output aria-live="polite">{error || (results?.length + " draft lines checked")}</output>
       {results?.map((row, index) => <Stack as="article" gap={1} key={index}>
         <Text weight="semibold">{row.book && row.book + " · "}{row.load} · {row.broker} · {row.label}</Text>
-        <Text as="p" color="secondary">Calculated {usd(row.amount)} · Matched {usd(row.prior)}{row.weeks.length > 0 && " (" + row.weeks.length + (row.weeks.length === 1 ? " week)" : " weeks)")}</Text>
+        {row.difference !== null && <Text as="p" color="secondary">Calculated {usd(row.amount)} · Matched {usd(row.prior)}{row.weeks.length > 0 && " (" + row.weeks.length + (row.weeks.length === 1 ? " week)" : " weeks)")}</Text>}
         <Text>{row.difference === null ? "Resolve the exception before comparing amounts." : "Difference " + usd(row.difference)}</Text>
       </Stack>)}
       <Text as="p" type="supporting" color="secondary">Checks are limited to the rows entered. Confirm deal terms, missing weeks, corrections and split approvals with payroll. This exercise cannot authorize a payment.</Text>

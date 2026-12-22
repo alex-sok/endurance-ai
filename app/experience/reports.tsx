@@ -1,3 +1,4 @@
+import { Link } from "@astryxdesign/core/Link";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArticleByline } from "@/app/structured-data";
@@ -36,6 +37,7 @@ export function MarginsReport({ headline }: { headline: string }){
           <p>To repeat the check, match the load, earner and rule across all closed weeks. Include prior adjustments when totaling what each broker received. <GuideLink className="inline" href="/workflows/commission-reconciliation">Recalculate a corrected carrier bill</GuideLink></p>
           <p><a className="inline" href="/research/freight-operations#payroll">Review the duplicate rate and download the figures</a></p>
           <p><GuideLink className="inline" href="/guides/freight-commission-audit#prior-runs">Check two closed weeks against a new statement</GuideLink></p>
+          <Link hasUnderline className="inline" href="/compare/margins-vs-tms#closed-week">Test a shared agent code and a rebill across two weeks</Link>
           <a className="inline" href={LEDGER.demo.href}>{LEDGER.demo.label}</a>
         </div>
       </section>

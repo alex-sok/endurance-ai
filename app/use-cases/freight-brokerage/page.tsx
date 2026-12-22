@@ -97,6 +97,7 @@ export default function FreightBrokeragePage() {
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a className="inline" href="/#how-it-works">Inspect the documents for load 608</a>
             <Link className="inline" hasUnderline href="/guides/unbilled-loads#unbilled-report">Check delivered loads against invoices and credits</Link>
+            <Link className="inline" hasUnderline href="/pilots/freight-brokerage">Audit freight revenue leakage by charge</Link>
             <a className="inline" href="/brain-os/use-cases#before-after">See the brokerage’s daily workflow</a>
           </div>
           <BillingExample />
