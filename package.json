@@ -24,7 +24,9 @@
     "@tailwindcss/typography": "^0.5.19",
     "@types/bcryptjs": "^2.4.6",
     "@types/three": "^0.184.1",
+    "@vercel/analytics": "2.0.1",
     "@vercel/oidc": "6.0.3",
+    "@vercel/schedules": "0.1.0",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -68,6 +70,13 @@
   "overrides": {
     "@tailwindcss/typography": {
       "postcss-selector-parser": "6.1.5"
+    },
+    "@vercel/schedules": {
+      "@vercel/oidc": {
+        "@vercel/cli-config": {
+          "zod": "$zod"
+        }
+      }
     }
   }
 }
