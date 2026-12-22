@@ -3,9 +3,10 @@ import { claim, finish, receipt } from "@/lib/security-store";
 import { z } from "zod";
 import { getIP, rateLimit } from "@/lib/rate-limit";
 import { CRM, openTicket, sameSite } from "@/lib/website-leads";
+import { sendBookingEmail } from "@/lib/send-booking-email";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 35;
+export const maxDuration = 45;
 const options = { headers: { "Cache-Control": "private, no-store" } };
 const availability = z.object({
   slotMinutes: z.number().int().positive(),
@@ -74,6 +75,20 @@ export async function POST(request: Request) {
     if (!event.ok || !event.bookingId) return new Response(null, { status: 502 });
     const confirmed = { ok: true, start: event.startsAt, end: event.endsAt };
     await finish(id,JSON.stringify({requested:time.data,event:confirmed}));
+    // Only the original successful booking reaches this point. A mail error
+    // must never ask a guest to book again or cause another calendar invite.
+    await sendBookingEmail({
+      bookingId: event.bookingId,
+      host: guest.host,
+      name: guest.name,
+      email: guest.email,
+      walkthrough: guest.walkthrough,
+      startsAt: confirmed.start,
+      endsAt: confirmed.end,
+      timeZone: body.timeZone,
+      timezone: event.timezone,
+      meetLink: event.meetLink,
+    });
     return Response.json(confirmed,options);
   } catch {
     return new Response(null, { status: 502 });
