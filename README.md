@@ -49,7 +49,9 @@ The public forms save inquiries in Endurance CRM. Booking and company routing us
 
 The CRM owns the calendar invitation. After the website records a successful booking, Resend sends a separate HTML and plain-text confirmation from `notifications@endurancelabs.ai`. Replies go to the assigned host. The booking ID is the email idempotency key. An email failure leaves the booking intact. Check the provider before retrying an email, and never replay a booking to resend mail.
 
-Use [the staging preview](https://test.endurancelabs.ai/book/confirmation-preview) to review both hosts or download a sample email. The preview uses fictional details and opens the Google Meet home page. It creates no records. **Submitting the actual booking form on staging still writes to the live CRM and calendar.** Only Alex and Ramzy at endurancelabs.ai, including their plus addresses, can receive branded confirmations from staging.
+The confirmation includes `endurance.ics` with the original Google Calendar UID, meeting title, UTC times and validated Meet link. The file leaves RSVPs to the original invitation. If the CRM omits a usable `iCalUID`, the guest still receives the confirmation without a file. Check the booking response and sender logs if that happens.
+
+Use [the staging preview](https://test.endurancelabs.ai/book/confirmation-preview) to review both hosts or download the sample email and calendar file. The preview uses fictional details and opens the Google Meet home page. It creates no records. **Submitting the actual booking form on staging still writes to the live CRM and calendar.** Only Alex and Ramzy at endurancelabs.ai, including their plus addresses, can receive branded confirmations from staging.
 
 Set `BOOKING_RESEND_API_KEY` as a server-only secret for the target environment. Use separate sending-only keys restricted to endurancelabs.ai. A production release needs its own key to deliver the additional email. Branch previews and local development do not send.
 
