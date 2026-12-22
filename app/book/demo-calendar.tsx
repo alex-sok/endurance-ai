@@ -14,7 +14,7 @@ type Props = {
   state: BookingState;
   refreshed: boolean;
   select: (start: string) => void;
-  confirm: () => void;
+  confirm: (timeZone: string) => void;
   onClose?: () => void;
 };
 
@@ -75,7 +75,7 @@ export function DemoCalendar({ name, minutes, slots, chosen, nativeUrl, state, r
           {done ? (
             <p role="status" className={styles.receipt}>Check your email for the calendar invitation.</p>
           ) : (
-            <button className={styles.primary} type="button" disabled={busy} onClick={confirm}>
+            <button className={styles.primary} type="button" disabled={busy} onClick={() => confirm(zone)}>
               {busy ? "Booking…" : "Confirm booking"}
               {busy ? <LoaderCircle className={styles.spin} aria-hidden /> : <ArrowRight size={17} aria-hidden />}
             </button>
