@@ -6,6 +6,8 @@ import { test } from "node:test";
 import { PGlite } from "@electric-sql/pglite";
 import { rankingId, readRankings, renderRankings, validRanking } from "../lib/traffic-rankings.ts";
 import { collect, saveRanking } from "./sync-traffic-rankings.mjs";
+import { saveServerTraffic } from "./sync-server-traffic.mjs";
+import { readServerTraffic, serverTrafficId } from "../lib/server-traffic.ts";
 
 const today = "2026-05-09";
 const web = "2026-05-01,2026-05-07,80,4,6.3";
@@ -83,7 +85,7 @@ test("partial files, repeated pairs, invalid ranks and missing reviews are isola
   assert.equal(collect({outputs:join(outputs,"missing"),ai},today).length,1);
 });
 
-test("runtime SQL reads only the four fixed slots and rejects stale, corrupt or misfiled rows", async t => {
+test("runtime SQL isolates the four ranking slots, daily server counts and delivery receipts", async t => {
   const db = new PGlite();
   t.after(() => db.close());
   await db.exec("create role website_runtime");
@@ -103,6 +105,13 @@ test("runtime SQL reads only the four fixed slots and rejects stale, corrupt or 
   const other = "a".repeat(64);
   await sql`insert into web.receipts values (${other}, 'sent', now()+interval '1 day')`;
   for (const x of items) await saveRanking(sql,x,today);
+  const server = {current:{day:today,requests:9,addresses:2},previous:null};
+  await saveServerTraffic(sql,server,today);
+  assert.deepEqual(await readServerTraffic(sql,today),server);
+  assert.equal(await readServerTraffic(sql,"2026-05-10"),null);
+  await assert.rejects(saveServerTraffic(sql,{...server,private:"hidden"},today));
+  await sql`update web.receipts set expires=now() where id=${serverTrafficId(today)}`;
+  assert.equal(await readServerTraffic(sql,today),null);
   const [first] = items;
   await saveRanking(sql,{...first,asOf:"2026-05-06"},today);
   const sorted = values => values.toSorted((a,b)=>a.kind.localeCompare(b.kind));

@@ -8,13 +8,17 @@ The production project needs its system `VERCEL_PROJECT_ID` and three production
 - `WEBSITE_TRAFFIC_METRICS_TOKEN` is limited to the website project. The function only reads Vercel Web Analytics aggregates. Rotate it in Vercel account settings and redeploy after replacing the secret.
 - `WEBSITE_TRAFFIC_SLACK_WEBHOOK` belongs to the Endurance Website Traffic app in #website-traffic. The separate lead webhook is never used for reports.
 
-The existing website database keeps a short-lived delivery receipt per day. An uncertain Slack response leaves the receipt pending to prevent duplicate posts. Check the channel before investigating an uncertain delivery. The function logs the report date, delivery status and number of available ranking sources.
+The existing website database keeps a short-lived delivery receipt per day. An uncertain Slack response leaves the receipt pending to prevent duplicate posts. Check the channel before investigating an uncertain delivery. The function logs the report date, delivery status, availability of the server totals and number of available ranking sources.
 
 ## Reading the numbers
 
-The job reads the [project Web Analytics API](https://vercel.com/docs/analytics/web-analytics-api). This report counts opted-in production visits and events only. It ranks pages and referrals by page views and omits server request and bot numbers. An empty day means no opted-in views were recorded. A failed query for the current day's visits stops delivery.
+The server section covers public page requests with or without an analytics opt-in. The 7 AM Pacific desktop refresh queries [Vercel Observability](https://vercel.com/docs/cli/metrics) through the existing CLI session. It counts successful HTML GETs for the production hostname and public page inventory. It requires an HTML Accept header and excludes prefetches, all [bot signals](https://vercel.com/docs/bot-management) including the unknown category, and common automated clients such as the site's publishing checks. Some automation can pass these filters. Some genuine visitors can be missed, including navigations served entirely from the browser cache.
 
-The optional local report with `--requests` requires Observability access through the Vercel CLI. Public requests are successful HTML GETs on the production host for paths in the current public page inventory. The comparison uses the same inventory for both dates. Bot labels come from Vercel. A request without a label can still be automation. Rankings count only requests without a bot label. External referrers are grouped into known search, AI and social services or other sites. No raw referral URLs, IP addresses, names, chat text or form values appear in the report.
+Vercel computes the distinct IP count once over each full Pacific day across all included pages. This estimates reach. Multiple people can share an address and one person can use several. Refreshes and repeat visits can generate multiple requests. The query returns aggregate numbers only. No individual addresses or user agents are exported. The desktop stores only dates and filtered totals in a separate cache entry for that day, which expires after two days.
+
+The [project Web Analytics API](https://vercel.com/docs/analytics/web-analytics-api) supplies the opt-in section, including visitors, page views, top pages, referrals and events. An empty day means no opted-in views were recorded. The two sections overlap and should never be added together. If either source fails, the other can still be delivered. A missing server refresh shows unavailable for that day. An unavailable previous week omits the comparison.
+
+The optional local diagnostic with `--requests` breaks down the broader HTML request total by bot label before the additional browser filters. Its page and referral lists use requests without a bot label. It does not populate the daily report.
 
 Visitor and view counts come from opted-in public Web Analytics activity, excluding identified bots. A recorded demo interaction means a visitor engaged with the sample workspace. Booking confirmations count the browser's success event, once per document, and do not measure attendance or all CRM bookings. Analytics stays off by default and respects Do Not Track and Global Privacy Control.
 
@@ -37,6 +41,8 @@ Omit a Google flag if its data is unavailable. To update the private cache, appe
 
 ## Checking delivery
 
-Run `node scripts/preview-traffic.mjs` with Node 24 and a signed-in Vercel CLI to preview the traffic totals locally. It never calls Slack. Run `node --test scripts/website-traffic.test.mjs scripts/traffic-rankings.test.mjs scripts/site-metrics.test.mjs` for fixture tests.
+At 7 AM Pacific, run `node scripts/sync-server-traffic.mjs --project "$WEBSITE_NEON_PROJECT" --publish` before collecting search rankings. It uses the existing signed-in Vercel and Neon CLIs, verifies the stored counts and never calls Slack. Run this refresh independently so Search Console issues cannot block it. The Mac must be awake with Codex running for the refresh. Vercel delivers the report independently.
+
+Omit `--publish` for a read-only preview of the server totals. Run `node scripts/preview-traffic.mjs` to preview opt-in counts locally. Use Node 24 and run `node --test scripts/website-traffic.test.mjs scripts/server-traffic.test.mjs scripts/traffic-rankings.test.mjs scripts/site-metrics.test.mjs` for fixture tests.
 
 Inspect the production schedule and its run history in Vercel under Observability → Schedules. Manually invoking it outside 8:00 AM Pacific checks metrics access without sending. To stop delivery, disable the schedule in Vercel.

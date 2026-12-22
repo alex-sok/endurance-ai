@@ -1,7 +1,8 @@
 import { handleSchedule } from "@vercel/schedules";
-import { isReportTime, reportDay, scheduledTraffic } from "@/lib/website-traffic";
+import { heading, isReportTime, reportDay, scheduledTraffic } from "@/lib/website-traffic";
 import { checkTrafficHook, postTraffic } from "@/lib/traffic-delivery";
 import { store } from "@/lib/security-store";
+import { readServerTraffic, renderServerTraffic } from "@/lib/server-traffic";
 import { readRankings, renderRankings } from "@/lib/traffic-rankings";
 
 export const maxDuration = 90;
@@ -16,8 +17,22 @@ export const POST = handleSchedule(async (run) => {
   const hook = process.env.WEBSITE_TRAFFIC_SLACK_WEBHOOK?.trim();
   if (!ownerId || !project || !hook) throw new Error("Traffic report configuration incomplete");
   checkTrafficHook(hook);
-  const report = await scheduledTraffic(run.scheduledAt, {ownerId,projectIds:[project]},
-    process.env.WEBSITE_TRAFFIC_METRICS_TOKEN?.trim() ?? "");
+  const period = reportDay(run.scheduledAt);
+  let server = null;
+  try {
+    server = await readServerTraffic(store(), period.day);
+  } catch { /* A missing or invalid snapshot must not suppress the report. */ }
+  console.info("Website traffic server counts",period.day,server ? "ready" : "unavailable");
+  const summary = renderServerTraffic(server);
+  let report;
+  try {
+    report = await scheduledTraffic(run.scheduledAt, {ownerId,projectIds:[project]},
+      process.env.WEBSITE_TRAFFIC_METRICS_TOKEN?.trim() ?? "", summary);
+  } catch (error) {
+    if (!server) throw error;
+    console.warn("Website traffic Web Analytics unavailable");
+    report = { day:period.day, text:[heading(period),summary,"","*Opted-in Web Analytics* · unavailable"].join("\n") };
+  }
   const today = reportDay(run.scheduledAt, 0).day;
   try {
     const rankings = await readRankings(store(), today);
