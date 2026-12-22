@@ -1,9 +1,13 @@
 import { claim, finish } from "./security-store.ts";
 
-export async function postTraffic(report: {day:string; text:string}, hook: string) {
+export function checkTrafficHook(hook: string) {
   // Keep this separate from the webhook for lead notifications.
   if (!/^https:\/\/hooks\.slack\.com\/services\/[\w-]+\/[\w-]+\/[\w-]+$/.test(hook) ||
       hook === process.env.SLACK_WEBHOOK_URL) throw new Error("Dedicated Slack destination required");
+}
+
+export async function postTraffic(report: {day:string; text:string}, hook: string) {
+  checkTrafficHook(hook);
   const key = "website-traffic:" + report.day;
   if (!await claim(key, 8 * 86400_000)) return "already claimed";
 
