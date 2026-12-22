@@ -1,8 +1,10 @@
-type Plan = {
+export type Plan = {
   title: string;
   prompt: string;
   steps: readonly [string, string, string];
 };
+
+export type MeetingFocus = { href: string; workflow: string; plan: Plan };
 
 export const assessments = {
   margins: "Margins",
@@ -19,7 +21,7 @@ export function chosenAssessment(key?: string) {
 
 // Display guidance only. Keep the existing meeting topic and optional consent flow.
 export function reviewPlan(topic = ""): Plan {
-  if (/Margins|commission|closed pay run/i.test(topic)) return {
+  if (/^Margins\b|\bcommissions?\b|closed pay run/i.test(topic)) return {
     title: "Review a pay run",
     prompt: "How many payees are in a week? Which split or correction should we try?",
     steps: [

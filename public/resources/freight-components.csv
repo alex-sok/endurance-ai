@@ -1,0 +1,30 @@
+Component,Fictional test case,Expected outcome,Observed outcome,Test date,Method and limits
+Proof of delivery,"Signed, readable and matched",pass,pass,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Proof of delivery,Signature missing,fail,fail,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Proof of delivery,Signature unknown,cannot_check,cannot_check,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Proof of delivery,Unreadable page,fail,fail,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Proof of delivery,Different load,fail,fail,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Proof of delivery,No identifying number,cannot_check,cannot_check,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Proof of delivery,Matching movement only,pass,pass,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Proof of delivery,"File present, no reading",cannot_check,cannot_check,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Proof of delivery,No file or reading,fail,fail,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Commission review,Identical prior week,unchanged,unchanged,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Commission review,Customer label changes only,unchanged,unchanged,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Commission review,Gross increases by $100,changed,changed,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Commission review,Carrier cost rises by one cent,changed,changed,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Commission review,No prior week,insufficient,insufficient,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Commission review,Current week unavailable,insufficient,insufficient,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Funding review,Earlier funding on the same order,duplicate / hold,duplicate / hold,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Funding review,Same order still under review,duplicate / hold,duplicate / hold,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Funding review,Closed without funding,clear / no hold,clear / no hold,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Funding review,Unrelated funded order,clear / no hold,clear / no hold,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Funding review,Receipt time unavailable,unknown / hold,unknown / hold,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Funding review,No earlier request,clear / no hold,clear / no hold,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+Funding review,Invoice number matches after punctuation changes,duplicate / hold,duplicate / hold,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+McLeod order comparison,Approved fields preserved,match,match,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+McLeod order comparison,Pickup at 08:00 instead of 10:30,stop mismatch,stop mismatch,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+McLeod order comparison,Delivery stop missing,stop mismatch,stop mismatch,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+McLeod order comparison,Wrong pickup dock,stop mismatch,stop mismatch,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+McLeod order comparison,Reference R25 instead of R24,reference mismatch,reference mismatch,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+McLeod order comparison,Freight amount off by one cent,charge mismatch,charge mismatch,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt
+McLeod order comparison,Different company,company mismatch,company mismatch,2026-12-21,https://endurancelabs.ai/resources/freight-method.txt

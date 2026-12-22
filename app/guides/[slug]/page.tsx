@@ -9,6 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 import { guides } from "../guides";
 import { CommissionCheck } from "../commission-check";
 import { FreightReplay } from "../freight-replay";
+import { ExcelReview } from "../excel-review";
 import { Practice } from "../practice";
 import styles from "../guides.module.css";
 
@@ -76,6 +77,7 @@ export default async function GuidePage(props: Props) {
               ))}
             </ol>
           </section>
+          {path !== "/guides/mcleod-order-entry" && <ExcelReview billing={path === "/guides/unbilled-loads"}/>}
           <Practice path={path} />
           {path === "/guides/freight-commission-audit" && <CommissionCheck/>}
           <FreightReplay check={path === "/guides/mcleod-order-entry" ? "dispatch" : path === "/guides/unbilled-loads" ? "billing" : "commissions"}/>
@@ -85,6 +87,7 @@ export default async function GuidePage(props: Props) {
               <p>{guide.explanation}</p>
               <p>{guide.evidence}</p>
               <Context source={reference}/>
+              <a className="inline" href="/research/freight-operations#component-checks">See the 29 controlled freight checks and their limits</a>
               <ul className={styles.sources}>
                 {path === "/guides/unbilled-loads" && <li><GuideLink href="/tools/accessorial-revenue">Accessorial revenue leakage calculator<ArrowUpRight size={16}/></GuideLink></li>}
                 {path === "/guides/unbilled-loads" && <li><GuideLink href="/pilots/freight-brokerage#quote">Price a check for missed and repeated charges<ArrowUpRight size={16}/></GuideLink></li>}

@@ -1,0 +1,52 @@
+Freight billing and commission checks | Endurance AI Labs | December 21, 2026
+
+Fictional USD examples. Work on a copy of the workbook.
+https://endurancelabs.ai/resources/freight-review.xlsx
+
+1. Which delivered loads can go to review?
+
+The Billing sheet has one delivered load per row, starting at row 12.
+A blank date starts the search. Compare the load AND customer account to
+the invoice register. Any matching invoice goes to reconciliation first.
+
+For an optional register, add a sheet named Register. Enter load in A1 and
+account in B1. Put 609 and AC02 in row 2. In Billing L12:L15, enter AC01,
+AC02, AC03 and AC04 in order. In Billing M12, enter the following formula
+and fill down to M15. Keep the existing validations and decisions intact.
+
+=IF(OR(B12="",L12=""),"Check keys",IF(COUNTIFS(Register!$A$2:$A$1000,B12,Register!$B$2:$B$1000,L12)>0,"Reconcile","Check proof"))
+
+Only 609 matches. Reconcile column E to the register. In the original
+sample, only the $2,400 on 608 goes to review. Its $200 fee lacks proof.
+Changing F15 to Yes also releases $1,950 for review. No invoice is sent.
+https://endurancelabs.ai/guides/unbilled-loads#excel
+
+2. Is the next statement a repeat or a correction?
+
+Commissions rows 12 to 16 use one load, broker and agreement per row.
+Column F is a percentage. Column G is signed. Keep the existing sheet intact.
+In a new sheet named Paid, paste the following tab-separated values at A1.
+
+Week	Load	Broker	Deal	Amount
+W1	702	BR02	B	480
+W1	703	BR03	C	560
+W2	703	BR03	C	40
+
+In Commissions, enter these three formulas at N12, O12 and P12 respectively.
+Fill each down through row 16. N counts prior lines, O totals signed payments,
+and P compares the full entitlement in J to the paid history. The existing K
+column compares J to the statement in H, a separate calculation.
+
+=COUNTIFS(Paid!$B$2:$B$1000,B12,Paid!$C$2:$C$1000,C12,Paid!$D$2:$D$1000,D12)
+=SUMIFS(Paid!$E$2:$E$1000,Paid!$B$2:$B$1000,B12,Paid!$C$2:$C$1000,C12,Paid!$D$2:$D$1000,D12)
+=IF(OR(COUNTA(B12:D12)<>3,COUNT(J12,O12)<>2),"Check inputs",IF(N12=0,"Check new share",ROUND(J12-O12,2)))
+
+Load 702 shows $0 remaining and needs a repeat check. Raise E13 from
+$2,400 to $2,500 to see $20. For 703 the two payments total $600, so
+the remaining difference is $50. Keep both 704 earners separate.
+
+Use complete, validated keys and payment amounts. The sample formulas stop
+at row 1000. Expand every range together for longer exports. Correct missing
+values, duplicate import rows, dates and reversal signs before reviewing.
+All outputs require review. No formula authorizes a payment.
+https://endurancelabs.ai/guides/freight-commission-audit#excel

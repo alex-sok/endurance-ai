@@ -1,0 +1,53 @@
+Legal services | Pilot approval brief
+Endurance AI Labs · December 21, 2026
+https://endurancelabs.ai/pilots/legal-services#approval
+
+How much of the time value reached the bill after discounts and corrections?
+Proposed reviewer — Firm billing manager
+Budget decision — Finance partner
+Source records — Approved entries, reference rates, internal target and issued invoice detail
+
+Suggested business days after access approval. Replace these dates with your purchasing calendar.
+This is a planning worksheet. Only the signed agreement establishes a price or schedule.
+
+Days 1–3 · Agree on scope
+Use fictional time records from one practice group. Separate approved fee adjustments from unpaid balances with billing disabled.
+
+Days 4–8 · Test the exception
+Show one authorized write-down and one outstanding invoice. Only the write-down changes the realized billing rate.
+
+Days 9–12 · Check costs and access
+Have the firm billing manager document corrections and time per check. Ask IT to test restricted access. Price setup, support and usage separately.
+
+Days 13–15 · Decide
+Ask the finance partner to approve, revise or decline the written scope. Check matter restrictions and rate schedules before adding another practice group.
+
+Acceptance test
+Fictional control MAT-25 — Below target by · $750.00
+Separate approved discounts from discretionary reductions before reviewing the gap.
+All six checks must pass before review by the firm billing manager. If a check fails, pause and retest it after correction. A passing exercise does not authorize production access or a payment.
+Stop condition — The tool treats an unpaid fee as a discount or exposes a restricted matter.
+
+Record who can pause the work. If a check fails, keep the original workflow in place, record the exception and require a retest before any expansion.
+
+First-year budget in USD
+Compare quotes for one matter reviewed against issued invoice lines.
+Use one closed billing cycle with approved hours, adjustments and restricted matters. Include permission mapping and the time a partner needs to confirm each exception.
+Monthly volume ______   Peak volume ______   Maximum cost per verified result ______
+Setup ______   Integrations ______   Training ______   Support ______
+Committed recurring charges in the first 12 months ______   Written credits ______
+Internal review cost ______   Residual losses ______   Total first-year operating cost ______
+Keep optional locations and later phases out of the commitment. Count each cost once.
+
+Approval record
+Start date ______   Review deadline ______   Budget decision date ______
+Operations owner ______   Security reviewer ______   Authorized signer ______
+Decision and changes required ________________________________________________
+Scope authorized for this phase _____________________________________________
+Next review date ______   Person authorized to pause ______
+
+Use fictional records in public tools. Do not enter confidential or identifying information.
+https://endurancelabs.ai/pilots/legal-services#checklist
+https://endurancelabs.ai/tools/ai-agent-roi#rollout
+https://endurancelabs.ai/enterprise#rfp
+https://endurancelabs.ai/book?assessment=pilot.legal-services

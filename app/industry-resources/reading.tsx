@@ -22,6 +22,7 @@ export function IndustryReading({ industry }: { industry: Industry }) {
     <div><p className="eyebrow">Tools and guides</p><h2>Check the numbers</h2></div>
     <nav aria-label="Tools and guides">
       <ul className={ui.reading}>
+        <li><a href={pilotPath(industry) + "#approval"}>Pilot approval steps for {calculatorFor(industry).industry.toLowerCase()}<ArrowUpRight size={18}/></a></li>
         <li><GuideLink href={toolPath(tool)}>{calculatorFor(industry).title}<ArrowUpRight size={18}/></GuideLink></li>
         <li><GuideLink href={pilotPath(industry)}>{pilotTitle(industry)}<ArrowUpRight size={18}/></GuideLink></li>
         <li><GuideLink href={financePath(finance)}>{financeIndex[finance].title}<ArrowUpRight size={18}/></GuideLink></li>

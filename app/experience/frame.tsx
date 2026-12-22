@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { PageMotion } from "./page-motion";
 import { SiteTheme } from "./site-theme";
+import type { MeetingFocus } from "../book/review-plan";
 import { ContactDialog } from "./contact-form";
 import { AnalyticsChoice } from "./analytics-choice";
 import { CALENDLY_URL } from "@/lib/conversation-flows";
@@ -67,8 +68,8 @@ const pageStyles: Record<string, string[]> = {
   "/financial-ops": ["financial-ops"],
 };
 
-export function Frame({ current, children }: { current: string; children: ReactNode }) {
-  const bookingLink = current === "/book" ? "#booking" : CALENDLY_URL;
+export function Frame({ current, children, focus, choices }: { current: string; children: ReactNode; focus?: MeetingFocus; choices?: MeetingFocus[] }) {
+  const bookingLink = current === "/book" ? "#booking" : focus?.href ?? CALENDLY_URL;
   return <SiteTheme><PageMotion>
     <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
     <link rel="preload" href="/assets/endurance-fonts/caa3a2e1cccd8315-s.p.09~u27dqhyhd6.woff2"
@@ -138,7 +139,7 @@ export function Frame({ current, children }: { current: string; children: ReactN
       <button className="close modal-close" aria-label="Close dialog" data-close=""><span data-icon="close"/></button>
       <div id="modal-content"/>
     </dialog>
-    <ContactDialog/>
+    <ContactDialog focus={focus} choices={choices}/>
     <Script src={asset("/assets/landing.js")} type="module" strategy="afterInteractive" />
   </PageMotion></SiteTheme>;
 }

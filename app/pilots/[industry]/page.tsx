@@ -13,6 +13,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { Link } from "@astryxdesign/core/Link";
 import { buying } from "../buying";
 import { Checklist } from "../checklist";
+import { pilotMeeting, purchaseFile, schedule, scopes } from "../purchasing";
 import { planFor } from "../plan";
 import ui from "../pilots.module.css";
 import styles from "../../evidence/pages.module.css";
@@ -35,7 +36,8 @@ export default async function Pilot(props: Props) {
   const brief = buying[slug];
   const calculator = calculatorFor(slug);
   const { tool } = reading[slug];
-  return <Frame current="/pilots">
+  const focus = pilotMeeting("pilot." + slug)!;
+  return <Frame current="/pilots" focus={focus}>
     <StructuredData graph={[productPage(page, "/"), {
       "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Industry pilot kits", item: SITE_URL + "/pilots" },
@@ -52,6 +54,7 @@ export default async function Pilot(props: Props) {
           <a className="btn" href={kitPath(slug)} data-pilot-kit="" download><Download size={17}/>Download pilot kit</a>
           <a className="inline" href="#checklist">Run the six checks</a>
           <Link hasUnderline href="#quote">Compare vendor quotes</Link>
+          <Link hasUnderline href="#approval">Plan the approval</Link>
         </div>
         <p className="source-line">ZIP · Four fictional records, a separate CSV answer key and an implementation checklist</p>
       </header>
@@ -113,8 +116,26 @@ export default async function Pilot(props: Props) {
           <Link hasUnderline href="/tools/ai-agent-roi#review-rate">Calculate the cost of review and corrections</Link>
         </Stack>
       </section>
+      <section id="approval" className="wrap chapter ledger" aria-labelledby="approval-title">
+        <Stack gap={3} hAlign="start">
+          <Text as="p" className="eyebrow">Executive decision</Text>
+          <Heading level={2} id="approval-title">Who should approve this pilot?</Heading>
+          <Text as="p" size="lg">Ask the {scopes[slug].sponsor.toLowerCase()} to review the budget with the {plan.owner.toLowerCase()}. Confirm who can sign before requesting a final quote.</Text>
+          <Text as="p">Use these 15 business days as a planning example after access approval. Agree on actual dates and fees in writing.</Text>
+          <Link hasUnderline href={purchaseFile(slug)} download>Download the {plan.industry.toLowerCase()} approval brief (TXT)</Link>
+          <Link hasUnderline href="/tools/ai-agent-roi#rollout">Model the downside and download a CFO business case</Link>
+          <Link hasUnderline href="/enterprise#purchasing">Review purchasing steps across locations</Link>
+        </Stack>
+        <Stack gap={5} className="ledger-text">
+          {schedule(slug).map(([label, text]) => <Stack gap={2} key={label}>
+            <Heading level={3}>{label}</Heading>
+            <Text as="p">{text}</Text>
+          </Stack>)}
+          <Text as="p">Keep the existing process in place until all six checks pass. If a check fails, document the exception and repeat it after correction. Agree separately on any rollout.</Text>
+        </Stack>
+      </section>
       <section className="wrap contact"><h2>Compare your findings.</h2>
-        <a className="btn" href="/book" data-workflow={plan.title}>Review the pilot and quote</a>
+        <a className="btn" href={focus.href} data-workflow={focus.workflow}>Review the pilot and quote</a>
       </section>
     </main>
   </Frame>;

@@ -1,0 +1,53 @@
+Manufacturing | Pilot approval brief
+Endurance AI Labs · December 21, 2026
+https://endurancelabs.ai/pilots/manufacturing#approval
+
+Can the team catch a partial delivery before clearing a supplier invoice?
+Proposed reviewer — Accounts payable lead
+Budget decision — Plant controller
+Source records — Purchase order line, posted receipts and supplier invoice
+
+Suggested business days after access approval. Replace these dates with your purchasing calendar.
+This is a planning worksheet. Only the signed agreement establishes a price or schedule.
+
+Days 1–3 · Agree on scope
+Use one receiving dock and one supplier. Read purchase orders, receipts and invoiced quantities without releasing payment.
+
+Days 4–8 · Test the exception
+Receive 80 of 100 units, post the last 20 and replay that receipt. The count must stop at 100.
+
+Days 9–12 · Check costs and access
+Have the accounts payable lead document corrections and time per check. Ask IT to test restricted access. Price setup, support and usage separately.
+
+Days 13–15 · Decide
+Ask the plant controller to approve, revise or decline the written scope. Add a second plant only after testing identical purchase order numbers in both systems.
+
+Acceptance test
+Fictional control PO-207 — Excess invoice value · $210.00
+Ask receiving about the missing 25 units. Keep their value on hold.
+All six checks must pass before review by the accounts payable lead. If a check fails, pause and retest it after correction. A passing exercise does not authorize production access or a payment.
+Stop condition — The tool clears all 100 early or counts the second delivery twice.
+
+Record who can pause the work. If a check fails, keep the original workflow in place, record the exception and require a retest before any expansion.
+
+First-year budget in USD
+Compare quotes for one invoiced line traced to an order and posted receipts.
+Count purchase order lines, partial deliveries and invoices that span multiple receipts. Ask how the vendor charges for repeat checks after receiving posts a correction.
+Monthly volume ______   Peak volume ______   Maximum cost per verified result ______
+Setup ______   Integrations ______   Training ______   Support ______
+Committed recurring charges in the first 12 months ______   Written credits ______
+Internal review cost ______   Residual losses ______   Total first-year operating cost ______
+Keep optional locations and later phases out of the commitment. Count each cost once.
+
+Approval record
+Start date ______   Review deadline ______   Budget decision date ______
+Operations owner ______   Security reviewer ______   Authorized signer ______
+Decision and changes required ________________________________________________
+Scope authorized for this phase _____________________________________________
+Next review date ______   Person authorized to pause ______
+
+Use fictional records in public tools. Do not enter confidential or identifying information.
+https://endurancelabs.ai/pilots/manufacturing#checklist
+https://endurancelabs.ai/tools/ai-agent-roi#rollout
+https://endurancelabs.ai/enterprise#rfp
+https://endurancelabs.ai/book?assessment=pilot.manufacturing

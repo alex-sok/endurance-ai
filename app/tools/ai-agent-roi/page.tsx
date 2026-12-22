@@ -33,7 +33,7 @@ export default function AgentROI() {
     }]}/>
     <main id="main" className={ui.page}>
       <div className={styles.resources}>
-        <header className={`wrap guide-intro ${styles.hero}`}>
+        <WorkflowCalculator hero={`wrap guide-intro ${styles.hero}`}>
           <div>
             <nav className="eyebrow" aria-label="Breadcrumb">
               <GuideLink href="/tools"><ArrowLeft size={15}/>All calculators</GuideLink> / Workflow costs
@@ -41,13 +41,13 @@ export default function AgentROI() {
             <h1>{title}</h1>
             <p className="lead">Compare cost per verified task before and after an AI pilot. Include human review and rework to see first-year ROI, setup payback and three-year cost.</p>
             <div className="actions">
+              <a className="inline" href="#rollout">Model missed errors and rollout costs</a>
               <a className="inline" href="#method">Check the math</a>
               <a className="inline" href="#scorecard">Measure a pilot</a>
             </div>
             <p className="source-line">Free from Endurance AI Labs. No sign-up required. Start with the fictional invoice example or enter your own costs and a written <GuideLink href="/pricing">software quote</GuideLink>.</p>
           </div>
-          <WorkflowCalculator/>
-        </header>
+        </WorkflowCalculator>
         <section className="wrap chapter ledger" id="method">
           <div><p className="eyebrow">01 · Method</p><h2>How do you calculate AI agent ROI?</h2></div>
           <div className="ledger-text">

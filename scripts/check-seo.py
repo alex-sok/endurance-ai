@@ -85,7 +85,7 @@ class Document(HTMLParser):
                     self.calculator_links.append(attrs["href"])
                 if attrs.get("data-app"):
                     self.demos.add(attrs["data-app"])
-                if attrs["href"] == "/book" and attrs.get("data-workflow"):
+                if urlsplit(attrs["href"]).path == "/book" and attrs.get("data-workflow"):
                     self.walkthroughs.add(attrs["data-workflow"])
             if "nav-cta" in attrs.get("class", "").split():
                 self.booking_links.append(attrs["href"])
@@ -429,6 +429,13 @@ def check_evidence(pages):
     assert set(kits) == pilot_pages
     assert pages["/pilots"].pilot_links == kits, "All pilot kits in industry order"
     assert pages["/pilots"].titles == [f"{len(kits)} AI Workflow Pilot Kits by Industry | brainOS"], "Pilot kit count"
+    assert "rollout" in pages[agent_roi].ids and "Download CFO business case" in copy[agent_roi]
+    assert "component-checks" in pages[research].ids
+    assert {"/resources/freight-components.csv", "/resources/freight-method.txt"} <= main[research]
+    for topic, query in (("unbilled-loads", "unbilled-loads"), ("freight-commission-audit", "commission-splits")):
+        path = "/guides/" + topic
+        assert "excel" in pages[path].ids and {"/resources/freight-excel/formulas.txt",
+            f"/resources/freight-excel/{query}.pq", "/resources/freight-review.xlsx"} <= main[path], topic
     kit_tools = {}
     for pilot in pilot_pages:
         slug = pilot.split("/")[-1]
@@ -439,7 +446,9 @@ def check_evidence(pages):
         assert {pilot, tool} <= main[hub] and {pilot, guide} <= main[tool], hub
         assert tool in main[guide], guide
         assert {hub, "/pilots", agent_roi, f"/resources/pilots/{slug}.zip"} <= main[pilot], pilot
-        assert {"checklist", "test-records", "quote"} <= pages[pilot].ids, pilot
+        assert {"checklist", "test-records", "quote", "approval"} <= pages[pilot].ids, pilot
+        assert pilot + "#approval" in main["/enterprise"] and pilot + "#approval" in main[hub], slug
+        assert {"/book?assessment=pilot." + slug, "/resources/approvals/" + slug + ".txt", agent_roi + "#rollout"} <= main[pilot], slug
         assert pilot + "#quote" in main[tool], (tool, "missing link to the industry quote brief")
         assert "Download quote brief (TXT)" in copy[pilot], pilot
         assert f"/resources/quote-briefs/{slug}-quote-brief.txt" in main[pilot], pilot
@@ -658,7 +667,10 @@ def check_evidence(pages):
             doc = pages[path]
             group, topic = path.split("/")[-2:]
             related = {f"{hub}/{section}/{topic}" for section in industry_sections} - {path}
-            assert related | {hub, "/pricing", "/book"} <= doc.section_links["main"], (path, "related links")
+            target = "/book?assessment=" + ".".join(path.split("/")[2:])
+            assert related | {hub, "/pricing", target} <= doc.section_links["main"], (path, "related links")
+            assert doc.booking_links == [target] and target in doc.section_links["footer"], (path, "guide booking context")
+            assert len(doc.walkthroughs) == 1 and len(next(iter(doc.walkthroughs))) <= 100, path
             other_topics = {p for p in paths if f"/{group}/" in p and p != path}
             assert other_topics & main[path], (path, "missing contextual link to a different task")
             source = "/workflows" if group == "workflows" else "/compatibility"
@@ -876,6 +888,14 @@ for url, path, headers, doc in documents:
         assert {"/brain-os", "/margins", "/financial-ops", "/crm", "/looking-glass", "/use-cases", "/pricing", "/#belief", "/values"} <= doc.section_links[section], (path, section)
     # A footer link alone can mask a missing or misdirected primary CTA.
     booking = "#booking" if path == "/book" else "/book"
+    if path in industry_articles:
+        booking = "/book?assessment=" + ".".join(path.split("/")[2:])
+    elif path in pilot_pages:
+        booking = "/book?assessment=pilot." + path.split("/")[-1]
+    elif path in sector_paths:
+        booking, = doc.booking_links
+        assert booking.startswith("/book?assessment=" + path.split("/")[-1] + ".workflows."), path
+        assert booking in doc.section_links["main"] and booking in doc.section_links["footer"], path
     assert doc.booking_links == [booking], (path, "booking CTA", doc.booking_links)
     assert doc.meta["og:title"] == doc.meta["twitter:title"] == doc.titles, path
     assert doc.meta["og:description"] == doc.meta["twitter:description"] == [description], path
@@ -1024,6 +1044,17 @@ assert all(phrase in buyer_review for phrase in ("Pilot decision", "Failure reco
 for pilot in sorted(pilot_pages):
     kit = "/resources" + pilot + ".zip"
     assert fetch(kit)[1] == (Path(__file__).parent.parent / "public" / kit.lstrip("/")).read_bytes(), kit
+files = ["freight-excel/unbilled-loads.pq", "freight-excel/commission-splits.pq",
+         "freight-excel/formulas.txt", "freight-components.csv", "freight-method.txt"]
+files.extend("approvals/" + pilot.split("/")[-1] + ".txt" for pilot in sorted(pilot_pages))
+for name in files:
+    payload = fetch("/resources/" + name)[1]
+    assert payload == (Path(__file__).resolve().parents[1] / "public/resources" / name).read_bytes(), name
+    if name == "freight-components.csv":
+        outcomes = list(csv.DictReader(StringIO(payload.decode("utf-8-sig"))))
+        assert len(outcomes) == len({(r["Component"], r["Fictional test case"]) for r in outcomes}) == 29
+        assert all(r["Expected outcome"] and r["Expected outcome"] == r["Observed outcome"] for r in outcomes)
+print(f"Verified {len(files)} freight and purchasing files, including 29 controlled outcomes")
 review_file = "/resources/research-review.zip"
 published_pack = fetch(review_file)[1]
 assert published_pack == (Path(__file__).parent.parent / "public" / review_file.lstrip("/")).read_bytes()
@@ -1114,7 +1145,7 @@ for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "
     assert breadcrumbs[-1]["item"] == article["url"] and breadcrumbs[-1]["name"] == article["headline"], path
     assert breadcrumbs[0]["item"].removeprefix(origin) in pages, (path, "missing breadcrumb destination")
     if path in guides | resources | walkthroughs.keys() | {research, planning}:
-        assert len(article["citation"]) >= 2 and "/book" in doc.links, path
+        assert len(article["citation"]) >= 2 and any(urlsplit(a).path == "/book" for a in doc.links), path
         for source in article["citation"]:
             if source in references:
                 assert source in doc.section_links["main"], (path, source)

@@ -31,7 +31,7 @@ const options = [
     source: "/brain-os/use-cases#roles",
     label: "Freight dispatch case study",
     fact: "At one brokerage, a morning list identified deliveries missing a POD after three days and named the carrier to contact.",
-    test: "Consider brainOS if dispatch needs a carrier follow-up drafted for approval. Price TMS access, mailbox setup and exception review in the written quote. The live workflow’s ability to identify an unsigned page from an image remains unverified.",
+    test: "Consider brainOS if dispatch needs a carrier follow-up drafted for approval. Price TMS access, mailbox setup and exception review in the written quote. In a controlled test, the document check rejected a supplied unsigned status and sent an unknown status to review. Recognition from an image remains unverified.",
   },
 ];
 
@@ -42,6 +42,7 @@ export function DeliveryOptions() {
     <Stack gap={3} hAlign="start">
       <Heading level={2}>Which tools find missing proof of delivery before billing?</Heading>
       <Text as="p" color="secondary">Compare when each tool flags a problem. A file can arrive without the signed page. Ask the vendor to show both cases with the same four loads.</Text>
+      <Link hasUnderline href="/research/freight-operations#component-checks">See the nine document cases</Link>
       <Link hasUnderline href="#pilot-check">Use the four-load test</Link>
       <Link hasUnderline href="#replay">See the decision when the signature arrives</Link>
       <Link hasUnderline href="/pricing#quote">Check the scope of a brainOS quote</Link>

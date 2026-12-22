@@ -1,12 +1,17 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { industries, calculatorFor, type Industry } from "@/lib/industry-reading";
 import { Chapter, Copy, Reading } from "./reading";
 
 const path = "/enterprise";
 export const metadata = pageMetadata(path);
 const topics = {
   cost: "Implementation cost", build: "Build or partner", rfp: "Vendor selection",
-  rollout: "Rollout plan", adoption: "Adoption and return",
+  rollout: "Rollout plan", adoption: "Adoption and return", purchasing: "Industry approvals",
 };
+
+const first: Industry[] = ["freight-brokerage", "architecture-firms", "auto-dealerships", "construction", "manufacturing"];
+const ordered = [...first, ...industries.filter(item => !first.includes(item))];
 
 export default function EnterpriseGuide() {
   return <Reading path={path} title="Buying AI for a group of companies"
@@ -41,6 +46,12 @@ export default function EnterpriseGuide() {
       <Copy>Measure adoption as verified pilot completions divided by eligible tasks at each site. Count each task once. Track incorrect actions, unresolved exceptions, review minutes and the cost of fallback work alongside usage.</Copy>
       <Copy>In the two-site example, the old process takes 160 hours per month at $50, or $96,000 a year. At full adoption the model frees 100 hours per month and lowers annual cost by $18,000. If staff time scales with volume, each invoice shifted saves $2.50 of labor. Annual fixed costs of $42,000 require 16,800 invoices, or 70% adoption, to break even.</Copy>
       <Copy>At 60% adoption the model falls short by $6,000 in year one. Released staff time creates capacity. Count cash savings only when spending actually falls. Ask finance to verify that separately before renewing or adding a location.</Copy>
+    </Chapter>
+    <Chapter id="purchasing" label="06 · Industry approvals" title="What does purchasing need to approve one pilot?"
+      links={Object.fromEntries(ordered.map(slug => ["/pilots/" + slug + "#approval", calculatorFor(slug).industry]))}>
+      <Copy>Give the signer a written scope for one location, a spending limit and an acceptance test. Separate setup, integration and support fees from optional expansion. Ask who can stop the work if a restricted record appears or a charge repeats.</Copy>
+      <Copy>Choose an industry below for a 15-business-day planning example, a test record and an editable approval brief. Set dates with your team and vendor before committing.</Copy>
+      <Copy>Include the <Link className="inline" href="/tools/ai-agent-roi#rollout">first-year cost comparison</Link> with missed errors and a delayed rollout. Agree on which expense will actually fall and who will check it.</Copy>
     </Chapter>
   </Reading>;
 }
