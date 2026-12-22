@@ -62,7 +62,7 @@ function frame(app,[title,content]) {
   return `<div class="os-screen" style="--ratio:${w}/${h}">
     <div class="os-canvas" style="width:${w}px;height:${h}px" inert ${book?`data-page-index="${content}"`:''}>
       ${book?safe(title):`<div class="os-window">
-        <div class="os-window-top">${appIcon(app.id)}<b>${safe(app.name)}</b><span>BrainOS</span></div>
+        <div class="os-window-top">${appIcon(app.id)}<b>${safe(app.name)}</b><span>brainOS</span></div>
         <div class="os-window-body"><small>${safe(category(app))}</small><strong>${safe(title)}</strong>${content}</div>
       </div>`}
     </div>

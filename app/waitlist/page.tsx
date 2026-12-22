@@ -16,9 +16,7 @@ export default function WaitlistPage() {
       <main id="main" className="wrap guide-intro early-access">
         <div className="lp-hero-copy wl-copy">
           <p className="eyebrow">Multiplayer Developer Tool · Early access</p>
-          <h1 className="wl-h1">
-            Get on the list. <em>Build together.</em>
-          </h1>
+          <h1 className="wl-h1">Get on the list. Build together.</h1>
           <p className="lead">
             Bring operators and engineers into the same development environment,
             with the models and tools they use to build. We open early access

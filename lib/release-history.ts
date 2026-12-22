@@ -142,7 +142,7 @@ const december21 = new Set([
   "/workflows/proof-of-delivery", "/workflows/commission-reconciliation",
   "/compare/margins-vs-spreadsheets", "/compare/margins-vs-tms", "/compare/brain-os-vs-in-house", "/compare/brain-os-vs-ai-assistants",
   "/pilots", ...Array.from(decemberRelease).filter(path => path.startsWith("/pilots/")),
-  "/use-cases", "/workflows", "/integrations", "/compare", "/compatibility",
+  "/about", "/use-cases", "/workflows", "/integrations", "/compare", "/compatibility",
   ...Array.from(decemberRelease).filter(path => path.startsWith("/use-cases/") && path !== "/use-cases/freight-brokerage"),
 ]);
 

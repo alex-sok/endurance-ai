@@ -516,7 +516,8 @@ def check_evidence(pages):
         key = " ".join(heading.casefold().split())
         assert key and key not in headings, (path, "empty or repeated main heading", headings.get(key))
         headings[key] = path
-    assert "Explore all industries" in copy["/"] and "brainOS by Endurance AI Labs" in copy["/"]
+    assert "Explore all industries" in copy["/"]
+    assert "We build brainOS" in copy["/"] and "founded Endurance AI Labs with Sid" in copy["/"]
     assert {"dispatch", "payroll", "cite"} <= pages[research].ids
     assert {planning, research, "/margins/proof"} <= pages["/"].section_links["main"]
     assert "first brainOS draft proposed 16" in copy["/brain-os/use-cases"]
@@ -589,8 +590,12 @@ def check_evidence(pages):
     assert "Service agreement.pdf" in copy["/brain-os"]
     for path in ("/", "/brain-os", "/about", "/pricing", "/products", "/demos"):
         assert not re.search(r"\bBrain\b", copy[path], re.I), (path, "legacy Brain branding")
-    for path in ("/about", "/values"):
-        for value in ("Be less dumb", "Be of service", "Get the job done", "first principles", "heart of a servant", "never give up"):
+    assert "/values" in main["/about"]
+    for path, details in {
+        "/about": ("ask what we missed", "help the analyst ask the broker", "the team can do the work without us"),
+        "/values": ("first principles", "heart of a servant", "never give up"),
+    }.items():
+        for value in ("Be less dumb", "Be of service", "Get the job done", *details):
             assert value in copy[path], (path, value)
     for target in ("/products", "/pricing"):
         assert "$1,250" not in copy[target]

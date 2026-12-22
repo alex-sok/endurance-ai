@@ -5,7 +5,7 @@ const store = createStore();
 const panel = document.createElement('dialog');
 panel.className = 'demo-market';
 panel.setAttribute('aria-labelledby','demo-market-title');
-panel.innerHTML = '<header><h2 id="demo-market-title">BrainOS <span>App Store</span></h2><button type="button" class="demo-market-close" aria-label="Close App Store">×</button></header>';
+panel.innerHTML = '<header><h2 id="demo-market-title">brainOS <span>App Store</span></h2><button type="button" class="demo-market-close" aria-label="Close App Store">×</button></header>';
 panel.append(store.root);
 document.body.append(panel);
 let opener;

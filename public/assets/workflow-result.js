@@ -97,7 +97,7 @@ export function saveCalendar(output) {
   const events=output.calendar.flatMap(r=>[
     'BEGIN:VEVENT','UID:'+r.id+'@sample.brainos','DTSTAMP:20261211T160000Z',
     'DTSTART;VALUE=DATE:'+date(r.date),'SUMMARY:'+encode('[Demo] '+r.name),'CLASS:PRIVATE','TRANSP:TRANSPARENT',
-    'DESCRIPTION:'+encode(r.source+' | Owner: '+r.owner+' | Fictional BrainOS sample event.'),
+    'DESCRIPTION:'+encode(r.source+' | Owner: '+r.owner+' | Fictional brainOS sample event.'),
     'BEGIN:VALARM','TRIGGER:-P'+r.notice+'D','ACTION:DISPLAY','DESCRIPTION:'+encode('[Demo] '+r.name),
     'END:VALARM','END:VEVENT'
   ]);
@@ -113,7 +113,7 @@ export function saveCalendar(output) {
     }
     return segments.join('\r\n');
   };
-  const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BrainOS//Fictional compliance demo//EN','CALSCALE:GREGORIAN',...events,'END:VCALENDAR',''];
+  const calendar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//brainOS//Fictional compliance demo//EN','CALSCALE:GREGORIAN',...events,'END:VCALENDAR',''];
   saveFile('brainos-demo-compliance.ics',calendar.map(fold).join('\r\n'),'text/calendar;charset=utf-8');
 }
 
@@ -124,6 +124,6 @@ export function saveMemo(output,id) {
 
 export function saveRunAudit(run,sample) {
   const criteria=sample.fields.map(field=>({label:field.label,key:field.key,value:run.values[field.key]}));
-  const data={workflow:run.app.id,createdAt:run.createdAt,source:'Fictional BrainOS staging records',criteria,result:run.output};
+  const data={workflow:run.app.id,createdAt:run.createdAt,source:'Fictional brainOS staging records',criteria,result:run.output};
   saveFile(run.app.id+'-sample-run.json',JSON.stringify(data,null,2),'application/json');
 }

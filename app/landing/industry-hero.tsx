@@ -65,9 +65,13 @@ export function IndustryShowcase() {
   }, []);
 
   useEffect(() => {
-    // Existing links in the ROI calculator and freight guide promise the $200 receipt.
+    // Both legacy anchors promise the same load and $200 receipt.
+    const freightTarget = () => {
+      const { hash } = window.location;
+      return hash === "#how-it-works" || hash === "#product" ? hash.slice(1) : null;
+    };
     const openFreight = () => {
-      if (window.location.hash !== "#how-it-works") return;
+      if (!freightTarget()) return;
       const index = heroScenes.findIndex(scene => scene.id === "port");
       setPaused(true);
       setSelection({ index, step: 0 });
@@ -75,8 +79,9 @@ export function IndustryShowcase() {
     };
     openFreight();
     // A direct visit may have scrolled to the shorter server-rendered example.
-    const frame = window.location.hash === "#how-it-works" && requestAnimationFrame(() => {
-      document.getElementById("how-it-works")?.scrollIntoView({ block: "start", behavior: "instant" });
+    const target = freightTarget();
+    const frame = target && requestAnimationFrame(() => {
+      document.getElementById(target)?.scrollIntoView({ block: "start", behavior: "instant" });
     });
     window.addEventListener("hashchange", openFreight);
     return () => {
@@ -114,12 +119,15 @@ export function IndustryShowcase() {
       <Stack as="header" className="hero-caption wrap" gap={0}>
         <h1 id="headline">brainOS</h1>
         <p className="harbor-intro">
-          <strong className="tagline">You did the work. Bill for all of it.</strong>{" "}
-          AI agents flag charges missing from your invoices and show you the proof, from signed change orders to repair tickets.
+          <strong className="tagline">AI for the way your business runs.</strong>{" "}
+          An AI model knows a great deal about the world. It’s never worked a day at your company.
+          <Stack as="span" gap={0} paddingBlockStart={2}>
+            brainOS learns what each of you does and helps you do it together.
+          </Stack>
         </p>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
-          <a className="btn" href="/demos">Try a demo <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
-          <GuideLink className="inline" href="/tools/ai-agent-roi">Estimate ROI</GuideLink>
+          <a className="btn" href="/book" data-workflow="Workflow assessment">Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
+          <a className="inline" href="#brain" onClick={() => setPinned(true)}>Try a demo</a>
         </Stack>
       </Stack>
 

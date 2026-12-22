@@ -4,9 +4,16 @@ Added September 23, 2026 at https://endurancelabs.ai/about. The page uses crawla
 
 ## Sources used
 
-- `app/about/page.tsx` — company-approved team and founder listings identify Alex Sok and Ramzy Azar. Keep the visible facts and Organization metadata aligned with the approved website roster.
+- `lib/founders.ts` — the December 21, 2026 founder update identifies Ramzy Azar (co-founder and COO), Alex Sok (co-founder and CEO) and Sid Bhambhani (co-founder and CTO). The homepage, About page and Organization metadata use this shared list.
+- The December 21 homepage draft describes Ramzy’s 2024 prototype, Alex’s AI product background and Sid’s 25 years in software. The prototype preceded the company’s founding in 2025.
 
-- https://endurancelabs.ai/ — mission, team roles and backstories, email and booking link, and the customer-reported two-hour to 30-second truck-planning result. The timing is a single workflow result, not a guarantee or competitor benchmark.
+- https://endurancelabs.ai/#field-test — one customer timed a truckload draft at 30 seconds with brainOS and about two hours by hand. Review time is unknown. Keep this separate from the shipment comparison.
+- https://endurancelabs.ai/case-studies/freight-load-planning#truck-count — on one shipment the planner counted 14 trucks. The first draft proposed 16 and the repeat proposed 14. The count alone establishes neither feasibility nor savings.
+- https://endurancelabs.ai/#brain — fictional planning, estimating and drawing review examples. The planner can use 80 of the 92 housings because another job has reserved 12.
+- https://endurancelabs.ai/#work — the walkthrough takes 30 minutes. The proposal includes two weeks on site and an eight-step plan. A return within 90 days is a goal.
+- https://endurancelabs.ai/book — walkthrough with Alex or Ramzy.
+
+## Additional sources and earlier comparisons
 - https://www.linkedin.com/company/endurance-ai-labs — founded in 2025, privately held, San Francisco, founding rationale, workshops, process mapping, training, and investment work.
 - https://www.linkedin.com/in/alexsok — verified social profile for Alex Sok. No guessed profiles for other team members.
 - https://endurancelabs.ai/brain — source-backed institutional memory.
@@ -29,4 +36,4 @@ Added September 23, 2026 at https://endurancelabs.ai/about. The page uses crawla
 - Day-to-day customer delivery lead, channels, update cadence, service coverage, response commitments, and non-Margins delivery times.
 - Approved client names, total customers served, and projects delivered.
 
-Unknowns are visibly qualified in the key-facts table and operational copy. No client names, headcounts, SLAs, discounts, or competitive superiority claims were invented. User confirmation can replace the relevant table entries and copy later.
+The key facts table omits undisclosed counts and client names. Product-specific pilot terms and pricing belong on the product pages.

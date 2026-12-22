@@ -76,14 +76,37 @@ class PublisherOnly(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def clio_article(raw, url, article_id):
+    # Zendesk's public, localized article endpoint exposes the same article as
+    # the reader-facing link. Never substitute a different article or a draft.
+    payload = json.loads(raw)
+    article = payload.get("article") if isinstance(payload, dict) else None
+    if (not isinstance(article, dict) or article.get("id") != int(article_id)
+            or article.get("locale") != "en-us" or article.get("draft") is not False
+            or article.get("html_url") != url):
+        raise ValueError("Clio article identity or publication status changed")
+    title, body = article.get("title"), article.get("body")
+    if not isinstance(title, str) or not title.strip() or not isinstance(body, str):
+        raise ValueError("Missing Clio article content")
+    page = Page()
+    page.feed(body)
+    return title.strip()[:180], " ".join(page.text)
+
+
 def inspect(url):
-    req = Request(url, headers={"User-Agent": "EnduranceLabs-CitationCheck/1.0 (+https://endurancelabs.ai/)"})
+    clio = re.fullmatch(r"https://help\.clio\.com/hc/en-us/articles/([0-9]+)-[\w-]+", url)
+    endpoint = f"https://help.clio.com/api/v2/help_center/en-us/articles/{clio[1]}.json" if clio else url
+    req = Request(endpoint, headers={"User-Agent": "EnduranceLabs-CitationCheck/1.0 (+https://endurancelabs.ai/)"})
     with build_opener(PublisherOnly).open(req, timeout=18) as response:
         raw = response.read(limit + 1)
         if len(raw) > limit:
             raise ValueError("Review large file")
         dest = response.geturl().split("?")[0].split("#")[0]
-        if raw.startswith(b"%PDF"):
+        if clio:
+            if response.headers.get_content_type() != "application/json":
+                raise ValueError("Unexpected Clio article response")
+            title, text = clio_article(raw, url, clio[1])
+        elif raw.startswith(b"%PDF"):
             text = subprocess.run(["pdftotext", "-", "-"], input=raw, capture_output=True,
                                   check=True, timeout=20).stdout.decode("utf-8", "replace")
             title = urlsplit(dest).path.split("/")[-1]
@@ -132,6 +155,11 @@ def check(row, previous):
     except HTTPError as exc:
         state = "broken" if exc.code in (404, 410) else "unverified"
         message = f"HTTP {exc.code}"
+        if exc.code == 403 and exc.headers:
+            if exc.headers.get("cf-mitigated") == "challenge":
+                message += " (Cloudflare browser challenge)"
+            elif exc.headers.get("Server") == "AkamaiGHost":
+                message += " (Akamai access denied)"
     except (URLError, OSError, LookupError, ValueError, subprocess.SubprocessError) as exc:
         state, message = "unverified", type(exc).__name__ if not isinstance(exc, ValueError) else str(exc)
     return dict(key=key, label=label, status=state, reason=message, **result)

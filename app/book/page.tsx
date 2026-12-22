@@ -17,10 +17,12 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
   return (
     <Frame current="/book">
       <main id="main" className={styles.main}>
-        <div className={styles.intro}>
-          <h1>{app ? "Try a brainOS workflow" : topic ? reviewPlan(topic).title : "Book a 30-minute assessment"}<span>.</span></h1>
+        <header className={styles.intro}>
+          <h1>{app ? "Try a brainOS workflow" : topic ? reviewPlan(topic).title : "Book a brainOS walkthrough"}</h1>
           <p>
-            {topic ? "In 30 minutes, we’ll agree on a test and who should review the result." : "Choose one task. We’ll trace a result to its source and decide what needs your approval."} Use fictional examples and leave out private records.
+            {topic
+              ? "In 30 minutes, we’ll agree on a test and who should review the result."
+              : "Think of a job that took longer than it should have. A description is enough."} Use fictional examples and leave out private records.
           </p>
           {!app && <nav aria-label="Choose a meeting focus">
             <HStack wrap="wrap" gap={4}>
@@ -29,13 +31,13 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
                   aria-current={key === assessment ? "page" : undefined}>{label}</Link>)}
             </HStack>
           </nav>}
-        </div>
-        <div className={styles.layout}>
-          <div id="booking" tabIndex={-1} className={styles.panel}>
+        </header>
+        <section className={styles.layout} aria-label="Walkthrough request">
+          <section id="booking" tabIndex={-1} className={styles.panel}>
             <ContactForm source={app ? "app-store" : "meeting"} workflow={app ?? topic} />
-          </div>
+          </section>
           <DemoAgenda workflow={topic} />
-        </div>
+        </section>
         <p className={styles.help}>
           Prefer email? <a href="mailto:hello@endurancelabs.ai">hello@endurancelabs.ai <ArrowUpRight size={15} aria-hidden /></a>
         </p>

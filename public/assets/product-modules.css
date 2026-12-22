@@ -1,7 +1,7 @@
 /* Hallmark · checked: 2026-12-17 · genre: modern-minimal (inferred)
  * floor: 0 FAIL · fixed: 48, 54, 67 · layout retained: 44c, 58, 59, 77, 79
  * built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · waive 3 · The three sample windows share a receipt · A billing change updates finance and dispatch together on this page. */
+/* Hallmark · waive 3 · These three samples are working comparisons · The corresponding actions and records align across each industry, with one sample at a time on mobile. */
 /* Hallmark · waive 39b · The split-flap clock opens the calculator · The full clock face opens the same estimate as the smaller button on the page. */
 
 /* This sheet loads only for the harbor homepage. Keep the shared shell and
@@ -58,6 +58,7 @@
 .pm-home {font:400 1rem/1.52 var(--demo-font); color:var(--ink)}
 .pm-home :is(a,button):focus-visible, .foot a:focus-visible {outline:2px solid var(--orange); outline-offset:.25rem}
 .pm-home :is(button,a):active {opacity:.82}
+.pm-home button:disabled {cursor:not-allowed; background:var(--pm-sheet); color:var(--pm-secondary); border-color:var(--pm-hairline)}
 .pm-home .btn:active {transform:translateY(1px)}
 .pm-width, .endurance-site .hero-caption, .endurance-site .pm-home .wrap {
   width:var(--site-width); margin-inline:auto; max-width:none;
@@ -676,10 +677,23 @@
     linear-gradient(transparent 70%,var(--page) 98%)}
   .hero .identify {right:140%; font-size:.8125rem; padding-inline:.5rem; gap:.5rem}
   .hero .thread {width:40%}
+  .quay[data-scene="construction"] .identify {right:110%}
+  .quay[data-scene="construction"] .thread {width:10%}
   .hero-caption h1 {font-size:2.875rem}
   .hero-caption .harbor-intro {max-width:46vw; line-height:1.4; margin-top:.75rem}
   .harbor-intro .tagline {font-size:1rem; margin-bottom:.5rem}
   .hero-demo {margin-top:1rem}
+}
+/* Keep the low scene labels above their pins when the intro sits beside the picture. */
+@media (width > 47.5rem), (width >= 40.625rem) and (height <= 33.75rem) {
+  .hero .quay:is([data-scene="manufacturing"],[data-scene="dealerships"]) .load {
+    &::before {left:0; right:auto; translate:-50% -50%}
+    .identify {right:100%; translate:50% calc(-50% - var(--spacing-8))}
+    .thread {
+      width:var(--border-width); height:var(--spacing-8); translate:50% -50%;
+      background:linear-gradient(var(--pm-rim),var(--pm-marker));
+    }
+  }
 }
 @media(max-width:640px) {
   .pm-grid article {display:flex; align-items:stretch}
@@ -816,4 +830,140 @@
   .pm-specs li[data-arrival="shown"] svg {
     transition:opacity .46s ease-out var(--start),translate .5s var(--settle) var(--start);
   }
+}
+
+/* The planner's workbench and the founders' studio share a two-page spread. */
+.pm-home .field-story {
+  display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:var(--column-gap); align-items:center;
+}
+.field-story p,.field-notes p,.host-invite {
+  color:var(--pm-secondary); line-height:1.6; text-wrap:pretty;
+  font-size:clamp(1rem,1.3vw,1.125rem); max-width:53ch;
+}
+.field-story strong,.field-notes strong {color:var(--ink); font-weight:500}
+.field-notes p a {color:var(--ink); text-decoration:underline; text-underline-offset:.2em}
+.field-story .inline,.field-notes :is(.inline,summary),.early-demo summary {
+  display:inline-flex; align-items:center; min-height:var(--site-hit);
+}
+.yard {display:grid; gap:var(--spacing-6); padding-block:var(--spacing-3); font-variant-numeric:tabular-nums}
+.yard>svg {position:absolute}
+.yard-mark {fill:none; stroke:var(--pm-track); stroke-dasharray:3 3}
+.yard-truck {color:var(--pm-graph)}
+.yard-extra {color:var(--orange)}
+.field-fleet svg {width:100%; height:auto}
+.field-fleet p {font-size:1rem}
+.yard figcaption {display:flex; flex-wrap:wrap; align-items:center; gap:var(--spacing-3) var(--spacing-5)}
+.yard small,.founder-spread small {color:var(--pm-secondary); font-size:.875rem}
+.yard button {min-width:10rem; min-height:var(--site-hit)}
+.field-notes {margin-top:var(--pm-chapter)}
+.field-notes summary,.early-demo summary {gap:var(--spacing-3); cursor:pointer; color:var(--soft)}
+.field-notes summary::after,.early-demo summary::after {content:"+"; color:var(--pm-secondary); font-size:1.2em}
+.field-notes[open] summary::after,.early-demo[open] summary::after {content:"−"}
+.field-notes p {margin-block:var(--spacing-3); max-width:64ch}
+.field-notes summary:focus-visible,.early-demo summary:focus-visible {outline:var(--border-width) solid var(--orange); outline-offset:var(--spacing-1)}
+.pm-home .founding-line {
+  max-width:32ch; margin:0 auto var(--pm-space); text-align:center; text-wrap:balance;
+  font-size:clamp(1.8rem,3.5vw,3.625rem); line-height:1.16; letter-spacing:-.041em; font-weight:460;
+}
+.pm-home .founder-spread {grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); align-items:start}
+.founder-spread img {display:block; width:100%; height:auto; border-radius:var(--radius-element)}
+.founder-spread figcaption {margin-top:var(--spacing-5); display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--spacing-4)}
+.pm-home .founder-spread > * > h3 {font-size:clamp(1.65rem,2.4vw,2.25rem); line-height:1.15; letter-spacing:-.04em; text-wrap:balance}
+.early-demo {width:100%; border-block:var(--border-width) solid var(--line)}
+.early-demo summary {min-height:calc(var(--site-hit) + var(--spacing-3)); justify-content:space-between; width:100%; color:var(--ink)}
+.early-demo .briefing {
+  background:var(--brand-inset); color:var(--brand-ink); margin-bottom:var(--spacing-5);
+  padding:var(--pm-inset); border-radius:var(--radius-element);
+}
+.early-demo .briefing :is(p,small) {color:var(--brand-text)}
+.early-demo .briefing h3 {color:inherit; font-size:1.35rem}
+.pm-home .contact .actions {flex-shrink:0; grid-template-columns:repeat(2,max-content); align-items:center}
+.pm-home .contact .btn {white-space:nowrap}
+.pm-home .contact h2 {max-width:24ch; text-wrap:balance}
+.pm-home #apps .pm-caption> :last-child {min-width:0; width:100%}
+.pm-home #apps [data-checked=true] .pm-caption> :last-child > :last-child {gap:var(--spacing-2) var(--spacing-4)}
+.pm-home #apps .pm-caption> :last-child .inline {font-size:.875rem}
+.pm-home :is(#brain,#field-test,#workflow-examples,#belief) {scroll-margin-top:calc(-.65 * var(--pm-space))}
+@media (width >= 60.063rem) {
+  .founder-spread figure {position:sticky; top:calc(var(--nav) + var(--spacing-5))}
+  #apps .pm-caption> :last-child > :last-child {min-height:var(--site-hit)}
+}
+@media (width <= 60rem) {
+  .pm-home .field-story {grid-template-columns:minmax(0,1fr); gap:var(--pm-chapter)}
+  .founder-spread figure,.yard {max-width:40rem; width:100%; margin-inline:auto}
+  .field-story p {max-width:62ch}
+  .pm-home .contact {display:grid; grid-template-columns:minmax(0,1fr); justify-items:start}
+  .early-demo .briefing {max-width:34rem}
+}
+@media (width <= 30rem) {
+  .pm-home .contact .actions {grid-template-columns:minmax(0,1fr); width:100%}
+  .founder-spread figcaption {display:grid; gap:var(--spacing-2)}
+  .founder-spread figcaption>* {align-items:baseline; flex-direction:row; gap:var(--spacing-3)}
+  .yard figcaption {align-items:start; flex-direction:column}
+  .field-notes nav {gap:var(--spacing-1); flex-direction:column}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .yard [role=status] use {animation:yard-park .48s var(--pm-ease) both}
+  @keyframes yard-park {from {opacity:.3; transform:translateY(-8%)}}
+  .pm-estimate,.yard button,.briefing button {transition:transform var(--pm-fast) var(--pm-ease)}
+  :is(.pm-estimate,.yard button,.briefing button):active {transform:scale(.975)}
+}
+
+/* Leave the object in view while its records are checked. */
+#example-picker {display:none}
+.example-art {height:clamp(17rem,24vw,22rem); width:100%; position:relative; background:var(--pm-base); isolation:isolate}
+.example-art .pm-parts {
+  position:absolute; inset:0; margin:auto; width:auto; height:96%; max-width:94%; object-fit:contain;
+  /* Let the cutout’s black matte fall away against the surrounding graphite. */
+  mix-blend-mode:lighten; filter:none;
+}
+[data-checked=true] .example-art img {transform:translateY(-19%) scale(.6)}
+.sample-diagram {
+  position:absolute; bottom:0; inset-inline:0; margin-inline:auto; width:min(88%,20rem); max-height:41%;
+  color:var(--pm-soft); font-size:.875rem; font-variant-numeric:tabular-nums; overflow:visible;
+}
+.sample-diagram text {fill:currentColor}
+.sample-diagram .proof-ink {fill:var(--pm-pending)}
+.proof-guides {color:var(--pm-secondary)}
+.proof-rule {stroke:var(--pm-track)}
+.proof-pencil {stroke:var(--orange); stroke-width:1.8; fill:none}
+.stock-free {fill:var(--pm-steel)}
+.stock-held {fill:var(--orange)}
+.stock-missing {stroke:var(--pm-track); fill:none}
+.sample-diagram :is(.stock-held,.stock-free) circle {fill:var(--pm-base)}
+#apps .finding {color:var(--pm-pending); font-size:.9rem; font-weight:510; text-align:right}
+#apps .proof-sheet summary {display:flex; min-height:var(--site-hit); gap:var(--spacing-2); align-items:center; color:var(--pm-soft); font-size:.9rem}
+.proof-sheet summary::after {content:"+"; margin-left:auto}
+.proof-sheet[open] summary::after {content:"−"}
+.proof-sheet dl {color:var(--pm-secondary); font-variant-numeric:tabular-nums; font-size:.91rem}
+.proof-sheet dl>* {border-top:var(--border-width) solid var(--line); padding-block:var(--spacing-2)}
+.proof-sheet dd {color:var(--pm-soft); text-align:right}
+#apps article {scroll-margin-top:var(--spacing-2)}
+#apps .pm-caption {padding-top:var(--spacing-5)}
+@media (width <= 60rem) and (scripting:enabled) {
+  #example-picker {display:flex; margin-bottom:var(--spacing-3); align-items:stretch; border-bottom:var(--border-width) solid var(--line)}
+  #example-picker button {
+    flex:1 1 auto; min-height:var(--site-hit); color:var(--pm-secondary);
+    font-size:clamp(.78rem,3.5vw,.975rem); overflow-wrap:anywhere;
+  }
+  #example-picker button[aria-pressed=true] {color:var(--ink); box-shadow:inset 0 -.125rem currentColor}
+  #apps article[data-chosen=false] {display:none}
+  #apps article+article {border:0}
+  #workflow-examples .pm-intro {margin-bottom:var(--spacing-5)}
+  #apps .example-art {height:clamp(14rem,64vw,19rem)}
+  #apps {scroll-margin-top:calc(var(--site-hit) + var(--spacing-4))}
+  #apps .pm-caption {padding-top:var(--spacing-3)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .example-art img {transition:transform .48s var(--pm-ease)}
+  .proof-sheet summary:hover {color:var(--ink)}
+  .sample-diagram {animation:pm-fade .35s .14s both}
+  .stock-held {animation:stock-count .48s .36s both}
+  .schedule-match {animation:align-sheets .65s .24s var(--pm-ease) both}
+  .door-overlay {animation:align-sheets .85s .24s var(--pm-ease) both}
+  .proof-pencil {stroke-dasharray:1; animation:circle-count .58s .75s ease-in-out both}
+  @keyframes stock-count {from {fill:var(--pm-steel)}}
+  @keyframes circle-count {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+  @keyframes align-sheets {from {transform:translateY(-30%);opacity:0}}
 }

@@ -111,16 +111,17 @@ test("homepage scenes preserve pin alignment and open the matching workflow", as
 
 test("each homepage industry has a corresponding record, proof, and review outcome", () => {
   const cases = {
-    construction: ["CO-34", 20000, 54000, "$34,000"],
-    "real-estate": ["Cedar Row", 2, 3, "Received"],
-    manufacturing: ["PO 92", 480, 500, "0 castings"],
-    dealerships: ["Claim C9", 0, 610, "$80"],
-    port: ["Load 608", 42680, 42880, "$2,600"],
+    construction: ["CO-34", 20000, 54000, "$34,000", "cn-change-orders"],
+    "real-estate": ["Cedar Row", 2, 3, "Received", "re-diligence"],
+    manufacturing: ["PO 92", 480, 500, "0 castings", "supplier-match"],
+    dealerships: ["Claim C9", 0, 610, "$80", "ad-warranty"],
+    port: ["Load 608", 42680, 42880, "$2,600", undefined],
   };
   assert.deepEqual(Object.keys(examples).sort(), heroScenes.map(scene => scene.id).sort());
   for (const { id, app, demo } of heroScenes) {
     const { record, report, result, proof, document, tabs } = examples[id];
-    const [expected, before, after, outcome] = cases[id];
+    const [expected, before, after, outcome, workflow] = cases[id];
+    assert.equal(app, workflow, `${record} must open its matching workflow`);
     assert.equal(record, expected);
     assert.equal(report.initial, before, id);
     assert.equal(report.initial + report.increase, after, id);

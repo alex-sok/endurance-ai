@@ -327,7 +327,7 @@ export const constructionWorkflows = [
       "Identify affected scopes",
       "Update quantities"
     ],
-    "example": "Addendum 3 increases hardware from 42 to 48 sets. Reprice six sets.",
+    "example": "Addendum 3 raises the count from 42 to 48 sets. If the takeoff still says 42, price six more. If it says 48, they’re already counted.",
     "output": "Estimate revision log",
     "approval": "Estimator accepts each revision."
   },

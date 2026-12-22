@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buyerPages } from "./buyer-pages.ts";
 import { financePages } from "./finance-guides.ts";
+import { founderNames } from "./founders.ts";
 import { toolPages } from "./operations-tools.ts";
 import { guideIndustries, industryPages } from "./industry-pages.ts";
 import { walkthroughPages } from "./walkthroughs.ts";
@@ -35,8 +36,8 @@ type Page = {
 // use the same paths, independent of the deployment URL or tracking parameters.
 export const publicPages = {
   "/": {
-    title: "AI Agents for Industrial Operations | brainOS by Endurance",
-    description: "Use brainOS AI agents to match receipts, check invoices and prepare orders in your existing systems. Try a sample workflow and measure cost per completed task.",
+    title: "brainOS by Endurance | AI for the Way Your Business Runs",
+    description: "Endurance connects AI to your systems and teaches it the rules your team works by. See how brainOS helps your team know what needs attention.",
   },
   "/use-cases": {
     title: "AI Workflow Examples by Industry | brainOS",
@@ -147,16 +148,16 @@ export const publicPages = {
     image: margins,
   },
   "/about": {
-    title: "About Endurance AI Labs | brainOS, Margins and Our Team",
-    description: "Meet the San Francisco team behind brainOS, Financial Ops, Margins, Endurance CRM and Looking Glass. See what each product does and who uses it.",
+    title: "About Endurance AI Labs | Our Founders and the Story of brainOS",
+    description: `Meet ${founderNames}, the founders of Endurance AI Labs. See how a prototype at a real estate firm shaped the way we build brainOS.`,
   },
   "/values": {
     title: "Our Values | Endurance AI Labs",
     description: "Be less dumb. Be of service. Get the job done. Read the three core values that guide our team at Endurance AI Labs.",
   },
   "/book": {
-    title: "Book a 30-Minute Workflow Assessment | Endurance AI Labs",
-    description: "Walk through a Margins pay run, freight billing, dispatch or an AI pilot budget with Endurance. Choose a task and agree on a test in 30 minutes.",
+    title: "Book a 30-Minute brainOS Walkthrough | Endurance AI Labs",
+    description: "Walk through a pay run, freight bill, dispatch order or pilot budget with Alex or Ramzy. In 30 minutes, agree on one test and who should check the result.",
   },
   ...buyerPages,
   ...industryPages,

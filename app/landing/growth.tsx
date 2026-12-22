@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type MouseEvent } from "react";
+import { Stack } from "@astryxdesign/core/Stack";
 import { ArrowRight, Calculator, RotateCcw, X } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { WORKING_DAYS, WORKING_WEEKS, weeklyTaskHours } from "../brain-os/use-cases/time-savings";
@@ -33,7 +34,7 @@ function Walkthrough({ savings, inDialog = false }: { savings: ReturnType<typeof
       <p>{savings.h || savings.m
         ? <>What would your team do with <strong>{timeBack(savings)}</strong> a week?</>
         : "Which tasks take up the most time each week?"}</p>
-      <p>Bring one recurring task and the time it takes today.</p>
+      <p>We’ll help you check the estimate against a job you’ve finished.</p>
       <a className={inDialog ? "btn" : "inline"} href="/book" data-workflow="Time savings estimate" onClick={event => {
         if (inDialog && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
           event.currentTarget.closest("dialog")?.close();
@@ -107,18 +108,21 @@ export function Growth() {
     <section className="pm-section pm-growth" id="growth" aria-labelledby="growth-title">
       <div className="pm-width">
         <div className="story">
-          <h2 id="growth-title">What’s one workflow worth?</h2>
-          <p className="lead">Start with the time you save after review and corrections. Then check whether it covers setup and monthly fees.</p>
+          <h2 id="growth-title">When do you stop the clock?</h2>
+          <p className="lead">When the estimate is ready to send. If a ten-minute estimate takes one minute to draft and four to check, you’ve saved five.</p>
+          <p className="lead">Our goal is to show a return on one task in 90 days, counting software, setup and review.</p>
           <button type="button" className="quiet pm-estimate" aria-haspopup="dialog" aria-controls="savings-dialog"
             onClick={openCalculator}>
             <Calculator aria-hidden="true"/>Estimate time savings
           </button>
-          <GuideLink className="inline" href="/tools/ai-agent-roi">Free AI agent ROI calculator <ArrowRight aria-hidden="true"/></GuideLink>
+          <GuideLink className="inline" href="/tools/ai-agent-roi">Compare savings with costs <ArrowRight aria-hidden="true"/></GuideLink>
+          <GuideLink className="inline" href="/tools">Find your industry calculator</GuideLink>
+          <GuideLink className="inline" href="/research/workflow-costs">See four cost examples</GuideLink>
         </div>
         <figure className="pm-weekly">
           <button type="button" className="pm-clock" aria-haspopup="dialog" aria-controls="savings-dialog"
             onClick={openCalculator} title="Open time savings calculator">
-            <span className="pm-clock-title">Time back each week</span>
+            <Stack as="span" className="pm-clock-title" gap={0}>Weekly savings estimate</Stack>
             <span className="pm-clock-face">
               <ClockUnit value={shownHours} previous={clock.previous?.h} unit="Hours"/>
               <span className="pm-clock-dots"/>
@@ -127,8 +131,8 @@ export function Growth() {
           </button>
           <figcaption>
             {clock.previous ? <Walkthrough savings={clock.current}/> : <>
-              What if <strong>{people === 1 ? "one person" : `${people} people`}</strong> {people > 1 && "each "}saved{" "}
-              <strong>{daily} {daily === 1 ? "minute" : "minutes"} a day</strong> on data entry, reports and follow-ups?
+              <strong>{people} {people === 1 ? "person" : "people"}</strong> saving{" "}
+              <strong>{daily} {daily === 1 ? "minute" : "minutes"} a day</strong>{people > 1 && " each"} for {WORKING_DAYS} days.
             </>}
           </figcaption>
         </figure>

@@ -207,7 +207,7 @@
   flex: 1;
   min-height: 190px;
   background: linear-gradient(to bottom, transparent 65%, var(--panel) 100%),
-    url(/assets/port.webp) 74% 43% / cover no-repeat;
+    url(/assets/home/drafting-table.webp) 42% 43% / cover no-repeat;
 }
 .topics { padding: 16px var(--pad) 32px; }
 .topics h2, .details h3 { font-weight: 520; font-size: 26px; line-height: 1.18; letter-spacing: -.04em; }
@@ -288,7 +288,7 @@
   .intro { margin-bottom: 28px; }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .agenda { display: grid; grid-template-columns: 42% 1fr; }
-  .port { background-image: linear-gradient(to right, transparent 78%, var(--panel)), url(/assets/port.webp); }
+  .port { background-image: linear-gradient(to right, transparent 78%, var(--panel)), url(/assets/home/drafting-table.webp); }
   .topics { padding: 24px; }
   .topics ul { gap: 12px; margin-top: 16px; }
   .calendar, .times { padding-block: 20px; }
@@ -326,7 +326,7 @@
   .list > button svg { display: none; }
   .format button { width: 42px; height: 28px; }
   .agenda { display: flex; }
-  .port { min-height: 200px; background-image: linear-gradient(to bottom, transparent 65%, var(--panel)), url(/assets/port.webp); }
+  .port { min-height: 200px; background-image: linear-gradient(to bottom, transparent 65%, var(--panel)), url(/assets/home/drafting-table.webp); }
   .topics { padding: 10px var(--pad) 24px; }
   .details, .status { min-height: 405px; padding-block: 28px; }
   .details h3 { font-size: 23px; }
@@ -344,3 +344,6 @@
 @media (prefers-reduced-motion: reduce) {
   .layout :is(button, a, svg) { transition: none; animation: none; }
 }
+
+.introNote {color:var(--soft); font-size:1rem; line-height:1.48; margin-bottom:var(--spacing-5); text-wrap:pretty}
+.agenda .port {background-position:40% 45%}

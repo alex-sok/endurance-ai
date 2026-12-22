@@ -75,11 +75,11 @@ export function reviewPlan(topic = ""): Plan {
   };
   return {
     title: "Book a live demo",
-    prompt: "Which tools do you use, and where does work get stuck?",
+    prompt: "We check every revised drawing by hand before we send it to the field.",
     steps: [
-      "Pick a workflow that slows your team down.",
-      "Trace one result back to its source.",
-      "Decide which steps your team needs to approve.",
+      "What did your team have to check by hand?",
+      "What could AI handle in the tools you use?",
+      "How would you check the result?",
     ],
   };
 }

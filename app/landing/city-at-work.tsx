@@ -19,9 +19,9 @@ const locations = [
     href: "/use-cases/real-estate/workflows/property-diligence",
   },
   {
-    name: "Construction", style: styles.crane, app: "cn-change-orders",
-    task: "Find a signed change order missing from a bill",
-    href: "/use-cases/construction/workflows/change-order-billing",
+    name: "Construction", style: styles.crane, app: "cn-addenda",
+    task: "Check a bid against the latest addendum",
+    href: "/use-cases/construction/workflows/bid-addenda",
   },
   {
     name: "Architecture", style: styles.studio, app: "drawing-review",
@@ -44,8 +44,10 @@ export function CityAtWork() {
   const stage = useRef<HTMLDivElement>(null);
   const drawing = useRef<ReturnType<typeof drawCity> | null>(null);
   const [paused, setPaused] = useState(false);
+  const stopped = useRef(false);
 
   function toggleMotion() {
+    stopped.current = !paused;
     drawing.current?.setPaused(!paused);
     setPaused(!paused);
   }
@@ -59,6 +61,7 @@ export function CityAtWork() {
     void import("./city-figure").then(({ drawCity }) => {
       if (disposed) return;
       drawing.current = drawCity(element, svg);
+      if (stopped.current) drawing.current.setPaused(true);
     });
     return () => {
       disposed = true;
@@ -70,8 +73,8 @@ export function CityAtWork() {
   return (
     <section className={styles.city} id="city" aria-labelledby="city-title">
       <header className={styles.heading}>
-        <h2 id="city-title">A city at work.</h2>
-        <p>Choose a location to try a brainOS workflow.</p>
+        <h2 id="city-title">A city at work</h2>
+        <p>Pick a location to try a task on the factory floor, at a construction site or in an architect’s studio.</p>
       </header>
       {/* Scope the figure around its controls. Hairline's default flat palette
           targets direct SVG children, while this scene lights each face. */}

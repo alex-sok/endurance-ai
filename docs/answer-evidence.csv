@@ -7,8 +7,8 @@ id,path,evidence
 06,/brain-os/technical,Teams|McLeod|confirmation call
 07,/brain-os/use-cases,five people|94 orders|later voided nine
 08,/margins/proof,"Margins|20 duplicate loads|$5,491"
-09,/,brainOS by Endurance AI Labs|invoices
-10,/about,Endurance AI Labs|brainOS|Margins
+09,/,We build brainOS|founded Endurance AI Labs with Sid|invoices
+10,/about,Endurance AI Labs|brainOS|Ramzy Azar|Alex Sok|Sid Bhambhani|Co-founder & CTO|founded Endurance AI Labs in 2025|14 trucks for one shipment
 11,/workflows/carrier-invoice-audit,"$3,310|$3,180|$130|fictional example"
 12,/workflows/detention-recovery,75 minutes|$93.75|$300
 13,/workflows/detention-recovery,signed timestamps|request the missing record
@@ -37,7 +37,7 @@ id,path,evidence
 36,/margins/pricing,two to three days|pilot is free|Payment goes out
 37,/margins/proof,"38,015 audit lines|24,299 loads|per earner"
 38,/brain-os/use-cases,94 orders|later voided nine|13 void
-39,/,one customer reported|30 seconds|two hours
+39,/,one customer reported drafting a truckload plan|30 seconds|two hours|We don’t have a time for the review.
 40,/guides/freight-commission-audit,"$1,150|worked example|$5,491"
 CN01,/use-cases/construction/workflows/wip-schedules,Multiply the revised contract value by the|balance calls for a billing review.|WIP schedules
 CN02,/use-cases/construction/workflows/wip-schedules,"Fictional record|At 68% complete a $150,000 job has earned|Billing of $90,000 leaves $12,000 underbilled.|Project controller"
@@ -64,8 +64,8 @@ CN22,/use-cases/construction/integrations/pay-applications,Project executive|nei
 CN23,/use-cases/construction/compare/pay-applications,Every schedule line uses the same retention|Billing module|Run a period with separate retention|retained balance against the certified application.
 CN24,/use-cases/construction/compare/pay-applications,dollars of unexplained difference per certificate|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
 CN25,/use-cases/construction/workflows/bid-addenda,Compare the latest issued schedule with the|a reference to each changed item.|Bid addenda
-CN26,/use-cases/construction/workflows/bid-addenda,Fictional record|Addendum 3 increases hardware from 42 to 48|to 48 sets. Reprice six sets.|Lead estimator
-CN27,/use-cases/construction/workflows/bid-addenda,Six sets already included|The takeoff now shows 48 sets. Keep|extra six from the repricing list.
+CN26,/use-cases/construction/workflows/bid-addenda,"Fictional record|Addendum 3 raises the count from 42 to 48 sets|If the takeoff still says 42, price six more.|If it says 48, they’re already counted.|Lead estimator"
+CN27,/use-cases/construction/workflows/bid-addenda,Six sets already included|The takeoff now shows 48 sets.|Adding six again would put 54 sets in the bid.
 CN28,/use-cases/construction/integrations/bid-addenda,"Bid documents and takeoffs|bid package, addendum number, hardware mark and unit|Proposed pilot|read-only access|Confirm the connection with Endurance"
 CN29,/use-cases/construction/integrations/bid-addenda,Send a reissued schedule that renumbers an|match before counting it as additional scope.
 CN30,/use-cases/construction/integrations/bid-addenda,Lead estimator|neither the record nor a summary|writes disabled
@@ -88,8 +88,8 @@ MF06,/use-cases/manufacturing/integrations/supplier-invoice-matching,Receiving l
 MF07,/use-cases/manufacturing/compare/supplier-invoice-matching,Receipts use the same units and item|ERP matching rules|Test one split shipment with a|the missing receipt without releasing payment.
 MF08,/use-cases/manufacturing/compare/supplier-invoice-matching,duplicate receipts and false quantity holds per batch|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
 MF09,/use-cases/manufacturing/workflows/production-shortages,"Subtract usable, unreserved stock from the run|they are available for that run.|Production shortages"
-MF10,/use-cases/manufacturing/workflows/production-shortages,"Fictional record|Friday’s run needs 120 housings. Only 92 are|92 are available, leaving 28 short.|Production planner"
-MF11,/use-cases/manufacturing/workflows/production-shortages,12 housings reserved elsewhere|Only 80 housings remain available for Friday.|Ask planning to check replenishment dates.
+MF10,/use-cases/manufacturing/workflows/production-shortages,"Fictional record|Monday’s run needs 120 housings.|the planner counted 92.|a shortage of 28.|Production planner"
+MF11,/use-cases/manufacturing/workflows/production-shortages,12 housings reserved elsewhere|Only 80 housings remain available for Monday.|The shortage grows to 40.|Ask planning to check replenishment dates.
 MF12,/use-cases/manufacturing/integrations/production-shortages,"Inventory and production planning|plant, part, production order and need date|Proposed pilot|read-only access|Confirm the connection with Endurance"
 MF13,/use-cases/manufacturing/integrations/production-shortages,Add a delivery due the following Monday.|inbound and keep Friday’s uncovered quantity unchanged.
 MF14,/use-cases/manufacturing/integrations/production-shortages,Production planner|neither the record nor a summary|writes disabled
@@ -232,7 +232,7 @@ AR30,/use-cases/architecture-firms/integrations/unbilled-design-work,Project man
 AR31,/use-cases/architecture-firms/compare/unbilled-design-work,All time and invoice corrections sit in|Project accounting report|Use one corrected time entry and|that fee usage is reported independently.
 AR32,/use-cases/architecture-firms/compare/unbilled-design-work,unbilled balances that cannot be traced to a time entry|Setup plus 12 months|written quote|Workflow apps and onboarding are separate
 AR33,/use-cases/architecture-firms/workflows/drawing-revision-review,"Record the door mark, both source references|lead without choosing a technical rating.|Drawing revision review"
-AR34,/use-cases/architecture-firms/workflows/drawing-revision-review,Fictional record|Door D14 has conflicting ratings on the schedule|schedule and specification. Resolve before resubmission.|Design lead
+AR34,/use-cases/architecture-firms/workflows/drawing-revision-review,Fictional record|The schedule and specification disagree about door D14.|The design lead still has to check both references.|Design lead
 AR35,/use-cases/architecture-firms/workflows/drawing-revision-review,A corrected sheet is uploaded|Compare D14 again against the current specification.|design lead verifies the coordinated documents.
 AR36,/use-cases/architecture-firms/integrations/drawing-revision-review,"Drawing sets and review letters|project, door mark, issue set and specification section|Proposed pilot|read-only access|Confirm the connection with Endurance"
 AR37,/use-cases/architecture-firms/integrations/drawing-revision-review,Reuse D14 in a separate building. Require|building and issued set before routing it.
