@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { isReportTime, trafficReport, reportDay, metricsReader, scheduledTraffic, zone } from "../lib/website-traffic.ts";
+import { isReportTime, trafficReport, reportDay, scheduledTraffic, zone } from "../lib/website-traffic.ts";
 import { postTraffic } from "../lib/traffic-delivery.ts";
 
 const scope = { ownerId:"team_example", projectIds:["prj_example"] };
@@ -58,21 +58,18 @@ test("empty browser data is unavailable, truncated or failed request data is nev
   await assert.rejects(trafficReport(now,scope,async q => answer(q,[row("/","","",null)])),/Incomplete/);
 });
 
-test("reader only uses the Vercel metrics API and keeps credentials out of errors", async t => {
-  t.mock.method(globalThis,"fetch",async (url,options) => {
-    assert.equal(url.origin+url.pathname,"https://api.vercel.com/v1/observability/metrics");
-    assert.equal(options.redirect,"error");
-    assert.equal(options.headers.Authorization,"Bearer test");
-    return new Response("private error",{status:403});
-  });
-  await assert.rejects(metricsReader("test")({scope}),/^Error: Metrics rejected query \(403\)$/);
+test("the project reader rejects missing credentials and never logs the upstream error", async t => {
+  assert.throws(() => scheduledTraffic(now,scope,""), /credential missing/);
+  const calls = t.mock.method(globalThis,"fetch",async () =>
+    Response.json({error:{message:"Bad parameter: private details"}},{status:400}));
+  await assert.rejects(scheduledTraffic(now,scope,"fixture"),/^Error: Web Analytics rejected query \(400\) query$/);
+  assert.equal(calls.mock.callCount(),5);
 });
 
-test("a website token without team metrics uses the production Web Analytics API", async t => {
+test("the website token is only sent to production Web Analytics aggregate endpoints", async t => {
   const requests = [];
   t.mock.method(globalThis,"fetch",async (url,options) => {
     requests.push([url,options]);
-    if (options.method === "POST") return new Response("restricted",{status:403});
     const {by,since,until} = Object.fromEntries(url.searchParams);
     const old = since.startsWith("2026-12-13");
     const data = {
@@ -90,25 +87,23 @@ test("a website token without team metrics uses the production Web Analytics API
   assert.match(text,/ChatGPT \(3\).*3 views from AI tools/);
   assert.match(text,/2 demo interactions/);
   assert.doesNotMatch(text,/private|mission|!channel|fixture/);
-  const gets = requests.filter(([,options])=>options.method==="GET");
-  assert.equal(gets.length,5);
+  assert.equal(requests.length,5);
   for (const [url,options] of requests) {
     assert.equal(url.origin,"https://api.vercel.com");
     assert.equal(url.searchParams.get("projectId"),scope.projectIds[0]);
     assert.equal(url.searchParams.get("teamId"),scope.ownerId);
     assert.equal(options.redirect,"error");
-    if (options.method === "GET") {
-      assert.match(url.pathname,/^\/v1\/query\/web-analytics\/(visits|events)\/aggregate$/);
-      assert.equal(url.searchParams.get("filter"),"environment eq 'production'");
-      assert.match(url.searchParams.get("until"),/T07:59:59.999Z$/);
-    }
+    assert.equal(options.method,"GET");
+    assert.equal(options.headers.Authorization,"Bearer fixture");
+    assert.match(url.pathname,/^\/v1\/query\/web-analytics\/(visits|events)\/aggregate$/);
+    assert.equal(url.searchParams.get("filter"),"environment eq 'production'");
+    assert.match(url.searchParams.get("until"),/T07:59:59.999Z$/);
   }
 });
 
 test("do not post false zeroes on missing opt-ins, incomplete days or rejected credentials", async t => {
   let mode = "empty";
-  t.mock.method(globalThis,"fetch",async (url,options) => {
-    if (options.method === "POST") return Response.json({error:{message:"Bad parameter: secret details"}},{status:400});
+  t.mock.method(globalThis,"fetch",async url => {
     if (mode === "denied") return Response.json({error:{message:"Permission denied: secret details"}},{status:403});
     const {by,since,until} = Object.fromEntries(url.searchParams);
     return Response.json({version:1,query:{since,until:mode==="partial"?since:new Date(Date.parse(until)+1),groupBy:[by]},data:[]});
