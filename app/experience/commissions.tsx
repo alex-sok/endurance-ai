@@ -1,3 +1,6 @@
+import { BANDS, PRICE } from "@/components/margins/pricing-content";
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
 import { CalendarDays, Check, CircleAlert, Layers3, Plus, ReceiptText, ShieldCheck } from "lucide-react";
@@ -253,12 +256,15 @@ export function Commissions() {
     <ProductStory
       product="margins"
       title={["Freight broker", "commission software."]}
-      description="Margins calculates freight broker commissions from your TMS, checks for duplicate payments across weekly runs and tracks each broker’s share of a split load."
+      description={<>
+        Test Margins free for two to three days with a TMS export, your split rules and a closed pay run.
+        {" "}<Link className="inline" type="inherit" hasUnderline href="/margins/proof#counting">One brokerage stopped 20 duplicate loads</Link> before payment.
+        {" "}{BANDS[0].monthly} a month for {BANDS[0].range} weekly payees, plus {PRICE.implementation} for setup.
+      </>}
       actions={
         <>
-          <a className="btn" href={HERO.fillHref}>
-            Open the live demo
-          </a>
+          <Link className="btn" href={commercialMeeting("/margins").href}>Start a free pilot</Link>
+          <Link className="story-link" href={HERO.fillHref}>Open the live demo</Link>
           <a className="story-link" href="/margins/pricing">
             See pricing
           </a>
@@ -274,6 +280,10 @@ export function Commissions() {
           </p>
         </StoryIntro>
         <PayReview />
+        <Text as="p">
+          Margins calculates each split and checks for repeat payments across weekly runs. Compare the results alongside your existing payroll process.{" "}
+          <Link className="inline" hasUnderline href="/compare/margins-vs-tms">Compare commission software with your TMS report</Link>.
+        </Text>
         <nav className="pay-index" aria-label="On this page">
           {BEATS.map(({ slug }, i) => (
             <a key={slug} href={"#" + slug}>
@@ -348,6 +358,9 @@ export function Commissions() {
       <section className="story-wrap story-section pay-pilot" id="pilot">
         <StoryIntro title={PILOT.title}>
           <p>{PILOT.lede}</p>
+          <Text as="p">The pilot takes two to three days on your loads. A deployment covers one brokerage. Another brokerage requires separate integration work.{" "}
+            <Link className="inline" hasUnderline href="/margins/pricing#controller-plan">Prepare the payroll review with your controller</Link>.
+          </Text>
         </StoryIntro>
         <div className="story-trio">
           {PILOT.outcomes.map((item) => (

@@ -45,6 +45,7 @@ export function UnbilledReport({ booking }: { booking: string }) {
       <Text as="p">Use the same cutoff and complete charge history for both lists. Give each provider and customer account its own ID. Use a separate code for each stop’s charges. Only include authorized amounts after waivers.</Text>
       <Link hasUnderline href="/tools/accessorial-revenue">Calculate unbilled accessorial charges</Link>
       <Link hasUnderline href="/workflows/proof-of-delivery#pod-request">Request a missing signature page</Link>
+      <Link hasUnderline href="/pilots/freight-brokerage">Audit freight revenue leakage before invoicing</Link>
       <Link hasUnderline href={booking}>Review a freight bill with Endurance</Link>
     </Stack>
     <Stack gap={3}>

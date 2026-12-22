@@ -1,3 +1,5 @@
+import { ControllerPlan } from "@/app/freight-review/controller-plan";
+import { AuditExample } from "@/app/freight-review/audit-example";
 import { GuideLink } from "@/app/guides/guide-link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Download, Plus } from "lucide-react";
@@ -34,6 +36,8 @@ export default async function Pilot(props: Props) {
   const slug = await find(props);
   const plan = planFor(slug);
   const page = pilotPath(slug);
+  const freight = slug === "freight-brokerage";
+  const headline = freight ? "Freight revenue leakage audit for brokers and 3PLs" : plan.title;
   const brief = buying[slug];
   const calculator = calculatorFor(slug);
   const { tool } = reading[slug];
@@ -42,31 +46,52 @@ export default async function Pilot(props: Props) {
     <StructuredData graph={[productPage(page, "/"), {
       "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Industry pilot kits", item: SITE_URL + "/pilots" },
-        { "@type": "ListItem", position: 2, name: plan.title, item: SITE_URL + page },
+        { "@type": "ListItem", position: 2, name: headline, item: SITE_URL + page },
       ],
     }]}/>
     <main id="main" className={`${styles.page} ${ui.pilot}`}>
       <header className="wrap directory-intro">
         <GuideLink className="eyebrow" href="/pilots"><ArrowLeft size={16}/> Industry pilot kits · {plan.industry}</GuideLink>
-        <h1>{plan.title}</h1>
-        <p className="lead">{plan.goal}</p>
-        <Text as="p" display="block" size="lg">{brief.summary}</Text>
+        <h1>{headline}</h1>
+        <p className="lead">{freight
+          ? "Freight revenue leakage occurs when an agreed charge never reaches the shipper’s invoice. Compare load records and supporting documents with posted lines, open drafts, waivers and credits. A billed load can still be missing a fee."
+          : plan.goal}</p>
+        <Text as="p" display="block" size="lg">{freight
+          ? "Start with one shipper and a closed week. Check detention, layover, unloading and truck ordered but not used (TONU) charges. The sample report shows which amounts to review, who needs proof and what was collected."
+          : brief.summary}</Text>
         <div className="actions">
+          {freight ? <>
+            <Link className="btn" href="#charge-review">Try the audit</Link>
+            <Link hasUnderline href="#controller-plan">Build a controller review</Link>
+            <Link hasUnderline href={focus.href}>Review a month of freight billing</Link>
+          </> : <>
           <a className="btn" href={kitPath(slug)} data-pilot-kit="" download><Download size={17}/>Download pilot kit</a>
           <a className="inline" href="#checklist">Run the six checks</a>
           <Link hasUnderline href="#quote">Compare vendor quotes</Link>
           <Link hasUnderline href="#approval">Plan the approval</Link>
           <Link hasUnderline href="#decision-date">Set a signature date</Link>
+          </>}
         </div>
-        <p className="source-line">ZIP · Four fictional records, a separate CSV answer key and an implementation checklist</p>
+        {!freight && <p className="source-line">ZIP · Four fictional records, a separate CSV answer key and an implementation checklist</p>}
       </header>
+      {freight && <AuditExample/>}
       <section className="wrap chapter ledger" id="test-records">
         <div>
           <p className="eyebrow">01 · Read-only exercise</p>
-          <h2>Review each record</h2>
+          <h2>{freight ? plan.title : "Review each record"}</h2>
+          {freight && <Stack gap={3} hAlign="start">
+            <Text as="p">{plan.goal}</Text>
+            <Link className="btn" href={kitPath(slug)} data-pilot-kit="" download>Download pilot kit</Link>
+            <Text as="p" type="supporting">ZIP · Four separate fictional records, a CSV answer key and an implementation checklist</Text>
+            <Link hasUnderline href="#checklist">Run the six checks</Link>
+            <Link hasUnderline href="#quote">Compare vendor quotes</Link>
+            <Link hasUnderline href="#approval">Plan the approval</Link>
+            <Link hasUnderline href="#decision-date">Set a signature date</Link>
+          </Stack>}
           <p className={ui.intro}>Start with 01-records.csv. Compare your result with the answer key below. A blank means a record is missing.</p>
         </div>
         <div className="ledger-text">
+          {freight && <Text as="p">{brief.summary}</Text>}
           <h3>Review owner</h3><p>{plan.owner}</p>
           <h3>Source records</h3><p>{plan.inputs}.</p>
           <h3>Calculation</h3><p>{plan.method}</p>
@@ -100,6 +125,7 @@ export default async function Pilot(props: Props) {
           </ul>
         </div>
       </section>
+      {freight && <ControllerPlan entry="billing" booking={focus.href}/>}
       <section id="quote" className="wrap chapter ledger">
         <Stack gap={3} hAlign="start">
           <Heading level={2}>{brief.question}</Heading>

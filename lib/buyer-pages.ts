@@ -83,8 +83,8 @@ export const buyerPages = {
     type: "article",
   },
   "/compare/margins-vs-tms": {
-    title: "Margins vs. TMS Commission Reports | Endurance",
-    description: "Compare TMS commission reports, Strong Tower CheckPoint and Margins. Check split rules, pricing and duplicate payments across closed pay runs.",
+    title: "Freight Broker Commission Software vs. TMS Reports",
+    description: "Compare Margins, Core Commissions, Revenova PayIQ, Strong Tower CheckPoint, Excel and TMS reports. Download the same closed payroll test for each.",
     type: "article",
   },
 } as const;

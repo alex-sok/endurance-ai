@@ -44,6 +44,7 @@ export function CommissionCalculator({ booking }: { booking: string }) {
       <Text as="p">On load 804, a broker earned 20% of $920, or $184. An approved $130 cost increase reduces the margin to $790. The revised share is $158. Payroll needs to review the $26 difference.</Text>
       <Link hasUnderline href="/workflows/carrier-invoice-audit">Check the carrier’s charge first</Link>
       <Link hasUnderline href="/guides/freight-commission-audit#excel">Audit multiple commissions in Excel</Link>
+      <Link hasUnderline href="/margins">See how Margins checks a full pay run</Link>
       <Link hasUnderline href={booking}>Review a pay run with Endurance</Link>
     </Stack>
     <Stack gap={3}>

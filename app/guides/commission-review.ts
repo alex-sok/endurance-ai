@@ -22,13 +22,18 @@ function signed(s: string) {
 const rows = (data: string) => data.trim().split(/\r?\n/).map(line =>
   line.split(/[,\t]/).map(value => value.trim().toUpperCase()));
 
-function examine(row: Draft, draft: Draft[], history: Paid[]) {
+function examine(row: Draft, draft: Draft[], history: Paid[], directory?: Map<string, Set<string>>) {
   const group = draft.filter(d => d.book === row.book && d.load === row.load);
   const earlier = history.filter(h => h.book === row.book && h.load === row.load && h.broker === row.broker);
   const matches = earlier.filter(h => h.deal === row.deal);
   const prior = matches.reduce((sum, p) => sum + p.paid, 0);
   const base = { ...row, prior, weeks: [...new Set(matches.map(p => p.week))] };
   const hold = (reason: string) => ({ ...base, label: reason, difference: null });
+  if (directory) {
+    const owners = directory.get(row.book + "/" + row.broker);
+    if (!owners) return hold("Missing agent assignment");
+    if (owners.size > 1) return hold("Shared agent code");
+  }
   if (row.book && !history.some(h => h.book === row.book)) return hold("Check missing book history");
   if (group.some(d => d.margin !== row.margin)) return hold("Check conflicting margins");
   if (new Set(group.map(d => d.broker)).size !== group.length) {
@@ -46,11 +51,27 @@ function examine(row: Draft, draft: Draft[], history: Paid[]) {
   return { ...base, difference, label };
 }
 
-export function reviewRuns(closed: string, current: string, separateBooks = false) {
+export function reviewRuns(closed: string, current: string, separateBooks = false, roster?: string) {
   if (!closed.trim() || !current.trim()) return { error: "Enter both closed payments and the draft to compare runs." };
   const history: Paid[] = [], draft: Draft[] = [];
   function readBook(fields: string[]) {
     return separateBooks ? fields.shift() ?? "" : "";
+  }
+  const directory = roster === undefined ? undefined : new Map<string, Set<string>>();
+  if (directory && roster !== undefined) {
+    const people = rows(roster);
+    if (people.length > 250) return { error: "Use at most 250 assignments." };
+    for (const [index, fields] of people.entries()) {
+      const book = readBook(fields);
+      if ((separateBooks && !validId(book)) || fields.length !== 2 || !fields.every(validId)) {
+        return { error: "Check the IDs on assignment row " + (index + 1) + "." };
+      }
+      const [agent, person] = fields;
+      const key = book + "/" + agent;
+      const owners = directory.get(key) ?? new Set<string>();
+      owners.add(person);
+      directory.set(key, owners);
+    }
   }
   const priorRows = rows(closed), draftRows = rows(current);
   if (priorRows.length > 250 || draftRows.length > 250) return { error: "Use at most 250 rows in each list." };
@@ -80,5 +101,5 @@ export function reviewRuns(closed: string, current: string, separateBooks = fals
     }
     draft.push({ book, load, broker, deal, margin, share, amount: Math.round(margin * share / 10000) + adjustment });
   }
-  return { results: draft.map(row => examine(row, draft, history)) };
+  return { results: draft.map(row => examine(row, draft, history, directory)) };
 }

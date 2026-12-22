@@ -1,4 +1,5 @@
 import { Link } from "@astryxdesign/core/Link";
+import { FinanceStudy } from "@/app/freight-review/finance-study";
 import { ProviderStudy } from "@/app/freight-review/section";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { BlindReview } from "./blind-review";
@@ -49,6 +50,8 @@ export default function FreightResearch() {
             <a href="#workload">Review workload</a><a href="#adoption">Participation</a><a href="#usage">Questions</a>
             <a href="#cite">Cite the findings</a><a href="#duplicate-loads-chart">Download chart</a>
             <a href="#observations">Methods and disclosure</a><a href="#tests">Four fictional tests</a>
+            <Link href="#billing-study">12 billing charges</Link>
+            <Link href="#payroll-study">Eight payroll lines</Link>
             <Link href="#provider-study">40 logistics decisions</Link>
             <a href="#document-tests">16 document images</a>
             <a href={download} download><Download size={17}/>Download the data · CSV</a>
@@ -116,6 +119,7 @@ export default function FreightResearch() {
             <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/margins/pricing">Price a weekly run</GuideLink><GuideLink href="/compare/margins-vs-tms">Test your TMS against a repeat</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
           </div>
         </section>
+        <FinanceStudy/>
         <ProviderStudy/>
         <BlindReview/>
         <DocumentTests/>

@@ -74,7 +74,7 @@ export const comparisons: Record<ComparisonPath, Comparison> = {
     kind: "comparison",
     label: "Margins vs. TMS reports",
     alternative: "Native TMS report",
-    headline: "Can your TMS handle broker commissions on its own?",
+    headline: "Freight broker commission software or a TMS report?",
     answer: "Use the existing TMS report if payroll can reproduce every split, review exceptions and retrieve a closed statement after a rule changes. Compare Margins when those steps depend on separate files or manual checks. Margins works alongside the TMS.",
     example: "Choose a load shared by two earners and change one split with a future effective date. Reopen the old week, then run the new week. Check both statements and verify the original payout is unchanged. Repeat with a duplicate row.",
     rows: [

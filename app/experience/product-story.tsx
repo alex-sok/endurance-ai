@@ -23,7 +23,7 @@ export function ProductStory({
 }: {
   product: keyof typeof products;
   title: [string, string];
-  description: string;
+  description: ReactNode;
   actions: ReactNode;
   children: ReactNode;
 }) {

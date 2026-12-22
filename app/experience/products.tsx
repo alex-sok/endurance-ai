@@ -1,3 +1,7 @@
+import { Link } from "@astryxdesign/core/Link";
+import { Text } from "@astryxdesign/core/Text";
+import { DecisionDate } from "../enterprise/decision-date";
+import { ControllerPlan } from "../freight-review/controller-plan";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { FileText, Library, MessagesSquare, NotebookText, Play, Plus, ScrollText } from "lucide-react";
 import { LedgerArt } from "./commissions";
@@ -10,6 +14,7 @@ import {
   BUYS_BLOCK,
   FAQ,
   LINE_BLOCK,
+  PRICE,
   PRICE_BLOCK,
   PRICING_HERO,
   TRUST_BLOCK,
@@ -204,6 +209,7 @@ export function CommissionPricing() {
           <p className="eyebrow">Freight commissions</p>
           <h1>Margins pricing</h1>
           <p className="lead">{PRICING_HERO.lede}</p>
+          <Link hasUnderline className="inline" href="#controller-plan">Build a first-year payroll review for finance</Link>
         </div>
         <PriceGuide>
           <RateTable bands={BANDS} title={PRICE_BLOCK.title} />
@@ -212,6 +218,14 @@ export function CommissionPricing() {
             <p className="price-source">{PRICE_BLOCK.colophon}</p>
             <p>At one brokerage, Margins flagged 20 duplicate loads before payment across 20 weekly runs covering 24,299 priced loads. Potential duplicate payments totaled about $5,491. <a className="inline" href="/margins/proof#counting">See how the brokerage counted them</a> or <a className="inline" href="/research/freight-operations#payroll">check the calculation</a>.</p>
           </aside>
+          <section className="story-wrap story-section" id="weekly-payees">
+            <StoryIntro title="What does commission software cost for 50 to 100 payees?">
+              <Text as="p">At 50, 60 or 70 weekly payees, the annual subscription is {BANDS[1].annual}. At 71 or 100, it is {BANDS[2].annual}. Count people paid on closed runs. The band at signature stays fixed for twelve months. Confirm the renewal count and price in writing.</Text>
+              <Text as="p">Implementation costs {PRICE.implementation} before credits. For fewer than 25 or more than 275 payees, ask about fit and request a written price.{" "}
+                <Link hasUnderline className="inline" href="/workflows/commission-reconciliation#commission-budget">Calculate payroll hours needed to cover the fee</Link>.
+              </Text>
+            </StoryIntro>
+          </section>
           <section className="story-wrap story-section" id="year">
             <StoryIntro title={YEAR_BLOCK.title}>
               <p>{YEAR_BLOCK.note}</p>
@@ -258,8 +272,14 @@ export function CommissionPricing() {
               <p>Margins pricing depends on weekly payees. <a className="inline" href="/pricing">brainOS pricing</a> depends on usage and integrations. Workflow apps are separate, and onboarding is quoted separately. Ask for a written quote.</p>
             </StoryIntro>
           </section>
-          <StoryClose booking={commercialMeeting("/margins/pricing").href} title="Start with one workflow." />
         </PriceGuide>
+        <ControllerPlan entry="payroll" booking={commercialMeeting("/margins/pricing").href}/>
+        <DecisionDate standalone context={{
+          title: "Freight broker commissions", reviewer: "Payroll lead", sponsor: "Controller",
+          test: "Compare a closed statement with two prior pay runs. Check repeats, signed adjustments and split payments.",
+          meeting: commercialMeeting("/margins/pricing").href,
+        }}/>
+        <StoryClose booking={commercialMeeting("/margins/pricing").href} title="Start with one workflow." />
       </main>
     </Frame>
   );
