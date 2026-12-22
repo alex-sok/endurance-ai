@@ -1,3 +1,4 @@
+import { ScopeReview } from "../enterprise/scope-review";
 import { Link } from "@astryxdesign/core/Link";
 import { commercialMeeting, quoteChoices } from "@/app/book/commercial-meetings";
 import { Heading } from "@astryxdesign/core/Heading";
@@ -15,7 +16,7 @@ export const metadata = pageMetadata("/pricing");
 
 export default function Page(){
   const focus = commercialMeeting("/pricing");
-  return <Frame current="/pricing" focus={focus} choices={quoteChoices}>
+  return <Frame current="/pricing" focus={focus} choices={[...quoteChoices, commercialMeeting("/enterprise")]}>
     <StructuredData graph={[productPage("/pricing", "/")]} />
 <main id="main" className="plans">
 <div className="plan-intro wrap">
@@ -63,6 +64,7 @@ export default function Page(){
       <button className="btn ghost" data-signup="" data-plan="Enterprise">
         Request pricing
       </button>
+      <Link className="inline" hasUnderline href="#enterprise-scope">Compare rollout costs</Link>
       <ul>
         <li>Multi-team rollout planning</li>
         <li>Integration and security review</li>
@@ -127,6 +129,7 @@ export default function Page(){
   <p><GuideLink href="/compare">Compare brainOS and Margins with your current process</GuideLink></p>
   <p><GuideLink href="/trust">Check permissions, rollout steps and pilot terms</GuideLink></p>
 </section>
+<ScopeReview pricing meeting={commercialMeeting("/enterprise").href}/>
 </main>
 </Frame>;
 }

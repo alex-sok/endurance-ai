@@ -1,4 +1,5 @@
 import { commercialMeeting } from "@/app/book/commercial-meetings";
+import { BlindReview } from "./blind-review";
 import { DocumentTests } from "./document-tests";
 import { ComponentChecks } from "./component-checks";
 import { ReviewTests } from "./review-tests";
@@ -112,6 +113,7 @@ export default function FreightResearch() {
             <nav className={ui.links} aria-label="Research resources"><a href={download} download>Download CSV</a><GuideLink href="/case-studies">Case studies</GuideLink><GuideLink href="/margins/pricing">Price a weekly run</GuideLink><GuideLink href="/compare/margins-vs-tms">Test your TMS against a repeat</GuideLink><GuideLink href="/tools">Try the calculators</GuideLink></nav>
           </div>
         </section>
+        <BlindReview/>
         <DocumentTests/>
         <ComponentChecks/>
         <ReviewTests/>

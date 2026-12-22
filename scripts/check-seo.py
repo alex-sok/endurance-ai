@@ -486,6 +486,9 @@ def check_evidence(pages):
         hub = "/use-cases/" + slug
         tool, = main[pilot] & calculators
         kit_tools[pilot] = tool
+        assert "proposal" in pages[tool].ids and "Download CFO proposal (TXT)" in copy[tool], tool
+        assert {agent_roi + "#quotes", pilot + "#decision-date"} <= main[tool], tool
+        assert "2027-03-31" in pages[tool].main_date_inputs, tool
         guide, = main[hub] & finance_examples.keys()
         assert {pilot, tool} <= main[hub] and {pilot, guide} <= main[tool], hub
         assert tool in main[guide], guide
@@ -518,6 +521,22 @@ def check_evidence(pages):
     plans = {p for p in industry_articles if "/integrations/" in p}
     comparisons = {p for p in industry_articles if "/compare/" in p}
     assert len(plans) == len(comparisons) == 55
+    for path in comparisons:
+        assert "break-even-volume" in pages[path].ids and agent_roi + "#quotes" in main[path], path
+        assert "Download volume review (TXT)" in copy[path], path
+    exercises = {p for p in industry_articles if "pilot-decision" in pages[p].ids}
+    assert len(exercises) == 81 and len({p.split("/")[-1] for p in exercises}) == 27
+    for path in exercises:
+        assert "Download pilot decision (TXT)" in copy[path] and "Review owner" in copy[path], path
+        if path.endswith(("/field-ticket-billing", "/vendor-visit-verification")):
+            assert "/pilots/" + path.split("/")[2] + "#decision-date" in main[path], path
+    assert "blind-review" in pages[research].ids and "Start 16 cases" in copy[research]
+    for path in ["/financial-ops", "/financial-ops/duplicate-invoices", "/workflows/carrier-invoice-audit", "/brain-os/use-cases"]:
+        assert "document-finding" in pages[path].ids, path
+        assert {research + "#blind-review", research + "#document-tests", "/resources/document-decisions.csv"} <= main[path], path
+    for path in ["/pricing", "/products"]:
+        assert "enterprise-scope" in pages[path].ids and "/book?assessment=page.enterprise" in main[path], path
+        assert "$23,800.00" in copy[path] and "$29,900.00" in copy[path], path
     assert plans | comparisons <= main["/compatibility"], "Missing read-only plan or cost comparison"
     cases, failures, responses = set(), set(), set()
     for path in plans:
