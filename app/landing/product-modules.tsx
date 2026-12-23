@@ -44,7 +44,7 @@ export function Founders() {
 const steps = [
   [CalendarDays, "The first 30 minutes", "Walk Alex or Ramzy through a job you finished. Where did someone have to stop and check?"],
   [FileSearch, "Two weeks on site", "If we work together, we sit with your team and follow the job across screens, emails and conversations. We measure what it takes today."],
-  [ClipboardList, "An eight-step roadmap", "Back in the lab, we rank the opportunities by expected return. You see the cost and projected savings for each step before you commit to a build."],
+  [ClipboardList, "An eight-step roadmap", "We work out what each job costs today, what we think could change and how we’d measure the difference. You see the numbers before deciding what to build."],
   [ListChecks, "The first build", "We take the top task and try it on jobs you’ve finished. Does it still save time once your team has checked the work and made corrections?"],
 ] as const;
 
@@ -55,7 +55,8 @@ export function Delivery() {
         <h2 id="work-title">Yesterday’s work makes a remarkably good test.</h2>
         <Stack className="pm-intro" gap={3}>
           <p>You know what happened. You know what mattered. You know where a less experienced colleague might have made a mistake.</p>
-          <p>That makes it an excellent place to begin teaching AI how your business works.</p>
+          <p>That gives us a useful first experiment. Would brainOS have caught it?</p>
+          <p>We’ll show you how to find out.</p>
         </Stack>
         <Stack className="pm-specs" gap={0}>
           <Stack className="pm-spec-nav" gap={0} hAlign="start">

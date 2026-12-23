@@ -146,7 +146,8 @@ export function WorkflowExamples({ choice, onSelect }: PickerProps) {
         <Stack className="pm-intro" gap={3}>
           <p>On Friday morning, the warehouse counted {onHand} parts. By Friday afternoon, another job had reserved {reserved}.</p>
           <p>The warehouse still had {onHand}. The production team could use {available}.</p>
-          <p>Much of what makes a business difficult to run lives in distinctions like this. brainOS learns where to look for them.</p>
+          <p>The warehouse and the production planner are both right. They’re counting different things.</p>
+          <p>brainOS learns which count matters for the job at hand.</p>
         </Stack>
         <Stack id="example-picker" direction="horizontal" gap={0} role="group" aria-label="Choose an industry sample">
           {sampleIds.map(id =>

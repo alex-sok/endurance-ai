@@ -6,7 +6,7 @@ import { ArrowRight, Pause, Play, Plus } from "lucide-react";
 import { GuideLink } from "@/app/guides/guide-link";
 import { asset } from "@/lib/asset";
 import { Rigging } from "./harbor";
-import { heroArtwork, heroScenes, initialShowcase, updateShowcase, type IndustryId } from "./hero-scenes";
+import { heroArtwork, heroScenes, initialShowcase, updateShowcase, type HeroScene } from "./hero-scenes";
 import { FieldTest } from "./field-test";
 import { WorkflowExamples } from "./workflow-examples";
 import { IndustryReview } from "./industry-review";
@@ -31,7 +31,7 @@ function SceneMotion({ source, playing }: { source: string; playing: boolean }) 
   );
 }
 
-export function IndustryShowcase({ meetings }: { meetings: string[] }) {
+export function IndustryShowcase({ generalMeeting, meetings }: { generalMeeting: string; meetings: string[] }) {
   const hero = useRef<HTMLElement>(null);
   const [canAnimate, setCanAnimate] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -39,7 +39,7 @@ export function IndustryShowcase({ meetings }: { meetings: string[] }) {
   const [pinned, setPinned] = useState(false);
   const [canRotate, setCanRotate] = useState(false);
   // Update the example immediately, even when the selected photo is still loading.
-  const [{ selected, displayed, loaded, step, sample }, dispatch] = useReducer(updateShowcase, initialShowcase);
+  const [{ selected, displayed, loaded, step, sample, meetingIndex }, dispatch] = useReducer(updateShowcase, initialShowcase);
   const scene = heroScenes[selected];
   const next = (selected + 1) % heroScenes.length;
   const playing = canAnimate && !paused && !inspecting;
@@ -74,7 +74,7 @@ export function IndustryShowcase({ meetings }: { meetings: string[] }) {
     const openFreight = () => {
       if (!freightTarget()) return;
       setPaused(true);
-      dispatch({ select: "port" });
+      dispatch({ show: "port" });
     };
     openFreight();
     // A direct visit may have scrolled to the shorter server-rendered example.
@@ -93,12 +93,12 @@ export function IndustryShowcase({ meetings }: { meetings: string[] }) {
   useEffect(() => {
     if (!playing || pinned || !canRotate || displayed !== selected || !loaded.includes(next)) return;
     const timer = window.setTimeout(() => {
-      dispatch({ select: heroScenes[next].id });
+      dispatch({ show: heroScenes[next].id });
     }, 6500);
     return () => clearTimeout(timer);
   }, [playing, pinned, canRotate, displayed, selected, loaded, next]);
 
-  function select(id: IndustryId) {
+  function select(id: HeroScene["id"]) {
     setPinned(true);
     dispatch({ select: id });
   }
@@ -118,7 +118,7 @@ export function IndustryShowcase({ meetings }: { meetings: string[] }) {
           </Stack>
         </p>
         <Stack className="hero-demo" direction="horizontal" vAlign="center">
-          <a className="btn" href={meetings[selected]}>Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
+          <a className="btn" href={meetingIndex === null ? generalMeeting : meetings[meetingIndex]}>Book a walkthrough <ArrowRight size={17} strokeWidth={1.6} aria-hidden="true"/></a>
           <a className="inline" href="#brain" onClick={() => setPinned(true)}>Try a demo</a>
         </Stack>
       </Stack>
@@ -194,8 +194,13 @@ export function IndustryShowcase({ meetings }: { meetings: string[] }) {
     <>
       {heroPanel}
       <section className="pm-demos" id="demos" aria-labelledby="demos-title" onFocus={() => setPinned(true)}>
-        <Stack className="pm-width" direction="horizontal" vAlign="center" hAlign="between" gap={4}>
-          <h2 id="demos-title">Try brainOS in your industry</h2>
+        <Stack as="header" className="pm-width" gap={0} paddingBlockStart={10}>
+          <h2 id="demos-title">Two people working on the same job can give you different answers. Sometimes both are right.</h2>
+          <p className="pm-intro">brainOS learns what each person knows, which records they rely on and how their work fits together.</p>
+        </Stack>
+        <Stack className="pm-width pm-picker" direction="horizontal" vAlign="center" hAlign="between" gap={4}
+          role="group" aria-labelledby="picker-title">
+          <strong id="picker-title">Try brainOS in your industry</strong>
           {heroScenes.map(({ id, name }, index) => (
             <button type="button" key={id} aria-pressed={index === selected}
               aria-controls="brain product workflow-examples" onClick={() => select(id)}>

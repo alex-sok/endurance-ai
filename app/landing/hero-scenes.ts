@@ -64,17 +64,22 @@ export const heroScenes: HeroScene[] = [
 
 export const sampleIds = ["manufacturing", "construction", "architecture-firms"] as const;
 export type SampleId = typeof sampleIds[number];
-export type IndustryId = HeroScene["id"] | SampleId;
 
 type Showcase = {
   selected: number;
   displayed: number;
+  meetingIndex: number | null;
   loaded: number[];
   step: number;
   sample: SampleId;
 };
 
-type Action = { select: IndustryId } | { sample: SampleId } | { loaded: number } | { step: number };
+type Action =
+  | { show: HeroScene["id"] }
+  | { select: HeroScene["id"] }
+  | { sample: SampleId }
+  | { loaded: number }
+  | { step: number };
 
 export function updateShowcase(state: Showcase, action: Action): Showcase {
   if ("step" in action) return { ...state, step: action.step };
@@ -85,23 +90,23 @@ export function updateShowcase(state: Showcase, action: Action): Showcase {
     return { ...state, loaded: [...state.loaded, action.loaded], displayed };
   }
 
-  // A retained sample can be visible while the walkthrough shows another industry.
-  const fromSample = "sample" in action;
-  const id = fromSample ? action.sample : action.select;
-  const sample = sampleIds.find(item => item === id) ?? state.sample;
+  // Showing a scene automatically must never choose a meeting or an editable sample.
+  const id = "show" in action ? action.show : "sample" in action ? action.sample : action.select;
   const selected = heroScenes.findIndex(scene => scene.id === id);
+  const choice = "show" in action ? state : {
+    ...state,
+    meetingIndex: selected < 0 ? null : selected,
+    sample: sampleIds.find(item => item === id) ?? state.sample,
+  };
   // Architecture has no walkthrough. Reusing the current walkthrough keeps its step.
-  if (selected < 0 || (fromSample && selected === state.selected)) {
-    return sample === state.sample ? state : { ...state, sample };
-  }
+  if (selected < 0 || ("sample" in action && selected === state.selected)) return choice;
   const displayed = state.loaded.includes(selected) ? selected : state.displayed;
-  return { ...state, selected, displayed, step: 0, sample };
+  return { ...choice, selected, displayed, step: 0 };
 }
 
-export const initialShowcase = updateShowcase(
-  { selected: 0, displayed: 0, loaded: [], step: 0, sample: sampleIds[0] },
-  { select: heroScenes[0].id },
-);
+export const initialShowcase: Showcase = {
+  selected: 0, displayed: 0, loaded: [], step: 0, meetingIndex: null, sample: "manufacturing",
+};
 
 export function heroArtwork(id: string) {
   return id === "port" ? "/assets/port" : `/assets/home/${id}`;

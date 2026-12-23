@@ -106,7 +106,7 @@ function MatchButton({ example, matched, toggle }: Review) {
 
 function Checklist({ icon, ...review }: Review & { icon: LucideIcon }) {
   const { example, matched } = review;
-  const complete = matched && (!example.report.total || example.report.initial + example.report.increase === example.report.total);
+  const complete = matched && example.report.initial + example.report.increase === example.report.total;
   return (
     <Stack className="pm-window pm-checklist" gap={0}>
       <Bar icon={icon} title={example.record} note={example.status[matched ? 1 : 0]}

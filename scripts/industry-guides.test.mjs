@@ -116,6 +116,17 @@ test("the five industry walkthroughs retain distinct prompts and actions", () =>
     assert.ok(messages.every(Boolean), field);
     assert.equal(new Set(messages).size, heroScenes.length, field);
   }
+  for (const { id } of heroScenes) assert.match(examples[id].title, /\?$/, id);
+});
+
+test("the unloading receipt changes a draft and leaves billing review open", () => {
+  const freight = examples.port;
+  assert.match(freight.report.label, /draft/i);
+  assert.equal(freight.status[1], "Needs review");
+  assert.deepEqual(freight.result.rows.find(([name]) => name === "Draft total"), ["Draft total", "$2,400", "$2,600"]);
+  assert.match(freight.resolved[0], /draft.*\$2,600/i);
+  assert.match(freight.resolved[1], /customer agreement.*already been charged/);
+  assert.doesNotMatch(JSON.stringify(freight), /ready to bill/i);
 });
 
 test("each homepage industry has a corresponding record, proof, and review outcome", () => {
@@ -142,9 +153,35 @@ test("each homepage industry has a corresponding record, proof, and review outco
   }
 });
 
+test("automatic scene changes leave the general meeting and shortage sample intact", () => {
+  let state = initialShowcase;
+  for (const [i, scene] of heroScenes.entries()) {
+    state = updateShowcase(state, { show: scene.id });
+    state = updateShowcase(state, { loaded: i });
+    assert.equal(state.displayed, i);
+    assert.equal(state.meetingIndex, null);
+    assert.equal(state.sample, "manufacturing");
+  }
+});
+
+test("only an explicit industry choice sets a meeting, even if the photo is already showing", () => {
+  for (const [i, scene] of heroScenes.entries()) {
+    let state = updateShowcase(initialShowcase, { show: scene.id });
+    state = updateShowcase(state, { select: scene.id });
+    assert.equal(state.meetingIndex, i);
+    state = updateShowcase(state, { show: heroScenes[(i + 1) % heroScenes.length].id });
+    assert.equal(state.meetingIndex, i);
+    assert.equal(state.sample, scene.id === "construction" ? "construction" : "manufacturing");
+    state = updateShowcase(state, { sample: "architecture-firms" });
+    assert.equal(state.meetingIndex, null);
+  }
+});
+
 test("the hero, walkthrough and editable examples follow the latest industry choice", () => {
   const index = id => heroScenes.findIndex(scene => scene.id === id);
   let state = updateShowcase(initialShowcase, { loaded: index("construction") });
+  assert.equal(state.sample, "manufacturing");
+  state = updateShowcase(state, { select: "construction" });
   assert.equal(state.sample, "construction");
   state = updateShowcase(state, { step: 2 });
   state = updateShowcase(state, { select: "manufacturing" });
@@ -155,6 +192,7 @@ test("the hero, walkthrough and editable examples follow the latest industry cho
   state = updateShowcase(state, { select: "construction" });
   state = updateShowcase(state, { loaded: index("manufacturing") });
   assert.equal(state.displayed, index("construction"));
+  assert.equal(state.meetingIndex, index("construction"));
   assert.equal(examples[heroScenes[state.selected].id].record, "CO-34");
   assert.equal(state.sample, "construction");
   state = updateShowcase(state, { select: "manufacturing" });
@@ -172,6 +210,7 @@ test("using a retained sample restores its walkthrough without losing work on re
 
       state = updateShowcase(state, { sample });
       assert.equal(heroScenes[state.selected].id, sample);
+      assert.equal(state.meetingIndex, state.selected);
       assert.equal(state.step, 0);
       state = updateShowcase(state, { step: 2 });
       assert.equal(updateShowcase(state, { sample }).step, 2);

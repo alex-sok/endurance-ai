@@ -471,7 +471,8 @@ def check_evidence(pages):
     }.items():
         assert "decision-" + scene in pages["/"].ids and "/book?assessment=" + key in main["/"], scene
     assert {commercial_booking("/about"), commercial_booking(agent_roi)} <= main["/"]
-    assert pages["/"].main_meetings.count("/book?assessment=construction.workflows.change-order-billing") >= 2
+    assert pages["/"].main_meetings[0] == commercial_booking("/"), "Hero should invite the visitor to choose a task"
+    assert pages["/"].main_meetings.count(commercial_booking("/")) >= 2
     for p, n in (("/crm", 2), ("/looking-glass", 2), ("/brain-os/use-cases", 2), ("/about", 3)):
         assert pages[p].main_meetings.count(commercial_booking(p)) >= n, p
     assert commercial_booking("/brain-os/use-cases") in main["/use-cases/freight-brokerage"]
@@ -612,9 +613,13 @@ def check_evidence(pages):
         headings[key] = path
     assert pages["/"].h1 == ["brainOS"]
     assert "AI for the way your business runs." in copy["/"]
+    assert "brainOS learns what each of you does and helps you do it together." in copy["/"]
     assert pages["/"].main_sections[:4] == ["demos", "brain", "product", "workflow-examples"]
+    assert "Sometimes both are right." in copy["/"]
     assert copy["/"].count("How can a shortage grow when nothing leaves the shelf?") == 1
+    assert "brainOS learns which count matters for the job at hand." in copy["/"]
     assert "Yesterday’s work makes a remarkably good test." in copy["/"]
+    assert "Would brainOS have caught it?" in copy["/"]
     assert "Explore all industries" in copy["/"]
     assert "We build brainOS" in copy["/"] and "founded Endurance AI Labs with Sid" in copy["/"]
     assert {"dispatch", "payroll", "cite"} <= pages[research].ids
