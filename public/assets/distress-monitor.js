@@ -1,3 +1,11 @@
+import {
+  blankDirectory,
+  detailDrawer as directoryDetail,
+  directoryView,
+  ensureDirectoryData,
+  loadPropertyRecord,
+} from "./distress-directory.js";
+
 const AS_OF = "December 22, 2026";
 
 const agency = {
@@ -95,6 +103,7 @@ const views = [
   ["agency", "Agency DSCR"],
   ["freddie", "Freddie benchmarks"],
   ["distress", "Distressed properties"],
+  ["directory", "Property Directory"],
   ["workflows", "Brain OS"],
 ];
 
@@ -313,6 +322,7 @@ function render(host, state, options) {
     agency: agencyView(),
     freddie: freddieView(),
     distress: distressView(state),
+    directory: directoryView(state.directory),
     workflows: workflowView(),
   }[state.view];
 
@@ -322,7 +332,7 @@ function render(host, state, options) {
         <header class="dm-head">
           <p class="dm-kicker">Endurance AI Labs</p>
           <h1>Multifamily Distress and Agency DSCR Monitor</h1>
-          <p class="dm-context">Verified market figures as of ${AS_OF}. Agency DSCR, Freddie Mac benchmarks, and active distressed apartment inventory.</p>
+          <p class="dm-context">Verified market figures as of ${AS_OF}. Agency DSCR, Freddie Mac benchmarks, active distressed apartment inventory, and SEC EDGAR CMBS property filings.</p>
         </header>
         <hr class="dm-rule">
         <div class="dm-body">
@@ -334,11 +344,17 @@ function render(host, state, options) {
         </div>
         <hr class="dm-rule">
         <footer class="dm-foot">
-          <span>Sources: Gray Capital Research, December 22, 2026. Freddie Mac Monthly Volume Summary, November 2026. Freddie Mac MSIA, October 2026, MSCR September 2026.</span>
+          <span>Sources: Gray Capital Research, December 22, 2026. Freddie Mac Monthly Volume Summary, November 2026. Freddie Mac MSIA, October 2026, MSCR September 2026. SEC EDGAR Form ABS-EE CMBS multifamily filings, 3,318 properties.</span>
           <span>As of ${AS_OF}</span>
         </footer>
       </article>
-    </div>`;
+    </div>
+    ${state.view === "directory" && state.directory.openId ? detailDrawerSafe(state) : ""}`;
+}
+
+function detailDrawerSafe(state) {
+  const record = state.directory.records.get(state.directory.openId);
+  return record ? directoryDetail(record) : "";
 }
 
 export function mountDistressMonitor(host, options = {}) {
@@ -348,15 +364,44 @@ export function mountDistressMonitor(host, options = {}) {
     return;
   }
   host.classList.toggle("dm-embed", Boolean(options.embedded));
-  const state = { view: "overview", region: "All regions", stage: "All stages", metro: "" };
-  const draw = () => render(host, state, options);
-  host.addEventListener("click", (event) => {
+  const state = { view: "overview", region: "All regions", stage: "All stages", metro: "", directory: blankDirectory() };
+  const draw = () => {
+    const search = host.querySelector("#dm-dir-search");
+    const restore = search && document.activeElement === search;
+    const caret = restore ? search.selectionStart : 0;
+    render(host, state, options);
+    if (restore) {
+      const next = host.querySelector("#dm-dir-search");
+      next?.focus();
+      next?.setSelectionRange(caret, caret);
+    }
+  };
+  const openDirectory = async () => {
+    state.directory.loading = true;
+    draw();
+    await ensureDirectoryData(state.directory);
+    draw();
+  };
+  host.addEventListener("click", async (event) => {
     const view = event.target.closest("[data-view]");
     const region = event.target.closest("[data-region]");
     const stage = event.target.closest("[data-stage]");
     const metro = event.target.closest("[data-metro]");
     const clear = event.target.closest("[data-clear-metro]");
-    if (view) { state.view = view.dataset.view; if (state.view !== "distress") state.metro = ""; draw(); return; }
+    const scope = event.target.closest("[data-dir-scope]");
+    const flag = event.target.closest("[data-dir-flag]");
+    const order = event.target.closest("[data-dir-order]");
+    const page = event.target.closest("[data-dir-page]");
+    const property = event.target.closest("[data-property]");
+    const closeDrawer = event.target.closest("[data-close-drawer]");
+    if (view) {
+      state.view = view.dataset.view;
+      if (state.view !== "distress") state.metro = "";
+      if (state.view !== "directory") state.directory.openId = "";
+      if (state.view === "directory") { await openDirectory(); return; }
+      draw();
+      return;
+    }
     if (region) { state.region = region.dataset.region; state.metro = ""; draw(); return; }
     if (stage) { state.stage = stage.dataset.stage; draw(); return; }
     if (clear) { state.metro = ""; draw(); return; }
@@ -364,9 +409,56 @@ export function mountDistressMonitor(host, options = {}) {
       state.view = "distress";
       state.metro = state.metro === metro.dataset.metro ? "" : metro.dataset.metro;
       draw();
+      return;
+    }
+    if (scope) {
+      state.directory.scope = scope.dataset.dirScope;
+      state.directory.page = 0;
+      state.directory.openId = "";
+      await openDirectory();
+      return;
+    }
+    if (flag) { state.directory.flag = flag.dataset.dirFlag; state.directory.page = 0; draw(); return; }
+    if (order) { state.directory.dir = state.directory.dir === "desc" ? "asc" : "desc"; draw(); return; }
+    if (page && !page.disabled) { state.directory.page = Number(page.dataset.dirPage); draw(); return; }
+    if (closeDrawer) { state.directory.openId = ""; draw(); return; }
+    if (property) {
+      const id = property.dataset.property;
+      state.directory.openId = id;
+      draw();
+      try {
+        await loadPropertyRecord(state.directory, id);
+      } catch (error) {
+        state.directory.error = error instanceof Error ? error.message : "Could not load the property record.";
+        state.directory.openId = "";
+      }
+      draw();
+    }
+  });
+  host.addEventListener("input", (event) => {
+    if (event.target.id !== "dm-dir-search") return;
+    state.directory.query = event.target.value;
+    state.directory.page = 0;
+    draw();
+  });
+  host.addEventListener("change", (event) => {
+    if (event.target.id === "dm-dir-state") {
+      state.directory.state = event.target.value;
+      state.directory.page = 0;
+      draw();
+    }
+    if (event.target.id === "dm-dir-sort") {
+      state.directory.sort = event.target.value;
+      state.directory.page = 0;
+      draw();
     }
   });
   host.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && state.directory.openId) {
+      state.directory.openId = "";
+      draw();
+      return;
+    }
     if (event.key !== "Enter" && event.key !== " ") return;
     const metro = event.target.closest("[data-metro]");
     if (!metro || metro.tagName === "BUTTON") return;

@@ -391,6 +391,111 @@ body.distress-page { padding: 18px 16px 28px; }
 
 .dm-foot a { color: var(--dm-navy); }
 
+.dm-directory { margin-top: 12px; }
+.dm-dir-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  margin: 0 0 8px;
+}
+.dm-dir-toolbar label {
+  display: grid;
+  gap: 3px;
+  color: var(--dm-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.dm-dir-toolbar input,
+.dm-dir-toolbar select {
+  min-width: 0;
+  border: 1px solid var(--dm-line);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font: 12px/1.3 var(--dm-font);
+  color: var(--dm-ink);
+  background: #fff;
+}
+.dm-dir-toolbar input { width: min(100%, 280px); }
+.dm-sub { color: var(--dm-muted); font-size: 11px; margin-top: 2px; white-space: normal; }
+.dm-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; white-space: nowrap; }
+.dm-dir-table td:nth-child(2),
+.dm-dir-table td:nth-child(3),
+.dm-dir-table td:nth-child(9) { white-space: nowrap; }
+.dm-badge {
+  display: inline-flex;
+  margin: 0 4px 4px 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #f4f6f8;
+  color: var(--dm-muted);
+  font-size: 10px;
+  font-weight: 650;
+}
+.dm-badge-flag { background: var(--dm-navy-soft); color: var(--dm-navy); }
+.dm-pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--dm-muted);
+  font-size: 12px;
+}
+.dm-pager button:disabled { opacity: 0.45; cursor: default; }
+.dm-dir-table { min-width: 920px; }
+.dm-dir-table td { white-space: normal; }
+.dm-dir-table td.num { white-space: nowrap; }
+.dm-scroll-hint { display: none; }
+.dm-drawer-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.28);
+  z-index: 20;
+}
+.dm-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 21;
+  width: min(460px, 100vw);
+  height: 100dvh;
+  background: #fff;
+  color: var(--dm-ink);
+  box-shadow: -8px 0 24px rgba(16, 24, 40, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+.dm-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--dm-line);
+}
+.dm-drawer-head h2 { margin: 4px 0 0; font-size: 18px; letter-spacing: -0.03em; color: var(--dm-ink); }
+.dm-drawer-head .dm-clear { align-self: flex-start; height: auto; }
+.dm-drawer h3,
+.dm-drawer p,
+.dm-drawer strong,
+.dm-drawer td,
+.dm-drawer th { color: var(--dm-ink); }
+.dm-drawer .dm-kicker { color: var(--dm-navy); }
+.dm-drawer .dm-context,
+.dm-drawer .dm-field span { color: var(--dm-muted); }
+.dm-embed .dm-drawer,
+.dm-embed .dm-drawer-scrim { top: 52px; }
+.dm-embed .dm-drawer { height: calc(100dvh - 52px); }
+.dm-drawer-body { overflow: auto; padding: 12px 16px 24px; }
+.dm-drawer-section { margin: 0 0 14px; }
+.dm-drawer-section h3 { margin: 0 0 8px; font-size: 13px; }
+.dm-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dm-field { background: #f7f8fa; border-radius: 8px; padding: 7px 8px; min-width: 0; }
+.dm-field span { display: block; color: var(--dm-muted); font-size: 10px; }
+.dm-field strong { display: block; margin-top: 2px; font-size: 12px; font-weight: 650; overflow-wrap: anywhere; }
+.dm-drawer-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; }
+.dm-drawer a { color: var(--dm-navy); font-weight: 650; }
+.dm-shell:has(.dm-directory) { max-width: 1280px; }
+
 .dm-embed .dm-shell { max-width: none; }
 .dm-embed { background: transparent; color: var(--dm-ink); }
 #bw-main:has(.dm-embed) { padding-top: 16px; }
@@ -408,6 +513,12 @@ body.distress-page { padding: 18px 16px 28px; }
   .dm-head, .dm-body, .dm-foot { padding-left: 12px; padding-right: 12px; }
   .dm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dm-workflows { grid-template-columns: 1fr; }
+  .dm-fields { grid-template-columns: 1fr; }
+  .dm-drawer { width: 100vw; }
+  .dm-scroll-hint { display: block; margin: 0 0 6px; color: var(--dm-muted); font-size: 11px; }
+  .dm-embed .dm-drawer,
+  .dm-embed .dm-drawer-scrim { top: 0; }
+  .dm-embed .dm-drawer { height: 100dvh; }
   .dm-series { min-height: 78px; }
   .dm-head h1 { font-size: 18px; }
 }
