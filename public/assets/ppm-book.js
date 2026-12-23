@@ -1,5 +1,5 @@
 import { schedules } from './ppm-schedules.js';
-import { neighborhood } from './property-aerials.js';
+import { aerialFor, aerialMarkup } from './aerial-map.js';
 import { ppm, bov, DEMO_DATE, DISCLAIMER } from './bov-ppm-logic.js';
 import { trend } from './bov-graphics.js';
 
@@ -177,8 +177,8 @@ function sponsor({terms,track}) {
 
 function property({terms,projection,assumptions:a}) {
   const s=subject, lease=projection.suiteSummary.find(r=>r.suite===a.vacantLeaseUp.suite);
-  return `<div class="pp-location">${neighborhood(s.name,'industrial',['Freight interchange','Regional airport','Business park'])}
-      <p class="small">${s.address} · Illustrative nearby landmarks</p></div>
+  return `<div class="pp-location">${aerialMarkup(aerialFor(s.address, 'ppm-copper-ridge'), {compact:true})}
+      <p class="small">${s.address} · 3D aerial location map</p></div>
     ${stats([['Rentable SF',n(s.rentableSf)],['Buildings',n(s.buildings)],['Occupied',pct(s.occupancy)],['Vacant SF',n(s.vacantSf)]])}
     <div class="columns">
       ${block('Physical profile',facts([
