@@ -35,6 +35,7 @@ export default function DemoLibrary(){
               <button className="btn" data-demo={d.key} data-page={d.task}>Open workspace</button>
               <a className="btn ghost" target="_blank" rel="noopener" href={`/demos/${d.file}#${d.task}`}><Maximize2 size={14}/> Full screen</a>
               <button className="inline" data-app={d.app}>Try {d.label.toLowerCase()}</button>
+              {d.key==="realEstate"?<a className="btn ghost" href="/demos/distress">Open Distress Monitor</a>:null}
             </div>
           </div>)}
         </div>
@@ -54,6 +55,7 @@ export default function DemoLibrary(){
           <a href="/brain/demo"><strong>Ask BrainOS</strong><span>Follow a question to its sources.</span></a>
           <a href="/brain-os"><strong>Industry console</strong><span>Explore operations across seven industries.</span></a>
           <a href="/margins"><strong>Margins</strong><span>Trace an agent’s commission from load to statement.</span></a>
+          <a href="/demos/distress"><strong>Distress Monitor</strong><span>Track agency DSCR stress and distressed apartment metros.</span></a>
         </div>
       </section>
       <section className="wrap chapter app-invite"><p>Prefer to explore one task at a time?</p><button className="btn ghost" data-catalog="">Browse all workflows</button></section>

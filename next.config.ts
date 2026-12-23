@@ -83,13 +83,14 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pdf-parse", "mammoth"],
   async headers() {
     const demos = ["brain-console", "brain-demo", "brain-reel", "freight", "dealership",
-      "real-estate", "construction/index", "bov", "ppm"];
+      "real-estate", "construction/index", "bov", "ppm", "distress"];
     const policies = demos.flatMap(name => {
       const source = "/demos/" + name + ".html";
       const html = readFileSync("public" + source,"utf8");
       const policy = securityHeaders.find(h => h.key === "Content-Security-Policy")!.value;
       const routes = [source];
       if (name.startsWith("brain-")) routes.push("/brain/"+name.slice(6));
+      if (name === "distress") routes.push("/demos/distress");
       return routes.map(route=>({source:route,headers:[{key:"Content-Security-Policy",
         value:policy.replace(/script-src [^;]+/,staticScripts(html))}]}));
     });
@@ -129,6 +130,8 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      // Standalone distress monitor is stored as HTML and served at the clean path.
+      { source: "/demos/distress", destination: "/demos/distress.html" },
       // Keep the previous image URL working for clients with cached share metadata.
       { source: "/opengraph-image", destination: "/opengraph-image.jpg" },
       // Serve the 1100 Group landing page (hosted on GitHub Pages) at endurancelabs.ai/1100
