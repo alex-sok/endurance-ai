@@ -12,6 +12,7 @@ import { assetRecords } from './blackwater-asset-records.js';
 import {deals as dealInbox,pipeline,bindPipeline,resetPipeline} from './real-estate-pipeline.js';
 import {comps} from './real-estate-comps.js';
 import {investmentMemo} from './real-estate-ic.js';
+import {aerialFor, aerialMarkup, mountAerialMaps, renderAerialWorkspace, AERIAL_PRESETS, findPreset, presetForDeal} from './aerial-map.js';
 import { qualifies } from './chat-scenarios.js';
 import { markets,investors,documents,demoDate } from './real-estate-model.js';
 import { assetBook,assetDetail,assetManagementReport,assetRows,debtSchedule,insuranceBook,leaseRows,portfolioTotal,weighted } from './real-estate-assets.js';
@@ -30,7 +31,7 @@ const groups = [
   ['Portfolio', [['portfolio','Asset Book','building'],['portfolio-book','Portfolio Book','bars'],['management','Asset Management Report','bars'],['rent-trends','Rent Trends','bars'],['debt','Debt Schedule','calc'],['debt-sizing','Debt Sizing','calc'],['insurance','Insurance','check']]],
   ['Acquisitions', [['pipeline','Acquisition Pipeline','inbox'],['workbench','Underwriting Workbench','calc'],['diligence','Diligence Room','check'],['committee','Investment Committee','invoice']]],
   ['Investor relations', [['investors','Investor Relations','users'],['reports','Investor Documents','invoice'],['distributions','Distributions','calc'],['capital','Capital Calls','calc'],['letter','Letter Builder','invoice']]],
-  ['Research & operations', [['sale-comps','Sale Comps','building'],['lease-comps','Lease Comps','invoice'],['research','Market Conviction','bars'],['market-briefs','Market Briefs','invoice'],['fundraising','Capital Raising','users'],['crm','CRM & Directory','users'],['calendar','Compliance Calendar','calendar'],['approvals','Approvals Queue','check']]],
+  ['Research & operations', [['sale-comps','Sale Comps','building'],['lease-comps','Lease Comps','invoice'],['aerial-map','3D Aerial Location Map','building'],['research','Market Conviction','bars'],['market-briefs','Market Briefs','invoice'],['fundraising','Capital Raising','users'],['crm','CRM & Directory','users'],['calendar','Compliance Calendar','calendar'],['approvals','Approvals Queue','check']]],
   ['Workspace', [['app-store','App Store','grid'],['connections','Connectors','plug'],['settings','Settings','grid']]]
 ];
 const aliases = {asset:'portfolio',memo:'committee',investor:'investors'};
@@ -95,6 +96,21 @@ function home() {
       ${card('Make your next move',`<div class="bw-toolbar">${link('committee','Read IC memos')}${link('approvals','Open approvals queue')}</div>`+
       '<p>Read the deal recommendations and review draft investor allocations.</p>')}</div>` +
     monthlyReview(portfolio) + card('Portfolio snapshot',assetRows(portfolio.slice(0,5)));
+}
+
+function aerialWorkspace(id) {
+  const query = id || '730 Columbus Ave, New York, NY 10025';
+  const preset = presetForDeal(query) || findPreset(query) || aerialFor('westmont');
+  const deals = AERIAL_PRESETS.filter(p => p.id.startsWith('D-') || p.id === 'westmont' || p.id === 'ppm-copper-ridge');
+  return title('3D Aerial Location Map','Type any address or open a demo deal to generate the oblique aerial, transit overlay, and location scores.') +
+    `<section class="aerial-workspace bw-card">
+      <form data-form="aerial">
+        <label>Street address<input name="address" required maxlength="200" value="${escapeHtml(findPreset(query)||presetForDeal(query)?preset.property.address:query)}" placeholder="730 Columbus Ave, New York, NY 10025"></label>
+        <label>Demo deal<select name="deal">${deals.map(p=>`<option value="${escapeHtml(p.id)}"${p.id===preset.id?' selected':''}>${escapeHtml(p.property.name)}</option>`).join('')}</select></label>
+        <button class="bw-button demo-primary">Generate map</button>
+      </form>
+      <div id="aerial-host">${aerialMarkup(preset)}</div>
+    </section>`;
 }
 
 function research() {
@@ -169,7 +185,8 @@ const views = {
   investors:investorRelations,investor:investorDetail,reports:investorReports,
   distributions:()=>cashWorkspace('distribution',state),capital:()=>cashWorkspace('call',state),
   letter:id=>id==='compose'||investors.some(r=>r.id===id)?letterBuilder(state):quarterlyLetters(),crm:directory,research,'market-briefs':marketBriefs,fundraising:capitalRaising,calendar,approvals,settings,
-  'sale-comps':(market,type)=>comps('sale-comps',market&&decodeMarket(market),type),'lease-comps':(market,type)=>comps('lease-comps',market&&decodeMarket(market),type)
+  'sale-comps':(market,type)=>comps('sale-comps',market&&decodeMarket(market),type),'lease-comps':(market,type)=>comps('lease-comps',market&&decodeMarket(market),type),
+  'aerial-map':id=>aerialWorkspace(id&&decodeMarket(id))
 };
 
 function closeNavigation() {
@@ -198,6 +215,19 @@ function render() {
     if(page==='letter'&&main.querySelector('.letter-library')) bindQuarterlyLetters(main,id);
     if(page==='pipeline') bindPipeline(main.querySelector('#pipe-host'),state,announce);
     if(page==='analytics') mountAnalytics('real-estate',{host:main.querySelector('#real-estate-analytics')});
+    if(page==='memo'||page==='aerial-map') mountAerialMaps(main).catch(()=>{});
+    if(page==='aerial-map') {
+      main.querySelector('[name=deal]')?.addEventListener('change', event => {
+        const preset = presetForDeal(event.target.value);
+        const input = main.querySelector('[name=address]');
+        if (preset && input) input.value = preset.property.address;
+      });
+    }
+    if(page==='aerial-map'&&id) {
+      const host=main.querySelector('#aerial-host');
+      const query=decodeMarket(id);
+      if(host && query && !findPreset(query) && !presetForDeal(query)) renderAerialWorkspace(host, query).catch(()=>{});
+    }
     const badge=main.querySelector('.bw-title .bw-badge');
     if (badge) {
       const period=['overview','portfolio','portfolio-book','management','rent-trends'].includes(active)
@@ -279,6 +309,16 @@ const forms = {
     state.models[kind+'/'+id]=params;
     announce('Scenario updated',assetRecords[id]&&id);
     render();
+  },
+  aerial({address,deal}) {
+    const query = (address||'').trim() || deal;
+    const host = document.querySelector('#aerial-host');
+    if (!host || !query) return;
+    location.hash = 'aerial-map/' + encodeURIComponent(query);
+    renderAerialWorkspace(host, query).catch(()=>{
+      host.innerHTML = aerialMarkup(aerialFor(query, deal));
+      mountAerialMaps(host).catch(()=>{});
+    });
   },
   sizing(raw) {
     const values=Object.fromEntries(Object.entries(raw).map(([key,value])=>[key,Number(value)]));
