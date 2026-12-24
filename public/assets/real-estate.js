@@ -18,6 +18,7 @@ import { assetBook,assetDetail,assetManagementReport,assetRows,debtSchedule,insu
 import { committee,dealDefaults,diligenceRoom,getDeal,memoText,underwritingResult,workbench } from './real-estate-deals.js';
 import { capitalRaising,allocate,cashWorkspace,crm,directory,fundTotals,investorDetail,investorRelations,investorReports,investorRows,letterBuilder } from './real-estate-capital.js';
 import { action,card,compact,download,downloadCsv,escapeHtml,link,money,pct,safeCells,stats,table,title } from './real-estate-ui.js';
+import { mountDistressMonitor } from './distress-monitor.js';
 
 const main = document.querySelector('#bw-main');
 const detail = document.querySelector('#bw-detail');
@@ -30,7 +31,7 @@ const groups = [
   ['Portfolio', [['portfolio','Asset Book','building'],['portfolio-book','Portfolio Book','bars'],['management','Asset Management Report','bars'],['rent-trends','Rent Trends','bars'],['debt','Debt Schedule','calc'],['debt-sizing','Debt Sizing','calc'],['insurance','Insurance','check']]],
   ['Acquisitions', [['pipeline','Acquisition Pipeline','inbox'],['workbench','Underwriting Workbench','calc'],['diligence','Diligence Room','check'],['committee','Investment Committee','invoice']]],
   ['Investor relations', [['investors','Investor Relations','users'],['reports','Investor Documents','invoice'],['distributions','Distributions','calc'],['capital','Capital Calls','calc'],['letter','Letter Builder','invoice']]],
-  ['Research & operations', [['sale-comps','Sale Comps','building'],['lease-comps','Lease Comps','invoice'],['research','Market Conviction','bars'],['market-briefs','Market Briefs','invoice'],['fundraising','Capital Raising','users'],['crm','CRM & Directory','users'],['calendar','Compliance Calendar','calendar'],['approvals','Approvals Queue','check']]],
+  ['Research & operations', [['sale-comps','Sale Comps','building'],['lease-comps','Lease Comps','invoice'],['research','Market Conviction','bars'],['market-briefs','Market Briefs','invoice'],['distress','Distress Monitor','bars'],['fundraising','Capital Raising','users'],['crm','CRM & Directory','users'],['calendar','Compliance Calendar','calendar'],['approvals','Approvals Queue','check']]],
   ['Workspace', [['app-store','App Store','grid'],['connections','Connectors','plug'],['settings','Settings','grid']]]
 ];
 const aliases = {asset:'portfolio',memo:'committee',investor:'investors'};
@@ -169,7 +170,8 @@ const views = {
   investors:investorRelations,investor:investorDetail,reports:investorReports,
   distributions:()=>cashWorkspace('distribution',state),capital:()=>cashWorkspace('call',state),
   letter:id=>id==='compose'||investors.some(r=>r.id===id)?letterBuilder(state):quarterlyLetters(),crm:directory,research,'market-briefs':marketBriefs,fundraising:capitalRaising,calendar,approvals,settings,
-  'sale-comps':(market,type)=>comps('sale-comps',market&&decodeMarket(market),type),'lease-comps':(market,type)=>comps('lease-comps',market&&decodeMarket(market),type)
+  'sale-comps':(market,type)=>comps('sale-comps',market&&decodeMarket(market),type),'lease-comps':(market,type)=>comps('lease-comps',market&&decodeMarket(market),type),
+  distress:()=>'<div id="distress-host"></div>'
 };
 
 function closeNavigation() {
@@ -198,6 +200,7 @@ function render() {
     if(page==='letter'&&main.querySelector('.letter-library')) bindQuarterlyLetters(main,id);
     if(page==='pipeline') bindPipeline(main.querySelector('#pipe-host'),state,announce);
     if(page==='analytics') mountAnalytics('real-estate',{host:main.querySelector('#real-estate-analytics')});
+    if(page==='distress') mountDistressMonitor(main.querySelector('#distress-host'),{embedded:true});
     const badge=main.querySelector('.bw-title .bw-badge');
     if (badge) {
       const period=['overview','portfolio','portfolio-book','management','rent-trends'].includes(active)
