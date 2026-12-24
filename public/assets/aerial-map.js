@@ -118,7 +118,7 @@ function overlay(data) {
   }).join("")).join("");
   const pois = scene.pois.map(poi => `
     <article class="aerial-poi" style="left:${poi.x}%;top:${poi.y}%">
-      <img src="${esc(poi.photo)}" alt="">
+      <img src="${esc(poi.photo)}" alt="" loading="eager" decoding="sync">
       <div><strong>${esc(poi.name)}</strong><span>${esc(poi.meta)}</span></div>
     </article>`).join("");
   const stations = scene.stations.map(st => `
@@ -145,14 +145,14 @@ function overlay(data) {
     </aside>
     <aside class="aerial-hero">
       <div class="aerial-hero-photo">
-        <img src="${esc(scene.closeup)}" alt="">
+        <img src="${esc(scene.closeup)}" alt="" loading="eager" decoding="sync">
         <div class="aerial-pin aerial-pin-inset" aria-hidden="true"><span>★</span></div>
         <div class="aerial-hero-title"><strong>${esc(data.property.name)}</strong><span>${esc(data.property.address.split(",")[0])}</span></div>
       </div>
       <div class="aerial-hero-metrics">${metrics.map(([value, label]) => `<div><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join("")}</div>
       <div class="aerial-hero-body">
         <div class="aerial-mini">
-          <img src="${esc(scene.mini)}" alt="">
+          <img src="${esc(scene.mini)}" alt="" loading="eager" decoding="sync">
           <i class="aerial-radius"></i>
           <span class="aerial-pin aerial-pin-mini" aria-hidden="true"><span>★</span></span>
           ${groceryPins}
@@ -171,7 +171,7 @@ export function aerialMarkup(data, opts = {}) {
   const compact = opts.compact ? " is-compact" : "";
   return `<figure class="aerial-map${compact}" data-aerial-map data-aerial-id="${esc(data.id)}" data-address="${esc(data.property.address)}" data-lat="${data.lat}" data-lon="${data.lon}">
     <div class="aerial-stage">
-      <img class="aerial-photo" src="${esc(scene.plate)}" alt="Oblique aerial photograph of ${esc(data.property.name)}">
+      <img class="aerial-photo" src="${esc(scene.plate)}" alt="Oblique aerial photograph of ${esc(data.property.name)}" loading="eager" decoding="sync" fetchpriority="high">
       <div class="aerial-cesium" hidden></div>
       ${data.printImageryUrl ? `<img class="aerial-print" src="${esc(data.printImageryUrl)}" alt="Licensed oblique aerial of ${esc(data.property.name)}">` : ""}
       <div class="aerial-vignette" aria-hidden="true"></div>
@@ -266,6 +266,7 @@ export async function mountAerialMaps(root = document) {
   if (!figures.length) return;
   const config = await fetchConfig();
   for (const figure of figures) {
+    await Promise.all([...figure.querySelectorAll("img")].map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
     const local = aerialFor(figure.dataset.address, figure.dataset.aerialId);
     if (local.printImageryUrl) {
       const img = figure.querySelector(".aerial-print");

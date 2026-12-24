@@ -22,18 +22,18 @@
 .aerial-station em{font-style:normal;font-variant-numeric:tabular-nums;color:#fff}
 .aerial-bullet{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--bullet);border:1.5px solid #fff;color:#fff;font:700 9px/1 Inter,sans-serif;font-style:normal}
 .aerial-employers{position:absolute;top:14px;right:14px;z-index:6;width:248px;padding:10px 12px;border-radius:12px;background:#0d1520e6;border:1px solid #ffffff26;box-shadow:0 12px 28px #0005;backdrop-filter:blur(12px);color:#fff}
-.aerial-employers h3{margin:0 0 8px;font-size:12px;font-weight:650}
+.aerial-map .aerial-employers h3{margin:0 0 8px;font:650 12px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;color:#ffffff}
 .aerial-emp-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .aerial-emp-cols small{display:block;margin-bottom:4px;color:#9fb0c3;font-size:10px;letter-spacing:.12em}
 .aerial-emp-cols b{display:block;font-size:11px;font-weight:650;line-height:1.45}
 .aerial-hero{position:absolute;right:14px;bottom:14px;z-index:7;width:36%;min-width:280px;overflow:hidden;border-radius:16px;border:2px solid #dc2626;background:#fff;box-shadow:0 18px 40px #0006;color:#102033}
 .aerial-hero-photo{position:relative;height:118px}
 .aerial-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.aerial-hero-photo:after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,#071018cc)}
+.aerial-hero-photo:after{content:"";position:absolute;inset:auto 0 0;height:72%;background:linear-gradient(transparent,#071018f2);pointer-events:none}
 .aerial-pin-inset{left:50%;top:46%}
-.aerial-hero-title{position:absolute;left:12px;bottom:8px;z-index:2;color:#fff}
-.aerial-hero-title strong{display:block;font-size:18px;line-height:1.1}
-.aerial-hero-title span{font-size:12px;color:#f3f6fa}
+.aerial-hero-title{position:absolute;left:12px;bottom:8px;z-index:2;color:#ffffff}
+.aerial-map .aerial-hero-title strong{display:block;font-size:18px;line-height:1.1;color:#ffffff;text-shadow:0 1px 6px #000a}
+.aerial-map .aerial-hero-title span{font-size:12px;color:#ffffff}
 .aerial-hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #e6ebf1}
 .aerial-hero-metrics div{padding:8px 6px;text-align:center}
 .aerial-hero-metrics div+div{border-left:1px solid #e6ebf1}
@@ -55,7 +55,7 @@
 .aerial-grocers li{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:11px;color:#102033}
 .aerial-grocers b{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:9px}
 .aerial-scores{display:inline-flex;align-items:center;gap:14px;margin-top:10px;padding:8px 14px;border-radius:999px;background:#121820;color:#fff}
-.aerial-scores strong{font-size:12px;font-weight:650}
+.aerial-map .aerial-scores strong{font-size:12px;font-weight:650;color:#ffffff}
 .aerial-scores span{font-size:12px;color:#d5deea}
 .aerial-scores b{margin-right:4px;color:#fff;font-variant-numeric:tabular-nums}
 .aerial-attr{margin:6px 0 0;color:#6b7785;font-size:11px;line-height:1.4}
@@ -66,8 +66,12 @@
 .aerial-map.is-compact .aerial-stage{min-height:0;aspect-ratio:16/10}
 .aerial-map.is-compact .aerial-photo{object-position:center 72%}
 .aerial-map.is-compact .aerial-hero{width:38%;min-width:0;right:8px;bottom:8px}
-.aerial-map.is-compact .aerial-hero-photo{height:62px}
-.aerial-map.is-compact .aerial-hero-title strong{font-size:13px}
+.aerial-map.is-compact .aerial-hero-photo{height:72px}
+.aerial-map.is-compact .aerial-hero-photo:after{height:82%;background:linear-gradient(transparent 10%,#071018f5)}
+.aerial-map.is-compact .aerial-pin-inset{top:26%;width:18px;height:18px;margin:-9px 0 0 -9px;font-size:10px}
+.aerial-map.is-compact .aerial-hero-title{left:8px;right:8px;bottom:5px}
+.aerial-map.is-compact .aerial-hero-title strong{font-size:12px;line-height:1.15}
+.aerial-map.is-compact .aerial-hero-title strong{color:#ffffff}
 .aerial-map.is-compact .aerial-hero-metrics div{padding:4px 3px}
 .aerial-map.is-compact .aerial-hero-metrics strong{font-size:12px}
 .aerial-map.is-compact .aerial-mini{min-height:72px}
@@ -78,7 +82,7 @@
 .aerial-map.is-compact .aerial-poi strong{font-size:10px}
 .aerial-map.is-compact .aerial-poi span{font-size:9px}
 .aerial-map.is-compact .aerial-employers{top:8px;right:8px;width:148px;padding:6px 8px}
-.aerial-map.is-compact .aerial-employers h3{font-size:10px;margin-bottom:4px}
+.aerial-map.is-compact .aerial-employers h3{font-size:10px;margin-bottom:4px;color:#ffffff}
 .aerial-map.is-compact .aerial-emp-cols b{font-size:9px;line-height:1.35}
 .aerial-map.is-compact .aerial-station{min-width:108px;padding:5px 6px}
 .aerial-map.is-compact .aerial-station p{font-size:9px}
