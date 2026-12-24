@@ -24,21 +24,21 @@ const NYC = {
     { x: 78, y: 50, items: [["Q", "#FCCC0A"]] },
   ],
   walks: [
-    { d: "M57 46 C 48 50, 40 56, 32 62", x: 36, y: 58, label: "4 min" },
+    { d: "M57 46 C 48 50, 40 56, 32 62", x: 40, y: 64, label: "4 min" },
     { d: "M57 46 C 62 52, 68 56, 74 52", x: 68, y: 56, label: "6 min" },
     { d: "M57 46 C 50 40, 42 36, 34 34", x: 46, y: 42, label: "23 min or M96 bus 13 min" },
-    { d: "M57 46 C 64 40, 72 38, 80 40", x: 66, y: 32, label: "11 min" },
+    { d: "M57 46 C 64 40, 72 38, 80 40", x: 70, y: 36, label: "11 min" },
   ],
   pois: [
-    { name: "Natural History Museum", meta: "0.8 mi · 16 min walk", photo: "/images/aerial/thumb-museum.jpg", x: 22, y: 28, ax: 34, ay: 40 },
-    { name: "Central Park", meta: "0.2 mi · 5 min walk", photo: "/images/aerial/thumb-park.jpg", x: 24, y: 46, ax: 36, ay: 50 },
-    { name: "The Reservoir", meta: "0.5 mi · 10 min walk", photo: "/images/aerial/thumb-reservoir.jpg", x: 16, y: 70, ax: 30, ay: 64 },
-    { name: "Riverside Park", meta: "0.5 mi · 11 min walk", photo: "/images/aerial/thumb-riverside.jpg", x: 58, y: 22, ax: 76, ay: 38 },
+    { name: "Natural History Museum", meta: "0.8 mi · 16 min walk", photo: "/images/aerial/thumb-museum.jpg", x: 8, y: 24, ax: 28, ay: 36 },
+    { name: "Central Park", meta: "0.2 mi · 5 min walk", photo: "/images/aerial/thumb-park.jpg", x: 10, y: 42, ax: 30, ay: 48 },
+    { name: "The Reservoir", meta: "0.5 mi · 10 min walk", photo: "/images/aerial/thumb-reservoir.jpg", x: 12, y: 60, ax: 28, ay: 62 },
+    { name: "Riverside Park", meta: "0.5 mi · 11 min walk", photo: "/images/aerial/thumb-riverside.jpg", x: 46, y: 30, ax: 76, ay: 42 },
   ],
   stations: [
-    { bullets: [["1", "#EE352E"], ["2", "#EE352E"], ["3", "#EE352E"]], name: "96 St", rides: [["Times Sq", "8 min"], ["Wall St", "22 min"]], x: 78, y: 28 },
-    { bullets: [["B", "#FF6319"], ["C", "#2850AD"]], name: "96 St", rides: [["Rockefeller Ctr", "11 min"], ["Fulton St", "27 min"]], x: 42, y: 78 },
-    { bullets: [["6", "#00933C"]], name: "96 St", rides: [["Grand Central", "12 min"], ["City Hall", "26 min"]], x: 8, y: 78 },
+    { bullets: [["1", "#EE352E"], ["2", "#EE352E"], ["3", "#EE352E"]], name: "96 St", rides: [["Times Sq", "8 min"], ["Wall St", "22 min"]], x: 76, y: 22 },
+    { bullets: [["B", "#FF6319"], ["C", "#2850AD"]], name: "96 St", rides: [["Rockefeller Ctr", "11 min"], ["Fulton St", "27 min"]], x: 36, y: 82 },
+    { bullets: [["6", "#00933C"]], name: "96 St", rides: [["Grand Central", "12 min"], ["City Hall", "26 min"]], x: 6, y: 82 },
   ],
   employers: {
     left: ["JPMorganChase", "Morgan Stanley", "Blackstone", "Bank of America"],
@@ -73,8 +73,8 @@ const SUNBELT = {
   pois: [
     { name: "Neighborhood Park", meta: "0.4 mi · 8 min walk", photo: "/images/aerial/sun-thumb-park.jpg", x: 18, y: 48, ax: 24, ay: 62 },
     { name: "Greenway Lake", meta: "0.6 mi · 12 min walk", photo: "/images/aerial/sun-thumb-lake.jpg", x: 22, y: 72, ax: 30, ay: 70 },
-    { name: "Downtown Core", meta: "1.8 mi · 12 min ride", photo: "/images/aerial/sun-thumb-downtown.jpg", x: 58, y: 28, ax: 62, ay: 36 },
-    { name: "Campus District", meta: "0.9 mi · 18 min walk", photo: "/images/aerial/sun-thumb-campus.jpg", x: 70, y: 48, ax: 68, ay: 54 },
+    { name: "Downtown Core", meta: "1.8 mi · 12 min ride", photo: "/images/aerial/sun-thumb-downtown.jpg", x: 42, y: 22, ax: 58, ay: 32 },
+    { name: "Campus District", meta: "0.9 mi · 18 min walk", photo: "/images/aerial/sun-thumb-campus.jpg", x: 28, y: 36, ax: 48, ay: 46 },
   ],
   stations: [
     { bullets: [["A", "#EE352E"]], name: "Local rail", rides: [["Downtown", "12 min"], ["Airport", "28 min"]], x: 8, y: 28 },

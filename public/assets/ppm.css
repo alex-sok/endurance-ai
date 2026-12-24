@@ -76,6 +76,9 @@
 .pp-location {display:grid;gap:6px}
 .pp-location svg {max-height:272px;background:var(--paper)}
 .pp-location .aerial-map {border-radius:12px}
+.sheet .aerial-map .aerial-poi strong {color:#fff}
+.sheet .aerial-map .aerial-poi span {color:#c5d0dc}
+.sheet .aerial-map .aerial-photo {object-position:center 72%}
 .pp-location .aerial-stage {min-height:0;aspect-ratio:16/10}
 .pp-location .aerial-attr {display:none}
 .pp8 .content {gap:7px}

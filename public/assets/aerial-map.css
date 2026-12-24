@@ -3,6 +3,7 @@
 .aerial-stage{position:relative;aspect-ratio:16/10;min-height:620px;border-radius:18px;overflow:hidden;background:#1a2430;box-shadow:0 24px 60px #0b122033}
 .aerial-photo,.aerial-cesium,.aerial-print{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block;border:0}
 .aerial-cesium{z-index:1}
+.aerial-cesium[hidden]{display:none!important}
 .aerial-cesium .cesium-viewer,.aerial-cesium .cesium-widget,.aerial-cesium canvas{width:100%;height:100%}
 .aerial-print{display:none!important}
 .aerial-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 58%,#07101840 100%),linear-gradient(#07101822,transparent 18%,transparent 78%,#07101833)}
@@ -63,12 +64,24 @@
 .aerial-workspace label{display:grid;gap:4px;font-size:12px;color:var(--demo-muted,#5d5d56)}
 .aerial-workspace input,.aerial-workspace select{min-width:min(100%,280px);padding:8px 10px;border:1px solid #c5ced8;border-radius:8px;background:#fff;color:#102033}
 .aerial-map.is-compact .aerial-stage{min-height:0;aspect-ratio:16/10}
-.aerial-map.is-compact .aerial-hero{width:40%;min-width:0}
-.aerial-map.is-compact .aerial-hero-photo{height:78px}
-.aerial-map.is-compact .aerial-poi{width:148px;grid-template-columns:40px 1fr;padding:4px}
-.aerial-map.is-compact .aerial-poi img{width:40px;height:30px}
-.aerial-map.is-compact .aerial-employers{width:168px;padding:6px 8px}
-.aerial-map.is-compact .aerial-station{min-width:118px;padding:6px}
+.aerial-map.is-compact .aerial-photo{object-position:center 72%}
+.aerial-map.is-compact .aerial-hero{width:38%;min-width:0;right:8px;bottom:8px}
+.aerial-map.is-compact .aerial-hero-photo{height:62px}
+.aerial-map.is-compact .aerial-hero-title strong{font-size:13px}
+.aerial-map.is-compact .aerial-hero-metrics div{padding:4px 3px}
+.aerial-map.is-compact .aerial-hero-metrics strong{font-size:12px}
+.aerial-map.is-compact .aerial-mini{min-height:72px}
+.aerial-map.is-compact .aerial-grocers li{font-size:9px;margin:1px 0}
+.aerial-map.is-compact .aerial-poi{width:156px;grid-template-columns:36px 1fr;padding:4px;overflow:visible}
+.aerial-map.is-compact .aerial-poi strong{white-space:normal}
+.aerial-map.is-compact .aerial-poi img{width:36px;height:28px}
+.aerial-map.is-compact .aerial-poi strong{font-size:10px}
+.aerial-map.is-compact .aerial-poi span{font-size:9px}
+.aerial-map.is-compact .aerial-employers{top:8px;right:8px;width:148px;padding:6px 8px}
+.aerial-map.is-compact .aerial-employers h3{font-size:10px;margin-bottom:4px}
+.aerial-map.is-compact .aerial-emp-cols b{font-size:9px;line-height:1.35}
+.aerial-map.is-compact .aerial-station{min-width:108px;padding:5px 6px}
+.aerial-map.is-compact .aerial-station p{font-size:9px}
 .aerial-map.is-compact .aerial-walk{font-size:9px;padding:2px 6px}
 .sheet .aerial-map .aerial-photo,.sheet .aerial-map .aerial-hero-photo img,.sheet .aerial-map .aerial-mini img{width:100%;height:100%;max-width:none;object-fit:cover}
 .sheet .aerial-map .aerial-poi img{width:40px;height:30px;max-width:none}
