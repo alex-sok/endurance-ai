@@ -75,11 +75,10 @@
 .pp-history strong {display:block}
 .pp-location {display:grid;gap:6px}
 .pp-location svg {max-height:272px;background:var(--paper)}
-.pp-location .aerial-map {border-radius:8px}
-.pp-location .aerial-note {display:none}
+.pp-location .aerial-map {border-radius:12px}
+.pp-location .aerial-stage {min-height:0;aspect-ratio:16/10}
+.pp-location .aerial-attr {display:none}
 .pp8 .content {gap:7px}
-.pp-location .aerial-map.is-compact .aerial-panels {display:none}
-.pp-location .aerial-map.is-compact .aerial-stage {min-height:210px;height:210px}
 .pp8 .note-panel {display:none}
 .pp8 .facts>div {padding:4px 0}
 .pp8 .content p {line-height:1.34}

@@ -175,22 +175,11 @@ function sponsor({terms,track}) {
     <p class="pp-warning">${track.disclaimer}</p>`;
 }
 
-function property({terms,projection,assumptions:a}) {
-  const s=subject, lease=projection.suiteSummary.find(r=>r.suite===a.vacantLeaseUp.suite);
+function property() {
+  const s=subject;
   return `<div class="pp-location">${aerialMarkup(aerialFor(s.address, 'ppm-copper-ridge'), {compact:true})}
       <p class="small">${s.address} · 3D aerial location map</p></div>
-    ${stats([['Rentable SF',n(s.rentableSf)],['Buildings',n(s.buildings)],['Occupied',pct(s.occupancy)],['Vacant SF',n(s.vacantSf)]])}
-    <div class="columns">
-      ${block('Physical profile',facts([
-        ['Year built',s.yearBuilt],['Site area',n(s.siteAcres)+' acres'],['Construction',s.construction],['Clear height',s.clearHeightFt+' ft'],['Dock / grade doors',s.dockDoors+' / '+s.gradeDoors],['Parking spaces',n(s.parkingSpaces)]
-      ]))}
-      ${block('Operating profile',facts([
-        ['Tenants',n(s.tenants)],['Occupied SF',n(s.occupiedSf)],['Annual base rent',usd(s.inPlaceAnnualBaseRent)],['In-place rent / SF',money(s.avgInPlaceRentPsf)],['Trailing NOI',usd(s.inPlaceNoi)],['Trailing period',s.t12.period]
-      ]))}
-    </div>
-    ${block('Business plan',`<p>The initial program allocates ${usd(a.initialCapexProgram)} over ${a.initialCapexMonths} months. The model assumes a ${a.vacantLeaseUp.termYears}-year lease for suite ${lease.suite} beginning ${date(lease.events[0].date)}, with ${usd(lease.events[0].leasingCost)} in leasing costs.</p>
-      <p>At rollover, the plan assumes a ${pct(a.renewalProbability)} renewal probability and ${a.downtimeMonths} months of downtime for replacement tenants. New leases run ${a.newLeaseTermYears} years with ${pct(a.newLeaseEscalation)} annual rent increases.</p>`)}
-    ${note('Property management',terms.propertyManager)}`;
+    ${stats([['Rentable SF',n(s.rentableSf)],['Buildings',n(s.buildings)],['Occupied',pct(s.occupancy)],['Vacant SF',n(s.vacantSf)]])}`;
 }
 
 function marketPage({assumptions:a}) {

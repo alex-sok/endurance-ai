@@ -13,34 +13,42 @@ export const AERIAL_PRESETS = [
       "city": "New York",
       "state": "NY",
       "units": "163 units",
-      "stories": "14 stories",
-      "yearBuilt": "1961, renovated",
-      "photo": "/assets/bov-cover.webp"
+      "stories": "16 stories",
+      "yearBuilt": "1986",
+      "photo": "/images/aerial/westmont-closeup.jpg"
     },
     "landmarks": [
       {
+        "name": "Natural History Museum",
+        "kind": "landmark",
+        "distanceMi": 0.8,
+        "walkMin": 16,
+        "photo": "/images/aerial/thumb-museum.jpg",
+        "note": "Central Park West"
+      },
+      {
         "name": "Central Park",
         "kind": "park",
-        "distanceMi": 0.3,
-        "walkMin": 6,
-        "photo": "/assets/bov-site.webp",
+        "distanceMi": 0.2,
+        "walkMin": 5,
+        "photo": "/images/aerial/thumb-park.jpg",
         "note": "Great Lawn and 96th Street transverse"
+      },
+      {
+        "name": "The Reservoir",
+        "kind": "park",
+        "distanceMi": 0.5,
+        "walkMin": 10,
+        "photo": "/images/aerial/thumb-reservoir.jpg",
+        "note": "Jackie Kennedy Onassis Reservoir"
       },
       {
         "name": "Riverside Park",
         "kind": "park",
-        "distanceMi": 0.4,
-        "walkMin": 8,
-        "photo": "/assets/bov-cover.webp",
+        "distanceMi": 0.5,
+        "walkMin": 11,
+        "photo": "/images/aerial/thumb-riverside.jpg",
         "note": "Hudson River promenade"
-      },
-      {
-        "name": "Columbia University",
-        "kind": "campus",
-        "distanceMi": 0.8,
-        "walkMin": 16,
-        "photo": "/assets/bov-site.webp",
-        "note": "Morningside campus"
       }
     ],
     "transit": [
@@ -150,9 +158,9 @@ export const AERIAL_PRESETS = [
       }
     ],
     "scores": {
-      "walk": 99,
+      "walk": 98,
       "transit": 100,
-      "bike": 85,
+      "bike": 84,
       "walkLabel": "Walker's Paradise",
       "transitLabel": "Rider's Paradise",
       "bikeLabel": "Very Bikeable"

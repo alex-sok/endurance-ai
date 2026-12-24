@@ -4,157 +4,186 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[c]));
 
-function hash(text) {
-  let h = 2166136261;
-  for (const ch of String(text)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  return h >>> 0;
+const NYC = {
+  plate: "/images/aerial/westmont-aerial.jpg",
+  closeup: "/images/aerial/westmont-closeup.jpg",
+  mini: "/images/aerial/westmont-aerial.jpg",
+  horizon: "MIDTOWN",
+  pin: [57, 46],
+  lines: [
+    { color: "#EE352E", d: "M18 78 C 32 62, 46 50, 58 44 S 78 30, 92 22" },
+    { color: "#00933C", d: "M8 70 C 24 58, 40 52, 54 48" },
+    { color: "#FF6319", d: "M22 84 C 38 70, 52 58, 64 50" },
+    { color: "#2850AD", d: "M26 86 C 42 72, 56 60, 68 52" },
+    { color: "#FCCC0A", d: "M70 88 C 74 70, 80 54, 86 36" },
+  ],
+  bullets: [
+    { x: 28, y: 62, items: [["4", "#00933C"], ["5", "#00933C"], ["6", "#00933C"]] },
+    { x: 48, y: 52, items: [["1", "#EE352E"], ["2", "#EE352E"], ["3", "#EE352E"]] },
+    { x: 62, y: 58, items: [["B", "#FF6319"], ["C", "#2850AD"]] },
+    { x: 78, y: 50, items: [["Q", "#FCCC0A"]] },
+  ],
+  walks: [
+    { d: "M57 46 C 48 50, 40 56, 32 62", x: 36, y: 58, label: "4 min" },
+    { d: "M57 46 C 62 52, 68 56, 74 52", x: 68, y: 56, label: "6 min" },
+    { d: "M57 46 C 50 40, 42 36, 34 34", x: 46, y: 42, label: "23 min or M96 bus 13 min" },
+    { d: "M57 46 C 64 40, 72 38, 80 40", x: 66, y: 32, label: "11 min" },
+  ],
+  pois: [
+    { name: "Natural History Museum", meta: "0.8 mi · 16 min walk", photo: "/images/aerial/thumb-museum.jpg", x: 22, y: 28, ax: 34, ay: 40 },
+    { name: "Central Park", meta: "0.2 mi · 5 min walk", photo: "/images/aerial/thumb-park.jpg", x: 24, y: 46, ax: 36, ay: 50 },
+    { name: "The Reservoir", meta: "0.5 mi · 10 min walk", photo: "/images/aerial/thumb-reservoir.jpg", x: 16, y: 70, ax: 30, ay: 64 },
+    { name: "Riverside Park", meta: "0.5 mi · 11 min walk", photo: "/images/aerial/thumb-riverside.jpg", x: 58, y: 22, ax: 76, ay: 38 },
+  ],
+  stations: [
+    { bullets: [["1", "#EE352E"], ["2", "#EE352E"], ["3", "#EE352E"]], name: "96 St", rides: [["Times Sq", "8 min"], ["Wall St", "22 min"]], x: 78, y: 28 },
+    { bullets: [["B", "#FF6319"], ["C", "#2850AD"]], name: "96 St", rides: [["Rockefeller Ctr", "11 min"], ["Fulton St", "27 min"]], x: 42, y: 78 },
+    { bullets: [["6", "#00933C"]], name: "96 St", rides: [["Grand Central", "12 min"], ["City Hall", "26 min"]], x: 8, y: 78 },
+  ],
+  employers: {
+    left: ["JPMorganChase", "Morgan Stanley", "Blackstone", "Bank of America"],
+    right: ["amazon", "Meta", "Microsoft", "Salesforce"],
+  },
+  metrics: ["163 units", "16 stories", "Built 1986"],
+  groceries: ["Whole Foods Market", "Trader Joe's", "Target", "Westside Market", "Key Food"],
+  scores: { walk: 98, transit: 100, bike: 84 },
+};
+
+const SUNBELT = {
+  plate: "/images/aerial/sunbelt-aerial.jpg",
+  closeup: "/images/aerial/sunbelt-closeup.jpg",
+  mini: "/images/aerial/sunbelt-aerial.jpg",
+  horizon: "DOWNTOWN",
+  pin: [52, 58],
+  lines: [
+    { color: "#EE352E", d: "M10 72 C 28 64, 44 58, 58 54" },
+    { color: "#00933C", d: "M16 80 C 34 70, 50 64, 66 60" },
+    { color: "#2850AD", d: "M40 86 C 52 74, 64 66, 78 58" },
+  ],
+  bullets: [
+    { x: 30, y: 66, items: [["A", "#EE352E"]] },
+    { x: 48, y: 62, items: [["B", "#00933C"]] },
+    { x: 66, y: 60, items: [["C", "#2850AD"]] },
+  ],
+  walks: [
+    { d: "M52 58 C 42 60, 34 64, 28 68", x: 34, y: 66, label: "8 min" },
+    { d: "M52 58 C 60 54, 68 50, 74 46", x: 66, y: 50, label: "12 min" },
+    { d: "M52 58 C 48 66, 44 72, 40 78", x: 42, y: 72, label: "6 min" },
+  ],
+  pois: [
+    { name: "Neighborhood Park", meta: "0.4 mi · 8 min walk", photo: "/images/aerial/sun-thumb-park.jpg", x: 18, y: 48, ax: 24, ay: 62 },
+    { name: "Greenway Lake", meta: "0.6 mi · 12 min walk", photo: "/images/aerial/sun-thumb-lake.jpg", x: 22, y: 72, ax: 30, ay: 70 },
+    { name: "Downtown Core", meta: "1.8 mi · 12 min ride", photo: "/images/aerial/sun-thumb-downtown.jpg", x: 58, y: 28, ax: 62, ay: 36 },
+    { name: "Campus District", meta: "0.9 mi · 18 min walk", photo: "/images/aerial/sun-thumb-campus.jpg", x: 70, y: 48, ax: 68, ay: 54 },
+  ],
+  stations: [
+    { bullets: [["A", "#EE352E"]], name: "Local rail", rides: [["Downtown", "12 min"], ["Airport", "28 min"]], x: 8, y: 28 },
+    { bullets: [["B", "#00933C"]], name: "Transit center", rides: [["Midtown", "18 min"], ["Campus", "14 min"]], x: 8, y: 78 },
+  ],
+  employers: {
+    left: ["Regional banks", "Hospital systems", "Logistics operators", "Insurers"],
+    right: ["Software campuses", "Research labs", "Cloud vendors", "Device makers"],
+  },
+  metrics: null,
+  groceries: null,
+  scores: null,
+};
+
+function sceneFor(data) {
+  const nyc = data.id === "westmont" || data.property?.state === "NY" || /new york/i.test(data.property?.city || "");
+  return nyc ? NYC : SUNBELT;
 }
 
-function drawFallback(canvas, data) {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const w = canvas.clientWidth || 1200;
-  const h = canvas.clientHeight || 640;
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const seed = hash(data.id + data.lat + data.lon);
-  const rnd = n => {
-    const x = Math.sin(seed + n * 12.9898) * 43758.5453;
-    return x - Math.floor(x);
-  };
-
-  const sky = ctx.createLinearGradient(0, 0, 0, h * 0.38);
-  sky.addColorStop(0, "#6f97b0");
-  sky.addColorStop(0.55, "#c5d5de");
-  sky.addColorStop(1, "#dfe6ea");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, w, h);
-
-  ctx.save();
-  ctx.translate(w * 0.5, h * 0.56);
-  ctx.transform(1, 0.16, -0.68, 0.58, 0, 0);
-
-  const ground = ctx.createLinearGradient(-w, -h, w, h);
-  ground.addColorStop(0, "#5f7d58");
-  ground.addColorStop(0.5, "#7d9468");
-  ground.addColorStop(1, "#4e6a4c");
-  ctx.fillStyle = ground;
-  ctx.fillRect(-w, -h, w * 2, h * 2);
-
-  for (let i = -10; i <= 10; i++) {
-    ctx.fillStyle = "#8b8680";
-    ctx.fillRect(-w, i * 52, w * 2, 14);
-    ctx.fillRect(i * 64, -h, 12, h * 2);
-    ctx.fillStyle = "#d9d3c6";
-    ctx.fillRect(-w, i * 52 + 5, w * 2, 1.2);
-  }
-
-  if (data.property.state === "NY" || data.property.city === "Tampa" || data.property.city === "Charlotte") {
-    ctx.fillStyle = "#4f86a0";
-    ctx.beginPath();
-    ctx.ellipse(data.property.state === "NY" ? 220 : -260, -40, 180, 70, 0.2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  for (let i = 0; i < 46; i++) {
-    const x = (rnd(i) - 0.5) * 720;
-    const y = (rnd(i + 40) - 0.5) * 420;
-    if (Math.hypot(x, y) < 48) continue;
-    const bw = 18 + rnd(i + 80) * 34;
-    const bd = 16 + rnd(i + 90) * 28;
-    const bh = 18 + rnd(i + 100) * (data.property.state === "NY" ? 90 : 42);
-    ctx.fillStyle = "#00000033";
-    ctx.fillRect(x + 8, y + 10, bw, bd);
-    ctx.fillStyle = "#b7b1a4";
-    ctx.fillRect(x, y, bw, bd);
-    ctx.fillStyle = "#8d877c";
-    ctx.fillRect(x + bw, y, 8, bd);
-    ctx.fillStyle = "#ece6d8";
-    ctx.fillRect(x, y - bh, bw, bh);
-    ctx.fillStyle = "#9aa7ad";
-    for (let wy = y - bh + 6; wy < y - 6; wy += 8) {
-      ctx.fillRect(x + 4, wy, bw - 8, 3);
-    }
-  }
-
-  ctx.fillStyle = "#00000040";
-  ctx.fillRect(-34, -18, 78, 52);
-  ctx.fillStyle = "#c4b49a";
-  ctx.fillRect(-40, -24, 78, 52);
-  ctx.fillStyle = "#efe6d2";
-  ctx.fillRect(-40, -78, 78, 54);
-  ctx.restore();
-
-  const haze = ctx.createLinearGradient(0, h * 0.35, 0, h);
-  haze.addColorStop(0, "transparent");
-  haze.addColorStop(1, "#0b1f3a22");
-  ctx.fillStyle = haze;
-  ctx.fillRect(0, 0, w, h);
+function bullets(items) {
+  return items.map(([label, color]) => `<i class="aerial-bullet" style="--bullet:${color}">${esc(label)}</i>`).join("");
 }
 
-function star() {
-  return `<svg class="aerial-star" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 39,24 60,24 43,37 50,58 32,45 14,58 21,37 4,24 25,24" fill="#d21f1f" stroke="#fff" stroke-width="3"/></svg>`;
-}
-
-function overlays(data) {
-  const landmarks = (data.landmarks || []).slice(0, 3).map((lm, i) => `
-    <article class="aerial-callout aerial-callout-${i}">
-      <img src="${esc(lm.photo)}" alt="">
-      <div><strong>${esc(lm.name)}</strong><span>${esc(lm.distanceMi)} mi · ${esc(lm.walkMin)} min walk</span><small>${esc(lm.note)}</small></div>
+function overlay(data) {
+  const scene = sceneFor(data);
+  const metrics = scene.metrics
+    ? [["163", "units"], ["16", "stories"], ["Built", "1986"]]
+    : [
+        [String(data.property.units).split(" ")[0], String(data.property.units).split(" ").slice(1).join(" ") || "units"],
+        [String(data.property.stories).split(" ")[0], String(data.property.stories).split(" ").slice(1).join(" ") || "stories"],
+        ["Built", String(data.property.yearBuilt).replace(/^Built\s+/i, "")],
+      ];
+  const groceries = scene.groceries || (data.groceries || []).slice(0, 5).map(g => g.name);
+  const employers = scene.employers;
+  const lines = scene.lines.map(line => `<path d="${line.d}" fill="none" stroke="${line.color}" stroke-width="1.15" stroke-linecap="round" filter="url(#aerial-glow)"/>`).join("");
+  const walks = scene.walks.map(walk => `<path d="${walk.d}" fill="none" stroke="#fff" stroke-width="0.45" stroke-dasharray="1.1 1.1" stroke-linecap="round"/>`).join("");
+  const leaders = scene.pois.map(poi => `<line x1="${poi.x + 8}" y1="${poi.y + 4}" x2="${poi.ax}" y2="${poi.ay}" stroke="#fff" stroke-width="0.28"/><circle cx="${poi.ax}" cy="${poi.ay}" r="0.7" fill="#fff"/>`).join("");
+  const routeBullets = scene.bullets.map(group => group.items.map((item, i) => {
+    const [label, color] = item;
+    return `<g transform="translate(${group.x + i * 3.1} ${group.y})"><circle r="1.7" fill="${color}" stroke="#fff" stroke-width="0.35"/><text y="0.55" text-anchor="middle" fill="#fff" font-size="1.7" font-weight="700">${esc(label)}</text></g>`;
+  }).join("")).join("");
+  const pois = scene.pois.map(poi => `
+    <article class="aerial-poi" style="left:${poi.x}%;top:${poi.y}%">
+      <img src="${esc(poi.photo)}" alt="">
+      <div><strong>${esc(poi.name)}</strong><span>${esc(poi.meta)}</span></div>
     </article>`).join("");
-  const transit = (data.transit || []).map(t => `
-    <div class="aerial-transit" style="--line:${esc(t.color)}">
-      <b>${esc(t.line)}</b> ${esc(t.name)}
-      <span>${esc(t.walkMin)} min walk</span>
-      <small>${(t.rides || []).map(r => esc(r.dest) + " " + esc(r.min) + " min").join(" · ")}</small>
-    </div>`).join("");
-  const employers = (data.employers || []).map(g => `
-    <div><strong>${esc(g.sector)}</strong><p>${(g.names || []).map(esc).join(", ")}</p></div>`).join("");
-  const groceries = (data.groceries || []).map(g => `<li><b>${esc(g.n)}</b> ${esc(g.name)} <span>${esc(g.walkMin)} min</span></li>`).join("");
-  const groceryDots = (data.groceries || []).map(g => `<i style="--n:${g.n}">${esc(g.n)}</i>`).join("");
+  const stations = scene.stations.map(st => `
+    <article class="aerial-station" style="left:${st.x}%;top:${st.y}%">
+      <header>${bullets(st.bullets)}<b>${esc(st.name)}</b></header>
+      ${st.rides.map(([dest, time]) => `<p><span>${esc(dest)}</span><em>${esc(time)}</em></p>`).join("")}
+    </article>`).join("");
+  const pills = scene.walks.map(walk => `<span class="aerial-walk" style="left:${walk.x}%;top:${walk.y}%">Walk ${esc(walk.label)}</span>`).join("");
+  const groceryPins = groceries.map((_, i) => `<i class="pin-${i + 1}">${i + 1}</i>`).join("");
   return `
-    <div class="aerial-panels">
-      <div class="aerial-transit-stack">${transit}</div>
-      <div class="aerial-landmarks">${landmarks}</div>
-      <aside class="aerial-employers"><h3>Major employers</h3>${employers}</aside>
-      <aside class="aerial-inset">
-        <img src="${esc(data.property.photo)}" alt="">
-        <div>
-          <strong>${esc(data.property.name)}</strong>
-          <p>${esc(data.property.units)} · ${esc(data.property.stories)} · ${esc(data.property.yearBuilt)}</p>
-          <div class="aerial-radius" aria-hidden="true">${groceryDots}</div>
-          <ol>${groceries}</ol>
+    <svg class="aerial-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs><filter id="aerial-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.55" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      ${lines}${walks}${leaders}${routeBullets}
+    </svg>
+    <div class="aerial-horizon">${esc(scene.horizon)}</div>
+    <div class="aerial-pin" style="left:${scene.pin[0]}%;top:${scene.pin[1]}%" aria-hidden="true"><span>★</span></div>
+    ${pills}${pois}${stations}
+    <aside class="aerial-employers">
+      <h3>Big employers in ${esc(scene.horizon === "MIDTOWN" ? "Midtown" : "the market")}</h3>
+      <div class="aerial-emp-cols">
+        <div><small>FINANCE</small>${employers.left.map(name => `<b>${esc(name)}</b>`).join("")}</div>
+        <div><small>TECH</small>${employers.right.map(name => `<b>${esc(name)}</b>`).join("")}</div>
+      </div>
+    </aside>
+    <aside class="aerial-hero">
+      <div class="aerial-hero-photo">
+        <img src="${esc(scene.closeup)}" alt="">
+        <div class="aerial-pin aerial-pin-inset" aria-hidden="true"><span>★</span></div>
+        <div class="aerial-hero-title"><strong>${esc(data.property.name)}</strong><span>${esc(data.property.address.split(",")[0])}</span></div>
+      </div>
+      <div class="aerial-hero-metrics">${metrics.map(([value, label]) => `<div><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join("")}</div>
+      <div class="aerial-hero-body">
+        <div class="aerial-mini">
+          <img src="${esc(scene.mini)}" alt="">
+          <i class="aerial-radius"></i>
+          <span class="aerial-pin aerial-pin-mini" aria-hidden="true"><span>★</span></span>
+          ${groceryPins}
         </div>
-      </aside>
-    </div>`;
+        <div class="aerial-grocers">
+          <small>GROCERIES WITHIN 1/2 MILE</small>
+          <ol>${groceries.map((name, i) => `<li><b>${i + 1}</b>${esc(name)}</li>`).join("")}</ol>
+        </div>
+      </div>
+    </aside>`;
 }
 
 export function aerialMarkup(data, opts = {}) {
+  const scene = sceneFor(data);
+  const scores = scene.scores || data.scores;
   const compact = opts.compact ? " is-compact" : "";
-  const printSrc = data.printImageryUrl ? ` src="${esc(data.printImageryUrl)}"` : "";
   return `<figure class="aerial-map${compact}" data-aerial-map data-aerial-id="${esc(data.id)}" data-address="${esc(data.property.address)}" data-lat="${data.lat}" data-lon="${data.lon}">
     <div class="aerial-stage">
-      <canvas class="aerial-fallback" aria-hidden="true"></canvas>
+      <img class="aerial-photo" src="${esc(scene.plate)}" alt="Oblique aerial photograph of ${esc(data.property.name)}">
       <div class="aerial-cesium" hidden></div>
-      ${data.printImageryUrl ? `<img class="aerial-print"${printSrc} alt="Licensed oblique aerial of ${esc(data.property.name)}">` : ""}
-      <div class="aerial-live-label">${data.liveTiles ? "Google Photorealistic 3D" : "Oblique 3D aerial"} · ${esc(data.property.city)}${data.property.state ? ", " + esc(data.property.state) : ""}</div>
-      <div class="aerial-lines" aria-hidden="true">${(data.transit || []).map((t, i) => `<i style="--line:${esc(t.color)};--i:${i}"></i>`).join("")}</div>
-      ${star()}
+      ${data.printImageryUrl ? `<img class="aerial-print" src="${esc(data.printImageryUrl)}" alt="Licensed oblique aerial of ${esc(data.property.name)}">` : ""}
+      <div class="aerial-vignette" aria-hidden="true"></div>
+      ${overlay(data)}
     </div>
-    ${overlays(data)}
     <div class="aerial-scores">
-      <div><small>Walk Score</small><strong>${esc(data.scores.walk)}</strong><span>${esc(data.scores.walkLabel)}</span></div>
-      <div><small>Transit Score</small><strong>${esc(data.scores.transit)}</strong><span>${esc(data.scores.transitLabel)}</span></div>
-      <div><small>Bike Score</small><strong>${esc(data.scores.bike)}</strong><span>${esc(data.scores.bikeLabel)}</span></div>
+      <strong>Walk Score®</strong>
+      <span><b>${esc(scores.walk)}</b> Walk</span>
+      <span><b>${esc(scores.transit)}</b> Transit</span>
+      <span><b>${esc(scores.bike)}</b> Bike</span>
     </div>
-    <figcaption class="aerial-attr">
-      Imagery: ${esc(data.sources.imagery)}
-      Transit: ${esc(data.sources.transit)}
-      Parcel: ${esc(data.sources.parcel)}
-      ${esc(data.sources.osm)} ${esc(data.sources.walkscore)}
-    </figcaption>
-    <p class="aerial-note">${esc(data.narrative)}</p>
+    <figcaption class="aerial-attr">Imagery: Google Photorealistic 3D Tiles when configured, otherwise the oblique aerial photograph. Transit schedules, parcel records, OpenStreetMap, and Walk Score.</figcaption>
   </figure>`;
 }
 
@@ -184,8 +213,8 @@ async function mountLive(figure, data, config) {
   if (!config?.googleMapsKey || !window.WebGLRenderingContext) return;
   const Cesium = await loadCesium(config);
   const host = figure.querySelector(".aerial-cesium");
+  const photo = figure.querySelector(".aerial-photo");
   host.hidden = false;
-  figure.querySelector(".aerial-fallback").hidden = true;
   Cesium.GoogleMaps.defaultApiKey = config.googleMapsKey;
   if (Cesium.RequestScheduler) Cesium.RequestScheduler.requestsByServer["tile.googleapis.com:443"] = 18;
   const viewer = new Cesium.Viewer(host, {
@@ -194,16 +223,16 @@ async function mountLive(figure, data, config) {
     fullscreenButton: false, infoBox: false, selectionIndicator: false,
     globe: false, requestRenderMode: true,
   });
-  viewer.scene.backgroundColor = Cesium.Color.fromCssColorString("#8fb4c9");
   try {
     const tileset = viewer.scene.primitives.add(new Cesium.Cesium3DTileset({
       url: "https://tile.googleapis.com/v1/3dtiles/root.json?key=" + encodeURIComponent(config.googleMapsKey),
       showCreditsOnScreen: true,
     }));
     await tileset.readyPromise?.catch?.(() => {});
+    if (photo) photo.hidden = true;
   } catch {
     host.hidden = true;
-    figure.querySelector(".aerial-fallback").hidden = false;
+    if (photo) photo.hidden = false;
     viewer.destroy();
     return;
   }
@@ -238,8 +267,6 @@ export async function mountAerialMaps(root = document) {
   const config = await fetchConfig();
   for (const figure of figures) {
     const local = aerialFor(figure.dataset.address, figure.dataset.aerialId);
-    const canvas = figure.querySelector(".aerial-fallback");
-    if (canvas) drawFallback(canvas, local);
     if (local.printImageryUrl) {
       const img = figure.querySelector(".aerial-print");
       if (img) img.src = local.printImageryUrl;
@@ -247,7 +274,7 @@ export async function mountAerialMaps(root = document) {
     try {
       await mountLive(figure, local, config);
     } catch {
-      /* Keep the canvas fallback. */
+      /* Keep the photographic plate. */
     }
   }
 }
