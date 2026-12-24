@@ -270,6 +270,7 @@ body.distress-page { padding: 18px 16px 28px; }
   color: var(--dm-navy);
   font: inherit;
   font-weight: 600;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -421,7 +422,9 @@ body.distress-page { padding: 18px 16px 28px; }
 .dm-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; white-space: nowrap; }
 .dm-dir-table td:nth-child(2),
 .dm-dir-table td:nth-child(3),
-.dm-dir-table td:nth-child(9) { white-space: nowrap; }
+.dm-dir-table td:nth-child(4),
+.dm-dir-table td:nth-child(10),
+.dm-dir-table td.dm-id { white-space: nowrap; }
 .dm-badge {
   display: inline-flex;
   margin: 0 4px 4px 0;
@@ -442,7 +445,7 @@ body.distress-page { padding: 18px 16px 28px; }
   font-size: 12px;
 }
 .dm-pager button:disabled { opacity: 0.45; cursor: default; }
-.dm-dir-table { min-width: 920px; }
+.dm-dir-table { min-width: 1040px; }
 .dm-dir-table td { white-space: normal; }
 .dm-dir-table td.num { white-space: nowrap; }
 .dm-scroll-hint { display: none; }

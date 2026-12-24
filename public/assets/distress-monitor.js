@@ -344,7 +344,7 @@ function render(host, state, options) {
         </div>
         <hr class="dm-rule">
         <footer class="dm-foot">
-          <span>Sources: Gray Capital Research, December 22, 2026. Freddie Mac Monthly Volume Summary, November 2026. Freddie Mac MSIA, October 2026, MSCR September 2026. SEC EDGAR Form ABS-EE CMBS multifamily filings, 3,318 properties.</span>
+          <span>Sources: Gray Capital Research, December 22, 2026. Freddie Mac Monthly Volume Summary, November 2026. Freddie Mac MSIA, October 2026, MSCR September 2026. SEC EDGAR Form ABS-EE CMBS filings, 21,822 properties.</span>
           <span>As of ${AS_OF}</span>
         </footer>
       </article>
@@ -390,6 +390,7 @@ export function mountDistressMonitor(host, options = {}) {
     const clear = event.target.closest("[data-clear-metro]");
     const scope = event.target.closest("[data-dir-scope]");
     const flag = event.target.closest("[data-dir-flag]");
+    const product = event.target.closest("[data-dir-product]");
     const order = event.target.closest("[data-dir-order]");
     const page = event.target.closest("[data-dir-page]");
     const property = event.target.closest("[data-property]");
@@ -419,6 +420,7 @@ export function mountDistressMonitor(host, options = {}) {
       return;
     }
     if (flag) { state.directory.flag = flag.dataset.dirFlag; state.directory.page = 0; draw(); return; }
+    if (product) { state.directory.product = product.dataset.dirProduct; state.directory.page = 0; draw(); return; }
     if (order) { state.directory.dir = state.directory.dir === "desc" ? "asc" : "desc"; draw(); return; }
     if (page && !page.disabled) { state.directory.page = Number(page.dataset.dirPage); draw(); return; }
     if (closeDrawer) { state.directory.openId = ""; draw(); return; }

@@ -1,0 +1,396 @@
+{
+ "dataset": "SEC EDGAR ABS-EE EX-102 CMBS property-level data, all CRE product types",
+ "built": "2026-12-23",
+ "index": "all_cre_index.json.gz",
+ "distressed_full_details": "all_cre_distressed.json.gz",
+ "all_full_details": "all_cre_properties.json.gz",
+ "shards": [
+  {
+   "shard_id": "s01",
+   "file": "shards/all_cre_shard_01.json",
+   "rows": 830,
+   "product_types": [
+    "Multifamily"
+   ],
+   "bytes": 4239799,
+   "gzip_bytes": 212762,
+   "distressed": 92,
+   "first_id": "CRE-00006",
+   "last_id": "CRE-07645"
+  },
+  {
+   "shard_id": "s02",
+   "file": "shards/all_cre_shard_02.json",
+   "rows": 830,
+   "product_types": [
+    "Multifamily"
+   ],
+   "bytes": 4184879,
+   "gzip_bytes": 213623,
+   "distressed": 119,
+   "first_id": "CRE-07646",
+   "last_id": "CRE-13157"
+  },
+  {
+   "shard_id": "s03",
+   "file": "shards/all_cre_shard_03.json",
+   "rows": 830,
+   "product_types": [
+    "Multifamily"
+   ],
+   "bytes": 4261623,
+   "gzip_bytes": 227613,
+   "distressed": 120,
+   "first_id": "CRE-13178",
+   "last_id": "CRE-19289"
+  },
+  {
+   "shard_id": "s04",
+   "file": "shards/all_cre_shard_04.json",
+   "rows": 828,
+   "product_types": [
+    "Multifamily"
+   ],
+   "bytes": 4333897,
+   "gzip_bytes": 214414,
+   "distressed": 80,
+   "first_id": "CRE-19290",
+   "last_id": "CRE-26253"
+  },
+  {
+   "shard_id": "s05",
+   "file": "shards/all_cre_shard_05.json",
+   "rows": 727,
+   "product_types": [
+    "Office"
+   ],
+   "bytes": 4150461,
+   "gzip_bytes": 237097,
+   "distressed": 89,
+   "first_id": "CRE-00002",
+   "last_id": "CRE-07915"
+  },
+  {
+   "shard_id": "s06",
+   "file": "shards/all_cre_shard_06.json",
+   "rows": 727,
+   "product_types": [
+    "Office"
+   ],
+   "bytes": 4255996,
+   "gzip_bytes": 207270,
+   "distressed": 295,
+   "first_id": "CRE-07922",
+   "last_id": "CRE-12588"
+  },
+  {
+   "shard_id": "s07",
+   "file": "shards/all_cre_shard_07.json",
+   "rows": 727,
+   "product_types": [
+    "Office"
+   ],
+   "bytes": 4219706,
+   "gzip_bytes": 248392,
+   "distressed": 130,
+   "first_id": "CRE-12595",
+   "last_id": "CRE-19200"
+  },
+  {
+   "shard_id": "s08",
+   "file": "shards/all_cre_shard_08.json",
+   "rows": 726,
+   "product_types": [
+    "Office"
+   ],
+   "bytes": 4115016,
+   "gzip_bytes": 234026,
+   "distressed": 171,
+   "first_id": "CRE-19208",
+   "last_id": "CRE-26239"
+  },
+  {
+   "shard_id": "s09",
+   "file": "shards/all_cre_shard_09.json",
+   "rows": 880,
+   "product_types": [
+    "Retail"
+   ],
+   "bytes": 4419919,
+   "gzip_bytes": 223465,
+   "distressed": 32,
+   "first_id": "CRE-00003",
+   "last_id": "CRE-03998"
+  },
+  {
+   "shard_id": "s10",
+   "file": "shards/all_cre_shard_10.json",
+   "rows": 880,
+   "product_types": [
+    "Retail"
+   ],
+   "bytes": 4666939,
+   "gzip_bytes": 221116,
+   "distressed": 75,
+   "first_id": "CRE-04001",
+   "last_id": "CRE-07791"
+  },
+  {
+   "shard_id": "s11",
+   "file": "shards/all_cre_shard_11.json",
+   "rows": 880,
+   "product_types": [
+    "Retail"
+   ],
+   "bytes": 4655625,
+   "gzip_bytes": 214624,
+   "distressed": 92,
+   "first_id": "CRE-07792",
+   "last_id": "CRE-11647"
+  },
+  {
+   "shard_id": "s12",
+   "file": "shards/all_cre_shard_12.json",
+   "rows": 880,
+   "product_types": [
+    "Retail"
+   ],
+   "bytes": 4764731,
+   "gzip_bytes": 255576,
+   "distressed": 156,
+   "first_id": "CRE-11652",
+   "last_id": "CRE-17488"
+  },
+  {
+   "shard_id": "s13",
+   "file": "shards/all_cre_shard_13.json",
+   "rows": 880,
+   "product_types": [
+    "Retail"
+   ],
+   "bytes": 4928452,
+   "gzip_bytes": 268356,
+   "distressed": 104,
+   "first_id": "CRE-17489",
+   "last_id": "CRE-22616"
+  },
+  {
+   "shard_id": "s14",
+   "file": "shards/all_cre_shard_14.json",
+   "rows": 878,
+   "product_types": [
+    "Retail"
+   ],
+   "bytes": 4825405,
+   "gzip_bytes": 227225,
+   "distressed": 62,
+   "first_id": "CRE-22617",
+   "last_id": "CRE-26254"
+  },
+  {
+   "shard_id": "s15",
+   "file": "shards/all_cre_shard_15.json",
+   "rows": 728,
+   "product_types": [
+    "Industrial"
+   ],
+   "bytes": 4033697,
+   "gzip_bytes": 194465,
+   "distressed": 124,
+   "first_id": "CRE-00001",
+   "last_id": "CRE-10559"
+  },
+  {
+   "shard_id": "s16",
+   "file": "shards/all_cre_shard_16.json",
+   "rows": 728,
+   "product_types": [
+    "Industrial"
+   ],
+   "bytes": 5096373,
+   "gzip_bytes": 182605,
+   "distressed": 23,
+   "first_id": "CRE-10568",
+   "last_id": "CRE-15101"
+  },
+  {
+   "shard_id": "s17",
+   "file": "shards/all_cre_shard_17.json",
+   "rows": 727,
+   "product_types": [
+    "Industrial"
+   ],
+   "bytes": 4026718,
+   "gzip_bytes": 193937,
+   "distressed": 63,
+   "first_id": "CRE-15102",
+   "last_id": "CRE-26240"
+  },
+  {
+   "shard_id": "s18",
+   "file": "shards/all_cre_shard_18.json",
+   "rows": 923,
+   "product_types": [
+    "Lodging"
+   ],
+   "bytes": 6308519,
+   "gzip_bytes": 308578,
+   "distressed": 283,
+   "first_id": "CRE-00046",
+   "last_id": "CRE-12542"
+  },
+  {
+   "shard_id": "s19",
+   "file": "shards/all_cre_shard_19.json",
+   "rows": 922,
+   "product_types": [
+    "Lodging"
+   ],
+   "bytes": 5254953,
+   "gzip_bytes": 322389,
+   "distressed": 342,
+   "first_id": "CRE-12566",
+   "last_id": "CRE-26220"
+  },
+  {
+   "shard_id": "s20",
+   "file": "shards/all_cre_shard_20.json",
+   "rows": 1186,
+   "product_types": [
+    "Mixed Use"
+   ],
+   "bytes": 6508400,
+   "gzip_bytes": 387505,
+   "distressed": 170,
+   "first_id": "CRE-00004",
+   "last_id": "CRE-26242"
+  },
+  {
+   "shard_id": "s21",
+   "file": "shards/all_cre_shard_21.json",
+   "rows": 890,
+   "product_types": [
+    "Self Storage"
+   ],
+   "bytes": 4571436,
+   "gzip_bytes": 227098,
+   "distressed": 17,
+   "first_id": "CRE-00028",
+   "last_id": "CRE-07272"
+  },
+  {
+   "shard_id": "s22",
+   "file": "shards/all_cre_shard_22.json",
+   "rows": 890,
+   "product_types": [
+    "Self Storage"
+   ],
+   "bytes": 4683219,
+   "gzip_bytes": 219225,
+   "distressed": 27,
+   "first_id": "CRE-07273",
+   "last_id": "CRE-14769"
+  },
+  {
+   "shard_id": "s23",
+   "file": "shards/all_cre_shard_23.json",
+   "rows": 889,
+   "product_types": [
+    "Self Storage"
+   ],
+   "bytes": 4895713,
+   "gzip_bytes": 228743,
+   "distressed": 60,
+   "first_id": "CRE-14775",
+   "last_id": "CRE-26257"
+  },
+  {
+   "shard_id": "s24",
+   "file": "shards/all_cre_shard_24.json",
+   "rows": 1035,
+   "product_types": [
+    "Manufactured Housing"
+   ],
+   "bytes": 5143706,
+   "gzip_bytes": 244284,
+   "distressed": 45,
+   "first_id": "CRE-00130",
+   "last_id": "CRE-26207"
+  },
+  {
+   "shard_id": "s25",
+   "file": "shards/all_cre_shard_25.json",
+   "rows": 919,
+   "product_types": [
+    "Cooperative Housing",
+    "Healthcare"
+   ],
+   "bytes": 4508816,
+   "gzip_bytes": 220898,
+   "distressed": 54,
+   "first_id": "CRE-00031",
+   "last_id": "CRE-26167"
+  },
+  {
+   "shard_id": "s26",
+   "file": "shards/all_cre_shard_26.json",
+   "rows": 482,
+   "product_types": [
+    "Other"
+   ],
+   "bytes": 3957096,
+   "gzip_bytes": 120224,
+   "distressed": 88,
+   "first_id": "CRE-00011",
+   "last_id": "CRE-26232"
+  }
+ ],
+ "counts_by_product_type": {
+  "Multifamily": {
+   "total": 3318,
+   "distressed": 411
+  },
+  "Office": {
+   "total": 2907,
+   "distressed": 685
+  },
+  "Retail": {
+   "total": 5278,
+   "distressed": 521
+  },
+  "Industrial": {
+   "total": 2183,
+   "distressed": 210
+  },
+  "Lodging": {
+   "total": 1845,
+   "distressed": 625
+  },
+  "Mixed Use": {
+   "total": 1186,
+   "distressed": 170
+  },
+  "Self Storage": {
+   "total": 2669,
+   "distressed": 104
+  },
+  "Manufactured Housing": {
+   "total": 1035,
+   "distressed": 45
+  },
+  "Cooperative Housing": {
+   "total": 901,
+   "distressed": 52
+  },
+  "Healthcare": {
+   "total": 18,
+   "distressed": 2
+  },
+  "Other": {
+   "total": 482,
+   "distressed": 88
+  }
+ },
+ "web_properties": 21822,
+ "web_distressed": 2913
+}

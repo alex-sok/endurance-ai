@@ -1,5 +1,7 @@
 const PAGE_SIZE = 25;
 const FLAGS = ["All", "DSCR < 1.0x", "Special Servicing", "Delinquent", "Foreclosure", "REO", "Modified"];
+const PRODUCT_TYPES = ["All", "Multifamily", "Office", "Retail", "Industrial", "Lodging", "Mixed Use", "Self Storage", "Manufactured Housing", "Cooperative Housing", "Healthcare", "Other"];
+const DATA = "/data/edgar-all-cre";
 const SORTS = [
   ["upb", "UPB"],
   ["dscr", "DSCR"],
@@ -18,6 +20,7 @@ export function blankDirectory() {
     scope: "distressed",
     query: "",
     flag: "All",
+    product: "All",
     state: "All states",
     sort: "upb",
     dir: "desc",
@@ -28,6 +31,7 @@ export function blankDirectory() {
     index: null,
     distressed: null,
     records: new Map(),
+    shards: new Set(),
   };
 }
 
@@ -70,7 +74,7 @@ function flagMatch(flags, flag) {
 }
 
 function haystack(row) {
-  return [row.name, row.address, row.city, row.state, row.zip, row.county, row.trust, row.loan, row.servicer, row.id]
+  return [row.name, row.address, row.city, row.state, row.zip, row.county, row.trust, row.loan, row.servicer, row.id, row.product]
     .filter(present)
     .join(" ")
     .toLowerCase();
@@ -90,12 +94,31 @@ function compare(a, b, key, dir) {
   return dir === "asc" ? result : -result;
 }
 
-export function directoryRows(dir) {
-  const source = dir.scope === "all" ? dir.index || [] : (dir.distressed || []).map(recordToIndex);
+function scopeRows(dir) {
+  return dir.scope === "all" ? dir.index || [] : (dir.distressed || []).map(recordToIndex);
+}
+
+function matchesBase(row, dir) {
   const query = dir.query.trim().toLowerCase();
-  return source
-    .filter((row) => (dir.state === "All states" || row.state === dir.state) && flagMatch(row.flags || [], dir.flag) && (!query || haystack(row).includes(query)))
+  return (dir.state === "All states" || row.state === dir.state)
+    && flagMatch(row.flags || [], dir.flag)
+    && (!query || haystack(row).includes(query));
+}
+
+export function directoryRows(dir) {
+  return scopeRows(dir)
+    .filter((row) => matchesBase(row, dir) && (dir.product === "All" || row.product === dir.product))
     .sort((a, b) => compare(a, b, dir.sort, dir.dir));
+}
+
+function productCounts(dir) {
+  const counts = Object.fromEntries(PRODUCT_TYPES.map((type) => [type, 0]));
+  for (const row of scopeRows(dir)) {
+    if (!matchesBase(row, dir)) continue;
+    counts.All += 1;
+    if (counts[row.product] !== undefined) counts[row.product] += 1;
+  }
+  return counts;
 }
 
 function recordToIndex(record) {
@@ -122,14 +145,43 @@ function recordToIndex(record) {
     occ: occ.most_recent_occupancy,
     maturity: loan.maturity_date,
     flags: distress.distress_flags || [],
+    product: prop.product_type || record.product_type,
     shard: null,
+  };
+}
+
+function normalizeIndex(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    address: row.address,
+    city: row.city,
+    state: row.state,
+    zip: row.zip,
+    county: row.county,
+    trust: row.trust_name,
+    loan: row.loan_number,
+    servicer: row.servicer,
+    upb: row.upb,
+    dscr: row.dscr,
+    units: row.units,
+    occ: row.occupancy,
+    maturity: row.maturity,
+    flags: row.distress_flags || [],
+    product: row.product_type,
+    shard: row.shard_id,
   };
 }
 
 async function fetchJson(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error("Could not load " + url);
-  return response.json();
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return new Response(stream).json();
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
 export async function ensureDirectoryData(dir) {
@@ -139,11 +191,16 @@ export async function ensureDirectoryData(dir) {
   dir.error = "";
   try {
     if (!dir.distressed) {
-      const rows = await fetchJson("/data/cmbs-mf-distressed.json");
+      const rows = await fetchJson(DATA + "/all_cre_distressed.json.gz");
+      if (rows.length !== 2913) throw new Error("Distressed file count did not match the verified dataset.");
       dir.distressed = rows;
       for (const row of rows) dir.records.set(row.property_id, row);
     }
-    if (dir.scope === "all" && !dir.index) dir.index = await fetchJson("/data/cmbs-mf-index.json");
+    if (dir.scope === "all" && !dir.index) {
+      const rows = await fetchJson(DATA + "/all_cre_index.json.gz");
+      if (rows.length !== 21822) throw new Error("Index count did not match the verified dataset.");
+      dir.index = rows.map(normalizeIndex);
+    }
   } catch (error) {
     dir.error = error instanceof Error ? error.message : "Could not load the property directory.";
   } finally {
@@ -153,11 +210,18 @@ export async function ensureDirectoryData(dir) {
 
 export async function loadPropertyRecord(dir, id) {
   if (dir.records.has(id)) return dir.records.get(id);
-  if (!dir.index) dir.index = await fetchJson("/data/cmbs-mf-index.json");
+  if (!dir.index) {
+    const rows = await fetchJson(DATA + "/all_cre_index.json.gz");
+    dir.index = rows.map(normalizeIndex);
+  }
   const row = dir.index.find((item) => item.id === id);
-  if (!row) throw new Error("Property record is not in the verified index.");
-  const shard = await fetchJson("/data/cmbs-mf-shard-" + String(row.shard).padStart(2, "0") + ".json");
-  for (const record of shard) dir.records.set(record.property_id, record);
+  if (!row?.shard) throw new Error("Property record is not in the verified index.");
+  if (!dir.shards.has(row.shard)) {
+    const shardNumber = row.shard.replace(/^s/, "");
+    const shard = await fetchJson(DATA + "/shards/all_cre_shard_" + shardNumber + ".json.gz");
+    for (const record of shard) dir.records.set(record.property_id, record);
+    dir.shards.add(row.shard);
+  }
   const found = dir.records.get(id);
   if (!found) throw new Error("Property record is not in the verified shard.");
   return found;
@@ -215,6 +279,7 @@ export function detailDrawer(record) {
     <div class="dm-drawer-body">
       ${section("Property profile", `<div class="dm-fields">
         ${field("Property ID", text(record.property_id), true)}
+        ${field("Product type", text(prop.product_type || record.product_type))}
         ${field("Name", text(prop.name))}
         ${field("Street address", text(prop.street_address))}
         ${field("City", text(prop.city))}
@@ -312,15 +377,17 @@ export function detailDrawer(record) {
 }
 
 export function directoryView(dir) {
-  if (dir.loading) return `<div class="dm-directory"><p class="dm-note">Loading SEC EDGAR Form ABS-EE CMBS multifamily filings.</p></div>`;
+  if (dir.loading) return `<div class="dm-directory"><p class="dm-note">Loading SEC EDGAR Form ABS-EE CMBS property filings.</p></div>`;
   if (dir.error) return `<div class="dm-directory"><p class="dm-note">${escapeHtml(dir.error)}</p></div>`;
   const rows = directoryRows(dir);
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const page = Math.min(dir.page, pages - 1);
   const slice = rows.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
-  const states = ["All states", ...new Set((dir.scope === "all" ? dir.index || [] : (dir.distressed || []).map(recordToIndex)).map((row) => row.state).filter(Boolean))].sort((a, b) => a === "All states" ? -1 : b === "All states" ? 1 : a.localeCompare(b));
+  const states = ["All states", ...new Set(scopeRows(dir).map((row) => row.state).filter(Boolean))].sort((a, b) => a === "All states" ? -1 : b === "All states" ? 1 : a.localeCompare(b));
+  const counts = productCounts(dir);
   const tableRows = slice.map((row) => `<tr data-property="${escapeHtml(row.id)}">
     <td><button type="button" class="dm-metro" data-property="${escapeHtml(row.id)}">${escapeHtml(text(row.name))}</button><div class="dm-sub">${escapeHtml([row.address, row.city, row.state].filter(present).join(", "))}</div></td>
+    <td><span class="dm-badge">${escapeHtml(text(row.product))}</span></td>
     <td class="dm-id">${escapeHtml(text(row.id))}</td>
     <td class="dm-id">${escapeHtml(text(row.loan))}</td>
     <td>${escapeHtml(text(row.state))}</td>
@@ -332,10 +399,13 @@ export function directoryView(dir) {
     <td>${badges(row.flags)}</td>
   </tr>`).join("");
   return `<div class="dm-directory">
-    <p class="dm-note">Live SEC EDGAR Form ABS-EE CMBS Multifamily Filings (3,318 properties, 411 distressed). These loan-level CMBS records sit alongside the aggregate Fannie Mae and Freddie Mac agency totals. They are not agency loan tapes.</p>
+    <p class="dm-note">Live SEC EDGAR Form ABS-EE CMBS filings across 11 product types (21,822 properties, 2,913 distressed). These loan-level CMBS records sit alongside the aggregate Fannie Mae and Freddie Mac agency totals. They are not agency loan tapes.</p>
     <div class="dm-filters" role="group" aria-label="Directory scope">
-      <button type="button" data-dir-scope="distressed" aria-pressed="${dir.scope === "distressed"}">Distressed (411)</button>
-      <button type="button" data-dir-scope="all" aria-pressed="${dir.scope === "all"}">All properties (3,318)</button>
+      <button type="button" data-dir-scope="distressed" aria-pressed="${dir.scope === "distressed"}">Distressed (2,913)</button>
+      <button type="button" data-dir-scope="all" aria-pressed="${dir.scope === "all"}">All properties (21,822)</button>
+    </div>
+    <div class="dm-filters" role="group" aria-label="Product type">
+      ${PRODUCT_TYPES.map((type) => `<button type="button" data-dir-product="${escapeHtml(type)}" aria-pressed="${dir.product === type}">${escapeHtml(type)} ${numFmt.format(counts[type] || 0)}</button>`).join("")}
     </div>
     <div class="dm-dir-toolbar">
       <label>Search<input id="dm-dir-search" type="search" value="${escapeHtml(dir.query)}" placeholder="Name, address, city, trust, loan, servicer"></label>
@@ -348,9 +418,9 @@ export function directoryView(dir) {
     </div>
     <p class="dm-scroll-hint">Scroll sideways for DSCR, units, occupancy, maturity, and flags.</p>
     <div class="dm-table-wrap"><table class="dm-table dm-dir-table">
-      <thead><tr><th>Property</th><th>ID</th><th>Loan</th><th>State</th><th class="num">UPB</th><th class="num">DSCR</th><th class="num">Units</th><th class="num">Occupancy</th><th>Maturity</th><th>Flags</th></tr></thead>
-      <tbody>${tableRows || `<tr><td colspan="10">No properties match these filters.</td></tr>`}</tbody>
-      <tfoot><tr><td>Shown</td><td class="num" colspan="9">${numFmt.format(rows.length)} properties</td></tr></tfoot>
+      <thead><tr><th>Property</th><th>Product type</th><th>ID</th><th>Loan</th><th>State</th><th class="num">UPB</th><th class="num">DSCR</th><th class="num">Units</th><th class="num">Occupancy</th><th>Maturity</th><th>Flags</th></tr></thead>
+      <tbody>${tableRows || `<tr><td colspan="11">No properties match these filters.</td></tr>`}</tbody>
+      <tfoot><tr><td>Shown</td><td class="num" colspan="10">${numFmt.format(rows.length)} properties</td></tr></tfoot>
     </table></div>
     <div class="dm-pager">
       <button type="button" class="dm-clear" data-dir-page="${page - 1}" ${page <= 0 ? "disabled" : ""}>Previous</button>
