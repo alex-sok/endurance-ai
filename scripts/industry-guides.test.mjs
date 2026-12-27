@@ -3,6 +3,7 @@ import { test } from "node:test";
 import sharp from "sharp";
 import { stat } from "node:fs/promises";
 import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
+import { industrySketch } from "../app/use-cases/industry-sketches.ts";
 import { showcases } from "../app/industry-resources/showcases.ts";
 import { heroArtwork, heroScenes, initialShowcase, updateShowcase } from "../app/landing/hero-scenes.ts";
 import { examples } from "../app/landing/industry-examples.ts";
@@ -188,6 +189,22 @@ test("a choice unique to one picker leaves the other picker intact", () => {
     assert.equal(heroScenes[state.selected].id, select);
     assert.equal(state.sample, "architecture-firms");
   }
+});
+
+test("each industry has its own scalable drawing in both directory layouts", () => {
+  const drawings = new Set();
+  for (const { slug } of guideIndustries) {
+    const { viewBox, paths } = industrySketch(slug);
+    const [x, y, w, h] = viewBox.split(" ").map(Number);
+    assert.ok(Number.isFinite(x) && Number.isFinite(y) && w > 0 && h > 0, slug);
+    assert.ok(paths.some(p => p.ink === "bright"), slug);
+    for (const { d } of paths) {
+      assert.match(d, /^M/, slug);
+      assert.doesNotMatch(d, /NaN|Infinity|undefined/, slug);
+    }
+    drawings.add(paths.map(p => p.d).join(""));
+  }
+  assert.equal(drawings.size, guideIndustries.length);
 });
 
 test("directory sources have accurate width descriptors and smaller mobile downloads", async () => {
