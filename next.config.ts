@@ -20,18 +20,18 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       process.env.NODE_ENV === "development"
-        ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
-        : "script-src 'self' 'unsafe-inline'",
+        ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://ajax.googleapis.com"
+        : "script-src 'self' 'unsafe-inline' https://ajax.googleapis.com",
       "object-src 'none'",
       "script-src-attr 'none'",
       // Inline styles used by Tailwind + Google Fonts
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ajax.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       // OpenStreetMap raster tiles for the Margins demo's live shipment map (/margins)
-      "img-src 'self' data: blob: https://*.tile.openstreetmap.org",
-      "connect-src 'self'",
+      "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.googleapis.com https://*.google.com https://*.gstatic.com",
+      "connect-src 'self' https://tile.googleapis.com https://*.googleapis.com https://overpass-api.de https://overpass.kumi.systems https://nominatim.openstreetmap.org https://geocoding.geo.census.gov https://router.project-osrm.org https://api.walkscore.com https://api.nearmap.com",
       // Draco/GLTF decoders (proxied /logistics/new WebGL hero) run in blob-URL workers
-      "worker-src 'self' blob:",
+      "worker-src 'self' blob: https://ajax.googleapis.com",
       // First-party demo frames only
       "frame-ancestors 'self'",
       "base-uri 'self'",
@@ -90,8 +90,10 @@ const nextConfig: NextConfig = {
       const policy = securityHeaders.find(h => h.key === "Content-Security-Policy")!.value;
       const routes = [source];
       if (name.startsWith("brain-")) routes.push("/brain/"+name.slice(6));
+      const aerial = name === "ppm" || name === "real-estate";
+      const scripts = staticScripts(html) + (aerial ? " https://ajax.googleapis.com 'unsafe-eval'" : "");
       return routes.map(route=>({source:route,headers:[{key:"Content-Security-Policy",
-        value:policy.replace(/script-src [^;]+/,staticScripts(html))}]}));
+        value:policy.replace(/script-src [^;]+/,scripts)}]}));
     });
     return [
       {

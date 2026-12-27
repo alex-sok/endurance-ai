@@ -47,6 +47,7 @@ function show(index) {
 
 function view(pages,details) {
   book.innerHTML = pages.map(page=>page.html).join('');
+  import('./aerial-map.js').then(mod => mod.mountAerialMaps(book)).catch(()=>{});
   pages.forEach(({title},index) => {
     jump.add(new Option(title, index));
     const link = document.createElement('button');
