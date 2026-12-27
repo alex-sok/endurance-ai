@@ -1,3 +1,4 @@
+import { Stack } from "@astryxdesign/core/Stack";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { industryMeeting } from "@/app/book/industry-meetings";
 import { ArrowDown, ArrowRight, ArrowUpRight, CirclePlay, Layers, ReceiptText, Truck } from "lucide-react";
@@ -7,9 +8,9 @@ import { IndustryMain } from "@/app/industry-resources/industry-main";
 import { recordFor } from "@/app/industry-resources/records";
 import { showcases } from "@/app/industry-resources/showcases";
 import { StructuredData } from "@/app/structured-data";
-import { asset } from "@/lib/asset";
 import { guideIndustries, topicPath } from "@/lib/industry-pages";
 import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
+import { District } from "./district";
 import { DirectoryArtwork } from "./directory-artwork";
 import { IndustryDirectory } from "./industry-directory";
 import styles from "./directory.module.css";
@@ -52,9 +53,6 @@ function industry(guide: Industry) {
 }
 
 const industries = guideIndustries.map(industry);
-const heroImage = asset("/assets/industry/use-cases.webp");
-const compactImage = asset("/assets/industry/use-cases-compact.webp");
-
 const collection = {
   "@type": "CollectionPage", name: "brainOS use cases", url: SITE_URL + path,
   description: publicPages[path].description,
@@ -71,66 +69,61 @@ export default function UseCases() {
     <StructuredData graph={[collection]}/>
     <IndustryMain>
       <header className={styles.hero}>
-        <picture className={styles.visual}>
-          <source media="(max-width: 760px)" sizes="min(100vw, 600px)" srcSet={`${compactImage} 768w, ${heroImage} 1536w`}/>
-          <img src={heroImage} alt="An industrial robot inspecting a metal casting"
-            width="1536" height="1024" fetchPriority="high"/>
-        </picture>
-        <div className={`wrap ${styles.intro}`}>
+        <District className={styles.visual} />
+        <Stack gap={0} hAlign="start" className={`wrap ${styles.intro}`}>
           <p className="eyebrow ribbon-label">Use cases</p>
           <h1>brainOS at work.</h1>
           <p className="lead">Industrial groups use brainOS to find answers in company records, draft orders and catch billing errors.</p>
-          <div className="actions">
+          <Stack direction="horizontal" vAlign="center" wrap="wrap" className="actions">
             <a className="btn" href="#industries">
               Explore {industries.length} industries <ArrowDown size={17} aria-hidden="true"/>
             </a>
             <GuideLink className="inline" href="/demos">
               Try brainOS <ArrowRight size={16} aria-hidden="true"/>
             </GuideLink>
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       </header>
 
       <IndustryDirectory>
         {industries.map(({ slug, id, name, href, app, workflow, focus, fallback }) => (
           <li key={slug} id={id} className={styles.entry}>
             <a href={href} className={styles.guide} aria-label={name + " use cases"}>
-              <div className={styles.landscape}><DirectoryArtwork slug={slug} view="grid"/></div>
-              <div className={styles.model}><DirectoryArtwork slug={slug} view="list"/></div>
-              <div className={styles.copy}>
+              <DirectoryArtwork slug={slug}/>
+              <Stack gap={0} className={styles.copy}>
                 <h3>{name} <ArrowUpRight size={20} aria-hidden="true"/></h3>
                 <p>{examples[slug]}</p>
-              </div>
+              </Stack>
             </a>
-            <div className={styles.actions}>
+            <Stack direction="horizontal" vAlign="center" wrap="wrap" className={styles.actions}>
               <a href={fallback} data-app={app} aria-haspopup="dialog" aria-label={"Try demo for " + name}>
                 <CirclePlay size={18} aria-hidden="true"/>Try demo
               </a>
               <a href={focus?.href ?? "/book?assessment=freight"} data-workflow={focus?.workflow ?? workflow} aria-label={"Book a walkthrough for " + name}>Book a walkthrough</a>
-            </div>
+            </Stack>
           </li>
         ))}
       </IndustryDirectory>
 
       <section className={`wrap chapter ledger ${styles.related}`} aria-labelledby="related-title">
-        <div><h2 id="related-title">More from Endurance</h2></div>
-        <div>
+        <Stack gap={0}><h2 id="related-title">More from Endurance</h2></Stack>
+        <Stack gap={0}>
           <button type="button" data-catalog="" aria-haspopup="dialog">
             <Layers aria-hidden="true"/>Browse the App Store<ArrowUpRight aria-hidden="true"/>
           </button>
           <GuideLink href="/financial-ops"><ReceiptText aria-hidden="true"/>Invoice matching in Financial Ops<ArrowUpRight aria-hidden="true"/></GuideLink>
           <a href="/logistics/new/"><Truck aria-hidden="true"/>Freight marketplace for shippers and carriers<ArrowUpRight aria-hidden="true"/></a>
-        </div>
+        </Stack>
       </section>
       <section className="wrap contact" id="contact">
-        <div>
+        <Stack gap={0}>
           <h2>See brainOS with your workflow</h2>
           <p className="lead">Bring the tools you use and one task that slows your team down.</p>
-        </div>
-        <div className="actions">
+        </Stack>
+        <Stack direction="horizontal" vAlign="center" wrap="wrap" className="actions">
           <a className="btn" href={commercialMeeting(path).href} data-workflow="brainOS use cases">Book a brainOS demo</a>
           <a className="btn ghost" href="/demos">Explore demos</a>
-        </div>
+        </Stack>
       </section>
     </IndustryMain>
   </Frame>;

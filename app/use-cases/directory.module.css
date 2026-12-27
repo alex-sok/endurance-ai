@@ -35,24 +35,27 @@
 }
 .hero :global(.inline):hover { color: white }
 .visual {
-  display: block;
   position: absolute;
-  z-index: -1;
   top: 50%;
-  left: calc(50% - min(7vw, 7rem));
-  transform: translateY(-50%);
-  width: min(55vw, 55rem);
-  aspect-ratio: 3 / 2;
-  mask-image: linear-gradient(to right, transparent, black 20% 95%, transparent),
-    linear-gradient(transparent, black 3% 84%, transparent);
-  mask-composite: intersect;
+  left: calc(50% + min(22vw, 19rem));
+  width: min(47vw, 42rem);
+  transform: translate(-50%, -50%);
+  aspect-ratio: 5 / 4;
+  margin: 0;
 }
-.visual img {
-  display: block;
+.visual svg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  fill: var(--page);
+  stroke: var(--bp-accent-light);
+  stroke-width: .9;
 }
+.visual path { vector-effect: non-scaling-stroke }
+.visual :global(.nf) { fill: none }
+.visual :global(.sil) { stroke: var(--muted) }
+.visual :global(.lo), .visual :global(.dash) { stroke: color-mix(in srgb, var(--page), var(--muted) 42%) }
+.visual :global(.hi) { stroke: var(--site-accent) }
+.visual :global(.dash) { stroke-dasharray: 2 4 }
 
 .directory {
   border-top: 1px solid var(--line);
@@ -98,25 +101,39 @@
   scroll-margin-top: 1rem;
 }
 .guide { display: block; flex: 1; border-radius: .7rem }
-.landscape {
-  position: relative;
-  overflow: hidden;
-  background: #101113;
-  aspect-ratio: 2.34;
-  border-radius: .7rem;
+/* The grid and list share the same ink drawing. The paper also masks
+   any line work behind a nearer face. */
+.artwork {
+  --paper: var(--panel);
+  --pencil: var(--muted);
+  --engraving: var(--bp-accent-light);
+  --crease: color-mix(in srgb, var(--paper), var(--muted) 42%);
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: var(--paper);
+  border-radius: var(--radius-container);
+  aspect-ratio: 1.92;
 }
-.landscape::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px #ffffff0e;
-  background: linear-gradient(180deg, transparent 40%, #090a0b47);
+.artwork svg {
+  width: 78%;
+  height: 74%;
+  min-width: 0;
+  min-height: 0;
+  stroke: var(--pencil);
+  stroke-width: .9;
+  fill: var(--paper);
 }
-.landscape picture, .model picture { display: block; width: 100%; height: 100% }
-.landscape img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .83 }
-.guide:is(:hover,:focus-visible) .landscape img, .entry:target .landscape img { opacity: 1 }
-.grid .model, .list .landscape { display: none }
+.artwork path { vector-effect: non-scaling-stroke }
+.artwork [data-ink="bright"] { stroke: var(--site-accent) }
+.artwork [data-ink="rim"], .artwork [data-ink="detail"] { stroke: var(--engraving) }
+.artwork [data-ink="detail"], .artwork [data-ink="seam"] { fill: none }
+.artwork [data-ink="seam"] { stroke: var(--crease) }
+.guide:is(:hover, :focus-visible) .artwork, .entry:target .artwork {
+  --pencil: var(--ink);
+  --engraving: var(--muted);
+  --crease: var(--bp-accent-light);
+}
 .copy { margin-top: 1.3rem }
 .copy h3 {
   display: flex;
@@ -163,14 +180,13 @@
   border-top: 1px solid var(--line);
 }
 .list .guide { display: flex; align-items: center; gap: clamp(1.3rem, 3.4vw, 3.25rem) }
-.list .model {
-  display: grid;
-  place-items: center;
+.list .artwork {
+  --paper: var(--page);
   flex: none;
   width: clamp(6.25rem, 11vw, 9.5rem);
-  aspect-ratio: 1;
+  aspect-ratio: 1.36;
 }
-.model :global(.depot) { aspect-ratio: 1.24; margin-bottom: 0 }
+.list .artwork svg { width: 100%; height: 92%; stroke-width: .8 }
 .list .copy { margin: 0; max-width: 32rem }
 .list h3 { justify-content: flex-start; gap: .68rem }
 .list .actions { margin: 0 }
@@ -193,7 +209,7 @@
 .related :is(button, a):hover svg:last-child { color: white }
 
 @media (prefers-reduced-motion: no-preference) {
-  .landscape img { transition: opacity .22s ease }
+  .visual path, .artwork path { transition: stroke .24s ease }
   .hero a svg { transition: transform .2s ease }
   .hero :global(.btn):is(:hover,:focus-visible) svg { transform: translateY(3px) }
   .hero :global(.inline):is(:hover,:focus-visible) svg { transform: translateX(3px) }
@@ -213,7 +229,6 @@
   .hero :global(.actions) { gap: 1rem }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
-  .visual { width: max(54vw, 32rem); left: 46% }
   .hero :global(.btn), .hero :global(.inline) { font-size: .875rem; gap: .35rem }
   .hero :global(.btn) { padding-inline: .95rem }
 }
@@ -228,15 +243,16 @@
     position: relative;
     inset: auto;
     transform: none;
-    width: min(100%, 37.5rem);
-    margin: 1rem auto 1.25rem;
-    mask-image: linear-gradient(to right, transparent, black 8% 96%, transparent),
-      linear-gradient(transparent, black 4% 78%, transparent);
+    width: min(87%, 24rem);
+    margin-inline: auto;
+    margin-bottom: var(--spacing-3);
   }
+  .visual svg { stroke-width: .8 }
   .grid { column-gap: 1.2rem }
   .toolbar h2 { font-size: clamp(1.46rem, 5.3vw, 1.85rem) }
   .list .entry { --model: 5.75rem; display: block }
-  .list .model { width: var(--model) }
+  .list .artwork { width: var(--model) }
+  .list .artwork [data-ink="seam"] { display: none }
   .list .guide { gap: 1rem; align-items: flex-start }
   .list .actions { flex-direction: row; margin: .65rem 0 0 calc(var(--model) + 1rem); column-gap: 1rem }
   .actions a { min-height: 2.75rem }
