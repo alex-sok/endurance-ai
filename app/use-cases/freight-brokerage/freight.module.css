@@ -1,11 +1,38 @@
-div.truck {
-  width: min(100%, 24rem);
-  aspect-ratio: 1.45;
-  background-position: 0 16%;
-  background-color: var(--page);
-  background-blend-mode: screen;
-  mix-blend-mode: normal;
-  margin: 1.5rem 0 0;
+.depot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: var(--spacing-2);
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  border-radius: var(--radius-container);
+  font-size: .875rem;
+  color: var(--soft);
+}
+.depot:is(:hover, :focus-visible) { color: var(--ink) }
+.depot:focus-visible { outline-color: var(--soft) }
+.depot > svg { color: var(--muted) }
+.yard {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0 0 calc(-1 * var(--spacing-4));
+}
+svg.route {
+  --paper: var(--panel);
+  --pencil: var(--soft);
+  --engraving: color-mix(in srgb, var(--muted) 84%, var(--panel));
+  --crease: var(--bp-accent-light);
+  align-self: center;
+}
+svg.truck {
+  width: min(100%, 25rem);
+  margin: var(--spacing-6) 0 0;
+}
+
+@container (max-width: 27rem) {
+  svg.route { stroke-width: .8 }
+  svg.route [data-ink="seam"] { stroke-width: .6 }
 }
 
 .chart { min-width: 0; margin: 0 }
@@ -27,6 +54,7 @@ div.truck {
 .chart p { color: var(--muted); font-size: .85rem; line-height: 1.5 }
 .chart p a { display: inline-block; margin-top: 0 }
 
-@media (max-width: 760px) {
-  div.truck { width: min(80%, 18rem); margin-inline: auto }
+@media (max-width: 47.5rem) {
+  .depot { width: min(100%, 24rem) }
+  svg.truck { width: min(94%, 21rem); margin-inline: auto }
 }

@@ -55,6 +55,9 @@
 .landscape {
   display: grid;
   aspect-ratio: 3;
+}
+
+.landscape:has(img) {
   mix-blend-mode: screen;
   mask-image: linear-gradient(transparent, black 19% 73%, transparent);
 }

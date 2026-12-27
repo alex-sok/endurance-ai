@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { HL } from "../landing/vendor/hairline-kernel";
+import { createScene, Miniature } from "./miniature";
 
-// A model city block. Each lot is a separate plate, painted back to front.
-const { Cam, fit, proj, facing, rings, prism, fillet, poly, open, pointer, tween, tset, tval, tdone, register, disposer } =
-  HL;
+const { Cam, fit } = HL;
 
 function district() {
   const camera = Cam(45, 0.5, 1.54);
@@ -20,64 +18,7 @@ function district() {
     200,
     162,
   );
-  const P = proj(camera),
-    front = facing(camera);
-  const layers = [];
-  let layer;
-  function lot(name, x, y, z, rx, ry) {
-    layer = { name, center: P(x, y, z), rx, ry, paths: [] };
-    layers.push(layer);
-  }
-  function path(d, ink, mark = false) {
-    const last = layer.paths.at(-1);
-    if (ink.startsWith("nf") && last?.ink === ink) last.d += d;
-    else layer.paths.push({ d, ink, mark });
-  }
-  function tile(x, y, z, w, d, h, r = 2, ink = "sil", mark = false) {
-    const [a, b] = rings(x, y, x + w, y + d, r, Math.min(w / 4, d / 4, 1));
-    const shape = prism(P, front, a, b, z, z + h);
-    path(shape.sil, ink, mark);
-    if (h > 2) path(shape.crease, "nf lo");
-  }
-  const line = (ink, ...points) => path(open(points.map((p) => P(...p))), "nf " + ink);
-  function face(points, ink = "sil") {
-    const corners = points.map((point) => P(...point));
-    path(
-      poly(
-        fillet(
-          corners,
-          corners.map(() => 0.8),
-          3,
-        ),
-      ),
-      ink,
-    );
-  }
-  function glass(x, y, z, w, d, h, rows, cols) {
-    tile(x, y, z, w, d, h, 1.3);
-    for (let i = 1; i < rows; i++) {
-      const t = z + (i * h) / rows;
-      line("lo", [x + 1, y + d, t], [x + w, y + d, t], [x + w, y + 1, t]);
-      line("", [x + w, y + d - 1, t + 1], [x + w, y + 1, t + 1]);
-    }
-    for (let i = 1; i < cols; i++) {
-      const u = x + (w * i) / cols,
-        v = y + (d * i) / cols;
-      line("lo", [x + w, v, z + 1], [x + w, v, z + h - 1]);
-      line("", [u + 1.2, y + d, z + 1], [u + 1.2, y + d, z + h - 1]);
-      line("sil", [u, y + d, z + 1], [u, y + d, z + h - 1]);
-    }
-  }
-  function pine(x, y, h) {
-    const width = h * 0.22;
-    line("", [x, y, 2], [x, y, 6]);
-    for (const [z, r] of [[0.18, width], [0.4, width * 0.77], [0.62, width * 0.54]]) {
-      const tip = [x, y, 2 + (z + 0.43) * h],
-        b = 2 + z * h;
-      face([tip, [x - r, y + r, b], [x + r, y + r, b - 1], [x + r, y - r, b]], "sil");
-      line("lo", tip, [x + 0.72 * r, y + r, b]);
-    }
-  }
+  const { P, layers, lot, path, tile, line, face, glass, pine } = createScene(camera);
 
   // Fixed streets stay below all three movable lots.
   lot("", 0, 0, 0, 0, 0);
@@ -194,100 +135,16 @@ function district() {
   return layers;
 }
 
-function engage(stage, pieces) {
-  const bag = disposer();
-  let active = -1;
-  const loop = register(stage, (_dt, now) => {
-    let moving = false;
-    for (const item of pieces) {
-      const rise = tval(item.shift, now);
-      if (item.height !== rise) {
-        item.group.setAttribute("transform", `translate(0,${-rise})`);
-        item.height = rise;
-      }
-      if (!tdone(item.shift, now)) moving = true;
-    }
-    return moving;
-  });
-  bag.add(loop.unregister);
-  // Paint in depth order, stagger in street order from left to right.
-  const position = { workshop: 0, office: 1, site: 2 };
-  function choose(next) {
-    if (next === active) return;
-    const now = performance.now();
-    const from = next < 0 ? active : next;
-    active = next;
-    pieces.forEach((item, i) => {
-      const d = Math.abs(position[item.name] - position[pieces[from].name]);
-      const height = next < 0 ? 0 : 6 * [1, 0.13, 0.04][d];
-      tset(item.shift, height, now, d * 42);
-      item.roof.classList.toggle("hi", i === (active < 0 ? 0 : active));
-    });
-    loop.wake();
-  }
-  bag.add(
-    pointer(stage, {
-      move: ([x, y]) => {
-        // The crane jib extends far above the footprint of its own lot.
-        let best = 1;
-        let pick = -1;
-        if (x > 235 && x < 341 && y > 50 && y < 127 && y < 0.5 * (x - 235) + 110) pick = 1;
-        pieces.forEach(({ center, rx, ry }, i) => {
-          const d = ((x - center[0]) / rx) ** 2 + ((y - center[1]) / ry) ** 2;
-          if (d < best) {
-            best = d;
-            pick = i;
-          }
-        });
-        choose(pick);
-      },
-      leave: () => choose(-1),
-    }),
-  );
-  return bag.dispose;
-}
-
-// Render the resting figure with the page. Only the three movable lots
-// need a pointer binding, and none of them hold navigation or hidden text.
-const layers = district();
+const model = {
+  layers: district(),
+  order: ["workshop", "office", "site"],
+  rest: "office",
+  direction: [0, -6],
+  falloff: [1, 0.13, 0.04],
+  // The crane jib extends far above the footprint of its own lot.
+  pickOutside: (x, y) => (x > 235 && x < 341 && y > 50 && y < 127 && y < 0.5 * (x - 235) + 110 ? 1 : -1),
+};
 
 export function District({ className }) {
-  const stage = useRef(null);
-  useEffect(() => {
-    const node = stage.current;
-    const motion = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-    let release;
-    function sync() {
-      release?.();
-      const pieces = layers.flatMap((layer) => {
-        if (!layer.name) return [];
-        const group = node.querySelector(`[data-lot="${layer.name}"]`);
-        const roof = group.querySelector("[data-roof]");
-        group.removeAttribute("transform");
-        roof.classList.toggle("hi", layer.name === "office");
-        return [{ ...layer, group, roof, shift: tween(0), height: 0 }];
-      });
-      release = motion.matches ? engage(node, pieces) : undefined;
-    }
-    sync();
-    motion.addEventListener("change", sync);
-    return () => {
-      motion.removeEventListener("change", sync);
-      release?.();
-    };
-  }, []);
-
-  return (
-    <figure ref={stage} className={className} aria-hidden="true">
-      <svg viewBox="0 0 400 320" strokeLinecap="round" strokeLinejoin="round" focusable="false">
-        {layers.map(({ name, paths }, i) => (
-          <g key={i} data-lot={name || undefined}>
-            {paths.map(({ d, ink, mark }, j) => (
-              <path key={j} d={d} data-roof={mark || undefined} className={mark && name === "office" ? ink + " hi" : ink} />
-            ))}
-          </g>
-        ))}
-      </svg>
-    </figure>
-  );
+  return <Miniature model={model} className={className} />;
 }

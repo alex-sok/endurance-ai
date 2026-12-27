@@ -12,6 +12,8 @@ import { dispatchChanges, dispatchTotal, studyPath } from "@/app/research/freigh
 import { productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { BillingExample } from "./billing-example";
+import { Depot } from "./depot";
+import { DispatchTruck } from "./dispatch-truck";
 import styles from "../showcase.module.css";
 import freight from "./freight.module.css";
 
@@ -76,9 +78,9 @@ export default function FreightBrokeragePage() {
             </div>
             <p><Link className="inline" hasUnderline href="#provider-workflows">Explore five checks for brokers, 3PLs and 4PLs</Link></p>
           </div>
-          <a className={styles.illustration} href="#load-608">
-            <span className="model depot" aria-hidden="true" />
-            <span className={styles.tag}>Review load 608 <ArrowDown size={15} aria-hidden="true" /></span>
+          <a className={freight.depot} href="#load-608">
+            <Depot className={freight.yard} />
+            Review load 608 <ArrowDown size={15} aria-hidden="true" />
           </a>
         </section>
 
@@ -109,7 +111,7 @@ export default function FreightBrokeragePage() {
           <div>
             <h2>Where dispatch uses AI</h2>
             <a className="inline" href="/brain-os/technical#tools">See the TMS integrations and controls</a>
-            <div className={`model ${freight.truck}`} aria-hidden="true" />
+            <DispatchTruck />
           </div>
           <div className="ledger-text">
             <article>
