@@ -13,6 +13,7 @@ const drawings = {
   "/pilots": Sieve,
   "/tools": Plot,
   "/guides": Drawer,
+  "/learn": Loupe,
   "/trust": Vault,
   "/enterprise": Layers,
   "/research/workflow-costs": Plot,

@@ -92,6 +92,35 @@ export const publicPages = {
     description: "Audit freight broker splits, adjustments and rebills. Use free Excel formulas and a Power Query example to compare payments against two agreements.",
     type: "article",
   },
+  "/learn": {
+    title: "Learn | Endurance AI Labs",
+    description: "You already have AI. The question is where it sits.",
+  },
+  "/learn/what-is-ai": {
+    title: "You already have AI. The question is where it sits. | Endurance AI Labs",
+    description: "A chat window is one surface. It is not the work.",
+    type: "article",
+  },
+  "/learn/what-happens-to-my-data": {
+    title: "If you cannot show the source, you do not have AI. | Endurance AI Labs",
+    description: "The model is not a warehouse. Friday still needs a trail.",
+    type: "article",
+  },
+  "/learn/build-vs-buy": {
+    title: "Buy the system that settles commissions, not a chat window · Freight brokers",
+    description: "Freight brokers already have a calculator. ChatGPT is not commissions software.",
+    type: "article",
+  },
+  "/learn/what-ai-can-and-cannot-do": {
+    title: "ChatGPT can draft the email. It cannot move the money. | Endurance AI Labs",
+    description: "Put AI on the week: splits, exceptions, payday. Not on model trivia.",
+    type: "article",
+  },
+  "/learn/what-plugs-into-your-tms": {
+    title: "Plug commissions into the TMS you already run. Do not replace it | Endurance AI Labs",
+    description: "Headless means the intelligence sits behind the system the operator already lives in.",
+    type: "article",
+  },
   "/brain-os/use-cases": {
     title: "Freight Dispatch Automation Case Study | brainOS",
     description: "See how one brokerage uses brainOS in Teams. Check a McLeod order against a new pickup time, review dispatch records and find missing proof of delivery.",
