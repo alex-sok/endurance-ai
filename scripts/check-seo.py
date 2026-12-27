@@ -422,7 +422,7 @@ def check_evidence(pages):
     tool, = (node["mainEntity"] for node in pages[agent_roi].schema if node["@type"] == "WebPage")
     assert tool["@type"] == "WebApplication" and tool["url"] == origin + agent_roi
     assert tool["name"] == pages[agent_roi].h1[0]
-    assert tool["isAccessibleForFree"] is True and tool["provider"]["name"] == "Endurance AI Labs"
+    assert tool["isAccessibleForFree"] is True and tool["provider"]["@id"] == origin + "/#organization"
     assert tool["description"] in pages[agent_roi].meta["description"]
     assert tool["@id"] == origin + agent_roi + "#calculator" and "calculator" in pages[agent_roi].ids
     assert {"Cost per verified task", "Setup payback", "CSV export"} <= set(tool["featureList"])
@@ -1222,11 +1222,81 @@ for resource in (book, practice):
         assert all(row[1:3] == ["Delivered", "Blank"] for row in rows[1:])
         assert [row[4] for row in rows[1:]] == ["Signed", "Signed", "Signed", "Signature page missing"]
         assert "Existing invoice" in rows[2][3] and rows[1][7] == "Missing" and "different load" in rows[3][7]
+
+ORG_ID = origin + "/#organization"
+BRAIN_OS_ID = origin + "/brain-os#software"
+FORBIDDEN_SCHEMA = re.compile(r"\b(RJS|Nova|Yates|Yatrix)\b|industrial groups?", re.I)
+
+
+def schema_types(node):
+    declared = node.get("@type")
+    if declared is None:
+        return []
+    return declared if isinstance(declared, list) else [declared]
+
+
+def walk_schema(value, visit):
+    if isinstance(value, list):
+        for item in value:
+            walk_schema(item, visit)
+    elif isinstance(value, dict):
+        visit(value)
+        for item in value.values():
+            walk_schema(item, visit)
+
+
+# The GitHub Pages marketplace at /logistics/new/ is proxied HTML this repo
+# does not emit. Every Next.js sitemap page must reuse one Organization @id.
+for path, doc in pages.items():
+    if path == "/logistics/new/":
+        continue
+    orgs, ids, banned = [], [], []
+
+    def inspect(node):
+        if "Organization" in schema_types(node):
+            orgs.append(node)
+        if node.get("@id"):
+            ids.append(node["@id"])
+        banned.extend(key for key in ("offers", "aggregateRating", "review") if key in node)
+
+    walk_schema(doc.schema, inspect)
+    assert ORG_ID in ids, (path, "missing shared Organization @id")
+    assert len(orgs) == 1, (path, "duplicate Organization", len(orgs))
+    assert orgs[0]["@id"] == ORG_ID
+    assert orgs[0]["name"] == "Endurance AI Labs"
+    assert orgs[0]["url"] == origin + "/"
+    assert orgs[0]["logo"]
+    assert orgs[0]["sameAs"] == ["https://www.linkedin.com/company/endurance-ai-labs"]
+    assert not banned, (path, "forbidden schema property", banned)
+    assert not FORBIDDEN_SCHEMA.search(json.dumps(doc.schema)), path
+software, = (node for node in pages["/brain-os"].schema if "SoftwareApplication" in schema_types(node))
+assert software["@id"] == BRAIN_OS_ID
+assert software["name"] == "brainOS"
+assert software["applicationCategory"] == "BusinessApplication"
+assert software["operatingSystem"] == "Web"
+assert software["url"] == origin + "/brain-os"
+assert software["publisher"]["@id"] == ORG_ID
+assert software["description"] == pages["/brain-os"].meta["description"][0]
+assert "offers" not in software
+for path in ("/", "/brain-os", "/pricing", "/products", "/use-cases", "/demos", "/book"):
+    assert BRAIN_OS_ID in json.dumps(pages[path].schema), path
+about_faq, = (node["mainEntity"] for node in pages["/about"].schema if "FAQPage" in schema_types(node))
+trust_faq, = (node["mainEntity"] for node in pages["/trust"].schema if "FAQPage" in schema_types(node))
+assert len(about_faq) == 3 and len(trust_faq) == 7
 for path, required in {
     "/": {"Organization", "WebSite", "WebPage"},
     "/about": {"Organization", "AboutPage"},
+    "/brain-os": {"Organization", "SoftwareApplication", "WebPage"},
     "/use-cases/freight-brokerage": {"BreadcrumbList", "WebPage"},
     "/guides": {"CollectionPage"},
+    "/demos": {"Organization", "WebPage", "BreadcrumbList"},
+    "/case-studies": {"Organization", "WebPage", "BreadcrumbList"},
+    "/values": {"Organization", "WebPage", "BreadcrumbList"},
+    "/book": {"Organization", "WebPage", "BreadcrumbList"},
+    "/use-cases": {"Organization", "CollectionPage", "BreadcrumbList"},
+    "/tools": {"Organization", "CollectionPage", "BreadcrumbList"},
+    "/products": {"Organization", "CollectionPage", "BreadcrumbList"},
+    "/pilots": {"Organization", "CollectionPage", "BreadcrumbList"},
 }.items():
     assert required <= {obj["@type"] for obj in pages[path].schema}, path
 assert "/guides" in pages["/"].links and guides <= pages["/guides"].links
@@ -1242,14 +1312,14 @@ for path in guides | resources | walkthroughs.keys() | {"/brain-os/use-cases", "
     assert article["url"] == article["mainEntityOfPage"] == origin + path
     assert article["headline"] == doc.h1[0], path
     assert doc.meta["og:image"] == [article["image"]], (path, "article image")
-    assert article["publisher"]["name"] == "Endurance AI Labs"
+    assert article["publisher"]["@id"] == article["author"]["@id"] == ORG_ID
     if path in finance_examples:
         assert article["about"]["name"] == "Financial Ops"
     elif path == research:
         assert [brand["name"] for brand in article["about"]] == ["brainOS", "Margins"]
     else:
         assert article["about"]["name"] == ("Margins" if "commission" in path or "margins-" in path or path == "/margins/proof" else "brainOS")
-    assert article["author"]["name"] == "Endurance AI Labs" and "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split())
+    assert "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split())
     stamps = [article[key] for key in ("datePublished", "dateCreated", "dateModified") if key in article]
     assert stamps and stamps == sorted(stamps) and all(day in doc.dates for day in stamps), (path, stamps)
     breadcrumbs, = (obj["itemListElement"] for obj in doc.schema if obj["@type"] == "BreadcrumbList")

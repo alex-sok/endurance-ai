@@ -4,8 +4,8 @@ import { Citation } from "@/app/evidence/citation";
 import { Frame } from "@/app/experience/frame";
 import { PackingListCheck } from "./packing-list-check";
 import { GuideLink } from "@/app/guides/guide-link";
-import { ArticleByline, ArticleData, StructuredData } from "@/app/structured-data";
-import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { ArticleByline, ArticleData, organizationRef, StructuredData } from "@/app/structured-data";
+import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
 import { counts, download, gap, path, plan, planningLimit, planningSummary, replies, replyLimit, replySummary } from "./records";
 import ui from "@/app/evidence/pages.module.css";
 import css from "./planning.module.css";
@@ -33,9 +33,9 @@ function TruckCounts() {
 export default function FreightLoadPlanning() {
   return <Frame current="/case-studies" focus={commercialMeeting("/case-studies/freight-load-planning")}>
     <ArticleData path={path} product="/" headline={title} sources={[timing, dispatch]}/>
-    <StructuredData graph={[{
+    <StructuredData site={false} graph={[{
       "@type": "Dataset", "@id": url + "#results", name: title, url,
-      description: publicPages[path].description, creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+      description: publicPages[path].description, creator: organizationRef,
       variableMeasured: ["Trucks proposed", "Absolute difference from planner (trucks)", "Messages sent", "Messages answered"],
       isAccessibleForFree: true, distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE_URL + download }],
     }]}/>

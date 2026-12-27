@@ -11,8 +11,8 @@ import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
-import { ArticleByline, ArticleData, StructuredData } from "@/app/structured-data";
-import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { ArticleByline, ArticleData, organizationRef, StructuredData } from "@/app/structured-data";
+import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
 import { Citation } from "@/app/evidence/citation";
 import { display, result, observations, download, studySources, studyPath as path } from "./analysis";
 import ui from "../../evidence/pages.module.css";
@@ -30,9 +30,9 @@ export default function FreightResearch() {
   const focus = commercialMeeting("/research/freight-operations");
   return <Frame focus={focus} current="/case-studies">
     <ArticleData path={path} product="/" alsoAbout="/margins" headline={title} sources={studySources}/>
-    <StructuredData graph={[{
+    <StructuredData site={false} graph={[{
       "@type": "Dataset", "@id": url + "#observations", name: title, url,
-      description: publicPages[path].description, creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+      description: publicPages[path].description, creator: organizationRef,
       image: SITE_URL + chart,
       variableMeasured: observations.flatMap(item => item.measures.map(m => m[0])),
       isBasedOn: studySources.map(source => SITE_URL + source),

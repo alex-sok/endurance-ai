@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import { industryGroups, IndustryLinks } from "@/app/industry-resources/navigation";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
-import { StructuredData } from "@/app/structured-data";
-import { publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { organizationRef, StructuredData } from "@/app/structured-data";
+import { publicPages, SITE_URL } from "@/lib/seo";
 import type { Directory, Detail } from "@/lib/buyer-pages";
 import { workflows } from "./workflows";
 import { comparisons } from "./comparisons";
@@ -64,7 +64,7 @@ export function ResourceDirectory({ group, children }: { group: Directory; child
   const collection = {
     "@type": "CollectionPage", name: info.title, url: SITE_URL + group,
     description: publicPages[group].description,
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+    publisher: organizationRef,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: groups ? groups.map(({ name, href, guides }, i) => ({

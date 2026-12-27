@@ -1,5 +1,6 @@
 import { commercialMeeting } from "@/app/book/commercial-meetings";
-import { pageMetadata } from "@/lib/seo";
+import { brainOSRef, breadcrumbs, StructuredData, webPage } from "@/app/structured-data";
+import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import { Frame, EndSection } from "../experience/frame";
 import { Maximize2 } from "lucide-react";
 import { walkthroughNames, walkthroughPath, walkthroughs } from "@/lib/walkthroughs";
@@ -15,6 +16,10 @@ const desks = [
 ];
 export default function DemoLibrary(){
   return <Frame current="/demos" focus={commercialMeeting("/demos")}>
+    <StructuredData graph={[
+      webPage("/demos", { about: brainOSRef }),
+      breadcrumbs([[SITE_NAME, "/"], ["Demos", "/demos"]]),
+    ]}/>
     <link rel="preload" as="image" href="/assets/models-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
     <link rel="preload" as="image" href="/assets/models.webp" media="(width > 720px)" fetchPriority="high" />
     <main id="main">

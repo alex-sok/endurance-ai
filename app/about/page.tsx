@@ -11,7 +11,7 @@ import { Frame } from "@/app/experience/frame";
 import type { ReactNode } from "react";
 import { CONTACT_EMAIL } from "@/lib/conversation-flows";
 import { founderNames, founders, foundingStory } from "@/lib/founders";
-import { companyLinkedIn as linkedIn, organization, StructuredData } from "@/app/structured-data";
+import { companyLinkedIn as linkedIn, organizationRef, StructuredData } from "@/app/structured-data";
 import { pageMetadata, publicPages, SITE_URL as companyUrl } from "@/lib/seo";
 
 export const metadata = pageMetadata("/about");
@@ -51,7 +51,7 @@ const aboutPage = {
   url: aboutUrl,
   name: publicPages["/about"].title,
   description: publicPages["/about"].description,
-  about: { "@id": organization["@id"] },
+  about: organizationRef,
 };
 const faqPage = {
   "@type": "FAQPage",
@@ -68,7 +68,7 @@ const faqPage = {
 
 export default function AboutPage() {
   return <Frame current="/about" focus={commercialMeeting("/about")}>
-    <StructuredData graph={[organization, aboutPage, faqPage]} />
+    <StructuredData graph={[aboutPage, faqPage]} />
     <main id="main" className="about-page">
       <section className="about-opening" aria-labelledby="about-title">
         <Stack className="wrap" gap={6} hAlign="start">

@@ -6,10 +6,10 @@ import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "@/app/industry-resources/industry-main";
 import { recordFor } from "@/app/industry-resources/records";
 import { showcases } from "@/app/industry-resources/showcases";
-import { StructuredData } from "@/app/structured-data";
+import { brainOSRef, breadcrumbs, StructuredData, webPage } from "@/app/structured-data";
 import { asset } from "@/lib/asset";
 import { guideIndustries, topicPath } from "@/lib/industry-pages";
-import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { DirectoryArtwork } from "./directory-artwork";
 import { IndustryDirectory } from "./industry-directory";
 import styles from "./directory.module.css";
@@ -55,20 +55,19 @@ const industries = guideIndustries.map(industry);
 const heroImage = asset("/assets/industry/use-cases.webp");
 const compactImage = asset("/assets/industry/use-cases-compact.webp");
 
-const collection = {
-  "@type": "CollectionPage", name: "brainOS use cases", url: SITE_URL + path,
-  description: publicPages[path].description,
+const collection = webPage(path, {
+  "@type": "CollectionPage", name: "brainOS use cases", about: brainOSRef,
   mainEntity: {
     "@type": "ItemList",
     itemListElement: industries.map(({ name, href }, index) => ({
       "@type": "ListItem", position: index + 1, name, url: SITE_URL + href,
     })),
   },
-};
+});
 
 export default function UseCases() {
   return <Frame current={path} focus={commercialMeeting(path)} choices={industries.flatMap(item => item.focus ? [item.focus] : [])}>
-    <StructuredData graph={[collection]}/>
+    <StructuredData graph={[collection, breadcrumbs([[SITE_NAME, "/"], ["Use cases", path]])]}/>
     <IndustryMain>
       <header className={styles.hero}>
         <picture className={styles.visual}>
