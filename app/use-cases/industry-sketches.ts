@@ -1,287 +1,512 @@
 import type { Sector } from "@/lib/industry-pages";
-import { sketch, type Pen } from "./linework.ts";
+import { sketch, type Pen, type Point } from "./linework.ts";
 
 type Industry = Sector["slug"] | "freight-brokerage";
+
+// Small details recur across the city block and its individual streets.
+function pine({ line, face, seam }: Pen, x: number, y: number, z: number, h: number) {
+  line([x, y, z], [x, y, z + h * 0.3]);
+  for (const [level, spread] of [[0.16, 0.21], [0.38, 0.16], [0.59, 0.11]]) {
+    const r = spread * h,
+      b = z + h * level;
+    const tip: Point = [x, y, b + 0.42 * h];
+    face([tip, [x - r, y + r, b], [x + r, y + r, b - r * 0.4], [x + r, y - r, b]], "edge", 0.9);
+    seam(tip, [x + r, y + r, b - r * 0.4]);
+  }
+}
+
+function stairs({ box }: Pen, x: number, y: number, z: number, width: number, count = 3) {
+  for (let i = 0; i < count; i++) box(x, y + 3 * i, z, width, 3, (count - i) * 1.4, "rim", 0.6);
+}
 
 function tires({ wheel }: Pen, x: number, y: number, r: number) {
   wheel(x, y - 3, r, r, "rim");
   wheel(x, y, r, r);
-  wheel(x, y, r, r * 0.53, "detail");
+  wheel(x, y, r, r * 0.58, "detail");
+  wheel(x, y, r, r * 0.21, "seam");
 }
 
 function freight(p: Pen) {
   const { box, line, seam, face } = p;
-  box(0, 1, 8, 105, 27, 4, "rim");
+  // A short length of divided road under the tractor and trailer.
+  box(-11, -12, -2, 142, 66, 2, "rim", 6);
+  seam([-6, -6, 0], [126, -6, 0]);
+  seam([-6, 48, 0], [126, 48, 0]);
+  for (let x = -4; x < 122; x += 23) line([x, 39, 0], [x + 13, 39, 0]);
+  box(0, 1, 8, 108, 27, 4, "rim");
   box(0, 0, 12, 73, 29, 31, "bright");
-  for (let x = 5; x < 72; x += 5) seam([x, 29, 16], [x, 29, 38]);
-  for (const y of [6, 23]) seam([4, y, 43], [69, y, 43]);
-  // Sleeper, sloped windshield and a short hood.
-  box(78, 2, 12, 11, 25, 26);
-  face([[86, 2, 12], [86, 2, 34], [98, 2, 34], [104, 2, 21], [104, 27, 21], [86, 27, 12]]);
-  face([[86, 27, 12], [86, 27, 34], [98, 27, 34], [104, 27, 21], [104, 27, 12]]);
-  face([[98, 2, 34], [104, 2, 21], [104, 27, 21], [98, 27, 34]]);
-  face([[90, 27, 22], [90, 27, 31], [97, 27, 31], [101, 27, 22]], "detail");
-  box(102, 2, 9, 9, 25, 12);
-  for (const z of [12, 15, 18]) line([111, 7, z], [111, 22, z]);
-  box(107, 0, 6, 5, 29, 3, "rim");
-  for (const x of [10, 24, 67, 80, 100]) tires(p, x, 30, 6);
+  for (let x = 5; x < 72; x += 5) {
+    seam([x, 29, 16], [x, 29, 38]);
+    seam([x, 4, 43], [x, 25, 43]);
+  }
+  for (const z of [15, 39]) line([3, 29, z], [70, 29, z]);
+  for (const y of [4, 25]) line([3, y, 43], [70, y, 43]);
+  for (const x of [10, 24, 67, 80]) tires(p, x, 30, 6);
+
+  // Sleeper, exhaust stack and swept windshield.
+  box(77, 2, 12, 13, 25, 27);
+  box(75, 24, 13, 3, 3, 29, "rim", 1.5);
+  face([[89, 2, 12], [89, 2, 37], [100, 2, 34], [106, 2, 21], [106, 27, 21], [89, 27, 12]]);
+  face([[89, 27, 12], [89, 27, 37], [100, 27, 34], [106, 27, 21], [106, 27, 12]]);
+  face([[100, 2, 34], [106, 2, 21], [106, 27, 21], [100, 27, 34]]);
+  seam([100, 15, 34], [106, 15, 21]);
+  face([[92, 27, 22], [92, 27, 32], [99, 27, 31], [103, 27, 22]], "detail");
+  line([92, 27, 19], [95, 27, 19]);
+  line([102, 27, 25], [102, 31, 25], [102, 31, 29]);
+  box(87, 27, 7, 10, 3, 4, "rim", 1);
+  box(105, 3, 9, 11, 23, 12);
+  for (const z of [11, 13.5, 16, 18.5]) line([116, 8, z], [116, 21, z]);
+  for (const y of [3, 22]) box(113, y, 11, 4, 4, 3, "edge", 1);
+  box(113, 0, 6, 5, 29, 3, "rim");
+  tires(p, 105, 30, 6);
 }
 
-function conveyor({ box, line, seam, wheel }: Pen) {
-  for (const x of [7, 92]) {
-    for (const y of [2, 29]) box(x, y, 0, 5, 5, 16, "rim");
+function assemblyLine({ box, line, seam, face, wheel }: Pen) {
+  box(-7, -7, -2, 117, 75, 2, "rim", 5);
+  for (const x of [6, 80]) for (const y of [30, 55]) box(x, y, 0, 4, 4, 12, "rim");
+  box(0, 28, 11, 90, 32, 7, "edge", 3);
+  line([2, 59, 18], [88, 59, 18]);
+  for (let x = 5; x < 90; x += 6) {
+    seam([x, 31, 18], [x, 57, 18]);
+    wheel(x, 60, 14.5, 1.3, "detail");
   }
-  box(0, 0, 14, 104, 36, 9, "edge", 4);
-  for (let x = 7; x < 103; x += 9) {
-    wheel(x, 36, 18, 2.1, "detail");
-    seam([x, 4, 23], [x, 32, 23]);
+  for (const x of [7, 44]) {
+    box(x, 34, 18, 21, 20, 16, "edge", 1);
+    line([x + 11, 34, 34], [x + 11, 54, 34], [x + 11, 54, 29]);
+    seam([x + 21, 39, 22], [x + 21, 48, 22]);
   }
-  box(60, 1, 23, 8, 4, 37, "rim");
-  for (const x of [7, 40, 74]) {
-    box(x, 7, 23, 22, 22, 19, x === 40 ? "bright" : "edge");
-    line([x + 11, 8, 42], [x + 11, 29, 42], [x + 11, 29, 36]);
-  }
-  box(60, 31, 23, 8, 4, 37);
-  box(58, 0, 60, 12, 36, 4);
+  // A pick-and-place arm, with the gripper just above the second part.
+  box(53, 0, 0, 31, 24, 5, "rim");
+  box(58, 3, 5, 21, 18, 13, "edge", 7);
+  face([[60, 9, 18], [88, 9, 70], [96, 12, 70], [77, 9, 18], [77, 17, 18], [60, 17, 18]]);
+  face([[60, 17, 18], [88, 17, 70], [100, 17, 70], [77, 17, 18]], "edge", 3);
+  line([69, 17, 26], [89, 17, 63]);
+  line([73, 17, 26], [93, 17, 63]);
+  wheel(69, 18, 21, 7);
+  wheel(69, 18, 21, 3, "detail");
+  face([[92, 9, 76], [94, 14, 65], [55, 40, 49], [49, 40, 53], [49, 40, 61], [86, 7, 74]], "bright", 3);
+  face([[95, 16, 72], [95, 16, 63], [59, 47, 49], [53, 47, 57]], "edge", 2);
+  line([62, 43, 56], [87, 21, 65]);
+  wheel(94, 18, 68, 8);
+  wheel(94, 18, 68, 4, "detail");
+  box(49, 39, 44, 11, 11, 9, "rim", 4);
+  wheel(54.5, 50, 54, 5);
+  wheel(54.5, 50, 54, 2, "detail");
+  box(42, 40, 41, 25, 7, 3, "edge", 1);
+  for (const x of [42, 65]) box(x, 40, 33, 2, 7, 8, "edge", 0.6);
 }
 
-function construction({ box, line, seam }: Pen) {
-  box(0, 0, 0, 82, 52, 3, "rim", 4);
-  for (const z of [3, 19]) {
-    for (const x of [38, 54, 71]) {
-      for (const y of [11, 37]) box(x, y, z, 3, 3, 16, "rim", 0.8);
-    }
-    box(35, 9, z + 16, 42, 35, 3);
+function construction({ box, line, seam, face }: Pen) {
+  box(-7, -11, 0, 110, 82, 3, "rim", 5);
+  // Formwork, concrete cores and floor plates in the next bay.
+  for (const z of [3, 18]) {
+    box(48, 2, z, 16, 18, 14, "rim", 1);
+    for (const y of [3, 36]) for (const x of [46, 69, 91]) box(x, y, z, 3, 3, 13, "rim", 1);
+    box(42, -1, z + 13, 55, 44, 2);
   }
-  box(6, 13, 3, 16, 16, 5);
-  for (const x of [10, 18]) line([x, 26, 8], [x, 26, 70]);
-  line([18, 18, 8], [18, 18, 70]);
-  for (let z = 8; z < 65; z += 10) {
-    seam([10, 26, z], [18, 26, z + 10], [18, 18, z]);
-    seam([10, 26, z + 10], [18, 26, z], [18, 18, z + 10]);
+  for (const x of [47, 70, 92]) for (const y of [4, 37]) line([x, y, 33], [x, y, 40]);
+  for (const x of [47, 67, 87]) seam([x, 3, 33], [x, 40, 33]);
+  for (const y of [49, 54, 59]) box(48, y, 3, 34, 4, 4, "rim", 1);
+  box(51, 52, 7, 34, 4, 4, "rim", 1);
+  box(6, 32, 3, 23, 22, 5);
+  for (const [x, y] of [[12, 48], [22, 48], [22, 38]])
+    line([x, y, 8], [x, y, 72]);
+  for (let z = 8; z < 70; z += 10.5) {
+    line([12, 48, z], [22, 48, z + 10.5], [22, 38, z]);
+    seam([12, 48, z + 10.5], [22, 48, z], [22, 38, z + 10.5]);
   }
-  box(8, 16, 68, 13, 13, 5);
-  box(-10, 16, 67, 10, 12, 7, "rim");
-  box(-12, 18, 74, 99, 8, 4, "bright");
-  line([-6, 22, 78], [14, 22, 93], [75, 22, 78]);
-  line([14, 22, 93], [23, 22, 78]);
-  line([14, 22, 93], [12, 22, 78]);
-  line([57, 22, 74], [57, 22, 58], [48, 22, 51]);
-  line([57, 22, 58], [66, 22, 51]);
-  box(39, 20, 47, 36, 4, 4);
+  // The jib turns across the site, carrying a beam over the upper deck.
+  const jib = (x: number, z: number): Point => [x, 43 - (x - 17) / 2, z];
+  box(10, 35, 70, 14, 15, 6);
+  box(-6, 49, 68, 12, 13, 9, "rim", 1);
+  box(23, 43, 67, 9, 9, 9, "edge", 1);
+  line([24, 52, 70], [31, 52, 70], [32, 44, 70]);
+  face([jib(-9, 76), jib(111, 76), jib(111, 84), jib(-9, 84)], "bright", 1);
+  for (let x = -9; x < 110; x += 8) line(jib(x, 76), jib(x + 4, 84), jib(x + 8, 76));
+  line(jib(-4, 84), jib(17, 105), jib(101, 84));
+  line(jib(12, 84), jib(17, 105), jib(25, 84));
+  line(jib(67, 76), jib(69, 62), jib(71, 76));
+  line([56, 17, 55], jib(69, 62), [82, 17, 55]);
+  box(50, 14, 50, 38, 6, 5, "edge", 1);
+  seam([52, 20, 52], [86, 20, 52]);
 }
 
-function energy({ box, face, line, seam, wheel, ellipse }: Pen) {
-  box(0, 0, 0, 88, 48, 3, "rim", 5);
-  // A turbine and two banks of panels, both pitched towards the sun.
-  ellipse(19, 21, 3, 7);
-  face([[16, 21, 3], [17.7, 21, 68], [20.3, 21, 68], [22, 21, 3]]);
-  box(15, 16, 65, 8, 11, 6);
-  for (let i = 0; i < 3; i++) {
-    const a = 0.22 + (i * 2 * Math.PI) / 3;
-    const blade = (u: number, v: number): [number, number, number] => [
-      19 + u * Math.cos(a) + v * Math.sin(a),
-      28,
-      68 + v * Math.cos(a) - u * Math.sin(a),
-    ];
-    face([blade(-0.8, 1), blade(-2.7, 10), blade(1, 34), blade(1.4, 11), blade(0.8, 1)], "bright", 0.8);
-  }
-  wheel(19, 29, 68, 2.7);
-  for (const x of [39, 62]) {
-    for (const y of [9, 36]) line([x + 8, y, 3], [x + 8, y, 12]);
-    face([[x, 5, 17], [x + 18, 5, 8], [x + 18, 40, 8], [x, 40, 17]]);
-    seam([x + 9, 5, 12.5], [x + 9, 40, 12.5]);
-    for (const y of [14, 23, 32]) seam([x, y, 17], [x + 18, y, 8]);
-  }
-}
-
-function pavilion({ box, line, seam }: Pen) {
-  box(0, 0, 0, 89, 64, 3, "rim", 3);
-  box(6, 8, 3, 75, 43, 3);
-  for (let i = 0; i < 3; i++) box(52, 51 + i * 3, 3, 26, 3, 3 - i, "rim", 0.7);
-  box(12, 12, 6, 61, 33, 18, "rim");
-  for (let x = 17; x < 72; x += 8) seam([x, 45, 6], [x, 45, 24]);
-  for (const x of [12, 43, 75]) line([x, 49, 6], [x, 49, 24]);
-  for (let y = 16; y < 44; y += 7) seam([73, y, 6], [73, y, 24]);
-  box(5, 7, 24, 77, 46, 2, "bright");
-  box(12, 10, 26, 34, 26, 13);
-  for (let x = 16; x < 46; x += 6) line([x, 36, 26], [x, 36, 39]);
-  box(9, 7, 39, 40, 32, 2);
-  box(54, 16, 26, 9, 10, 6, "rim");
-}
-
-function towers({ box, line, seam }: Pen) {
-  box(0, 0, 0, 78, 58, 3, "rim", 4);
-  for (const [x, y, w, d, h] of [[6, 6, 27, 31, 58], [40, 9, 30, 29, 38], [22, 33, 25, 18, 17]]) {
-    box(x, y, 3, w, d, h);
-    for (let z = 10; z < h; z += 6) seam([x + 2, y + d, z], [x + w, y + d, z], [x + w, y + 2, z]);
-    for (let i = 1; i < 4; i++) {
-      line([x + (i * w) / 4, y + d, 4], [x + (i * w) / 4, y + d, 3 + h]);
-      line([x + w, y + (i * d) / 4, 4], [x + w, y + (i * d) / 4, 3 + h]);
-    }
-    box(x - 1, y - 1, 3 + h, w + 2, d + 2, 1.8, h === 58 ? "bright" : "edge");
-    if (h > 30) box(x + 4, y + 4, 5 + h, 13, 11, 4, "rim");
-  }
-  for (let i = 0; i < 2; i++) box(31, 52 + i * 2, 3, 13, 2, 2 - i, "rim", 0.6);
-}
-
-function green({ face, line, ellipse }: Pen) {
-  face(
+function energy(p: Pen) {
+  const { box, face, line, seam, wheel, ellipse, contour } = p;
+  contour(
     [
-      [0, 19, 0],
-      [14, 3, 0],
-      [42, -3, 0],
-      [69, 7, 0],
-      [78, 29, 0],
-      [68, 40, 0],
-      [46, 42, 0],
-      [34, 61, 0],
-      [11, 58, 0],
-      [1, 42, 0],
+      [6, 10, 0],
+      [31, -12, 0],
+      [76, -9, 0],
+      [112, -19, 0],
+      [136, 18, 0],
+      [109, 50, 0],
+      [64, 63, 0],
+      [35, 84, 0],
+      [-4, 63, 0],
     ],
     "rim",
-    21,
   );
-  face(
+  contour(
     [
-      [5, 18, 1],
-      [23, 5, 1],
-      [42, 2, 1],
-      [67, 10, 1],
-      [73, 25, 1],
-      [69, 34, 1],
-      [47, 34, 1],
-      [30, 54, 1],
-      [12, 52, 1],
-      [7, 33, 1],
+      [12, 9, 0],
+      [32, -8, 0],
+      [77, -4, 0],
+      [112, -14, 0],
+      [129, 17, 0],
+      [104, 45, 0],
+      [59, 58, 0],
+      [37, 77, 0],
+      [3, 59, 0],
     ],
     "seam",
-    17,
   );
-  face([[11, 14, 1], [34, 3, 1], [51, 14, 1], [48, 27, 1], [25, 39, 1], [12, 28, 1]], "edge", 17);
-  face([[56, 12, 1], [66, 17, 1], [64, 28, 1], [54, 33, 1], [58, 24, 1]], "detail", 6);
-  ellipse(30, 22, 1, 3);
-  line([30, 22, 1], [30, 22, 53]);
-  face([[30, 22, 53], [50, 22, 50], [30, 22, 40]], "bright", 1);
-  ellipse(24, 32, 2, 1.4, "edge");
+  // Smaller hilltop turbine and a nearer rotor with a different blade angle.
+  for (const [x, y, h, r, phase] of [[93, -1, 58, 29, 0.17], [20, 37, 65, 34, -0.25]]) {
+    ellipse(x, y, 0, 7, "rim");
+    face([[x - 3, y, 0], [x - 1.3, y, h], [x + 1.3, y, h], [x + 3, y, 0]]);
+    box(x - 4, y - 6, h - 3, 8, 11, 6);
+    for (let i = 0; i < 3; i++) {
+      const a = phase + (i * 2 * Math.PI) / 3;
+      const blade = (u: number, v: number): Point => [
+        x + u * Math.cos(a) + v * Math.sin(a),
+        y + 6,
+        h + v * Math.cos(a) - u * Math.sin(a),
+      ];
+      face([blade(-0.8, 1), blade(-3, 9), blade(1, r), blade(1.6, 11), blade(0.8, 1)], r === 34 ? "bright" : "edge", 0.75);
+    }
+    wheel(x, y + 7, h, 2.7);
+  }
+  pine(p, 20, 63, 0, 18);
+  pine(p, 33, 66, 0, 13);
+  pine(p, 119, 14, 0, 15);
+  for (const x of [55, 78]) {
+    for (const y of [13, 43]) line([x + 9, y, 0], [x + 9, y, 10]);
+    face([[x, 10, 15], [x + 19, 10, 6], [x + 19, 47, 6], [x, 47, 15]]);
+    seam([x + 9.5, 10, 10.5], [x + 9.5, 47, 10.5]);
+    for (const y of [19, 28, 37]) line([x, y, 15], [x + 19, y, 6]);
+  }
 }
 
+function pavilion(p: Pen) {
+  const { box, line, seam, face } = p;
+  box(-11, -5, 0, 119, 82, 2, "rim", 5);
+  box(5, 7, 2, 80, 49, 4);
+  stairs(p, 52, 56, 2, 25);
+  // A low glazed house with a cantilever and a slatted sunshade.
+  box(12, 11, 6, 61, 36, 18, "rim");
+  for (let x = 17; x < 72; x += 7) seam([x, 47, 6], [x, 47, 24]);
+  for (let y = 15; y < 45; y += 6) line([73, y, 6], [73, y, 24]);
+  for (const x of [8, 43, 80]) line([x, 52, 6], [x, 52, 24]);
+  box(17, 47, 6, 16, 6, 18, "edge", 1);
+  for (let x = 19; x < 33; x += 3) seam([x, 53, 7], [x, 53, 23]);
+  box(2, 5, 24, 85, 53, 2, "bright", 1);
+  box(12, 10, 26, 44, 31, 16);
+  for (let x = 17; x < 55; x += 6) line([x, 41, 26], [x, 41, 42]);
+  for (let y = 16; y < 41; y += 6) seam([56, y, 26], [56, y, 42]);
+  box(6, 5, 42, 56, 40, 2, "edge", 1);
+  face([[10, 9, 44], [58, 9, 44], [58, 41, 44], [10, 41, 44]], "seam");
+  box(28, 9, 44, 10, 8, 5, "rim", 1);
+  for (let x = 62; x < 84; x += 4) line([x, 11, 26], [x, 42, 26]);
+  for (const [x, y, h] of [[-1, 44, 30], [0, 58, 17], [94, 13, 24], [99, 25, 16]])
+    pine(p, x, y, 2, h);
+  face([[10, 61, 2], [43, 61, 2], [43, 71, 2], [10, 71, 2]], "detail");
+  seam([14, 65, 2], [32, 65, 2]);
+  seam([24, 68, 2], [39, 68, 2]);
+}
+
+function towers(p: Pen) {
+  const { box, line, seam } = p;
+  box(-12, -5, 0, 125, 94, 3, "rim", 5);
+  box(-4, 0, 3, 106, 60, 2, "rim");
+  stairs(p, 36, 60, 3, 23, 2);
+  // Tall fins on the commercial building, horizontal balconies on its neighbour.
+  box(5, 4, 5, 34, 35, 67);
+  for (let z = 12; z < 72; z += 8) seam([7, 39, z], [39, 39, z], [39, 6, z]);
+  for (let v = 9; v < 38; v += 5) {
+    line([v, 39, 6], [v, 39, 71]);
+    seam([v + 1.5, 39, 6], [v + 1.5, 39, 71]);
+    seam([39, v, 6], [39, v, 71]);
+  }
+  box(4, 3, 72, 36, 37, 2, "bright", 1);
+  box(10, 9, 74, 19, 16, 6, "rim", 1);
+  for (let x = 14; x < 28; x += 4) seam([x, 11, 80], [x, 23, 80]);
+  box(49, 6, 5, 35, 36, 46);
+  for (let i = 13; i < 42; i += 7) {
+    seam([84, i, 5], [84, i, 51]);
+    line([42 + i, 42, 5], [42 + i, 42, 51]);
+  }
+  for (let z = 11; z < 52; z += 8) box(47, 41, z, 39, 5, 1.4, "rim", 1);
+  box(47, 4, 51, 39, 40, 2);
+  box(55, 9, 53, 16, 13, 4, "rim");
+  for (let i = 0; i < 3; i++) seam([33, 71 + 5 * i, 3], [62, 71 + 5 * i, 3]);
+  box(25, 37, 5, 32, 18, 16);
+  for (let x = 29; x < 57; x += 4) line([x, 55, 6], [x, 55, 21]);
+  box(23, 35, 21, 37, 23, 2);
+  for (const [x, y, h] of [[-2, 48, 23], [4, 66, 14], [21, 67, 16], [77, 63, 15], [94, 53, 23]])
+    pine(p, x, y, 3, h);
+}
+
+function puttingGreen(p: Pen) {
+  const { ellipse, contour, line, face, seam } = p;
+  // Follow a single rolling contour down the banks of the green.
+  const bank = [
+    [0, 38],
+    [2, 8],
+    [31, -4],
+    [65, 3],
+    [104, -5],
+    [115, 22],
+    [94, 44],
+    [56, 51],
+    [27, 77],
+    [4, 69],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const inset = i * 0.05;
+    contour(
+      bank.map(([x, y]) => [x + (56 - x) * inset, y + (34 - y) * inset, 1.8 * i]),
+      i === 0 ? "rim" : "seam",
+    );
+  }
+  contour([[22, 18, 6], [47, 10, 6], [66, 14, 6], [71, 28, 6], [45, 43, 6], [29, 40, 6]], "edge");
+  contour([[78, 12, 6], [93, 8, 6], [104, 18, 6], [89, 35, 6], [79, 35, 6], [86, 21, 6]], "detail");
+  contour([[9, 39, 6], [19, 34, 6], [24, 44, 6], [38, 48, 6], [22, 56, 6], [13, 50, 6]], "detail");
+  seam([31, 23, 6], [44, 15, 6]);
+  seam([32, 32, 6], [57, 15, 6]);
+  seam([42, 38, 6], [65, 22, 6]);
+  for (const [x, y, h] of [[14, 28, 22], [10, 42, 33], [8, 57, 16], [100, 10, 23]])
+    pine(p, x, y, 6, h);
+  ellipse(50, 27, 6, 3);
+  line([50, 27, 6], [50, 27, 66]);
+  face([[50, 27, 66], [59, 25, 72], [70, 26, 71], [81, 22, 75], [72, 26, 66], [60, 25, 59], [50, 27, 52]], "bright", 4);
+  seam([58, 25, 71], [60, 25, 60]);
+  ellipse(46, 38, 7, 1.5);
+}
 function sedan(p: Pen) {
   const { face, box, line, seam } = p;
-  box(-6, -5, -2, 98, 47, 2, "rim", 9);
-  // Sills, a long hood and a roof inset from the two fenders.
-  box(0, 0, 5, 85, 37, 10, "edge", 6);
+  box(-12, -10, -2, 132, 67, 2, "rim", 8);
+  for (const x of [-6, 113]) seam([x, -4, 0], [x, 51, 0]);
+
+  // The beltline wraps around the nose below the hood.
+  box(0, 0, 5, 106, 44, 10, "edge", 7);
   face(
     [
-      [1, 2, 15],
-      [11, 2, 18],
-      [25, 5, 29],
-      [46, 5, 29],
-      [62, 2, 17],
-      [81, 3, 15],
-      [81, 33, 15],
-      [62, 35, 17],
-      [10, 35, 18],
-      [1, 35, 15],
+      [0, 4, 18],
+      [16, 2, 20],
+      [31, 6, 32],
+      [53, 6, 32],
+      [74, 2, 19],
+      [98, 2, 17],
+      [105, 7, 14],
+      [105, 36, 14],
+      [99, 43, 17],
+      [76, 44, 19],
+      [69, 44, 17],
+      [26, 44, 17],
+      [11, 44, 20],
+      [0, 40, 18],
+    ],
+    "edge",
+    5,
+  );
+  face(
+    [
+      [0, 40, 18],
+      [11, 44, 20],
+      [26, 44, 17],
+      [69, 44, 17],
+      [76, 44, 19],
+      [99, 43, 17],
+      [105, 36, 14],
+      [105, 36, 7],
+      [100, 43, 6],
+      [6, 44, 6],
+      [0, 40, 10],
     ],
     "edge",
     3,
   );
-  face([[9, 35, 16], [25, 32, 29], [46, 32, 29], [62, 35, 16]], "bright", 3);
-  face([[46, 5, 29], [62, 2, 17], [62, 35, 17], [46, 32, 29]], "edge", 2);
-  face([[25, 5, 29], [46, 5, 29], [46, 32, 29], [25, 32, 29]], "edge", 1.5);
-  line([34, 32, 29], [34, 35, 16]);
-  seam([34, 37, 15], [34, 37, 6]);
-  for (const x of [25, 38]) line([x, 37, 13], [x + 4, 37, 13]);
-  for (const y of [5, 25]) line([85, y, 13], [85, y + 7, 13]);
-  seam([85, 9, 9], [85, 28, 9]);
-  for (const x of [15, 69]) tires(p, x, 38, 8);
-}
-
-function airHandler({ box, line, seam, ellipse }: Pen) {
-  for (const y of [3, 31]) box(1, y, 0, 77, 4, 5, "rim");
-  box(0, 0, 5, 78, 40, 27, "edge", 3);
-  for (const x of [20, 57]) {
-    ellipse(x, 20, 32, 12, "edge");
-    ellipse(x, 20, 32.5, 10, "seam");
-    ellipse(x, 20, 32.5, 5, "detail");
-    line([x - 12, 20, 32.5], [x + 12, 20, 32.5]);
-    line([x, 8, 32.5], [x, 32, 32.5]);
+  // Fastback roof, windows, B-pillar and a single mirror.
+  face([[9, 41, 19], [31, 37, 32], [53, 37, 32], [74, 42, 18], [66, 43, 17], [24, 43, 17]], "bright", 5);
+  line([37, 37, 31], [33, 43, 17]);
+  seam([40, 37, 31], [36, 43, 17]);
+  face([[53, 6, 32], [74, 2, 19], [74, 42, 18], [53, 37, 32]], "edge", 3);
+  face([[30, 6, 32], [53, 6, 32], [53, 37, 32], [30, 37, 32]], "edge", 4);
+  seam([55, 13, 31], [71, 9, 21]);
+  seam([59, 14, 29], [71, 12, 21]);
+  seam([34, 44, 17], [35, 44, 9], [64, 44, 9], [69, 44, 17]);
+  line([39, 44, 15], [44, 44, 15]);
+  box(63, 42, 18, 6, 4, 3, "edge", 1.5);
+  for (const y of [9, 35]) seam([75, y, 19], [98, y, 16]);
+  for (const y of [6, 28]) {
+    face([[105, y, 14], [105, y + 10, 14], [106, y + 9, 11], [106, y, 11]], "edge", 1);
   }
-  for (let i = 0; i < 7; i++) seam([4, 40, 9 + i * 3], [60, 40, 9 + i * 3]);
-  for (const x of [4, 32, 60, 64]) line([x, 40, 8], [x, 40, 28]);
-  line([67, 40, 25], [72, 40, 25]);
-  box(78, 6, 7, 9, 27, 19, "bright");
-  box(87, 9, 10, 13, 21, 13, "rim");
-}
-
-function savings({ ellipse, line }: Pen) {
-  for (const [x, y, n] of [[0, 0, 8], [36, 0, 5], [18, 31, 3], [56, 24, 1]]) {
-    for (let i = 0; i <= n; i++) {
-      ellipse(x, y, 4 * i, 16, i === n ? (n === 8 ? "bright" : "edge") : "rim");
+  line([106, 17, 11], [106, 27, 11]);
+  seam([106, 9, 8], [106, 34, 8]);
+  for (const x of [18, 85]) {
+    tires(p, x, 45, 9.5);
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 2 * Math.PI) / 5;
+      seam([x, 45, 9.5], [x + 5 * Math.cos(a), 45, 9.5 + 5 * Math.sin(a)]);
     }
-    for (const dx of [-11.3, 11.3]) line([x + dx, y - dx, 0], [x + dx, y - dx, 4 * n]);
-    ellipse(x, y, 4 * n, 12.5, "seam");
   }
 }
 
-function cloche({ ellipse, face, line }: Pen) {
-  ellipse(0, 0, 1, 42, "rim");
-  ellipse(0, 0, 4, 44);
-  ellipse(0, 0, 4, 39, "seam");
-  const arc = (x: number, z: number): [number, number, number] => [x / Math.SQRT2, -x / Math.SQRT2, z];
-  const dome: [number, number, number][] = [];
-  for (let i = 0; i <= 18; i++) {
-    const a = (Math.PI * i) / 18;
-    dome.push(arc(48 * Math.cos(a), 8 + 32 * Math.sin(a)));
-  }
-  // Only the near half of the roll around the lower rim is visible.
-  for (let i = 1; i < 18; i++) {
-    const a = (Math.PI * i) / 18;
-    dome.push(arc(-48 * Math.cos(a), 8 - 19.6 * Math.sin(a)));
-  }
-  face(dome, "bright", 4);
-  for (const a of [0, Math.PI / 2]) {
-    const ridge: [number, number, number][] = [];
-    for (let i = 0; i <= 12; i++) {
-      const t = (Math.PI * i) / 24;
-      ridge.push([34 * Math.cos(t) * Math.cos(a), 34 * Math.cos(t) * Math.sin(a), 8 + 32 * Math.sin(t)]);
+function airHandler({ box, line, seam, ellipse, face }: Pen) {
+  box(-9, -13, -3, 127, 82, 3, "rim", 4);
+  for (const x of [8, 63]) box(x, 0, 0, 6, 48, 6, "rim");
+  // Twin rooftop condensers with blades below the protective grilles.
+  box(0, 0, 6, 80, 47, 30, "edge", 2);
+  for (const x of [21, 59]) {
+    box(x - 15, 8, 36, 30, 30, 3, "rim", 15);
+    ellipse(x, 23, 39, 15);
+    ellipse(x, 23, 39, 12.5, "detail");
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      const blade = (r: number, t: number): Point => [x + r * Math.cos(a + t), 23 + r * Math.sin(a + t), 39];
+      face([blade(2, 0), blade(11, 0.15), blade(12, 0.69), blade(7, 0.75), blade(2, 0.4)], "detail", 1);
     }
-    line(...ridge);
+    ellipse(x, 23, 39, 7, "seam");
+    ellipse(x, 23, 39, 2.5);
   }
-  ellipse(0, 0, 40, 5, "rim");
-  line([0, 0, 40], [0, 0, 45]);
-  ellipse(0, 0, 46, 4.5);
+  for (let z = 10; z < 34; z += 3) seam([4, 47, z], [61, 47, z]);
+  for (const x of [4, 32, 61, 65]) line([x, 47, 9], [x, 47, 33]);
+  line([68, 47, 28], [75, 47, 28]);
+  box(80, 7, 9, 9, 31, 23, "bright");
+  // The supply and return ducts turn down to meet the roof.
+  for (const y of [9, 25]) {
+    box(96, y - 2, 0, 16, 16, 3, "rim", 1);
+    box(98, y, 3, 12, 12, 17);
+    box(89, y, 17, 21, 12, 10, "edge", 2);
+    seam([93, y, 27], [93, y + 12, 27], [93, y + 12, 17]);
+    seam([110, y, 11], [110, y + 12, 11], [98, y + 12, 11]);
+  }
 }
 
-function scales({ box, line, face, ellipse }: Pen) {
-  box(24, -13, 0, 28, 26, 4, "rim", 5);
-  box(27, -10, 4, 22, 20, 3);
-  box(35, -3, 7, 6, 6, 57);
-  ellipse(38, 0, 60, 5);
-  box(-1, -2, 61, 78, 4, 3, "bright");
-  ellipse(38, 0, 65, 3);
-  for (const x of [1, 75]) {
-    face([[x - 11, 11, 25], [x - 5, 5, 14], [x + 5, -5, 14], [x + 11, -11, 25]], "edge", 6);
-    ellipse(x, 0, 25, 15.6);
-    for (const [u, v] of [[-11, 11], [11, -11], [11, 11]])
-      line([x, 0, 61], [x + u, v, 25]);
+function ledger({ box, ellipse, line, seam, face }: Pen) {
+  // A spread of ruled paper, with the page edges curving down into the binding.
+  box(0, 0, 0, 94, 64, 2, "rim", 3);
+  box(2, 2, 2, 90, 60, 5, "rim");
+  for (const i of [3.5, 5.5]) seam([4, 62, i], [89, 62, i], [92, 4, i]);
+  for (const x of [3, 47]) {
+    face(
+      [
+        [x, 2, 7],
+        [x + 5, 2, 10],
+        [x + 39, 2, 10],
+        [x + 44, 2, 7],
+        [x + 44, 62, 7],
+        [x + 39, 62, 10],
+        [x + 5, 62, 10],
+        [x, 62, 7],
+      ],
+      "edge",
+      3,
+    );
+    line([x + 5, 9, 10], [x + 36, 9, 10]);
+    for (let y = 15; y < 58; y += 5) seam([x + 5, y, 10], [x + 36, y, 10]);
+    seam([x + 27, 12, 10], [x + 27, 57, 10]);
   }
+  // Nib, barrel and pocket clip of the pen.
+  face([[11, 13, 11], [15, 13, 11], [15, 47, 11], [13, 53, 11], [11, 47, 11]], "edge");
+  line([11, 31, 11], [15, 31, 11]);
+  line([12, 15, 12], [12, 25, 12]);
+  line([11, 47, 11], [15, 47, 11]);
+  for (const [x, y, n] of [[65, 15, 8], [81, 34, 5], [61, 48, 3]]) {
+    for (let i = 0; i < n; i++) ellipse(x, y, 10 + i * 3.1, 11, "rim");
+    const top = 10 + n * 3.1;
+    for (const dx of [-7.8, 7.8]) line([x + dx, y - dx, 10], [x + dx, y - dx, top]);
+    ellipse(x, y, top, 11, n === 8 ? "bright" : "edge");
+    ellipse(x, y, top, 8, "detail");
+  }
+}
+
+function cafe(p: Pen) {
+  const { box, face, line, seam, ellipse } = p;
+  box(-7, -5, 0, 95, 76, 2, "rim", 6);
+  for (let x = 5; x <= 82; x += 13) seam([x, 36, 2], [x, 69, 2]);
+  box(0, 0, 2, 69, 37, 38);
+  // Storefront windows, a recessed door and a return around the corner.
+  for (const x of [5, 44]) {
+    face([[x, 37, 7], [x, 37, 28], [x + 20, 37, 28], [x + 20, 37, 7]], "rim");
+    line([x + 10, 37, 7], [x + 10, 37, 27]);
+    seam([x + 1, 37, 20], [x + 19, 37, 20]);
+  }
+  face([[28, 37, 2], [28, 37, 26], [41, 37, 26], [41, 37, 2]], "edge");
+  line([38, 37, 10], [38, 37, 13]);
+  for (const y of [4, 20]) {
+    face([[69, y, 7], [69, y, 28], [69, y + 12, 28], [69, y + 12, 7]], "rim");
+    seam([69, y + 6, 7], [69, y + 6, 28]);
+    line([69, y, 22], [69, y + 12, 22]);
+  }
+  box(-2, -2, 39, 73, 41, 3, "edge", 1);
+  box(1, 1, 42, 67, 35, 2, "rim", 1);
+  seam([5, 4, 44], [64, 4, 44], [64, 32, 44], [5, 32, 44], [5, 4, 44]);
+  box(6, 5, 44, 12, 7, 4, "rim", 1);
+  // The canvas changes pitch at the valance, with a scallop on every stripe.
+  face([[0, 37, 34], [69, 37, 34], [69, 50, 25], [0, 50, 25]], "bright");
+  for (let i = 0; i < 10; i++) {
+    const x = 6.9 * i;
+    line([x, 37, 34], [x, 50, 25]);
+    if (i % 2 === 0) for (const u of [2.3, 4.6]) seam([x + u, 37, 34], [x + u, 50, 25]);
+    face([[x, 50, 25], [x + 6.9, 50, 25], [x + 6.9, 50, 21], [x + 3.45, 50, 19.5], [x, 50, 21]], "edge", 1);
+  }
+  pine(p, 78, 20, 2, 22);
+  pine(p, 80, 34, 2, 16);
+  for (const x of [13, 56]) {
+    ellipse(x, 57, 2, 3, "detail");
+    line([x, 57, 2], [x, 57, 11]);
+    ellipse(x, 57, 11, 6, "edge");
+    for (const delta of [-9, 9]) {
+      const u = x + delta;
+      for (const dx of [-2, 2]) line([u + dx, 57, 2], [u + dx, 57, 7]);
+      ellipse(u, 57, 7, 3, "rim");
+      line([u + delta / 3, 55, 7], [u + delta / 3, 55, 12], [u + delta / 3, 59, 12], [u + delta / 3, 59, 7]);
+    }
+  }
+}
+
+function courthouse(p: Pen) {
+  const { box, line, seam, face } = p;
+  box(-9, -5, 0, 90, 79, 2, "rim", 4);
+  box(-3, 0, 2, 78, 57, 4);
+  stairs(p, 4, 57, 2, 64);
+  box(3, 3, 6, 66, 35, 32, "rim");
+  for (const y of [6, 17, 28]) {
+    face([[69, y, 13], [69, y, 32], [69, y + 7, 32], [69, y + 7, 13]], "detail", 0.8);
+    seam([69, y, 25], [69, y + 7, 25]);
+  }
+  box(27, 38, 6, 18, 2, 22, "rim");
+  line([36, 40, 6], [36, 40, 27]);
+  for (const x of [6, 18, 30, 42, 54, 66]) {
+    box(x - 4, 44, 6, 8, 8, 3, "rim", 1);
+    box(x - 3, 45, 9, 6, 6, 24, "edge", 3);
+    seam([x + 2, 49, 10], [x + 2, 49, 32]);
+    box(x - 4, 44, 33, 8, 8, 3, "rim", 1);
+  }
+  box(-1, 0, 36, 74, 55, 4);
+  box(-3, -2, 40, 78, 59, 2);
+  face([[-3, -2, 42], [36, -2, 65], [75, -2, 42], [75, 57, 42], [36, 57, 65], [-3, 57, 42]], "edge");
+  for (let y = 4; y < 57; y += 6) seam([36, y, 65], [74, y, 42]);
+  line([36, -1, 65], [36, 57, 65]);
+  face([[-4, 57, 42], [36, 57, 65], [76, 57, 42]], "bright", 1);
+  face([[6, 57, 44], [36, 57, 60], [66, 57, 44]], "detail", 1);
 }
 
 const subjects = {
   "freight-brokerage": freight,
-  manufacturing: conveyor,
+  manufacturing: assemblyLine,
   construction,
   energy,
   "architecture-firms": pavilion,
   "real-estate": towers,
-  "golf-courses": green,
+  "golf-courses": puttingGreen,
   "auto-dealerships": sedan,
   facilities: airHandler,
-  "wealth-management": savings,
-  hospitality: cloche,
-  "legal-services": scales,
+  "wealth-management": ledger,
+  hospitality: cafe,
+  "legal-services": courthouse,
 } satisfies Record<Industry, (pen: Pen) => void>;
 
 export function industrySketch(slug: Industry) {
