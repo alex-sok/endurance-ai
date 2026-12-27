@@ -1,9 +1,9 @@
 import { HStack, VStack } from "@astryxdesign/core/Stack";
 import { Chapter, Copy, Reading } from "@/app/enterprise/reading";
-import { StructuredData } from "@/app/structured-data";
+import { organizationRef, StructuredData } from "@/app/structured-data";
 import { industryFor } from "@/lib/industry-reading";
 import { toolPath } from "@/lib/operations-tools";
-import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { observations, studies, studyFile } from "./experiments";
 
 const path = "/research/workflow-costs";
@@ -16,12 +16,12 @@ export default function Research() {
     lead="Twelve fictional calculations show how a receipt, progress estimate, accepted deduction or fee allowance can change a financial decision. These are controlled examples. They contain no customer records or measured savings."
     topics={{...topics, method: "Method"}} workflow="Financial workflow assessment"
     sources={studies.map(s => toolPath(s.tool))}>
-    <StructuredData graph={studies.map(s => {
+    <StructuredData site={false} graph={studies.map(s => {
       const url = SITE_URL + path + "#" + s.tool;
       return {
         "@type": "Dataset", "@id": url + "-data", url, name: s.industry + " · " + s.outcome,
         description: "Three fictional scenarios. " + s.method, variableMeasured: s.outcome + " (USD)",
-        creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+        creator: organizationRef,
         isBasedOn: SITE_URL + toolPath(s.tool),
         distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE_URL + studyFile(s.tool) }],
       };

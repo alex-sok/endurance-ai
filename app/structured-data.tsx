@@ -1,9 +1,24 @@
-import { CONTACT_EMAIL } from "@/lib/conversation-flows";
-import { founders, foundingStory } from "@/lib/founders";
 import { publicPages, shareImage, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { releaseDates } from "@/lib/release-history";
+import {
+  organizationRef,
+  productAbout,
+  siteGraph,
+  type Product,
+} from "@/lib/site-schema";
 
-export const companyLinkedIn = "https://www.linkedin.com/company/endurance-ai-labs";
+export {
+  brainOS,
+  brainOSRef,
+  breadcrumbs,
+  companyLinkedIn,
+  organization,
+  organizationRef,
+  productPage,
+  siteGraph,
+  webPage,
+  website,
+} from "@/lib/site-schema";
 
 type PublicPath = keyof typeof publicPages;
 type ArticlePath = {
@@ -19,61 +34,6 @@ export function ArticleByline({ path }: { path: ArticlePath }) {
     {dates && <>, published {stamp(dates.published)}</>}
     {dates && dates.modified !== dates.published && <>, updated {stamp(dates.modified)}</>}
   </p>;
-}
-
-// Use the same identifier for the product on its pages, guides and studies.
-// There is no public rating or universal offer for these products.
-function brand(name: string, path: PublicPath) {
-  return {
-    "@type": "Brand", "@id": SITE_URL + path + "#brand",
-    name, url: SITE_URL + path, description: publicPages[path].description,
-  };
-}
-
-const brands = {
-  "/": brand("brainOS", "/"),
-  "/margins": brand("Margins", "/margins"),
-  "/financial-ops": brand("Financial Ops", "/financial-ops"),
-  "/crm": brand("Endurance CRM", "/crm"),
-  "/looking-glass": brand("Looking Glass", "/looking-glass"),
-};
-
-type Product = keyof typeof brands;
-
-export const organization = {
-  "@type": "Organization",
-  "@id": SITE_URL + "/#organization",
-  name: SITE_NAME,
-  alternateName: "Endurance",
-  url: SITE_URL + "/",
-  logo: SITE_URL + "/favicon/icon-512.png",
-  description: "Endurance AI Labs builds brainOS for operating companies. It brings together records from the systems teams already use and applies their rules to everyday decisions in planning, estimating and project review.",
-  foundingDate: foundingStory.year,
-  founder: founders.map(({ name, role, linkedIn }) => ({
-    "@type": "Person", name, jobTitle: role, sameAs: linkedIn,
-  })),
-  email: CONTACT_EMAIL,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "San Francisco",
-    addressRegion: "CA",
-    addressCountry: "US",
-  },
-  sameAs: [companyLinkedIn],
-  brand: Object.values(brands),
-};
-
-const publisher = {
-  "@type": "Organization", "@id": organization["@id"], name: SITE_NAME, url: organization.url,
-};
-
-export function productPage(path: PublicPath, product: Product) {
-  const url = SITE_URL + path;
-  return {
-    "@type": "WebPage", "@id": url + "#page", url, publisher,
-    name: publicPages[path].title, description: publicPages[path].description,
-    about: brands[product], isPartOf: { "@id": SITE_URL + "/#website" },
-  };
 }
 
 export function ArticleData({ path, headline, product, sources, industry, alsoAbout }: {
@@ -95,9 +55,11 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
   const dates = releaseDates(path);
   const article = {
     "@type": "Article", "@id": url + "#article", url, headline,
-    description: publicPages[path].description, author: { ...publisher, url: SITE_URL + "/about" }, publisher,
+    description: publicPages[path].description,
+    author: organizationRef,
+    publisher: organizationRef,
     datePublished: dates?.published, dateModified: dates?.modified,
-    mainEntityOfPage: url, about: alsoAbout ? [brands[product], brands[alsoAbout]] : brands[product],
+    mainEntityOfPage: url, about: alsoAbout ? [productAbout(product), productAbout(alsoAbout)] : productAbout(product),
     image: SITE_URL + shareImage(path).url,
     citation: sources?.map(source => source.startsWith("https://") ? source : SITE_URL + source),
   };
@@ -115,7 +77,8 @@ export function ArticleData({ path, headline, product, sources, industry, alsoAb
   return <StructuredData graph={graph} />;
 }
 
-export function StructuredData({ graph }: { graph: object[] }) {
-  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+export function StructuredData({ graph, site = true }: { graph: object[]; site?: boolean }) {
+  const nodes = site ? siteGraph(...graph) : graph;
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": nodes });
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json.replace(/</g, "\\u003c") }} />;
 }

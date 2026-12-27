@@ -1,12 +1,17 @@
 import { commercialMeeting } from "@/app/book/commercial-meetings";
+import { brainOSRef, breadcrumbs, StructuredData, webPage } from "@/app/structured-data";
 import { GuideLink } from "../guides/guide-link";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import { Frame } from "@/app/experience/frame";
 
 export const metadata = pageMetadata("/case-studies");
 
 export default function Page(){
 return <Frame current="/case-studies" focus={commercialMeeting("/case-studies")}>
+    <StructuredData graph={[
+      webPage("/case-studies", { about: brainOSRef }),
+      breadcrumbs([[SITE_NAME, "/"], ["Case studies", "/case-studies"]]),
+    ]}/>
 <link rel="preload" as="image" href="/assets/models-compact.webp" media="(max-width: 720px)" fetchPriority="high" />
     <link rel="preload" as="image" href="/assets/models.webp" media="(width > 720px)" fetchPriority="high" />
 <main id="main">

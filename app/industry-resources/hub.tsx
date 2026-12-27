@@ -11,10 +11,10 @@ import { Frame } from "@/app/experience/frame";
 import { IndustryMain } from "./industry-main";
 import { IndustryReading } from "./reading";
 import { GuideLink } from "@/app/guides/guide-link";
-import { StructuredData } from "@/app/structured-data";
+import { organizationRef, StructuredData } from "@/app/structured-data";
 import { SampleRecord } from "@/app/use-cases/sample-record";
 import { IndustryModel, modelPin } from "./artwork";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_URL } from "@/lib/seo";
 import { headline, hubPath, sections, topicPath, type Sector } from "@/lib/industry-pages";
 import { labels } from "./navigation";
 import { recordFor } from "./records";
@@ -55,7 +55,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
 
   const collection = {
     "@type": "CollectionPage", name: feature.heading, url: SITE_URL + path, description: sector.intro,
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+    publisher: organizationRef,
     mainEntity: { "@type": "ItemList", itemListElement: items.map(({ name, href }, index) => ({
       "@type": "ListItem", position: index + 1, name, url: SITE_URL + href,
     })) },

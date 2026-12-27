@@ -5,8 +5,8 @@ import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
-import { StructuredData } from "@/app/structured-data";
-import { pageMetadata, SITE_URL, SITE_NAME, publicPages } from "@/lib/seo";
+import { organizationRef, StructuredData } from "@/app/structured-data";
+import { pageMetadata, SITE_URL, publicPages } from "@/lib/seo";
 import { guides } from "./guides";
 import styles from "./guides.module.css";
 
@@ -16,7 +16,7 @@ const collection = {
   name: "Freight brokerage guides",
   url: SITE_URL + "/guides",
   description: publicPages["/guides"].description,
-  publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+  publisher: organizationRef,
   mainEntity: {
     "@type": "ItemList",
     itemListElement: guides.map(({ path, headline }, index) => ({

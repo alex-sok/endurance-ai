@@ -2,7 +2,7 @@
 
 ## Before release
 
-`lib/seo.ts` holds the public page inventory. A freight guide also needs an entry in `app/guides/guides.ts`. Its headline, product, source links and breadcrumb appear in both the page and its structured data. Keep case study measurements tied to the period and the deployment. Label sample records in the visible copy.
+`lib/seo.ts` holds the public page inventory. JSON-LD for the company lives in `lib/site-schema.ts`: one Organization node at `https://endurancelabs.ai/#organization`, referenced by `@id` from every other page. brainOS is a SoftwareApplication on `/brain-os`. The crawl fails if a public page omits that `@id` or declares a second Organization. A freight guide also needs an entry in `app/guides/guides.ts`. Its headline, product, source links and breadcrumb appear in both the page and its structured data. Keep case study measurements tied to the period and the deployment. Label sample records in the visible copy.
 
 Run with Node 24 and Python 3. The lead and scheduling tests use isolated HTTP fixtures.
 

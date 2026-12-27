@@ -1,6 +1,6 @@
-import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import Home from "./landing/home";
-import { organization, productPage, StructuredData } from "./structured-data";
+import { productPage, StructuredData, website } from "./structured-data";
 
 // Optional public HTML tag values for URL-prefix ownership verification.
 const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
@@ -13,19 +13,10 @@ export const metadata = {
   },
 };
 
-const website = {
-  "@type": "WebSite",
-  "@id": SITE_URL + "/#website",
-  name: SITE_NAME,
-  alternateName: "Endurance",
-  url: SITE_URL + "/",
-  publisher: { "@id": organization["@id"] },
-};
-
 export default function Page() {
   return (
     <>
-      <StructuredData graph={[organization, website, productPage("/", "/")]} />
+      <StructuredData graph={[website, productPage("/", "/")]} />
       <Home />
     </>
   );

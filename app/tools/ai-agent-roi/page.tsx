@@ -3,7 +3,7 @@ import { references } from "@/app/evidence/references";
 import { ArrowLeft } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
-import { organization, productPage, StructuredData } from "@/app/structured-data";
+import { organizationRef, productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
 import { WorkflowCalculator } from "./calculator";
 import ui from "../../evidence/pages.module.css";
@@ -21,7 +21,7 @@ export default function AgentROI() {
       mainEntity: {
         "@type": "WebApplication", "@id": SITE_URL + path + "#calculator", name: title, url: SITE_URL + path,
         applicationCategory: "BusinessApplication", operatingSystem: "Web browser",
-        provider: { "@id": organization["@id"], "@type": "Organization", name: organization.name, url: SITE_URL },
+        provider: organizationRef,
         isAccessibleForFree: true,
         featureList: ["Cost per verified task", "Human review and rework costs", "First-year ROI",
           "Three-year cost", "Setup payback", "Break-even staff cost", "Break-even review rate", "CSV export"],

@@ -3,9 +3,9 @@ import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
-import { StructuredData } from "@/app/structured-data";
+import { brainOSRef, breadcrumbs, StructuredData, webPage } from "@/app/structured-data";
 import { guideIndustries } from "@/lib/industry-pages";
-import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { pilotPath } from "@/lib/pilots";
 import { planFor } from "./plan";
 import styles from "../buyer-resources/resources.module.css";
@@ -18,13 +18,12 @@ export default function Pilots() {
   const plans = guideIndustries.map(({ slug }) => planFor(slug));
   const focus = commercialMeeting("/pilots");
   return <Frame focus={focus} current="/pilots">
-    <StructuredData graph={[{
-      "@type": "CollectionPage", url: SITE_URL + "/pilots", name: title,
-      description: publicPages["/pilots"].description,
+    <StructuredData graph={[webPage("/pilots", {
+      "@type": "CollectionPage", name: title, about: brainOSRef,
       mainEntity: { "@type": "ItemList", itemListElement: plans.map((plan, i) => ({
         "@type": "ListItem", position: i + 1, name: plan.title, url: SITE_URL + pilotPath(plan.slug),
       })) },
-    }]}/>
+    }), breadcrumbs([[SITE_NAME, "/"], ["Industry pilot kits", "/pilots"]])]}/>
     <main id="main" className={ui.page}>
       <DirectoryIntro path="/pilots">
         <h1>{title}</h1>

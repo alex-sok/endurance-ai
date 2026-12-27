@@ -1,6 +1,7 @@
 import { commercialForKey } from "./commercial-meetings";
 import { ArrowUpRight } from "lucide-react";
-import { pageMetadata } from "@/lib/seo";
+import { brainOSRef, breadcrumbs, StructuredData, webPage } from "@/app/structured-data";
+import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import { Frame } from "../experience/frame";
 import { ContactForm } from "../experience/contact-form";
 import { HStack } from "@astryxdesign/core/Stack";
@@ -20,6 +21,10 @@ export default async function Book({ searchParams }: { searchParams: Promise<{ w
   const topic = app ? undefined : focus?.workflow ?? chosenAssessment(assessment);
   return (
     <Frame current="/book">
+      <StructuredData graph={[
+        webPage("/book", { about: brainOSRef }),
+        breadcrumbs([[SITE_NAME, "/"], ["Book a walkthrough", "/book"]]),
+      ]}/>
       <main id="main" className={styles.main}>
         <header className={styles.intro}>
           <h1>{app ? "Try a brainOS workflow" : topic ? (focus?.plan ?? reviewPlan(topic)).title : "Book a brainOS walkthrough"}</h1>

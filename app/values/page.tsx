@@ -1,5 +1,6 @@
 import { commercialMeeting } from "@/app/book/commercial-meetings";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbs, organizationRef, StructuredData, webPage } from "@/app/structured-data";
+import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import { coreValues } from "@/lib/core-values";
 import { Frame } from "@/app/experience/frame";
 
@@ -55,6 +56,10 @@ const VALUES = [
 
 export default function ValuesPage() {
   return <Frame current="/values" focus={commercialMeeting("/values")}>
+    <StructuredData graph={[
+      webPage("/values", { about: organizationRef }),
+      breadcrumbs([[SITE_NAME, "/"], ["Our values", "/values"]]),
+    ]}/>
     <main id="main" className="about-page values-page">
       <section className="about-hero values-hero wrap" aria-labelledby="values-title">
         <div className="about-hero-copy">

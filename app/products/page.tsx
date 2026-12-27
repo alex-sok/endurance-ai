@@ -7,9 +7,9 @@ import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { ArrowUpRight } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
 import { GuideLink } from "@/app/guides/guide-link";
-import { StructuredData } from "@/app/structured-data";
+import { brainOSRef, breadcrumbs, StructuredData, webPage } from "@/app/structured-data";
 import { PRICE } from "@/components/margins/pricing-content";
-import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { choices, ComparisonTable } from "./comparison";
 import ui from "../evidence/pages.module.css";
 import styles from "../pricing/comparison.module.css";
@@ -18,13 +18,12 @@ export const metadata = pageMetadata("/products");
 
 export default function Products() {
   return <Frame current="/products" focus={commercialMeeting("/products")} choices={[...quoteChoices, commercialMeeting("/enterprise")]}>
-    <StructuredData graph={[{
-      "@type": "CollectionPage", name: publicPages["/products"].title, url: SITE_URL + "/products",
-      description: publicPages["/products"].description,
+    <StructuredData graph={[webPage("/products", {
+      "@type": "CollectionPage", about: brainOSRef,
       mainEntity: { "@type": "ItemList", itemListElement: choices.map((item,i) => ({
         "@type": "ListItem", position: i+1, name: item.name, url: SITE_URL + item.path,
       })) },
-    }]}/>
+    }), breadcrumbs([[SITE_NAME, "/"], ["Products", "/products"]])]}/>
     <main id="main" className={ui.page}>
       <DirectoryIntro path="/products">
         <h1>Which Endurance product fits your team?</h1>

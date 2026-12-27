@@ -1,6 +1,6 @@
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
-import { productPage, StructuredData } from "@/app/structured-data";
+import { brainOS, productPage, StructuredData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/seo";
 import { CarFront, DraftingCompass, Flag } from "lucide-react";
 import { BrainOSConsole } from "@/components/landing/BrainOSConsole";
@@ -17,7 +17,7 @@ export const metadata = pageMetadata("/brain-os");
 export default function BrainOSPage() {
   return (
     <>
-      <StructuredData graph={[productPage("/brain-os", "/")]} />
+      <StructuredData graph={[brainOS, productPage("/brain-os", "/")]} />
       <ProductStory
         product="industry"
         title={["Seven industries.", "One console."]}

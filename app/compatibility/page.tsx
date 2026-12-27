@@ -4,9 +4,9 @@ import { GuideLink } from "@/app/guides/guide-link";
 import { Frame } from "@/app/experience/frame";
 import { TOOLS } from "@/app/brain-os/technical/content";
 import { integrations } from "@/app/buyer-resources/integrations";
-import { StructuredData } from "@/app/structured-data";
+import { organizationRef, StructuredData } from "@/app/structured-data";
 import { guideIndustries, headline, topicPath } from "@/lib/industry-pages";
-import { pageMetadata, publicPages, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { pageMetadata, publicPages, SITE_URL } from "@/lib/seo";
 import { Finder, type Group } from "./finder";
 import ui from "@/app/evidence/pages.module.css";
 
@@ -52,7 +52,7 @@ export default function Compatibility() {
     <StructuredData graph={[{
       "@type": "CollectionPage", url: SITE_URL + "/compatibility", name: title,
       description: publicPages["/compatibility"].description,
-      publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL + "/" },
+      publisher: organizationRef,
       mainEntity: {
         "@type": "ItemList",
         itemListElement: industries.map((group, i) => ({

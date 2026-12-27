@@ -3,11 +3,11 @@ import { DirectoryIntro } from "@/app/experience/directory-intro";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Frame } from "@/app/experience/frame";
-import { StructuredData } from "@/app/structured-data";
+import { brainOSRef, breadcrumbs, StructuredData, webPage } from "@/app/structured-data";
 import { reading } from "@/lib/industry-reading";
 import { guideIndustries } from "@/lib/industry-pages";
 import { toolIndex, toolPath } from "@/lib/operations-tools";
-import { pageMetadata, SITE_URL, publicPages } from "@/lib/seo";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { fullWorkbook, worksheets } from "./calculations";
 import styles from "../buyer-resources/resources.module.css";
 import ui from "../evidence/pages.module.css";
@@ -19,15 +19,15 @@ export default function Tools() {
   const title = "Operations calculators and worksheets";
   const focus = commercialMeeting("/tools");
   return <Frame focus={focus} current="/tools">
-    <StructuredData graph={[{
-      "@type": "CollectionPage", url: SITE_URL + "/tools", name: title, description: publicPages["/tools"].description,
+    <StructuredData graph={[webPage("/tools", {
+      "@type": "CollectionPage", name: title, about: brainOSRef,
       mainEntity: { "@type": "ItemList", itemListElement: [
         { "@type": "ListItem", position: 1, url: SITE_URL + "/tools/ai-agent-roi", name: "AI agent ROI calculator" },
         ...tools.map((tool, i) => ({
           "@type": "ListItem", position: i + 2, url: SITE_URL + toolPath(tool), name: toolIndex[tool].title,
         })),
       ] },
-    }]}/>
+    }), breadcrumbs([[SITE_NAME, "/"], ["Calculators", "/tools"]])]}/>
     <main id="main" className={ui.page}>
       <DirectoryIntro path="/tools">
         <h1>{title}</h1>
