@@ -68,7 +68,7 @@
   },
   "overrides": {
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "6.1.5"
+      "postcss-selector-parser": "6.1.6"
     },
     "@vercel/schedules": {
       "@vercel/oidc": {
@@ -76,6 +76,9 @@
           "zod": "$zod"
         }
       }
+    },
+    "linkedom": {
+      "htmlparser2": "11.0.0"
     }
   }
 }
