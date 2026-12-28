@@ -1,63 +1,26 @@
-/* The default pin marks the trailer in the freight depot. */
 .illustration {
-  display: block;
-  position: relative;
-  width: min(100%, 33rem);
-  margin-inline: auto;
-  border-radius: 1rem;
-}
-
-.illustration:has(img) { width: min(100%, 27rem) }
-
-.illustration > span:first-child {
-  width: 100%;
-  aspect-ratio: 1.24;
-}
-
-.illustration::before, .illustration::after, .tag {
-  position: absolute;
-  left: var(--pin-x, 52%);
-  transform: translateX(-50%);
-}
-
-.illustration::before, .illustration::after {
-  content: "";
-  top: var(--pin-y, 58%);
-  z-index: 1;
-}
-
-.illustration::before {
-  height: calc(83% - var(--pin-y, 58%));
-  width: 1px;
-  background: linear-gradient(#ffffffca, #ffffff4d);
-}
-
-.illustration::after {
-  width: 7px;
-  height: 7px;
-  margin-top: -3px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px #ffffff25, 0 0 0 1px #0004;
-}
-
-.tag {
-  top: 83%;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: .65rem;
-  padding: .58rem .9rem;
-  border-radius: .5rem;
-  background: #17181af5;
-  box-shadow: inset 0 0 0 1px #ffffff24, 0 5px 15px #0006;
-  color: var(--ink);
-  font-size: .88rem;
-  white-space: nowrap;
+  column-gap: var(--spacing-2);
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  border-radius: var(--radius-container);
+  font-size: .875rem;
+  color: var(--soft);
+}
+.illustration:is(:hover, :focus-visible) { color: var(--ink) }
+.illustration:focus-visible { outline-color: var(--soft) }
+.illustration > svg { color: var(--muted) }
+.model {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0 0 calc(-1 * var(--spacing-4));
 }
 
-.illustration:is(:hover,:focus-visible) .tag { background: #2c2d31 }
-.illustration:focus-visible { outline-color: var(--soft) }
-.tag svg { color: var(--muted) }
+.model.tall { margin-bottom: var(--spacing-1) }
+.model.wide { margin-bottom: calc(-1 * var(--spacing-8)) }
 
 section.split {
   display: grid;
@@ -71,9 +34,11 @@ section.split {
 .split h2 { color: var(--ink); margin-bottom: 1.2rem }
 .split a { display: block; width: fit-content; margin-top: 1.1rem }
 
-@media (max-width: 760px) {
+@media (max-width: 64rem) {
+  .model.wide { margin-bottom: calc(-1 * var(--spacing-5)) }
+}
+
+@media (max-width: 47.5rem) {
   .illustration { width: min(100%, 24rem) }
-  .illustration:has(img) { width: min(100%, 18rem) }
-  .illustration:has(img) .tag { left: clamp(5.5rem, var(--pin-x), 100% - 5.5rem) }
   section.split { grid-template-columns: minmax(0, 1fr); gap: 2rem }
 }

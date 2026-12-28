@@ -78,8 +78,8 @@ export default function FreightBrokeragePage() {
             </div>
             <p><Link className="inline" hasUnderline href="#provider-workflows">Explore five checks for brokers, 3PLs and 4PLs</Link></p>
           </div>
-          <a className={freight.depot} href="#load-608">
-            <Depot className={freight.yard} />
+          <a className={styles.illustration} href="#load-608">
+            <Depot className={styles.model} />
             Review load 608 <ArrowDown size={15} aria-hidden="true" />
           </a>
         </section>

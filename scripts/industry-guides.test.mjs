@@ -3,6 +3,7 @@ import { test } from "node:test";
 import sharp from "sharp";
 import { stat } from "node:fs/promises";
 import { directoryImage, directoryWidths } from "../lib/directory-images.ts";
+import { industryModel } from "../app/industry-resources/illustrations/models.js";
 import { industrySketch } from "../app/use-cases/industry-sketches.ts";
 import { showcases } from "../app/industry-resources/showcases.ts";
 import { heroArtwork, heroScenes, initialShowcase, updateShowcase } from "../app/landing/hero-scenes.ts";
@@ -72,7 +73,7 @@ test("each task has distinct questions, a decision test and a relevant next task
 test("each industry features a working example from its own guides and distinct artwork", async () => {
   const images = new Set();
   for (const sector of sectors) {
-    const { topic, sample, modelWidth } = showcases[sector.slug];
+    const { topic, sample } = showcases[sector.slug];
     assert.ok(sector.topics.some(item => item.slug === topic), topic);
     assert.notEqual(sample.original.result, sample.revised.result, topic);
     const { image } = industryPages[hubPath(sector)];
@@ -80,8 +81,26 @@ test("each industry features a working example from its own guides and distinct 
     images.add(image.url);
     const scene = await sharp("public" + image.url).metadata();
     assert.deepEqual([scene.width, scene.height], [image.width, image.height], sector.slug);
-    const model = await sharp("public/assets/industry/" + sector.slug + "-model.webp").metadata();
-    assert.deepEqual([model.width, model.height], [modelWidth, modelWidth], sector.slug);
+  }
+});
+
+test("each industry model has a distinct resting scene and a highlight for every moving part", () => {
+  const drawings = new Set();
+  for (const { slug } of sectors) {
+    const { layers, order, rest, falloff } = industryModel(slug);
+    const parts = layers.filter(layer => layer.name);
+    assert.deepEqual(parts.map(p => p.name).sort(), [...order].sort(), slug);
+    assert.equal(order.length, falloff.length, slug);
+    assert.ok(order.includes(rest), slug);
+    for (const part of parts) {
+      assert.equal(part.paths.filter(p => p.mark).length, 1, slug + " " + part.name);
+      const [x, y] = part.center;
+      assert.ok(x > 0 && x < 400 && y > 0 && y < 320 && part.rx > 0 && part.ry > 0, slug);
+    }
+    const paths = layers.flatMap(layer => layer.paths.map(p => p.d)).join("");
+    assert.doesNotMatch(paths, /NaN|Infinity|undefined/, slug);
+    assert.ok(!drawings.has(paths), slug);
+    drawings.add(paths);
   }
 });
 
@@ -214,6 +233,11 @@ test("directory sources have accurate width descriptors and smaller mobile downl
       const original = slug === "freight-brokerage"
         ? "app/use-cases/freight-brokerage/sierra.webp"
         : `public/assets/industry/${slug}${kind === "model" ? "-model" : ""}.webp`;
+      if (kind === "model") {
+        const { width, height } = await sharp(original).metadata();
+        assert.equal(width, height, slug);
+        assert.ok(width > 400, slug);
+      }
       const source = await stat(original);
       for (const width of directoryWidths[kind]) {
         const file = "public" + directoryImage(slug, kind, width);

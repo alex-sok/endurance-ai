@@ -1,5 +1,4 @@
-import ink from "../line-drawing.module.css";
-import styles from "./freight.module.css";
+import { RecordDrawing } from "../line-drawing";
 
 // The invoice is a wide elevation. Read from the container terminal on the
 // left, over the pass, to the buildings of downtown Reno on the right.
@@ -131,17 +130,11 @@ function Pass() {
 
 export function FreightRoute() {
   return (
-    <svg
-      className={`${ink.drawing} ${styles.route}`}
-      viewBox="0 0 600 194"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      focusable="false"
-    >
+    <RecordDrawing>
       <Sierra />
       <Oakland />
       <Reno />
       <Pass />
-    </svg>
+    </RecordDrawing>
   );
 }
