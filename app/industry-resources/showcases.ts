@@ -5,8 +5,6 @@ type Showcase = {
   heading: string;
   lead: string;
   demo: string;
-  modelWidth: number;
-  pin: [number, number];
   marker: string;
   question: string;
   setup: string;
@@ -17,15 +15,14 @@ type Showcase = {
   prompt: string;
 };
 
-// Pin coordinates are percentages of the square model. Each featured topic
-// must belong to this industry so the demo and both guide links stay in sync.
+// Each featured topic belongs to its industry so the demo and both guide links stay in sync.
 export const showcases = {
   construction: {
     topic: "wip-schedules",
     heading: "AI for construction teams",
     lead: "brainOS brings field reports, change orders and billing records together by job. Compare progress on site with what you’ve billed and see what belongs on the next draw.",
     demo: "Try the billing demo",
-    modelWidth: 627, pin: [31, 54], marker: "Review job 214",
+    marker: "Review job 214",
     question: "How much work remains unbilled?",
     setup: "Multiply the revised contract value by the approved progress percentage. On the work in progress (WIP) schedule, $150,000 at 68% earns $102,000. Subtract $90,000 billed to get $12,000. A positive balance calls for a billing review.",
     change: "The superintendent revises progress to 60%. Apply the new estimate to see whether the next draw still needs an adjustment.",
@@ -46,7 +43,7 @@ export const showcases = {
     heading: "AI for manufacturers",
     lead: "brainOS connects purchase orders, receiving logs and supplier invoices. Trace a shortage back to the shipment and give accounts payable the evidence to review it.",
     demo: "Try the invoice demo",
-    modelWidth: 627, pin: [32, 50], marker: "Check the order",
+    marker: "Check the order",
     question: "Did the full order arrive?",
     setup: "The supplier billed for 500 castings. The first receiving slip lists 480. Accounts payable needs to know whether the last 20 are missing or came in on a second truck.",
     change: "Match the second slip to the order. Watch the quantity gap change while price and payment approval stay with accounts payable.",
@@ -67,7 +64,7 @@ export const showcases = {
     heading: "AI for real estate teams",
     lead: "brainOS groups broker emails by property and connects each deal to its supporting documents. See what fits the fund’s criteria and what the acquisitions team still needs.",
     demo: "Try the deal demo",
-    modelWidth: 627, pin: [65, 60], marker: "Review the inbox",
+    marker: "Review the inbox",
     question: "Which deals need a second look?",
     setup: "Fourteen broker emails describe twelve properties. Seven meet the fund’s criteria and the team has passed on four. The last deal is missing its rent roll.",
     change: "Add the rent roll to complete the file. The deal goes back to the acquisitions lead for screening. The count that meets the criteria stays at seven.",
@@ -88,7 +85,7 @@ export const showcases = {
     heading: "AI for auto dealerships",
     lead: "brainOS connects repair orders, technician notes and payment records. Give service advisors a clear view of which warranty claims need paperwork and which need a payment follow-up.",
     demo: "Try the claims demo",
-    modelWidth: 627, pin: [39, 70], marker: "Review claim 274",
+    marker: "Review claim 274",
     question: "Can we resubmit this claim?",
     setup: "Fictional record · Claim 274 lacks a technician narrative. A separate $690 claim paid $610. The warranty manager sends one back to service and checks the $80 difference against the remittance.",
     change: "Attach the notes to claim 274 and check its status. The separate payment difference stays on the follow-up list.",
@@ -109,7 +106,7 @@ export const showcases = {
     heading: "AI for architecture firms",
     lead: "brainOS helps architects check proposal requirements, scope changes and drawing revisions. Trace each decision to the brief, the current drawing set or the client’s latest request.",
     demo: "Try the RFQ demo",
-    modelWidth: 627, pin: [44, 61], marker: "Review the brief",
+    marker: "Review the brief",
     question: "Will the proposal still fit?",
     setup: "A library’s request for qualifications calls for three civic projects and two staff résumés. The proposal team has used every page of the original twelve-page allowance.",
     change: "The client cuts the limit to ten pages. Apply the addendum to see how much space the team needs to recover while keeping all five required items.",
@@ -130,7 +127,7 @@ export const showcases = {
     heading: "AI for energy operations",
     lead: "brainOS organizes inspection photos, field tickets and maintenance records by site. See what’s missing from a closeout package before it reaches the supervisor.",
     demo: "Try the field demo",
-    modelWidth: 627, pin: [72, 72], marker: "Check site 17",
+    marker: "Check site 17",
     question: "Can we close this inspection?",
     setup: "The field crew has finished work at Site 17. The inspection file still needs two completion photos and a supervisor’s signature.",
     change: "Add both photos from the crew’s report. The evidence count changes, but the inspection stays open until the supervisor signs.",
@@ -151,7 +148,7 @@ export const showcases = {
     heading: "AI for facilities management",
     lead: "brainOS connects occupant requests, vendor visits and maintenance records to the right building. Group duplicate reports and see which work orders still need a handoff.",
     demo: "Try the triage demo",
-    modelWidth: 627, pin: [55, 59], marker: "Review the reports",
+    marker: "Review the reports",
     question: "One leak or two?",
     setup: "Three occupants report water in the lobby. The descriptions sound alike, so the maintenance desk groups the reports into one work order.",
     change: "One report is from another tower. Keep the two matching reports together. Open a separate review for the other tower so that its lobby issue reaches the right maintenance team.",
@@ -172,7 +169,7 @@ export const showcases = {
     heading: "AI for golf courses",
     lead: "brainOS connects the tee sheet, waitlist and clubhouse records. Find players who asked for a newly open time and keep the next shift up to date on who’s been contacted.",
     demo: "Try the waitlist demo",
-    modelWidth: 627, pin: [58, 37], marker: "Check the tee sheet",
+    marker: "Check the tee sheet",
     question: "Who gets the next call?",
     setup: "A foursome cancels its Saturday 9:20 tee time. Two groups on the waitlist asked for that window. The first group declines.",
     change: "Log the decline, recheck the four open spots and offer the time to the next eligible party. Keep the booking open until someone accepts.",
@@ -193,7 +190,7 @@ export const showcases = {
     heading: "AI for wealth management",
     lead: "brainOS helps client service teams prepare household reviews. Check the dates on account statements, trace billing questions and flag missing records before a meeting.",
     demo: "Try the review demo",
-    modelWidth: 724, pin: [56, 60], marker: "Review the file",
+    marker: "Review the file",
     question: "Is this statement current?",
     setup: "A household review file includes a balance from 42 days ago. This sample team flags statements older than 30 days at the meeting cutoff.",
     change: "Match an updated statement to the same account. With the date and account ID verified, see whether the file still needs a follow-up.",
@@ -214,7 +211,7 @@ export const showcases = {
     heading: "AI for hospitality teams",
     lead: "brainOS connects orders, delivery payouts and shift records by restaurant and service period. Trace a short payment back to the orders and refunds behind it.",
     demo: "Try the payout demo",
-    modelWidth: 724, pin: [33, 47], marker: "Check the payout",
+    marker: "Check the payout",
     question: "Why is the payout short?",
     setup: "The restaurant expects $1,200 from a delivery platform. The deposit is $1,140. That $60 gap puts the payout above the sample team’s $40 review threshold.",
     change: "Match a $25 refund to the order worksheet. The gap drops below the threshold. The team still needs to reconcile the remaining difference.",
@@ -235,7 +232,7 @@ export const showcases = {
     heading: "AI for law firms",
     lead: "brainOS helps legal teams track matter budgets, billing records and outstanding documents. Check which files need a partner’s attention and trace each flag to the underlying record.",
     demo: "Try the budget demo",
-    modelWidth: 724, pin: [75, 55], marker: "Check the budget",
+    marker: "Check the budget",
     question: "Is this matter near its cap?",
     setup: "The team has recorded $46,000 against a $50,000 budget. At 92% used, the matter crosses this sample firm’s 90% threshold for partner review.",
     change: "A signed amendment adds $7,500. After checking its effective date, apply the new cap and compare the result with the original figure.",

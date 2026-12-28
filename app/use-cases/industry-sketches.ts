@@ -4,7 +4,7 @@ import { sketch, type Pen, type Point } from "./linework.ts";
 type Industry = Sector["slug"] | "freight-brokerage";
 
 // Small details recur across the city block and its individual streets.
-function pine({ line, face, seam }: Pen, x: number, y: number, z: number, h: number) {
+export function pine({ line, face, seam }: Pen, x: number, y: number, z: number, h: number) {
   line([x, y, z], [x, y, z + h * 0.3]);
   for (const [level, spread] of [[0.16, 0.21], [0.38, 0.16], [0.59, 0.11]]) {
     const r = spread * h,
@@ -27,12 +27,17 @@ function tires({ wheel }: Pen, x: number, y: number, r: number) {
 }
 
 function freight(p: Pen) {
-  const { box, line, seam, face } = p;
+  const { box, line, seam } = p;
   // A short length of divided road under the tractor and trailer.
   box(-11, -12, -2, 142, 66, 2, "rim", 6);
   seam([-6, -6, 0], [126, -6, 0]);
   seam([-6, 48, 0], [126, 48, 0]);
   for (let x = -4; x < 122; x += 23) line([x, 39, 0], [x + 13, 39, 0]);
+  tractorTrailer(p);
+}
+
+export function tractorTrailer(p: Pen) {
+  const { box, line, seam, face } = p;
   box(0, 1, 8, 108, 27, 4, "rim");
   box(0, 0, 12, 73, 29, 31, "bright");
   for (let x = 5; x < 72; x += 5) {

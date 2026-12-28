@@ -1,11 +1,6 @@
-div.truck {
-  width: min(100%, 24rem);
-  aspect-ratio: 1.45;
-  background-position: 0 16%;
-  background-color: var(--page);
-  background-blend-mode: screen;
-  mix-blend-mode: normal;
-  margin: 1.5rem 0 0;
+svg.truck {
+  width: min(100%, 25rem);
+  margin: var(--spacing-6) 0 0;
 }
 
 .chart { min-width: 0; margin: 0 }
@@ -27,6 +22,6 @@ div.truck {
 .chart p { color: var(--muted); font-size: .85rem; line-height: 1.5 }
 .chart p a { display: inline-block; margin-top: 0 }
 
-@media (max-width: 760px) {
-  div.truck { width: min(80%, 18rem); margin-inline: auto }
+@media (max-width: 47.5rem) {
+  svg.truck { width: min(94%, 21rem); margin-inline: auto }
 }

@@ -1,0 +1,25 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: var(--pencil, var(--soft));
+  stroke-width: 1;
+  fill: var(--paper, var(--page));
+}
+.drawing path { vector-effect: non-scaling-stroke }
+.drawing [data-ink="bright"] { stroke: var(--site-accent) }
+.drawing [data-ink="rim"], .drawing [data-ink="detail"] { stroke: var(--engraving, var(--muted)) }
+.drawing [data-ink="detail"], .drawing [data-ink="seam"] { fill: none }
+.drawing [data-ink="seam"] { stroke: var(--crease, var(--bp-accent-light)); stroke-width: .8 }
+
+svg.landscape {
+  --paper: var(--panel);
+  --pencil: var(--soft);
+  --engraving: color-mix(in srgb, var(--muted) 84%, var(--panel));
+  --crease: var(--bp-accent-light);
+  align-self: center;
+}
+@container (max-width: 27rem) {
+  svg.landscape { stroke-width: .8 }
+  svg.landscape [data-ink="seam"] { stroke-width: .6 }
+}

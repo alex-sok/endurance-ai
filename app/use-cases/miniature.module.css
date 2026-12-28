@@ -1,0 +1,14 @@
+.miniature svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--page);
+  stroke: color-mix(in srgb, var(--muted) 75%, var(--page));
+  stroke-width: var(--model-stroke, 1);
+}
+.miniature path { vector-effect: non-scaling-stroke }
+.miniature :global(.nf) { fill: none }
+.miniature :global(.sil) { stroke: var(--soft) }
+.miniature :global(.lo), .miniature :global(.dash) { stroke: color-mix(in srgb, var(--page), var(--muted) 42%) }
+.miniature :global(.hi) { stroke: var(--site-accent); stroke-width: 1.25 }
+.miniature :global(.dash) { stroke-dasharray: 2 4 }

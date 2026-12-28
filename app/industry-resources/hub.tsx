@@ -13,12 +13,12 @@ import { IndustryReading } from "./reading";
 import { GuideLink } from "@/app/guides/guide-link";
 import { StructuredData } from "@/app/structured-data";
 import { SampleRecord } from "@/app/use-cases/sample-record";
-import { IndustryModel, modelPin } from "./artwork";
+import { IndustryModel } from "./artwork";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { headline, hubPath, sections, topicPath, type Sector } from "@/lib/industry-pages";
 import { labels } from "./navigation";
 import { recordFor } from "./records";
-import { Scene } from "./scene";
+import { ExampleLandscape } from "./illustrations/landscapes";
 import { showcases } from "./showcases";
 import styles from "../use-cases/showcase.module.css";
 import ui from "./industry.module.css";
@@ -78,10 +78,9 @@ export function IndustryHub({ sector }: { sector: Sector }) {
             <a className="inline" href={focus.href} data-workflow={focus.workflow}>Book a walkthrough</a>
           </div>
         </div>
-        <a className={styles.illustration} href="#example"
-          style={modelPin(sector.slug)}>
-          <IndustryModel slug={sector.slug} priority/>
-          <span className={styles.tag}>{feature.marker}<ArrowDown size={15} aria-hidden="true"/></span>
+        <a className={styles.illustration} href="#example">
+          <IndustryModel slug={sector.slug} />
+          {feature.marker}<ArrowDown size={15} aria-hidden="true" />
         </a>
       </header>
 
@@ -99,7 +98,7 @@ export function IndustryHub({ sector }: { sector: Sector }) {
             field: <FieldIcon aria-hidden="true"/>,
             action: <ActionIcon size={16} aria-hidden="true"/>,
           }}>
-          <Scene sector={sector} inRecord/>
+          <ExampleLandscape slug={sector.slug} />
         </SampleRecord>
       </section>
 

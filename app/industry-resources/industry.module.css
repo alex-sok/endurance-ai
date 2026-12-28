@@ -5,13 +5,6 @@
 .industry ::selection { background: #404247; color: white }
 .industry :global(.btn) { border-radius: .55rem; font-weight: 500 }
 .industry :global(.btn):focus-visible, .industry :focus-visible { outline-color: var(--ink) }
-.industry :global(.model), .model { filter: grayscale(1) contrast(1.05) brightness(.93) }
-.model {
-  display: block;
-  width: 100%;
-  height: auto;
-  mix-blend-mode: screen;
-}
 .scene { filter: grayscale(1) contrast(1.04) brightness(.91) }
 .contents {
   max-width: 76rem;
