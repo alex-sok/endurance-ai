@@ -151,7 +151,19 @@ const december21 = new Set([
   ...Array.from(decemberRelease).filter(path => path.startsWith("/use-cases/") && path !== "/use-cases/freight-brokerage"),
 ]);
 
+const learnRelease = new Set([
+  "/learn",
+  "/learn/what-is-ai",
+  "/learn/what-happens-to-my-data",
+  "/learn/build-vs-buy",
+  "/learn/what-ai-can-and-cannot-do",
+  "/learn/what-plugs-into-your-tms",
+]);
+
 export function releaseDates(path: string) {
+  if (learnRelease.has(path)) {
+    return { published: "2026-09-01", modified: "2026-12-27" };
+  }
   if (path === "/enterprise" || path === "/research/workflow-costs") {
     return { published: "2026-12-19", modified: "2026-12-21" };
   }

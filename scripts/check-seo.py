@@ -276,13 +276,14 @@ def commercial_booking(path):
         return "/book?assessment=roi"
     if path == "/":
         return "/book?assessment=page.home"
-    if path in calculators or path.startswith(("/guides/", "/integrations/", "/compare/", "/workflows/")) or path in {
+    if path in calculators or path.startswith(("/guides/", "/learn/", "/integrations/", "/compare/", "/workflows/")) or path in {
         "/compare", "/integrations", "/tools", "/trust", "/pilots", "/pricing",
         "/products", "/about", "/values", "/demos", "/compatibility", "/use-cases",
         "/brain-os", "/brain-os/technical", "/brain-os/use-cases", "/crm", "/looking-glass",
         "/case-studies", "/case-studies/freight-load-planning", "/use-cases/freight-brokerage",
         "/financial-ops", "/workflows", *finance_examples, *walkthroughs,
-        "/enterprise", "/margins", "/margins/proof", "/margins/pricing", research, "/research/workflow-costs"
+        "/enterprise", "/margins", "/margins/proof", "/margins/pricing", research, "/research/workflow-costs",
+        "/learn"
     }:
         return "/book?assessment=page." + path[1:].replace("/", ".")
     return "/book"
@@ -939,7 +940,10 @@ assert priorities and len(priorities) == len(set(priorities)), "Missing or dupli
 assert set(priorities) <= set(urls), ("Priority URLs missing from sitemap", set(priorities) - set(urls))
 paths = {urlsplit(url).path for url in urls}
 guides = {"/guides/unbilled-loads", "/guides/mcleod-order-entry", "/guides/freight-commission-audit"}
+learn = {"/learn/what-is-ai", "/learn/what-happens-to-my-data", "/learn/build-vs-buy",
+         "/learn/what-ai-can-and-cannot-do", "/learn/what-plugs-into-your-tms"}
 assert guides | {"/guides"} <= paths
+assert learn | {"/learn"} <= paths
 brain_os = {"/brain-os", "/brain-os/technical", "/brain-os/use-cases"}
 assert not paths.intersection(consolidated)
 assert brain_os | {"/", "/about", "/values", "/margins",
@@ -1227,9 +1231,30 @@ for path, required in {
     "/about": {"Organization", "AboutPage"},
     "/use-cases/freight-brokerage": {"BreadcrumbList", "WebPage"},
     "/guides": {"CollectionPage"},
+    "/learn": {"CollectionPage"},
 }.items():
     assert required <= {obj["@type"] for obj in pages[path].schema}, path
 assert "/guides" in pages["/"].links and guides <= pages["/guides"].links
+assert "/learn" in pages["/"].links and learn <= pages["/learn"].links
+assert "· Freight brokers" in pages["/learn/build-vs-buy"].titles[0]
+for path in learn:
+    doc = pages[path]
+    article, = (obj for obj in doc.schema if obj["@type"] in {"Article", "TechArticle"})
+    assert article["headline"] == doc.h1[0], path
+    assert article["url"] == article["mainEntityOfPage"] == origin + path
+    assert article["publisher"]["@id"] == article["author"]["@id"] == origin + "/#organization"
+    assert article["publisher"]["name"] == article["author"]["name"] == "Endurance AI Labs"
+    assert article["datePublished"] and article["dateModified"]
+    stamps = [article[key] for key in ("datePublished", "dateModified") if key in article]
+    assert stamps and stamps == sorted(stamps) and all(day in doc.dates for day in stamps), (path, stamps)
+    assert "By Endurance AI Labs" in " ".join(" ".join(doc.copy).split()), path
+    breadcrumbs, = (obj["itemListElement"] for obj in doc.schema if obj["@type"] == "BreadcrumbList")
+    assert breadcrumbs[0]["item"] == origin + "/learn" and breadcrumbs[-1]["item"] == article["url"]
+    assert breadcrumbs[-1]["name"] == article["headline"]
+    assert len(article["citation"]) >= 2, path
+    for source in article["citation"]:
+        assert source.startswith(origin + "/") and source[len(origin):] in doc.links, (path, source)
+        assert urlsplit(source).path in pages, source
 for path, record in walkthroughs.items():
     headers, transcript = fetch(path + "/transcript")
     assert headers.get_content_type() == "text/plain" and record in transcript.decode(), path
@@ -1275,7 +1300,7 @@ assert llms_headers.get_content_type() == "text/plain"
 assert ("noindex" in llms_headers.get("X-Robots-Tag", "")) == options.preview
 reading_list = re.findall(r"\]\(([^)]+)\)", llms_raw.decode())
 assert set(reading_list) <= set(urls) and len(set(reading_list)) == len(reading_list)
-for path in guides | brain_os | resources | directories | sector_paths.keys() | additions | {"/", "/demos", "/book", "/margins/proof"}:
+for path in guides | learn | brain_os | resources | directories | sector_paths.keys() | additions | {"/", "/demos", "/book", "/margins/proof", "/learn"}:
     assert origin + path in reading_list, path
 for path in ("/system", "/logistics/access", "/investments/access", "/copperline/access"):
     assert any("noindex" in s for s in Document(fetch(path)[1].decode()).meta["robots"]), path

@@ -1,4 +1,5 @@
 import { evaluationMeeting, evaluations, type Evaluation } from "../enterprise/evaluations.ts";
+import { LEARN_ARTICLES } from "../../lib/learn-articles.ts";
 import { toolIndex, type Tool } from "../../lib/operations-tools.ts";
 import { reviewPlan, type MeetingFocus, type Plan } from "./review-plan.ts";
 
@@ -131,6 +132,8 @@ const reviews: Record<string, [string, ...Review]> = {
     "Choose one workflow and a record with a known answer.", "Try a difficult exception and agree when to stop."],
   "/research/workflow-costs": ["Financial workflow assessment", "Test a cost assumption", "Which example should we repeat with a different assumption?",
     "Reproduce the starting amount from the sample records.", "Vary one input and separate the amount at risk from actual savings."],
+  "/learn": ["Learn field guide", "Choose an AI question", "Which AI question should we walk through?",
+    "Start with where AI sits in the operation.", "Agree on the record that would prove the work."],
 };
 for (const [path, [topic, ...review]] of Object.entries(reviews)) {
   add(path, topic, plan(review, "Name the reviewer, the evidence needed and the next decision."));
@@ -147,6 +150,7 @@ const named = {
   "/margins": "Margins", "/margins/pricing": "Margins pricing", "/margins/proof": "Margins commission evidence",
 };
 for (const [path, topic] of Object.entries(named)) add(path, topic);
+for (const article of LEARN_ARTICLES) add("/learn/" + article.slug, article.kicker);
 
 export function commercialMeeting(path: string) {
   const focus = pages.get(path);

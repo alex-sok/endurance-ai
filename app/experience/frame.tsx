@@ -20,7 +20,7 @@ const products = [
 ];
 const primary = [["Use cases", "/use-cases"], ["Pricing", "/pricing"]];
 const resources = [
-  ["Demos", "/demos"], ["Case studies", "/case-studies"], ["Technical guide", "/brain-os/technical"],
+  ["Demos", "/demos"], ["Case studies", "/case-studies"], ["Learn", "/learn"], ["Technical guide", "/brain-os/technical"],
   ["Impact calculator", "/brain-os/use-cases#calculator"], ["Security and trust", "/trust"],
   ["Workflows", "/workflows"], ["Integrations", "/integrations"], ["Compare options", "/compare"],
   ["Calculators and worksheets", "/tools"], ["Industry pilot kits", "/pilots"],

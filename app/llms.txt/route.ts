@@ -16,6 +16,7 @@ const readingList = {
   "Finance review guides": financeGuides.map(financePath),
   "Use cases and workflows": ["/use-cases", "/workflows", "/use-cases/freight-brokerage", "/brain-os/technical"],
   "Freight guides": ["/guides", "/guides/mcleod-order-entry", "/guides/unbilled-loads", "/guides/freight-commission-audit"],
+  "Learn field guide": ["/learn", "/learn/what-is-ai", "/learn/what-happens-to-my-data", "/learn/build-vs-buy", "/learn/what-ai-can-and-cannot-do", "/learn/what-plugs-into-your-tms"],
   "Freight workflows": buyerPaths.filter(path => path.startsWith("/workflows/")),
   "Freight integrations": buyerPaths.filter(path => path.startsWith("/integrations")),
   "Buyer comparisons": buyerPaths.filter(path => path.startsWith("/compare")),
