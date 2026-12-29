@@ -27,7 +27,7 @@ export function Founders() {
           <Stack gap={4} hAlign="start">
             <h3>{foundingStory.title}</h3>
             <p>{foundingStory.opening} {foundingStory.projects}</p>
-            <p>We knew how to get AI working in a demo. How could we teach it the parts of a job nobody writes down?</p>
+            <p>Getting an AI to work in a demo was easy, building production ready systems for enterprise is the hard part.</p>
             <p><strong>In {foundingStory.year}, we started Endurance AI Labs to find out together.</strong></p>
             <EarlyDemo/>
             <Stack as="nav" aria-label="About Endurance" direction="horizontal" wrap="wrap" gap={5}>
