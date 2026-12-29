@@ -149,7 +149,7 @@ export const publicPages = {
   },
   "/about": {
     title: "About Endurance AI Labs | Our Founders and the Story of brainOS",
-    description: `Meet ${founderNames}, the founders of Endurance AI Labs. See how a prototype at a real estate firm shaped the way we build brainOS.`,
+    description: `Meet ${founderNames}, three friends who founded Endurance AI Labs. See how their early AI projects shaped brainOS.`,
   },
   "/values": {
     title: "Our Values | Endurance AI Labs",

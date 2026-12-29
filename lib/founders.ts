@@ -1,6 +1,7 @@
 export const foundingStory = {
-  title: "The morning after the demo",
-  opening: "In 2024, Ramzy built an AI prototype at his real estate firm. Getting it to work once raised a harder question. Could his team use it the next morning without him in the room?",
+  title: "We were friends first",
+  opening: "The three of us were working on different AI projects.",
+  projects: "Ramzy was building a tool to review real estate deals. Alex worked on software for lawyers and wealth managers. Sid had built a system to analyze customer support calls.",
   year: "2025",
 };
 
@@ -10,7 +11,7 @@ export const founders = [
   {
     name: "Ramzy Azar",
     role: "Co-founder & COO",
-    summary: "Ramzy took his prototype to Alex. He now leads operations and finance at Endurance, drawing on his years in real estate investing.",
+    summary: "Ramzy built an AI tool to review real estate deals at his investment firm. He now leads operations and finance at Endurance.",
     bio: "Ramzy was a principal at a real estate investment firm. He now leads operations and finance at Endurance.",
   },
   {
