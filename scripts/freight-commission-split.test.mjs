@@ -16,6 +16,15 @@ test("commission is a share of margin and can fall below a prior payment", () =>
   assert.equal(revised.brokers[0].difference, -2600);
 });
 
+test("a posted shipper fee offsets a late cost and accounts for earlier pay adjustments", () => {
+  const posted = commissionSplit(splitExamples["Shipper fee posted"]);
+  assert.equal(posted.margin, 92000);
+  assert.equal(posted.brokers[0].difference, 0);
+  const adjusted = commissionSplit(splitExamples["After payroll adjustment"]);
+  assert.equal(adjusted.brokers[0].earned, 18400);
+  assert.equal(adjusted.brokers[0].difference, 2600);
+});
+
 test("never net the two earners together, even if one now has a zero share", () => {
   assert.deepEqual(commissionSplit(pair).brokers.map(b => b.difference), [0, 40000]);
   const reset = commissionSplit({ ...pair, first: "0" });

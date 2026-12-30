@@ -1,4 +1,5 @@
 import { Link } from "@astryxdesign/core/Link";
+import { Stack } from "@astryxdesign/core/Stack";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
 import { GuideLink } from "@/app/guides/guide-link";
 import { ArticleByline } from "@/app/structured-data";
@@ -26,7 +27,11 @@ export function MarginsReport({ headline }: { headline: string }){
       <Ledger data={LEDGER}/>
       <section className="wrap chapter ledger" id="counting">
         <div><h2>How common were duplicate freight broker commissions?</h2>
-          <a className="inline" href="#catches">Review the exceptions</a></div>
+          <Stack gap={3} hAlign="start">
+            <Link hasUnderline className="inline" href="#catches">Review the exceptions</Link>
+            <Link hasUnderline className="inline" href="/margins/pricing#weekly-payees">Price a hypothetical 60-payee run</Link>
+            <Link hasUnderline className="inline" href={focus.href}>Review a closed pay run</Link>
+          </Stack></div>
         <div className="ledger-text">
           <p>At this brokerage, the rate was 8.23 duplicate loads per 10,000 priced loads (20 ÷ 24,299 × 10,000). This measures repeated broker commissions. Carrier invoices fall outside the count. Other brokerages may see different rates.</p>
           <p>We reviewed one brokerage’s closed pay runs on August 24, 2026. A load can pay more than one broker. Counting each load once per earner produced 38,015 audit lines for 24,299 loads.</p>

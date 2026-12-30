@@ -49,9 +49,19 @@ test("release history preserves publication dates and never dates a new staging 
     assert.ok(modified >= "2026-12-21", path);
   }
   for (const path of ["/pilots", ...industries.map(slug => "/pilots/" + slug)]) {
-    assert.deepEqual(releaseDates(path), { published: "2026-12-17", modified: "2026-12-21" });
+    const modified = path === "/pilots/freight-brokerage" ? "2026-12-30" : "2026-12-21";
+    assert.deepEqual(releaseDates(path), { published: "2026-12-17", modified }, path);
   }
   assert.equal(releaseDates("/pilots/future"), undefined);
   assert.equal(releaseDates("/logistics/new/"), undefined);
   assert.equal(releaseDates("/use-cases/construction/compare/new-test"), undefined);
+});
+
+test("the freight pricing release preserves earlier publication dates", () => {
+  for (const path of ["/margins", "/margins/pricing", "/margins/proof", "/compare/margins-vs-tms",
+    "/workflows/commission-reconciliation", "/guides/unbilled-loads", "/research/freight-operations",
+    "/pilots/freight-brokerage", "/integrations/mcleod"]) {
+    const published = path === "/margins/proof" ? "2026-09-03" : "2026-12-17";
+    assert.deepEqual(releaseDates(path), { published, modified: "2026-12-30" }, path);
+  }
 });

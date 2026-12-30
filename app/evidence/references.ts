@@ -18,7 +18,7 @@ export const references = {
   taiCommission: {
     label: "Tai · Commission Search",
     url: "https://learn.tai-software.com/migration/knowledge/commission-search",
-    note: "Tai’s commission report includes paid dates, rates and amounts. It supports an Excel export filtered by organization, customer or representative.",
+    note: "Tai’s commission report includes paid dates, rates and amounts. Tai users can filter the Excel export by organization, customer or representative. Endurance provides a separate practice workbook.",
   },
   taiBilling: {
     label: "Tai · Accounts receivable",

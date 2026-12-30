@@ -138,7 +138,7 @@ export const publicPages = {
   },
   "/margins/pricing": {
     title: "Freight Broker Commission Software Pricing | Margins",
-    description: "Compare Margins pricing by weekly payee count. Review monthly and annual costs, implementation credits and the free pilot for freight brokerages.",
+    description: "Freight broker commission software for 60 weekly payees costs $2,750 a month with Margins. Compare 50 to 100 payees, setup fees and credit terms.",
     image: margins,
   },
   "/margins/proof": {

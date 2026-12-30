@@ -829,6 +829,21 @@ def check_evidence(pages):
 
     monthly, annual = claim_amounts("/margins/pricing", r"25 to 40 \$([\d,]+) \$([\d,]+)")
     assert monthly == 1950 and monthly * 12 == annual, (monthly, annual)
+    for count in (50, 60, 70, 71, 100):
+        fee = 33000 if count <= 70 else 45000
+        row = f"{count} ${fee:,} ${fee / (52 * count):.2f}"
+        assert row in copy["/margins/pricing"], ("weekly subscription example", row)
+    for path in ("/margins/proof", "/compare/margins-vs-tms", "/integrations/mcleod"):
+        assert "/margins/pricing#weekly-payees" in main[path], (path, "payee comparison")
+    for path in ("/margins", "/pilots/freight-brokerage"):
+        assert "/workflows/commission-reconciliation#late-carrier-invoice" in main[path], path
+    for path in ("/guides/unbilled-loads", "/pilots/freight-brokerage", "/workflows/commission-reconciliation", research):
+        assert "/resources/freight-audit/load-review.xlsx" in main[path], path
+    billing = copy[research].replace("$ ", "$")
+    for fact in ("$425 of eligible fees", "$1,585 open", "$780 that needs separate work",
+                 "$805 for new billing review", "$325 was collected"):
+        assert fact in billing, ("fictional billing register", fact)
+    assert "commission-export" in pages["/integrations/mcleod"].ids
     assert f"${monthly:,} a month 25 to 40" in copy["/pricing"]
     for path in ("/compare/margins-vs-spreadsheets", "/compare/margins-vs-tms"):
         terms = claim_amounts(path, r"\$([\d,]+) a month for 25 to 40 weekly payees, plus \$([\d,]+) implementation")

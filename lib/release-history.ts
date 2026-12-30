@@ -151,12 +151,19 @@ const december21 = new Set([
   ...Array.from(decemberRelease).filter(path => path.startsWith("/use-cases/") && path !== "/use-cases/freight-brokerage"),
 ]);
 
+const december30 = new Set([
+  "/margins", "/margins/pricing", "/margins/proof", "/compare/margins-vs-tms",
+  "/workflows/commission-reconciliation", "/guides/unbilled-loads", "/research/freight-operations",
+  "/pilots/freight-brokerage", "/integrations/mcleod",
+]);
+
 export function releaseDates(path: string) {
   if (path === "/enterprise" || path === "/research/workflow-costs") {
     return { published: "2026-12-19", modified: "2026-12-21" };
   }
   if (!decemberRelease.has(path)) return undefined;
   const published = earlier.get(path) ?? "2026-12-17";
+  if (december30.has(path)) return { published, modified: "2026-12-30" };
   if (december21.has(path)) return { published, modified: "2026-12-21" };
   return { published, modified: december19.has(path) ? "2026-12-19" : "2026-12-17" };
 }

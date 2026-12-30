@@ -31,6 +31,13 @@ export function ExcelReview({ billing }: { billing: boolean }) {
       <Text as="p">{billing
         ? "For the worksheet version, use COUNTIFS to count matching load and account pairs on a separate register. Verify the source IDs and any partial invoices before acting."
         : "Use COUNTIFS to check for a prior row and SUMIFS to total it with any corrections. A zero difference on an earlier payment needs a repeat check. An empty history needs a first-payment review."}</Text>
+      {billing && <Stack as="section" gap={4} hAlign="start" id="billed-loads">
+        <Heading level={3}>4. Check loads that already have an invoice</Heading>
+        <Text as="p">The Power Query example starts with four blank bill dates. For a second pass, include billed loads. Match the provider, bill-to account, load, stop and charge code at the same cutoff. Reconcile drafts, partial invoices and credits before adding another line.</Text>
+        <Text as="p">Open the Billing audit tab in the separate fictional 12-charge register. Blank dates identify $425 for review. Two loads with bill dates add $200 of unloading and $180 of detention. The supported total is $805. Only $325 had a matched payment by December 15.</Text>
+        <Link hasUnderline download href="/resources/freight-audit/load-review.xlsx">Check all 12 fees in the billing audit workbook (XLSX)</Link>
+        <Link hasUnderline href="/research/freight-operations#billing-balance">See why $780 of the open balance needs separate review</Link>
+      </Stack>}
       <Link hasUnderline href={billing ? "/pilots/freight-brokerage#quote" : "/margins/pricing"}>{billing ? "Scope a billing pilot" : "See pay-run pricing and credit terms"}</Link>
     </Stack>
   </section>;

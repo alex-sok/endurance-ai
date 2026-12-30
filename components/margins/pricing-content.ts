@@ -21,7 +21,7 @@ export const PRICING_HERO = {
   kicker: "Margins · Pricing",
   h1: "One number a month,",
   h1Em: "fixed for twelve months.",
-  lede: `For ${BANDS[0].range} weekly payees, Margins costs ${BANDS[0].monthly} per month (${BANDS[0].annual} per year). For ${BANDS[1].range} payees, including a brokerage with 60 earners, the monthly price is ${BANDS[1].monthly}. Closed runs determine the band at signature. That price holds for twelve months.`,
+  lede: `For a freight brokerage with 60 earners paid weekly, Margins costs ${BANDS[1].annual} a year. Across the full band of ${BANDS[1].range} payees, the monthly price is ${BANDS[1].monthly}. For ${BANDS[0].range} weekly payees, it’s ${BANDS[0].monthly} per month (${BANDS[0].annual} per year). Implementation adds ${PRICE.implementation} before credits.`,
   fillLabel: "Open the live demo",
   fillHref: "/margins/app/commissions",
   lineLabel: "Book a call",

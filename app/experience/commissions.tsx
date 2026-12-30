@@ -266,7 +266,7 @@ export function Commissions() {
           <Link className="btn" href={commercialMeeting("/margins").href}>Start a free pilot</Link>
           <Link className="story-link" href={HERO.fillHref}>Open the live demo</Link>
           <a className="story-link" href="/margins/pricing">
-            See pricing
+            See commission software pricing
           </a>
         </>
       }
@@ -278,6 +278,7 @@ export function Commissions() {
             how $304 lands on the statement.{" "}
             <GuideLink className="inline" href="/workflows/commission-reconciliation#commission-calculator">Calculate a different commission split</GuideLink>
           </p>
+          <Text as="p">What if a late carrier invoice cuts the margin after payroll closes? <Link className="inline" hasUnderline href="/workflows/commission-reconciliation#late-carrier-invoice">Follow the cost change through payroll and shipper billing</Link>.</Text>
         </StoryIntro>
         <PayReview />
         <Text as="p">

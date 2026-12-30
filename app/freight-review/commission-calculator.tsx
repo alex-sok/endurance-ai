@@ -40,8 +40,17 @@ export function CommissionCalculator({ booking }: { booking: string }) {
     <Stack gap={3} hAlign="start">
       <Heading level={2} id="split-title">Freight broker commission calculator</Heading>
       <Text as="p" size="lg">Subtract carrier cost and other agreed deductions from eligible revenue. Multiply that margin by each broker’s percentage, then subtract what that broker already received for this load and agreement.</Text>
+      <Stack as="section" gap={3} hAlign="start" id="late-carrier-invoice">
+        <Heading level={3}>Can a late carrier invoice change a paid commission?</Heading>
+        <Text as="p">Yes, if the agreement pays a share of eligible margin. Verify the carrier’s charge, apply the original split and subtract the amount already settled. Check separately whether the shipper agreed to pay the fee.</Text>
+        <Text as="p">On fictional load 804, a broker earned 20% of $920, or $184. An approved $130 cost increase reduces the margin to $790. The revised share is $158. Payroll needs to review the $26 difference before changing pay.</Text>
+      </Stack>
       <Heading level={3}>What happens after a carrier rebill?</Heading>
-      <Text as="p">On load 804, a broker earned 20% of $920, or $184. An approved $130 cost increase reduces the margin to $790. The revised share is $158. Payroll needs to review the $26 difference.</Text>
+      <Text as="p">If the shipper agreed to the $130 fee, check for an existing invoice. Send an unbilled fee for review. An open draft needs no second charge. If there’s a credit, reconcile it before changing either statement.</Text>
+      <Text as="p">In this example, only posted revenue counts. An open draft leaves the $26 difference unchanged. Choose “Shipper fee posted” to add $130 to the original $4,100 invoice. The margin returns to $920 and the original $184 payment matches.</Text>
+      <Text as="p">Choose “After payroll adjustment” if payroll already reduced the settled amount to $158. Now $26 goes back for review in the opposite direction. Preserve the original statement and check each adjustment once.</Text>
+      <Link hasUnderline href="/resources/freight-audit/load-review.xlsx" download>Test the invoice and commission together (XLSX)</Link>
+      <Link hasUnderline href="/pilots/freight-brokerage#charge-review">Check the shipper invoice for a missing fee</Link>
       <Link hasUnderline href="/workflows/carrier-invoice-audit">Check the carrier’s charge first</Link>
       <Link hasUnderline href="/guides/freight-commission-audit#excel">Audit multiple commissions in Excel</Link>
       <Link hasUnderline href="/margins">See how Margins checks a full pay run</Link>

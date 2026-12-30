@@ -3,6 +3,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Link } from "@astryxdesign/core/Link";
 import { references } from "../evidence/references";
+import { commercialMeeting } from "../book/commercial-meetings";
 
 const choices = [
   ["Margins", "/margins/proof#counting",
@@ -27,7 +28,10 @@ export function CommissionOptions({ className }: { className: string }) {
     <section className={className} id="software" aria-labelledby="software-heading">
       <Stack gap={3} hAlign="start">
         <Heading level={2} id="software-heading">Which freight broker commission software fits your pay plan?</Heading>
-        <Text as="p">If a second reviewer can reproduce a closed statement from your TMS or workbook, start there. For shared loads, tiers and rebills, ask each vendor to demonstrate the same correction across two weeks.</Text>
+        <Text as="p">Start with one closed week. Can a second reviewer reproduce each split, use the original agreement after a rebill and show what was already paid? If so, your TMS report may be enough. If you need a separate spreadsheet, measure the time spent resolving errors before buying another system.</Text>
+        <Text as="p">For a fair quote, count TMS users, invoiced loads and weekly payees separately. Margins uses the last count. Ask each vendor to show the same correction across two weeks.</Text>
+        <Link hasUnderline href="/margins/pricing#weekly-payees">Compare Margins costs for 50 to 100 payees</Link>
+        <Link hasUnderline href={commercialMeeting("/compare/margins-vs-tms").href}>Review a closed week with Endurance</Link>
         <Text as="p" type="supporting">Endurance sells Margins. The linked sources describe each option as of December 21, 2026. The questions are proposed tests. We have no head-to-head performance results.</Text>
       </Stack>
       <table aria-labelledby="software-heading">

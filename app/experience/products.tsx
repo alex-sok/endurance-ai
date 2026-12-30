@@ -1,5 +1,7 @@
 import { Link } from "@astryxdesign/core/Link";
+import { Stack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
+import { PayeeExamples } from "./payee-examples";
 import { DecisionDate } from "../enterprise/decision-date";
 import { ControllerPlan } from "../freight-review/controller-plan";
 import { commercialMeeting } from "@/app/book/commercial-meetings";
@@ -14,7 +16,6 @@ import {
   BUYS_BLOCK,
   FAQ,
   LINE_BLOCK,
-  PRICE,
   PRICE_BLOCK,
   PRICING_HERO,
   TRUST_BLOCK,
@@ -206,10 +207,13 @@ export function CommissionPricing() {
     <Frame current="/pricing" focus={commercialMeeting("/margins/pricing")}>
       <main id="main">
         <div className="wrap directory-intro">
-          <p className="eyebrow">Freight commissions</p>
+          <Text as="p" className="eyebrow">Freight broker commission software</Text>
           <h1>Margins pricing</h1>
-          <p className="lead">{PRICING_HERO.lede}</p>
-          <Link hasUnderline className="inline" href="#controller-plan">Build a first-year payroll review for finance</Link>
+          <Stack gap={3} hAlign="start">
+            <Text as="p" className="lead">{PRICING_HERO.lede}</Text>
+            <Link hasUnderline className="inline" href="#weekly-payees">Compare costs for 50 to 100 weekly payees</Link>
+            <Link hasUnderline className="inline" href="#controller-plan">Build a first-year payroll review for finance</Link>
+          </Stack>
         </div>
         <PriceGuide>
           <RateTable bands={BANDS} title={PRICE_BLOCK.title} />
@@ -218,14 +222,7 @@ export function CommissionPricing() {
             <p className="price-source">{PRICE_BLOCK.colophon}</p>
             <p>At one brokerage, Margins flagged 20 duplicate loads before payment across 20 weekly runs covering 24,299 priced loads. Potential duplicate payments totaled about $5,491. <a className="inline" href="/margins/proof#counting">See how the brokerage counted them</a> or <a className="inline" href="/research/freight-operations#payroll">check the calculation</a>.</p>
           </aside>
-          <section className="story-wrap story-section" id="weekly-payees">
-            <StoryIntro title="What does commission software cost for 50 to 100 payees?">
-              <Text as="p">At 50, 60 or 70 weekly payees, the annual subscription is {BANDS[1].annual}. At 71 or 100, it is {BANDS[2].annual}. Count people paid on closed runs. The band at signature stays fixed for twelve months. Confirm the renewal count and price in writing.</Text>
-              <Text as="p">Implementation costs {PRICE.implementation} before credits. For fewer than 25 or more than 275 payees, ask about fit and request a written price.{" "}
-                <Link hasUnderline className="inline" href="/workflows/commission-reconciliation#commission-budget">Calculate payroll hours needed to cover the fee</Link>.
-              </Text>
-            </StoryIntro>
-          </section>
+          <PayeeExamples />
           <section className="story-wrap story-section" id="year">
             <StoryIntro title={YEAR_BLOCK.title}>
               <p>{YEAR_BLOCK.note}</p>
