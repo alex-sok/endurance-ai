@@ -8,6 +8,9 @@ import { payrollTrial } from "./payroll-trial";
 const without = payrollTrial(false);
 const withRoster = payrollTrial(true);
 const count = (rows: typeof without) => rows.filter(row => row.same).length;
+const unallocated = total("agreed") - total("waived") - (total("posted") - total("credit")) - total("draft");
+const fromBlankDates = findings.filter(row => !row.billed).reduce((sum, row) => sum + row.amount, 0);
+const usd = (amount: number) => "$" + amount.toLocaleString("en-US");
 
 export function FinanceStudy() {
   return <>
@@ -18,13 +21,19 @@ export function FinanceStudy() {
         <Text as="p" size="lg">In {findings.length} constructed freight charges, filtering for blank bill dates missed {missed.length} supported fees worth ${missed.reduce((sum, row) => sum + row.expected, 0)}. It also flagged {falseFlags.length} charges that should stay out of new billing review.</Text>
         <Link hasUnderline href={auditFiles + "billing-inputs.csv"} download>Download billing inputs (CSV)</Link>
         <Link hasUnderline href={auditFiles + "controller-report.csv"} download>Compare the reviewer key and results (CSV)</Link>
+        <Link hasUnderline href={auditFiles + "load-review.xlsx"} download>Recalculate the fictional register in Excel (XLSX)</Link>
         <Link hasUnderline href="/pilots/freight-brokerage#charge-review">Inspect the freight revenue leakage audit</Link>
       </Stack>
       <Stack gap={3} className="ledger-text">
         <Heading level={3}>How to reproduce the result</Heading>
         <Text as="p">The fictional November 1–30, 2026 register covers one customer and one extra charge per load in USD. It excludes linehaul and permits separate invoices. First flag every row with N in the bill date column. Compare those IDs to the positive amounts in the reviewer key. Loads 608 and 630 already had a bill date.</Text>
         <Text as="p">Next, remove waivers. Require complete proof and no posted line, draft or credit for the same fee. Send existing discrepancies to reconciliation. The website’s charge check matched the expected review dollars on {matched} of {findings.length} rows. We supplied the evidence status. The test did not read receipts or validate a TMS connection.</Text>
-        <Text as="p">At November close the register showed ${total("agreed")} in agreed fees, ${total("waived")} waived, ${total("posted") - total("credit")} posted after credits and ${total("draft")} in drafts. Missing proof, credits and partial bills need separate review. Subtracting the totals alone overstates new billing.</Text>
+        <Stack as="section" gap={3} hAlign="start" id="billing-balance">
+          <Heading level={3}>Why do two reports disagree about unbilled freight?</Heading>
+          <Text as="p">Looking only at blank dates finds {usd(fromBlankDates)} of eligible fees. Subtracting ledger totals gives {usd(unallocated)} open. Start with {usd(total("agreed"))} agreed and subtract {usd(total("waived"))} waived, {usd(total("posted") - total("credit"))} posted after credits and {usd(total("draft"))} in drafts.</Text>
+          <Text as="p">Three charges account for the {usd(unallocated - total("amount"))} that needs separate work. Load 622 lacks proof for a $450 layover. Load 625 has a $300 credit to investigate. Load 629 has a $70 posting against a $100 fee, so reconcile the $30 balance. That leaves {usd(total("amount"))} for new billing review.</Text>
+          <Link hasUnderline href="/guides/unbilled-loads#excel">Match the delivered loads to the invoice register</Link>
+        </Stack>
         <Heading level={3}>What reached the bank?</Heading>
         <Text as="p">By December 15 in the example, ${total("amount")} went to review, ${total("approved")} received approval, ${total("invoiced")} reached a new invoice and ${total("collected")} was collected. The stages overlap. We did not time the review. These records cannot establish the frequency of missing fees or customer recoveries.</Text>
       </Stack>

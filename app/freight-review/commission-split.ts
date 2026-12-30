@@ -15,6 +15,8 @@ export const splitFields = Object.keys(splitLabels) as SplitField[];
 
 export const splitExamples: Record<string, SplitInput> = {
   "Cost correction": { revenue: "4100", cost: "3310", first: "20", paidA: "184", second: "0", paidB: "0" },
+  "Shipper fee posted": { revenue: "4230", cost: "3310", first: "20", paidA: "184", second: "0", paidB: "0" },
+  "After payroll adjustment": { revenue: "4230", cost: "3310", first: "20", paidA: "158", second: "0", paidB: "0" },
   "Two brokers": { revenue: "5000", cost: "3000", first: "15", paidA: "300", second: "20", paidB: "0" },
   "One broker": { revenue: "2905", cost: "2297", first: "50", paidA: "0", second: "0", paidB: "0" },
 };

@@ -27,6 +27,7 @@ export function AuditExample() {
       <Link hasUnderline href="/guides/unbilled-loads#unbilled-report">Compare delivered loads with an invoice register</Link>
       <Link hasUnderline href="/tools/accessorial-revenue">Calculate unbilled accessorial charges</Link>
       <Link hasUnderline href="/workflows/detention-recovery">Check detention hours against free time</Link>
+      <Link hasUnderline href="/workflows/commission-reconciliation#late-carrier-invoice">Check whether a late carrier bill changes a paid commission</Link>
     </Stack>
     <Stack gap={3} hAlign="start">
       <Heading level={3}>Follow one charge</Heading>
@@ -46,6 +47,7 @@ export function AuditExample() {
       <Text as="p">The billing lead sent ${total("amount")} for review. The controller approved ${total("approved")}. Billing invoiced ${total("invoiced")} and matched ${total("collected")} to receipts. These are successive stages of the same charges.</Text>
       <Link hasUnderline download href={auditFiles + "controller-report.csv"}>Download all 12 decisions (CSV)</Link>
       <Link hasUnderline href="/research/freight-operations#billing-study">Reproduce the billing test</Link>
+      <Link hasUnderline href={auditFiles + "load-review.xlsx"} download>Reconcile all 12 fees in Excel (XLSX)</Link>
     </Stack>
   </section>;
 }

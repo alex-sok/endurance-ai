@@ -121,6 +121,16 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       })),
+      // The demo also links directly to these sections outside /margins/app.
+      // Keep the product, pricing and evidence pages open to search.
+      ...[
+        "analytics", "audit", "broker", "commissions", "customers", "dispatchers",
+        "exceptions", "home", "loads", "offices", "people", "reconciliation",
+        "runs", "scale", "shipments",
+      ].map((section) => ({
+        source: `/margins/${section}/:path*`,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
       {
         source: "/logistics/new",
         headers: [{ key: "Link", value: '<https://endurancelabs.ai/logistics/new/>; rel="canonical"' }],
@@ -228,6 +238,13 @@ const nextConfig: NextConfig = {
   // under a subpath proxy. Lowercase variants included for typed URLs.
   async redirects() {
     return [
+      // These published answer links should lead to the existing source sections.
+      ...Object.entries({
+        "/margins/commission-calculator": "/workflows/commission-reconciliation#commission-calculator",
+        "/research/dispatch-and-commission-benchmarks": "/research/freight-operations#payroll",
+      }).flatMap(([path, destination]) => [path, path + "/"].map(source => ({
+        source, destination, permanent: true,
+      }))),
       // Preserve saved links to the old offers, including trailing-slash URLs.
       // The independent demo documents under /brain/ remain accessible.
       ...Object.entries({

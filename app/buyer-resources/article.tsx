@@ -1,4 +1,8 @@
 import { CommissionOptions } from "./commission-options";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Link } from "@astryxdesign/core/Link";
+import { Stack } from "@astryxdesign/core/Stack";
+import { Text } from "@astryxdesign/core/Text";
 import { FieldForm } from "@/app/freight-review/field-forms";
 import { CommissionCalculator } from "@/app/freight-review/commission-calculator";
 import { FreightTest } from "@/app/freight-review/section";
@@ -137,6 +141,8 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
           {delivery && <a href="#pod-request">POD email template</a>}
           {invoices && <a href="#invoice-dispute">Dispute template</a>}
           {commissions && <a href="#commission-calculator">Commission calculator</a>}
+          {commissions && <Link href="#late-carrier-invoice">Late carrier invoice</Link>}
+          {path === "/integrations/mcleod" && <Link href="#commission-export">Commission check</Link>}
           {commissions && <a href="#pay-run-test">Pay run test</a>}
           {test && <a href="#freight-test">3PL and 4PL test</a>}
           {commissions && <a href="#commission-budget">Payroll costs</a>}
@@ -172,6 +178,13 @@ export async function ResourceArticle({ group, page }: { group: Directory; page:
           <div><h2>{entry.decision[0]}</h2></div>
           <div className="ledger-text">
             <p>{entry.decision[1]}</p>
+            {path === "/integrations/mcleod" && <Stack as="section" gap={3} hAlign="start" paddingBlockStart={4} id="commission-export">
+              <Heading level={3}>Can we check freight broker commissions with a McLeod export?</Heading>
+              <Text as="p">Start with a read-only comparison of one closed week. Check whether your McLeod edition can export the load IDs, shipper revenue and approved carrier costs. Match those records to payees, dated split agreements and prior settlements from payroll.</Text>
+              <Text as="p">The documented McLeod installation covers dispatch at one brokerage. A payroll connection needs a separate review. Test a rebill and a shared load before deciding whether to connect live systems.</Text>
+              <Link className="inline" hasUnderline href="/compare/margins-vs-tms#closed-week">Compare a TMS report with a closed pay run</Link>
+              <Link className="inline" hasUnderline href="/margins/pricing#weekly-payees">Price a commission review by weekly payee count</Link>
+            </Stack>}
             {path === "/compare/brain-os-vs-ai-assistants" && <GuideLink className="inline" href="/use-cases/freight-brokerage#tms-test">Score the same pickup change in three workflows</GuideLink>}
             <Context source={reference}/>
             {technical && <p className={styles.scope}>These capabilities describe one September 2026 deployment. Confirm access, permissions and availability for your own systems.</p>}
