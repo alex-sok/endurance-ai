@@ -612,7 +612,7 @@ def check_evidence(pages):
         headings[key] = path
     assert "Explore all industries" in copy["/"]
     assert "We build brainOS" in copy["/"]
-    story = re.search(r"We were friends first .*?to solve that problem together\.", copy["/"])
+    story = re.search(r"We were friends first .*?That’s why we started Endurance AI Labs in 2025\.", copy["/"])
     assert story and "AI projects" in story[0], "missing homepage founding story"
     assert story[0] in copy["/about"], "About must match the full homepage founding story"
     assert {"dispatch", "payroll", "cite"} <= pages[research].ids
