@@ -7,6 +7,7 @@ import { Stack } from "@astryxdesign/core/Stack";
 import { plan } from "@/app/case-studies/freight-load-planning/records";
 import { GuideLink } from "@/app/guides/guide-link";
 import { coreValues } from "@/lib/core-values";
+import { FoundingStoryText } from "@/app/experience/founding-story";
 import { Frame } from "@/app/experience/frame";
 import type { ReactNode } from "react";
 import { CONTACT_EMAIL } from "@/lib/conversation-flows";
@@ -72,8 +73,10 @@ export default function AboutPage() {
     <main id="main" className="about-page">
       <section className="about-opening" aria-labelledby="about-title">
         <Stack className="wrap" gap={6} hAlign="start">
-          <h1 id="about-title">{foundingStory.title}.</h1>
-          <p className="about-intro">{foundingStory.opening} We started Endurance to make AI as useful on the job as it looked in a demo.</p>
+          <h1 id="about-title">{foundingStory.title}</h1>
+          <Stack className="about-intro" gap={4}>
+            <FoundingStoryText/>
+          </Stack>
           <Stack direction="horizontal" vAlign="center" wrap="wrap" gap={3} className="about-actions">
             <a className="btn" href="#team">Meet the founders <ArrowDown size={16} strokeWidth={1.6} aria-hidden="true"/></a>
             <PrototypeButton/>
@@ -95,12 +98,6 @@ export default function AboutPage() {
             </Stack>
           </Stack>
           <Stack className="about-section-body" gap={0}>
-            <Stack className="about-origin" gap={0}>
-              <h3>What our projects had in common</h3>
-              <p>{foundingStory.projects} Alex and Sid had also worked together on several projects.</p>
-              <p>Every job had unwritten rules. In real estate, a listing might say 16 apartments are occupied. An analyst knows to ask for the rent roll before trusting that number.</p>
-              <p>That’s how we build brainOS today. We sit with the people doing the job and ask them to show us what they check and why.</p>
-            </Stack>
             <Stack className="about-team-list" gap={0}>
               {founders.map(({ name, role, bio, linkedIn: profile }) => (
                 <article key={name}>
