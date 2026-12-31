@@ -88,33 +88,39 @@ export default function AboutPage() {
         </picture>
       </section>
       <Stack className="about-sections wrap" gap={0}>
-        <section id="team" className="about-section" aria-labelledby="team-title">
-          <Stack className="about-section-heading" gap={0}>
-            <h2 id="team-title">Our founders</h2>
-            <p className="about-heading-note">{founderNames} founded Endurance AI Labs in {foundingStory.year}.</p>
-            <Stack as="nav" aria-label="Company details" direction="horizontal" gap={5} paddingBlockStart={4}>
-              <a className="inline" href="#facts">Key facts</a>
-              <a className="inline" href="#faq">FAQ</a>
+        <section id="team" className="about-team" aria-labelledby="team-title">
+          <Stack className="about-team-intro" gap={0}>
+            <Stack gap={0}>
+              <h2 id="team-title">Our founders</h2>
+              <p className="about-heading-note">{founderNames} founded Endurance AI Labs in {foundingStory.year}.</p>
+              <Stack as="nav" aria-label="Company details" direction="horizontal" gap={5} paddingBlockStart={4}>
+                <a className="inline" href="#facts">Key facts</a>
+                <a className="inline" href="#faq">FAQ</a>
+              </Stack>
+            </Stack>
+            <Stack gap={4}>
+              <h3>What our projects had in common</h3>
+              <p>{foundingStory.projects} Alex and Sid had also worked together on several projects.</p>
+              <p>We kept seeing the same problem across businesses. Each part of the company ran in its own silo, with nothing carrying over from one to the next. Operations stagnated, and teams were left reacting to problems instead of getting ahead of them.</p>
+              <p>We build brainOS to connect those parts. We sit with the people doing the job and ask them to show us what they check and why.</p>
             </Stack>
           </Stack>
-          <Stack className="about-section-body" gap={0}>
-            <Stack className="about-team-list" gap={0}>
-              {founders.map(({ name, role, bio, linkedIn: profile }) => (
-                <article key={name}>
-                  <Stack className="about-person-heading" direction="horizontal" wrap="wrap">
-                    <h3>{name}</h3>
-                    <Stack as="span" gap={0}>{role}</Stack>
-                  </Stack>
-                  <p>{bio}</p>
-                  {profile && <a className="inline" href={profile}>{name} on LinkedIn ↗</a>}
-                </article>
-              ))}
-            </Stack>
-            <Stack className="about-origin about-values" id="values" gap={0} hAlign="start">
-              <h3>Our core values</h3>
+          <Stack className="about-columns" gap={0}>
+            {founders.map(({ name, role, bio, linkedIn: profile }) => (
+              <article key={name}>
+                <h3>{name}</h3>
+                <small>{role}</small>
+                <p>{bio}</p>
+                {profile && <a className="inline" href={profile}>{name} on LinkedIn ↗</a>}
+              </article>
+            ))}
+          </Stack>
+          <Stack className="about-values" id="values" gap={5} hAlign="start">
+            <h3>Our core values</h3>
+            <Stack className="about-columns" gap={0}>
               {coreValues.map(value => <p key={value.id}><strong>{value.name}.</strong> {value.example}</p>)}
-              <a className="about-text-link" href="/values">Our values in practice ↗</a>
             </Stack>
+            <a className="inline" href="/values">Our values in practice ↗</a>
           </Stack>
         </section>
         <CompanyReference id="services" title="What Endurance does">
@@ -180,7 +186,7 @@ export default function AboutPage() {
         </CompanyReference>
         <Stack as="section" className="founder-note" gap={5} hAlign="start" aria-label="A note from the founders">
           <p>The person who catches a mistake can usually tell you where to look for it. That’s who we sit with first.</p>
-          <p>Ramzy, Alex and Sid</p>
+          <p>Alex, Ramzy and Sid</p>
           <a className="inline" href={commercialMeeting("/about").href}>Walk us through one job</a>
         </Stack>
       </Stack>

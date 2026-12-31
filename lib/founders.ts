@@ -9,23 +9,20 @@ export const alexLinkedIn = "https://www.linkedin.com/in/alexsok";
 
 export const founders = [
   {
-    name: "Ramzy Azar",
-    role: "Co-founder & COO",
-    summary: "Ramzy built an AI tool to review real estate deals at his investment firm. He now leads operations and finance at Endurance.",
-    bio: "Ramzy was a principal at a real estate investment firm. He now leads operations and finance at Endurance.",
-  },
-  {
     name: "Alex Sok",
     role: "Co-founder & CEO",
-    summary: "Alex started in an AI research lab in 2018. He went on to lead AI product teams in wealth management and legal services.",
-    bio: "Alex started in an AI research lab in 2018. He worked at Tetration and Cisco and led AI product teams in wealth management and legal services.",
+    bio: "Alex is a three-time founder. He began working in AI in 2018 at a lab Cisco later acquired, then led AI teams in finance and law. He also supported Final, a Y\u00a0Combinator startup acquired by Goldman Sachs whose co-founder later helped build the Apple Card, and Tala Security, later acquired by Intuit.",
     linkedIn: alexLinkedIn,
+  },
+  {
+    name: "Ramzy Azar",
+    role: "Co-founder & COO",
+    bio: "Ramzy has 10+ years of experience in private equity and operations. As a principal, he grew a real estate private equity fund from $0 to $120\u00a0million. He studied at UC Berkeley Haas School of Business. He now leads operations and finance at Endurance.",
   },
   {
     name: "Sid Bhambhani",
     role: "Co-founder & CTO",
-    summary: "Sid leads engineering at Endurance. Over 25 years in software, he’s built and sold a company of his own.",
-    bio: "Sid leads engineering at Endurance. In 25 years of building software, he’s founded, run and sold a company of his own.",
+    bio: "Sid has 25 years of software experience. He founded Summatti in 2017 to analyze customer conversations and sold it to PartnerHero in 2023. He now leads engineering at Endurance.",
   },
 ];
 

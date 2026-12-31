@@ -602,6 +602,21 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
   .about-actions button {display:none}
 }
 
+/* Founders and values share three columns so neither side of the page sits empty. */
+.about-team {border-top:var(--border-width) solid var(--line); padding-block:var(--section-space); display:grid; gap:var(--spacing-10); color:var(--soft); line-height:1.6}
+.about-team h2 {font-weight:500; font-size:var(--site-subheading); line-height:1.14; letter-spacing:-.038em; color:var(--ink)}
+.about-team h3 {font-size:1.21rem; font-weight:510; letter-spacing:-.03em; line-height:1.38; color:var(--ink)}
+.about-team p {text-wrap:balance}
+.about-team small {display:block; font-size:.91rem; color:var(--muted)}
+.about-team strong {color:var(--ink); font-weight:520}
+.about-team-intro {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--spacing-6) var(--spacing-10); font-size:1.0625rem}
+.about-columns {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--spacing-6) var(--spacing-10); width:100%}
+.about-columns article p {margin-block:var(--spacing-3)}
+.about-team > .about-columns,.about-values {border-top:var(--border-width) solid var(--line); padding-top:var(--spacing-6)}
+@media (width <= 51rem) {
+  .about-team-intro,.about-columns {grid-template-columns:minmax(0,1fr)}
+}
+
 /* Both the founder story and the About dialog use these same sample files. */
 .prototype-dialog h2 {font-size:1.25rem; letter-spacing:-.025em; line-height:1.25}
 .prototype-dialog .briefing :is(th,td) {padding:var(--spacing-2) 0}

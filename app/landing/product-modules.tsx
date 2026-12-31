@@ -17,22 +17,23 @@ export function Founders() {
       <Stack className="pm-width" gap={0}>
         <h2 className="founding-line" id="mission-title">We build brainOS around the things your team knows by heart and your software leaves out.</h2>
         <Stack className="field-story founder-spread" gap={0}>
-          <figure>
+          <Stack gap={4} hAlign="start">
             <Image src={asset("/assets/home/drafting-table.webp")} width={1200} height={800}
               alt="An architectural model under a drafting lamp, with the fog lifting over the bay." unoptimized/>
-            <figcaption>
-              {founders.map(({name,role}) =>
-                <Stack key={name} gap={1}><strong>{name}</strong><small>{role}</small></Stack>)}
-            </figcaption>
-          </figure>
-          <Stack gap={4} hAlign="start">
             <h3>{foundingStory.title}</h3>
             <FoundingStoryText/>
-            <EarlyDemo/>
             <Stack as="nav" aria-label="About Endurance" direction="horizontal" wrap="wrap" gap={5}>
               <a className="inline" href="/about">Meet Endurance</a>
               <a className="inline" href="/values">Our core values</a>
             </Stack>
+          </Stack>
+          <Stack className="founder-list" gap={0}>
+            {founders.map(({name,role,bio}) =>
+              <article key={name}>
+                <h4>{name} <small>{role}</small></h4>
+                <p>{bio}</p>
+              </article>)}
+            <EarlyDemo/>
           </Stack>
         </Stack>
       </Stack>

@@ -883,9 +883,13 @@
   max-width:32ch; margin:0 auto var(--pm-space); text-align:center; text-wrap:balance;
   font-size:clamp(1.8rem,3.5vw,3.625rem); line-height:1.16; letter-spacing:-.041em; font-weight:460;
 }
-.pm-home .founder-spread {grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); align-items:start}
-.founder-spread img {display:block; width:100%; height:auto; border-radius:var(--radius-element)}
-.founder-spread figcaption {margin-top:var(--spacing-5); display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--spacing-4)}
+.pm-home .founder-spread {grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch}
+.founder-spread img {display:block; width:100%; height:auto; aspect-ratio:12 / 5; object-fit:cover; object-position:50% 58%; border-radius:var(--radius-element)}
+.founder-list {justify-content:space-between; gap:var(--spacing-5)}
+.founder-list article + article {padding-top:var(--spacing-5); border-top:var(--border-width) solid var(--line)}
+.founder-list h4 {display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--spacing-1) var(--spacing-3); margin-bottom:var(--spacing-3); font-size:1.25rem; font-weight:500; letter-spacing:-.025em}
+.founder-list article p {text-wrap:balance}
+.founder-list small {letter-spacing:normal; font-weight:400}
 .pm-home .founder-spread > * > h3 {font-size:clamp(1.65rem,2.4vw,2.25rem); line-height:1.15; letter-spacing:-.04em; text-wrap:balance}
 .early-demo {width:100%; border-block:var(--border-width) solid var(--line)}
 .early-demo summary {min-height:calc(var(--site-hit) + var(--spacing-3)); justify-content:space-between; width:100%; color:var(--ink)}
@@ -903,20 +907,17 @@
 .pm-home #apps .pm-caption> :last-child .inline {font-size:.875rem}
 .pm-home :is(#brain,#field-test,#workflow-examples,#belief) {scroll-margin-top:calc(-.65 * var(--pm-space))}
 @media (width >= 60.063rem) {
-  .founder-spread figure {position:sticky; top:calc(var(--nav) + var(--spacing-5))}
   #apps .pm-caption> :last-child > :last-child {min-height:var(--site-hit)}
 }
 @media (width <= 60rem) {
   .pm-home .field-story {grid-template-columns:minmax(0,1fr); gap:var(--pm-chapter)}
-  .founder-spread figure,.yard {max-width:40rem; width:100%; margin-inline:auto}
+  .yard {max-width:40rem; width:100%; margin-inline:auto}
   .field-story p {max-width:62ch}
   .pm-home .contact {display:grid; grid-template-columns:minmax(0,1fr); justify-items:start}
   .early-demo .briefing {max-width:34rem}
 }
 @media (width <= 30rem) {
   .pm-home .contact .actions {grid-template-columns:minmax(0,1fr); width:100%}
-  .founder-spread figcaption {display:grid; gap:var(--spacing-2)}
-  .founder-spread figcaption>* {align-items:baseline; flex-direction:row; gap:var(--spacing-3)}
   .yard figcaption {align-items:start; flex-direction:column}
   .field-notes nav {gap:var(--spacing-1); flex-direction:column}
 }
