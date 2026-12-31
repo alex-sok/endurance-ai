@@ -611,7 +611,9 @@ def check_evidence(pages):
         assert key and key not in headings, (path, "empty or repeated main heading", headings.get(key))
         headings[key] = path
     assert "Explore all industries" in copy["/"]
-    assert "We build brainOS" in copy["/"] and "founded Endurance AI Labs with Sid" in copy["/"]
+    assert "We build brainOS" in copy["/"]
+    for path in ("/", "/about"):
+        assert "We were friends first" in copy[path] and "AI projects" in copy[path], (path, "founding story")
     assert {"dispatch", "payroll", "cite"} <= pages[research].ids
     assert {planning, research, "/margins/proof"} <= pages["/"].section_links["main"]
     assert "first brainOS draft proposed 16" in copy["/brain-os/use-cases"]

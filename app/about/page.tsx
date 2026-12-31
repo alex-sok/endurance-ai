@@ -72,8 +72,8 @@ export default function AboutPage() {
     <main id="main" className="about-page">
       <section className="about-opening" aria-labelledby="about-title">
         <Stack className="wrap" gap={6} hAlign="start">
-          <h1 id="about-title">We build for the <br/>day after the demo.</h1>
-          <p className="about-intro">In 2024, Ramzy Azar built an AI tool to review real estate deals. Could his team use it without him in the room?</p>
+          <h1 id="about-title">{foundingStory.title}.</h1>
+          <p className="about-intro">{foundingStory.opening} We started Endurance to make AI as useful on the job as it looked in a demo.</p>
           <Stack direction="horizontal" vAlign="center" wrap="wrap" gap={3} className="about-actions">
             <a className="btn" href="#team">Meet the founders <ArrowDown size={16} strokeWidth={1.6} aria-hidden="true"/></a>
             <PrototypeButton/>
@@ -96,9 +96,10 @@ export default function AboutPage() {
           </Stack>
           <Stack className="about-section-body" gap={0}>
             <Stack className="about-origin" gap={0}>
-              <h3>How that question shaped brainOS</h3>
-              <p>Ramzy brought his prototype to Alex. Together with Sid, they built a research and engineering team in San Francisco.</p>
-              <p>The person who did yesterday’s job can tell us what brainOS missed. Once we’ve fixed it, can a colleague do the next job without us in the room?</p>
+              <h3>What our projects had in common</h3>
+              <p>{foundingStory.projects} Alex and Sid had also worked together on several projects.</p>
+              <p>Every job had unwritten rules. In real estate, a listing might say 16 apartments are occupied. An analyst knows to ask for the rent roll before trusting that number.</p>
+              <p>That’s how we build brainOS today. We sit with the people doing the job and ask them to show us what they check and why.</p>
             </Stack>
             <Stack className="about-team-list" gap={0}>
               {founders.map(({ name, role, bio, linkedIn: profile }) => (
