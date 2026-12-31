@@ -347,7 +347,7 @@ body:has(.endurance-site) {margin:0;background:var(--page);color:var(--ink);font
 .about-section h3 {font-size:1.21rem;font-weight:510;color:var(--ink);line-height:1.38;letter-spacing:-.03em;margin-bottom:.68rem}
 .about-section .about-body-intro {font-size:1.28rem;line-height:1.54;letter-spacing:-.022em;color:var(--ink)}
 .about-section-body :is(p,article,ul,div):not(:first-child),.ledger-text p+p {margin-top:1.4rem}
-.about-section-body article+article,.about-origin,.about-section-body .about-team-list {border-top:1px solid var(--line);padding-top:1.7rem}
+.about-section-body article+article,.about-origin {border-top:1px solid var(--line);padding-top:1.7rem}
 .about-origin:first-child {padding-top:0;border:none}
 .about-segments {padding-left:1.2rem}
 .about-segments li+li {margin-top:.6rem}
