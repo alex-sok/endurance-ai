@@ -4,6 +4,6 @@ export function FoundingStoryText() {
   return <>
     <p>{foundingStory.opening} {foundingStory.projects}</p>
     <p>Getting AI to work in a demo is easy. Building production-ready AI systems for enterprises is hard.</p>
-    <p><strong>In {foundingStory.year}, we started Endurance AI Labs to solve that problem together.</strong></p>
+    <p><strong>{`That’s why we started Endurance AI Labs in ${foundingStory.year}.`}</strong></p>
   </>;
 }
